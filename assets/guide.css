@@ -608,6 +608,93 @@ code {
   color: var(--muted);
 }
 
+/* ==========================================================================
+   공략 이미지 2버전 스위처 (data-img-switcher · WAI-ARIA tabs + WCAG 1.4.1)
+   ========================================================================== */
+
+.img-switcher {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.img-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.img-switcher-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.img-switcher-tabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.img-switcher-tab {
+  flex: none;
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.img-switcher-tab:hover {
+  color: var(--text);
+}
+
+.img-switcher-tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.img-switcher-tab[aria-selected="true"] {
+  background: var(--card-elevated);
+  border-color: rgba(245, 197, 66, 0.45);
+  color: var(--gold);
+}
+
+.img-switcher-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 6px 1px;
+  border-block-end: 2px solid var(--gold);
+}
+
+.img-switcher-panel[hidden] {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .img-switcher-tab {
+    min-block-size: 36px;
+    padding: 6px 12px;
+  }
+}
+
 .chest-card-media {
   margin-top: 12px;
 }
@@ -657,7 +744,7 @@ code {
   scrollbar-width: thin;
 }
 
-[role="tab"] {
+.tablist [role="tab"] {
   flex: none;
   position: relative;
   background: transparent;
@@ -672,15 +759,15 @@ code {
   transition: color 0.15s ease;
 }
 
-[role="tab"]:hover {
+.tablist [role="tab"]:hover {
   color: var(--text);
 }
 
-[role="tab"][aria-selected="true"] {
+.tablist [role="tab"][aria-selected="true"] {
   color: var(--gold);
 }
 
-[role="tab"][aria-selected="true"]::after {
+.tablist [role="tab"][aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -981,18 +1068,23 @@ dialog#lightbox[open] {
 
 .lightbox-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px 12px;
   padding: 12px 18px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
 }
 
 .lightbox-header h3 {
-  margin: 0;
+  margin: 0 auto 0 0;
   font-size: 15px;
   color: var(--gold);
+}
+
+.lightbox-switcher {
+  flex: 0 0 auto;
 }
 
 .lightbox-close-btn {

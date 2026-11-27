@@ -332,10 +332,27 @@
         <figure class="diagram-figure">
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 지상 지도 (좌=하얀방 1~5번, 우=검은방 1~5번 · 하단 좌측 entrance, 중앙 6개 퓨즈, 상단 지하 문, 우측 exit)">
-                <img src="./images/map_1nem_upstairs.png" alt="1넴 무덤 보안 지상 전체 구조도" class="zoomable-img" />
-              </button>
-              <figcaption>1넴 지상 지도 · 좌=하얀방(1~5) · 우=검은방(1~5) · 상단 지하 입구 (클릭 시 확대)</figcaption>
+              <div class="img-switcher" data-img-switcher>
+                <div class="img-switcher-bar">
+                  <span class="img-switcher-label">지도 버전</span>
+                  <div class="img-switcher-tabs" role="tablist" aria-label="1넴 지상 지도 버전 전환">
+                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-1up-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
+                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-1up-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
+                  </div>
+                </div>
+                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-1up-v1">
+                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 지상 지도 (좌=하얀방 1~5번, 우=검은방 1~5번 · 하단 좌측 entrance, 중앙 6개 퓨즈, 상단 지하 문, 우측 exit)">
+                    <img src="./images/map_1nem_upstairs.png" alt="1넴 무덤 보안 지상 전체 구조도" class="zoomable-img" />
+                  </button>
+                  <figcaption>1넴 지상 지도 · 좌=하얀방(1~5) · 우=검은방(1~5) · 상단 지하 입구 (클릭 시 확대)</figcaption>
+                </div>
+                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-1up-v2" hidden>
+                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 지상 고대비 벡터 지도 (Lasz 제작 · 하단 지하 입구 기준 좌=DARK D1~D5 / 우=LIGHT L1~L5)">
+                    <img src="./images/alt_1nem_upstairs.png" alt="1넴 무덤 보안 지상 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" />
+                  </button>
+                  <figcaption>1넴 지상 벡터 지도 (Lasz) · 좌=DARK D1~D5 / 우=LIGHT L1~L5 · 중앙 6개 퓨즈 (클릭 시 확대)</figcaption>
+                </div>
+              </div>
             </figure>
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 지하 지도 (좌=하얀방 1~5번 패널, 우=검은방 1~5번 패널 · 상단 AUG 단말기 앞 6개 퓨즈 위치)">
@@ -530,10 +547,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 전체 지도: 하단 entrance 기준 상단 보스 스폰 앞 L1/L2(좌) · R1/R2(우) 폐기함, 주황 코어 스폰 4곳, 파란 억압자 드론 3개, AUG 단말기 3대">
-            <img src="./images/map_3nem_descent.png" alt="3넴 강하 생존 전체 구조도 (L1/L2 · R1/R2 폐기함 및 드론)" class="zoomable-img" loading="lazy" />
-          </button>
-          <figcaption>3넴 전체 지도 · 하단 입구 기준 L1/L2(좌) · R1/R2(우) 폐기함 · 주황=코어 스폰(4곳) · 파랑=억압 드론(3곳) (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 강하 생존 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-3-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-3-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-3-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 전체 지도: 하단 entrance 기준 상단 보스 스폰 앞 L1/L2(좌) · R1/R2(우) 폐기함, 주황 코어 스폰 4곳, 파란 억압자 드론 3개, AUG 단말기 3대">
+                <img src="./images/map_3nem_descent.png" alt="3넴 강하 생존 전체 구조도 (L1/L2 · R1/R2 폐기함 및 드론)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>3넴 전체 지도 · 하단 입구 기준 L1/L2(좌) · R1/R2(우) 폐기함 · 주황=코어 스폰(4곳) · 파랑=억압 드론(3곳) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-3-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 고대비 벡터 지도 (Lasz 제작 · LEFT 1·2 / RIGHT 1·2 폐기함 · 노란 C 코어 스폰 4곳 · 파란 억압 드론)">
+                <img src="./images/alt_3nem_descent.png" alt="3넴 강하 생존 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>3넴 벡터 지도 (Lasz) · 상단 LEFT 1·2 / RIGHT 1·2 · 빨간 C=코어 스폰 · 파랑=억압 드론 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 원자핵을 운반해 빛나는 정답 폐기함에 반납하는 인게임 스크린샷">
@@ -608,10 +642,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 경기장 전체 지도 (하단 좌측 레이드 깃발 기준: 좌측 스폰 1·2 / 상단 파란방 3·4 / 우측 주황방 5·6 · 시계방향 1→6 · 노란 빛샘/보라 수호물 자리 · 억압 드론 · AUG 단말기)">
-            <img src="./images/map_4nem_taniks.png" alt="4넴 괴인 타닉스 전체 지도 (스폰 1·2, 파란방 3·4, 주황방 5·6 및 딜 위치)" class="zoomable-img" />
-          </button>
-          <figcaption>4넴 타닉스 전체 지도 · 좌=스폰(1·2) → 상=파란방(3·4) → 우=주황방(5·6) 시계 방향 · 노랑/보라=중앙 딜 자리 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 타닉스 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-4-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-4-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-4-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 경기장 전체 지도 (하단 좌측 레이드 깃발 기준: 좌측 스폰 1·2 / 상단 파란방 3·4 / 우측 주황방 5·6 · 시계방향 1→6 · 노란 빛샘/보라 수호물 자리 · 억압 드론 · AUG 단말기)">
+                <img src="./images/map_4nem_taniks.png" alt="4넴 괴인 타닉스 전체 지도 (스폰 1·2, 파란방 3·4, 주황방 5·6 및 딜 위치)" class="zoomable-img" />
+              </button>
+              <figcaption>4넴 타닉스 전체 지도 · 좌=스폰(1·2) → 상=파란방(3·4) → 우=주황방(5·6) 시계 방향 · 노랑/보라=중앙 딜 자리 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-4-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 고대비 벡터 지도 (Lasz 제작 · 하단 FLAG 1·2, 좌측 3·4, 상단 주황 5·6 · 파란 억압 드론 · AUG 단말기)">
+                <img src="./images/alt_4nem_taniks.png" alt="4넴 괴인 타닉스 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4넴 타닉스 벡터 지도 (Lasz) · 하단 스폰 1·2 → 좌측 3·4 → 상단 5·6 (시계 방향 배치 동일 · 클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1·2번 스폰(Spawn) 구역: 깃발 근처 개활지 및 폐기함·억압 드론 배치 (조작 증강 출현 구역)">

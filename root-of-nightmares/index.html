@@ -259,10 +259,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 한국어 전체 지도 (좌하단 1페이즈 → 우상단 4페이즈 · 시작/빛/끝 노드·사이온·박해자 범례)">
-            <img src="./images/kr_map_1nem.jpg" alt="1넴 대재앙 한국어 전체 지도 및 시작·빛·끝 노드·사이온·박해자 범례" class="zoomable-img" />
-          </button>
-          <figcaption>1넴 대재앙 한국어 전체 지도 · 좌하단 입구(1페이즈) → 우상단(4페이즈) 진행 · 파랑=시작 노드 / 흰원=빛 노드 / 노랑=끝 노드 / 주황=사이온 / 빨강=박해자 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="1넴 대재앙 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-1-v1" aria-selected="true" tabindex="0">한국어 지도</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-1-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-1-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 한국어 전체 지도 (좌하단 1페이즈 → 우상단 4페이즈 · 시작/빛/끝 노드·사이온·박해자 범례)">
+                <img src="./images/kr_map_1nem.jpg" alt="1넴 대재앙 한국어 전체 지도 및 시작·빛·끝 노드·사이온·박해자 범례" class="zoomable-img" />
+              </button>
+              <figcaption>1넴 대재앙 한국어 전체 지도 · 좌하단 입구(1페이즈) → 우상단(4페이즈) 진행 · 파랑=시작 노드 / 흰원=빛 노드 / 노랑=끝 노드 / 주황=사이온 / 빨강=박해자 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-1-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 영문 상세 지도 (Phase I~IV 노드 위치, 사이온 스폰 원, 박해자 스폰 다이아 · u/pryanie)">
+                <img src="./images/map_1nem_cataclysm.jpg" alt="1넴 대재앙 영문 상세 지도 (Phase 1~4, 사이온·박해자 위치 · u/pryanie)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1넴 대재앙 영문 상세 지도 (u/pryanie) · 좌측 입구(SPAWN) → Phase I~IV 진행 · 청록=빛 노드 / 빨간 원=사이온 / 빨간 마름모=박해자 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 노드 연결 GIF: 빛의 들판 버프 획득 후 빛줄기가 가리키는 다음 빈 구체 사격">
@@ -347,10 +364,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 1~3층 한국어 전체 지도 (1→6번 노드 · 1층▶2층 · 2층▶3층 점프대 · 빛/어둠 구역)">
-            <img src="./images/kr_map_2nem.png" alt="2넴 분열 1층~3층 한국어 전체 지도 및 노드 1~6·점프대 범례" class="zoomable-img" />
-          </button>
-          <figcaption>2넴 분열 한국어 1~3층 전체 지도 · 1·3층(좌 어둠/우 빛) · 2층(좌 빛/우 어둠 반전) · 파랑 화살표=층간 이동 점프대 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="2넴 분열 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-2-v1" aria-selected="true" tabindex="0">한국어 1~3층</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-2-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-2-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 1~3층 한국어 전체 지도 (1→6번 노드 · 1층▶2층 · 2층▶3층 점프대 · 빛/어둠 구역)">
+                <img src="./images/kr_map_2nem.png" alt="2넴 분열 1층~3층 한국어 전체 지도 및 노드 1~6·점프대 범례" class="zoomable-img" />
+              </button>
+              <figcaption>2넴 분열 한국어 1~3층 전체 지도 · 1·3층(좌 어둠/우 빛) · 2층(좌 빛/우 어둠 반전) · 파랑 화살표=층간 이동 점프대 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-2-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 영문 상세 지도 (시작 모체=▲, 연결 노드 1~5 표기, 빨강=점프대 · u/pryanie)">
+                <img src="./images/map_2nem_scission.jpg" alt="2넴 분열 영문 상세 지도 (1~3층 노드 및 점프대 · u/pryanie)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>2넴 분열 영문 상세 지도 (u/pryanie) · 시작 모체(▲) + 1~5번 표기 (한국어 지도의 1→6과 동일 경로) · 빨강=점프대 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 1층 빛 기준 지그재그 연결 순서 (1 시작 노드 → 2 → 3 → 4 → 5 → 6 끝 노드)">
@@ -464,10 +498,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 한국어 전체 구조도 (L 빛 구역 · R 어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R 보스딜 위치)">
-            <img src="./images/kr_map_3nem.jpg" alt="3넴 대우주 한국어 전체 구조도 및 상단 123 하단 456 행성 번호·L MID R 딜 발판" class="zoomable-img" />
-          </button>
-          <figcaption>3넴 대우주 한국어 전체 구조도 · 좌(L)=빛 구역 · 우(R)=어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R=보스딜 위치 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 대우주 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-3-v1" aria-selected="true" tabindex="0">한국어 (상단 123)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-3-v2" aria-selected="false" tabindex="-1">영문 상세 (하단 123)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-3-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 한국어 전체 구조도 (L 빛 구역 · R 어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R 보스딜 위치)">
+                <img src="./images/kr_map_3nem.jpg" alt="3넴 대우주 한국어 전체 구조도 및 상단 123 하단 456 행성 번호·L MID R 딜 발판" class="zoomable-img" />
+              </button>
+              <figcaption>3넴 대우주 한국어 전체 구조도 · 좌(L)=빛 구역 · 우(R)=어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R=보스딜 위치 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-3-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 영문 상세 지도 (u/pryanie · 주의: 영문 지도는 아래 1·2·3 / 위 4·5·6 표기)">
+                <img src="./images/map_3nem_macrocosm.jpg" alt="3넴 대우주 영문 상세 지도 (아래 123 위 456 행성 번호 · u/pryanie)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>3넴 대우주 영문 상세 지도 (u/pryanie) · 좌=빛 / 우=어둠 · ※ 영문 지도는 아래 1·2·3 / 위 4·5·6 표기이므로 한국 공팟과 상하 번호가 반대입니다 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="한국 공팟 표준 3넴 1차 행성 정렬 GIF (L/R 각각 상단 123 · 하단 456 기준 빛/어둠 맞교환)">
@@ -554,10 +605,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 전체 지도 (좌 LIGHT SIDE START→1→2/3→4/5→END, 우 DARK SIDE START→1→2/3→4/5→END, 거상 스폰 빨간 원, 좌측 단차 hatred cheese spot · u/pryanie)">
-            <img src="./images/map_4nem_nezarec.jpg" alt="4넴 네자렉 전체 경기장 지도 및 빛·어둠 노드 경로·거상 위치·좌측 안전 단차" class="zoomable-img" />
-          </button>
-          <figcaption>4넴 네자렉 전체 지도 · 좌=빛(START→1→2/3→4/5→END) · 우=어둠(START→1→2/3→4/5→END) · 빨간 원=거상 스폰 · 좌측 hatred cheese spot=안전 단차 딜 포인트 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 네자렉 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-4-v1" aria-selected="true" tabindex="0">상세 지도 (u/pryanie)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-4-v2" aria-selected="false" tabindex="-1">미니멀 지도</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-4-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 전체 지도 (좌 LIGHT SIDE START→1→2/3→4/5→END, 우 DARK SIDE START→1→2/3→4/5→END, 거상 스폰 빨간 원, 좌측 단차 hatred cheese spot · u/pryanie)">
+                <img src="./images/map_4nem_nezarec.jpg" alt="4넴 네자렉 전체 경기장 지도 및 빛·어둠 노드 경로·거상 위치·좌측 안전 단차" class="zoomable-img" />
+              </button>
+              <figcaption>4넴 네자렉 전체 지도 · 좌=빛(START→1→2/3→4/5→END) · 우=어둠(START→1→2/3→4/5→END) · 빨간 원=거상 스폰 · 좌측 hatred cheese spot=안전 단차 딜 포인트 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-4-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 미니멀 노드·거상 배치도 (Steam 한국어 가이드 수록 깔끔형 맵)">
+                <img src="./images/kr_map_4nem.png" alt="4넴 네자렉 미니멀 노드·거상·보스 위치 지도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4넴 네자렉 미니멀 지도 · 좌=LIGHT NODE / 우=DARK NODE · 빨간 마름모=거상 · 상단 중앙=네자렉 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 전멸기 예고: 양 어깨 파괴 후 흰색/푸른빛(빛) 또는 노랑/주황(어둠) 오라 색 확인">
@@ -794,10 +862,27 @@
               <figcaption>악몽의 뿌리 전설 무기 6종 · '재구성 / 탄약 되감기 / 초인과적 친화' (클릭 시 확대)</figcaption>
             </figure>
             <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 악몽의 뿌리 네임드별 드랍 테이블 인포그래픽 (무기·방어구·경이 업적)">
-                <img src="./images/loot_table.jpg" alt="악몽의 뿌리 드랍 테이블 인포그래픽" class="zoomable-img" />
-              </button>
-              <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (무기·방어구·경이 업적) (클릭 시 전체 화면 확대)</figcaption>
+              <div class="img-switcher" data-img-switcher>
+                <div class="img-switcher-bar">
+                  <span class="img-switcher-label">드랍표 버전</span>
+                  <div class="img-switcher-tabs" role="tablist" aria-label="드랍 테이블 이미지 버전 전환">
+                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-loot-v1" aria-selected="true" tabindex="0">전체 (무기+방어구)</button>
+                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-loot-v2" aria-selected="false" tabindex="-1">한국어 무기표</button>
+                  </div>
+                </div>
+                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-loot-v1">
+                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 악몽의 뿌리 네임드별 드랍 테이블 인포그래픽 (무기·방어구·경이 업적)">
+                    <img src="./images/loot_table.jpg" alt="악몽의 뿌리 드랍 테이블 인포그래픽" class="zoomable-img" />
+                  </button>
+                  <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (무기·방어구·경이 업적) (클릭 시 전체 화면 확대)</figcaption>
+                </div>
+                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-loot-v2" hidden>
+                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 한국어 네임드별 무기 드랍표 (좌→우 1·2·3·4넴)">
+                    <img src="./images/kr_loot_table.png" alt="악몽의 뿌리 1~4넴 한국어 무기 드랍 테이블" class="zoomable-img" loading="lazy" />
+                  </button>
+                  <figcaption>한국어 무기 드랍표 (좌→우 1·2·3·4넴 무기명·탄종·속성 표시) (클릭 시 확대)</figcaption>
+                </div>
+              </div>
             </figure>
           </div>
         </figure>
@@ -924,7 +1009,7 @@
         </div>
         <ul class="source-list">
           <li><strong>Steam 커뮤니티 가이드 (악몽의 뿌리 한국어 공략 · 1~3넴 한국어 지도 · 2넴 연결 도식 · 기믹 GIF):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2943105037" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2943105037</a></li>
-          <li><strong>Steam 커뮤니티 가이드 (u/pryanie · 4넴 네자렉 고해상도 상세 지도):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2948902806" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2948902806</a></li>
+          <li><strong>Steam 커뮤니티 가이드 (u/pryanie · 1~4넴 고해상도 영문 상세 지도):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2948902806" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2948902806</a></li>
           <li><strong>나무위키 (악몽의 뿌리 한국어 기믹 · 용사 구분 · 도전/업적 검증):</strong> <a href="https://namu.wiki/w/%EC%95%85%EB%AA%BD%EC%9D%98%20%EB%BF%8C%EB%A6%AC" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/%EC%95%85%EB%AA%BD%EC%9D%98%20%EB%BF%8C%EB%A6%AC</a></li>
           <li><strong>Blueberries.gg (악몽의 뿌리 드랍 테이블 인포그래픽 · 강화 제작 · 세트 보너스):</strong> <a href="https://www.blueberries.gg/weapons/root-of-nightmares-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/root-of-nightmares-loot-table/</a></li>
           <li><strong>Game Rant (숨겨진 상자 2곳 위치 길찾기 검증):</strong> <a href="https://gamerant.com/destiny-2-root-of-nightmares-all-hidden-chest-locations/" target="_blank" rel="noopener noreferrer">https://gamerant.com/destiny-2-root-of-nightmares-all-hidden-chest-locations/</a></li>

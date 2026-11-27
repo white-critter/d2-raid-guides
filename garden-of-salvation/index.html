@@ -404,10 +404,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 야구장 한국어 배치도 (1 덤불숲 · 2 잡목림 · 3 산울타리 · 4 골방 · 5~6 지원팀)">
-            <img src="./images/kr_2nem_map.gif" alt="2넴 야구장 1~4 방어팀 및 5~6 지원팀 동선 한국어 도식 GIF" class="zoomable-img" loading="lazy" />
-          </button>
-          <figcaption>2넴 야구장 한국어 배치도: 1(덤불숲/6시) · 2(잡목림/9시) · 3(산울타리/12시) · 4(골방/3시) + 5~6 지원팀 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="2넴 야구장 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-gos-2-v1" aria-selected="true" tabindex="0">한국어 동선 GIF</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-gos-2-v2" aria-selected="false" tabindex="-1">영문 구조도</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-gos-2-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 야구장 한국어 배치도 (1 덤불숲 · 2 잡목림 · 3 산울타리 · 4 골방 · 5~6 지원팀)">
+                <img src="./images/kr_2nem_map.gif" alt="2넴 야구장 1~4 방어팀 및 5~6 지원팀 동선 한국어 도식 GIF" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>2넴 야구장 한국어 배치도: 1(덤불숲/6시) · 2(잡목림/9시) · 3(산울타리/12시) · 4(골방/3시) + 5~6 지원팀 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-gos-2-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 야구장 영문 구조도 (1 Underbrush · 2 Thicket · 3 Hedges · 4 Alcove · 5 Pavilion · 포털 위치)">
+                <img src="./images/alt_2nem_map.webp" alt="2넴 야구장 영문 구조도 (Underbrush, Thicket, Hedges, Alcove, Pavilion)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>2넴 영문 구조도: 1 Underbrush · 2 Thicket · 3 Hedges · 4 Alcove · 5 Pavilion (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="깨달음 버프가 있어야만 부술 수 있는 흰색 보호막 벡스">
@@ -487,10 +504,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 축성된 정신 한국어 맵 (1~4 모서리 중계기 · 초록 미노타우로스 · 빨강 보스 이동 위치)">
-            <img src="./images/kr_3nem_map.png" alt="3넴 축성된 정신 한국어 맵 구조도" class="zoomable-img" loading="lazy" />
-          </button>
-          <figcaption>3넴 한국어 맵: 1~4번 중계기 · 초록 네모(미노타우로스 스폰) · 빨강 원(보스 이동 장소) (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 축성된 정신 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-gos-3-v1" aria-selected="true" tabindex="0">한국어 지도</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-gos-3-v2" aria-selected="false" tabindex="-1">영문 구조도</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-gos-3-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 축성된 정신 한국어 맵 (1~4 모서리 중계기 · 초록 미노타우로스 · 빨강 보스 이동 위치)">
+                <img src="./images/kr_3nem_map.png" alt="3넴 축성된 정신 한국어 맵 구조도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>3넴 한국어 맵: 1~4번 중계기 · 초록 네모(미노타우로스 스폰) · 빨강 원(보스 이동 장소) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-gos-3-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 축성된 정신 영문 구조도 (1 Underbrush · 2 Thicket · 3 Hedges · 4 Alcove · 5 Pavilion · 미노타우로스·토사물 위치)">
+                <img src="./images/alt_3nem_map.webp" alt="3넴 축성된 정신 영문 구조도 (Minotaur spawn 및 Voltaic Overflow 위치)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>3넴 영문 구조도: 보라 별=미노타우로스 스폰 · 초록 육각형=볼타 과부하(토사물) 위치 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 축성된 정신 내부 눈(노랑) vs 외부 눈(빨강) 구분 도식">

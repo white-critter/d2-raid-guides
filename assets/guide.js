@@ -12,6 +12,7 @@
   const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
 
   document.addEventListener("DOMContentLoaded", () => {
+    initImageSwitchers();
     initLightbox();
     initTabs();
     initChecklist();
@@ -19,40 +20,184 @@
   });
 
   /**
+   * 0. 공략 이미지 2버전 스위처 ([data-img-switcher])
+   * modern-web-guidance: tabs 준수 (selection follows focus + 화살표/Home/End)
+   */
+  function initImageSwitchers() {
+    document.querySelectorAll("[data-img-switcher]").forEach((switcher) => {
+      const tabs = Array.from(switcher.querySelectorAll('.img-switcher-tabs > [role="tab"]'));
+      const panels = Array.from(switcher.querySelectorAll(':scope > [role="tabpanel"]'));
+      if (tabs.length === 0 || panels.length === 0) return;
+
+      function selectVersion(targetIndex, moveFocus) {
+        if (targetIndex < 0 || targetIndex >= tabs.length) return;
+        tabs.forEach((tab, index) => {
+          const isSelected = index === targetIndex;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+
+          const panel = panels[index];
+          if (!panel) return;
+          panel.hidden = !isSelected;
+        });
+
+        switcher.dataset.activeIndex = String(targetIndex);
+        if (moveFocus) {
+          tabs[targetIndex].focus();
+        }
+        tabs[targetIndex].scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+
+      const initialIndex = Math.max(
+        0,
+        tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true")
+      );
+      switcher.dataset.activeIndex = String(initialIndex);
+      switcher._selectVersion = selectVersion;
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => {
+          selectVersion(index, false);
+        });
+
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex = null;
+          if (event.key === "ArrowRight") {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = tabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            event.preventDefault();
+            selectVersion(nextIndex, true);
+          }
+        });
+      });
+    });
+  }
+
+  /**
    * 1. 이미지 및 인라인 SVG 전술 도식 라이트박스
    * modern-web-guidance: light-dismiss-a-dialog 준수
    */
   function initLightbox() {
     const dialog = document.getElementById("lightbox");
+    const header = dialog ? dialog.querySelector(".lightbox-header") : null;
     const stage = document.getElementById("lightbox-stage");
     const captionEl = document.getElementById("lightbox-caption");
     const closeBtn = document.getElementById("lightbox-close");
 
     if (!dialog || !stage || !captionEl) return;
 
-    document.querySelectorAll(".zoom-trigger").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const zoomType = trigger.getAttribute("data-zoom-type");
-        const caption = trigger.getAttribute("data-caption") || "확대 보기";
-        captionEl.textContent = caption;
-        stage.innerHTML = "";
+    function clearLightboxSwitcher() {
+      if (!header) return;
+      const existing = header.querySelector(".lightbox-switcher");
+      if (existing) existing.remove();
+    }
 
-        if (zoomType === "img") {
-          const sourceImg = trigger.querySelector("img");
-          if (!sourceImg) return;
-          const fullImg = document.createElement("img");
-          fullImg.src = sourceImg.src;
-          fullImg.alt = sourceImg.alt || caption;
-          stage.appendChild(fullImg);
-        } else if (zoomType === "svg") {
-          const sourceSvg = trigger.querySelector("svg");
-          if (!sourceSvg) return;
-          const clonedSvg = sourceSvg.cloneNode(true);
-          clonedSvg.removeAttribute("class");
-          clonedSvg.setAttribute("aria-label", caption);
-          stage.appendChild(clonedSvg);
+    function renderTriggerToStage(trigger) {
+      const zoomType = trigger.getAttribute("data-zoom-type");
+      const caption = trigger.getAttribute("data-caption") || "확대 보기";
+      captionEl.textContent = caption;
+      stage.innerHTML = "";
+
+      if (zoomType === "img") {
+        const sourceImg = trigger.querySelector("img");
+        if (!sourceImg) return;
+        const fullImg = document.createElement("img");
+        fullImg.src = sourceImg.src;
+        fullImg.alt = sourceImg.alt || caption;
+        stage.appendChild(fullImg);
+      } else if (zoomType === "svg") {
+        const sourceSvg = trigger.querySelector("svg");
+        if (!sourceSvg) return;
+        const clonedSvg = sourceSvg.cloneNode(true);
+        clonedSvg.removeAttribute("class");
+        clonedSvg.setAttribute("aria-label", caption);
+        stage.appendChild(clonedSvg);
+      }
+    }
+
+    function mountLightboxSwitcher(switcher) {
+      clearLightboxSwitcher();
+      if (!header || !switcher) return;
+
+      const sourceTabs = Array.from(switcher.querySelectorAll('.img-switcher-tabs > [role="tab"]'));
+      const sourcePanels = Array.from(switcher.querySelectorAll(':scope > [role="tabpanel"]'));
+      if (sourceTabs.length < 2 || sourcePanels.length < 2) return;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "img-switcher-tabs lightbox-switcher";
+      wrapper.setAttribute("role", "tablist");
+      wrapper.setAttribute("aria-label", "확대 이미지 버전 전환");
+
+      let activeIdx = Number(switcher.dataset.activeIndex || "0");
+      if (Number.isNaN(activeIdx) || activeIdx < 0 || activeIdx >= sourceTabs.length) {
+        activeIdx = 0;
+      }
+
+      const lbButtons = sourceTabs.map((srcTab, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "img-switcher-tab";
+        btn.setAttribute("role", "tab");
+        btn.textContent = srcTab.textContent.trim();
+        btn.setAttribute("aria-selected", index === activeIdx ? "true" : "false");
+        btn.setAttribute("tabindex", index === activeIdx ? "0" : "-1");
+
+        function activate(moveFocus) {
+          lbButtons.forEach((b, i) => {
+            const sel = i === index;
+            b.setAttribute("aria-selected", sel ? "true" : "false");
+            b.setAttribute("tabindex", sel ? "0" : "-1");
+          });
+          if (typeof switcher._selectVersion === "function") {
+            switcher._selectVersion(index, false);
+          }
+          const panel = sourcePanels[index];
+          const panelTrigger = panel ? panel.querySelector(".zoom-trigger") : null;
+          if (panelTrigger) {
+            renderTriggerToStage(panelTrigger);
+          }
+          if (moveFocus) {
+            btn.focus();
+          }
         }
 
+        btn.addEventListener("click", () => activate(false));
+        btn.addEventListener("keydown", (event) => {
+          let nextIndex = null;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % lbButtons.length;
+          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + lbButtons.length) % lbButtons.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = lbButtons.length - 1;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            lbButtons[nextIndex].click();
+            lbButtons[nextIndex].focus();
+          }
+        });
+
+        wrapper.appendChild(btn);
+        return btn;
+      });
+
+      if (closeBtn && closeBtn.parentElement === header) {
+        header.insertBefore(wrapper, closeBtn);
+      } else {
+        header.appendChild(wrapper);
+      }
+    }
+
+    document.querySelectorAll(".zoom-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        renderTriggerToStage(trigger);
+        mountLightboxSwitcher(trigger.closest("[data-img-switcher]"));
         dialog.showModal();
       });
     });
@@ -65,6 +210,7 @@
 
     dialog.addEventListener("close", () => {
       stage.innerHTML = "";
+      clearLightboxSwitcher();
     });
 
     // closedby="any" 미지원 브라우저(예: Safari)용 백드롭 클릭 폴백
