@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>구원의 정원 (Garden of Salvation) 실시간 공팟 공략 가이드 — Destiny 2</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- 좁은 화면(듀얼 모니터 절반 900~1000px 및 모바일) 상단 고정 네비게이션 -->
+  <header class="mobile-nav" aria-label="빠른 네임드 이동">
+    <div class="mobile-nav-top">
+      <div class="brand-badge">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <span class="brand-tag">D2 RAID GUIDE</span>
+        <strong>구원의 정원 (GoS)</strong>
+      </div>
+      <div class="mobile-controls">
+        <span class="mini-progress-pill" id="mobile-progress-text">진행도 0/18</span>
+        <label for="section-jump" class="sr-only">섹션 빠른 선택</label>
+        <select id="section-jump" class="section-select">
+          <option value="#sec-prep">1. 사전 준비 &amp; 메타</option>
+          <option value="#sec-terms">2. 용어 &amp; 콜아웃 표</option>
+          <option value="#sec-1">3. 1넴: 축성된 정신 회피</option>
+          <option value="#sec-2">4. 2넴: 축성된 정신 소환 (야구장)</option>
+          <option value="#sec-3">5. 3넴: 축성된 정신 처치</option>
+          <option value="#sec-4">6. 4넴: 신성화된 정신 (막넴)</option>
+          <option value="#sec-chests">7. 숨겨진 상자 &amp; 빨간 테두리</option>
+          <option value="#sec-challenges">8. 주간 챌린지 (4종)</option>
+          <option value="#sec-loot">9. 신성 퀘스트 &amp; 드랍표</option>
+          <option value="#sec-checklist">10. 진행도 체크리스트</option>
+          <option value="#sec-sources">11. 참고 출처</option>
+        </select>
+      </div>
+    </div>
+    <nav class="mobile-scroll-tabs" aria-label="가로 목차">
+      <a href="#sec-prep">메타/세팅</a>
+      <a href="#sec-terms">콜아웃</a>
+      <a href="#sec-1">1넴 회피</a>
+      <a href="#sec-2">2넴 야구장</a>
+      <a href="#sec-3">3넴 축성</a>
+      <a href="#sec-4">4넴 신성화</a>
+      <a href="#sec-chests">상자/빨테</a>
+      <a href="#sec-challenges">챌린지</a>
+      <a href="#sec-loot">신성/드랍</a>
+      <a href="#sec-checklist">체크리스트</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <!-- 좌측 고정 사이드바 (1100px 이상) -->
+    <aside class="sidebar" aria-label="구원의 정원 목차">
+      <div class="sidebar-header">
+        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
+        <span class="brand-tag">DESTINY 2 최신 패치 기준</span>
+        <h1 class="sidebar-title">구원의 정원</h1>
+        <p class="sidebar-subtitle">Garden of Salvation · 한국 공팟 실시간 시트</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-group-label">기본 세팅 &amp; 브리핑</p>
+        <a href="#sec-prep" class="nav-link">1. 사전 준비 &amp; 메타</a>
+        <a href="#sec-terms" class="nav-link">2. 용어 &amp; 콜아웃 표</a>
+
+        <p class="nav-group-label">네임드 공략</p>
+        <a href="#sec-1" class="nav-link">1넴 · 축성된 정신 회피 (토사물)</a>
+        <a href="#sec-2" class="nav-link">2넴 · 축성된 정신 소환 (야구장)</a>
+        <a href="#sec-3" class="nav-link">3넴 · 축성된 정신 (눈/티끌)</a>
+        <a href="#sec-4" class="nav-link">4넴 · 신성화된 정신 (막넴)</a>
+
+        <p class="nav-group-label">보상 &amp; 심화 기믹</p>
+        <a href="#sec-chests" class="nav-link">숨겨진 상자 &amp; 빨간 테두리</a>
+        <a href="#sec-challenges" class="nav-link">주간 챌린지 4종</a>
+        <a href="#sec-loot" class="nav-link">신성(Divinity) &amp; 드랍 테이블</a>
+        <a href="#sec-checklist" class="nav-link">진행도 체크리스트</a>
+        <a href="#sec-sources" class="nav-link">참고 가이드 &amp; 출처</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-header">
+          <span>레이드 진행도</span>
+          <strong id="sidebar-progress-text">0 / 18</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="sidebar-progress-bar-wrap">
+          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+        </div>
+        <a href="#sec-checklist" class="btn-outline btn-sm">체크리스트로 이동</a>
+      </div>
+    </aside>
+
+    <!-- 우측 메인 공략 본문 -->
+    <main id="main-content" class="main-content">
+      <!-- 히어로 배너 -->
+      <section class="hero-card">
+        <div class="hero-media">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 정원 (Garden of Salvation) 최종 보스 신성화된 정신">
+            <img src="./images/hero_gos.jpg" alt="데스티니 가디언즈 구원의 정원 레이드 신성화된 정신" class="zoomable-img" />
+          </button>
+          <span class="zoom-hint">클릭하여 확대</span>
+        </div>
+        <div class="hero-body">
+          <div class="badge-row">
+            <span class="badge badge-gold">D2 최신 기준 (에피소드: 망령 무기 리프레시)</span>
+            <span class="badge badge-cyan">등장 용사: 과부하 (1넴) · 보호막 (2넴)</span>
+          </div>
+          <h2>구원의 정원 (Garden of Salvation) 듀얼 모니터 실시간 공략</h2>
+          <p class="hero-desc">
+            달에서 진입하는 검은 정원 속 <strong>테더(광선 연결)</strong>와 <strong>티끌(Motes)</strong> 기믹 중심의 6인 레이드입니다.
+            <strong>에피소드: 망령</strong> 무기 리프레시로 전설 무기 7종 전체가 <strong>심층 시야(빨간 테두리) 제작</strong>과 신규 기원 속성 <strong>광저해(Photoinhibition)</strong>를 지원하며, <em>고대의 복음</em> 핸드 캐논은 공허 속성으로 변경되었습니다.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">전투 인카운터</span>
+              <strong>총 4개 네임드 (1~4넴)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">숨겨진 상자</span>
+              <strong>총 2개 (점프 구간)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">확정 빨간 테두리</span>
+              <strong>호손 주간 퀘스트 (심층 시야 신호)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">레이드 경이</span>
+              <strong>신성 (단일 런 7퍼즐 확정)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. 사전 준비 & 메타 로드아웃 -->
+      <section id="sec-prep" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2>사전 준비 &amp; 현재 메타 로드아웃</h2>
+            <p class="section-lead">1·2넴 용사 대응(과부하/보호막)과 3·4넴 중거리 정밀 보스 딜(선융·저격·마이크로코스모스)을 분리해 준비하면 쾌적합니다.</p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="sub-card">
+            <h3>보스 딜 추천 무기 (3·4넴 최신 메타)</h3>
+            <ul class="bullet-list">
+              <li><strong>여왕파괴자 (Queenbreaker) / 선형 융합 소총:</strong> 3넴 <em>축성된 정신</em>과 4넴 <em>신성화된 정신</em> 모두 약점이 크고 공중으로 떠서 정밀 사격이 핵심입니다. 3점사 여왕파괴자나 정밀 선융이 원턴킬에 가장 안정적입니다.</li>
+              <li><strong>벌레의 속삭임 / 마이크로코스모스 / 천체 황금총:</strong> 4넴 신성화된 정신은 1테더 기준 딜 타임이 약 10~12초로 짧아, 탄 소모가 빠른 <strong>벌레의 속삭임·마이크로코스모스·여왕파괴자·저격(이자나기+로켓 스왑)</strong>이 강세입니다.</li>
+              <li><strong>제노파지 (Xenophage):</strong> 3넴 <em>눈(3개)</em> 1방 컷, 2·4넴 <em>천사(Angelic) 히드라</em> 및 멀리 있는 <em>사이클롭스</em> 즉각 컷에 다재다능합니다.</li>
+              <li><strong>신성 (Divinity) 1명 + 트랙터 대포 (선택):</strong> 이미 신성을 보유한 수호자 1명이 3·4넴 보스 딜 때 지지면 약점 크기가 커져 공팟 원턴킬 성공률이 급상승합니다.</li>
+            </ul>
+          </article>
+
+          <article class="sub-card">
+            <h3>잡몹 정리 &amp; 용사 대응 (1·2넴 필수)</h3>
+            <ul class="bullet-list">
+              <li><strong>1넴 과부하 용사 대응:</strong> 1넴 진행 중 <strong>과부하 미노타우로스</strong>가 다수 등장합니다. 유물 특성 또는 과부하 무기·스킬(충격/억제/냉기 감속)을 꼭 챙기세요.</li>
+              <li><strong>2넴 보호막 용사 대응:</strong> 2넴(야구장)에서 외곽 중계기 근처에 <strong>보호막 홉고블린</strong>이 스폰됩니다. <strong>대보호막(Anti-Barrier)</strong> 무기나 광휘 버프를 챙기세요. (3·4넴에는 용사가 나오지 않습니다)</li>
+              <li><strong>원거리 스나이퍼/정찰·추진 소총:</strong> 4넴 포털 내부 벡스와 외곽 <em>사이클롭스</em>를 빠르게 자를 수 있는 중·장거리 무기를 권장합니다.</li>
+              <li><strong>잡몹 컷:</strong> 태양탄, 삼위일체 악귀, 중력자 창, 로켓 보조무기(부채감 등)가 2넴과 4넴 대량 벡스 처리에 뛰어납니다.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="class-setup-caption">
+          <table class="data-table">
+            <caption id="class-setup-caption">직업별 공팟 표준 세팅 및 핵심 경이 방어구</caption>
+            <thead>
+              <tr>
+                <th>직업</th>
+                <th>추천 하위직업 &amp; 궁극기</th>
+                <th>핵심 경이 방어구</th>
+                <th>공팟 핵심 역할</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>워록</th>
+                <td data-label="하위직업">태양 <strong>광휘의 샘</strong> (1~4넴 전 구간 필수급)</td>
+                <td data-label="경이 방어구">피닉스 프로토콜(2넴 거점 수비), 사자성가 / 진리(보스 딜), 횡단보도(1넴/4넴 이속)</td>
+                <td data-label="핵심 역할">3넴 중앙·4넴 중계기 옆 <strong>빛샘 설치</strong>, 2넴 거점 방어 및 1테더 딜 지원</td>
+              </tr>
+              <tr>
+                <th>타이탄</th>
+                <td data-label="하위직업">전기 <strong>천둥충돌</strong> / 프리즘 <strong>황혼 무기고</strong></td>
+                <td data-label="경이 방어구">떨어지는 유성의 흉갑, 위험한 추진력, 신스셉스(잡몹·천사 컷)</td>
+                <td data-label="핵심 역할">4넴 딜 막바지 <strong>천둥충돌</strong> 폭딜, 1·2넴 용사 차단 및 2넴 셔틀 기동 지원</td>
+              </tr>
+              <tr>
+                <th>헌터</th>
+                <td data-label="하위직업">태양 <strong>황금총(명사수)</strong> / 공허 <strong>닻·소멸</strong></td>
+                <td data-label="경이 방어구">천체 나이트호크(3·4넴 극딜), 오르페우스 리그, 스타이터의 비늘</td>
+                <td data-label="핵심 역할">3·4넴 <strong>천체 황금총</strong> 정밀 폭딜, 4넴 포털 내부 빠른 티끌 수거 및 닻 지원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. 한국 공팟 국룰 용어 & 콜아웃 표 -->
+      <section id="sec-terms" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2>한국 공팟 국룰 용어 &amp; 콜아웃 정리표</h2>
+            <p class="section-lead">구원의 정원은 <strong>테더(줄)</strong> 판정과 한국 공팟 특유의 약칭(토사물, 야구장, 눈)을 먼저 맞추면 사고가 확 줄어듭니다.</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+          <table class="data-table">
+            <caption id="terms-caption">인게임 공식 명칭 vs 한국 공팟 국룰 콜아웃</caption>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>인게임 공식 명칭 (영문)</th>
+                <th>한국 공팟 국룰 콜아웃</th>
+                <th>설명 및 주의사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>광선 연결</th>
+                <td data-label="인게임 명칭">테더 (Tether Box)</td>
+                <td data-label="국룰 콜아웃"><strong>테더 / 줄 잇기 / 선 연결</strong></td>
+                <td data-label="설명">네모 큐브를 쏘면 가까운 수호자에게 광선이 연결됨. <strong>줄이 파란색(흰색)이면 연결 성공, 빨간색이면 거리 초과.</strong></td>
+              </tr>
+              <tr>
+                <th>특수 버프</th>
+                <td data-label="인게임 명칭">깨달음 (Enlightened)</td>
+                <td data-label="국룰 콜아웃"><strong>깨달음 / 버프</strong> (30초 지속)</td>
+                <td data-label="설명">2넴 중계기 테더, 3·4넴 티끌 입금 시 획득. <strong>흰색 반투명 보호막을 두른 벡스</strong>는 이 버프가 있어야만 부술 수 있음.</td>
+              </tr>
+              <tr>
+                <th>특수 디버프</th>
+                <td data-label="인게임 명칭">볼타 과부하 (Voltaic Overflow)</td>
+                <td data-label="국룰 콜아웃"><strong>토사물 / 구슬 / 독</strong> (2분30초)</td>
+                <td data-label="설명">1·3넴에서 축성된 정신이 뱉는 하얀 구슬. <strong>먹은 사람은 재습득 불가(중복 섭취 시 즉사)</strong>이므로 1·2·3번 로테이션으로 주움.</td>
+              </tr>
+              <tr>
+                <th>특수 적</th>
+                <td data-label="인게임 명칭">천사 (Angelic)</td>
+                <td data-label="국룰 콜아웃"><strong>천사 히드라 / 엔젤릭</strong></td>
+                <td data-label="설명">2·4넴에서 등장하는 거대한 벡스 히드라. 살아있는 동안 <strong>해당 구역 중계기(큐브)가 잠겨 테더가 안 되므로</strong> 최우선 처치!</td>
+              </tr>
+              <tr>
+                <th>2넴 자리</th>
+                <td data-label="인게임 명칭">덤불숲(1) · 잡목림(2) · 산울타리(3) · 골방(4) · 정자(5)</td>
+                <td data-label="국룰 콜아웃"><strong>야구장 (1·2·3·4루) 또는 6·9·12·3시</strong></td>
+                <td data-label="설명">마름모 꼴 맵의 네 모서리(1~4번)에 각 1명씩 서고, <strong>셔틀 2명</strong>이 시계/반시계로 돌며 깨달음을 갱신해 줌.</td>
+              </tr>
+              <tr>
+                <th>3넴 콜아웃</th>
+                <td data-label="인게임 명칭">내부 눈 / 외부 눈 (Inner / Outer)</td>
+                <td data-label="국룰 콜아웃"><strong>내부(안) / 외부(밖)</strong> + <strong>10/10/10(또는 5·10) 티끌</strong></td>
+                <td data-label="설명">축성된 정신이 세 개의 빨간 눈을 열면 눈조 3명이 <em>내부</em> 또는 <em>외부</em> 3개를 한 번에 부숴야 함.</td>
+              </tr>
+              <tr>
+                <th>4넴 포털</th>
+                <td data-label="인게임 명칭">빛(파랑·좌) / 어둠(주황·우) 중계기</td>
+                <td data-label="국룰 콜아웃"><strong>좌(파랑·무릎) · 우(주황·어깨) 포털</strong></td>
+                <td data-label="설명">보스의 <strong>무릎(다리)</strong>을 쏘면 <strong>좌측 파랑(빛) 포털</strong>, <strong>어깨</strong>를 쏘면 <strong>우측 주황(어둠) 포털</strong>이 열림.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="diagram-figure" style="margin-top: 18px;">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="테더 큐브 (사격 시 가까운 수호자에게 광선 연결)">
+                <img src="./images/kr_tether.webp" alt="구원의 정원 테더 큐브 인게임 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>테더 큐브 · 쏴서 광선(줄) 연결 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중계기 (티끌 입금 및 테더 연결 대상)">
+                <img src="./images/kr_relay.webp" alt="구원의 정원 중계기 인게임 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>중계기 · 티끌 입금 및 깨달음 획득 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="티끌 (처치한 벡스가 떨어뜨리는 빛/어둠 티끌)">
+                <img src="./images/kr_motes.webp" alt="구원의 정원 티끌 인게임 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>티끌 · 5/10개씩 모아 중계기에 입금 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="볼타 과부하 (축성된 정신이 뱉는 하얀 구슬)">
+                <img src="./images/kr_voltaic.webp" alt="구원의 정원 볼타 과부하 구슬 인게임 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>볼타 과부하(토사물) · 1·2·3번 순번 교대 회수 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 3. 1넴: 축성된 정신 회피 -->
+      <section id="sec-1" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">1넴</span>
+          <div>
+            <h2>축성된 정신 회피 (Evade the Consecrated Mind · 토사물 구간)</h2>
+            <p class="section-lead">4개의 구역을 통과하며 <strong>과부하 미노타우로스</strong>를 자르고, 보스가 뱉는 <strong>볼타 과부하(토사물)</strong>를 교대로 회수해 탈출하는 구간입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>2조 분할 (토사물조 3명 vs 문열기조 3명):</strong> 1번 방에서 보스가 구슬(볼타 과부하)을 뱉으면 <strong>1번 담당자</strong>가 줍고, 선발 3명이 큐브 테더로 다음 방 문을 열어 이동합니다.</li>
+            <li><strong>1·2·3번 로테이션 엄수:</strong> 구슬을 주우면 <em>볼타 과부하(2분30초)</em> 디버프가 걸립니다. 디버프가 있는 상태에서 또 먹으면 <strong>즉사</strong>하므로 다음 방에서는 2번 → 3번 순으로 교대합니다.</li>
+            <li><strong>마지막 꽃밭 달리기:</strong> 4번 방을 나와 긴 꽃밭 통로를 달릴 때는 <strong>전원 합류해 3개의 큐브 문을 열며</strong>, 뒤에서 쫓아오는 보스의 구슬을 놓치지 않도록 주의합니다.</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 축성된 정신 회피: 큐브 테더로 닫힌 벡스 문 열기">
+            <img src="./images/1nem_tether_gate.webp" alt="1넴 테더 큐브 연결로 벡스 문 열기" class="zoomable-img" loading="lazy" />
+          </button>
+          <figcaption>1넴 큐브 테더로 다음 구역 문 열기 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 과부하 미노타우로스 등장 (스턴 후 즉시 처치)">
+                <img src="./images/1nem_overload.webp" alt="1넴 과부하 미노타우로스 처치 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1넴 과부하 미노타우로스 (과부하 스턴 필수, 클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 마지막 꽃밭 통로 구간 (사이클롭스 저격 및 토사물 회수)">
+                <img src="./images/1nem_final_run.webp" alt="1넴 마지막 꽃밭 질주 구간" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>마지막 꽃밭 통로 · 문 3개 순차 개방 &amp; 상자 확보 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="1넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-1-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-1-gimmick" aria-selected="false" tabindex="-1">토사물·후발조 (3명)</button>
+            <button type="button" role="tab" id="tab-1-add" aria-selected="false" tabindex="-1">문열기·선발조 (3명)</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-1-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (1번 방 시작 &amp; 첫 토사물):</strong> 앞의 <em>천사 히드라</em>를 잡으면 보스가 깨어나며 <strong>볼타 과부하</strong> 구슬을 떨어뜨립니다. 1번 담당자가 줍는 동안 나머지 인원은 천사·엔젤릭과 고블린을 정리하고 큐브 테더로 다음 방 문을 엽니다.</li>
+                <li><strong>2단계 (2·3번 방 릴레이 이동):</strong> 문이 열리면 보스가 다음 방으로 도망갑니다. 2번 방에서는 <strong>2번 담당자</strong>가 구슬을 줍고, 선발대는 즉시 다음 문을 엽니다. 3번 방에서는 <strong>3번 담당자</strong>가 구슬을 회수하며, 1~3번 조원이 3명씩 교대합니다.</li>
+                <li><strong>3단계 (4번 꽃밭 통로 질주):</strong> 3번 방 문을 빠져나오면 3개의 벡스 문이 가로막는 긴 꽃밭 통로가 나옵니다. 사이클롭스들을 정리하고 테더로 문을 3개 모두 통과해 끝 지점 전리품 상자 근처로 달립니다.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-1-gimmick" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li>미리 <strong>"1번 누구, 2번 누구, 3번 누구"</strong> 순번을 정해 두고, 자기 차례에만 보스 뒤를 따라가 바닥에 떨어진 하얀 회전 구슬(볼타 과부하)을 밟아 먹습니다.</li>
+                <li>구슬을 먹자마자 2·3번 방 쪽으로 달려 합류하세요. 보스가 방에서 도망쳐 다른 방으로 가면 그 방 남은 인원은 과부하 미노를 자르고 따라갑니다.</li>
+                <li>마지막 꽃밭 통로에서도 보스가 천천히 따라오며 구슬을 뱉을 수 있으므로, 아직 디버프가 없는 사람(또는 타이머가 끝난 사람)이 대기했다가 주워주세요.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-1-add" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li>문이 열리면 가장 먼저 다음 방으로 뛰어 들어가 <strong>천사 히드라(Angelic)</strong>와 <strong>과부하 미노타우로스</strong>, 그리고 문을 열 때 방해되는 <strong>사이클롭스</strong>를 빠르게 제거합니다.</li>
+                <li>천사가 살아있으면 큐브가 잠겨 테더가 불가능하므로, 방 진입 시 <strong>"천사부터!"</strong>를 외치며 중화기로 녹인 뒤 큐브를 쏴서 줄을 연결하세요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>볼타 과부하 방치 전멸:</strong> 보스가 뱉은 구슬을 일정 시간(약 15초) 내에 아무도 줍지 않으면 구슬이 폭발해 전원 전멸합니다.</li>
+            <li><strong>중복 섭취 즉사:</strong> 이미 <em>볼타 과부하</em> 디버프를 가진 상태로 구슬을 또 주우면 그 자리에서 즉시 사망합니다.</li>
+            <li><strong>자주 하는 실수:</strong> 4번 꽃밭 구간에서 선발대가 너무 앞서가버리면 뒤에서 구슬을 줍던 후발조가 문에 갇히거나 줄을 못 잇는 경우가 잦습니다. 문 열 때 최소 3명이 붙어있는지 확인하세요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. 2넴: 축성된 정신 소환 (야구장) -->
+      <section id="sec-2" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">2넴</span>
+          <div>
+            <h2>축성된 정신 소환 (야구장 · Summon the Consecrated Mind)</h2>
+            <p class="section-lead">마름모 형태 4개 거점을 1명씩 지키고, 2명이 셔틀로 돌며 <strong>깨달음 버프</strong>를 계속 갱신해 흰 보호막 벡스를 막는 구간입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>4고정 + 2셔틀 배치:</strong> 맵 4개 모서리(<strong>1 덤불숲 · 2 잡목림 · 3 산울타리 · 4 골방</strong>)에 각 1명씩 배치하고, 나머지 <strong>2명은 포털을 타고 돌며 테더로 깨달음을 리필</strong>해 줍니다.</li>
+            <li><strong>천사(Angelic) 컷 → 포털 개방 &amp; 테더:</strong> 각 거점의 천사를 잡아야 중계기 큐브 잠금이 풀리며, 줄 연결(테더)에 참여하면 <strong>30초간 깨달음 버프</strong>를 얻습니다.</li>
+            <li><strong>중앙 합류(5번 정자):</strong> 4곳 방어가 끝나면 중앙(5번 정자)으로 6명 전원 모여 몰려오는 천사와 보호막 벡스 웨이브를 막으면 클리어!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 야구장 한국어 배치도 (1 덤불숲 · 2 잡목림 · 3 산울타리 · 4 골방 · 5~6 지원팀)">
+            <img src="./images/kr_2nem_map.gif" alt="2넴 야구장 1~4 방어팀 및 5~6 지원팀 동선 한국어 도식 GIF" class="zoomable-img" loading="lazy" />
+          </button>
+          <figcaption>2넴 야구장 한국어 배치도: 1(덤불숲/6시) · 2(잡목림/9시) · 3(산울타리/12시) · 4(골방/3시) + 5~6 지원팀 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="깨달음 버프가 있어야만 부술 수 있는 흰색 보호막 벡스">
+                <img src="./images/2nem_white_shields.webp" alt="2넴 흰색 보호막 고블린 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>흰색 보호막 벡스 · 깨달음 버프로만 파괴 가능 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중계기 잠금을 거는 천사 히드라 (Angelic)">
+                <img src="./images/2nem_angelic.webp" alt="2넴 천사 히드라와 잠긴 중계기" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>천사 히드라 · 처치해야 중계기 테더 가능 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="2넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-2-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-2-gimmick" aria-selected="false" tabindex="-1">기지 수비조 (4명 · 1~4루)</button>
+            <button type="button" role="tab" id="tab-2-add" aria-selected="false" tabindex="-1">셔틀·지원조 (2명)</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (초기 1번 거점 전개):</strong> 6명이 1번(덤불숲)에서 시작해 첫 천사를 잡고 테더로 전원 <em>깨달음</em>을 받은 뒤, 2번(잡목림)·3번(산울타리)·4번(골방) 포털을 밟고 각자 담당 기지로 이동합니다.</li>
+                <li><strong>2단계 (셔틀 로테이션 방어):</strong> 각 기지 수비자는 고블린·미노타우로스·<strong>보호막 홉고블린</strong>·천사를 잡으며 중계기에 적이 희생하지 않도록 막습니다. 셔틀 2명(예: 1↔2 담당, 3↔4 담당)이 포털을 타고 오가며 <strong>버프 남은 시간이 10초대일 때 테더로 리필</strong>합니다.</li>
+                <li><strong>3단계 (중앙 정자 최종 방어):</strong> 보스가 각 거점을 순회한 뒤 중앙으로 들어오면 6명 전원이 <strong>중앙 정자(5번)</strong>로 모입니다. 4방향 통로에서 몰려오는 천사 2마리와 보호막 벡스를 정리하고 전원 중앙에서 테더를 유지하면 완료!</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-gimmick" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>콜아웃 타이밍:</strong> 자기 기지의 <strong>천사 히드라</strong>를 잡은 뒤 셔틀이 도착하면 "X루 천사 컷, 줄 이읍시다"라고 콜하세요.</li>
+                <li>외곽 다리/원거리에서 쏘는 <strong>보호막 홉고블린</strong>은 대보호막 무기로 즉시 처리해야 누워버리지 않습니다.</li>
+                <li>깨달음 버프가 다 떨어졌는데 흰 보호막 벡스가 오면, 죽이지 못하더라도 <strong>빙결/실명/밀쳐내기</strong>로 중계기에 닿지 못하게 시간을 벌며 셔틀을 부르세요.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-add" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>2인 1쌍 셔틀 (국룰):</strong> 한 명은 <strong>1루 ↔ 2루(또는 4루)</strong>, 다른 한 명은 <strong>3루 ↔ 4루(또는 2루)</strong>를 왕복하며 담당 거점 두 곳의 버프를 번갈아 리필해 주는 방식이 가장 빠르고 혼선이 없습니다.</li>
+                <li>거점 사이의 초록색 <strong>벡스 포털</strong>을 밟고 지나가면 순식간에 옆 거점으로 이동할 수 있습니다. (단, 천사가 살아있는 거점은 포털/테더에 주의)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>중계기 4회 희생 전멸:</strong> 1~5번 중계기 어디든 벡스가 닿아 희생한 횟수가 총 4번 누적되면 전멸합니다.</li>
+            <li><strong>자주 하는 실수:</strong> 셔틀이 거점에 도착했는데 <strong>천사 히드라</strong>를 아직 안 잡아서 테더가 안 켜지는 상황, 또는 중앙 5번 합류 때 테더를 너무 일찍 끊어 일부 인원이 버프를 못 받는 실수가 흔합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. 3넴: 축성된 정신 처치 -->
+      <section id="sec-3" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">3넴</span>
+          <div>
+            <h2>축성된 정신 처치 (눈/티끌 · Defeat the Consecrated Mind)</h2>
+            <p class="section-lead"><strong>눈조 3명</strong>이 토사물을 줍고 보스의 눈 3개를 파괴해 보스를 이동시키면, <strong>티끌조 3명</strong>이 30개 티끌을 입금해 딜 페이즈를 여는 구간입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>3 : 3 역할 분담:</strong> <strong>눈조 3명</strong>(1·2·3번 토사물 교대 + 보스 눈 3개 사격)과 <strong>티끌조 3명</strong>(중앙 미노타우로스 처치 후 티끌 10개씩 3번, 총 30개 입금)으로 나뉩니다.</li>
+            <li><strong>구금자 눈 콜 &amp; 3개 파괴:</strong> 토사물을 먹은 1명은 그 자리에 <strong>구금(Detain)</strong>되며 보스의 빛나는 눈 3개(<strong>내부</strong> 또는 <strong>외부</strong>)가 보입니다. 구금자는 <strong>위쪽 눈</strong>, 양옆 눈조 2명은 좌·우 눈을 즉시 부숴 구금을 풀어줍니다.</li>
+            <li><strong>30티끌 → 보스 눈 전부 파괴 → 추적 폭딜:</strong> 활성 중계기에 티끌 30개가 차면 보스가 중계기로 날아와 <strong>모든 눈을 빨갛게 엽니다</strong>. 6명이 힘을 합쳐 <strong>빨간 눈을 전부 부수면</strong> 중앙 코어 약점이 열리며, 중앙으로 후퇴하는 보스를 따라가 정밀 폭딜(여왕파괴자·선융+신성)을 넣습니다!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 축성된 정신 한국어 맵 (1~4 모서리 중계기 · 초록 미노타우로스 · 빨강 보스 이동 위치)">
+            <img src="./images/kr_3nem_map.png" alt="3넴 축성된 정신 한국어 맵 구조도" class="zoomable-img" loading="lazy" />
+          </button>
+          <figcaption>3넴 한국어 맵: 1~4번 중계기 · 초록 네모(미노타우로스 스폰) · 빨강 원(보스 이동 장소) (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 축성된 정신 내부 눈(노랑) vs 외부 눈(빨강) 구분 도식">
+                <img src="./images/kr_3nem_eyes.webp" alt="3넴 축성된 정신 내부 눈과 외부 눈 비교 도식" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>보스의 눈 구분 · 노랑=내부(안) / 빨강=외부(밖) (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="모든 눈 파괴 후 중앙으로 후퇴하는 보스 정밀 딜 페이즈">
+                <img src="./images/3nem_damage.webp" alt="3넴 축성된 정신 딜 페이즈 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>모든 눈 파괴 후 중앙 복도 따라가며 정밀 극딜 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="3넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-3-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-3-gimmick" aria-selected="false" tabindex="-1">눈조 (3명 · 토사물/눈)</button>
+            <button type="button" role="tab" id="tab-3-add" aria-selected="false" tabindex="-1">티끌조 (3명 · 입금/수비)</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (눈조 추적 &amp; 구금 해제):</strong> 눈조 3명이 보스를 따라다니다가 보스가 토사물(볼타 과부하)을 뱉으면 <strong>1번</strong>이 줍고 그 자리에 구금됩니다. 구금자가 보스를 보고 <strong>"내부(노랑)" 또는 "외부(빨강)"</strong>를 콜하면, 구금자가 위쪽 눈을 쏘고 나머지 눈조 2명이 좌·우 눈을 쏴서 3개를 모두 파괴해 보스를 밀어냅니다. (보스가 이동한 끝에 빛나는 중계기가 이번 라운드 입금 장소!)</li>
+                <li><strong>2단계 (티끌 30개 입금 — 10/10/10):</strong> 티끌조 3명이 중앙 교차로(초록 네모)에 뜨는 미노타우로스를 잡아 티끌 5개씩(2마리 잡아 <strong>10개</strong>)을 모아 활성 중계기에 입금합니다. 총 <strong>30개</strong>가 차면 <em>"축성된 정신이 과부하된 중계기에 이끌립니다"</em> 알림이 뜹니다.</li>
+                <li><strong>3단계 (모든 눈 파괴 &amp; 추적 딜 페이즈):</strong> 보스가 가득 찬 중계기로 날아와 <strong>모든 눈을 빨갛게 엽니다</strong>. 눈조·티끌조 6명이 모여서 빨간 눈들을 빠르게 전부 파괴해 보스를 기절시키면, 중앙으로 후퇴하는 보스의 하얀 코어 약점을 향해 <strong>여왕파괴자·선융·신성·황금총</strong>으로 따라가며 극딜합니다.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-gimmick" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>역할 분배 팁:</strong> 구금자(토사물 먹은 사람)는 항상 <strong>12시(위쪽) 눈</strong>, 나머지 눈조 2명은 좌·우를 맡으면 겹칠 일이 없습니다. (제노파지나 스나이퍼·저격소총으로 1~2방 컷)</li>
+                <li><strong>"내부(안)" vs "외부(밖)" 확인:</strong> 위 도식처럼 보스 코어 주변 안쪽에 3개 눈이 빛나면 <strong>내부</strong>, 날개 바깥쪽 3개 끝이 빛나면 <strong>외부</strong>입니다.</li>
+                <li>1넴과 마찬가지로 <em>볼타 과부하</em> 디버프가 걸린 사람은 절대 다음 구슬을 줍지 마세요. (1번 → 2번 → 3번 순환)</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-add" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>10개씩 3회 입금 (10·10·10):</strong> 1번 타자가 10개를 넣고 중계기 옆을 지키는 동안(<em>깨달음</em> 버프로 흰 보호막 고블린 컷), 2번·3번 타자가 다음 미노타우로스를 잡아 10개씩 채우면 일반 공략과 주간 챌린지(<em>정상으로</em>)를 동시에 만족합니다!</li>
+                <li>입금이 30개에 도달할 때쯤 티끌조도 해당 활성 중계기로 모여, 보스가 도착하자마자 여는 <strong>모든 빨간 눈</strong>을 함께 쏴서 즉시 딜 페이즈를 열어주세요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>눈 파괴 실패 / 토사물 미회수:</strong> 눈조가 3개 눈을 제때 못 부수거나 구슬을 안 먹으면 구금된 채 폭발해 전멸합니다.</li>
+            <li><strong>티끌 입금 전 중계기 희생:</strong> 깨달음 버프를 받은 수호자가 중계기 주변에 몰려오는 흰 보호막 고블린을 막아주지 않아 4번 희생하면 전멸합니다.</li>
+            <li><strong>자주 하는 실수:</strong> 중계기에 보스가 도착했을 때 <strong>모든 빨간 눈을 빠르게 안 깨고</strong> 기다리거나, 약점이 열린 뒤 <strong>보스 뒤를 안 쫓아가고</strong> 제자리에 서서 딜 로스를 내는 실수가 잦습니다!</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. 4넴: 신성화된 정신 (막넴) -->
+      <section id="sec-4" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">4넴</span>
+          <div>
+            <h2>신성화된 정신 (막넴 · Sanctified Mind, Sol Inherent)</h2>
+            <p class="section-lead"><strong>티끌조 4명(좌2·우2)</strong>이 포털에 들어가 각 중계기에 30개씩 채우고, <strong>수비/복구조 2명</strong>이 무너진 발판을 복구한 뒤 1테더 극딜로 끝내는 최종 보스입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>포털 개방 &amp; 티끌 30+30:</strong> 보스 <strong>무릎(다리)</strong>을 쏘면 <strong>좌측 파랑(빛) 포털</strong>, <strong>어깨</strong>를 쏘면 <strong>우측 주황(어둠) 포털</strong>이 열립니다. 1조·2조가 번갈아 들어가 15개씩 두 번(<strong>총 30개씩</strong>) 양쪽 중계기에 입금합니다.</li>
+            <li><strong>발판 복구 &amp; 벡스 우유 회피:</strong> 보스의 무릎/어깨를 깰 때마다 사이클롭스가 뜨고 바닥 발판이 무너져 <strong>벡스 우유 장판(지속 데미지)</strong>이 됩니다. 수비조가 <strong>중계기 → 붉은 십자가(파괴된 발판)</strong>를 줄로 이어 바닥을 복구합니다.</li>
+            <li><strong>1테더 국룰 딜 페이즈:</strong> 양쪽 중계기가 30개로 가득 차면 보스가 공중에 뜨며 <strong>파랑 또는 주황 십자가</strong>를 띄웁니다. 해당 색 중계기에서 보스까지 테더를 1번만 연결하고, 모두 빛샘에 모여 짧은 시간 폭딜을 박습니다!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 신성화된 정신 전체 경기장 도식 (좌 파랑 포털/무릎 · 우 주황 포털/어깨 · 우선 복구 발판)">
+            <img src="./images/kr_4nem_map.webp" alt="4넴 신성화된 정신 경기장 전체 구조도" class="zoomable-img" loading="lazy" />
+          </button>
+          <figcaption>4넴 전체 구조도 · 좌=파랑(무릎) / 우=주황(어깨) · 노랑 별=우선 복구 발판 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 보스 무릎(파랑) · 어깨(주황) 약점 파괴 시 열리는 포털">
+                <img src="./images/4nem_portals.webp" alt="4넴 신성화된 정신 포털 개방 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>포털 개방 · 무릎=좌측 파랑 / 어깨=우측 주황 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중계기에서 테더를 연결해 사라진 발판 복구하기">
+                <img src="./images/4nem_rebuild.webp" alt="4넴 테더로 바닥 발판 복구하기" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>바닥 복구 · 중계기 ↔ 붉은 공중 십자가 연결 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="좌/우 중계기 2개와 부서진 발판·벡스 우유 지형">
+                <img src="./images/4nem_platforms.webp" alt="4넴 좌우 중계기와 발판 지형" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>경기장 구조 · 양쪽 중계기 및 중앙 발판 상태 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="테더 연결 완료 후 공중에 뜬 신성화된 정신 극딜 페이즈">
+                <img src="./images/4nem_damage.webp" alt="4넴 신성화된 정신 딜 페이즈" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>딜 페이즈 · 공중 부양한 보스 중앙 약점 폭딜 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="4넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-4-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-4-gimmick" aria-selected="false" tabindex="-1">포털·티끌조 (4명)</button>
+            <button type="button" role="tab" id="tab-4-add" aria-selected="false" tabindex="-1">수비·복구·테더조 (2명)</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (1조 포털 진입 &amp; 잡몹 컷):</strong> 시작 후 앞에 있는 큰 <em>천사 히드라</em>를 컷하면 좌/우 중계기가 켜집니다. 외부에서 <strong>무릎(파랑·좌)</strong> 또는 <strong>어깨(주황·우)</strong>를 쏴 포털을 열어 1조(2명)를 보냅니다. 1조는 내부 적을 모두 잡아 약 15~18개 티끌을 먹고 "당겨주세요!" 콜을 합니다.</li>
+                <li><strong>2단계 (교대 &amp; 30+30 완성):</strong> 외부가 다시 같은 부위를 쏴 1조를 빼내면 1조는 해당 색 중계기(<strong>파랑=좌, 주황=우</strong>)에 입금해 <em>깨달음</em>을 얻고, 곧바로 2조(2명)가 들어가 나머지 15개를 채웁니다. 반대쪽 포털도 30개를 채웁니다. (양쪽 다 채우면 천사 히드라 젠이 멈춤)</li>
+                <li><strong>3단계 (1테더 딜 페이즈):</strong> 두 중계기가 모두 가득 차면 잠시 후 보스 가슴/등에 <strong>파랑 또는 주황 십자가</strong>가 뜹니다. 수비/테더조 2~3명이 해당 색 중계기에서 보스까지 줄을 이어 보스를 공중에 띄우면, 나머지 인원은 빛샘 안에서 <strong>여왕파괴자·벌레의 속삭임·마이크로코스모스·황금총·천충</strong>으로 극딜합니다. (2테더를 이으면 딜 타임이 약 5초 늘어나지만 공팟은 혼선 방지를 위해 <strong>1테더</strong> 후 바로 딜하는 것이 정석!)</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-gimmick" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>티끌 누락 방지:</strong> 포털 안에서 적을 죽일 때 티끌이 절벽 아래로 굴러떨어지지 않게 안쪽에서 잡으세요. 2명 합쳐 최소 15개(둘이 합 30개 달성 가능) 이상 먹어야 한 번에 끝납니다.</li>
+                <li><strong>귀환 후 즉각 수비:</strong> 포털에서 나와 중계기에 티끌을 넣으면 <em>깨달음</em> 버프가 생깁니다. 방패를 두른 흰 고블린이 곧 몰려오므로 티끌을 넣은 사람이 해당 중계기 주변을 1순위로 지켜야 합니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-add" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>포털 열기 주의:</strong> 보스의 약점(<strong>무릎=좌측 파랑 포털, 어깨=우측 주황 포털</strong>)을 쏘면 해당 포털이 열리면서 포털 안에 있던 팀원이 소환되고, 동시에 <strong>사이클롭스 스폰 + 발판 1개 파괴</strong>가 발생합니다. 반드시 내부 콜을 듣고 쏘고 사이클롭스를 즉각 컷하세요!</li>
+                <li><strong>발판 복구 팁:</strong> 보스가 오른손(또는 왼손)을 들면 발판 하나가 삭제됩니다. 티끌 입금 사이클이 한 번 돌고 여유가 있을 때, 남은 2~3명이 중계기에서 파괴된 <strong>붉은 십자가</strong>로 줄을 연결해 바닥을 되살리세요. (딜 자리 앞 중앙 발판 유지가 핵심)</li>
+                <li><strong>1테더 연결자:</strong> 보스 딜 시작 시 <strong>1번 중계기 색깔</strong>을 콜한 뒤, 2~3명만 빠르게 줄을 잇고 나머지는 절대 줄 근처에 서지 말고 미리 딜 자리(반대쪽 중계기 옆 안전 발판)에서 조준하세요!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>중계기 희생 전멸:</strong> 좌/우 중계기에 보호막 벡스가 4번 희생하면 전멸합니다. 포털에서 나온 사람이 깨달음 버프로 반드시 흰 고블린을 정리하세요.</li>
+            <li><strong>줄 엉킴 (공팟 최다 사고):</strong> 딜 페이즈 시작 직전 테더를 이을 때 4~6명이 중계기 주변에 몰려 있으면 <strong>줄이 엉켜 연결이 안 되거나 엉뚱한 발판으로 붙습니다!</strong> 미리 정한 <strong>테더조 3명</strong>만 줄을 잇고, 딜러 3명은 뒤로 쭉 빠져 있으세요.</li>
+            <li><strong>발판 전멸:</strong> 발판을 전혀 복구하지 않아 벡스 우유 장판만 남으면 생존·딜 자리가 사라집니다. 딜 사이클 사이사이 발판을 꼭 복구하세요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. 숨겨진 상자 & 빨간 테두리 -->
+      <section id="sec-chests" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">보물</span>
+          <div>
+            <h2>숨겨진 상자 (2개) &amp; 확정 빨간 테두리 (심층 시야)</h2>
+            <p class="section-lead">에피소드: 망령 리프레시 이후 숨겨진 상자에서도 <strong>미해금 무기 도안이 있다면 무기 및 심층 시야(빨간 테두리)</strong>가 드랍됩니다. (모든 무기 도안 완성 시 방어구만 드랍)</p>
+          </div>
+        </div>
+
+        <div class="chest-grid">
+          <article class="sub-card">
+            <h3>1번 상자 · 1넴 후 거대 나무 점프 구간</h3>
+            <p>1넴 클리어 후 꽃밭 통로를 빠져나와 거대한 <strong>붉은 꽃과 흰 물줄기, 큰 나무 뿌리</strong>가 있는 점프 구간에 진입합니다. 정면 길로 계속 올라가는 중간 지점, <strong>왼쪽 절벽 아래 작은 동굴/선반 틈</strong>으로 내려가면 1번 숨겨진 상자가 놓여 있습니다. (신성 2번·3번 퍼즐과 같은 구역)</p>
+          </article>
+          <article class="sub-card">
+            <h3>2번 상자 · 3넴 후 수직 절벽 점프 구간</h3>
+            <p>3넴 축성된 정신 처치 후 거대한 백색 거품(방패) 폭포와 <strong>거꾸로 매달린 거대 나무 뿌리·풍차 구조물</strong>을 타고 올라가는 두 번째 점프 구간입니다. 중반부 큰 나뭇가지와 바위 기둥을 건넌 뒤, 진행 방향 기준 <strong>오른쪽 아래(또는 외곽 측면)로 뻗은 숨은 플랫폼</strong>에 2번 상자가 숨겨져 있습니다.</p>
+          </article>
+        </div>
+
+        <div class="sub-card">
+          <h3>D2 최신 기준: 에피소드: 망령 리프레시 &amp; 확정 빨간 테두리</h3>
+          <ul class="bullet-list">
+            <li><strong>확정 빨간 테두리 (호손 주간 퀘스트 — 심층 시야 신호 / Deepsight Signal):</strong> 탑의 호손에게 주간 퀘스트 <em>심층 시야 신호</em>를 받아 구원의 정원 전 인카운터를 클리어하고 반납하면, <strong>해금되지 않은 무기 도안 1종을 확정 보상</strong>으로 받으며 정복의 전리품으로 추가 빨간 테두리 구매도 해금됩니다.</li>
+            <li><strong>기원 속성 — 광저해 (Photoinhibition):</strong> 전투원의 보호막 및 과보호막에 추가 피해(약 35%)를 입히며, 보호막을 파괴하면 대상을 혼란시킵니다. 속성이 일치하는 보호막을 깨면 주변 적까지 광역 혼란을 겁니다.</li>
+            <li><strong>7종 전설 무기 제작 해금:</strong> <em>누적된 구원(활), 광신도의 보상(융합), 파멸의 예언자(산탄), 무모한 신탁(자소), 고대의 복음(핸캔·공허 변경), 신성한 출처(파동), 전지한 눈(저격)</em> 각 5개씩 심층 시야를 추출하면 화성 유물에서 제작 가능합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8. 주간 챌린지 4종 -->
+      <section id="sec-challenges" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">도전</span>
+          <div>
+            <h2>주간 챌린지 (도전 모드) 4종 공략</h2>
+            <p class="section-lead">주간 로테이션 레이드 기간에 도전 완료 시 추가 상자(이중 보상)와 <strong>'계몽된 자(Enlightened)'</strong> 인장 업적을 달성할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">1넴 · 회피</span>
+              <h3>남은 음식 (Leftovers / Staying Alive)</h3>
+            </div>
+            <p><strong>조건:</strong> 1·2번 방 중간 진행 시 스폰되는 <strong>쌍둥이 사이클롭스(2마리)를 죽이지 않고</strong> 통과해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 문이 열렸을 때 처음 기다리던 <strong>단일 사이클롭스 1마리는 잡아도 되지만</strong>, 반대편 팀이 진행하면서 추가로 젠되는 <strong>사이클롭스 2마리</strong>는 절대 건드리지 말고 엄폐하며 넘어가세요.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">2넴 · 야구장</span>
+              <h3>사슬 연결 (A Link to the Chain)</h3>
+            </div>
+            <p><strong>조건:</strong> 6명의 모든 수호자가 <strong>동시에(한 번의 테더로) 깨달음 버프를 획득·갱신</strong>해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 셔틀만 돌리는 게 아니라 버프가 5~10초 남았을 때 전원이 1개 거점으로(또는 한 명씩 시간 차 없이) 모여 함께 줄을 잇거나, 6명이 포털로 한꺼번에 이동하며 동시 갱신 타이밍을 맞춰야 합니다.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">3넴 · 축성된 정신</span>
+              <h3>정상으로 (To the Top)</h3>
+            </div>
+            <p><strong>조건:</strong> 중계기에 티끌을 입금할 때 반드시 <strong>한 번에 10개씩만(10·10·10)</strong> 입금해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 일반 공팟에서 가장 많이 쓰는 국룰 방식과 동일합니다! 티끌조 3명이 각각 미노타우로스 2마리씩 잡아 정확히 10개를 모은 뒤 순서대로 입금하면 자연스럽게 성공합니다.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">4넴 · 신성화된 정신</span>
+              <h3>0에서 100으로 (Zero to One Hundred)</h3>
+            </div>
+            <p><strong>조건:</strong> 중계기에 첫 티끌을 넣기 시작한 순간부터 <strong>10초 이내에 해당 중계기를 0 → 30개로 완충</strong>해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 한쪽 포털에 1조·2조가 연속으로 들어가 총 30개를 모은 뒤(또는 15+15 모아두고 첫 사람이 입금 대기), <strong>"3, 2, 1 동시에 넣으세요!"</strong> 카운트와 함께 한 번에 30개를 들이붓습니다. (양쪽 중계기 각각 적용)</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. 경이 무기 신성(Divinity) & 드랍 테이블 -->
+      <section id="sec-loot" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">드랍</span>
+          <div>
+            <h2>경이 무기 신성 (Divinity) 7퍼즐 &amp; 드랍 테이블</h2>
+            <p class="section-lead">보스 딜 핵심 서포트 무기 <strong>신성</strong>은 랜덤 드랍이 아니라, 퀘스트 소지 상태에서 레이드 내 <strong>7개 테더 퍼즐</strong>을 한 세션에 완주하면 100% 확정 획득합니다.</p>
+          </div>
+        </div>
+
+        <div class="catalyst-panel">
+          <div class="catalyst-media">
+            <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 추적 소총: 신성 (Divinity)">
+              <img src="./images/divinity.jpg" alt="데스티니 가디언즈 경이 무기 신성 Divinity" class="zoomable-img" />
+            </button>
+          </div>
+          <div class="catalyst-info">
+            <h3>신성 (Divinity) 퀘스트 — 신성한 조각화 (7개 레이드 퍼즐)</h3>
+            <p><strong>사전 필수 준비:</strong> 달(슬픔의 항구 남쪽)의 Vex 게이트에서 수주하는 <strong>'신성한 조각화(Divine Fragmentation)'</strong> 퀘스트를 마지막 단계(<em>정화의 핵심</em>: 구원의 정원 클리어)까지 진행한 상태여야 막넴 상자에서 획득합니다. <strong>(단일 인스턴스 필수 — 7퍼즐 도중 전원 나가면 초기화!)</strong></p>
+            <ol class="step-list">
+              <li><strong>1번 퍼즐 (레이드 시작 직후 1넴 전):</strong> 첫 동굴에서 뒤돌아 아래 비밀 방으로 들어가 6명 줄 연결 → <em>보안 우회 확인</em> 메시지 확인.</li>
+              <li><strong>2번 퍼즐 (1넴 후 점프맵 입구):</strong> 점프 구간 진입 후 큰 나무 오른쪽 아래 동굴 틈에서 큐브 연결.</li>
+              <li><strong>3번 퍼즐 (1넴 후 점프맵 중반 나뭇잎 방):</strong> 1번 상자 지나 큰 나뭇가지 아래 공간에서 바닥 노드를 피해 줄 연결.</li>
+              <li><strong>4번 &amp; 5번 퍼즐 (3넴 처치 후 원형 방 &amp; 회전 출구):</strong> 축성된 정신 처치 후 내려가는 원형 방에 4번 퍼즐이, 그 방의 회전하는 원형 출구를 지나 정면 노드 구간에 5번 퍼즐이 이어집니다.</li>
+              <li><strong>6번 퍼즐 (3넴 후 점프맵 — 백색 폭포):</strong> 거대 풍차·폭포 점프맵 중간 갈림길 숨은 동굴 안에서 연결.</li>
+              <li><strong>7번 퍼즐 (4넴 진입 직전 마지막 방):</strong> 가장 유명한 7번 원형 퍼즐! 6명이 정해진 노드 순서에 맞춰 꼬이지 않게 한 번에 연결하면 <em>"고대 암호 해독 완료"</em> → 막넴 클리어 시 보스 상자 옆에 <strong>두 번째 상자(신성 확정)</strong> 생성!</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 정원 네임드별 드랍 테이블 인포그래픽 (Blueberries.gg · 에피소드 망령 리프레시)">
+            <img src="./images/loot_table.jpg" alt="데스티니 가디언즈 구원의 정원 네임드별 드랍 테이블 인포그래픽" class="zoomable-img" />
+          </button>
+          <figcaption>Blueberries.gg 구원의 정원 드랍 테이블 인포그래픽 (클릭 시 전체 화면 확대)</figcaption>
+        </figure>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-table-caption">
+          <table class="data-table">
+            <caption id="loot-table-caption">구원의 정원 네임드별 드랍 무기 및 방어구 (한국어 매핑 · 에피소드: 망령 기준)</caption>
+            <thead>
+              <tr>
+                <th>네임드</th>
+                <th>드랍 무기 (전부 심층 시야 제작 가능)</th>
+                <th>드랍 방어구</th>
+                <th>인기 파밍 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 · 축성된 정신 회피</th>
+                <td data-label="드랍 무기"><strong>광신도의 보상</strong> (공허 연사 융합 소총), <strong>누적된 구원</strong> (물리 정밀 전투 활)</td>
+                <td data-label="드랍 방어구">다리 방어구</td>
+                <td data-label="비고">광신도의 보상(<em>부정의 동맹/조절된 폭발·불안정 탄약</em>) 인기</td>
+              </tr>
+              <tr>
+                <th>2넴 · 축성된 정신 소환</th>
+                <td data-label="드랍 무기"><strong>파멸의 예언자</strong> (전기 정밀 산탄총), <strong>무모한 신탁</strong> (공허 연사 자동 소총)</td>
+                <td data-label="드랍 방어구">팔 방어구</td>
+                <td data-label="비고">무모한 신탁(<em>불안정 탄약/퇴치 탄약</em>) 공허 720rpm 최상위권</td>
+              </tr>
+              <tr>
+                <th>3넴 · 축성된 정신 처치</th>
+                <td data-label="드랍 무기"><strong>고대의 복음</strong> (<strong>공허</strong> 적응형 핸드 캐논), <strong>신성한 출처</strong> (물리 4점사 파동 소총)</td>
+                <td data-label="드랍 방어구">가슴 방어구</td>
+                <td data-label="비고">리프레시로 <em>고대의 복음</em> 공허 변경 · <em>신성한 출처</em> 물리 진동 인기</td>
+              </tr>
+              <tr>
+                <th>4넴 · 신성화된 정신</th>
+                <td data-label="드랍 무기"><strong>전지한 눈</strong> (태양 연사 저격총) + <strong>신성 (경이 · 7퍼즐 완료 시 확정 상자)</strong></td>
+                <td data-label="드랍 방어구">머리(투구), 직업 아이템</td>
+                <td data-label="비고">전지한 눈(<em>백발백중/정밀 도구</em>) · 막넴 클리어 시 호손 주간 퀘스트 완료</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10. 진행도 체크리스트 (localStorage 연동) -->
+      <section id="sec-checklist" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">체크</span>
+          <div class="checklist-header-row">
+            <div>
+              <h2>구원의 정원 주간 진행도 체크리스트</h2>
+              <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_garden_of_salvation_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
+            </div>
+            <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+          </div>
+        </div>
+
+        <div class="checklist-progress-bar">
+          <div class="progress-header">
+            <span>총 완료 항목</span>
+            <strong id="main-progress-text">0 / 18 (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <fieldset class="check-group">
+            <legend>네임드 클리어 (4)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 축성된 정신 회피 (토사물)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 축성된 정신 소환 (야구장)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 축성된 정신 (눈/티끌)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 신성화된 정신 (막넴)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>숨겨진 상자 &amp; 빨간 테두리 (3)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (1넴 후 거대 나무 절벽 틈)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (3넴 후 수직 점프맵 우측 선반)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="red-hawthorne" /><span>확정 빨간 테두리 · 호손 주간 퀘스트 (심층 시야 신호)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>주간 챌린지 (4)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 · 남은 음식 (쌍둥이 사이클롭스 생존)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 · 사슬 연결 (전원 동시 깨달음 갱신)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 · 정상으로 (티끌 10개씩 입금)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 · 0에서 100으로 (10초 내 30개 완충)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>신성 (Divinity) 7개 퍼즐 (7)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="div-1" /><span>1번 퍼즐 · 시작 동굴 아래 비밀 방</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="div-2" /><span>2번 퍼즐 · 1넴 후 나무 아래 틈</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="div-3" /><span>3번 퍼즐 · 나뭇잎 방 바닥 노드 회피</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="div-4" /><span>4번 퍼즐 · 3넴 후 원형 방</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="div-5" /><span>5번 퍼즐 · 원형 회전 출구 너머</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="div-6" /><span>6번 퍼즐 · 3넴 후 백색 폭포 동굴</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="div-7" /><span>7번 퍼즐 · 4넴 앞 마지막 원형 퍼즐</span></label>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 11. 참고 가이드 및 원본 출처 -->
+      <footer id="sec-sources" class="card section-block footer-sources">
+        <div class="section-header">
+          <span class="section-num">출처</span>
+          <div>
+            <h2>참고 가이드 및 이미지 원본 출처</h2>
+            <p class="section-lead">공략 텍스트 검증 및 로컬 이미지 수집에 참고한 공식·커뮤니티 출처 목록입니다.</p>
+          </div>
+        </div>
+        <ul class="source-list">
+          <li><strong>나무위키 (구원의 정원 한국어 맵 구조도 · 눈 구분 · 기믹 이미지):</strong> <a href="https://namu.wiki/w/%EA%B5%AC%EC%9B%90%EC%9D%98%20%EC%A0%95%EC%9B%90" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/%EA%B5%AC%EC%9B%90%EC%9D%98%20%EC%A0%95%EC%9B%90</a></li>
+          <li><strong>Shacknews (구원의 정원 기믹·포털·딜 페이즈 스크린샷):</strong> <a href="https://www.shacknews.com/article/114369/garden-of-salvation-raid-guide-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/114369/garden-of-salvation-raid-guide-destiny-2</a></li>
+          <li><strong>Blueberries.gg (에피소드: 망령 리프레시 드랍 테이블 인포그래픽):</strong> <a href="https://www.blueberries.gg/weapons/garden-of-salvation-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/garden-of-salvation-loot-table/</a></li>
+          <li><strong>Blueberries.gg (신성 Divinity 퀘스트 가이드 &amp; 무기 이미지):</strong> <a href="https://www.blueberries.gg/leveling/how-to-get-divinity/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/leveling/how-to-get-divinity/</a></li>
+          <li><strong>Eurogamer (주간 챌린지 4종 공략 검증):</strong> <a href="https://www.eurogamer.net/destiny-2-garden-of-salvation-challenges-6007" target="_blank" rel="noopener noreferrer">https://www.eurogamer.net/destiny-2-garden-of-salvation-challenges-6007</a></li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 모달 -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-header">
+      <h3 id="lightbox-caption">이미지 확대 보기</h3>
+      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>

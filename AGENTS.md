@@ -29,7 +29,9 @@
 ## 3. 이미지 크롤링 · 육안 검증 표준 절차
 
 1. **실제 가이드 페이지 탐색 (우선순위):**
-   - **1순위 (맵/한국어 콜아웃/기믹 GIF):** `site:steamcommunity.com/sharedfiles/filedetails "<레이드 한국어명>"` 또는 영문명으로 검색 → HTTP 요청으로 HTML을 직접 파싱해 섹션 제목별 `images.steamusercontent.com` 이미지 URL과 앞뒤 한국어 설명을 추출합니다.
+   - **1순위 (한국어 맵/콜아웃/기믹 도식·GIF):**
+     - **Steam 커뮤니티 가이드:** `site:steamcommunity.com/sharedfiles/filedetails "<레이드 한국어명>"` 검색 → HTML 파싱해 섹션 제목별 `images.steamusercontent.com` 이미지 URL 추출.
+     - **나무위키:** `https://namu.wiki/w/<레이드 한국어명>` 직접 HTTP 요청 → `data-src="//i.namu.wiki/i/..."` 속성에서 한국어 맵 구조도·기믹 비교 이미지·GIF 추출 (`Referer: https://namu.wiki/` 헤더로 다운로드).
    - **2순위 (드랍 테이블 & 리프레시 무기/상자):** `Blueberries.gg` (`blueberries.gg`)의 최신 인포그래픽 및 무기 이미지.
    - **3순위 (숨겨진 상자 · 촉매제 · 구멍/절벽 등 길찾기 스크린샷):** `Eurogamer`, `Shacknews`, `IGN`, `GameSpot` 등의 가이드를 검색·파싱해 실제 인게임 스크린샷을 확보합니다.
    - 일반 HTTP 요청이 차단되거나 검색 결과만으로 페이지 탐색이 어려우면 `browser` 서브에이전트나 브라우저 MCP로 직접 열어 이미지 URL을 추출합니다.

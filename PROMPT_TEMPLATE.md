@@ -22,7 +22,9 @@
 
 1. 이미지 크롤링 및 육안 검증 지침 (핵심)
 다음 소스들을 직접 검색하고 HTML을 파싱해 실제 공략 이미지와 인게임 스크린샷을 최대한 수집해:
-1) **Steam 커뮤니티 가이드 (`site:steamcommunity.com/sharedfiles/filedetails "<레이드명>"`)**: 한국어 가이드 우선 탐색 → HTML 내부의 `images.steamusercontent.com` 이미지 URL과 앞뒤 설명을 직접 파싱해 섹션별로 매핑.
+1) **한국어 맵/도식 소스 1순위 (`Steam 커뮤니티 가이드` + `나무위키`)**:
+   - `site:steamcommunity.com/sharedfiles/filedetails "<레이드명>"` 검색 후 HTML 내 `images.steamusercontent.com` URL 추출.
+   - `https://namu.wiki/w/<레이드 한국어명>` HTML의 `data-src="//i.namu.wiki/i/..."`에서 한국어 맵 구조도·기믹 이미지·GIF 추출 (`Referer: https://namu.wiki/`).
 2) **해외 전문 가이드 (`Blueberries.gg`, `Eurogamer`, `Shacknews`, `IGN` 등)**: 최신 드랍 테이블 인포그래픽, 리프레시 무기/상자 이미지, **숨겨진 상자 위치 및 길찾기·촉매제 인게임 스크린샷** 수집. (영문 맵 사용 시 본문에 한국어 콜아웃 해석을 반드시 병기)
 
 수집 필수 대상:
