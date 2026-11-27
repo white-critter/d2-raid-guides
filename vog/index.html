@@ -17,6 +17,7 @@
   <header class="mobile-nav" aria-label="빠른 네임드 이동">
     <div class="mobile-nav-top">
       <div class="brand-badge">
+        <a href="../" class="hub-back-link">← 목록</a>
         <span class="brand-tag">D2 RAID GUIDE</span>
         <strong>유리 금고 (VoG)</strong>
       </div>
@@ -62,6 +63,7 @@
     <!-- 좌측 고정 사이드바 (1100px 이상) -->
     <aside class="sidebar" aria-label="유리 금고 목차">
       <div class="sidebar-header">
+        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
         <span class="brand-tag">DESTINY 2 최신 패치 기준</span>
         <h1 class="sidebar-title">유리 금고</h1>
         <p class="sidebar-subtitle">Vault of Glass · 한국 공팟 실시간 시트</p>
@@ -166,7 +168,7 @@
           <article class="sub-card">
             <h3>잡몹 정리 &amp; 유틸 무기 (과부하 필수)</h3>
             <ul class="bullet-list">
-              <li><strong>과부하 용사 대응 (필수):</strong> 1넴, 3넴, 4넴에서 <strong>과부하 미노타우로스</strong>가 계속 등장합니다. 유물 특성 또는 과부하 무기/스킬(충격/억제/냉기 감속)을 반드시 장착하세요.</li>
+              <li><strong>과부하 용사 대응 (필수):</strong> 1넴(융합체)과 4넴(문지기)에서 <strong>과부하 미노타우로스</strong>가 등장합니다. (3넴 기사단원은 일반 미노타우로스) 유물 특성 또는 과부하 무기/스킬(충격/억제/냉기 감속)을 반드시 장착하세요.</li>
               <li><strong>태양탄 / 삼위일체 악귀 / 중력자 창:</strong> 0~2넴 및 4넴 잡몹 웨이브 컷에 압도적 효율을 보입니다.</li>
               <li><strong>로켓 보조무기 (부채감, 이상한 일 등) / 산정상 / 포르베어런스:</strong> 2넴 <strong>신탁</strong> 1~2발 파괴용 및 5넴 아테온 구금 거품 즉시 파괴용으로 보조 슬롯에 상시 채용을 권장합니다.</li>
               <li><strong>이거만은 꼭! (5넴 신탁 사격용):</strong> 물리/에너지 슬롯에 <strong>스카우트·저격총·추진 소총·제노파지</strong> 중 하나를 챙기면 먼 신탁(3~6번)을 단발로 지울 수 있습니다.</li>
@@ -304,43 +306,10 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="0넴 깨어나는 폐허 2-2-2 발판 배치도">
-            <svg viewBox="0 0 760 320" class="tactical-svg zoomable-svg" role="img" aria-label="0넴 깨어나는 폐허 좌 중 우 발판 배치도">
-              <rect width="760" height="320" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="32" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">0넴: 깨어나는 폐허 — 2 · 2 · 2 발판 방어 구도</text>
-              <!-- 금고 문 -->
-              <polygon points="380,55 430,115 330,115" fill="#1e293b" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="380" y="98" text-anchor="middle" fill="#4fc3f7" font-size="13" font-weight="700">금고 문</text>
-              <!-- 중앙 첨탑 -->
-              <rect x="355" y="130" width="50" height="32" rx="6" fill="#2a2210" stroke="#f5c542" stroke-width="2" />
-              <text x="380" y="151" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">첨탑</text>
-              <!-- 좌 발판 -->
-              <circle cx="135" cy="215" r="48" fill="#17253b" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="135" y="208" text-anchor="middle" fill="#e6ebf5" font-size="15" font-weight="700">좌측 발판</text>
-              <text x="135" y="230" text-anchor="middle" fill="#4fc3f7" font-size="13">2명 (좌조)</text>
-              <!-- 중 발판 -->
-              <circle cx="380" cy="230" r="48" fill="#17253b" stroke="#f5c542" stroke-width="2.5" />
-              <text x="380" y="223" text-anchor="middle" fill="#e6ebf5" font-size="15" font-weight="700">중앙 발판</text>
-              <text x="380" y="245" text-anchor="middle" fill="#f5c542" font-size="13">2명 (중조)</text>
-              <!-- 우 발판 -->
-              <circle cx="625" cy="215" r="48" fill="#17253b" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="625" y="208" text-anchor="middle" fill="#e6ebf5" font-size="15" font-weight="700">우측 발판</text>
-              <text x="625" y="230" text-anchor="middle" fill="#4fc3f7" font-size="13">2명 (우조)</text>
-              <!-- 적 스폰 경고 -->
-              <rect x="45" y="75" width="175" height="44" rx="8" fill="#2a1218" stroke="#ef4444" stroke-width="1.5" />
-              <text x="132" y="95" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">프레토리언 미노 (공허)</text>
-              <text x="132" y="111" text-anchor="middle" fill="#cbd5e1" font-size="11">발판 점령 시 첨탑 정지</text>
-              <rect x="540" y="75" width="175" height="44" rx="8" fill="#2a1218" stroke="#ef4444" stroke-width="1.5" />
-              <text x="627" y="95" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">사이클롭스 + 미노</text>
-              <text x="627" y="111" text-anchor="middle" fill="#cbd5e1" font-size="11">원거리 저격으로 빠르게 컷</text>
-              <!-- 연결선 -->
-              <line x1="180" y1="196" x2="352" y2="150" stroke="#4fc3f7" stroke-dasharray="5 4" stroke-width="1.5" />
-              <line x1="380" y1="182" x2="380" y2="162" stroke="#f5c542" stroke-dasharray="5 4" stroke-width="1.5" />
-              <line x1="580" y1="196" x2="408" y2="150" stroke="#4fc3f7" stroke-dasharray="5 4" stroke-width="1.5" />
-              <text x="380" y="302" text-anchor="middle" fill="#94a3b8" font-size="12">팁: 일단 활성화되면 1명이 잠시 발판을 벗어나 옆 조 지원(사이클롭스/미노 처리) 가능</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="0넴 깨어나는 폐허 3개 단상 (왼쪽 · 가운데 · 오른쪽)">
+            <img src="./images/0nem_map.jpg" alt="0넴 깨어나는 폐허 왼쪽 가운데 오른쪽 단상 위치" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>0넴 깨어나는 폐허 배치도 (클릭 시 전체 화면 확대)</figcaption>
+          <figcaption>0넴 깨어나는 폐허 단상 위치 (클릭 시 전체 화면 확대)</figcaption>
         </figure>
 
         <div class="tabs-container" data-tabs>
@@ -406,36 +375,24 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="1넴 융합체 방어 포지션 및 정화 우물 위치">
-            <svg viewBox="0 0 760 350" class="tactical-svg zoomable-svg" role="img" aria-label="1넴 융합체 좌 중 우 배치 및 빛의 우물 위치도">
-              <rect width="760" height="350" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="30" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">1넴: 융합체 — 좌(2) · 중(2) · 우(2) 방어 &amp; 정화 우물</text>
-              <!-- 상단 입구/기사단원 위치 -->
-              <rect x="295" y="48" width="170" height="30" rx="6" fill="#1e2536" stroke="#94a3b8" />
-              <text x="380" y="68" text-anchor="middle" fill="#cbd5e1" font-size="12">상단 시작 단상 (전투 배너)</text>
-              <!-- 중앙 빛의 우물 -->
-              <circle cx="380" cy="118" r="24" fill="#163042" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="380" y="116" text-anchor="middle" fill="#4fc3f7" font-size="11" font-weight="700">빛의 우물</text>
-              <text x="380" y="130" text-anchor="middle" fill="#e6ebf5" font-size="10">(정화 장소)</text>
-              <!-- 좌 융합체 -->
-              <rect x="85" y="165" width="150" height="72" rx="10" fill="#17253b" stroke="#4fc3f7" stroke-width="2" />
-              <text x="160" y="196" text-anchor="middle" fill="#e6ebf5" font-size="14" font-weight="700">좌측 융합체</text>
-              <text x="160" y="218" text-anchor="middle" fill="#4fc3f7" font-size="12">2명 배치 (2·3웨이브)</text>
-              <!-- 중 융합체 -->
-              <rect x="305" y="190" width="150" height="72" rx="10" fill="#232012" stroke="#f5c542" stroke-width="2" />
-              <text x="380" y="221" text-anchor="middle" fill="#e6ebf5" font-size="14" font-weight="700">중앙 융합체</text>
-              <text x="380" y="243" text-anchor="middle" fill="#f5c542" font-size="12">2명 배치 (1·3웨이브)</text>
-              <!-- 우 융합체 -->
-              <rect x="525" y="165" width="150" height="72" rx="10" fill="#17253b" stroke="#4fc3f7" stroke-width="2" />
-              <text x="600" y="196" text-anchor="middle" fill="#e6ebf5" font-size="14" font-weight="700">우측 융합체</text>
-              <text x="600" y="218" text-anchor="middle" fill="#4fc3f7" font-size="12">2명 배치 (2·3웨이브)</text>
-              <!-- 적 출현 경보 -->
-              <rect x="95" y="280" width="570" height="44" rx="8" fill="#2a1218" stroke="#ef4444" stroke-width="1.5" />
-              <text x="380" y="299" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">웨이브 종료 시 "기사단원이 군단을 소환합니다" → 광신자 + 와이번 + 과부하 미노 러시</text>
-              <text x="380" y="316" text-anchor="middle" fill="#cbd5e1" font-size="11">※ 전 웨이브 합계 4번 희생 시 전멸! 빛의 우물은 사용 후 약 5초 쿨타임 존재</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 융합체 방어 포지션, 벡스 포탈 및 정화 우물 위치도">
+            <img src="./images/1nem_map.png" alt="1넴 융합체 방어 기사단원의 우물 배치도" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>1넴 융합체 방어 포지션 및 정화 우물 (클릭 시 확대)</figcaption>
+          <figcaption>1넴 융합체 방어 배치도 · 정화 우물 &amp; 벡스 포탈 동선 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="광신자 처치 시 남는 빛나는 웅덩이 (밟으면 부정의 표식 디버프)">
+                <img src="./images/1nem_puddle.jpg" alt="1넴 광신자 빛나는 웅덩이 인게임 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>광신자 웅덩이 · 밟으면 부정의 표식 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 정화 우물 (부정의 표식 디버프 해제 장소)">
+                <img src="./images/1nem_well.jpg" alt="1넴 중앙 정화 우물 인게임 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>중앙 정화 우물 · 밟아 디버프 해제 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
         </figure>
 
         <div class="tabs-container" data-tabs>
@@ -502,51 +459,10 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="2넴 &amp; 3넴 신탁 7위치 한국 공팟 표준 번호표">
-            <svg viewBox="0 0 760 370" class="tactical-svg zoomable-svg" role="img" aria-label="2넴 신탁 7위치 한국 공팟 콜아웃 배치도">
-              <rect width="760" height="370" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="30" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">2넴(신탁) &amp; 3넴(기사단원): 7개 신탁 위치 및 한국 공팟 콜아웃</text>
-              <!-- 상단 기준점 -->
-              <rect x="305" y="45" width="150" height="26" rx="5" fill="#1e2536" stroke="#94a3b8" />
-              <text x="380" y="62" text-anchor="middle" fill="#cbd5e1" font-size="11">상단 단상 (입구 방향)</text>
-              <!-- 7개 신탁 원 -->
-              <!-- 왼1 (앞) -->
-              <circle cx="145" cy="115" r="30" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="145" y="112" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">왼 1</text>
-              <text x="145" y="128" text-anchor="middle" fill="#cbd5e1" font-size="10">L1 (상단좌)</text>
-              <!-- 왼2 (중) -->
-              <circle cx="105" cy="205" r="30" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="105" y="202" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">왼 2</text>
-              <text x="105" y="218" text-anchor="middle" fill="#cbd5e1" font-size="10">L2 (좌측중)</text>
-              <!-- 왼3 (뒤) -->
-              <circle cx="180" cy="285" r="30" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="180" y="282" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">왼 3</text>
-              <text x="180" y="298" text-anchor="middle" fill="#cbd5e1" font-size="10">L3 (보스좌)</text>
-              <!-- 중앙 (숨겨짐/보스뒤) -->
-              <circle cx="380" cy="295" r="32" fill="#2a2210" stroke="#f5c542" stroke-width="2.5" />
-              <text x="380" y="292" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">중앙 (중)</text>
-              <text x="380" y="308" text-anchor="middle" fill="#cbd5e1" font-size="10">Mid (계단밑)</text>
-              <!-- 오3 (뒤) -->
-              <circle cx="580" cy="285" r="30" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="580" y="282" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">오 3</text>
-              <text x="580" y="298" text-anchor="middle" fill="#cbd5e1" font-size="10">R3 (보스우)</text>
-              <!-- 오2 (중) -->
-              <circle cx="655" cy="205" r="30" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="655" y="202" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">오 2</text>
-              <text x="655" y="218" text-anchor="middle" fill="#cbd5e1" font-size="10">R2 (우측중)</text>
-              <!-- 오1 (앞) -->
-              <circle cx="615" cy="115" r="30" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2.5" />
-              <text x="615" y="112" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">오 1</text>
-              <text x="615" y="128" text-anchor="middle" fill="#cbd5e1" font-size="10">R1 (상단우)</text>
-              <!-- 중앙 정화우물 + 기사단원 -->
-              <circle cx="380" cy="145" r="24" fill="#163042" stroke="#4fc3f7" stroke-width="2" />
-              <text x="380" y="149" text-anchor="middle" fill="#4fc3f7" font-size="11" font-weight="700">정화 우물</text>
-              <polygon points="380,192 415,240 345,240" fill="#2e1824" stroke="#ef4444" stroke-width="2" />
-              <text x="380" y="228" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">기사단원</text>
-              <text x="380" y="352" text-anchor="middle" fill="#94a3b8" font-size="12">공팟 팁: 각자 담당 구역 1~2개만 보고 자신의 신탁이 몇 번째로 울렸는지 콜! (예: "2번 왼2", "4번 중앙")</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 오라클(신탁) 파괴 7개 고정 위치 및 수호자 배치도">
+            <img src="./images/2nem_oracles_map.png" alt="2넴 신탁 7개 위치 및 수호자 배치도" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>2·3넴 신탁 7개 고정 위치표 (상단 입구에서 내려다본 기준, 클릭 시 확대)</figcaption>
+          <figcaption>2·3넴 신탁 7개 고정 위치 &amp; 수호자 배치도 (상단 입구 기준, 클릭 시 확대)</figcaption>
         </figure>
 
         <div class="tabs-container" data-tabs>
@@ -612,37 +528,24 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="3넴 기사단원 딜 자리, 구금, 방패수 텔포 차단 동선">
-            <svg viewBox="0 0 760 340" class="tactical-svg zoomable-svg" role="img" aria-label="3넴 기사단원 텔포 차단 및 딜 자리 전략도">
-              <rect width="760" height="340" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="30" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">3넴: 기사단원 — 5인 빛샘 딜 + 방패수 텔포 차단</text>
-              <!-- 딜러 5인 위치 (입구 앞 좌측 또는 우측) -->
-              <rect x="65" y="85" width="190" height="75" rx="10" fill="#232012" stroke="#f5c542" stroke-width="2.5" />
-              <text x="160" y="114" text-anchor="middle" fill="#f5c542" font-size="14" font-weight="700">5인 빛샘 딜 자리</text>
-              <text x="160" y="133" text-anchor="middle" fill="#e6ebf5" font-size="11">상단 입구 우측/좌측 난간</text>
-              <text x="160" y="149" text-anchor="middle" fill="#94a3b8" font-size="10">※ 구금(버블) 즉시 깨주기!</text>
-              <!-- 기사단원 보스 -->
-              <polygon points="380,145 430,220 330,220" fill="#2e1824" stroke="#ef4444" stroke-width="2.5" />
-              <text x="380" y="198" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">기사단원</text>
-              <text x="380" y="214" text-anchor="middle" fill="#cbd5e1" font-size="10">방패 궁(F)으로 쉴드 해제</text>
-              <!-- 텔포 링 예시 2개 -->
-              <circle cx="240" cy="245" r="34" fill="#2a1218" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 3" />
-              <text x="240" y="242" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">텔포 링 (좌)</text>
-              <text x="240" y="258" text-anchor="middle" fill="#4fc3f7" font-size="10">방패수가 밟아 차단</text>
-
-              <circle cx="535" cy="245" r="34" fill="#2a1218" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 3" />
-              <text x="535" y="242" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">텔포 링 (우)</text>
-              <text x="535" y="258" text-anchor="middle" fill="#4fc3f7" font-size="10">방패수가 밟아 차단</text>
-
-              <!-- 방패수 이동선 -->
-              <path d="M 275 245 Q 385 285 500 245" fill="none" stroke="#4fc3f7" stroke-width="2.5" stroke-dasharray="5 4" />
-              <text x="388" y="285" text-anchor="middle" fill="#4fc3f7" font-size="12" font-weight="700">방패수 좌 ↔ 우 텔포 링 왕복 (가드로 버팀)</text>
-              <!-- 사선 -->
-              <line x1="255" y1="125" x2="352" y2="175" stroke="#f5c542" stroke-width="2" stroke-dasharray="4 4" />
-              <text x="380" y="322" text-anchor="middle" fill="#94a3b8" font-size="12">팁: 텔포 1번 차단 시마다 잡몹/구금 추가 소환 · 텔포 차단 성공 시 딜 타임 무한 유지!</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 기사단원 이동 지점, 방패 생성 위치 및 신탁 배치도">
+            <img src="./images/3nem_templar_map.png" alt="3넴 기사단원 이동지점 및 방패 생성위치 배치도" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>3넴 기사단원 5인 딜 &amp; 방패수 텔포 차단 도식 (클릭 시 확대)</figcaption>
+          <figcaption>3넴 기사단원 텔포 이동 지점 &amp; 방패 생성 위치 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 텔레포트 차단 원 (점령 전 붉은 링 → 밟으면 푸른 링으로 차단 완료)">
+                <img src="./images/3nem_teleport.jpg" alt="3넴 기사단원 텔레포트 차단 붉은 원 점령 전후 비교" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>텔포 차단 링 · 점령 전(붉음) vs 점령 후(푸름) (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 딜 페이즈 중 걸리는 억류(구금) 구체">
+                <img src="./images/3nem_detain.gif" alt="3넴 기사단원 억류 구체 해제 예시 GIF" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>억류(구금) 구체 · 로켓/유탄 자폭 주의 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
         </figure>
 
         <div class="tabs-container" data-tabs>
@@ -654,7 +557,7 @@
           <div role="tabpanel" aria-labelledby="tab-3-all" tabindex="0">
             <div class="tab-panel-inner">
               <ol class="step-list">
-                <li><strong>1단계 (방패 획득 &amp; 신탁 3개):</strong> 방패수가 중앙 아이기스를 주우면 보스전이 시작됩니다. 딜러 5명은 <strong>입구 쪽 높은 계단/난간</strong>에 자리를 잡고, 순차적으로 뜨는 신탁 3개를 순서대로 파괴합니다. (또는 5인이 자살 후 방패수가 신탁을 혼자 깨고 살리는 빠른 전략도 있음)</li>
+                <li><strong>1단계 (방패 획득 &amp; 신탁 3개):</strong> 방패수가 중앙 아이기스를 주우면 보스전이 시작됩니다. 딜러 5명은 <strong>입구 쪽 높은 계단/난간</strong>에 자리를 잡고, 순차적으로 뜨는 신탁 3개를 순서대로 파괴합니다.</li>
                 <li><strong>2단계 (보호막 파괴):</strong> 신탁 3개가 모두 깨지면 방패수 궁극기 게이지가 찹니다. 방패수가 보스에게 <strong>궁극기(F)</strong>를 명중시키면 보호막이 깨지며 딜 페이즈가 시작됩니다.</li>
                 <li><strong>3단계 (텔포 차단 &amp; 원턴킬):</strong> 딜러 5명이 빛샘 위에서 여왕파괴자·선융·로켓으로 극딜하는 동안, 방패수는 보스 좌/우 바닥에 생성되는 <strong>붉은 기둥 원</strong> 안에 들어가 텔레포트를 막아줍니다.</li>
               </ol>
@@ -695,45 +598,15 @@
           <span class="section-num">구간</span>
           <div>
             <h2>고르곤의 미궁 (Gorgons' Labyrinth) &amp; 사라지는 발판 점프맵</h2>
-            <p class="section-lead">전투 없이 은신과 점프로 돌파하는 구간입니다. 미궁 안에 <strong>숨겨진 상자 2개(3·4번)</strong>가 있습니다.</p>
+            <p class="section-lead">전투 없이 은신과 점프로 돌파하는 구간입니다. 미궁 안에 <strong>숨겨진 상자 1개(3번 · 3큐브 퍼즐)</strong>가 있고, 점프맵 끝 절벽에 4번 상자가 있습니다.</p>
           </div>
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="고르곤의 미궁 안전 돌파 루트 및 3·4번 비밀 상자 위치">
-            <svg viewBox="0 0 760 360" class="tactical-svg zoomable-svg" role="img" aria-label="고르곤의 미궁 안전 루트 및 비밀 상자 2개 위치도">
-              <rect width="760" height="360" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="30" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">고르곤의 미궁: 안전 은신 루트 &amp; 숨겨진 상자 (3 · 4번)</text>
-              <!-- 입구 -->
-              <rect x="45" y="275" width="110" height="44" rx="8" fill="#17253b" stroke="#4fc3f7" stroke-width="2" />
-              <text x="100" y="295" text-anchor="middle" fill="#e6ebf5" font-size="13" font-weight="700">미궁 입구</text>
-              <text x="100" y="311" text-anchor="middle" fill="#4fc3f7" font-size="10">낙하 지점</text>
-              <!-- 상자 3 -->
-              <rect x="42" y="135" width="120" height="44" rx="8" fill="#2a2210" stroke="#f5c542" stroke-width="2" />
-              <text x="102" y="154" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">3번 상자</text>
-              <text x="102" y="170" text-anchor="middle" fill="#cbd5e1" font-size="10">입구 좌측 벽 틈</text>
-              <!-- 중앙 바위 -->
-              <polygon points="350,150 430,175 405,245 315,235" fill="#1e2536" stroke="#94a3b8" stroke-width="2" />
-              <text x="372" y="205" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">중앙 큰 바위</text>
-              <!-- 상자 4 -->
-              <rect x="470" y="245" width="145" height="46" rx="8" fill="#2a2210" stroke="#f5c542" stroke-width="2" />
-              <text x="542" y="264" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">4번 상자 (고르곤)</text>
-              <text x="542" y="280" text-anchor="middle" fill="#cbd5e1" font-size="10">우측 동굴 / 3큐브 사격</text>
-              <!-- 고르곤 순찰 -->
-              <circle cx="235" cy="185" r="22" fill="#2a1218" stroke="#ef4444" stroke-width="2" />
-              <text x="235" y="189" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">고르곤</text>
-              <circle cx="485" cy="130" r="22" fill="#2a1218" stroke="#ef4444" stroke-width="2" />
-              <text x="485" y="134" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">고르곤</text>
-              <!-- 출구 -->
-              <rect x="615" y="65" width="110" height="48" rx="8" fill="#143326" stroke="#34d399" stroke-width="2" />
-              <text x="670" y="86" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">미궁 출구</text>
-              <text x="670" y="102" text-anchor="middle" fill="#cbd5e1" font-size="10">점프맵으로 이동</text>
-              <!-- 안전 이동 경로 -->
-              <path d="M 100 275 L 100 200 L 295 190 L 372 155 L 555 170 L 670 113" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="7 5" />
-              <text x="380" y="340" text-anchor="middle" fill="#94a3b8" font-size="12">안전 루트: 입구 왼쪽 벽 → 3번 상자 확인 → 고르곤 시선 지나간 뒤 중앙 바위 위 → 우측 출구 동굴</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="고르곤의 미궁 일반 루트, 상자 루트, 벡스 큐브 3개 위치 및 고르곤 순찰 경로">
+            <img src="./images/gorgon_maze_map.jpg" alt="고르곤의 미궁 전체 지도와 안전 루트" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>고르곤의 미궁 안전 루트 및 상자 위치 (클릭 시 확대)</figcaption>
+          <figcaption>고르곤의 미궁 전체 지도 · 일반/상자 루트 &amp; 벡스 큐브 3개 위치 (클릭 시 확대)</figcaption>
         </figure>
 
         <div class="meta-grid">
@@ -776,57 +649,10 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="4넴 문지기 화성(좌) · 금성(우) 아이기스 방패 릴레이 도식">
-            <svg viewBox="0 0 760 350" class="tactical-svg zoomable-svg" role="img" aria-label="4넴 문지기 화성 금성 포털 및 아이기스 방패 릴레이 도식">
-              <rect width="760" height="350" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="30" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">4넴: 문지기 — 화성(좌) ↔ 금성(우) 아이기스 릴레이 구조</text>
-              <!-- 화성 (좌) -->
-              <rect x="40" y="55" width="170" height="190" rx="12" fill="#2b1714" stroke="#f97316" stroke-width="2.5" />
-              <text x="125" y="82" text-anchor="middle" fill="#fdba74" font-size="15" font-weight="700">화성 (과거 / 좌)</text>
-              <text x="125" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11">붉은 사막 포털 내부</text>
-              <rect x="58" y="120" width="134" height="44" rx="6" fill="#171c28" stroke="#f5c542" />
-              <text x="125" y="139" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">내부 수비 (1명)</text>
-              <text x="125" y="156" text-anchor="middle" fill="#e6ebf5" font-size="10">와이번 처리 + 미노 콜</text>
-              <text x="125" y="198" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">근위병(면역 미노)</text>
-              <text x="125" y="216" text-anchor="middle" fill="#4fc3f7" font-size="10">→ 아이기스로만 처치 가능!</text>
-
-              <!-- 좌 발판 -->
-              <circle cx="275" cy="180" r="36" fill="#17253b" stroke="#4fc3f7" stroke-width="2" />
-              <text x="275" y="177" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">좌 발판</text>
-              <text x="275" y="193" text-anchor="middle" fill="#4fc3f7" font-size="10">화성 열기</text>
-
-              <!-- 중앙 -->
-              <rect x="330" y="65" width="100" height="150" rx="10" fill="#171c28" stroke="#94a3b8" stroke-dasharray="4 3" />
-              <text x="380" y="92" text-anchor="middle" fill="#f5c542" font-size="13" font-weight="700">방패 릴레이</text>
-              <text x="380" y="114" text-anchor="middle" fill="#4fc3f7" font-size="11">10초 진입불가</text>
-              <text x="380" y="132" text-anchor="middle" fill="#cbd5e1" font-size="10">중앙에서 방패</text>
-              <text x="380" y="148" text-anchor="middle" fill="#cbd5e1" font-size="10">내려놓고 교대</text>
-              <rect x="342" y="168" width="76" height="36" rx="6" fill="#232012" stroke="#f5c542" />
-              <text x="380" y="190" text-anchor="middle" fill="#f5c542" font-size="11" font-weight="700">막페 융합체</text>
-
-              <!-- 우 발판 -->
-              <circle cx="485" cy="180" r="36" fill="#17253b" stroke="#4fc3f7" stroke-width="2" />
-              <text x="485" y="177" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">우 발판</text>
-              <text x="485" y="193" text-anchor="middle" fill="#4fc3f7" font-size="10">금성 열기</text>
-
-              <!-- 금성 (우) -->
-              <rect x="550" y="55" width="170" height="190" rx="12" fill="#102b24" stroke="#10b981" stroke-width="2.5" />
-              <text x="635" y="82" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">금성 (미래 / 우)</text>
-              <text x="635" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11">초록 정글 포털 내부</text>
-              <rect x="568" y="120" width="134" height="44" rx="6" fill="#171c28" stroke="#f5c542" />
-              <text x="635" y="139" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">내부 수비 (1명)</text>
-              <text x="635" y="156" text-anchor="middle" fill="#e6ebf5" font-size="10">와이번 처리 + 미노 콜</text>
-              <text x="635" y="198" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">근위병(면역 미노)</text>
-              <text x="635" y="216" text-anchor="middle" fill="#4fc3f7" font-size="10">→ 아이기스로만 처치 가능!</text>
-
-              <!-- 릴레이 화살표 -->
-              <path d="M 210 140 L 325 110 M 435 110 L 550 140" fill="none" stroke="#4fc3f7" stroke-width="2.5" stroke-dasharray="6 4" />
-              <rect x="55" y="272" width="650" height="54" rx="8" fill="#171c28" stroke="#273147" />
-              <text x="380" y="294" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">외부 발판조 팁: 포털 밖 과부하 미노타우로스가 발판을 점령하면 포털이 닫힘! 스턴 무기로 즉각 컷</text>
-              <text x="380" y="314" text-anchor="middle" fill="#94a3b8" font-size="11">※ 시작 직후 히드라(문지기) 처치 → 아이기스 획득 → 빙결(스테이시스/초월)로 미노를 얼려 밀어내는 꼼수도 존재</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 문지기 유리 왕좌 맵, 단상·게이트·융합체 배치도">
+            <img src="./images/4nem_gatekeeper_map.jpg" alt="4넴 문지기 유리 왕좌 단상과 화성 금성 게이트 배치도" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>4넴 문지기 화성/금성 포털 &amp; 아이기스 릴레이 도식 (클릭 시 확대)</figcaption>
+          <figcaption>4넴 문지기 유리 왕좌 맵 · 화성(좌)/금성(우) 게이트 &amp; 중앙 융합체 위치 (클릭 시 확대)</figcaption>
         </figure>
 
         <div class="tabs-container" data-tabs>
@@ -893,51 +719,24 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="svg" data-caption="5넴 아테온 6분할 신탁 위치(앞/뒤) 및 중앙/포털 딜 구도">
-            <svg viewBox="0 0 760 400" class="tactical-svg zoomable-svg" role="img" aria-label="5넴 아테온 6분할 신탁 콜아웃 및 보스 딜 포지션">
-              <rect width="760" height="400" rx="12" fill="#0d1320" stroke="#273147" stroke-width="2" />
-              <text x="380" y="28" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="700">5넴: 아테온 — 6분할 신탁 콜아웃 (입구에서 앞을 봤을 때 기준)</text>
-
-              <!-- 아테온 / 뒤쪽 신탁 라인 -->
-              <rect x="90" y="45" width="580" height="92" rx="10" fill="#171c28" stroke="#4fc3f7" stroke-width="1.5" />
-              <text x="380" y="65" text-anchor="middle" fill="#4fc3f7" font-size="12" font-weight="700">멀리 / 뒤쪽 줄 (아테온 스폰 방향, 4·5·6번)</text>
-              <circle cx="170" cy="105" r="24" fill="#1b2a47" stroke="#f5c542" stroke-width="2" />
-              <text x="170" y="109" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">뒤 왼</text>
-              <circle cx="380" cy="105" r="24" fill="#1b2a47" stroke="#f5c542" stroke-width="2" />
-              <text x="380" y="109" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">뒤 중</text>
-              <circle cx="590" cy="105" r="24" fill="#1b2a47" stroke="#f5c542" stroke-width="2" />
-              <text x="590" y="109" text-anchor="middle" fill="#f5c542" font-size="12" font-weight="700">뒤 오</text>
-
-              <!-- 앞쪽 신탁 라인 -->
-              <rect x="90" y="148" width="580" height="92" rx="10" fill="#171c28" stroke="#4fc3f7" stroke-width="1.5" />
-              <text x="380" y="168" text-anchor="middle" fill="#4fc3f7" font-size="12" font-weight="700">가까이 / 앞쪽 줄 (포털·입구 방향, 1·2·3번)</text>
-              <circle cx="170" cy="208" r="24" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2" />
-              <text x="170" y="212" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">앞 왼</text>
-              <circle cx="380" cy="208" r="24" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2" />
-              <text x="380" y="212" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">앞 중</text>
-              <circle cx="590" cy="208" r="24" fill="#1b2a47" stroke="#4fc3f7" stroke-width="2" />
-              <text x="590" y="212" text-anchor="middle" fill="#e6ebf5" font-size="12" font-weight="700">앞 오</text>
-
-              <!-- 좌/우 포털 및 중앙 딜 단상 -->
-              <circle cx="110" cy="295" r="36" fill="#2b1714" stroke="#f97316" stroke-width="2.5" />
-              <text x="110" y="292" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="700">화성 발판</text>
-              <text x="110" y="308" text-anchor="middle" fill="#cbd5e1" font-size="10">(좌 / 빨강)</text>
-
-              <rect x="265" y="262" width="230" height="58" rx="10" fill="#232012" stroke="#f5c542" stroke-width="2.5" />
-              <text x="380" y="286" text-anchor="middle" fill="#f5c542" font-size="13" font-weight="700">중앙 공중 섬 (국룰 딜 자리)</text>
-              <text x="380" y="306" text-anchor="middle" fill="#e6ebf5" font-size="11">빛샘 + 수류탄/궁 + 로켓·선융 폭딜</text>
-
-              <circle cx="650" cy="295" r="36" fill="#102b24" stroke="#10b981" stroke-width="2.5" />
-              <text x="650" y="292" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">금성 발판</text>
-              <text x="650" y="308" text-anchor="middle" fill="#cbd5e1" font-size="10">(우 / 초록)</text>
-
-              <!-- 구금 경고 -->
-              <rect x="85" y="340" width="590" height="44" rx="8" fill="#2a1218" stroke="#ef4444" stroke-width="1.5" />
-              <text x="380" y="359" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">※ 전송 인원 주의: 포털 안에서 "뒤"는 문 쪽(계단 위), "앞"은 포털 앞쪽이므로 시작 전 "방 입구 기준 앞/뒤"를 통일!</text>
-              <text x="380" y="375" text-anchor="middle" fill="#cbd5e1" font-size="11">※ 임박한 구금(5초) 대상자는 즉시 중앙 섬 뒤쪽이나 옆 발판으로 혼자 뛰어내리세요!</text>
-            </svg>
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5넴 아테온 유리 왕좌 1~6번 신탁 위치 및 포지션 맵">
+            <img src="./images/5nem_atheon_map.jpg" alt="5넴 아테온 유리 왕좌 1~6번 신탁 위치도" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>5넴 아테온 6분할 신탁 콜아웃 &amp; 중앙 섬 딜 구도 (클릭 시 확대)</figcaption>
+          <figcaption>5넴 아테온 6분할 신탁 위치(1~6번) &amp; 포털·수호자 배치도 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="외부조 시점: 유리 왕좌 입구에서 바라본 오라클 생성 위치">
+                <img src="./images/5nem_atheon_oracles_out.jpg" alt="아테온 외부조 시점 오라클 생성 위치" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>외부조 시점 · 오라클 콜아웃 위치 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="내부 전송조 시점: 포털 방향을 바라보고 순서대로 오라클 파괴">
+                <img src="./images/5nem_atheon_oracles_in.gif" alt="아테온 내부 전송조 시점 오라클 파괴 예시 GIF" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>내부 전송조 시점 · 포털 쪽에서 본 오라클 파괴 예시 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
         </figure>
 
         <div class="tabs-container" data-tabs>
@@ -950,7 +749,7 @@
             <div class="tab-panel-inner">
               <ol class="step-list">
                 <li><strong>1단계 (하피 정리 &amp; 전송):</strong> 중앙 앞 큐브를 쏘면 아테온이 깨어나고, 잠시 후 무작위 3명을 과거(화성) 또는 미래(금성)로 강제 전송합니다.</li>
-                <li><strong>2단계 (외부 신탁 오더 &amp; 내부 순차 파괴):</strong> 전송된 3명이 <strong>"화성(또는 금성)"</strong>을 콜하면, 외부 3명 중 1~2명이 해당 발판에 올라가 포털을 엽니다. 동시에 본방 공중에 3개씩 총 3라운드 뜨는 신탁 순서를 외부에서 읽고, 내부 인원이 방패 정화를 받으며 <strong>계단 위에서 앞을 보며</strong> 순서대로 파괴합니다.</li>
+                <li><strong>2단계 (외부 신탁 오더 &amp; 내부 순차 파괴):</strong> 전송된 3명이 <strong>"화성(또는 금성)"</strong>을 콜하면, 외부 3명 중 1~2명이 해당 발판에 올라가 포털을 엽니다. 동시에 본방 공중에 3개씩 총 3라운드 뜨는 신탁 순서를 외부에서 읽고, 내부 인원이 방패 정화를 받으며 <strong>포털 쪽으로 내려가 아테온 스폰 방향(뒤)을 바라보며</strong> 순서대로 파괴합니다.</li>
                 <li><strong>3단계 (시간의 복수 딜 &amp; 구금 이탈):</strong> 3라운드 신탁을 모두 깨면 30초간 <strong>시간의 복수</strong> 버프가 발동합니다. 내부 팀은 포털로 탈출해 중앙 섬(또는 입구)에 모여 아테온을 극딜하고, <strong>임박한 구금</strong> 대상자 1명은 5초 카운트다운이 끝나기 전에 반드시 본대에서 떨어집니다.</li>
               </ol>
             </div>
@@ -958,7 +757,7 @@
           <div role="tabpanel" aria-labelledby="tab-5-gimmick" hidden="until-found">
             <div class="tab-panel-inner">
               <ul class="bullet-list">
-                <li><strong>내부 포지션 핵심:</strong> 포털로 전송되면 1명이 바닥에 떨어진 <strong>아이기스 방패</strong>를 줍고, 나머지 2명과 함께 <strong>포털 반대편 끝(원래 보스 방 아테온 쪽)</strong>으로 걸어가서 포털 방향을 바라보세요. 이래야 외부 팀이 입구에서 보는 <strong>앞/뒤·좌/우 방향과 100% 일치</strong>합니다!</li>
+                <li><strong>내부 포지션 기준 (방향 일치):</strong> 외부 팀은 입구 쪽에서 보스(아테온) 쪽을 바라보며 콜(1·2·3이 뒤쪽, 4·5·6이 앞쪽)을 부릅니다. 전송되면 1명이 바닥의 <strong>아이기스 방패</strong>를 줍고, 모두 계단 아래 <strong>출구 포털 앞까지 내려간 뒤 뒤돌아(스폰 계단 쪽을 바라보며)</strong> 쏘면 외부와 앞/뒤·좌/우가 <strong>100% 일치</strong>합니다. (만약 위 GIF처럼 스폰 계단에서 포털을 보고 쏜다면 좌/우와 앞/뒤가 180° 반대이므로 시작 전 팀 기준을 통일하세요!)</li>
                 <li>방패수는 1~2라운드 사이 2명이 시야가 어두워지기 전에 수류탄 가드로 정화해 주고, 3라운드 마지막 신탁 파괴를 도와준 뒤 함께 포털로 탈출합니다.</li>
                 <li><strong>포털 통과 버그 방지:</strong> 3명이 겹쳐 동시에 포털에 들어가면 한 명이 안 빠져나와질 수 있으니 반 박자 간격을 두고 뛰어나오세요.</li>
               </ul>
@@ -967,7 +766,7 @@
           <div role="tabpanel" aria-labelledby="tab-5-add" hidden="until-found">
             <div class="tab-panel-inner">
               <ul class="bullet-list">
-                <li><strong>신탁 브리핑 팁:</strong> 외부에서 신탁을 볼 때는 자폭 하피(고블린)에게 방해받지 않도록 <strong>중앙 기둥이나 발판 뒤 높은 구조물 위</strong>에 올라서서 3개 순서를 끊어 부르세요. (예: <code>앞왼 - 뒤중 - 앞오</code>)</li>
+                <li><strong>신탁 브리핑 팁:</strong> 외부에서 신탁을 볼 때는 자폭 하피(고블린)에게 방해받지 않도록 <strong>중앙 기둥이나 발판 뒤 높은 구조물 위</strong>에 올라서서 3개 순서를 끊어 부르세요. (예: <code>앞왼 - 뒤중 - 앞오</code> 또는 <code>4 - 2 - 6</code>)</li>
                 <li><strong>자폭 하피(탄원자) 주의:</strong> 발판 위에서 가만히 서 있으면 자폭 하피가 다가와 터집니다. 점프하거나 기둥 위에 서 있으면 자폭 피해를 피할 수 있습니다.</li>
                 <li>공중 하피는 시작 직후 한쪽당 1마리만 살려두면 더 이상 리젠되지 않아 매우 쾌적합니다.</li>
               </ul>
@@ -980,7 +779,7 @@
           <ul>
             <li><strong>임박한 구금 단체 감금 (공팟 최다 전멸 원인):</strong> 딜 타임 약 12초 후 1명에게 <strong>임박한 구금(5초 디버프)</strong>이 걸립니다. 카운트 0초에 <strong>반경 내 모든 아군을 거품에 가두므로</strong>, 디버프가 뜬 사람은 즉시 뒤나 옆으로 혼자 뛰어내려야 합니다.</li>
             <li><strong>신탁 순서 실패 / 시간 초과:</strong> 내부에서 신탁을 틀리거나, 내부 전멸로 <em>시간의 길에서 실종됨</em>이 뜨면 전멸합니다.</li>
-            <li><strong>앞/뒤 방향 혼선:</strong> 내부 팀이 포털에서 나오지 않고 뒤로 안 걸어가면 좌/우가 반대로 보입니다. 반드시 사전에 방향 기준("보스 자리에서 포털 쪽 바라보기" 등)을 맞추세요.</li>
+            <li><strong>앞/뒤 방향 혼선:</strong> 외부 팀과 내부 팀이 바라보는 방향이 180° 어긋나면 좌/우와 앞/뒤가 모두 뒤집힙니다. 반드시 사전에 기준(<strong>"포털 앞까지 내려가서 보스 쪽 보기"</strong> vs <strong>"스폰 계단에서 포털 보기"</strong>)을 하나로 통일하세요.</li>
           </ul>
         </div>
       </section>
@@ -998,19 +797,42 @@
         <div class="chest-grid">
           <article class="sub-card">
             <h3>1번 상자 · 깨어나는 폐허 (문 연 직후)</h3>
-            <p>금고 문이 열리고 안으로 들어가 왼쪽 끝 절벽 구석을 보면 첫 번째 정규 상자가 놓여 있습니다. (가장 놓치기 쉬운 <strong>2번 비밀 통로 상자</strong>는 이 방 직후에 있습니다!)</p>
+            <p>금고 문이 열리고 안으로 들어가 바로 <strong>왼쪽 구석</strong>에 첫 번째 상자가 있습니다. (이미 해금한 레이드 장비 + 정복의 전리품 5개)</p>
+            <div class="chest-card-media">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 위치: 금고 정문이 열린 뒤 왼쪽 구석">
+                <img src="./images/chest_1.jpg" alt="1번 상자 금고 문 직후 왼쪽 구석 위치 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+            </div>
           </article>
           <article class="sub-card">
-            <h3>2번 상자 · 비밀 통로 (1넴 전 절벽)</h3>
-            <p>1번 상자 바로 뒤, 오른쪽 아래 <strong>작은 동굴 틈</strong>으로 내려가는 비밀 통로가 있습니다. 좁은 바위 틈을 따라 쭉 내려가면 기사단원의 우물 위쪽 비밀 상자방으로 이어집니다.</p>
+            <h3>2번 상자 · 카브르의 시련 비밀 통로 (1넴 전)</h3>
+            <p>1번 상자 뒤 녹색 동굴이 왼쪽으로 크게 꺾이기 직전, 절벽 아래로 뛰어내려 <strong>180도 뒤쪽 절벽 밑 입구</strong>로 들어갑니다. 통로를 따라 내려가면 나무가 있는 방 맞은편 플랫폼에 상자가 있습니다.</p>
+            <div class="chest-card-media">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 위치: 비밀 통로 끝 나무가 있는 방 맞은편 플랫폼">
+                <img src="./images/chest_2.jpg" alt="2번 상자 카브르의 시련 비밀 통로 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+            </div>
           </article>
           <article class="sub-card">
-            <h3>3번 상자 · 3넴 후 비밀 통로 (고르곤 입구)</h3>
-            <p>기사단원 처치 후 정중앙 계단이 아니라 <strong>왼쪽 구석 좁은 구멍</strong>으로 들어가 내려가면 3번 상자가 나옵니다. (일명 "좌측 개구멍 루트")</p>
+            <h3>3번 상자 · 고르곤의 미궁 내부 (3큐브 퍼즐)</h3>
+            <p>미궁 곳곳에 숨겨진 <strong>푸른 빛 벡스 큐브 3개</strong>를 한 번의 시도 안에 모두 부수면 <em>"문이 열렸습니다..."</em> 문구와 함께 시작 지점 <strong>오른쪽 동굴</strong> 안 원형 문이 열립니다. (문 열린 뒤 전멸해도 열림 유지, 상자 루트는 위 고르곤 미궁 지도 참고)</p>
+            <div class="chest-card-media-pair">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="고르곤의 미궁 3큐브 퍼즐: 바위 천장 아래 2번 벡스 큐브">
+                <img src="./images/chest_3_cube2.jpg" alt="고르곤 미궁 2번 벡스 큐브 위치 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="고르곤의 미궁 3큐브 퍼즐: 출구 너머 동굴 천장 3번 벡스 큐브">
+                <img src="./images/chest_3_cube3.jpg" alt="고르곤 미궁 3번 벡스 큐브 위치 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+            </div>
           </article>
           <article class="sub-card">
-            <h3>4번 상자 · 고르곤의 미궁 내부 (3큐브 퍼즐)</h3>
-            <p>미궁 내 오른쪽 동굴에 문이 닫힌 상자방이 있습니다. 미궁 안에 숨겨진 <strong>녹색 빛이 도는 벡스 큐브 3개</strong>를 부수면 문이 열립니다.</p>
+            <h3>4번 상자 · 점프맵 끝 절벽 (4넴 입구 지나서)</h3>
+            <p>사라지는 발판 점프맵을 건넌 뒤 유리 왕좌(4넴) 입구로 들어가지 말고 지나쳐 앞쪽 기둥 위로 올라가세요. 기둥 꼭대기에서 <strong>왼쪽 절벽 선반</strong>을 보면 파랗게 빛나는 4번 상자가 있습니다.</p>
+            <div class="chest-card-media">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4번 상자 위치: 점프맵 끝 유리 왕좌 입구 지나 기둥 위에서 왼쪽 절벽">
+                <img src="./images/chest_4.jpg" alt="4번 상자 점프맵 끝 절벽 선반 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+            </div>
           </article>
         </div>
 
@@ -1026,7 +848,7 @@
           <div class="red-border-info">
             <h3>D2 최신 기준: 확정 빨간 테두리(심층 시야) &amp; 리프레시 정보</h3>
             <ul class="bullet-list">
-              <li><strong>확정 빨간 테두리 1 (호손 주간 퀘스트):</strong> 탑의 호손에게 유리 금고 주간 퀘스트(<em>운명의 전환</em> 등 풀클리어 요구)를 받아 아테온까지 깨고 반납하면, <strong>해금되지 않은 무기 도안 1종을 확정 선택 구매</strong>할 수 있습니다.</li>
+              <li><strong>확정 빨간 테두리 1 (호손 주간 퀘스트):</strong> 탑의 호손에게 유리 금고 주간 퀘스트(<em>운명의 심층 시야 · Fated Deepsight</em>, 풀클리어 요구)를 받아 아테온까지 깨고 반납하면, <strong>해금되지 않은 무기 도안 1종을 확정 선택 구매</strong>할 수 있습니다.</li>
               <li><strong>확정 빨간 테두리 2 (아테온 후 카브르의 상자):</strong> 아테온 처치 후 나타나는 흰색 칼날 기둥(카브르의 상자)에서 계정당 주간 1회, <strong>정복의 전리품 20개</strong>로 원하는 무기의 <strong>심층 시야(빨간 테두리)</strong>를 확정 구매할 수 있습니다.</li>
               <li><strong>기원 속성 — 시간 초월 탄창 (Timelost Magazine):</strong> 막타 시 추가 궁극기 에너지를 얻으며, 궁극기가 끝날 때 무기가 예비 탄약에서 자동 재장전되고 탄창 크기가 일시적으로 2배가 됩니다.</li>
               <li><strong>5개 패턴 완성:</strong> 총 6종 무기(운명의 인도자, 합류의 시선, 프레디스의 복수, 내려진 판결, 헤젠의 복수, 교정 수단) 각 5개씩 심층 시야를 추출하면 무기 제작이 해금됩니다.</li>
@@ -1113,12 +935,12 @@
             <h3>벡스 신화배격자 촉매제 (오라클 5판 퍼즐)</h3>
             <p><strong>필수 조건:</strong> 파티원 중 최소 1명이 <strong>벡스 신화배격자</strong>를 보유한 상태(장착 권장)에서 한 인스턴스 내에 5개 발판을 모두 깨야 합니다.</p>
             <ol class="step-list">
-              <li><strong>1판 (깨어나는 폐허 직후 1번 상자 지나서):</strong> 점프 구간 진입 직전 왼쪽 절벽 아래 돌출 발판을 밟아 <strong>3개</strong> 오라클 순서대로 사격.</li>
-              <li><strong>2판 (비밀 통로 2번 상자 지나 우물 위):</strong> 우물 왼쪽 위 바위 발판에서 <strong>4개</strong> 사격.</li>
-              <li><strong>3판 (고르곤의 미궁 입구 계단 위):</strong> 고르곤 미궁 입구 오른쪽 높은 기둥 위 발판에서 <strong>5개</strong> 사격.</li>
-              <li><strong>4판 (사라지는 발판 점프맵 우측 절벽):</strong> 동굴 입구 왼쪽 아래 숨겨진 선반 발판에서 <strong>6개</strong> 사격.</li>
-              <li><strong>5판 (점프맵 끝 ~ 유리 왕좌 입구 앞):</strong> 유리 왕좌 거대한 문 직전 왼쪽 공중 발판(또는 우측 끝)에서 <strong>7개</strong> 사격.</li>
-              <li><strong>최종 수령:</strong> 5판을 모두 성공하면 <em>"유리 왕좌 앞에 새로운 융합체가 나타납니다"</em> 문구가 뜨고, 점프맵 끝 왼쪽 공중에 열린 <strong>벡스 포털</strong>을 밟으면 촉매제를 획득합니다!</li>
+              <li><strong>1판 (1번 상자 직후 오른쪽 동굴):</strong> 금고 문을 열고 1번 상자 쪽에서 오른쪽 동굴 안 벽면 발판을 밟아 <strong>3개</strong> 오라클을 순서대로 사격.</li>
+              <li><strong>2판 (비밀 통로 2번 상자 지나 우물 위):</strong> 2번 상자가 있는 비밀 통로 끝 우물 위쪽 바위 발판에서 <strong>4개</strong> 사격.</li>
+              <li><strong>3판 (3넴 후 고르곤 내려가는 비밀 통로):</strong> 기사단원 처치 후 좌측 비밀 통로로 내려가는 길목 발판에서 <strong>5개</strong> 사격.</li>
+              <li><strong>4판 (고르곤의 미궁 출구 오른쪽 절벽):</strong> 미궁을 빠져나와 점프맵 직전 오른쪽 절벽 발판에서 <strong>6개</strong> 사격.</li>
+              <li><strong>5판 (점프맵 끝 왼쪽 절벽 · 포털 앞):</strong> 사라지는 발판 점프맵 끝 왼쪽 공중 선반 발판에서 <strong>7개</strong> 사격.</li>
+              <li><strong>최종 수령:</strong> 5판을 모두 성공하면 유리 왕좌 거대한 문 왼쪽 공중에 열린 <strong>벡스 포털</strong>을 밟아 촉매제를 획득합니다!</li>
             </ol>
           </div>
         </div>
@@ -1214,9 +1036,9 @@
           <fieldset class="check-group">
             <legend>숨겨진 상자 &amp; 빨간 테두리 (6)</legend>
             <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (금고 문 입구 좌측)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (비밀 통로 절벽방)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3번 상자 (3넴 후 좌측 개구멍)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4번 상자 (고르곤 미궁 3큐브방)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (카브르의 시련 비밀 통로)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3번 상자 (고르곤 미궁 3큐브방)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4번 상자 (점프맵 끝 절벽 선반)</span></label>
             <label class="check-item"><input type="checkbox" data-check-id="red-hawthorne" /><span>확정 빨간 테두리 · 호손 주간 퀘스트</span></label>
             <label class="check-item"><input type="checkbox" data-check-id="red-kabr" /><span>확정 빨간 테두리 · 카브르의 상자 (전리품 20)</span></label>
           </fieldset>
@@ -1251,20 +1073,18 @@
           </div>
         </div>
         <ul class="source-list">
-          <li><strong>Steam 커뮤니티 한국어 가이드 (SCA):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2960686976" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2960686976</a></li>
-          <li><strong>Steam 커뮤니티 영문 맵 가이드 (Vault of Glass Maps):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2954605929" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2954605929</a></li>
-          <li><strong>Steam 커뮤니티 종합 공략 (Simple Guide to VoG):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2486981882" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2486981882</a></li>
-          <li><strong>Blueberries.gg (드랍 테이블 V2 인포그래픽 &amp; 리프레시 무기·상자 이미지):</strong> <a href="https://www.blueberries.gg/weapons/vault-of-glass-loot/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/vault-of-glass-loot/</a></li>
-          <li><strong>Shacknews (유리 금고 네임드별 드랍 &amp; 챌린지 정리):</strong> <a href="https://www.shacknews.com/article/124565/vault-of-glass-loot-table-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/124565/vault-of-glass-loot-table-destiny-2</a></li>
+          <li><strong>Steam 커뮤니티 한국어 가이드 (유리 금고 공략/가이드):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2920746510" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2920746510</a></li>
+          <li><strong>Blueberries.gg (드랍 테이블 인포그래픽 &amp; 리프레시 무기·상자 이미지):</strong> <a href="https://www.blueberries.gg/weapons/vault-of-glass-loot/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/vault-of-glass-loot/</a></li>
+          <li><strong>Eurogamer (숨겨진 상자 4개 위치 및 스크린샷):</strong> <a href="https://www.eurogamer.net/destiny-2-vault-of-glass-chest-locations-8005" target="_blank" rel="noopener noreferrer">https://www.eurogamer.net/destiny-2-vault-of-glass-chest-locations-8005</a></li>
         </ul>
       </footer>
     </main>
   </div>
 
-  <!-- 이미지 및 SVG 도식 라이트박스 모달 -->
+  <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">전술 도식 확대 보기</h3>
+      <h3 id="lightbox-caption">이미지 확대 보기</h3>
       <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
