@@ -1,15 +1,15 @@
 /**
- * Destiny 2 유리 금고(Vault of Glass) 공략 가이드 인터랙션 스크립트
+ * Destiny 2 레이드 공략 가이드 인터랙션 스크립트
  * - 이미지/SVG 라이트박스 (<dialog closedby="any"> + Safari 좌표 폴백)
  * - 역할별 탭 전환 (WAI-ARIA 키보드 내비게이션 + hidden="until-found" beforematch 동기화)
- * - 진행도 체크리스트 (localStorage 키: d2_vog_checklist_v1)
+ * - 진행도 체크리스트 (body[data-storage-key] 기반 localStorage 연동)
  * - 사이드바 및 모바일 상단 네비게이션 스크롤 스파이
  */
 
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "d2_vog_checklist_v1";
+  const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
 
   document.addEventListener("DOMContentLoaded", () => {
     initLightbox();
@@ -155,7 +155,7 @@
   }
 
   /**
-   * 3. 레이드 진행도 체크리스트 (localStorage: d2_vog_checklist_v1)
+   * 3. 레이드 진행도 체크리스트 (body[data-storage-key])
    */
   function initChecklist() {
     const checkboxes = Array.from(document.querySelectorAll("input[data-check-id]"));

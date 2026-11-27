@@ -9,7 +9,7 @@
 [레이드 이름 입력: 예) 마지막 소원 / 왕의 몰락 / 크로타의 최후 / 구원의 경계]
 
 작업 위치
-현재 저장소(`d2-raid-guides`)의 `./<레이드-영문-슬러그>/` 폴더에 정적 웹 페이지(`index.html`, `style.css`, `script.js`, `images/`)로 제작하고, 루트 `./index.html` 허브 카드도 함께 연결해줘. (UI/CSS/JS 구조는 `./vog/`를 기준으로 통일)
+현재 저장소(`d2-raid-guides`)의 `./<레이드-영문-슬러그>/` 폴더에 정적 웹 페이지(`index.html`, `images/`)로 제작하고, 공통 스타일/스크립트(`../assets/guide.css`, `../assets/guide.js`)를 연결한 뒤 루트 `./index.html` 허브 카드도 함께 활성화해줘. (`<body data-storage-key="d2_<레이드-영문-슬러그>_checklist_v1">` 지정, HTML 구조는 `./vog/` 및 `./garden-of-salvation/` 기준)
 
 역할
 너는 데스티니 가디언즈(Destiny 2) 한국 커뮤니티(디시인사이드 데가갤, 인벤, Steam 한국어 가이드, 아카라이브)의 최신 메타와 공팟 브리핑 문화를 완벽히 이해하는 베테랑 수호자이자, 프론트엔드 웹 개발자야.

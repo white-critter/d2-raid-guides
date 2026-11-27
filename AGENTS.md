@@ -7,12 +7,13 @@
 ## 1. 저장소 구조 및 UI/코드 컨벤션
 
 - **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
-- **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `last-wish/`, `salvations-edge/`) 아래에 다음 4가지 구성을 둡니다.
-  - `index.html`: 전체 공략 본문 (생략·축약 금지)
-  - `style.css`: 다크 테마 (`#0f1219` 배경, `#171c28` 카드, `#f5c542` 골드, `#4fc3f7` 시안, Pretendard 폰트), 듀얼 모니터 절반 화면(`900px~1000px`) 최적화, 좌측 고정 사이드바 + 좁은 화면 상단 드롭다운/가로 탭
-  - `script.js`: Vanilla JS 인터랙션 — 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 스크롤 스파이
+- **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
+  - `assets/guide.css`: 다크 테마 (`#0f1219` 배경, `#171c28` 카드, `#f5c542` 골드, `#4fc3f7` 시안, Pretendard 폰트), 듀얼 모니터 절반 화면(`900px~1000px`) 최적화, 좌측 고정 사이드바 + 좁은 화면 상단 드롭다운/가로 탭
+  - `assets/guide.js`: Vanilla JS 인터랙션 — 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 스크롤 스파이
+- **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `garden-of-salvation/`, `last-wish/`) 아래에는 다음 2가지만 둡니다.
+  - `index.html`: 전체 공략 본문 (생략·축약 금지, `../assets/guide.css`, `../assets/guide.js` 연결 및 `<body data-storage-key="d2_<raid-slug>_checklist_v1">` 지정)
   - `images/`: 로컬 저장된 모든 공략 맵·스크린샷·드랍 테이블 이미지
-- **기준 템플릿:** UI, CSS 클래스(`.diagram-figure`, `.diagram-grid`, `.chest-card-media`, `.tabs-container`, `.danger-box` 등)와 JS 구조는 [vog/](vog/)를 표준 레퍼런스로 삼아 일관성을 유지합니다.
+- **기준 템플릿:** HTML 구조, CSS 클래스(`.diagram-figure`, `.diagram-grid`, `.chest-card-media`, `.tabs-container`, `.danger-box` 등)는 [vog/](vog/) 및 [garden-of-salvation/](garden-of-salvation/)을 표준 레퍼런스로 삼아 일관성을 유지합니다.
 
 ---
 
