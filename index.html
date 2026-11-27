@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>데스티니 가디언즈 레이드 공략 모음 — Destiny 2 Raid Guides</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #0f1219;
+      --card: #171c28;
+      --card-elevated: #1e2536;
+      --gold: #f5c542;
+      --cyan: #4fc3f7;
+      --text: #e6ebf5;
+      --muted: #94a3b8;
+      --border: #273147;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(79, 195, 247, 0.1), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(245, 197, 66, 0.08), transparent 36%);
+      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px 64px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .raid-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .raid-card.active:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+    .raid-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0b0f18;
+      border-bottom: 1px solid var(--border);
+    }
+    .raid-thumb.placeholder {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #131823, #1b2232);
+    }
+    .raid-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+    .raid-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .raid-body h2 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--gold);
+    }
+    .raid-body p {
+      margin: 0;
+      font-size: 13.8px;
+      color: #cbd5e1;
+      flex: 1 1 auto;
+    }
+    .cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .raid-card.upcoming {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .raid-card.upcoming h2 {
+      color: var(--text);
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="tag">DESTINY 2 · 한국 공팟 실시간 공략집</span>
+      <h1>데스티니 가디언즈 레이드 공략 허브</h1>
+      <p class="lead">듀얼 모니터 한쪽에 띄워두고 실시간 콜아웃·역할 분담·드랍 테이블·진행도 체크리스트를 확인하며 클리어할 수 있는 정적 웹 가이드 모음입니다.</p>
+    </header>
+
+    <section class="grid" aria-label="레이드 목록">
+      <a href="./vog/" class="raid-card active">
+        <img src="./vog/images/hero_vog.jpg" alt="유리 금고 레이드 키 아트" class="raid-thumb" />
+        <div class="raid-body">
+          <div class="raid-meta">
+            <span>공개 완료 · D2 최신 기준</span>
+            <span>6인 레이드</span>
+          </div>
+          <h2>유리 금고 (Vault of Glass)</h2>
+          <p>0~5넴 전 구간 공략, 7위치/6분할 신탁 콜아웃, 고르곤 미궁 루트, 주간 챌린지 5종, 벡스 촉매제 및 심층 시야 드랍표 포함.</p>
+          <span class="cta">공략 페이지 열기 →</span>
+        </div>
+      </a>
+
+      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
+        <div class="raid-thumb placeholder">추후 추가 예정 (/last-wish/)</div>
+        <div class="raid-body">
+          <div class="raid-meta">
+            <span>준비 중</span>
+            <span>6인 레이드</span>
+          </div>
+          <h2>마지막 소원 (Last Wish)</h2>
+          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./last-wish/</code>)로 바로 연결할 수 있습니다.</p>
+        </div>
+      </article>
+
+      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
+        <div class="raid-thumb placeholder">추후 추가 예정 (/salvations-edge/)</div>
+        <div class="raid-body">
+          <div class="raid-meta">
+            <span>준비 중</span>
+            <span>6인 레이드</span>
+          </div>
+          <h2>구원의 경계 (Salvation's Edge)</h2>
+          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./salvations-edge/</code>)로 바로 연결할 수 있습니다.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Hosted on GitHub Pages · <a href="https://github.com/white-critter/d2-raid-guides" target="_blank" rel="noopener noreferrer">white-critter/d2-raid-guides</a></p>
+    </footer>
+  </main>
+</body>
+</html>
