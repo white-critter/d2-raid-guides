@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>마지막 소원 (Last Wish) 실시간 공팟 공략 가이드 — Destiny 2</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+  <script src="../assets/guide.js" defer></script>
+</head>
+<body data-storage-key="d2_last_wish_checklist_v1">
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- 좁은 화면(듀얼 모니터 절반 900~1000px 및 모바일) 상단 고정 네비게이션 -->
+  <header class="mobile-nav" aria-label="빠른 네임드 이동">
+    <div class="mobile-nav-top">
+      <div class="brand-badge">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <span class="brand-tag">D2 RAID GUIDE</span>
+        <strong>마지막 소원 (LW)</strong>
+      </div>
+      <div class="mobile-controls">
+        <span class="mini-progress-pill" id="mobile-progress-text">진행도 0/18</span>
+        <label for="section-jump" class="sr-only">섹션 빠른 선택</label>
+        <select id="section-jump" class="section-select">
+          <option value="#sec-prep">1. 사전 준비 &amp; 메타</option>
+          <option value="#sec-terms">2. 16문양 &amp; 용어 표</option>
+          <option value="#sec-wishwall">3. 소원의 벽 (1~14번)</option>
+          <option value="#sec-1">4. 1넴: 부패한 자 칼리</option>
+          <option value="#sec-2">5. 2넴: 부패한 자 슈로 치</option>
+          <option value="#sec-3">6. 3넴: 모르게스</option>
+          <option value="#sec-4">7. 4넴: 금고 열기</option>
+          <option value="#sec-5">8. 5넴: 천의 목소리 리븐</option>
+          <option value="#sec-6">9. 6넴: 여왕의 길</option>
+          <option value="#sec-chests">10. 솔로 상자 &amp; 호손 퀘스트</option>
+          <option value="#sec-challenges">11. 주간 챌린지 (5종)</option>
+          <option value="#sec-loot">12. 천의 목소리 &amp; 드랍표</option>
+          <option value="#sec-checklist">13. 진행도 체크리스트</option>
+          <option value="#sec-sources">14. 참고 출처</option>
+        </select>
+      </div>
+    </div>
+    <nav class="mobile-scroll-tabs" aria-label="가로 목차">
+      <a href="#sec-prep">메타/세팅</a>
+      <a href="#sec-terms">16문양/용어</a>
+      <a href="#sec-wishwall">소원의 벽</a>
+      <a href="#sec-1">1넴 칼리</a>
+      <a href="#sec-2">2넴 슈로치</a>
+      <a href="#sec-3">3넴 모르게스</a>
+      <a href="#sec-4">4넴 금고</a>
+      <a href="#sec-5">5넴 리븐</a>
+      <a href="#sec-6">6넴 여왕의길</a>
+      <a href="#sec-chests">상자/빨테</a>
+      <a href="#sec-challenges">챌린지</a>
+      <a href="#sec-loot">천목/드랍</a>
+      <a href="#sec-checklist">체크리스트</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <!-- 좌측 고정 사이드바 (1100px 이상) -->
+    <aside class="sidebar" aria-label="마지막 소원 목차">
+      <div class="sidebar-header">
+        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
+        <span class="brand-tag">DESTINY 2 최신 패치 기준</span>
+        <h1 class="sidebar-title">마지막 소원</h1>
+        <p class="sidebar-subtitle">Last Wish · 한국 공팟 실시간 시트</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-group-label">기본 세팅 &amp; 문양·소원</p>
+        <a href="#sec-prep" class="nav-link">1. 사전 준비 &amp; 메타</a>
+        <a href="#sec-terms" class="nav-link">2. 16문양 &amp; 용어 표</a>
+        <a href="#sec-wishwall" class="nav-link">3. 소원의 벽 (1~14번 코드)</a>
+
+        <p class="nav-group-label">네임드 (1~6넴) 공략</p>
+        <a href="#sec-1" class="nav-link">1넴 · 부패한 자 칼리</a>
+        <a href="#sec-2" class="nav-link">2넴 · 부패한 자 슈로 치</a>
+        <a href="#sec-3" class="nav-link">3넴 · 모르게스 (Morgeth)</a>
+        <a href="#sec-4" class="nav-link">4넴 · 금고 열기 (Vault)</a>
+        <a href="#sec-5" class="nav-link">5넴 · 천의 목소리 리븐</a>
+        <a href="#sec-6" class="nav-link">6넴 · 여왕의 길 (심장 운반)</a>
+
+        <p class="nav-group-label">보상 &amp; 심화 기믹</p>
+        <a href="#sec-chests" class="nav-link">솔로 상자 2곳 &amp; 호손 퀘스트</a>
+        <a href="#sec-challenges" class="nav-link">주간 챌린지 5종</a>
+        <a href="#sec-loot" class="nav-link">천의 목소리 &amp; 공통 드랍표</a>
+        <a href="#sec-checklist" class="nav-link">진행도 체크리스트</a>
+        <a href="#sec-sources" class="nav-link">참고 가이드 &amp; 출처</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-header">
+          <span>레이드 진행도</span>
+          <strong id="sidebar-progress-text">0 / 18</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="sidebar-progress-bar-wrap">
+          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+        </div>
+        <a href="#sec-checklist" class="btn-outline btn-sm">체크리스트로 이동</a>
+      </div>
+    </aside>
+
+    <!-- 우측 메인 공략 본문 -->
+    <main id="main-content" class="main-content">
+      <!-- 히어로 배너 -->
+      <section class="hero-card">
+        <div class="hero-media">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 소원 (Last Wish) · 꿈의 도시 황혼의 감시터 &amp; 모르게스">
+            <img src="./images/hero_lw.jpg" alt="데스티니 가디언즈 마지막 소원 레이드 모르게스 키 아트" class="zoomable-img" />
+          </button>
+          <span class="zoom-hint">클릭하여 확대</span>
+        </div>
+        <div class="hero-body">
+          <div class="badge-row">
+            <span class="badge badge-gold">D2 최신 기준 (무기 리프레시 · 심층 시야 · 강화 티어 반영)</span>
+            <span class="badge badge-cyan">일반 모드 등장 용사: 없음 (0종)</span>
+          </div>
+          <h2>마지막 소원 (Last Wish) 듀얼 모니터 실시간 공략</h2>
+          <p class="hero-desc">
+            꿈의 도시 황혼의 감시터에서 마지막 아함카라 <strong>천의 목소리 리븐</strong>과 굴복자 군세를 토벌하는 6인 대장정 레이드입니다.
+            <strong>심해의 시즌</strong> 리프레시 이후 전설 무기 8종이 <strong>심층 시야(빨간 테두리) 제작</strong>과 <strong>폭발적 계약</strong> 기원 속성을 지원하며, <strong>숨겨진 상자 2곳에서 미해금 장비도 드랍</strong>되어 1인 솔로 파밍 가치까지 매우 높습니다.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">전투 인카운터</span>
+              <strong>총 6개 네임드 (1~6넴)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">소원의 벽 &amp; 상자</span>
+              <strong>14개 소원 · 솔로 상자 2곳</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">확정 빨간 테두리</span>
+              <strong>호손 퀘스트 '오 심층 시야여'</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">레이드 경이</span>
+              <strong>천의 목소리 (에테르 열쇠 상자)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. 사전 준비 & 메타 로드아웃 -->
+      <section id="sec-prep" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2>사전 준비 &amp; 구간별 메타 로드아웃</h2>
+            <p class="section-lead"><strong>용사가 등장하지 않는 레이드</strong>이므로 기믹별 <strong>검/단기 폭딜 · 원거리 정밀 딜 · 이동 속도</strong>에 집중해 세팅하세요.</p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="sub-card">
+            <h3>보스 딜 추천 무기 (구간별)</h3>
+            <ul class="bullet-list">
+              <li><strong>소용돌이 칼날 검 (낙하하는 단두대 · 왕좌 쪼개기 · 비극의 시작 등) + 트랙터 대포:</strong> <strong>3넴 모르게스</strong> 및 <strong>5넴 리븐(원턴/발톱 딜)</strong> 1순위 국룰 세팅. 특히 리븐 원턴(치즈)에서는 근접 검·약화·초월/전기 폭발 궁극기 조합이 가장 빠릅니다.</li>
+              <li><strong>기생충 / 급조 유탄 발사기 (냉혹한 억제자 · 원한 서린 칼날):</strong> <strong>2넴 슈로 치</strong> 1/6 체력 순간 절단 및 <strong>5넴 리븐 원턴</strong> 최상위 대체 무기.</li>
+              <li><strong>여왕파괴자 / 정밀 선형 융합 소총 · 슬리퍼 시뮬런트 · 슬러그 산탄총:</strong> <strong>1넴 칼리</strong>(머리 약점이 작고 머리를 흔드므로 샷건·로켓·추진/여왕파괴자 추천) 및 <strong>5넴 리븐 정공법</strong> 낙하/입 약점용.</li>
+              <li><strong>한탄 (The Lament) + 샷건 / 고위력 검:</strong> <strong>4넴 금고</strong>에서 중앙으로 돌진하는 <em>리븐의 힘(기사)</em>과 <strong>6넴 여왕의 길</strong> 내 적을 1초 만에 녹이는 데 필수입니다.</li>
+            </ul>
+          </article>
+
+          <article class="sub-card">
+            <h3>잡몹 정리 · 기동성 &amp; 주의 무기</h3>
+            <ul class="bullet-list">
+              <li><strong>태양탄 · 중력자 창 · 삼위일체 악귀 · 이켈로스/볼트샷:</strong> 2넴 슈로 치·4넴 금고·6넴 여왕의 길에서 몰려오는 굴복자 노예/수행자 웨이브 처리 최상위.</li>
+              <li><strong>방패 관통(반보호막) 또는 파동 무기:</strong> 일반 용사는 없으나 <strong>2넴 슈로 치 후반부(2~3층)</strong> 및 <strong>4넴</strong> 일부 굴복자 시종/방패 잡몹 처리와 소원의 벽 사격용으로 <strong>파동/자동 소총</strong>을 챙기면 편합니다. (소원의 벽에 폭발 탄약·튕기는 탄약은 오폭 위험이 있으니 일반 정밀 탄환 무기 권장!)</li>
+              <li><strong>기동성 도구 (열정의 칼날 검 · 초월 갈고리 · 사자 광분):</strong> 4·6넴 주자 이동 및 2번 숨겨진 상자 절벽 횡단 시 크게 활약합니다.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="class-setup-caption">
+          <table class="data-table">
+            <caption id="class-setup-caption">직업별 공팟 표준 세팅 및 핵심 경이 방어구</caption>
+            <thead>
+              <tr>
+                <th>직업</th>
+                <th>추천 하위직업 &amp; 궁극기</th>
+                <th>핵심 경이 방어구</th>
+                <th>공팟 핵심 역할</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>워록</th>
+                <td data-label="하위직업">태양 <strong>광휘의 샘</strong> (1~5넴) / 프리즘·공허 (가시 폭탄)</td>
+                <td data-label="경이 방어구">불사조 프로토콜(2넴 릴레이 빛샘), 사자성가, 태양팔목(여왕의 길 잡몹)</td>
+                <td data-label="핵심 역할">1·2·3·5넴 <strong>빛의 샘</strong> 고정 설치, 슈로 치 릴레이·모르게스 등 뒤 안전 지대 보장</td>
+              </tr>
+              <tr>
+                <th>타이탄</th>
+                <td data-label="하위직업">전기 <strong>천둥충돌</strong> / 태양 <strong>화염 망치</strong> / 프리즘 (여명/황혼 무기고)</td>
+                <td data-label="경이 방어구">떨어지는 유성의 흉갑, 신스셉스(근접 폭딜), 위험한 추진력, 사자 광분(2번 상자)</td>
+                <td data-label="핵심 역할">5넴 리븐 <strong>유성 천충</strong>·1넴 칼리 순간 폭딜, 4넴 금고 기사 컷 탱커</td>
+              </tr>
+              <tr>
+                <th>헌터</th>
+                <td data-label="하위직업">공허 <strong>그림자 사격(닻)</strong> / 태양 <strong>황금총</strong> / 프리즘 <strong>고통과 공포</strong></td>
+                <td data-label="경이 방어구">오르페우스 리그(2·6넴 무한 구슬), 천체 나이트호크(1·5넴), 쌍두 거미의 계략</td>
+                <td data-label="핵심 역할">2넴 슈로 치·6넴 여왕의 길 <strong>닻으로 잡몹 묶기 및 아군 궁극기 리필</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. 16개 문양 콜아웃표 & 국룰 용어 -->
+      <section id="sec-terms" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2>16개 문양 콜아웃표 &amp; 한국 공팟 국룰 용어</h2>
+            <p class="section-lead">1넴(칼리)·2넴(슈로 치)·4넴(금고)·5넴(리븐) 전 구간에서 쓰이는 <strong>4종류×4변형 = 16개 문양</strong>과 한국어 공식 인게임 용어를 통일해 두세요.</p>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">문양표 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="16개 문양 차트 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-sym-v1" aria-selected="true" tabindex="0">4×4 인게임 정렬표</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-sym-v2" aria-selected="false" tabindex="-1">고해상도 벡터 추출본</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-sym-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 소원 16개 문양표 (1열 물고기 4종 · 2열 뱀 4종 · 3열 새 4종 · 4열 용 4종)">
+                <img src="./images/symbols_grid.webp" alt="마지막 소원 16개 문양 4x4 정렬표 (물고기 뱀 새 용)" class="zoomable-img" />
+              </button>
+              <figcaption>16개 문양 4×4 정렬표 · 좌측부터 물고기 / 뱀 / 새 / 용 4종씩 배치 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-sym-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 소원 16개 문양 고해상도 벡터 추출본 (Ginsor · 선명한 실루엣 구분용)">
+                <img src="./images/symbols_hd.png" alt="마지막 소원 16개 문양 고해상도 추출 이미지" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>고해상도 벡터 추출본 (Ginsor) · 소원의 벽 입력 및 뱀/용 구분 확인용 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="symbols-table-caption">
+          <table class="data-table">
+            <caption id="symbols-table-caption">16개 문양(심볼) 한국 공팟 국룰 콜아웃 vs 영문 LFG 호칭 (4×4 정렬표 기준)</caption>
+            <thead>
+              <tr>
+                <th>분류</th>
+                <th>1행 (상단)</th>
+                <th>2행</th>
+                <th>3행</th>
+                <th>4행 (하단)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>물고기 (Fish)</th>
+                <td data-label="1행"><strong>수초 물고기 / 좌측 물고기</strong><br /><code>Fish Left / Reeds</code></td>
+                <td data-label="2행"><strong>동그라미 / 태극 / 쌍물고기</strong><br /><code>Circle Fish / 69 Fish</code></td>
+                <td data-label="3행"><strong>위(점프) 물고기 / 솟는 물고기</strong><br /><code>Fish Up / Jump</code></td>
+                <td data-label="4행"><strong>휘어진(아래) 물고기 / 무지개</strong><br /><code>Down Fish / Curl</code></td>
+              </tr>
+              <tr>
+                <th>뱀 (Snake)</th>
+                <td data-label="1행"><strong>8자 뱀 / 눈사람 뱀</strong><br /><code>8 Snake / Double Head</code></td>
+                <td data-label="2행"><strong>S자 뱀 / 뒤집힌 쌍두 뱀</strong><br /><code>S Snake / Cloud</code></td>
+                <td data-label="3행"><strong>U자 뱀 / 구름(하트) 뱀</strong><br /><code>U Snake / Bowl</code></td>
+                <td data-label="4행"><strong>무한대(∞) 뱀 / 꼬리 무는 뱀</strong><br /><code>Infinity / Ouroboros</code></td>
+              </tr>
+              <tr>
+                <th>새 (Bird)</th>
+                <td data-label="1행"><strong>가지 위 새 / 앉아있는 새</strong><br /><code>Branch Bird</code></td>
+                <td data-label="2행"><strong>아래로 날개(하강) / 우는 새</strong><br /><code>Divebomb / Wing Down</code></td>
+                <td data-label="3행"><strong>위로 날개 / 나는 새</strong><br /><code>Flying / Big Wing</code></td>
+                <td data-label="4행"><strong>서있는 새 / 구멍 없는 새</strong><br /><code>Standing / Boring Bird</code></td>
+              </tr>
+              <tr>
+                <th>용 (Dragon)</th>
+                <td data-label="1행"><strong>목에 창(오른쪽 창) 꽂힌 용</strong><br /><code>Spear Neck / Right</code></td>
+                <td data-label="2행"><strong>왼쪽(위) 불 뿜는 용</strong><br /><code>Fire Left</code></td>
+                <td data-label="3행"><strong>오른쪽(앉아) 불 뿜는 용</strong><br /><code>Fire Right</code></td>
+                <td data-label="4행"><strong>왼쪽에 창 든 용</strong><br /><code>Spear Left / Held</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+          <table class="data-table">
+            <caption id="terms-caption">인게임 공식 한국어 명칭 vs 공팟 국룰 콜아웃</caption>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>인게임 공식 명칭 (영문)</th>
+                <th>국룰 콜아웃</th>
+                <th>효과 및 핵심 주의사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>유물(렐릭)</th>
+                <td data-label="공식 명칭">굴복자 정수 (Taken Essence)</td>
+                <td data-label="국룰"><strong>리븐의 눈 / 구슬</strong></td>
+                <td data-label="설명"><em>리븐의 눈</em> 처치 시 드랍. 소지 중 4초마다 디버프 누적(<strong>10스택 즉사</strong>). <strong>수류탄 키(Q/C)</strong>로 정화·저지·금고 해제!</td>
+              </tr>
+              <tr>
+                <th>3·6넴 구슬</th>
+                <td data-label="공식 명칭">굴복자의 힘 (Taken Strength)</td>
+                <td data-label="국룰"><strong>힘 / 스택 구슬</strong></td>
+                <td data-label="설명">3넴(모르게스)에서 최대 2개까지 획득(<strong>3개 즉사</strong>). 6넴 심장 내부에서도 타이머 연장용으로 습득.</td>
+              </tr>
+              <tr>
+                <th>4넴 좌/우</th>
+                <td data-label="공식 명칭">반그늘 (Penumbra) / 금환영 (Antumbra)</td>
+                <td data-label="국룰"><strong>반그늘(왼쪽) / 금환영(오른쪽)</strong></td>
+                <td data-label="설명">금고에서 정수 습득 시 무작위 부여. <strong>왼쪽=반그늘</strong>, <strong>오른쪽=금환영</strong>(흔히 "반그림자/본그림자"로도 혼용).</td>
+              </tr>
+              <tr>
+                <th>6넴 주자</th>
+                <td data-label="공식 명칭">운명이 선택한 자 (Fate's Chosen)</td>
+                <td data-label="국룰"><strong>심장 주자 / 남은 초 콜</strong></td>
+                <td data-label="설명">심장 보유자 타이머(15초)가 0초가 되면 심장 안으로 빨려 들어감. <strong>"3, 2, 1" 카운트에 본대 전원 거리 벌리기 필수!</strong></td>
+              </tr>
+              <tr>
+                <th>보상 열쇠</th>
+                <td data-label="공식 명칭">에테르 열쇠 / 빛나는 열쇠</td>
+                <td data-label="국룰"><strong>막보 열쇠 / 우주선 열쇠</strong></td>
+                <td data-label="설명">리븐 클리어마다 에테르 열쇠 1개 지급(여왕의 길 후 상자 개봉). 빛나는 열쇠는 2번 소원 우주선 상자 개봉용.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. 소원의 벽 (Wall of Wishes) -->
+      <section id="sec-wishwall" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">소원</span>
+          <div>
+            <h2>소원의 벽 (Wall of Wishes) 위치 및 1~14번 코드</h2>
+            <p class="section-lead">1넴 칼리 방 직전 숨겨진 방에서 5×4 원판을 쏴 문양을 맞추고 <strong>중앙 발판을 밟으면</strong> 체크포인트 직행·상자·업적 효과를 발동할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1단계: 1넴 칼리 정문 직전 수정 동굴 왼쪽(빨간 화살표) 절벽 아래로 하강">
+                <img src="./images/wish_kalli_door.jpg" alt="칼리 입구 직전 소원의 벽 샛길 화살표" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>① 칼리 문 앞 정면이 아닌 좌측 틈(화살표)으로 점프 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2단계: 물웅덩이에서 멀리 초록빛이 비치는 바위 선반을 타고 위로 이동">
+                <img src="./images/wish_green_path.jpg" alt="소원의 벽 초록 불빛 동굴 길찾기" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>② 물가 건너편 초록 빛이 보이는 선반 따라 올라가기 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3단계: 동굴 끝 5×4 소원의 벽 원판(사격해 문양 맞춘 뒤 바닥 원형 발판 밟기)">
+                <img src="./images/wish_wall_room.jpg" alt="소원의 벽 5x4 원판 및 활성화 발판" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>③ 5×4 문양 맞추기 후 바닥 발판 밟으면 소원 발동 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="wish-table-caption">
+          <table class="data-table">
+            <caption id="wish-table-caption">소원의 벽 1~14번 소원 전체 효과 (공팟·솔로 필수 소원은 굵게 강조)</caption>
+            <thead>
+              <tr>
+                <th>번호</th>
+                <th>효과</th>
+                <th>주요 활용처 &amp; 주의사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th><strong>1번 소원</strong></th>
+                <td data-label="효과"><strong>에테르 열쇠 1개 지급</strong></td>
+                <td data-label="활용"><strong>계정당 1회만 적용.</strong> 여왕의 길 끝 보물 방에서 1상자 더 열어 <em>천의 목소리</em> 확률 보너스 확보.</td>
+              </tr>
+              <tr>
+                <th>2번 소원</th>
+                <td data-label="효과">반짝이는 상자 스폰 (3~4넴 사이)</td>
+                <td data-label="활용">모르게스 후 오르는 길에 추가 상자 소환. <em>빛나는 열쇠</em>(드랍 아이템)로 열면 경이 우주선 획득.</td>
+              </tr>
+              <tr>
+                <th>3번 소원</th>
+                <td data-label="효과"><em>힘의 숫자</em> 문양 획득</td>
+                <td data-label="활용">전용 문양(엠블럼) 보상. 계정당 1회.</td>
+              </tr>
+              <tr>
+                <th><strong>4번 소원</strong></th>
+                <td data-label="효과"><strong>2넴 슈로 치 직행 텔레포트</strong></td>
+                <td data-label="활용"><strong>솔로 1번 상자 파밍</strong> 및 무기 촉매제/처치수 노가다 성지 체크포인트!</td>
+              </tr>
+              <tr>
+                <th><strong>5번 소원</strong></th>
+                <td data-label="효과"><strong>3넴 모르게스 직행 텔레포트</strong></td>
+                <td data-label="활용"><strong>솔로 2번 상자 파밍</strong>(역주행 점프맵) 및 모르게스 챌린지 트라이용.</td>
+              </tr>
+              <tr>
+                <th>6번 소원</th>
+                <td data-label="효과">4넴 금고 직행 텔레포트</td>
+                <td data-label="활용">금고 구간 체크포인트 이동.</td>
+              </tr>
+              <tr>
+                <th><strong>7번 소원</strong></th>
+                <td data-label="효과"><strong>5넴 천의 목소리 리븐 직행 텔레포트</strong></td>
+                <td data-label="활용"><strong>리븐 원턴(치즈) + 여왕의 길</strong>만 빠르게 돌 때 사용하는 공팟 최빈출 코드.</td>
+              </tr>
+              <tr>
+                <th>8번 소원</th>
+                <td data-label="효과"><em>Hope for the Future</em> 음악 재생</td>
+                <td data-label="활용">금고 구간 내 BGM 변경 이스터에그.</td>
+              </tr>
+              <tr>
+                <th>9번 / 10번</th>
+                <td data-label="효과">안전장치(9번) / 방랑자(10번) 대사 추가</td>
+                <td data-label="활용">레이드 진행 중 NPC 유머 나레이션 추가.</td>
+              </tr>
+              <tr>
+                <th>11번 / 12번</th>
+                <td data-label="효과">정밀 처치 시 색종이(11번) / 머리 꽃 장식(12번)</td>
+                <td data-label="활용">전투 연출 이스터에그 효과.</td>
+              </tr>
+              <tr>
+                <th><strong>13번 소원</strong></th>
+                <td data-label="효과"><strong>페트라의 경주 (무결점 모드)</strong></td>
+                <td data-label="활용"><strong>단 1명이라도 사망 시 즉시 궤도 추방!</strong> 칭호 <em>리븐의 파멸</em> 필수 업적용.</td>
+              </tr>
+              <tr>
+                <th><strong>14번 소원</strong></th>
+                <td data-label="효과"><strong>부패한 알(Corrupted Eggs) 5개 소환</strong></td>
+                <td data-label="활용">소원을 빈 상태여야 레이드 내부 5개의 알을 <em>소원 종결자</em> 활로 깨서 <em>저주파괴자</em> 칭호 달성 가능.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-lead">※ <strong>참고:</strong> 15번째 소원은 <em>소원의 시즌</em> 메인 스토리에서 별도로 공개되어 실제 벽 입력과 별개이며, 위 1~14번이 소원의 벽에서 직접 입력하는 공식 코드입니다.</p>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 소원 코드: 에테르 열쇠 추가 지급 (계정 1회 · 중앙 2칸 빈칸)">
+                <img src="./images/wish_01.jpg" alt="소원의 벽 1번 소원 문양 코드" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1번 소원 · 에테르 열쇠 1회 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4번 소원 코드: 2넴 슈로 치 직행 (1번 상자 및 킬 작업용 · 3행 중앙 1칸 빈칸)">
+                <img src="./images/wish_04.jpg" alt="소원의 벽 4번 소원 슈로 치 이동 코드" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4번 소원 · 2넴 슈로 치 이동 / 1번 상자 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5번 소원 코드: 3넴 모르게스 직행 (2번 상자 파밍용 · 중앙 아래 3칸 빈칸)">
+                <img src="./images/wish_05.jpg" alt="소원의 벽 5번 소원 모르게스 이동 코드" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>5번 소원 · 3넴 모르게스 이동 / 2번 상자 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="7번 소원 코드: 5넴 리븐 직행 텔레포트">
+                <img src="./images/wish_07.jpg" alt="소원의 벽 7번 소원 리븐 직행 코드" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>7번 소원 · 5넴 리븐 직행 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="13번 소원 코드: 페트라의 경주 (사망 시 즉시 궤도 추방 · 무결점 도전용)">
+                <img src="./images/wish_13.jpg" alt="소원의 벽 13번 소원 페트라의 경주 코드" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>13번 소원 · 페트라의 경주 무결점 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="14번 소원 코드: 레이드 내 부패한 알 5개 소환 (소원 종결자 활로 파괴)">
+                <img src="./images/wish_14.jpg" alt="소원의 벽 14번 소원 부패한 알 5개 코드" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>14번 소원 · 부패한 알 5개 소환 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 4. 1넴: 부패한 자 칼리 -->
+      <section id="sec-1" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">1넴</span>
+          <div>
+            <h2>부패한 자 칼리 (Kalli, the Corrupted)</h2>
+            <p class="section-lead">9개 발판 중 중앙 기둥에 뜬 <strong>3가지 문양(총 6발판)</strong>을 정화해 기사를 잡고, 중앙 딜 후 열린 <strong>안전 문 6개</strong>로 대피하는 첫 네임드입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>중앙 3문양 확인 → 6명 1인 1발판:</strong> 중앙 기둥 주위 <strong>3쌍(6개) 문양</strong>과 일치하는 외곽 9개 발판 중 <strong>6개만</strong> 밟습니다. (일반 공팟 국룰 · 챌린지는 9개 전부)</li>
+            <li><strong>검은 구체 밟지 말기 → 기사 처치:</strong> 발판이 3등분으로 나뉘며 검은 구체가 찬 구역은 즉사급 폭발을 일으키므로, <strong>빈 구역 1칸만</strong> 밟으며 5~6초 버티고 스폰된 기사를 처치해 중앙 방 아래 <strong>안전 문 1개씩</strong>을 엽니다.</li>
+            <li><strong>중앙 극딜 → 1인 1문 대피:</strong> 칼리가 중앙 원형 방으로 오면 폭딜하고, 화면이 하얗게 빛나며 <em>"부패한 자 칼리가 존재론적 무기를 준비합니다"</em>가 뜨면 바닥 아래 <strong>열린 작은 문에 1명씩</strong> 들어가 닫힐 때까지 버팁니다!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="1넴 칼리 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-1-v1" aria-selected="true" tabindex="0">구조도 (9발판 · 안전 문)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-1-v2" aria-selected="false" tabindex="-1">영문 치트시트 (Kaneis)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-1-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 칼리 경기장 구조도 (외곽 3-3-3 총 9발판 · 중앙 칼리 · 노랑/주황/초록 3쌍 안전 문)">
+                <img src="./images/map_1nem_arena.webp" alt="1넴 칼리 9개 발판 및 중앙 안전 문 구조도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1넴 칼리 경기장 구조도 · 외곽 3-3-3 발판 &amp; 중앙 6개 안전 문(S=문양 위치) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-1-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 칼리 영문 치트시트 (u/Kaneis_ · 중앙 문양 2인 배치 · 검은 구체 회피 · 6개 안전 문 대피)">
+                <img src="./images/map_1nem_kalli.png" alt="1넴 칼리 기믹 진행 영문 치트시트" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1넴 칼리 영문 치트시트 (u/Kaneis_) · 기믹 요약 1~4단계 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 칼리 입구/출구 기준 3쌍(빨강·노랑·주황) 안전 문 및 발판 연동 안내 GIF">
+                <img src="./images/kr_1nem_doors.gif" alt="1넴 칼리 입구 출구 기준 안전 문 및 발판 GIF" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>입구/출구 기준 발판 ↔ 안전 문 색상 쌍 안내 GIF (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 칼리 보스 방 중앙 2문양 기둥 및 뒤쪽 안전 문 전경">
+                <img src="./images/kalli_boss.webp" alt="1넴 칼리 보스 방 중앙 2문양과 안전 문 전경" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1넴 칼리 보스 방 · 중앙 2문양 확인 후 안전 문 대기 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="1넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-1-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-1-plate" aria-selected="false" tabindex="-1">발판 · 기사 담당 (전원 1인 1판)</button>
+            <button type="button" role="tab" id="tab-1-dps" aria-selected="false" tabindex="-1">딜 · 문 대피 · 고속 파밍</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-1-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (문양 확인 &amp; 발판 선점):</strong> 중앙 아래에 떠 있는 <strong>3가지 문양(총 6개)</strong>을 확인하고, 외곽 3방향(좌3 · 하단3 · 우3) 9개 발판 중 해당 문양이 그려진 <strong>6개 발판</strong>에 각 1명씩 흩어집니다.</li>
+                <li><strong>2단계 (구체 밟기 피하며 기사 컷):</strong> 발판의 3칸 중 2칸에 굴복자 검은 구체가 부풀어 오릅니다. 구체가 없는 <strong>안전한 1칸</strong>에 계속 옮겨 서 있다가 발판 빛이 터지면 등장하는 <strong>굶주린 기사</strong>를 즉각 잡습니다. (잡을 때마다 중앙 문 1개씩 개방)</li>
+                <li><strong>3단계 (중앙 딜 &amp; 안전 문 대피):</strong> 6명이 중앙으로 모여 빛의 샘을 깔고 칼리를 극딜합니다. 칼리가 공중으로 솟아 시전기를 모으면 바닥 아래 <strong>초록빛이 도는 열린 문</strong>에 <strong>1명씩</strong> 들어가 전멸기를 회피하고, 남는 체력을 마저 깎아 마무리합니다.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-1-plate" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>발판 위치 기억:</strong> 한 문양은 맵 전체 9개 발판 중 반드시 <strong>2곳에만</strong> 있습니다. 내가 1곳을 밟았으면 짝꿍이 다른 1곳을 밟게 됩니다.</li>
+                <li><strong>기사 처리 중요:</strong> 한 발판의 기사를 안 잡으면 열린 안전 문이 5개밖에 없어 <strong>반드시 1명이 문 밖에 갇혀 죽습니다!</strong> 본인 발판 기사를 못 잡았으면 바로 "내 발판 기사 도와주세요!" 콜을 하세요.</li>
+                <li>중간에 칼리가 본인 발판 근처로 와서 구체나 노예를 부리면 잠시 거리를 두면서 안전 칸을 밟으세요.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-1-dps" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>칼리 머리 크기 주의:</strong> 칼리는 머리가 작고 피격 시 고개를 젖히므로 <strong>무정부/슬러그/여왕파괴자/로켓</strong> 또는 <strong>황금총</strong>으로 1~2턴에 끊어내는 것이 가장 깔끔합니다.</li>
+                <li><strong>안전 문 규칙:</strong> 문 1개에는 <strong>최대 1명만</strong> 살 수 있습니다. 2명이 들어가면 둘 중 1명 또는 둘 다 사망하므로 문 앞에서 겹치지 않게 위/아래·좌/우 문을 빠르게 분산하세요. (총 3번 대피 사이클이 지나도 생존)</li>
+                <li><strong>로테이션 주간 1넴 파밍:</strong> 마지막 소원이 주간 레이드일 때, 칼리 문양을 무시하고 시작하자마자 칼리를 아나키/동결/광딜로 묶어 1분 컷하는 고속 <em>빨간 테두리 도안 파밍</em>이 유명합니다.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>안전 문 미달 / 2인 진입:</strong> 발판에서 소환된 기사를 6마리 다 못 잡거나 한 문에 2명이 들어가면 해당 인원이 전멸기(<em>존재론적 무기</em>)에 즉사합니다.</li>
+            <li><strong>자주 하는 실수:</strong> 1) 발판 3등분 중 부풀어 오른 검은 구체를 밟아 즉사. 2) 1차 딜 후 문 밖으로 너무 일찍 나갔다가 칼리의 후속 폭발에 죽는 사고 (<strong>바닥 문이 열린 뒤 구멍 색이 원래대로 가라앉고 문이 다시 열린 뒤</strong> 나오세요).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. 2넴: 부패한 자 슈로 치 -->
+      <section id="sec-2" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">2넴</span>
+          <div>
+            <h2>부패한 자 슈로 치 (Shuro Chi, the Corrupted)</h2>
+            <p class="section-lead"><strong>4분 제한 시간</strong> 안에 탑을 오르며 프리즘 3각 빔으로 보호막을 6번 벗겨 딜하고, 2·4차 딜 후 <strong>3×3 그림 퍼즐 방</strong> 2곳을 돌파해야 하는 스피드 레이스입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>4분 타이머 &amp; 3프리즘 삼각 쉴드 해제:</strong> 방 1·2(또는 3·4, 5·6)에 진입해 잡몹을 밀고, 보스 주위 발판 중 3개에서 프리즘을 주워 <strong>시계(또는 반시계) 옆 동료 프리즘을 쏴 삼각 레이저를 연결</strong>하면 보호막이 벗겨집니다.</li>
+            <li><strong>1/6씩 6회 딜 + 노래 저지(눈 구슬):</strong> 슈로 치가 <em>노래</em>를 영창해 화면이 붉어지면 <strong>리븐의 눈</strong>이 떨어뜨린 <strong>굴복자 정수(구슬)</strong>의 수류탄 키(Q)를 슈로 치에게 던져 끊어주세요. (총 6번 딜, 회당 최대 1/6만 깎임)</li>
+            <li><strong>3×3 그림 퍼즐(1·2층 각 1회):</strong> 2·4차 딜 사이 <em>그림 퍼즐 방</em>에 들어가면, 4명이 <strong>벽의 훼손된 그림과 같은 위치 3×3 발판에 동시에 올라</strong> 3개의 그림을 완성해 타이머를 초기화하고 윗층으로 올라갑니다!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 슈로 치 영문 치트시트 (4분 타이머 · 3프리즘 삼각 연결 · 3×3 그림 퍼즐 4인 동시 밟기 · 점프 발판)">
+            <img src="./images/map_2nem_shuro.png" alt="2넴 슈로 치 전체 기믹 치트시트" class="zoomable-img" loading="lazy" />
+          </button>
+          <figcaption>2넴 슈로 치 기믹 치트시트 · ① 4분 타이머 ② 3프리즘 연결 ③ 3×3 그림 퍼즐 ④ 층간 상승 발판 (클릭 시 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 슈로 치의 첨탑 외관 (1~3층 6회 딜 및 그림 퍼즐 2회 돌파)">
+                <img src="./images/shuro_tower.webp" alt="2넴 슈로 치의 첨탑 외관 인게임 전경" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>슈로 치의 첨탑 외관 · 1~3층 6회 딜과 2회 그림 퍼즐 돌파 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐의 눈 처치 시 드랍되는 굴복자 정수(Taken Essence · 수류탄 키로 슈로 치 노래 차단)">
+                <img src="./images/gimmick_essence.webp" alt="굴복자 정수 유물 소지 및 수류탄 시전 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>굴복자 정수(구슬) · 수류탄 키(Q/C)로 슈로 치 전멸기 차단 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="2넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-2-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-2-prism" aria-selected="false" tabindex="-1">프리즘 3명 (쉴드 해제)</button>
+            <button type="button" role="tab" id="tab-2-puzzle" aria-selected="false" tabindex="-1">퍼즐 방 4명 (1~4번 번호)</button>
+            <button type="button" role="tab" id="tab-2-interrupt" aria-selected="false" tabindex="-1">노래 차단 &amp; 잡몹 컷</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (1번 &amp; 2번 방 돌파):</strong> 문이 열리고 4분 타이머가 시작되면 잡몹(과 헌터 닻/워록 빛샘)을 밀어내며 프리즘을 줍습니다. 보스를 둘러싼 발판 중 <strong>3명이 동시에 프리즘을 들고 오른쪽(시계) 방향 동료 프리즘을 쏴</strong> 삼각형을 만들면 쉴드가 1/6 구간만큼 풀려 첫 폭딜을 넣습니다. 2번 방에서 동일 반복(체력 2/6 깎음).</li>
+                <li><strong>2단계 (1층 그림 퍼즐 방 — 타이머 리셋):</strong> 2번째 딜 후 오른쪽 문이 열리면 <em>퍼즐 1~4번</em> 담당자 4명이 벽(왼·중·오 중 켜진 그림)의 빈칸 4곳을 보고 <strong>바닥 3×3 발판의 같은 위치에 동시에 올라서서</strong> 그림 3개를 연달아 맞춥니다.</li>
+                <li><strong>3단계 (2층 3·4방 → 2차 퍼즐 → 3층 5·6방 클리어):</strong> 원형 점프 발판으로 2층에 올라가 3·4번 방(체력 4/6) 및 2차 퍼즐을 푼 뒤, 3층 5·6번 방에서 남은 2/6 체력을 마저 녹이면 클리어!</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-prism" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>전담 또는 1·2·3·4번 프리즘 지정:</strong> 보스 주위 원판 중 바닥에 흰 빛이 나는 발판이나 프리즘 3개를 각 1명이 줍습니다. (한 사람이 못 쏘거나 2명이 겹치면 쉴드가 안 깨지므로 <strong>"하나 둘 셋 사격!"</strong>으로 동시에 쏘세요)</li>
+                <li><strong>주변 잡몹 1순위 제거:</strong> 프리즘 들기 전 보스 앞 굴복자 노예/기사를 닻·빛샘으로 정리하지 않으면 프리즘을 들자마자 맞아 죽거나 넉백될 수 있습니다.</li>
+                <li>체력이 한 칸(1/6) 깎이면 슈로 치가 즉시 도망가므로 탄약을 아끼고 다음 방으로 이동하세요.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-puzzle" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>퍼즐 규칙 2가지:</strong> ① 4명이 <strong>동시에</strong> 빈칸 발판에 서야 입력 완료됩니다. ② <strong>같은 플레이어는 같은 발판을 2번 연속 밟을 수 없으며(데미지+초기화),</strong> 다른 발판은 가능하지만 헷갈리면 <strong>가장 안전하게 번호표 자리 교대</strong>를 씁니다!</li>
+                <li><strong>공팟 표준 1~4번 읽기:</strong> <strong>퍼즐 방 입구에서 벽을 마주 보고</strong>, 비어있는 4개 칸을 <code>위→아래, 왼쪽→오른쪽</code>(책 읽는 순서)으로 <strong>1번·2번·3번·4번</strong>이 각각 밟습니다. 만약 다음 그림에서 내가 밟았던 칸이 또 비어있다면 바로 <strong>"1번이랑 2번 자리 스왑!"</strong> 식으로 맞교대하세요.</li>
+                <li>나머지 2명(퍼즐 외 인원)은 퍼즐 방 안을 어지럽히지 않도록 <strong>중앙 발판 밖이나 입구에서 쫄(나오는 방패/노예)을 정리</strong>해 주세요.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-2-interrupt" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>노래(전멸기) 저지:</strong> 각 방마다 우측/후방에 뜨는 대장 <em>리븐의 눈</em>을 잡으면 <strong>굴복자 정수</strong>가 떨어집니다. <strong>경고 메시지(슈로 치가 멸망의 노래를 준비)가 뜨고 영창 모션이 시작될 때</strong> 1명이 정수를 주워 슈로 치 가까이 다가가 <strong>수류탄 키(Q/C)</strong>를 눌러 저지하세요!</li>
+                <li>정수를 너무 일찍 주우면 10스택 즉사 + 노래 차단 시전 속도가 빨라지므로 <strong>노래 영창 직전(또는 직후)에 줍는 것</strong>이 핵심입니다.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>4분 시간 초과 / 노래 저지 실패:</strong> 각 층 제한 시간 4분이 끝나거나 슈로 치의 전멸기 영창을 구슬로 끊지 못하면 전멸합니다.</li>
+            <li><strong>자주 하는 실수:</strong> 1) 3×3 그림 퍼즐 중 이미 밟았던 발판을 실수로 다시 밟아 즉사급 피해 + 퍼즐 꼬임 발생(자리 스왑 콜 필수!). 2) 5·6번 방(3층 최상층)에서는 보스 주변 굴복자 방패병/기사와 낙사 지형이 많아 프리즘 3각 연결이 방해받기 쉬우니 잡몹부터 밀고 3개 발판 위치를 침착하게 맞추세요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. 3넴: 첨탑의 수호자 모르게스 -->
+      <section id="sec-3" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">3넴</span>
+          <div>
+            <h2>첨탑의 수호자 모르게스 (Morgeth, the Spirekeeper)</h2>
+            <p class="section-lead">경기장에 솟아오르는 총 <strong>10개의 굴복자의 힘 구슬</strong>을 팀원이 나눠 먹어(최대 2스택) 딜 페이즈를 열고, 등 뒤 약점을 검으로 녹이는 구간입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>총 10개 힘 분배 (좌 3 · 우 3 분담):</strong> 시작 구슬 <strong>1개</strong> → 중앙/외곽에 2개씩 총 <strong>4웨이브(8개)</strong> → 마지막 구슬 <strong>1개</strong>까지 총 10개를 먹어야 딜이 열립니다.</li>
+            <li><strong>2스택 구속 → 정수 정화 &amp; 스택 승계:</strong> 혼자 <strong>3개(3스택)를 먹으면 즉사</strong>하며, 2개를 먹으면 움직일 수 없이 구속됩니다(<strong>움브랄 무력화</strong>). 이때 <em>리븐의 눈</em>에서 얻은 <strong>굴복자 정수</strong> 보유자가 다가와 <strong>수류탄 키(Q)</strong>로 구속을 풀어주고 2스택을 넘겨받습니다!</li>
+            <li><strong>등 뒤 약점 극딜 + 전멸기 차단:</strong> 10개를 다 먹으면 모르게스가 빛나며 등 뒤 혹 약점이 열립니다. 전원 등 뒤에 <strong>빛의 샘</strong>을 깔고 검으로 녹이면서, 전멸 게이지가 차면 정수 보유자 1명이 수류탄 키로 보스 전멸기를 끊어 마무리합니다!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 모르게스 영문 치트시트 (좌3/우3 힘 분배 · 최대 2스택 제한 · 굴복자 정수로 구속 해제 및 전멸기 차단)">
+            <img src="./images/map_3nem_morgeth.png" alt="3넴 모르게스 기믹 영문 치트시트" class="zoomable-img" loading="lazy" />
+          </button>
+          <figcaption>3넴 모르게스 치트시트 · ① 3:3 분배 ② 10개 소진(3스택 즉사) ③ 구속 정화 ④ 보스 전멸기 차단 (클릭 시 확대)</figcaption>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="3넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-3-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-3-clump" aria-selected="false" tabindex="-1">정석 스택 분배조 (3:3)</button>
+            <button type="button" role="tab" id="tab-3-cleanse" aria-selected="false" tabindex="-1">정화(구슬) 전담 1명</button>
+            <button type="button" role="tab" id="tab-3-dps" aria-selected="false" tabindex="-1">등 뒤 검딜 &amp; 추적탄 주의</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (첫 구슬 시작):</strong> 모르게스 앞의 첫 번째 <em>굴복자의 힘</em> 구슬 1개를 시작 담당자가 먹으면 전투가 시작됩니다(1스택).</li>
+                <li><strong>2단계 (구슬 8개 분배 &amp; 정화):</strong> 왼쪽/오른쪽 팀에서 정한 인원이 바닥에 뜨는 힘 구슬을 <strong>최대 2개씩</strong> 줍습니다. 2스택이 되어 구속(하얀 원에 갇힘)당한 팀원 1명이 생기면, 스택이 0인 인원이 <em>리븐의 눈</em>을 잡아 얻은 <strong>굴복자 정수</strong>로 다가가 <strong>수류탄 키(Q)</strong>를 눌러 풀어줍니다(해제자의 스택이 2가 되고 구속자는 0이 됨).</li>
+                <li><strong>3단계 (10번째 구슬 → 등 뒤 폭딜):</strong> 마지막 중앙 구슬까지 총 10개를 모두 먹으면 모르게스 등 뒤 혹 약점이 열립니다. 전원 <strong>모르게스 뒤쪽(또는 옆) 빛의 샘</strong>에 모여 검/샷건으로 녹이세요.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-clump" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>가장 실수가 적은 국룰 분배 (정화 최소화):</strong> 총 10스택 = <strong>최대 5명이 2스택씩 보유하고 정화자 1명만 0스택을 유지</strong>할 수 있습니다! 먼저 1명이 2스택에 도달해 구속되면, 0스택 정화자가 구속 정화를 사용해 2스택을 넘겨받고(총합 2스택 유지) 방금 풀려난 사람은 <strong>새로운 0스택 정화자</strong>로 교대해 나머지 인원이 순서대로 2스택을 채우면 됩니다.</li>
+                <li>실제로 공팟에서는 1명씩 2스택이 걸릴 때마다 채팅/음성으로 <strong>"왼쪽 기둥 구속 풀었어요!"</strong>라고 외쳐주면 정화자가 헷갈리지 않습니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-cleanse" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>스택 0 유지 필수:</strong> 정화를 맡은 플레이어는 절대 바닥의 힘 구슬을 먼저 먹으면 안 됩니다! 구속자를 정화할 때 <strong>구속자의 스택(2스택)이 정화자에게 그대로 옮겨오기 때문</strong>에, 이미 1스택 이상 갖고 있으면 정화하는 순간 3스택이 되어 그 자리에서 즉사합니다!</li>
+                <li>정화 후에도 <em>리븐의 눈</em>이 떨어뜨린 여분 구슬이 보이면 보스 딜 중 전멸기(모르게스가 힘을 모을 때 100% 도달 전)를 끊는 용도로 1개 들고 보스 옆에서 수류탄 키(Q)를 누르면 딜 타임을 추가로 연장할 수 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-3-dps" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>등 뒤 혹(백) 사격:</strong> 모르게스는 정면 배가 아니라 <strong>등 위에 부풀어 오른 하얀 혹</strong>이 치명타 약점입니다. (근접 검 베기 + 트랙터가 약점 위치 상관없이 최고 효율이라 빛샘 안에 비벼서 썰면 1턴 컷!)</li>
+                <li><strong>보라색 추적탄(Axion Dart) 처리:</strong> 보스가 주기적으로 공중에 쏘는 느린 추적 구체들을 사격해서 터뜨리지 않으면 빛샘 위에서 단체 사망할 수 있습니다. (소원 챌린지 <em>영원한 전투</em> 시에는 소형 오우거를 잡지 마세요!)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>3스택 즉사 &amp; 전멸 게이지 100%:</strong> 혼자 3개째 구슬을 먹거나, 구속된 팀원을 약 15초 내로 정화하지 못해 사망하면 스택 복구가 꼬여 모르게스의 <em>소멸의 힘</em> 100% 전멸기로 이어집니다.</li>
+            <li><strong>자주 하는 실수:</strong> 이미 1~2스택이 있는 상태에서 실수로 근처 힘 구슬에 닿거나, 정화자가 스택을 가진 채 구속자를 풀어주다가 동반 즉사하는 실수.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. 4넴: 금고 열기 (The Vault) -->
+      <section id="sec-4" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">4넴</span>
+          <div>
+            <h2>금고 열기 (Vault · 3방 문양 해독)</h2>
+            <p class="section-lead"><strong>계단 · 나무 · 바위(돌)</strong> 3개 방 발판을 밟아 중앙 3개 문양을 띄운 뒤, <strong>반그늘(좌)</strong>·<strong>금환영(우)</strong> 속성을 해독해 3라운드(총 9회) 잠금을 푸는 퍼즐 전투입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>방 이름 통일 (입구=계단 / 왼쪽=나무 / 오른쪽=바위):</strong> 중앙 3개 발판에 3명이 동시에 올라서면 각자의 방에 <strong>좌 · 중 · 우 3개 문양</strong>이 뜹니다.</li>
+            <li><strong>해독 공식 (가장 중요!):</strong> <strong>"A방이 자신의 가운데 문양을 부르면, 그 문양이 있는 상대방(B방)의 왼쪽 → B방이 <code>반그늘(Penumbra)</code> / 오른쪽 → B방이 <code>금환영(Antumbra)</code>!"</strong> (3개 방은 항상 <code>2:1</code> 비율이므로 2개 방이 같은 속성이면 남은 1개 방은 자동으로 반대 확정!)</li>
+            <li><strong>주자(러너) 동선 &amp; 기사 컷:</strong> 주자는 3방 중 열린 문 1곳에서 <em>리븐의 눈</em>을 잡아 <strong>굴복자 정수</strong>를 줍고, 벽이 닫히면 아군이 콜해준 열린 지하 통로를 돌아 중앙 정답 발판에서 <strong>수류탄 키(Q)</strong>로 정화! 그사이 수비조는 중앙으로 돌진하는 <strong>리븐의 힘(기사)</strong>을 칼로 쳐 들어오기 전에 잡습니다.</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 금고 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-4-v1" aria-selected="true" tabindex="0">구조도 (계단·나무·바위)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-4-v2" aria-selected="false" tabindex="-1">영문 치트시트 &amp; 해독 공식</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-4-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 금고 전체 구조도 (하단 STAIRS 계단 입구 · 좌상단 TREE 나무 · 우상단 ROCK 바위 · 시계/반시계 지하 통로)">
+                <img src="./images/map_4nem_arena.webp" alt="4넴 금고 계단 나무 바위 전체 구조도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4넴 금고 구조도 · 하단 계단(STAIRS) / 좌 나무(TREE) / 우 바위(ROCK) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-4-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 금고 영문 치트시트 (u/Kaneis_ · 중앙 문양 좌=Penumbra 반그늘 / 우=Antumbra 금환영 해독 공식 및 통로)">
+                <img src="./images/map_4nem_vault.png" alt="4넴 금고 해독 공식 영문 치트시트" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4넴 금고 치트시트 (u/Kaneis_) · 좌=반그늘(Penumbra) / 우=금환영(Antumbra) 공식 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="금고 해독 예시 GIF: 계단·나무·돌 3개 방의 문양을 대조해 반그늘(좌)/금환영(우) 판별하기">
+                <img src="./images/kr_4nem_decode.gif" alt="금고 계단 나무 돌 문양 해독 예시 GIF" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>해독 실전 예시 GIF · 3방 문양 대조로 반그늘·금환영 찾기 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="금고 1인 시점에서 보이는 좌·중·우 3개 문양 홀로그램">
+                <img src="./images/vault_symbols_3.webp" alt="금고 중앙 문양판 좌 중 우 3개 심볼 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>금고 해독 시야 · 좌 / 중 / 우 3개 문양 확인 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="금고 중앙 원형 방과 바닥 3개 발판 전경">
+                <img src="./images/vault_chamber.webp" alt="금고 중앙 원형 장치 및 발판 전경" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>금고 중앙 방 · 3발판 동시 점등 후 해독 시작 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="4넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-4-all" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" role="tab" id="tab-4-decode" aria-selected="false" tabindex="-1">해독 공식 (초보자 필독!)</button>
+            <button type="button" role="tab" id="tab-4-runner" aria-selected="false" tabindex="-1">주자 / 러너 (문양 잠금 해제)</button>
+            <button type="button" role="tab" id="tab-4-def" aria-selected="false" tabindex="-1">수비조 (리븐의 힘 기사 컷)</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (3발판 동시 탑승 &amp; 해독):</strong> 라운드 시작 시 계단·나무·바위 담당자 3명이 동시에 발판에 올라가면 회전 문양이 뜹니다. <strong>가운데 문양</strong>을 차례로 부르면 그 문양을 좌/우에 가진 <strong>상대방의 속성</strong>(왼쪽=<strong>반그늘</strong> / 오른쪽=<strong>금환영</strong>)이 판별되며, 3방은 항상 2:1 조합이므로 두 방을 확인해 3방(예: <code>계단 반, 나무 금, 바위 금</code>)을 확정합니다.</li>
+                <li><strong>2단계 (지하 통로 순환 &amp; 정수 정화):</strong> 3개의 방 중 1곳의 흑요석 벽이 열려 있습니다. 주자 1명이 들어가 <em>리븐의 눈</em>을 잡고 <strong>굴복자 정수</strong>를 주우면, 자신의 디버프(<strong>반그늘</strong> 또는 <strong>금환영</strong>)를 콜하고 아군이 열어놓은 우회 통로를 돌아 중앙 해당 속성 발판에 <strong>수류탄 키(Q)</strong>로 정화!</li>
+                <li><strong>3단계 (리븐의 힘 방어 × 3라운드):</strong> 한 라운드에 3명의 주자(또는 1~2명 교대)가 3개의 발판을 모두 정화하면 1라운드 종료. 총 <strong>3라운드(9번 정화)</strong>를 완료하면 클리어됩니다.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-decode" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>딱 이 3줄만 기억하세요:</strong>
+                  <br />① 첫 번째 사람이 자기 방 <strong>가운데 문양</strong>만 부릅니다. (예: "계단 가운데 8자뱀!")
+                  <br />② 그 문양을 화면에 가진 상대방(예: 나무 방 담당자)이 위치를 보고 "나무 <strong>왼쪽, 나무 반그늘(Penumbra)</strong>!" 또는 "나무 <strong>오른쪽, 나무 금환영(Antumbra)</strong>!"이라고 선언합니다. (<em>문양이 보인 내 방의 좌/우 위치가 곧 내 방의 속성입니다!</em>)
+                  <br />③ 이어서 그 두 번째 사람(나무 방)이 자기 방 <strong>가운데 문양</strong>을 불러 다음 방을 확정합니다. 3방은 <strong>항상 2:1 비율</strong>(반2·금1 또는 금2·반1)이므로 앞선 2방이 같으면 남은 1방은 자동으로 반대 확정, 앞선 2방이 다르면 마지막 방 가운데 문양까지 한 번 더 확인해 마무리합니다!</li>
+                <li><strong>외우기 팁:</strong> 영어/한글 모두 <strong>"왼 = 반(Left = Penumbra / 반그늘)"</strong>, <strong>"오 = 금(Right = Antumbra / 금환영)"</strong>! (또는 두 글자 <code>반그늘</code> ↔ 세 글자 <code>금환영</code>)</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-runner" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>반드시 1명씩만 진입:</strong> 열린 방 안에 정수를 주우러 2명이 들어가면 문이 닫혀 갇힐 수 있습니다. 한 번에 <strong>정확히 1명</strong>만 들어가세요.</li>
+                <li><strong>우회 통로 찾기:</strong> 정수를 줍는 순간 들어왔던 정문이 검은 벽으로 막히고, 양옆 작은 <strong>지하 통로 2개 중 1개만 열립니다</strong>(외부에서 어느 방 문이 열렸는지 보이므로 수비조가 "나무 열림!" 하고 알려주거나, 직접 열린 구멍을 따라 돌아 나오세요).</li>
+                <li>정수 디버프 10스택 전(40초)에 중앙 발판 위로 뛰어들어 <strong>수류탄 키(Q/C)</strong>를 눌러 잠금을 해제하세요. (다른 속성 발판에 실수로 누르면 실패!)</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-4-def" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>최우선 목표 — 리븐의 힘(검은 기사) 컷:</strong> 매 라운드 계단/나무/바위 방에서 거대한 <strong>리븐의 힘(기사)</strong>이 소환되어 중앙 원형 발판까지 천천히 걸어옵니다.</li>
+                <li>기사가 중앙 발판 중심부까지 도달해 칼을 바닥에 내리찍고 3~4초가 지나면 <strong>전원 전멸</strong>합니다! (<em>접근 금지</em> 챌린지 시에는 아예 각 방 문지방을 넘어 중앙에 발을 들이기 전에 잡아야 합니다.)</li>
+                <li><strong>한탄 (The Lament) / 고위력 검(단두대)</strong>과 샷건·궁극기를 아끼지 말고 주자가 도는 동안 중앙 앞까지 오는 기사를 1순위로 녹이세요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>리븐의 힘 칼 박기 전멸 / 시간 초과:</strong> 기사가 발판에 칼을 꽂고 일정 시간 내 처치하지 못하거나, 라운드 제한 시간이 끝나면 전멸합니다.</li>
+            <li><strong>자주 하는 실수:</strong> 1) 해독 시 <em>왼쪽/오른쪽</em>을 반대로 불러 <code>반그늘/금환영</code>을 뒤바꿔 꽂는 사고 (<strong>왼=반그늘, 오=금환영</strong> 재확인!). 2) 한 방에 러너가 두 명 들어가 문에 갇히는 사고.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8. 5넴: 천의 목소리를 내는 리븐 -->
+      <section id="sec-5" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">5넴</span>
+          <div>
+            <h2>천의 목소리를 내는 리븐 (Riven of a Thousand Voices)</h2>
+            <p class="section-lead"><strong>공팟 표준 원턴(치즈)</strong> 공략과 <strong>정공법(수정방·나무방 3:3 교대 &amp; 눈 6개 파괴)</strong>을 모두 정리했습니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>공팟 원턴(치즈) 3줄 핵심 요약 — 리븐을 그림자로 1페이즈 컷!</h3>
+          <ol>
+            <li><strong>6인 전원 수정방(파랑 · 좌측) 집결:</strong> 6명 모두 좌측 발판을 밟고 내려간 뒤, 리븐이 다른 방(나무)에서 먼저 오는지 확인합니다. <strong>방 벽 뒤에 거대한 리븐 그림자가 보이면 성공(이 방으로 늦게 옴 → 대기)!</strong> 그림자가 안 보이면 곧 리븐이 여기로 먼저 온다는 뜻이므로 <strong>방 왼쪽 벽 구석의 "아군과 합류" 발동 벽</strong>에 비벼 위로 복귀한 뒤 <strong>나무방(노랑 · 우측)</strong>으로 이동하세요!</li>
+            <li><strong>오른쪽 앞 발목(발톱) 아래 빛샘 · 트랙터 · 검/유탄 폭딜:</strong> 리븐이 방에 등장해 입이나 손으로 공격할 때 전원 오른쪽 발(발톱) 아래 붙어 <strong>트랙터/약화 + 빛샘 + 검/유탄/유성 천충</strong>으로 극딜해 한 번에 최종 체력 임계점(15% 이하)까지 깎습니다!</li>
+            <li><strong>승천 차원 파쿠르 → 최종 입안 심장 파괴:</strong> 체력이 다 깎이면 전원 <strong>승천 차원</strong>으로 빨려 들어갑니다. 1명 이상이 점프맵을 올라 <em>굴복자 구체</em>에 닿으면 본방으로 돌아오고, 즉시 리븐의 <strong>입안 검은 심장</strong>을 쏴 마무리합니다! (입안 딜 부족 시 전멸하므로 2차 탄약도 1~2발 남겨두세요)</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">전체 지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="5넴 리븐 전체 구조도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-5map-v1" aria-selected="true" tabindex="0">상층 구조도 (수정 좌 · 나무 우)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-5map-v2" aria-selected="false" tabindex="-1">영문 치트시트 (정공법 전체)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-5map-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5넴 리븐 상층 구조도 (스폰 정면 기준 왼쪽=파랑 수정방 Crystal, 오른쪽=노랑 나무방 Tree · 6개 발판 · 승천 포털)">
+                <img src="./images/map_5nem_upper.webp" alt="5넴 리븐 상층 수정방 나무방 진입 구조도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>5넴 리븐 상층 구조도 · 스폰 기준 좌=수정(Crystal) / 우=나무(Tree) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-5map-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5넴 리븐 정공법 전체 치트시트 (u/Kaneis_ · 수정/나무 방 교차 · 유도/정화 · 3회 눈 6개 스턴 · 낙하 종기 파괴)">
+                <img src="./images/map_5nem_riven.png" alt="5넴 리븐 정공법 영문 치트시트" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>5넴 리븐 영문 치트시트 (u/Kaneis_) · 정공법 1~4단계 요약 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">문양 방 콜아웃</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="5넴 리븐 문양 위치 지도 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-5sym-v1" aria-selected="true" tabindex="0">위치 명칭 (TOP / MID / PIT)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-5sym-v2" aria-selected="false" tabindex="-1">번호 표기 (L1~L5 / R1~R5)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-5sym-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐 정공법 방 내부 문양 정화 위치 (상=수정방 Crystal · 하=나무방 2층 Tree)">
+                <img src="./images/map_5nem_symbols.webp" alt="리븐 정공법 수정방 및 나무방 문양 정화 위치도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>정공법 문양 위치(Phantom Moon) · 위=수정방(Crystal) / 아래=나무방(Tree) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-5sym-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐 정공법 문양 번호 표기 (u/Kaneis_ · L1~L5 / T1~T2 / P1~P3 / R1~R5)">
+                <img src="./images/riven_symbols_loc_lr.png" alt="리븐 방 문양 위치 번호표 (L1~L5 R1~R5)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>문양 번호 표기(u/Kaneis_) · L/R/T/P 계단·구덩이 번호 기준 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">리븐 눈 번호표</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="5넴 리븐 눈 번호표 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-5eye-v1" aria-selected="true" tabindex="0">좌 L1~L5 / 우 R1~R5</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-5eye-v2" aria-selected="false" tabindex="-1">1~10 순차 (좌→우)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-5eye-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐 약점 눈 10개 번호표 (고대비 L1~L5 / R1~R5 · 정공법 및 1명 1눈 사격 기준)">
+                <img src="./images/riven_eyes_lr.webp" alt="리븐 약점 눈 L1~L5 R1~R5 번호표" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>리븐 눈 번호표 (L1~L5 / R1~R5 · L1·L2 지그재그 / R1~R3 상승 순서 주의!) (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-5eye-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐 약점 눈 10개 순차 번호표 (왼쪽에서 오른쪽 1~10번 · u/Kaneis_)">
+                <img src="./images/riven_eyes_1to10.png" alt="리븐 약점 눈 1~10번 번호표" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>리븐 눈 1~10번 번호표 (u/Kaneis_ · 왼쪽 1~5 / 오른쪽 6~10) (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="정공법 최상층 6인 집결 · 리븐 입 딜 및 눈 2개씩 3회(총 6개) 스턴 위치">
+                <img src="./images/map_5nem_stagger.webp" alt="리븐 정공법 최상층 6인 눈 6개 파괴 위치도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>정공법 최상층 · 3회 입 딜 후 지정된 눈 6개 파괴 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐 얼굴 정면 약점(입안 검은 구체 &amp; 10개 눈 배열)">
+                <img src="./images/riven_boss.webp" alt="천의 목소리 리븐 입안 약점 및 눈 모습" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>리븐 얼굴 약점 · 붉게 빛나는 눈 &amp; 입안 구체 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="정공법 낙하 딜 구간: 떨어지며 리븐 몸통의 하얀 종기(여드름) 파괴">
+                <img src="./images/riven_boils.webp" alt="리븐 낙하 페이즈 몸통 여드름 약점 사격" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>정공법 낙하 딜 · 하얀 종기 사격으로 대량 딜 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="최종 체력 도달 후 승천 차원 점프맵 정상 구체 도달 모습">
+                <img src="./images/riven_ascendant.webp" alt="리븐 승천 차원 점프맵 및 하얀 귀환 구체" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>승천 차원 · 정상 구체에 1명 이상 도달하면 본방 귀환! (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="5넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-5-cheese" aria-selected="true" tabindex="0">공팟 원턴 (치즈 공략)</button>
+            <button type="button" role="tab" id="tab-5-legit" aria-selected="false" tabindex="-1">정공법 전체 흐름 (3:3)</button>
+            <button type="button" role="tab" id="tab-5-eyes" aria-selected="false" tabindex="-1">정공법 눈 2+2+2 &amp; 문양 유도</button>
+            <button type="button" role="tab" id="tab-5-final" aria-selected="false" tabindex="-1">승천 차원 &amp; 입안 마무리</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-5-cheese" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (수정방 전원 집결 &amp; 그림자 확인):</strong> 6명 모두 스폰 기준 <strong>왼쪽 3개 발판</strong>에 서서 <strong>파랑 수정방</strong>으로 내려옵니다. 중앙 유리창·기둥 너머로 <strong>거대한 리븐의 그림자가 스쳐 지나가는지</strong> 확인하세요!</li>
+                <li><strong>2단계 (아군 합류 리셋 여부):</strong> <strong>그림자가 보이면</strong> 리븐이 나무방에 먼저 갔다가 곧 <strong>수정방으로 온다</strong>는 뜻이므로 그대로 수정방에서 잡몹을 컷하며 대기합니다. 만약 <strong>그림자가 안 보이면</strong> 리븐이 곧 수정방으로 온다는 신호이므로 즉시 방 왼쪽 벽 틈/모서리(<em>아군과 합류</em>)에 비벼 위층으로 올라간 뒤 전원 <strong>오른쪽 나무방</strong>으로 내려가 대기합니다!</li>
+                <li><strong>3단계 (등장 즉시 발톱 검딜 → 승천):</strong> 해당 방에 리븐이 얼굴을 내밀고 한쪽 손(발톱)을 땅에 짚으면, 전원 빛샘 + 트랙터 + 검/유탄/천충으로 <strong>오른쪽 발톱 아래</strong>를 미친 듯이 때려 최종 체력까지 단숨에 깎아 승천 차원으로 진입합니다.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-5-legit" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (3:3 분리 — 수정 좌 · 나무 우):</strong> 각 방에서 먼저 오는 리븐 조는 촉수를 유도해 찍히기 전에 쏘거나 입을 벌릴 때 입안을 쏴 <strong>눈 2개</strong>를 띄운 뒤 반대방에 콜합니다.</li>
+                <li><strong>2단계 (문양 정화 &amp; 엘리베이터 상승):</strong> 반대 방에서는 <em>리븐의 눈</em>을 잡아 얻은 <strong>굴복자 정수</strong> 보유자가 빛을 보지 못하고, <strong>창문(유리) 담당 팀원</strong>이 유리창에 뜬 문양과 방 내 공중 둥근 <em>구체</em> 위치(예: <code>계단 좌상단</code>)를 유도해 수류탄 키(Q)로 정화합니다! 정화가 끝나면 양쪽 다 엘리베이터가 열려 <strong>2층</strong>으로 올라가 역할(먼저 온 조 ↔ 나중 조)을 반대로 1번 더 반복합니다.</li>
+                <li><strong>3단계 (최상층 3회 눈 파괴 → 낙하 종기 딜):</strong> 양쪽이 최상층으로 합류하면 리븐이 3번 연속 나오며 입을 엽니다. 매번 입을 딜하며 <strong>앞선 방들에서 봤던 눈 2개씩 × 3번 = 총 6개 눈</strong>(중복 없이 1인 1눈 권장!)을 정확히 부수면 낙하 구간이 열립니다. 떨어지면서 리븐 몸통의 <strong>하얀 종기(여드름)</strong>를 전부 터뜨려 최종 체력까지 깎으세요!</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-5-eyes" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>눈 콜 통일:</strong> 공팟에서는 <strong><code>L1~L5 / R1~R5</code></strong> 또는 <strong><code>1~10번</code></strong> 중 하나를 시작 전 합의하고 채팅창에 눈 6개를 메모해 두면 실수가 없습니다. (예: <code>1차 L2 R4 / 2차 L1 L5 / 3차 R1 R3</code>)</li>
+                <li><strong>방별 촉수 &amp; 불 뿜기 기믹 (눈 2개 전달):</strong> 먼저 리븐이 온 방 조는 촉수를 유도하거나 불 뿜기 입안을 쏴 리븐을 스턴시킨 뒤, 빛나는 <strong>눈 2개</strong>를 쏘지 않고 번호만 읽어 반대 방에 전달합니다. 리븐이 반대 방(나중 방)으로 이동하면, 나중 방 조는 입안/촉수 딜 중 먼저 온 방이 불러준 <strong>그 2개의 눈만 정확히 파괴</strong>해 리븐을 쫓아낸 뒤 문양 정화를 마무리합니다. 이후 최상층에서 3회 연속 입 딜 → 눈 6개 파괴로 낙하 페이즈를 엽니다.</li>
+                <li><strong>주의:</strong> 반짝이지 않는 엉뚱한 눈을 1개라도 쏘면 즉시 전멸기(<em>리븐의 시선</em>)가 발동합니다! <em>기억의 힘</em> 챌린지 시에는 최상층 6눈 + 중간 2눈 포함 한 사람이 같은 위치 눈을 두 번 쏘면 안 됩니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-5-final" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>승천 차원 생존 팁:</strong> 체력이 15%(마지막 한 칸)에 도달하면 모든 아군이 <em>승천 차원</em>으로 이동합니다. 여기서 화면이 계속 깎이며 굴복자 방패병/홉고블린이 쏘므로 <strong>최소 1~2명만 빠르게 정상 구체를 밟고 나머지 인원이 죽지 않고 버티면</strong> 전원 본방으로 소환됩니다!</li>
+                <li><strong>최종 입안 검은 심장 파괴:</strong> 본방으로 돌아오면 리븐이 마지막 발악으로 입을 크게 벌립니다. 입안 깊은 곳 검은 구슬 약점을 사격해 체력 바 0%를 채우면 <em>여왕의 길</em>(6넴)으로 이어집니다. (원턴 때 탄약을 100% 다 쓰지 말고 입안 컷용 특수탄·중화기를 약간 남겨두세요!)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>오폭 (잘못된 눈 파괴) / 문양 오답:</strong> 1개라도 다른 눈을 건드리거나 정공법에서 틀린 문양을 정화하면 즉시 전멸합니다. (유탄·폭발 탄약·산탄 확산으로 옆 눈을 긁지 않게 주의!)</li>
+            <li><strong>자주 하는 실수:</strong> 1) 원턴(치즈)에서 수정방 왼쪽 벽 <em>아군 합류</em>를 너무 늦게 비벼 리븐에게 밟히거나 갇히는 사고. 2) 승천 차원에서 전원 낙사해 리셋. 3) 본방 귀환 후 탄약이 바닥나 리븐 입안 마지막 5%를 못 까서 전멸!</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9. 6넴: 여왕의 길 (Queenswalk) -->
+      <section id="sec-6" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">6넴</span>
+          <div>
+            <h2>여왕의 길 — 리븐의 심장 운반 (Queenswalk)</h2>
+            <p class="section-lead">무작위 지목되는 <strong>운명이 선택한 자</strong>가 리븐의 입에서 금고를 거쳐 테키언들이 기다리는 정화의 제단까지 심장을 릴레이 운반하는 마지막 대장정입니다.</p>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>3줄 핵심 요약</h3>
+          <ol>
+            <li><strong>타이머 카운트 &amp; 본대 거리 벌리기 (핵심!):</strong> 15초마다 무작위 1명이 <strong>운명이 선택한 자</strong>가 되어 심장을 듭니다. 주자의 타이머가 <strong>"3, 2, 1"</strong>이 되면 주위 원 밖으로 <strong>본대가 전원 떨어져야</strong> 주자 혼자만 심장 안으로 들어갑니다! (원 안에 있으면 같이 빨려 들어가 인원 부족으로 전멸 위험!)</li>
+            <li><strong>심장 내부: N-1개 먼저 먹고, 마지막 1개는 "3초!"에!</strong> 심장 안으로 들어간 인원수(<code>N</code>)만큼 <strong>굴복자의 힘 구슬</strong>이 뜹니다. 먼저 <code>N-1</code>개까지 미리 먹고 <strong>딱 1개만 남긴 채 대기</strong>했다가 바깥 주자의 <strong>"3초!" 카운트에 맞춰 마지막 1개를 먹어</strong> 바깥 타이머를 15초로 1회 초기화해 줍니다.</li>
+            <li><strong>금고 길 안내 (진행 방향 기준 왼쪽=바위 / 오른쪽=나무):</strong> 리븐 입 안 → 혀 미끄럼틀 → 어두운 수정 구덩이(왼쪽 발판)를 지나 <strong>금고 방</strong>에 역방향으로 도착하면 진행 방향 기준 <strong>바위(왼쪽)</strong> 또는 <strong>나무(오른쪽)</strong> 중 한쪽만 열려 있습니다. <em>지하 통로(굴복자 구슬 회피)</em>를 거쳐 <strong>테키언들이 기다리는 정화의 제단</strong>(중앙 구멍 아래 착지 후 계단 위 웅덩이)에 심장을 꽂으면 클리어!</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="6넴 여왕의 길 경로 지도 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-6-v1" aria-selected="true" tabindex="0">한국어 전체 루트</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-lw-6-v2" aria-selected="false" tabindex="-1">영문 치트시트 (Kaneis)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-6-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="6넴 여왕의 길 한국어 전체 루트 (하단 리븐 입 → 좌/우 꺾기 → 아픔 구덩이 왼쪽 길 → 금고 나무/돌 경로 → 신전 계단 하강 → GOAL 제단)">
+                <img src="./images/kr_6nem_route.webp" alt="6넴 여왕의 길 리븐에서 제단까지 한국어 경로 지도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>6넴 한국어 경로 지도 · 리븐 → 구덩이(왼쪽) → 금고(나무/돌) → 신전 구멍 하강 → GOAL (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-lw-6-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="6넴 여왕의 길 영문 치트시트 (u/Kaneis_ · 돔 밖 스택 누적 주의 · 0초 거리 벌리기 · 심장 내 1개씩 연장)">
+                <img src="./images/map_6nem_queenswalk.png" alt="6넴 여왕의 길 기믹 및 경로 영문 치트시트" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>6넴 영문 치트시트 (u/Kaneis_) · 돔/타이머/심장 내부 연장 규칙 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="6넴 여왕의 길 타이머 #1~#4 구간별 상세 경로 (Trees 빨강 / Rock 초록 경로 구분 · zaphodthegrate)">
+                <img src="./images/map_6nem_route.png" alt="6넴 여왕의 길 타이머 1~4 구간 상세 경로 지도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>타이머 #1~#4 구간별 목표 지점 &amp; 금고 Trees/Rock 분기 지도 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div role="tablist" aria-label="6넴 역할별 안내" class="tablist">
+            <button type="button" role="tab" id="tab-6-all" aria-selected="true" tabindex="0">전체 흐름 (릴레이)</button>
+            <button type="button" role="tab" id="tab-6-runner" aria-selected="false" tabindex="-1">심장 주자 (운명이 선택한 자)</button>
+            <button type="button" role="tab" id="tab-6-inside" aria-selected="false" tabindex="-1">심장 내부자 &amp; 호위조</button>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-6-all" tabindex="0">
+            <div class="tab-panel-inner">
+              <ol class="step-list">
+                <li><strong>1단계 (1번 주자 출발):</strong> 누군가 리븐 입 안 심장을 집어 <em>운명이 선택한 자</em>가 되면 전원 보라 돔(어둠 보호막) 안에 모여 함께 전진합니다. (돔 밖은 <em>스며드는 어둠</em> 10스택 즉사) 15초 뒤 1번 주자가 심장 안으로 들어가면 바로 옆 다음 지목자가 심장을 주워 이어 달립니다.</li>
+                <li><strong>2단계 (수정 구덩이 &amp; 금고 분기):</strong> 수정 구덩이 방은 바닥 낙사를 피하며 <strong>왼쪽 벽 발판 길</strong>로 건넙니다. 금고 입구에 들어서면 진행 방향 기준 <strong>바위(좌)</strong> 또는 <strong>나무(우)</strong> 중 문이 열린 한쪽으로만 쭉 돕니다.</li>
+                <li><strong>3단계 (신전 지하 통로 → 최종 제단 꽂기):</strong> <em>리븐의 힘(기사)</em>과 굴복자 홉고블린을 녹이며 반대편 <em>신전(계단) 방</em> 중앙 구멍 아래로 떨어지면 앞 계단 위에 빛나는 <strong>제단(단상)</strong>이 있습니다. 마지막 주자가 달려가 상호작용(E)으로 심장을 꽂으면 최종 클리어!</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-6-runner" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>카운트다운 의무:</strong> 심장 주자는 자기 타이머를 보다가 <strong>"5초... 3, 2, 1 밖으로!"</strong>를 반드시 크게 외쳐야 아군이 돔 밖으로 피할 수 있습니다. (열정의 칼날·초월 갈고리·이카루스 질주 등으로 빠르게 전진하되, 호위조가 <em>스며드는 어둠</em> 10스택에 죽지 않도록 4~5초마다 속도를 살짝 맞춰주세요.)</li>
+                <li><strong>마지막 주자 스킵 팁:</strong> 제단 계단 직전에서는 <strong>1번 내부자가 마지막 구슬로 타이머를 최대치로 연장</strong>해 주므로 남은 주자가 계단 끝까지 전력 질주해 꽂으면 됩니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-6-inside" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="bullet-list">
+                <li><strong>심장 내부 구슬 규칙:</strong> 심장 안으로 들어간 사람 수(<code>N</code>)만큼 바닥에 <em>굴복자의 힘</em> 구슬이 생성됩니다. (예: 안에 3명이 있으면 3개 생성) 먼저 <code>N-1</code>개까지 미리 먹고 <strong>마지막 구슬 딱 1개만 남긴 채 대기</strong>하세요!</li>
+                <li>외부 주자의 남은 타이머가 <strong>"3초!"</strong>가 되는 순간 남아 있던 <strong>마지막 구슬 1개</strong>를 줍는 즉시 바깥 주자의 타이머가 <strong>15초로 1회 초기화</strong>됩니다. (이 1회 연장 후 다음 주자가 교체될 때 안에 새로 들어오는 사람 수만큼 구슬이 다시 생성됩니다.)</li>
+                <li><strong>호위조 역할:</strong> 돔 안에서 <em>금고 문 앞 리븐의 힘</em>과 잡몹을 닻·로켓·유탄·검으로 순삭해 주자가 걸리지 않게 길을 뚫어주세요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸기 및 자주 하는 실수</h4>
+          <ul>
+            <li><strong>주자 교체 시간 초과 / 돔 밖 10스택 사망:</strong> 심장을 아무도 안 줍고 시간이 다 되거나, 주자 교체 시 본대가 돔 안쪽에 남아 <strong>2~3명이 동시에 심장 안으로 빨려 들어가면</strong> 바깥 인원이 부족해 전멸합니다!</li>
+            <li><strong>자주 하는 실수:</strong> 1) <em>"3, 2, 1"</em>에 도망치지 않고 주자 옆에 붙어있다가 함께 빨려 들어가는 사고. 2) 심장 내부에서 바닥의 구슬을 보자마자 혼자 2~3개를 한 번에 먹어 타이머 연장을 날리는 사고.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10. 숨겨진 상자 2곳 & 호손 주간 퀘스트 -->
+      <section id="sec-chests" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">보물</span>
+          <div>
+            <h2>숨겨진 상자 (2곳 · 솔로 파밍 가능) &amp; 확정 빨간 테두리</h2>
+            <p class="section-lead"><strong>마지막 소원의 독보적 특전:</strong> 다른 레이드와 달리 <strong>숨겨진 상자에서 아직 도감에 해금하지 않은 무기·방어구도 바로 드랍</strong>되며, 확률로 <strong>심층 시야(빨간 테두리)</strong>까지 나옵니다! (소원의 벽 이용해 캐릭터당 주간 2상자 = 계정 주간 최대 6회 솔로 파밍 가능)</p>
+          </div>
+        </div>
+
+        <div class="chest-grid">
+          <article class="sub-card">
+            <h3>1번 상자 · 슈로 치 다리 아래 (전 직업 100% 솔로 가능)</h3>
+            <p><strong>4번 소원</strong>으로 슈로 치에 이동한 뒤, 정면 보스 방으로 가지 말고 <strong>뒤를 돌아 바위·다리(아치) 쪽</strong>으로 역주행합니다. 다리 위에서 왼쪽 아래 아치형 철골 틈으로 점프해 내려간 뒤 다리 밑 동굴 선반을 따라가면 1번 상자가 있습니다. (점프 난이도 매우 낮음)</p>
+          </article>
+          <article class="sub-card">
+            <h3>2번 상자 · 모르게스 거대한 절벽 건너편 (이동 기술 필요)</h3>
+            <p><strong>5번 소원</strong>으로 모르게스에 이동한 뒤 뒤를 돌아 <strong>끊어진 거대 협곡 다리</strong>로 갑니다. 워록(열기 상승+이카루스+여명/초월 갈고리)·타이탄(사자 광분+열정의 칼날 검 비행)·헌터(초월 갈고리/칼날+조각난 스케이팅)로 건너편 <strong>동굴/나무 뿌리 틈</strong>으로 들어가 위로 오르면 2번 상자가 있습니다.</p>
+          </article>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 1단계: 4번 소원 이동 후 뒤쪽 큰 바위 기둥(화살표)과 아치형 다리 아래로 역주행">
+                <img src="./images/chest_1_backpath.jpg" alt="1번 상자 슈로 치 다리 역주행 바위 기둥 위치" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1번 상자 ① 4번 소원 후 뒤돌아 다리 아치(화살표)로 이동 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 2단계: 다리 밑 바위 선반 구석에 놓인 첫 번째 숨겨진 상자">
+                <img src="./images/chest_1_box.jpg" alt="1번 숨겨진 상자 다리 밑 바위 선반 실물 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1번 상자 ② 다리 아래 동굴 선반 위 상자 수령 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 1단계: 5번 소원 이동 후 뒤편 거대한 협곡 건너편 첨탑 조준 횡단">
+                <img src="./images/chest_2_gap.jpg" alt="2번 상자 모르게스 협곡 건너편 비행 횡단 지점" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>2번 상자 ① 5번 소원 후 뒤쪽 협곡 건너편 횡단 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 2단계: 착지 후 성채 외곽 바위 틈(화살표) 동굴을 올라가면 2번 상자 위치">
+                <img src="./images/chest_2_cave.jpg" alt="2번 상자 성채 옆 바위 틈 동굴 진입 입구" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>2번 상자 ② 건너편 성채 옆 동굴 틈(화살표) 진입 후 수령 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="sub-card">
+          <h3>D2 최신 기준: 호손 주간 퀘스트 '오 심층 시야여 (O Deepsight Mine)'</h3>
+          <ul class="bullet-list">
+            <li><strong>확정 빨간 테두리 + 구매 해금:</strong> 탑의 <em>수라야 호손</em>에게 주간 퀘스트 <strong>오 심층 시야여 (O Deepsight Mine)</strong>를 받아 <strong>마지막 소원 전 인카운터(1~6넴)를 완주</strong>하고 반납하면, <strong>미완성 무기 도안 1종을 확정 빨간 테두리로 지급</strong>받으며 그 주 호손 상점에서 <em>정복의 전리품</em>으로 추가 1종 구매까지 가능합니다! (여왕의 길만 깨는 것이 아니라 전 구간 클리어 카운트 필수)</li>
+            <li><strong>기원 속성 — 폭발적 계약 (Explosive Pact):</strong> 수류탄 능력을 활성화하면 무기의 안정성과 재장전 속도가 상승합니다. 치유 수류탄 및 수류탄 결정타 시 추가 중첩을 얻습니다.</li>
+            <li><strong>강화 제작 팁:</strong> 모든 제작 무기는 화성 유물에서 제작 가능하며, <em>위대한 사냥</em> 방어구 및 강화 무기 티어 시스템(모드/강화 특성) 지원 대상입니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11. 주간 챌린지 5종 -->
+      <section id="sec-challenges" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">도전</span>
+          <div>
+            <h2>주간 챌린지 (도전 모드) 5종 공략</h2>
+            <p class="section-lead">주간 로테이션 또는 클랜 현상금 완료 시 추가 보상(이중 드랍)과 <strong>'리븐의 파멸(Rivensbane)'</strong> 칭호 업적을 달성할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">1넴 · 칼리</span>
+              <h3>소환 의식 (Summoning Ritual)</h3>
+            </div>
+            <p><strong>조건:</strong> 6개만 밟는 것이 아니라 <strong>9개 발판 전부를 정화</strong>해 추가로 스폰되는 <strong>사나운 오우거(총 3마리 + 기사 9마리)까지 모두 처치</strong>한 뒤 칼리를 클리어해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 6명이 각 1발판씩 밟고, 중앙에 합류하기 전 3명이 남은 빈 3발판을 빠르게 추가 정화해 중앙에 나오는 오우거 3마리를 한꺼번에 녹이고 딜을 시작하세요.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">2넴 · 슈로 치</span>
+              <h3>어느 마녀 (Which Witch)</h3>
+            </div>
+            <p><strong>조건:</strong> 클리어까지 <strong>단 1명의 수호자도 슈로 치의 원거리 전기 탄막 공격에 피격당하면 안 됩니다.</strong> (주의: 타이탄 방벽이나 헌터 테더 등 설치물에 맞아도 실패 판정이 날 수 있습니다!)</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 프리즘 3명과 딜러 모두 슈로 치가 보라/전기 구체를 조준해 쏠 때 기둥 뒤에 엄폐하거나 움직이며 맞지 않게 주의하세요.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">3넴 · 모르게스</span>
+              <h3>영원한 전투 (Forever Fight)</h3>
+            </div>
+            <p><strong>조건:</strong> 전투 중 주기적으로 스폰되는 <strong>소형/중형 굴복자 오우거를 단 1마리도 죽이지 말고</strong> 모르게스만 처치해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 광역 폭발(태양탄·연쇄 번개·닻·독 등)로 오우거가 말라 죽지 않도록 잡몹 처리 시 오우거를 피해 쏘고, 구슬을 빠르게 모아 1턴 검딜로 끝내는 것이 가장 안전합니다.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">4넴 · 금고</span>
+              <h3>접근 금지 (Keep Out)</h3>
+            </div>
+            <p><strong>조건:</strong> <strong>리븐의 힘(검은 기사)이 중앙 금고 원형 방 안으로 진입하기 전에</strong> 각 방 입구·문지방 바깥에서 전부 처치해야 합니다.</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 수비조 2~3명이 중앙 발판에 서 있지 말고 아예 <em>계단/나무/바위 방 경계선 바로 앞</em>에 대기하며 스폰되자마자 샷건·검·로켓으로 컷하세요.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-head">
+              <span class="badge badge-gold">5넴 · 리븐</span>
+              <h3>기억의 힘 (Strength of Memory)</h3>
+            </div>
+            <p><strong>조건:</strong> 같은 수호자가 <strong>동일한 위치의 리븐 눈을 두 번 쏘는 것이 금지</strong>됩니다. (원턴 치즈를 하면 눈을 쏘기 전에 1페이즈가 끝나므로 거의 자동 실패하지 않고 <strong>눈 0회 사격으로 매우 쉽게 성공</strong>합니다!)</p>
+            <p class="challenge-tip"><strong>공략 팁:</strong> 정공법 진행 시에는 6명이 각 라운드마다 서로 다른 눈 번호를 맡아 중복 사격을 피해야 하지만, 원턴 치즈 공팟에서는 별도 신경 쓸 것 없이 클리어만으로 달성됩니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 12. 천의 목소리 & 공통 드랍 테이블 -->
+      <section id="sec-loot" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">드랍</span>
+          <div>
+            <h2>경이 무기 천의 목소리 &amp; 공통 드랍 테이블</h2>
+            <p class="section-lead">마지막 소원은 특정 네임드 고정이 아니라 <strong>1~6넴 전 구간과 숨겨진 상자에서 모든 8종 전설 무기 &amp; 방어구가 공통 드랍</strong>됩니다! (최종 상자에서만 경이 <em>천의 목소리</em> 등장)</p>
+          </div>
+        </div>
+
+        <div class="catalyst-panel">
+          <div class="catalyst-media">
+            <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 중화기 경이 융합 소총: 천의 목소리 (One Thousand Voices)">
+              <img src="./images/one_thousand_voices.jpg" alt="데스티니 가디언즈 경이 무기 천의 목소리 One Thousand Voices" class="zoomable-img" />
+            </button>
+          </div>
+          <div class="catalyst-info">
+            <h3>천의 목소리 (One Thousand Voices) 획득 규칙</h3>
+            <p><strong>획득 위치:</strong> 6넴 <em>여왕의 길</em> 클리어 후 테키언들이 있는 보물 방의 상자를 <strong>에테르 열쇠</strong>로 열 때 확률 드랍합니다. (1번 소원으로 에테르 열쇠 1개를 추가 획득해 마지막에 상자를 2개 열 수 있으며, 촉매제는 별도로 존재하지 않습니다.)</p>
+            <ul class="bullet-list">
+              <li><strong>누적 드랍 확률 보호:</strong> 초기 10%에서 시작해 전리품 상자에서 미획득 시마다 <strong>+2%씩 누적 상승해 최대 50%(20회 기준)</strong>까지 확률이 보정됩니다.</li>
+              <li><strong>여왕의 길 파밍 팁:</strong> 7번 소원으로 리븐 원턴 → 여왕의 길만 반복(특히 로테이션 주간에는 리븐 반복 클리어로 에테르 열쇠가 계속 지급)하면 비교적 빠르게 노릴 수 있습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 마지막 소원 드랍 테이블 (전 구간 공통 무기·방어구 드랍 + 막보 천의 목소리)">
+            <img src="./images/loot_table.png" alt="데스티니 가디언즈 마지막 소원 드랍 테이블 인포그래픽" class="zoomable-img" />
+          </button>
+          <figcaption>Blueberries.gg 마지막 소원 드랍 테이블 · 전 구간 공통 드랍 (클릭 시 전체 화면 확대)</figcaption>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 소원 리프레시 전설 무기 8종 외형 모음 (전부 심층 시야 제작 가능)">
+                <img src="./images/lw_weapons.jpg" alt="마지막 소원 전설 무기 8종 외형 모음" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>마지막 소원 전설 무기 외형 · 전부 심층 시야(빨간 테두리) 제작 지원 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-table-caption">
+          <table class="data-table">
+            <caption id="loot-table-caption">마지막 소원 전체 무기 8종(+경이 1종) 및 방어구 한국어 매핑 (전 인카운터 공통 풀)</caption>
+            <thead>
+              <tr>
+                <th>분류 / 드랍처</th>
+                <th>무기 · 방어구 한국어 명칭 (영문)</th>
+                <th>슬롯 · 속성 · 프레임</th>
+                <th>추천 퍽 / 파밍 팁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>중화기 로켓 (공통)</th>
+                <td data-label="무기명"><strong>최상위 포식자</strong> (Apex Predator)</td>
+                <td data-label="정보">태양 · 적응형 로켓 발사기</td>
+                <td data-label="팁"><strong>재구성 + 미끼와 스위치</strong> · 레이드 최상위 1순위 제작 필수 로켓!</td>
+              </tr>
+              <tr>
+                <th>특수 저격 (공통)</th>
+                <td data-label="무기명"><strong>패권</strong> (The Supremacy)</td>
+                <td data-label="정보">물리 · 속사 프레임 저격총</td>
+                <td data-label="팁"><strong>되감기 탄약 + 물리 진동</strong> (또는 네 번째 행운의 탄환) · 최상위 딜 보조·잡몹 지원 저격</td>
+              </tr>
+              <tr>
+                <th>주무기 핸캔 (공통)</th>
+                <td data-label="무기명"><strong>야수의 국가</strong> (Nation of Beasts)</td>
+                <td data-label="정보">전기 · 적응형 핸드 캐논</td>
+                <td data-label="팁"><strong>잠자리 + 볼트샷</strong> (이중 광역 전기 폭발 · 고난도 최애 핸캔)</td>
+              </tr>
+              <tr>
+                <th>주무기 활 (공통)</th>
+                <td data-label="무기명"><strong>천국의 독재자</strong> (Tyranny of Heaven)</td>
+                <td data-label="정보">태양 · 경량 전투 활</td>
+                <td data-label="팁"><strong>잠자리 + 백열</strong> (발당 이중 태양 폭발! 잡몹 정리 최고 효율 활)</td>
+              </tr>
+              <tr>
+                <th>특수 융합 (공통)</th>
+                <td data-label="무기명"><strong>테키언의 힘</strong> (Techeun Force)</td>
+                <td data-label="정보">전기 · 적응형 융합 소총</td>
+                <td data-label="팁"><strong>재구성/되감기 + 조절된 폭발</strong></td>
+              </tr>
+              <tr>
+                <th>주무기 파동 (공통)</th>
+                <td data-label="무기명"><strong>수다스러운 뼈</strong> (Chattering Bone)</td>
+                <td data-label="정보">물리 · 경량 파동 소총</td>
+                <td data-label="팁"><strong>속사 타격 + 물리 진동</strong></td>
+              </tr>
+              <tr>
+                <th>주무기 정찰/자소 (공통)</th>
+                <td data-label="무기명"><strong>변모</strong> (Transfiguration) · <strong>오랜 인연</strong> (Age-Old Bond)</td>
+                <td data-label="정보">물리 고위력 정찰 · 공허 고위력 자소</td>
+                <td data-label="팁"><em>변모</em>(되감기/물리 진동) · <em>오랜 인연</em>(퇴치 탄약/불안정 탄약)</td>
+              </tr>
+              <tr>
+                <th>방어구 (공통)</th>
+                <td data-label="방어구"><strong>위대한 사냥</strong> 세트 5부위 (Great Hunt Suit)</td>
+                <td data-label="정보">투구 · 건틀릿 · 가슴 · 다리 · 직업 아이템</td>
+                <td data-label="팁">전 인카운터 + 솔로 숨겨진 상자에서 공통 드랍</td>
+              </tr>
+              <tr>
+                <th>최종 보물 상자 (6넴)</th>
+                <td data-label="경이 무기"><strong>천의 목소리</strong> (One Thousand Voices)</td>
+                <td data-label="정보">태양 중화기 경이 융합 소총</td>
+                <td data-label="팁">여왕의 길 완료 후 에테르 열쇠로 여는 최종 상자 전용 드랍</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 13. 진행도 체크리스트 (localStorage 연동) -->
+      <section id="sec-checklist" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">체크</span>
+          <div class="checklist-header-row">
+            <div>
+              <h2>마지막 소원 주간 진행도 체크리스트</h2>
+              <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_last_wish_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
+            </div>
+            <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+          </div>
+        </div>
+
+        <div class="checklist-progress-bar">
+          <div class="progress-header">
+            <span>총 완료 항목</span>
+            <strong id="main-progress-text">0 / 18 (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <fieldset class="check-group">
+            <legend>네임드 클리어 (6)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 부패한 자 칼리</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 부패한 자 슈로 치</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 첨탑의 수호자 모르게스</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 금고 열기 (반그늘/금환영)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-5" /><span>5넴 · 천의 목소리 리븐</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-6" /><span>6넴 · 여왕의 길 (에테르 열쇠 상자)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>숨겨진 상자 &amp; 빨간 테두리 (3)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (4번 소원 · 슈로 치 다리 아래)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (5번 소원 · 모르게스 협곡 너머)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="red-hawthorne" /><span>확정 빨간 테두리 · 호손 퀘스트 (오 심층 시야여)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>주간 챌린지 (5)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 · 소환 의식 (9발판 + 오우거 3컷)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 · 어느 마녀 (원거리 탄막 0피격)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 · 영원한 전투 (소형 오우거 0킬)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 · 접근 금지 (기사 중앙 진입 전 컷)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-5" /><span>5넴 · 기억의 힘 (동일 눈 2회 사격 금지)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>소원의 벽 &amp; 칭호 목표 (4)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="wish-1" /><span>1번 소원 · 에테르 열쇠 추가 수령 (계정 1회)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="wish-2" /><span>2번 소원 · 반짝이는 상자 (빛나는 열쇠 우주선)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="wish-13" /><span>13번 소원 · 페트라의 경주 (무결점 달성)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="wish-14" /><span>14번 소원 · 부패한 알 5개 파괴</span></label>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 14. 참고 가이드 및 원본 출처 -->
+      <footer id="sec-sources" class="card section-block footer-sources">
+        <div class="section-header">
+          <span class="section-num">출처</span>
+          <div>
+            <h2>참고 가이드 및 이미지 원본 출처</h2>
+            <p class="section-lead">공략 텍스트 검증 및 로컬 이미지 수집에 참고한 공식·커뮤니티 출처 목록입니다.</p>
+          </div>
+        </div>
+        <ul class="source-list">
+          <li><strong>나무위키 (마지막 소원 한국어 공식 용어 · 칼리/금고 GIF · 여왕의 길 루트 · Phantom Moon 리븐 지도):</strong> <a href="https://namu.wiki/w/%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%86%8C%EC%9B%90(%EB%8D%B0%EC%8A%A4%ED%8B%B0%EB%8B%88%20%EA%B0%80%EB%94%94%EC%96%B8%EC%A6%88)" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%86%8C%EC%9B%90(%EB%8D%B0%EC%8A%A4%ED%8B%B0%EB%8B%88%20%EA%B0%80%EB%94%94%EC%96%B8%EC%A6%88)</a></li>
+          <li><strong>Reddit r/DestinyTheGame (u/Kaneis_ Last Wish 치트시트 · 리븐 눈 번호표 · 문양 위치):</strong> <a href="https://www.reddit.com/r/DestinyTheGame/comments/9yw6up/infographic_i_made_a_44_ft_long_last_wish_guide/" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/DestinyTheGame/comments/9yw6up/infographic_i_made_a_44_ft_long_last_wish_guide/</a></li>
+          <li><strong>Steam 커뮤니티 가이드 (Last Wish Raid Guide · u/Kaneis_ 미러):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1879473494" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=1879473494</a></li>
+          <li><strong>Steam 커뮤니티 가이드 (Destiny 2 | Last Wish - All 14 Wishes 코드 스크린샷):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2524100290" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2524100290</a></li>
+          <li><strong>Imgur (Queen's Walk 구간별 상세 경로 지도 v0.1.2b):</strong> <a href="https://imgur.com/gallery/v4GPhzV" target="_blank" rel="noopener noreferrer">https://imgur.com/gallery/v4GPhzV</a></li>
+          <li><strong>Blueberries.gg (마지막 소원 드랍 테이블 · 소원의 벽 입구 · 천의 목소리):</strong> <a href="https://www.blueberries.gg/weapons/destiny-2-last-wish-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/destiny-2-last-wish-loot-table/</a> · <a href="https://www.blueberries.gg/leveling/shuro-chi-wish-wall/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/leveling/shuro-chi-wish-wall/</a> · <a href="https://www.blueberries.gg/weapons/one-thousand-voices-exotic-catalyst/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/one-thousand-voices-exotic-catalyst/</a></li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 모달 -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-header">
+      <h3 id="lightbox-caption">이미지 확대 보기</h3>
+      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>

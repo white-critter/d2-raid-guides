@@ -320,11 +320,17 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 축성된 정신 회피: 큐브 테더로 닫힌 벡스 문 열기">
-            <img src="./images/1nem_tether_gate.webp" alt="1넴 테더 큐브 연결로 벡스 문 열기" class="zoomable-img" loading="lazy" />
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 축성된 정신 회피 전체 구조도 (u/TheRedDelilah · 하단 좌 1번 방 → 중앙 2~3번 방 → 상단 좌 꽃밭 통로)">
+            <img src="./images/map_1nem_evade.png" alt="1넴 축성된 정신 회피 전체 구조도" class="zoomable-img" loading="lazy" />
           </button>
-          <figcaption>1넴 큐브 테더로 다음 구역 문 열기 (클릭 시 확대)</figcaption>
+          <figcaption>1넴 전체 구조도 (u/TheRedDelilah) · 좌하단 시작 → 우측 경유 → 좌상단 꽃밭 통로 (클릭 시 확대)</figcaption>
           <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 축성된 정신 회피: 큐브 테더로 닫힌 벡스 문 열기">
+                <img src="./images/1nem_tether_gate.webp" alt="1넴 테더 큐브 연결로 벡스 문 열기" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1넴 큐브 테더로 다음 구역 문 열기 (클릭 시 확대)</figcaption>
+            </figure>
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 과부하 미노타우로스 등장 (스턴 후 즉시 처치)">
                 <img src="./images/1nem_overload.webp" alt="1넴 과부하 미노타우로스 처치 스크린샷" class="zoomable-img" loading="lazy" />
@@ -605,10 +611,27 @@
         </div>
 
         <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 신성화된 정신 전체 경기장 도식 (좌 파랑 포털/무릎 · 우 주황 포털/어깨 · 우선 복구 발판)">
-            <img src="./images/kr_4nem_map.webp" alt="4넴 신성화된 정신 경기장 전체 구조도" class="zoomable-img" loading="lazy" />
-          </button>
-          <figcaption>4넴 전체 구조도 · 좌=파랑(무릎) / 우=주황(어깨) · 노랑 별=우선 복구 발판 (클릭 시 확대)</figcaption>
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 신성화된 정신 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-gos-4-v1" aria-selected="true" tabindex="0">도식 (Gilded Geek)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-gos-4-v2" aria-selected="false" tabindex="-1">상세 지도 (Reddit)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-gos-4-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 신성화된 정신 전체 경기장 도식 (좌 파랑 포털/무릎 · 우 주황 포털/어깨 · 우선 복구 발판)">
+                <img src="./images/kr_4nem_map.webp" alt="4넴 신성화된 정신 경기장 전체 구조도" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4넴 도식 · 좌=파랑(무릎) / 우=주황(어깨) · 노랑 별=우선 복구 발판 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-gos-4-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 신성화된 정신 상세 지도 (u/TheRedDelilah · 좌 파랑 섬/무릎 · 우 빨강 섬/어깨 · 중계기·테더 박스·사이클롭스)">
+                <img src="./images/alt_4nem_map.png" alt="4넴 신성화된 정신 상세 지도 (u/TheRedDelilah)" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>4넴 상세 지도 (u/TheRedDelilah) · 좌 파랑(무릎)/우 빨강(어깨) 섬 &amp; 중계기·테더(+) 위치 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 보스 무릎(파랑) · 어깨(주황) 약점 파괴 시 열리는 포털">
@@ -694,7 +717,7 @@
         <div class="chest-grid">
           <article class="sub-card">
             <h3>1번 상자 · 1넴 후 거대 나무 점프 구간</h3>
-            <p>1넴 클리어 후 꽃밭 통로를 빠져나와 거대한 <strong>붉은 꽃과 흰 물줄기, 큰 나무 뿌리</strong>가 있는 점프 구간에 진입합니다. 정면 길로 계속 올라가는 중간 지점, <strong>왼쪽 절벽 아래 작은 동굴/선반 틈</strong>으로 내려가면 1번 숨겨진 상자가 놓여 있습니다. (신성 2번·3번 퍼즐과 같은 구역)</p>
+            <p>1넴 클리어 후 나무 구멍을 내려가면 거대한 <strong>붉은 꽃과 흰 물줄기, 움직이는 사각 승강기 기둥</strong>이 있는 지하 덤불 구간에 진입합니다. 왼쪽 나무 뿌리 길을 따라 승강기 기둥 바로 옆 <strong>벽면 작은 틈(앉아서 통과)</strong>으로 들어가면 1번 숨겨진 상자가 놓여 있습니다.</p>
           </article>
           <article class="sub-card">
             <h3>2번 상자 · 3넴 후 수직 절벽 점프 구간</h3>
@@ -705,22 +728,42 @@
         <figure class="diagram-figure">
           <div class="diagram-grid">
             <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 1단계: 1넴 클리어 후 붉은 꽃 옆 나무 구멍 아래로 하강">
+                <img src="./images/chest_1_drop.jpg" alt="1번 상자 루트 1넴 후 나무 구멍 하강 입구" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1번 상자 ① 1넴 후 붉은 화살표 나무 구멍 하강 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 2단계: 사각 승강기 기둥 왼쪽 절벽의 이끼 낀 나뭇가지 길로 접근">
+                <img src="./images/chest_1_crawl.jpg" alt="1번 상자 승강기 기둥 앞 이끼 낀 길 스크린샷" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1번 상자 ② 왼쪽 뿌리 길 지나 사각 승강기 기둥 접근 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 3단계: 승강기 기둥 바로 옆 틈새(화살표)로 앉아 들어가 상자 개봉">
+                <img src="./images/chest_1_pillar.jpg" alt="1번 상자 승강기 기둥 옆 숨겨진 틈새 위치" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>1번 상자 ③ 승강기 기둥 옆 틈새(화살표) 안 상자 수령 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 1단계: 회전하는 벡스 풍차 바퀴 날개를 타고 위로 상승">
                 <img src="./images/chest_2_wheel.jpg" alt="2번 상자 루트 회전 풍차 구조물 스크린샷" class="zoomable-img" loading="lazy" />
               </button>
-              <figcaption>① 회전 풍차 바퀴 날개 타고 상층으로 이동 (클릭 시 확대)</figcaption>
+              <figcaption>2번 상자 ① 회전 풍차 바퀴 날개 타고 상층으로 이동 (클릭 시 확대)</figcaption>
             </figure>
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 2단계: 폭포 지대 오른쪽 절벽 숨은 동굴 입구(빨간 원)">
                 <img src="./images/chest_2_cave.png" alt="2번 상자 폭포 지대 숨은 동굴 입구 위치" class="zoomable-img" loading="lazy" />
               </button>
-              <figcaption>② 폭포 지대 오른쪽 숨은 동굴(붉은 원) 진입 (클릭 시 확대)</figcaption>
+              <figcaption>2번 상자 ② 폭포 지대 오른쪽 숨은 동굴(붉은 원) 진입 (클릭 시 확대)</figcaption>
             </figure>
             <figure class="diagram-sub-item">
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 3단계: 동굴 안 나무 그루터기를 건넌 선반 위 2번 상자">
                 <img src="./images/chest_2_box.jpg" alt="2번 숨겨진 상자 개봉 스크린샷" class="zoomable-img" loading="lazy" />
               </button>
-              <figcaption>③ 동굴 내 나무 그루터기 건너 2번 상자 수령 (클릭 시 확대)</figcaption>
+              <figcaption>2번 상자 ③ 동굴 내 나무 그루터기 건너 2번 상자 수령 (클릭 시 확대)</figcaption>
             </figure>
           </div>
         </figure>
@@ -833,6 +876,32 @@
                 <img src="./images/divinity_step3.jpg" alt="네소스 합류 구역 숨겨진 통로 입구" class="zoomable-img" loading="lazy" />
               </button>
               <figcaption>사전 퀘스트 ③ 합류 구역 숨겨진 통로 예시 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="신성 1번 퍼즐: 1넴 직전 좌측 계단 방 지그재그 발판 테더 연결">
+                <img src="./images/divinity_puzzle1.jpg" alt="신성 1번 퍼즐 계단 방 지그재그 발판 연결" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>레이드 1번 퍼즐 · 계단 방 지그재그 테더 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="신성 6번 퍼즐 진입: 3넴 후 점프 구간 하단 백색 폭포 동굴">
+                <img src="./images/divinity_puzzle6_cave.jpg" alt="신성 6번 퍼즐 백색 폭포 동굴 전경" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>레이드 6번 퍼즐 · 백색 폭포 아래 동굴 진입 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="신성 7번 마지막 퍼즐 실전 연결: 바닥 6개 다이아 홀로그램 교차 테더">
+                <img src="./images/divinity_puzzle7_room.jpg" alt="신성 7번 마지막 퍼즐 다이아 홀로그램 실전 연결" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>레이드 7번 퍼즐 · 홀로그램 순서 교차 테더 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="신성 7번 마지막 퍼즐 start → 1~6번 발판 → end 순서 번호 배치도">
+                <img src="./images/divinity_puzzle7_grid.jpg" alt="신성 7번 마지막 퍼즐 1~6번 발판 번호 도식" class="zoomable-img" loading="lazy" />
+              </button>
+              <figcaption>레이드 7번 퍼즐 · start → 1~6번 → end 번호표 (클릭 시 확대)</figcaption>
             </figure>
           </div>
         </figure>
@@ -956,6 +1025,9 @@
         </div>
         <ul class="source-list">
           <li><strong>나무위키 (구원의 정원 한국어 맵 구조도 · 눈 구분 · 기믹 이미지):</strong> <a href="https://namu.wiki/w/%EA%B5%AC%EC%9B%90%EC%9D%98%20%EC%A0%95%EC%9B%90" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/%EA%B5%AC%EC%9B%90%EC%9D%98%20%EC%A0%95%EC%9B%90</a></li>
+          <li><strong>Reddit u/TheRedDelilah (Garden of Salvation 1·4넴 HD 지도 · Imgur ZXnytZi):</strong> <a href="https://www.reddit.com/r/destiny2/comments/r0n8by/vog_dsc_gos_raid_maps_both_labeled_and_blank_all/" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/destiny2/comments/r0n8by/vog_dsc_gos_raid_maps_both_labeled_and_blank_all/</a></li>
+          <li><strong>PowerPyx (1번 숨겨진 상자 하강·승강기 루트 스크린샷):</strong> <a href="https://www.powerpyx.com/destiny-2-garden-of-salvation-raid-walkthrough/" target="_blank" rel="noopener noreferrer">https://www.powerpyx.com/destiny-2-garden-of-salvation-raid-walkthrough/</a></li>
+          <li><strong>GameSpot (1번 상자 · 신성 1·6·7번 퍼즐 스크린샷):</strong> <a href="https://www.gamespot.com/articles/destiny-2-divinity-exotic-weapon-guide-how-to-earn/1100-6470434/" target="_blank" rel="noopener noreferrer">https://www.gamespot.com/articles/destiny-2-divinity-exotic-weapon-guide-how-to-earn/1100-6470434/</a></li>
           <li><strong>Shacknews (구원의 정원 기믹·포털·딜 페이즈 스크린샷):</strong> <a href="https://www.shacknews.com/article/114369/garden-of-salvation-raid-guide-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/114369/garden-of-salvation-raid-guide-destiny-2</a></li>
           <li><strong>Blueberries.gg (에피소드: 망령 리프레시 드랍 테이블 인포그래픽):</strong> <a href="https://www.blueberries.gg/weapons/garden-of-salvation-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/garden-of-salvation-loot-table/</a></li>
           <li><strong>Blueberries.gg (신성 Divinity 퀘스트 가이드 &amp; 무기 이미지):</strong> <a href="https://www.blueberries.gg/leveling/how-to-get-divinity/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/leveling/how-to-get-divinity/</a></li>
