@@ -47,6 +47,9 @@ body {
   line-height: 1.65;
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
+  /* 한국어는 어절 단위로 줄바꿈 (단어 중간에서 끊기지 않게) */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 img,
@@ -1126,6 +1129,22 @@ dialog#lightbox[open] {
   width: min(100%, 980px);
 }
 
+.lightbox-stage img {
+  cursor: zoom-in;
+}
+
+/* 한 번 더 클릭하면 원본 크기 (지도 글씨 확인용) — 가운데 정렬을 풀어야 좌상단이 잘리지 않음 */
+.lightbox-stage.is-zoomed {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.lightbox-stage img.is-zoomed {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
 /* ==========================================================================
    반응형 전환 (듀얼 모니터 절반 화면 900~1000px 및 모바일 <= 1099px)
    ========================================================================== */
@@ -1239,5 +1258,449 @@ dialog#lightbox[open] {
 
   .card {
     padding: 16px;
+  }
+}
+
+/* ==========================================================================
+   핵심 기믹 카드 (.key-card) — 네임드별 "이것만 알면 된다" 요약
+   - 한 줄 목표(.key-goal) + 번호 타일(.key-steps) + 전멸/딜/콜/용사(.key-facts)
+   - 강조는 <mark> 만 사용 (카드당 1~2곳), <strong> 남발 금지
+   ========================================================================== */
+
+.key-card {
+  background:
+    linear-gradient(180deg, rgba(245, 197, 66, 0.1), rgba(245, 197, 66, 0.02) 55%),
+    var(--card-elevated);
+  border: 1px solid rgba(245, 197, 66, 0.5);
+  border-radius: var(--radius-md);
+  padding: 16px 18px 18px;
+  margin-bottom: 18px;
+}
+
+.key-card-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #090b11;
+  background: var(--gold);
+  padding: 2px 9px;
+  border-radius: 4px;
+}
+
+.key-goal {
+  margin: 10px 0 14px;
+  font-size: clamp(17px, 2.1vw, 21px);
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.key-card mark,
+.overview-list mark {
+  background: linear-gradient(transparent 58%, rgba(245, 197, 66, 0.3) 0);
+  color: var(--gold);
+  padding: 0 1px;
+}
+
+.key-steps {
+  list-style: none;
+  counter-reset: key-step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.key-steps > li {
+  counter-increment: key-step;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 2px;
+  align-content: start;
+  background: rgba(9, 11, 17, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px 11px;
+}
+
+.key-steps > li::before {
+  content: counter(key-step);
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #090b11;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.key-step-title {
+  grid-column: 2;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.key-step-desc {
+  grid-column: 2;
+  font-size: 13.2px;
+  line-height: 1.5;
+  color: #b9c5d8;
+}
+
+.key-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.key-fact {
+  flex: 1 1 250px;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(9, 11, 17, 0.6);
+  font-size: 13.6px;
+  line-height: 1.5;
+}
+
+.key-fact dt {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.key-fact dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.key-fact-wipe {
+  flex-basis: 100%;
+  border-color: rgba(239, 68, 68, 0.55);
+  background: var(--danger-bg);
+}
+
+.key-fact-wipe dt {
+  color: #fca5a5;
+}
+
+.key-fact-dps dt {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   한눈에 보는 전체 공략 (#sec-overview) — guide.js가 .key-card에서 자동 생성
+   ========================================================================== */
+
+.overview-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overview-list a {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 10px 12px;
+  background: var(--card-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.overview-list a:hover {
+  border-color: rgba(245, 197, 66, 0.55);
+  background: #222a3d;
+  text-decoration: none;
+}
+
+.overview-num {
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 6px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  border-radius: var(--radius-sm);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.overview-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.overview-goal {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.overview-wipe {
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+.overview-wipe::before {
+  content: "전멸 ";
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   핵심만 보기 모드 (body.focus-mode) — 네임드 섹션에서 핵심 카드·지도·영상·전멸기만 표시
+   ========================================================================== */
+
+.focus-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 197, 66, 0.5);
+  background: transparent;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.focus-toggle::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+
+.focus-toggle:hover {
+  background: var(--gold-soft);
+}
+
+.focus-toggle[aria-pressed="true"] {
+  background: var(--gold);
+  color: #090b11;
+}
+
+.focus-toggle[aria-pressed="true"]::before {
+  background: currentColor;
+}
+
+.focus-toggle:focus-visible,
+.section-expand-btn:focus-visible,
+.video-facade:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.section-expand-btn {
+  display: none;
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.section-expand-btn:hover {
+  color: var(--cyan);
+  border-color: rgba(79, 195, 247, 0.5);
+}
+
+body.focus-mode .section-expand-btn {
+  display: block;
+}
+
+body.focus-mode .encounter-section:not(.is-expanded) > :not(.section-header, .key-card, .diagram-figure, .video-figure, .video-grid, .danger-box, .section-expand-btn) {
+  display: none;
+}
+
+body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
+  display: none;
+}
+
+/* ==========================================================================
+   영상 (YouTube 타임스탬프 퍼사드 · 클릭 전에는 로컬 썸네일만 로드)
+   ========================================================================== */
+
+.video-figure {
+  /* 지도보다 커 보이지 않도록 폭 제한 (지도가 주인공, 영상은 보조) */
+  max-width: 680px;
+  margin: 0 auto 18px;
+  background: #0b0f18;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.video-figure figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.video-grid .video-figure {
+  max-width: none;
+  margin: 0;
+}
+
+.video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+}
+
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  transition: opacity 0.15s ease, transform 0.25s ease;
+}
+
+.video-facade:hover img {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.video-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 14px;
+  border-radius: 999px;
+  background: rgba(9, 11, 17, 0.86);
+  border: 1px solid rgba(245, 197, 66, 0.6);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.video-play::before {
+  content: "";
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.video-time {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(9, 11, 17, 0.88);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.video-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
+.video-figure video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
+/* 단계 목록의 "1단계 (…):" 머리말을 골드로 — 훑어볼 때 단계 경계가 먼저 보이도록 */
+.step-list > li > strong:first-child {
+  color: var(--gold);
+}
+
+@media (max-width: 1099px) {
+  .mobile-controls .focus-toggle {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* 휴대폰에서는 상단 바가 3줄이 되지 않도록 장식 배지를 숨김 */
+  .mobile-nav .brand-tag {
+    display: none;
+  }
+
+  .section-select {
+    max-width: 150px;
+  }
+
+  .key-card {
+    padding: 14px;
+  }
+
+  .overview-list a {
+    grid-template-columns: 50px minmax(0, 1fr);
   }
 }

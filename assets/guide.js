@@ -12,12 +12,220 @@
   const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
 
   document.addEventListener("DOMContentLoaded", () => {
+    initOverview();
+    initFocusMode();
+    initVideoFacades();
     initImageSwitchers();
     initLightbox();
     initTabs();
     initChecklist();
     initNavigation();
   });
+
+  /**
+   * A. 한눈에 보는 전체 공략 (#sec-overview)
+   * 각 네임드 섹션의 .key-card(.key-goal / .key-fact-wipe)에서 자동 생성해
+   * 본문과 요약이 어긋나지 않게 한다. 목차(사이드바·상단 탭·드롭다운)에도 항목을 넣는다.
+   */
+  function initOverview() {
+    const hero = document.querySelector("main > .hero-card");
+    const encounters = Array.from(document.querySelectorAll("main > section.encounter-section[id]")).filter(
+      (sec) => sec.querySelector(".key-goal")
+    );
+    if (!hero || encounters.length === 0 || document.getElementById("sec-overview")) return;
+
+    const section = document.createElement("section");
+    section.id = "sec-overview";
+    section.className = "card section-block overview-section";
+    section.innerHTML =
+      '<div class="section-header"><span class="section-num">요약</span><div>' +
+      "<h2>한눈에 보는 전체 공략</h2>" +
+      '<p class="section-lead">네임드별 핵심 한 줄과 전멸 조건만 모았습니다. 줄을 누르면 해당 공략으로 이동합니다.</p>' +
+      "</div></div>";
+
+    const list = document.createElement("ol");
+    list.className = "overview-list";
+
+    encounters.forEach((sec) => {
+      const num = sec.querySelector(".section-num");
+      const title = sec.querySelector(".section-header h2");
+      const goal = sec.querySelector(".key-goal");
+      const wipe = sec.querySelector(".key-fact-wipe dd");
+
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `#${sec.id}`;
+
+      const numEl = document.createElement("span");
+      numEl.className = "overview-num";
+      numEl.textContent = num ? num.textContent.trim() : "";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "overview-name";
+      nameEl.textContent = title ? title.textContent.trim() : "";
+
+      const goalEl = document.createElement("span");
+      goalEl.className = "overview-goal";
+      goalEl.innerHTML = goal.innerHTML;
+
+      link.append(numEl, nameEl, goalEl);
+
+      if (wipe) {
+        const wipeEl = document.createElement("span");
+        wipeEl.className = "overview-wipe";
+        wipeEl.textContent = wipe.textContent.trim();
+        link.append(wipeEl);
+      }
+
+      li.append(link);
+      list.append(li);
+    });
+
+    section.append(list);
+    hero.insertAdjacentElement("afterend", section);
+
+    const sidebarNav = document.querySelector(".sidebar-nav");
+    if (sidebarNav) {
+      const navLink = document.createElement("a");
+      navLink.href = "#sec-overview";
+      navLink.className = "nav-link";
+      navLink.textContent = "★ 한눈에 보는 전체 공략";
+      sidebarNav.prepend(navLink);
+    }
+
+    const mobileTabs = document.querySelector(".mobile-scroll-tabs");
+    if (mobileTabs) {
+      const tabLink = document.createElement("a");
+      tabLink.href = "#sec-overview";
+      tabLink.textContent = "★ 한눈에";
+      mobileTabs.prepend(tabLink);
+    }
+
+    const select = document.getElementById("section-jump");
+    if (select) {
+      const option = document.createElement("option");
+      option.value = "#sec-overview";
+      option.textContent = "★ 한눈에 보는 전체 공략";
+      select.prepend(option);
+      select.value = "#sec-overview";
+    }
+  }
+
+  /**
+   * B. 핵심만 보기 모드
+   * 네임드 섹션에서 핵심 카드·지도·영상·전멸기만 남기고 상세 설명을 접는다.
+   * 선택은 모든 레이드 페이지가 공유한다 (localStorage: d2_guide_focus_mode).
+   */
+  function initFocusMode() {
+    const FOCUS_KEY = "d2_guide_focus_mode";
+    const encounters = Array.from(document.querySelectorAll("main > section.encounter-section")).filter((sec) =>
+      sec.querySelector(".key-card")
+    );
+    if (encounters.length === 0) return;
+
+    const buttons = [];
+
+    function readStored() {
+      try {
+        return localStorage.getItem(FOCUS_KEY) === "1";
+      } catch (_err) {
+        return false;
+      }
+    }
+
+    function syncExpandButtons() {
+      encounters.forEach((sec) => {
+        const btn = sec.querySelector(":scope > .section-expand-btn");
+        if (!btn) return;
+        const expanded = sec.classList.contains("is-expanded");
+        btn.textContent = expanded ? "상세 공략 접기" : "이 네임드 상세 공략 펼치기 (역할별 설명)";
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
+    }
+
+    function apply(isOn) {
+      // 켜고 끌 때 보고 있던 섹션이 화면 밖으로 밀려나지 않도록 기준 위치를 기억했다가 복원
+      const anchor = encounters.find((sec) => sec.getBoundingClientRect().bottom > 120);
+      const before = anchor ? anchor.getBoundingClientRect().top : 0;
+
+      document.body.classList.toggle("focus-mode", isOn);
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+      });
+      if (!isOn) {
+        encounters.forEach((sec) => sec.classList.remove("is-expanded"));
+      }
+      syncExpandButtons();
+
+      if (anchor) {
+        const after = anchor.getBoundingClientRect().top;
+        window.scrollBy({ top: after - before, behavior: "instant" });
+      }
+    }
+
+    function makeToggle() {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "focus-toggle";
+      btn.textContent = "핵심만 보기";
+      btn.title = "네임드별 핵심 카드·지도·전멸기만 남기고 상세 설명을 접습니다";
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        const next = !document.body.classList.contains("focus-mode");
+        try {
+          localStorage.setItem(FOCUS_KEY, next ? "1" : "0");
+        } catch (_err) {
+          // 저장 불가 환경에서는 현재 페이지에서만 동작
+        }
+        apply(next);
+      });
+      buttons.push(btn);
+      return btn;
+    }
+
+    const sidebarFooter = document.querySelector(".sidebar-footer");
+    if (sidebarFooter) sidebarFooter.prepend(makeToggle());
+
+    const mobileControls = document.querySelector(".mobile-controls");
+    if (mobileControls) mobileControls.prepend(makeToggle());
+
+    encounters.forEach((sec) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "section-expand-btn";
+      btn.addEventListener("click", () => {
+        sec.classList.toggle("is-expanded");
+        syncExpandButtons();
+      });
+      sec.append(btn);
+    });
+
+    apply(readStored());
+  }
+
+  /**
+   * C. YouTube 타임스탬프 영상 퍼사드 (.video-facade[data-yt-id])
+   * 클릭 전에는 로컬 썸네일만 보여 주고, 클릭하면 해당 시점부터 재생되는 iframe으로 교체한다.
+   */
+  function initVideoFacades() {
+    document.querySelectorAll(".video-facade[data-yt-id]").forEach((facade) => {
+      facade.addEventListener("click", () => {
+        const id = facade.getAttribute("data-yt-id");
+        if (!id || !/^[\w-]{6,20}$/.test(id)) return;
+        const start = parseInt(facade.getAttribute("data-yt-start") || "0", 10) || 0;
+
+        const frame = document.createElement("iframe");
+        frame.className = "video-frame";
+        frame.src =
+          `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1` + (start > 0 ? `&start=${start}` : "");
+        frame.title = facade.getAttribute("data-caption") || "공략 영상";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        facade.replaceWith(frame);
+      });
+    });
+  }
 
   /**
    * 0. 공략 이미지 2버전 스위처 ([data-img-switcher])
@@ -112,6 +320,13 @@
         const fullImg = document.createElement("img");
         fullImg.src = sourceImg.src;
         fullImg.alt = sourceImg.alt || caption;
+        fullImg.title = "클릭: 원본 크기로 확대 / 다시 클릭: 화면에 맞춤";
+        // 지도처럼 글씨가 작은 이미지는 한 번 더 눌러 원본 크기로 보고 스크롤할 수 있게 한다
+        fullImg.addEventListener("click", () => {
+          const zoomed = stage.classList.toggle("is-zoomed");
+          fullImg.classList.toggle("is-zoomed", zoomed);
+        });
+        stage.classList.remove("is-zoomed");
         stage.appendChild(fullImg);
       } else if (zoomType === "svg") {
         const sourceSvg = trigger.querySelector("svg");
@@ -210,6 +425,7 @@
 
     dialog.addEventListener("close", () => {
       stage.innerHTML = "";
+      stage.classList.remove("is-zoomed");
       clearLightboxSwitcher();
     });
 
@@ -395,12 +611,41 @@
       });
     }
 
+    // 상단 고정 바 높이(줄바꿈되면 달라짐)에 맞춰 앵커 이동 위치를 보정
+    const mobileNav = document.querySelector(".mobile-nav");
+    if (mobileNav && "ResizeObserver" in window) {
+      const syncScrollPadding = () => {
+        const height = mobileNav.offsetHeight;
+        document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 12}px` : "";
+      };
+      new ResizeObserver(syncScrollPadding).observe(mobileNav);
+      syncScrollPadding();
+    }
+
     if (sections.length === 0 || !("IntersectionObserver" in window)) return;
 
     function setActiveLink(sectionId) {
       const href = `#${sectionId}`;
       navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === href);
+        const isActive = link.getAttribute("href") === href;
+        link.classList.toggle("active", isActive);
+        // 가로 목차·사이드바에서 현재 항목이 보이도록 목차만 스크롤 (본문 스크롤은 건드리지 않음)
+        if (isActive) {
+          const scroller = link.closest(".mobile-scroll-tabs, .sidebar");
+          if (scroller && scroller.offsetParent !== null) {
+            if (scroller.classList.contains("mobile-scroll-tabs")) {
+              scroller.scrollTo({
+                left: link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2,
+                behavior: "smooth",
+              });
+            } else {
+              const top = link.offsetTop;
+              if (top < scroller.scrollTop + 60 || top > scroller.scrollTop + scroller.clientHeight - 120) {
+                scroller.scrollTo({ top: top - scroller.clientHeight / 2, behavior: "smooth" });
+              }
+            }
+          }
+        }
       });
       if (sectionSelect) {
         const matchingOption = Array.from(sectionSelect.options).find((opt) => opt.value === href);

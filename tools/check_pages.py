@@ -1,0 +1,165 @@
+"""레이드 페이지 정적 무결성 검사 (+ 선택: 이미지 width/height 채우기).
+
+사용법:
+  python tools/check_pages.py            # 검사만
+  python tools/check_pages.py --fix-dims # <img>에 width/height 속성을 실제 크기로 채움 (Pillow 필요)
+
+검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드 섹션의 .key-card /
+.key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일.
+"""
+import os
+import re
+import sys
+from html.parser import HTMLParser
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class Audit(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.errors = []
+        self.ids = {}
+        self.imgs = []
+        self.svg = 0
+        self.checks = 0
+        self.sections = []  # [id, has_key_card, wipe_count, has_summary]
+        self.cur = None
+        self.cur_depth = 0
+        self.yt = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get("class") or "").split()
+        if "id" in a:
+            self.ids[a["id"]] = self.ids.get(a["id"], 0) + 1
+        if tag == "img" and a.get("src"):
+            self.imgs.append(a["src"])
+        if tag == "svg":
+            self.svg += 1
+        if tag == "input" and "data-check-id" in a:
+            self.checks += 1
+        if "data-yt-id" in a:
+            self.yt.append(a["data-yt-id"])
+        if tag == "section" and "encounter-section" in cls:
+            self.cur = [a.get("id", "?"), 0, 0, 0]
+            self.cur_depth = len(self.stack)
+            self.sections.append(self.cur)
+        if self.cur is not None:
+            if "key-card" in cls:
+                self.cur[1] += 1
+            if "key-fact-wipe" in cls:
+                self.cur[2] += 1
+            if "summary-box" in cls:
+                self.cur[3] += 1
+        if tag not in VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            self.errors.append(f"닫는 태그 불일치 </{tag}> (line {self.getpos()[0]}, 열린 태그: {self.stack[-3:]})")
+            if tag in self.stack:
+                while self.stack and self.stack[-1] != tag:
+                    self.stack.pop()
+                self.stack.pop()
+            return
+        self.stack.pop()
+        if self.cur is not None and tag == "section" and len(self.stack) == self.cur_depth:
+            self.cur = None
+
+
+def fix_dims(path, folder):
+    from PIL import Image
+
+    text = open(path, encoding="utf-8").read()
+    count = 0
+
+    def repl(match):
+        nonlocal count
+        tag = match.group(0)
+        src = re.search(r'src="(\./images/[^"]+)"', tag)
+        if not src:
+            return tag
+        file_path = os.path.join(folder, src.group(1)[2:].replace("/", os.sep))
+        if not os.path.exists(file_path):
+            return tag
+        with Image.open(file_path) as im:
+            width, height = im.size
+        tag = re.sub(r'\s(?:width|height)="\d+"', "", tag)
+        count += 1
+        return re.sub(r"\s*/?>$", f' width="{width}" height="{height}" />', tag)
+
+    new_text = re.sub(r"<img\b[^>]*>", repl, text)
+    if new_text != text:
+        open(path, "w", encoding="utf-8", newline="\n").write(new_text)
+    return count
+
+
+def main():
+    do_fix = "--fix-dims" in sys.argv
+    failed = False
+    for slug in sorted(os.listdir(ROOT)):
+        folder = os.path.join(ROOT, slug)
+        page = os.path.join(folder, "index.html")
+        if not os.path.isdir(os.path.join(folder, "images")) or not os.path.exists(page):
+            continue
+        if do_fix:
+            print(f"[{slug}] width/height 채움: {fix_dims(page, folder)}개")
+        text = open(page, encoding="utf-8").read()
+        audit = Audit()
+        audit.feed(text)
+        problems = list(audit.errors)
+        if audit.stack:
+            problems.append(f"닫히지 않은 태그: {audit.stack}")
+
+        local = sorted({s[len('./images/'):] for s in audit.imgs if s.startswith("./images/")})
+        on_disk = sorted(os.listdir(os.path.join(folder, "images")))
+        for name in local:
+            file_path = os.path.join(folder, "images", name)
+            if not os.path.exists(file_path):
+                problems.append(f"이미지 없음: {name}")
+            elif os.path.getsize(file_path) < 5000:
+                problems.append(f"5KB 미만: {name}")
+        orphans = [n for n in on_disk if n not in local]
+        if orphans:
+            problems.append(f"미사용 이미지 {len(orphans)}개: {orphans}")
+        dup = [k for k, v in audit.ids.items() if v > 1]
+        if dup:
+            problems.append(f"중복 id: {dup}")
+        for sid, key, wipe, summary in audit.sections:
+            if key != 1:
+                problems.append(f"#{sid}: .key-card {key}개 (1개여야 함)")
+            if wipe != 1:
+                problems.append(f"#{sid}: .key-fact-wipe {wipe}개 (1개여야 함)")
+            if summary:
+                problems.append(f"#{sid}: .summary-box 남아 있음")
+        if audit.svg:
+            problems.append(f"인라인 <svg> {audit.svg}개")
+        for yt in audit.yt:
+            if f"yt_{yt}." not in " ".join(local):
+                problems.append(f"영상 {yt}: 로컬 썸네일(yt_{yt}.jpg) 없음")
+        totals = set(re.findall(r"진행도 0/(\d+)", text)) | set(re.findall(r">0 / (\d+)", text)) | set(
+            re.findall(r'aria-valuemax="(\d+)"', text)
+        )
+        if totals != {str(audit.checks)}:
+            problems.append(f"체크리스트 표기 {sorted(totals)} != 실제 {audit.checks}개")
+        no_dims = len(re.findall(r"<img\b(?![^>]*\bwidth=)[^>]*>", text))
+
+        status = "OK" if not problems else "문제"
+        print(
+            f"[{slug}] {status} · 이미지 {len(local)} · 네임드 섹션 {len(audit.sections)} · 영상 {len(audit.yt)} · "
+            f"체크 {audit.checks} · 크기속성 없는 img {no_dims}"
+        )
+        for problem in problems:
+            failed = True
+            print("   -", problem)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

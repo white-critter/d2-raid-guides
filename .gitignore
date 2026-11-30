@@ -1,0 +1,6 @@
+# 번지 매니페스트 캐시 (tools/build_glossary.py 가 내려받음, 300MB+)
+tools/manifest/
+
+# 로컬 도구 설정
+.claude/
+__pycache__/

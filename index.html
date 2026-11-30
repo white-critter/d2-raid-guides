@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <title>데스티니 가디언즈 레이드 공략 모음 — Destiny 2 Raid Guides</title>
+  <meta name="description" content="레이드 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <meta name="theme-color" content="#0f1219" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:title" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:description" content="레이드 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/" />
+  <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/vog/images/hero_vog.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1219'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23f5c542' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234fc3f7'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -31,6 +40,8 @@
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
       padding: 40px 20px 64px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .container {
       max-width: 980px;
@@ -137,12 +148,82 @@
       font-weight: 700;
       color: var(--cyan);
     }
-    .raid-card.upcoming {
-      opacity: 0.65;
-      cursor: default;
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
-    .raid-card.upcoming h2 {
+    .chip-row li {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+    .chip-row li.exotic {
+      color: var(--gold);
+      border-color: rgba(245, 197, 66, 0.4);
+    }
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tips li {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .tips strong {
+      display: block;
+      color: var(--gold);
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    .section-title {
+      margin: 0 0 -12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .upcoming-grid li {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--muted);
+    }
+    .upcoming-grid strong {
+      display: block;
       color: var(--text);
+      font-size: 15px;
+    }
+    .upcoming-grid span {
+      font-size: 12px;
+    }
+    .raid-card:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
     }
     footer {
       text-align: center;
@@ -162,21 +243,26 @@
 <body>
   <main class="container">
     <header class="hero">
-      <span class="tag">DESTINY 2 · 한국 공팟 실시간 공략집</span>
-      <h1>데스티니 가디언즈 레이드 공략 허브</h1>
-      <p class="lead">듀얼 모니터 한쪽에 띄워두고 실시간 콜아웃·역할 분담·드랍 테이블·진행도 체크리스트를 확인하며 클리어할 수 있는 정적 웹 가이드 모음입니다.</p>
+      <span class="tag">DESTINY 2 · 데스티니 가디언즈</span>
+      <h1>레이드 공략 모음</h1>
+      <p class="lead">레이드 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
+      <ul class="tips">
+        <li><strong>핵심만 보기</strong>공략 페이지 상단 버튼을 켜면 네임드별 핵심 카드·지도·전멸기만 남습니다.</li>
+        <li><strong>한눈에 보는 전체 공략</strong>각 페이지 맨 위 요약에서 네임드를 누르면 바로 이동합니다.</li>
+        <li><strong>지도·영상</strong>이미지는 눌러서 확대(한 번 더 누르면 원본 크기), 영상은 해당 구간부터 재생됩니다.</li>
+        <li><strong>진행도 체크</strong>상자·챌린지 체크는 이 브라우저에 저장됩니다.</li>
+      </ul>
     </header>
+
+    <h2 class="section-title">공략 보기</h2>
 
     <section class="grid" aria-label="레이드 목록">
       <a href="./vog/" class="raid-card active">
         <img src="./vog/images/hero_vog.jpg" alt="유리 금고 레이드 키 아트" class="raid-thumb" />
         <div class="raid-body">
-          <div class="raid-meta">
-            <span>공개 완료 · D2 최신 기준</span>
-            <span>6인 레이드</span>
-          </div>
           <h2>유리 금고 (Vault of Glass)</h2>
-          <p>0~5넴 전 구간 공략, 7위치/6분할 신탁 콜아웃, 고르곤 미궁 루트, 숨겨진 상자 4종 스크린샷, 주간 챌린지 5종, 벡스 촉매제 및 심층 시야 드랍표 포함.</p>
+          <p>문 열기부터 아테온까지. 신탁 순서 콜아웃, 고르곤 미궁 루트, 숨겨진 상자 4곳 스크린샷, 챌린지 5종.</p>
+          <ul class="chip-row"><li>0~5넴</li><li>복각 레이드</li><li class="exotic">경이: 벡스 신화배격자</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
         </div>
       </a>
@@ -184,12 +270,9 @@
       <a href="./garden-of-salvation/" class="raid-card active">
         <img src="./garden-of-salvation/images/hero_gos.jpg" alt="구원의 정원 신성화된 정신 키 아트" class="raid-thumb" />
         <div class="raid-body">
-          <div class="raid-meta">
-            <span>공개 완료 · D2 최신 기준</span>
-            <span>6인 레이드</span>
-          </div>
           <h2>구원의 정원 (Garden of Salvation)</h2>
-          <p>1~4넴 전 구간 공략, 2넴 야구장·3넴 눈/티끌 맵 구조도, 4넴 1테더 딜, 숨겨진 상자, 주간 챌린지 4종, 신성 7퍼즐 및 망령 리프레시 드랍표 포함.</p>
+          <p>테더(줄 잇기)와 티끌 입금이 핵심. 2넴 야구장·3넴 눈/티끌 지도, 신성 7퍼즐, 챌린지 4종.</p>
+          <ul class="chip-row"><li>1~4넴</li><li>섀도우킵</li><li class="exotic">경이: 신성</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
         </div>
       </a>
@@ -197,12 +280,9 @@
       <a href="./deep-stone-crypt/" class="raid-card active">
         <img src="./deep-stone-crypt/images/hero_dsc_1.webp" alt="딥스톤 무덤 괴인 타닉스 키 아트" class="raid-thumb" />
         <div class="raid-body">
-          <div class="raid-meta">
-            <span>공개 완료 · D2 최신 기준</span>
-            <span>6인 레이드</span>
-          </div>
           <h2>딥스톤 무덤 (Deep Stone Crypt)</h2>
-          <p>0~4넴 전 구간 공략, 3대 증강(조작·스캐너·억압) &amp; 맵 구조도, 아트락스 원턴·타닉스 4핵 공략, 숨겨진 상자 2곳 스샷, 엑소 기록 5곳 및 드랍표 포함.</p>
+          <p>증강 3종 역할 분담이 핵심. 구간별 지도, 아트락스·타닉스 공략, 숨겨진 상자 2곳, 챌린지 4종.</p>
+          <ul class="chip-row"><li>0~4넴</li><li>빛의 저편</li><li class="exotic">경이: 내일의 눈</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
         </div>
       </a>
@@ -210,12 +290,9 @@
       <a href="./root-of-nightmares/" class="raid-card active">
         <img src="./root-of-nightmares/images/hero_ron.jpg" alt="악몽의 뿌리 네자렉 키 아트" class="raid-thumb" />
         <div class="raid-body">
-          <div class="raid-meta">
-            <span>공개 완료 · D2 최신 기준</span>
-            <span>6인 레이드</span>
-          </div>
           <h2>악몽의 뿌리 (Root of Nightmares)</h2>
-          <p>0~4넴 전 구간 공략, 빛/어둠 씨앗 매듭 연결 &amp; 피난처, 3넴 대우주 행성 정렬·교환, 네자렉 1~2페이즈 공략, 비밀 상자 2곳·빨간 테두리 3방 퍼즐 및 드랍표 포함.</p>
+          <p>빛/어둠 마디 잇기가 핵심. 한국어 지도와 GIF, 3넴 행성 교환, 네자렉 공략, 숨겨진 상자 2곳.</p>
+          <ul class="chip-row"><li>1~4넴</li><li>빛의 추락</li><li class="exotic">경이: 조건부 최종성</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
         </div>
       </a>
@@ -223,77 +300,22 @@
       <a href="./last-wish/" class="raid-card active">
         <img src="./last-wish/images/hero_lw.jpg" alt="마지막 소원 모르게스 키 아트" class="raid-thumb" />
         <div class="raid-body">
-          <div class="raid-meta">
-            <span>공개 완료 · D2 최신 기준</span>
-            <span>6인 레이드</span>
-          </div>
           <h2>마지막 소원 (Last Wish)</h2>
-          <p>1~6넴(칼리·슈로 치·모르게스·금고·리븐·여왕의 길) 전 구간 공략, 16문양·소원의 벽 1~14번 코드, 리븐 원턴/정공법·눈 번호표, 솔로 상자 2곳·호손 퀘스트 및 공통 드랍표 포함.</p>
+          <p>칼리부터 여왕의 길까지. 문양 16종, 금고 해독, 리븐 정공/원턴, 소원의 벽 코드, 천의 목소리 촉매제.</p>
+          <ul class="chip-row"><li>1~6넴</li><li>포세이큰</li><li class="exotic">경이: 천의 목소리</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
         </div>
       </a>
-
-      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
-        <div class="raid-thumb placeholder">추후 추가 예정 (/the-desert-perpetual/)</div>
-        <div class="raid-body">
-          <div class="raid-meta">
-            <span>준비 중 · 운명의 경계</span>
-            <span>6인 레이드</span>
-          </div>
-          <h2>영겁의 사막 (The Desert Perpetual)</h2>
-          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./the-desert-perpetual/</code>)로 바로 연결할 수 있습니다.</p>
-        </div>
-      </article>
-
-      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
-        <div class="raid-thumb placeholder">추후 추가 예정 (/salvations-edge/)</div>
-        <div class="raid-body">
-          <div class="raid-meta">
-            <span>준비 중 · 최후의 형체</span>
-            <span>6인 레이드</span>
-          </div>
-          <h2>구원의 경계 (Salvation's Edge)</h2>
-          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./salvations-edge/</code>)로 바로 연결할 수 있습니다.</p>
-        </div>
-      </article>
-
-      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
-        <div class="raid-thumb placeholder">추후 추가 예정 (/crotas-end/)</div>
-        <div class="raid-body">
-          <div class="raid-meta">
-            <span>준비 중 · 복각 레이드</span>
-            <span>6인 레이드</span>
-          </div>
-          <h2>크로타의 최후 (Crota's End)</h2>
-          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./crotas-end/</code>)로 바로 연결할 수 있습니다.</p>
-        </div>
-      </article>
-
-
-      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
-        <div class="raid-thumb placeholder">추후 추가 예정 (/kings-fall/)</div>
-        <div class="raid-body">
-          <div class="raid-meta">
-            <span>준비 중 · 복각 레이드</span>
-            <span>6인 레이드</span>
-          </div>
-          <h2>왕의 몰락 (King's Fall)</h2>
-          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./kings-fall/</code>)로 바로 연결할 수 있습니다.</p>
-        </div>
-      </article>
-
-      <article class="raid-card upcoming" aria-label="추가 예정 레이드">
-        <div class="raid-thumb placeholder">추후 추가 예정 (/vow-of-the-disciple/)</div>
-        <div class="raid-body">
-          <div class="raid-meta">
-            <span>준비 중 · 마녀 여왕</span>
-            <span>6인 레이드</span>
-          </div>
-          <h2>신봉자의 서약 (Vow of the Disciple)</h2>
-          <p>추후 이 저장소에 폴더를 추가하면 동일한 도메인 경로(<code>./vow-of-the-disciple/</code>)로 바로 연결할 수 있습니다.</p>
-        </div>
-      </article>
     </section>
+
+    <h2 class="section-title">준비 중</h2>
+    <ul class="upcoming-grid" aria-label="추가 예정 레이드">
+      <li><strong>영겁의 사막</strong><span>The Desert Perpetual · 운명의 경계</span></li>
+      <li><strong>구원의 경계</strong><span>Salvation's Edge · 최후의 형체</span></li>
+      <li><strong>크로타의 최후</strong><span>Crota's End · 복각 레이드</span></li>
+      <li><strong>왕의 몰락</strong><span>King's Fall · 복각 레이드</span></li>
+      <li><strong>신봉자의 서약</strong><span>Vow of the Disciple · 마녀 여왕</span></li>
+    </ul>
 
     <footer>
       <p>Hosted on GitHub Pages · <a href="https://github.com/white-critter/d2-raid-guides" target="_blank" rel="noopener noreferrer">white-critter/d2-raid-guides</a></p>
