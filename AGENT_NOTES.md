@@ -371,7 +371,7 @@
 **자료**
 - 시루s 원본(`team-hexagon.tistory.com/7`, `/8` zip): `siru_overview.png`, `siru_map_0nem / ships / 1nem / 2nem / cellar / 3nem / 4nem / 5nem.png`, `siru_symbols.png`.
 - 영문 LFG 스위처 2번 탭(Imgur `FbkoE0f`, `NZ5I8a0`, `T88FhlJ` — Brother Rafiki · u/Terminalfury · u/Taux): `en_map_3nem_golgoroth.png`, `en_map_4nem_daughters.png`, `en_map_5nem_oryx.png`. (3넴은 시루s·영문 지도 모두 아래=입구/위=출구로 동일 방향이며, 4넴 영문 맵의 1페이즈 스킵 설명 대신 공팟 정석 "노래 안 부르는 쪽 탈취" 기준 병기.)
-- Shacknews `132062` 문양 기준 1 + 9곳 실인게임 스크린샷(`rune_ref.jpg`, `rune_01~09.jpg`) 및 `opening_portal.jpg`, Blueberries.gg 키 아트·무기·방어구·드랍표.
+- Shacknews `132062` 문양 기준 1 + 9곳 실인게임 스크린샷(`rune_ref.jpg`, `rune_01~09.jpg`), Blueberries.gg 키 아트·무기·방어구·드랍표.
 - 영상: 시루s `LI9a1eC_pMg`(0:45 / 2:02 / 4:15 / 7:10 / 9:35 / 12:03), `LoNqmYTN8Yw`(1:12), `Gnwc-5p-Qlc`(0:00 / 3:41), `uzGwzSx85VI`(0:21), `-BcYUE6A4C0`(0:24), `LYg-iKK_J_c`(0:00), 도전 `SvyatNIqjZs`·`3vgGsBQCHMo`·`XXfi3glZ4Fg`·`Lw7dBS4-jxo`, 연이브 `VfO54-oE6Yo`·`OgmRCMTlmPU`·`hd1E5IoA-0Y`, 비겜홀리 촉매제 `qLm3gvtLAVY`(0:41).
 
 **업데이트 9.7.0 / 2026-06 반영 & 주의사항**
@@ -379,7 +379,7 @@
 - 방어구 세트 보너스: 2세트 `강철을 단련하는 강철 (Iron Sharpens Iron)`, 4세트 `승천 탈출 (Ascendant Escape)`. 기원 속성: `범람 (Runneth Over)`. 마스터 도전 무기 접미사는 `(고뇌)` (`(Harrowed)`).
 - D1 혼입 방지: 0넴 양쪽 30초·선발 반납 시 4초 강제 변경, 1·2넴 `낙인 부여물` 상호작용 탈취, 2넴 3발판 1인씩 동시 탑승 시작 및 50% 이하 굴복자 전환, 3넴 천장 첫 거품 사격 시작·불안정한 빛 기본 포함, 골고로스 미로 5발판 순서(①5시→②10시→③7시→④9시→⑤2시), 4·5넴 시작+도착 2발판만 탑승·3회차 부여물 상호작용 습득.
 - 재검토 교정(2026-12-01): 3넴 한국어·영문 지도 방향 일치 확인, 2넴 `자울리의 파멸` 드랍 제거(Blueberries 2026-06 기준 3·4넴 전용, v2 인포그래픽 차이는 비고 병기), `그림자사격: 함정`·`은둔자` 정식 한국어 적용, `kf_weapons.jpg`/`opening_portal.jpg` 캡션 수정.
-- Claude 검수 교정(2026-12-02, 독립 검수 에이전트가 Blueberries·Shacknews·thewiki·Destinypedia·매니페스트 대조): 0넴 "보상 상자 없음" → 첼시스의 비운·직업 아이템(Blueberries Opening area)으로 고치고 드랍표에 0넴 행 추가 / `어둠그림자로 충전` 설명이 glossary KO 문자열 앞절반(다른 특성 문구가 붙어 있음)을 베낀 것이라 매니페스트 EN 기준으로 다시 씀(탄창 재충전·피해 증가 아님) / 무덤선 카드 1번 문양 "조명 위" → "첫 등불 구조물 아래 벽" / 5넴 카드 "네 구석 기사" → "네 발판 위 기사" / 오릭스 후속 패턴의 체력 50% 구분 삭제(D1 내용, D2는 무작위) / 1넴 카드 전멸 문구를 "한쪽 토템이라도 비면 전멸"로 / 촉매제 방 위치 "4·5넴 지역" → 수랑(피스톤 구간) / 인포그래픽 표기 v2 → v1.1(2022-08-29) / `opening_portal.jpg`·`oryx_boss.jpg`는 홍보 이미지라 캡션을 그렇게 고침(실제 인게임 스크린샷으로 교체하면 더 좋음). 확인된 것: 영상 14개 ID·챕터 시간, 문양 9곳 사진 순서, 지도 방향, 마스터 용사 표, 도전·업적명, 드랍표 1~5넴.
+- Claude 검수 교정(2026-12-02, 독립 검수 에이전트가 Blueberries·Shacknews·thewiki·Destinypedia·매니페스트 대조): 0넴 "보상 상자 없음" → 첼시스의 비운·직업 아이템(Blueberries Opening area)으로 고치고 드랍표에 0넴 행 추가 / `어둠그림자로 충전` 설명이 glossary KO 문자열 앞절반(다른 특성 문구가 붙어 있음)을 베낀 것이라 매니페스트 EN 기준으로 다시 씀(탄창 재충전·피해 증가 아님) / 무덤선 카드 1번 문양 "조명 위" → "첫 등불 구조물 아래 벽" / 5넴 카드 "네 구석 기사" → "네 발판 위 기사" / 오릭스 후속 패턴의 체력 50% 구분 삭제(D1 내용, D2는 무작위) / 1넴 카드 전멸 문구를 "한쪽 토템이라도 비면 전멸"로 / 촉매제 방 위치 "4·5넴 지역" → 수랑(피스톤 구간) / 인포그래픽 표기 v2 → v1.1(2022-08-29) / 홍보 이미지였던 `opening_portal.jpg`·`oryx_boss.jpg`는 지우고 Windows Central 공략(`windowscentral.com/gaming/destiny-2-kings-fall-raid-guide`, 구간별 인게임 스크린샷 20장, `data-original-mos` 속성에 원본 PNG)의 `opening_relic_orb.webp`(성물 들고 구체 사격)·`oryx_dps.webp`(가슴 열린 딜 페이즈)로 교체. 확인된 것: 영상 14개 ID·챕터 시간, 문양 9곳 사진 순서, 지도 방향, 마스터 용사 표, 도전·업적명, 드랍표 1~5넴.
 
 **미확인·충돌**
 - 드랍표 1넴(대성당)과 입구·중복 무기: Blueberries 2026-06 본문 표는 1넴에 직업 아이템을 합쳤고, 기존 v2 인포그래픽은 입구 직업 아이템 분리 및 2넴 `퀼림`·3/4넴 `첼시스`를 추가로 표기 → 비고에 함께 적음.
