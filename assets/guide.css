@@ -45,7 +45,7 @@ body {
   color: var(--text);
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.65;
-  font-size: 15px;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   /* 한국어는 어절 단위로 줄바꿈 (단어 중간에서 끊기지 않게) */
   word-break: keep-all;
@@ -143,7 +143,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   margin-bottom: 8px;
@@ -162,7 +162,7 @@ code {
 
 .brand-tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--gold);
@@ -182,7 +182,7 @@ code {
 
 .sidebar-subtitle {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -195,7 +195,7 @@ code {
 
 .nav-group-label {
   margin: 12px 6px 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -207,7 +207,7 @@ code {
   padding: 7px 10px;
   border-radius: var(--radius-sm);
   color: #cbd5e1;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 500;
   border-left: 3px solid transparent;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -239,7 +239,7 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -271,7 +271,7 @@ code {
   gap: 6px;
   padding: 7px 12px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -347,7 +347,7 @@ code {
 }
 
 .zoom-hint {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
   text-align: right;
 }
@@ -362,7 +362,7 @@ code {
 .hero-desc {
   margin: 0 0 16px;
   color: #cbd5e1;
-  font-size: 14.5px;
+  font-size: 15.5px;
 }
 
 .badge-row {
@@ -376,7 +376,7 @@ code {
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -407,12 +407,12 @@ code {
 
 .stat-label {
   display: block;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
 .stat-pill strong {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--text);
 }
 
@@ -441,7 +441,7 @@ code {
   border: 1px solid rgba(245, 197, 66, 0.45);
   color: var(--gold);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   border-radius: var(--radius-sm);
 }
 
@@ -453,7 +453,7 @@ code {
 
 .section-lead {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -477,7 +477,7 @@ code {
 
 .summary-box h3 {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--cyan);
   letter-spacing: 0.02em;
 }
@@ -488,7 +488,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .danger-box {
@@ -502,7 +502,7 @@ code {
 
 .danger-box h4 {
   margin: 0 0 8px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: #fca5a5;
 }
 
@@ -512,7 +512,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .meta-grid,
@@ -532,13 +532,13 @@ code {
 
 .sub-card h3 {
   margin: 0 0 10px;
-  font-size: 15.5px;
+  font-size: 16.5px;
   color: var(--gold);
 }
 
 .sub-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: #cbd5e1;
 }
 
@@ -549,7 +549,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14.2px;
+  font-size: 15.2px;
   color: #dbe3f0;
 }
 
@@ -568,7 +568,7 @@ code {
 .diagram-figure figcaption {
   margin-top: 8px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -607,7 +607,7 @@ code {
 .diagram-sub-item figcaption {
   margin-top: 6px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -630,7 +630,7 @@ code {
 }
 
 .img-switcher-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -657,7 +657,7 @@ code {
   border-radius: 4px;
   color: var(--muted);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   padding: 5px 11px;
   cursor: pointer;
@@ -754,7 +754,7 @@ code {
   border: 0;
   color: var(--muted);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   padding: 10px 14px;
   cursor: pointer;
@@ -801,14 +801,14 @@ code {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13.8px;
+  font-size: 14.8px;
 }
 
 .data-table caption {
   text-align: left;
   padding: 12px 14px 10px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--gold);
   background: #141a26;
   border-bottom: 1px solid var(--border);
@@ -927,7 +927,7 @@ code {
 .red-border-info h3,
 .catalyst-info h3 {
   margin: 0 0 10px;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--gold);
 }
 
@@ -953,13 +953,13 @@ code {
 
 .challenge-head h3 {
   margin: 8px 0 0;
-  font-size: 15.5px;
+  font-size: 16.5px;
   color: var(--text);
 }
 
 .challenge-card p {
   margin: 0;
-  font-size: 13.8px;
+  font-size: 14.8px;
   color: #cbd5e1;
 }
 
@@ -1001,7 +1001,7 @@ code {
 .check-group legend {
   padding: 0 6px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--gold);
 }
 
@@ -1012,7 +1012,7 @@ code {
   padding: 6px 8px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 13.8px;
+  font-size: 14.8px;
   transition: background-color 0.15s ease;
 }
 
@@ -1039,7 +1039,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   word-break: break-all;
 }
 
@@ -1082,7 +1082,7 @@ dialog#lightbox[open] {
 
 .lightbox-header h3 {
   margin: 0 auto 0 0;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--gold);
 }
 
@@ -1097,7 +1097,7 @@ dialog#lightbox[open] {
   border-radius: var(--radius-sm);
   padding: 6px 12px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1190,7 +1190,7 @@ dialog#lightbox[open] {
   }
 
   .brand-badge strong {
-    font-size: 16px;
+    font-size: 17px;
     color: var(--text);
   }
 
@@ -1201,7 +1201,7 @@ dialog#lightbox[open] {
   }
 
   .mini-progress-pill {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--gold);
     background: var(--gold-soft);
@@ -1218,7 +1218,7 @@ dialog#lightbox[open] {
     border-radius: var(--radius-sm);
     padding: 5px 10px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     max-width: 210px;
   }
 
@@ -1237,7 +1237,7 @@ dialog#lightbox[open] {
     background: var(--card);
     border: 1px solid var(--border);
     color: #cbd5e1;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -1279,7 +1279,7 @@ dialog#lightbox[open] {
 
 .key-card-tag {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #090b11;
@@ -1290,7 +1290,7 @@ dialog#lightbox[open] {
 
 .key-goal {
   margin: 10px 0 14px;
-  font-size: clamp(17px, 2.1vw, 21px);
+  font-size: clamp(19px, 2.4vw, 24px);
   font-weight: 800;
   line-height: 1.42;
   letter-spacing: -0.01em;
@@ -1340,13 +1340,13 @@ dialog#lightbox[open] {
   border-radius: 50%;
   background: var(--cyan);
   color: #090b11;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .key-step-title {
   grid-column: 2;
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 800;
   line-height: 1.35;
   color: #fff;
@@ -1354,7 +1354,7 @@ dialog#lightbox[open] {
 
 .key-step-desc {
   grid-column: 2;
-  font-size: 13.2px;
+  font-size: 14.2px;
   line-height: 1.5;
   color: #b9c5d8;
 }
@@ -1375,13 +1375,13 @@ dialog#lightbox[open] {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: rgba(9, 11, 17, 0.6);
-  font-size: 13.6px;
+  font-size: 14.6px;
   line-height: 1.5;
 }
 
 .key-fact dt {
   flex: none;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--cyan);
@@ -1452,26 +1452,26 @@ dialog#lightbox[open] {
   border: 1px solid rgba(245, 197, 66, 0.45);
   border-radius: var(--radius-sm);
   color: var(--gold);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .overview-name {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--muted);
 }
 
 .overview-goal {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.45;
   color: #fff;
 }
 
 .overview-wipe {
-  font-size: 13px;
+  font-size: 14px;
   color: #fca5a5;
 }
 
@@ -1495,7 +1495,7 @@ dialog#lightbox[open] {
   background: transparent;
   color: var(--gold);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -1540,7 +1540,7 @@ dialog#lightbox[open] {
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1578,7 +1578,7 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
 
 .video-figure figcaption {
   margin-top: 8px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
   text-align: center;
 }
@@ -1634,7 +1634,7 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
   border: 1px solid rgba(245, 197, 66, 0.6);
   color: var(--gold);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -1654,7 +1654,7 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
   border-radius: 4px;
   background: rgba(9, 11, 17, 0.88);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -1682,7 +1682,7 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
 @media (max-width: 1099px) {
   .mobile-controls .focus-toggle {
     padding: 4px 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
@@ -1703,4 +1703,49 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
   .overview-list a {
     grid-template-columns: 50px minmax(0, 1fr);
   }
+}
+
+/* ==========================================================================
+   핵심 카드 읽는 순서: 목표 -> 조 분배 -> 순서(번호 타일) -> 전멸/딜/콜
+   ========================================================================== */
+
+.key-card {
+  border-width: 2px;
+  border-color: rgba(245, 197, 66, 0.75);
+}
+
+.key-goal::before,
+.key-roles::before {
+  display: inline-block;
+  margin-right: 9px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  vertical-align: 0.18em;
+}
+
+.key-goal::before {
+  content: "목표";
+  background: rgba(245, 197, 66, 0.18);
+  color: var(--gold);
+}
+
+.key-roles {
+  margin: -4px 0 14px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #e6ebf5;
+}
+
+.key-roles::before {
+  content: "조 분배";
+  background: rgba(79, 195, 247, 0.16);
+  color: var(--cyan);
+}
+
+.key-step-title {
+  font-size: 17px;
 }

@@ -27,6 +27,7 @@
 <div class="key-card">
   <span class="key-card-tag">핵심 기믹</span>
   <p class="key-goal">이 구간에서 할 일 한 문장 — <mark>가장 중요한 한 곳</mark></p>
+  <p class="key-roles">조 분배 한 줄 (예: 보스조 2 · 문양조 2 · 잡몹조 2)</p>
   <ol class="key-steps">
     <li><span class="key-step-title">10자 안팎 행동 지시</span><span class="key-step-desc">30자 안팎 보충 한 줄</span></li>
     <!-- 3~5개, 실제 진행 순서 -->
@@ -40,6 +41,8 @@
 </div>
 ```
 
+- 읽는 순서는 사용자가 쓰는 흐름 그대로: 목표 → 조 분배(`.key-roles`) → 할 일(시간순 번호 타일) → 전멸/딜/콜. "목표"·"조 분배" 라벨은 CSS가 붙입니다.
+- 글보다 자료가 우선입니다. 문장을 늘리기보다 지도·움짤·영상을 카드 바로 아래에 붙입니다.
 - 카드 안에는 `<strong>`/`<em>` 금지, 강조는 `<mark>`만 카드당 최대 2곳. 굵은 글씨를 남발하면 아무것도 강조되지 않습니다.
 - `.key-goal`과 `.key-fact-wipe dd`는 상단 요약 표에 그대로 복사되므로 그 자체로 뜻이 통해야 합니다.
 - 카드 내용은 아래 상세 본문·`#sec-terms` 용어와 반드시 일치해야 합니다.
