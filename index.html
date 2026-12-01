@@ -221,6 +221,79 @@
     .upcoming-grid span {
       font-size: 12px;
     }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: -12px;
+    }
+    .section-head .section-title { margin: 0; }
+    .raid-media { position: relative; }
+    .raid-media .raid-thumb { display: block; }
+    .diff {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      color: var(--diff);
+      background: rgba(11, 15, 24, 0.82);
+      border: 1px solid color-mix(in srgb, var(--diff) 55%, transparent);
+    }
+    .diff-1 { --diff: #6ee7a8; }
+    .diff-2 { --diff: #f5c542; }
+    .diff-3 { --diff: #ff8a7a; }
+    .raid-media .diff {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .diff-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .diff-bars i {
+      width: 4px;
+      border-radius: 1.5px;
+      background: rgba(230, 235, 245, 0.22);
+    }
+    .diff-bars i:nth-child(1) { height: 5px; }
+    .diff-bars i:nth-child(2) { height: 8.5px; }
+    .diff-bars i:nth-child(3) { height: 12px; }
+    .diff-1 .diff-bars i:nth-child(1),
+    .diff-2 .diff-bars i:nth-child(-n+2),
+    .diff-3 .diff-bars i { background: var(--diff); }
+    .diff-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .diff-legend .diff { font-size: 12px; padding: 2px 9px 2px 8px; background: transparent; }
+    .diff-legend-label { font-weight: 700; margin-right: 2px; }
+    .diff-legend-note { margin-left: 4px; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     .raid-card:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 3px;
@@ -254,11 +327,22 @@
       </ul>
     </header>
 
-    <h2 class="section-title">공략 보기</h2>
+    <div class="section-head">
+      <h2 class="section-title">공략 보기</h2>
+      <p class="diff-legend"><span class="diff-legend-label">난이도</span>
+        <span class="diff diff-1"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 1단계: </span>쉬움</span>
+        <span class="diff diff-2"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 2단계: </span>보통</span>
+        <span class="diff diff-3"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 3단계: </span>어려움</span>
+        <span class="diff-legend-note">일반 모드 · 처음 가는 팀 체감 기준</span>
+      </p>
+    </div>
 
     <section class="grid" aria-label="레이드 목록">
       <a href="./vog/" class="raid-card active">
-        <img src="./vog/images/hero_vog.jpg" alt="유리 금고 레이드 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./vog/images/hero_vog.jpg" alt="유리 금고 레이드 키 아트" class="raid-thumb" />
+          <span class="diff diff-1"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 1단계: </span>쉬움</span>
+        </div>
         <div class="raid-body">
           <h2>유리 금고 (Vault of Glass)</h2>
           <p>문 열기부터 아테온까지. 신탁 순서 콜아웃, 고르곤 미궁 루트, 숨겨진 상자 4곳 스크린샷, 챌린지 5종.</p>
@@ -268,7 +352,10 @@
       </a>
 
       <a href="./garden-of-salvation/" class="raid-card active">
-        <img src="./garden-of-salvation/images/hero_gos.jpg" alt="구원의 정원 신성화된 정신 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./garden-of-salvation/images/hero_gos.jpg" alt="구원의 정원 신성화된 정신 키 아트" class="raid-thumb" />
+          <span class="diff diff-2"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 2단계: </span>보통</span>
+        </div>
         <div class="raid-body">
           <h2>구원의 정원 (Garden of Salvation)</h2>
           <p>테더(줄 잇기)와 티끌 입금이 핵심. 2넴 야구장·3넴 눈/티끌 지도, 신성 7퍼즐, 챌린지 4종.</p>
@@ -278,7 +365,10 @@
       </a>
 
       <a href="./deep-stone-crypt/" class="raid-card active">
-        <img src="./deep-stone-crypt/images/hero_dsc_1.webp" alt="딥스톤 무덤 괴인 타닉스 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./deep-stone-crypt/images/hero_dsc_1.webp" alt="딥스톤 무덤 괴인 타닉스 키 아트" class="raid-thumb" />
+          <span class="diff diff-1"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 1단계: </span>쉬움</span>
+        </div>
         <div class="raid-body">
           <h2>딥스톤 무덤 (Deep Stone Crypt)</h2>
           <p>증강 3종 역할 분담이 핵심. 구간별 지도, 아트락스·타닉스 공략, 숨겨진 상자 2곳, 챌린지 4종.</p>
@@ -288,7 +378,10 @@
       </a>
 
       <a href="./root-of-nightmares/" class="raid-card active">
-        <img src="./root-of-nightmares/images/hero_ron.jpg" alt="악몽의 뿌리 네자렉 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./root-of-nightmares/images/hero_ron.jpg" alt="악몽의 뿌리 네자렉 키 아트" class="raid-thumb" />
+          <span class="diff diff-1"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 1단계: </span>쉬움</span>
+        </div>
         <div class="raid-body">
           <h2>악몽의 뿌리 (Root of Nightmares)</h2>
           <p>빛/어둠 마디 잇기가 핵심. 한국어 지도와 GIF, 3넴 행성 교환, 네자렉 공략, 숨겨진 상자 2곳.</p>
@@ -298,7 +391,10 @@
       </a>
 
       <a href="./last-wish/" class="raid-card active">
-        <img src="./last-wish/images/hero_lw.jpg" alt="마지막 소원 모르게스 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./last-wish/images/hero_lw.jpg" alt="마지막 소원 모르게스 키 아트" class="raid-thumb" />
+          <span class="diff diff-3"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 3단계: </span>어려움</span>
+        </div>
         <div class="raid-body">
           <h2>마지막 소원 (Last Wish)</h2>
           <p>칼리부터 여왕의 길까지. 문양 16종, 금고 해독, 리븐 정공/원턴, 소원의 벽 코드, 천의 목소리 촉매제.</p>
@@ -308,7 +404,10 @@
       </a>
 
       <a href="./vow-of-the-disciple/" class="raid-card active">
-        <img src="./vow-of-the-disciple/images/hero_votd.jpg" alt="신봉자의 서약 룰크 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./vow-of-the-disciple/images/hero_votd.jpg" alt="신봉자의 서약 룰크 키 아트" class="raid-thumb" />
+          <span class="diff diff-3"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 3단계: </span>어려움</span>
+        </div>
         <div class="raid-body">
           <h2>신봉자의 서약 (Vow of the Disciple)</h2>
           <p>문양 콜아웃이 핵심. 한국어 정식 문양표 26종, 관리자 층별 지도, 전시 유물 릴레이, 룰크 공략, 문양 방 9곳.</p>
@@ -318,7 +417,10 @@
       </a>
 
       <a href="./kings-fall/" class="raid-card active">
-        <img src="./kings-fall/images/hero_kf.jpg" alt="왕의 몰락 드레드노트 관문 키 아트" class="raid-thumb" />
+        <div class="raid-media">
+          <img src="./kings-fall/images/hero_kf.jpg" alt="왕의 몰락 드레드노트 관문 키 아트" class="raid-thumb" />
+          <span class="diff diff-3"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">난이도 3단계 중 3단계: </span>어려움</span>
+        </div>
         <div class="raid-body">
           <h2>왕의 몰락 (King's Fall)</h2>
           <p>낙인 탈취와 발판 연결이 핵심. 시루s 한국어 지도 10종, 숨겨진 상자 3곳, 문양 9곳, 악의의 손길 정밀 도구 촉매제.</p>
