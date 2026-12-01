@@ -1749,3 +1749,34 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
 .key-step-title {
   font-size: 17px;
 }
+
+/* 좁은 화면에서 긴 어절(띄어쓰기 없는 "A·B·C" 등)이 그리드 칸을 밀어 화면보다 넓어지는 것 방지 */
+.app-shell > * {
+  min-width: 0;
+}
+
+.key-goal,
+.key-roles,
+.key-step-desc,
+.key-fact dd {
+  overflow-wrap: anywhere;
+}
+
+.section-header > div {
+  min-width: 0;
+}
+
+.section-lead code,
+.section-header code {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.img-switcher {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.diagram-grid > *,
+.img-switcher > * {
+  min-width: 0;
+}
