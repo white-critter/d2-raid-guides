@@ -182,7 +182,7 @@
             <h3>입장 조건 · 난이도 · 장비 단계</h3>
             <ul class="bullet-list">
               <li><strong>입장:</strong> 운명의 경계 확장팩 보유. 케플러의 레베카 학장에게서 퀘스트 지도와 영역 (Map and Territory)을 받아 둡니다 (Kyber's Corner · 매니페스트).</li>
-              <li><strong>버전 2종:</strong> 영겁의 사막: 일반 / 영겁의 사막 (에픽): 일반. 에픽은 2025-09 업데이트(Ash &amp; Iron)에서 추가됐고 마스터 난이도는 없습니다.</li>
+              <li><strong>버전 2종:</strong> 영겁의 사막: 일반 / 영겁의 사막 (에픽): 일반. 에픽은 2025-09 업데이트 재와 강철 (Ash &amp; Iron)에서 추가됐고 마스터 난이도는 없습니다.</li>
               <li><strong>위업 (Feats):</strong> 궤도에서 화력팀장이 켜는 난이도 옵션 5종. 많이 켤수록 드랍 장비의 단계가 오릅니다. → <a href="#sec-challenges">위업 &amp; 도전</a></li>
               <li><strong>숙련 통합 (Combined Mastery):</strong> 레이드를 한 번 완료하면 끝나는 업적. 이후 이 레이드에서 얻는 모든 장비가 +1단계로 나옵니다 (매니페스트).</li>
               <li><strong>에픽 레이드 부스트:</strong> 에픽의 모든 전투를 완료하면 시뮬런트 송신기에서 사는 장비가 1단계 오릅니다 (매니페스트).</li>
@@ -480,11 +480,18 @@
             <div class="img-switcher-bar">
               <span class="img-switcher-label">자료 버전</span>
               <div class="img-switcher-tabs" role="tablist" aria-label="1넴 아그라이오스 자료 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-1-v1" aria-selected="true" tabindex="0">코일 번호 (인게임)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-1-v0" aria-selected="true" tabindex="0">한국어 배치도</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-1-v1" aria-selected="false" tabindex="-1">코일 번호 (인게임)</button>
                 <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-1-v2" aria-selected="false" tabindex="-1">영문 배치도</button>
               </div>
             </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-1-v1">
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-1-v0">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아그라이오스 한국어 배치도 — 가운데 원 위의 주황 1~5 = 코일(스폰에서 볼 때 왼쪽 아래 1번 → 시계 방향, 다른 지도와 같은 번호) · 순/절/안 = 시간축 발판(왼쪽부터 순환 · 절대 · 안정) · 바깥 큰 원 1~5 = 분신이 설 수 있는 공중 발판 자리 · M = 미노타우르(시간의 짐) 나오는 곳 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+                <img src="./images/kr_map_agraios.webp" alt="아그라이오스 한국어 손그림 배치도 (코일 1~5번, 순환·절대·안정 발판, 분신 발판, 미노타우르 스폰)" class="zoomable-img" width="1024" height="996" />
+              </button>
+              <figcaption>한국어 배치도 · 주황 1~5 = 코일 / 순·절·안 = 시간축 발판 / 바깥 원 = 분신 발판 / M = 미노타우르 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-1-v1" hidden>
               <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="코일 번호 — 스폰에서 본 화면. 왼쪽 아래가 1번, 시계 방향으로 5번까지 (gobble.tools · Llama D2 영상 장면)">
                 <img src="./images/ag_rings_numbered.webp" alt="아그라이오스 방의 가속 코일 다섯 개에 1부터 5까지 번호를 붙인 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
               </button>
@@ -555,7 +562,7 @@
 
           <div class="tab-panel" role="tabpanel" aria-labelledby="t1-flow">
             <ol class="step-list">
-              <li><strong>분열:</strong> 전투가 시작되면 아그라이오스가 분신 셋으로 갈라져 둘레의 공중 발판으로 갑니다.</li>
+              <li><strong>분열:</strong> 가운데로 가서 전투를 시작하되, 시간축 발판은 아직 밟지 않습니다. 아그라이오스가 분신 셋으로 갈라져 둘레의 공중 발판으로 갑니다.</li>
               <li><strong>코일 충전:</strong> 히드라를 잡으면 시간의 짐 5기가 나옵니다. 코발트 양자를 주워 코일 5개를 하나씩 통과합니다.</li>
               <li><strong>와이번:</strong> 5개가 다 충전되면 히드라와 와이번이 나옵니다. 와이번을 잡고 발판으로 갑니다.</li>
               <li><strong>시간축:</strong> 가운데 발판 3개에 한 명씩 서면 버프가 들어옵니다. 이때부터 시간축 타이머 안에 끝내야 합니다.</li>
@@ -696,6 +703,28 @@
             </figure>
           </div>
         </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="한국어 HUD의 이완기 — 칸 4개가 왼쪽부터 찹니다. 4칸이 차면 강제로 떠오르니, 기둥조는 4번째가 차는 순간 상자를 쏩니다 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+                <img src="./images/ia_hud_relax.png" alt="한국어 HUD에 표시된 이완기 버프와 칸 네 개" class="zoomable-img" loading="lazy" width="227" height="73" />
+              </button>
+              <figcaption>이완기 (한국어 HUD) · 칸 4개 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기둥의 상자 — 쏘기 전 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+                <img src="./images/ia_box_ok.webp" alt="쏘기 전 흰빛의 벡스 상자" class="zoomable-img" loading="lazy" width="490" height="508" />
+              </button>
+              <figcaption>상자 · 쏘기 전 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="타이밍이 어긋난 상자 — 빨갛게 바뀌고 모래시계의 모래가 줄어듭니다. 성공할 때까지 다시 쏩니다 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+                <img src="./images/ia_box_fail.webp" alt="타이밍이 어긋나 빨갛게 바뀐 벡스 상자" class="zoomable-img" loading="lazy" width="428" height="501" />
+              </button>
+              <figcaption>실패 · 빨갛게 바뀜 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
         <div class="video-grid">
           <figure class="video-figure">
             <button type="button" class="video-facade" data-yt-id="Omfu9Kl2-mQ" data-yt-start="30" data-caption="2넴 내면을 보는 이아트로스 공략 (연이브)">
@@ -744,7 +773,7 @@
           <div class="tab-panel" role="tabpanel" aria-labelledby="t2-pillar" hidden="until-found">
             <ul class="bullet-list">
               <li><strong>타이밍:</strong> 4중첩이 된 것을 눈으로 보고 쏘면 늦습니다. 박자를 세다가 네 번째에 맞춰 쏩니다.</li>
-              <li><strong>실패하면:</strong> 한 명이라도 어긋나면 발판이 안 생기고 모래시계의 모래가 줄어듭니다.</li>
+              <li><strong>실패하면:</strong> 한 명이라도 어긋나면 그 상자가 빨갛게 바뀌고 발판이 안 생기며 모래시계의 모래가 줄어듭니다. 성공할 때까지 다시 쏩니다.</li>
               <li><strong>대기:</strong> 층을 만든 뒤에는 등반자가 부를 때까지 잡몹을 잡습니다.</li>
               <li><strong>주의:</strong> 모래시계를 채우는 중에 기둥 상자를 깨면 모래가 사라집니다.</li>
               <li>3층까지 만들면 보스가 나올 시작 발판으로 가서 딜을 준비합니다.</li>
@@ -829,6 +858,28 @@
             <div class="key-fact"><dt>콜</dt><dd>"왼방 3번" · "오른방 5번" · "세 개 깼어요 대기" · "왼쪽 위" · "저 지목됐어요 가까운 쪽"</dd></div>
           </dl>
         </div>
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="에포프테스 한국어 지도 — 가운데 중앙 히드라(보스), 왼쪽 아래 왼쪽 방 · 오른쪽 방에 렌즈 히드라. B = 버프 발판(방마다 하나), C = 사이클롭스, P = 외부조가 보는 기둥, D = 딜 위치, R = 레이드 깃발, 빨간 세모 = 잡몹 나오는 곳 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+            <img src="./images/kr_map_epoptes.webp" alt="에포프테스 한국어 손그림 지도 (왼쪽 방·오른쪽 방 히드라, 버프 발판, 사이클롭스, 기둥, 딜 위치)" class="zoomable-img" width="1024" height="770" />
+          </button>
+          <figcaption>3넴 한국어 지도 · B = 버프 발판 / C = 사이클롭스 / P = 기둥 / D = 딜 위치 / R = 레이드 깃발 (클릭 시 확대)</figcaption>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전멸기 때 렌즈 위에 뜨는 구체 3개 — 글쓴이 번호는 1 = 위, 2 = 왼쪽, 3 = 오른쪽. 렌즈 뒤에서 보면 좌우가 바뀌니 방 입구 기준 '위 · 왼쪽 · 오른쪽'으로 부릅니다 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+                <img src="./images/ep_orbs_numbered.webp" alt="렌즈 히드라 위 삼각형으로 뜬 구체 세 개에 1·2·3 번호를 적은 인게임 화면" class="zoomable-img" loading="lazy" width="1536" height="864" />
+              </button>
+              <figcaption>렌즈 위 구체 · 1 위 / 2 왼쪽 / 3 오른쪽 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="외부 기둥 — 면마다 홈 3개(1 = 위, 2 = 아래 왼쪽, 3 = 아래 오른쪽). 사진 왼쪽 면에 '오른쪽 외부', 오른쪽 면에 '왼쪽 외부'라고 적혀 있습니다. 콜은 '위 · 왼쪽 · 오른쪽'처럼 누구나 같은 뜻으로 듣는 말로 합니다 (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+                <img src="./images/ep_pillar_numbered.webp" alt="외부 기둥 두 면의 홈에 1·2·3 번호와 오른쪽 외부·왼쪽 외부를 적은 인게임 화면" class="zoomable-img" loading="lazy" width="1536" height="864" />
+              </button>
+              <figcaption>외부 기둥 · 면마다 1 위 / 2 아래 왼쪽 / 3 아래 오른쪽 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
         <figure class="diagram-figure">
           <div class="img-switcher" data-img-switcher>
             <div class="img-switcher-bar">
@@ -952,7 +1003,7 @@
               <li><strong>준비:</strong> 내부조가 눈을 깨는 동안 밖에서 잡몹을 잡다가, 판관이 다시 나오면 잡고 발판에서 시간축을 받습니다.</li>
               <li><strong>빛 찾기:</strong> 보스 주위를 도는 보호막 2개 중 자기에게 큰 눈이 빛나는 쪽을 따라갑니다.</li>
               <li><strong>콜:</strong> 보스 기준 5시 방향 기둥의 자기 쪽 면에서 빛나지 않는 눈 하나를 같은 쪽 내부조에게 부릅니다.</li>
-              <li><strong>사격:</strong> 상대 쪽 면으로 넘어가, 상대가 부르지 않은 눈 2개를 깹니다. 왼쪽이 "왼"을 불렀다면 오른쪽 담당이 왼쪽 면의 가운데와 오른쪽 눈을 깹니다.</li>
+              <li><strong>사격:</strong> 상대 쪽 면으로 넘어가, 상대가 부른 눈을 뺀 나머지 2개를 깹니다. 면마다 눈은 위 하나, 아래 왼쪽·오른쪽 둘입니다. 상대가 "왼쪽"을 불렀다면 그 면의 위와 오른쪽 눈을 깹니다.</li>
               <li><strong>죽으면:</strong> 발판부터 다시 밟아야 해서 대개 시간이 모자랍니다. 잡몹조와 내부조가 나와 엄호합니다.</li>
             </ul>
           </div>
@@ -1031,6 +1082,12 @@
             <div class="key-fact"><dt>콜</dt><dd>"빨강" · "이거?" "예" · "셋 둘 하나 통과" · "왼쪽 노드" · "잡았어요 내려가요"</dd></div>
           </dl>
         </div>
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="코레고스 한국어 배치도 — 아래 R = 레이드 깃발, 가운데 I = 고리(모래시계), 안/절/순 = 시간축 발판(왼쪽 안정 · 가운데 절대 · 오른쪽 순환), 파란 1~4 = 원본 범례로 '발판 버프'(보스를 기절시킨 뒤 버프를 받는 자리) (velog ilov1112 「데스티니 2 - 영겁의 사막 공략」 수록)">
+            <img src="./images/kr_map_koregos.webp" alt="코레고스 한국어 손그림 배치도 (안정·절대·순환 발판, 발판 버프 1~4, 가운데 고리, 레이드 깃발)" class="zoomable-img" width="1024" height="1010" />
+          </button>
+          <figcaption>4넴 한국어 배치도 · 안·절·순 = 시간축 발판 / 파란 1~4 = 발판 버프 / I = 고리 / R = 레이드 깃발 (클릭 시 확대)</figcaption>
+        </figure>
         <figure class="diagram-figure">
           <div class="img-switcher" data-img-switcher>
             <div class="img-switcher-bar">
@@ -1719,6 +1776,7 @@
           </div>
         </div>
         <ul class="source-list">
+          <li><strong>velog · ilov1112 「데스티니 2 - 영겁의 사막 공략」 (한국어 손그림 지도 3장 · 에포프테스 구체·기둥 번호 · 이완기 HUD · 상자 실패 화면 · Fallout Plays 영상 바탕):</strong> <a href="https://velog.io/@ilov1112/%EB%8D%B0%EC%8A%A4%ED%8B%B0%EB%8B%88-2-%EC%98%81%EA%B2%81%EC%9D%98-%EC%82%AC%EB%A7%89-%EA%B3%B5%EB%9E%B5" target="_blank" rel="noopener noreferrer">https://velog.io/@ilov1112/데스티니-2-영겁의-사막-공략</a></li>
           <li><strong>나무위키 '영겁의 사막' 미러 (한국어 기믹 · 버프 표기 · 위업 · 도전 · 에픽 레이드 · 수집품):</strong> <a href="https://namu.moe/w/%EC%98%81%EA%B2%81%EC%9D%98%20%EC%82%AC%EB%A7%89" target="_blank" rel="noopener noreferrer">https://namu.moe/w/%EC%98%81%EA%B2%81%EC%9D%98%20%EC%82%AC%EB%A7%89</a></li>
           <li><strong>YouTube · 연이브 (일반 공략 · 2025-07 · 챕터 0:30 / 4:38 / 9:56 / 14:58, 에픽 공략 · 2026-05 · 챕터 0:20 / 5:47 / 11:39 / 19:44):</strong> <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Omfu9Kl2-mQ</a> · <a href="https://www.youtube.com/watch?v=cG9yZDqKPM0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=cG9yZDqKPM0</a></li>
           <li><strong>YouTube · 겜토스 (일반 공략 · 2025-07 · 챕터 0:10 / 5:14 / 9:57 / 14:03):</strong> <a href="https://www.youtube.com/watch?v=FoyRGL-GV8A" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=FoyRGL-GV8A</a></li>
