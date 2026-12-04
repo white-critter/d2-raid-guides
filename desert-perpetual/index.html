@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>영겁의 사막 (The Desert Perpetual) 실시간 공팟 공략 가이드 — Destiny 2</title>
+  <meta name="description" content="시간축 버프·시간 양자 반납과 네임드별 핵심 기믹·전멸 조건, 한국어 영상과 인게임 자료, 숨겨진 상자 3개, 위업 5종과 에픽 변경점, 회오리 갈채 촉매제." />
+  <meta name="theme-color" content="#0f1219" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:title" content="영겁의 사막 공략 — 데스티니 가디언즈 레이드" />
+  <meta property="og:description" content="시간축 버프·시간 양자 반납과 네임드별 핵심 기믹·전멸 조건, 한국어 영상과 인게임 자료, 숨겨진 상자 3개, 위업 5종과 에픽 변경점, 회오리 갈채 촉매제." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/desert-perpetual/" />
+  <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/desert-perpetual/images/hero_dp.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1219'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23f5c542' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234fc3f7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+  <script src="../assets/guide.js" defer></script>
+</head>
+<body data-storage-key="d2_desert_perpetual_checklist_v1">
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- 좁은 화면(듀얼 모니터 절반 900~1000px 및 모바일) 상단 고정 네비게이션 -->
+  <header class="mobile-nav" aria-label="빠른 네임드 이동">
+    <div class="mobile-nav-top">
+      <div class="brand-badge">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <span class="brand-tag">D2 RAID GUIDE</span>
+        <strong>영겁의 사막 (DP)</strong>
+      </div>
+      <div class="mobile-controls">
+        <span class="mini-progress-pill" id="mobile-progress-text">진행도 0/18</span>
+        <label for="section-jump" class="sr-only">섹션 빠른 선택</label>
+        <select id="section-jump" class="section-select">
+          <option value="#sec-prep">1. 사전 준비 &amp; 메타</option>
+          <option value="#sec-terms">2. 공용 기믹 &amp; 용어</option>
+          <option value="#sec-0">3. 이동: 육성소 (전투 선택)</option>
+          <option value="#sec-1">4. 1넴: 아그라이오스 (홉고블린)</option>
+          <option value="#sec-2">5. 2넴: 이아트로스 (와이번)</option>
+          <option value="#sec-3">6. 3넴: 에포프테스 (히드라)</option>
+          <option value="#sec-4">7. 4넴: 코레고스</option>
+          <option value="#sec-epic">8. 에픽: 시간균열자 코레고스</option>
+          <option value="#sec-chests">9. 상자 &amp; 지도와 영역</option>
+          <option value="#sec-challenges">10. 위업 &amp; 도전 (5종)</option>
+          <option value="#sec-loot">11. 회오리 갈채 &amp; 드랍표</option>
+          <option value="#sec-checklist">12. 진행도 체크리스트</option>
+          <option value="#sec-sources">13. 참고 출처</option>
+        </select>
+      </div>
+    </div>
+    <nav class="mobile-scroll-tabs" aria-label="가로 목차">
+      <a href="#sec-prep">메타/세팅</a>
+      <a href="#sec-terms">용어/흐름</a>
+      <a href="#sec-0">육성소</a>
+      <a href="#sec-1">1넴 홉고블린</a>
+      <a href="#sec-2">2넴 와이번</a>
+      <a href="#sec-3">3넴 히드라</a>
+      <a href="#sec-4">4넴 코레고스</a>
+      <a href="#sec-epic">에픽 코레고스</a>
+      <a href="#sec-chests">상자</a>
+      <a href="#sec-challenges">위업/도전</a>
+      <a href="#sec-loot">경이/드랍</a>
+      <a href="#sec-checklist">체크리스트</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <!-- 좌측 고정 사이드바 (1100px 이상) -->
+    <aside class="sidebar" aria-label="영겁의 사막 목차">
+      <div class="sidebar-header">
+        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
+        <span class="brand-tag">DESTINY 2 · 9.7.0 기준</span>
+        <h1 class="sidebar-title">영겁의 사막</h1>
+        <p class="sidebar-subtitle">The Desert Perpetual · 한국 공팟 실시간 시트</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-group-label">기본 세팅 &amp; 기믹</p>
+        <a href="#sec-prep" class="nav-link">1. 사전 준비 &amp; 메타</a>
+        <a href="#sec-terms" class="nav-link">2. 공용 기믹 &amp; 용어</a>
+
+        <p class="nav-group-label">네임드 (1~3넴은 순서 자유)</p>
+        <a href="#sec-0" class="nav-link">이동 · 육성소 (전투 선택)</a>
+        <a href="#sec-1" class="nav-link">1넴 · 본질의 아그라이오스</a>
+        <a href="#sec-2" class="nav-link">2넴 · 내면을 보는 이아트로스</a>
+        <a href="#sec-3" class="nav-link">3넴 · 양자의 군주 에포프테스</a>
+        <a href="#sec-4" class="nav-link">4넴 · 세계선의 코레고스</a>
+        <a href="#sec-epic" class="nav-link">에픽 · 시간균열자 코레고스</a>
+
+        <p class="nav-group-label">보상 &amp; 심화 기믹</p>
+        <a href="#sec-chests" class="nav-link">숨겨진 상자 3 &amp; 지도와 영역</a>
+        <a href="#sec-challenges" class="nav-link">위업 5종 &amp; 도전 (챌린지) 5종</a>
+        <a href="#sec-loot" class="nav-link">회오리 갈채 &amp; 드랍 테이블</a>
+        <a href="#sec-checklist" class="nav-link">진행도 체크리스트</a>
+        <a href="#sec-sources" class="nav-link">참고 가이드 &amp; 출처</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-header">
+          <span>레이드 진행도</span>
+          <strong id="sidebar-progress-text">0 / 18</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="sidebar-progress-bar-wrap">
+          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+        </div>
+        <a href="#sec-checklist" class="btn-outline btn-sm">체크리스트로 이동</a>
+      </div>
+    </aside>
+
+    <!-- 우측 메인 공략 본문 -->
+    <main id="main-content" class="main-content">
+      <!-- 히어로 배너 -->
+      <section class="hero-card">
+        <div class="hero-media">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="영겁의 사막 (The Desert Perpetual) 키 아트 — 육성소의 양탄자 길 위에 선 화력팀 6명 (번지 공식 아트 · Destinypedia 수록)">
+            <img src="./images/hero_dp.jpg" alt="데스티니 가디언즈 영겁의 사막 레이드 키 아트 (양탄자 길 위에 선 화력팀 6명)" class="zoomable-img" width="1920" height="1080" />
+          </button>
+          <span class="zoom-hint">클릭하여 확대</span>
+        </div>
+        <div class="hero-body">
+          <div class="badge-row">
+            <span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준 (9.7.0 이후 딜 세팅 · 장비 단계 · 에픽 레이드 반영)</span>
+            <span class="badge badge-cyan">등장 용사: 없음 · 대대 위업을 켜면 파멸 전투원 추가</span>
+          </div>
+          <h2>영겁의 사막 (The Desert Perpetual) 듀얼 모니터 실시간 공략</h2>
+          <p class="hero-desc">
+            운명의 경계 (The Edge of Fate) 확장팩의 6인 벡스 레이드입니다. 전투 네 개가 모두 보스전입니다.
+            <strong>앞의 세 보스(아그라이오스 · 이아트로스 · 에포프테스)는 화력팀이 순서를 고릅니다.</strong> 셋을 모두 잡으면 가운데 육성소에서 코레고스가 열립니다.
+            이 페이지의 1~3넴 번호는 드랍표(Blueberries)와 깜달 역할별 영상에서 쓰는 순서이고, 실제로는 어느 것부터 가도 됩니다. 기믹이 더해진 <strong>에픽 (Epic)</strong> 버전은 네임드마다 변경점을 따로 묶었습니다.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">전투 구간</span>
+              <strong>1~4넴 (1~3넴 순서 자유) + 에픽</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">숨겨진 상자</span>
+              <strong>상자 3개 (보스별 귀환로)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">난이도 조절</span>
+              <strong>위업 5종 · 에픽 레이드</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">레이드 경이</span>
+              <strong>회오리 갈채 (확률 드랍) + 촉매제</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 1. 사전 준비 & 메타 로드아웃 -->
+      <section id="sec-prep" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2>사전 준비 &amp; 현재 메타 로드아웃</h2>
+            <p class="section-lead">네 전투가 모두 보스전이고 용사는 나오지 않습니다. 보스가 멀리 있거나 계속 움직여서, 딜 중에도 연장 기믹을 돌리며 원거리에서 꾸준히 넣는 무기가 편합니다. 아래 무기 추천은 9.7.0 이후 기준으로 다시 쓴 자료(gobble.tools 2026-07)를 옮긴 것입니다.</p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="sub-card">
+            <h3>딜 무기 &amp; 역할별 준비</h3>
+            <ul class="bullet-list">
+              <li><strong>천둥의 왕 (Thunderlord):</strong> 원거리 보스 셋(아그라이오스 · 에포프테스 · 코레고스)에 가장 쉬운 선택. 조준이 쉽고 탄약 걱정이 적어 연장 기믹에 신경을 쓸 수 있습니다.</li>
+              <li><strong>재생품 A499 (Refurbished A499):</strong> 약점을 계속 맞힐 수 있는 사람용 지속 딜 무기. 속성은 전체 돌진 (Aggregate Charge)을 우선합니다.</li>
+              <li><strong>웅장한 서곡 (Grand Overture):</strong> 이아트로스 안전 픽. 준비 단계에서 미사일을 모아 두고 보스가 내려앉을 때 쏟습니다. 밟기 범위 밖에서 쏠 수 있습니다.</li>
+              <li><strong>출시 초기 세팅:</strong> 회오리 갈채 + 융합 소총 2정, 고로 존재한다 (Ergo Sum) 같은 2025년 영상의 세팅은 같은 자료에서 지금은 권하지 않는다고 적었습니다.</li>
+              <li><strong>팀 공통:</strong> 약화 수단 1개, 생존 궁극기 1개(빛의 샘 등), 나머지는 딜 궁극기.</li>
+              <li><strong>트랙터 대포 (Tractor Cannon):</strong> 코레고스 딜 연장 담당이 듭니다. 연장하러 오가는 사이에 약화를 걸어 줍니다 (나무위키 · gobble.tools).</li>
+              <li><strong>이아트로스 등반 담당:</strong> 임프 무리에게 맞으면 노드 활성화가 끊깁니다. 은신, 방벽, 빠른 잡몹 처리 무기 중 하나를 챙깁니다.</li>
+              <li><strong>코레고스 절대 시간축 담당:</strong> 총으로 지뢰를 잘못 깨면 모래시계가 줄어듭니다. 잡몹은 능력 위주로 잡습니다.</li>
+              <li><strong>이동:</strong> 보스를 잡고 돌아오는 길의 점프가 까다롭습니다. 초월 갈고리가 있으면 편합니다 (gobble.tools).</li>
+            </ul>
+          </article>
+
+          <article class="sub-card">
+            <h3>입장 조건 · 난이도 · 장비 단계</h3>
+            <ul class="bullet-list">
+              <li><strong>입장:</strong> 운명의 경계 확장팩 보유. 케플러의 레베카 학장에게서 퀘스트 지도와 영역 (Map and Territory)을 받아 둡니다 (Kyber's Corner · 매니페스트).</li>
+              <li><strong>버전 2종:</strong> 영겁의 사막: 일반 / 영겁의 사막 (에픽): 일반. 에픽은 2025-09 업데이트(Ash &amp; Iron)에서 추가됐고 마스터 난이도는 없습니다.</li>
+              <li><strong>위업 (Feats):</strong> 궤도에서 화력팀장이 켜는 난이도 옵션 5종. 많이 켤수록 드랍 장비의 단계가 오릅니다. → <a href="#sec-challenges">위업 &amp; 도전</a></li>
+              <li><strong>숙련 통합 (Combined Mastery):</strong> 레이드를 한 번 완료하면 끝나는 업적. 이후 이 레이드에서 얻는 모든 장비가 +1단계로 나옵니다 (매니페스트).</li>
+              <li><strong>에픽 레이드 부스트:</strong> 에픽의 모든 전투를 완료하면 시뮬런트 송신기에서 사는 장비가 1단계 오릅니다 (매니페스트).</li>
+              <li><strong>용사:</strong> 열람한 자료(나무위키 · Destinypedia · gobble.tools · The Game Post) 어디에도 용사 등장 기록이 없습니다. 대신 대대 위업을 켜면 파멸을 두른 전투원이 추가됩니다.</li>
+              <li><strong>코레고스 직행:</strong> 한 번 클리어한 사람은 앞의 세 보스를 건너뛰고 코레고스부터 걸 수 있습니다. 이 경우 시뮬런트 송신기에서 살 수 있는 장비 종류가 줄어듭니다 (나무위키).</li>
+            </ul>
+            <div class="table-wrapper" style="margin-top: 10px;">
+              <table class="data-table">
+                <caption>네임드 한눈에 보기 (번호는 드랍표 · 깜달 역할별 영상 기준, 진행 순서는 자유)</caption>
+                <thead>
+                  <tr><th>번호</th><th>보스 (공팟 콜)</th><th>육성소 받침대</th><th>핵심</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>1넴</th><td data-label="보스">본질의 아그라이오스 (홉고블린)</td><td data-label="받침대">뒤쪽 · <em>간섭 패턴이 증폭됩니다</em></td><td data-label="핵심">코일 5개 충전 → 변수 제거 반사</td></tr>
+                  <tr><th>2넴</th><td data-label="보스">내면을 보는 이아트로스 (와이번)</td><td data-label="받침대">오른쪽 · <em>악시온은 절대적 원리입니다</em></td><td data-label="핵심">이완기 4박자에 상자 3개 동시 사격 → 등반</td></tr>
+                  <tr><th>3넴</th><td data-label="보스">양자의 군주 에포프테스 (히드라)</td><td data-label="받침대">왼쪽 · <em>모든 것이 얽혀 있습니다</em></td><td data-label="핵심">양쪽 방이 서로 눈 번호 불러 주기</td></tr>
+                  <tr><th>4넴</th><td data-label="보스">세계선의 코레고스 (하피)</td><td data-label="받침대">정면 · 세 보스 처치 뒤 열림</td><td data-label="핵심">시간축 3종 분업 → 모래시계 6칸 → 등반</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- 2. 공용 기믹 & 핵심 용어 -->
+      <section id="sec-terms" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2>공용 기믹 &amp; 핵심 용어 · 레이드 전체 흐름</h2>
+            <p class="section-lead">네 전투가 "발판에서 시간축 받기 → 시간이 다 되기 전에 정해진 행동으로 갱신 → 딜 중 연장 기믹" 구조를 함께 씁니다. 시간 양자는 색 세 가지만 구분하면 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-bottom: 14px;">
+          <h3>진행 순서 — 1~3넴은 고르는 대로</h3>
+          <ol class="step-list">
+            <li><strong>육성소 도착:</strong> 착륙 지점에서 양탄자 길을 따라가 보라색 수정 탑의 승강기를 탑니다.</li>
+            <li><strong>전투 선택:</strong> 탑 꼭대기 받침대 중 하나와 상호작용하면 그 보스 쪽 길이 열립니다. 왼쪽 = 에포프테스, 오른쪽 = 이아트로스, 뒤 = 아그라이오스.</li>
+            <li><strong>보스 처치 → 귀환:</strong> 온 길을 되돌아옵니다. 돌아오는 길에 숨겨진 상자 퍼즐이 있습니다.</li>
+            <li><strong>세 보스 처치:</strong> 정면 받침대가 열리고 육성소 한가운데에서 코레고스와 싸웁니다. 코레고스를 잡으면 레이드가 끝납니다.</li>
+            <li><strong>에픽:</strong> 같은 구조에 기믹이 더해지고, 먼저 잡은 보스의 공격이 다음 전투에 따라옵니다(실패작의 기억). 마지막은 시간균열자 코레고스로 바뀝니다.</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시간 양자 — 시간의 짐 미노타우르를 잡으면 그 자리에 남는 빛 덩어리. 사진은 코발트(파랑) (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ag_chronon.webp" alt="시간의 짐이 떨어뜨린 푸른빛 코발트 시간 양자 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>시간 양자 · 다가가면 주워짐 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="모래시계와 고리 — 양자를 들고 붉은 고리를 통과하면 아래 모래시계가 찹니다 (The Game Post)">
+                <img src="./images/ia_hourglass.webp" alt="이아트로스 방의 붉은 고리와 그 아래 모래시계 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>모래시계 · 고리를 통과해 반납 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시간축 버프 — 발판에 서면 체력 바 아래에 시간축 종류와 남은 시간이 뜹니다. 사진은 Absolute Temporality 0:55 (영문 클라이언트 · The Game Post)">
+                <img src="./images/ia_plate_buff.webp" alt="발판 위에서 절대 시간축 버프와 이완기 중첩이 표시된 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>시간축 · 체력 바 아래 타이머 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="dp-terms-caption">
+          <table class="data-table">
+            <caption id="dp-terms-caption">핵심 버프/기믹 용어 및 공팟 콜아웃 (나무위키 표기 · 영문은 Destinypedia 대조)</caption>
+            <thead>
+              <tr><th>표기 / 용어</th><th>등장 구간</th><th>역할 및 처리 방법 (공팟 콜아웃)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>시간축<br />(Temporality)</th>
+                <td data-label="등장">전 구간</td>
+                <td data-label="역할">발판에서 받는 버프. 안정 (Constant) · 절대 (Absolute) · 순환 (Cyclical) 세 종류. 활성화된 발판 전부에 사람이 서야 주어지고, 시간이 다 되면 즉사. 종류마다 정해진 행동을 하면 시간이 다시 찹니다.</td>
+              </tr>
+              <tr>
+                <th>시간 양자<br />(Chronon)</th>
+                <td data-label="등장">1넴 · 2넴 · 4넴</td>
+                <td data-label="역할">미노타우르 시간의 짐 (Time's Burden)이 떨어뜨리는 모래. 안티몬 (Antimony · 흰색) · 진사 (Cinnabar · 빨강) · 코발트 (Cobalt · 파랑). 주운 뒤에는 시간 제한이 없고, 줍지 않으면 사라집니다. 공팟 콜은 흰 · 빨 · 파.</td>
+              </tr>
+              <tr>
+                <th>모래시계 · 고리<br />(Hourglass)</th>
+                <td data-label="등장">2넴 · 4넴</td>
+                <td data-label="역할">맞는 색 양자를 들고 고리를 통과하면 아래 모래시계가 한 칸 찹니다. 틀린 색으로 통과하면 즉사. 다 채우면 아래에 다이아가 나오고 쏘면 다음 단계.</td>
+              </tr>
+              <tr>
+                <th>가속 코일<br />(공팟 콜 "링")</th>
+                <td data-label="등장">1넴</td>
+                <td data-label="역할">가운데 고리 5개. 코발트 양자를 들고 통과해 충전합니다. 스폰 쪽 왼쪽 아래를 1번으로 시계 방향 1~5번.</td>
+              </tr>
+              <tr>
+                <th>변수 제거<br />(Variable Elimination)</th>
+                <td data-label="등장">1넴 · 에픽</td>
+                <td data-label="역할">분신이 겨누는 즉사 저격. 10초 안에 엄폐물 뒤로 사선을 끊으면 시간이 초기화됩니다.</td>
+              </tr>
+              <tr>
+                <th>정렬 충전 → 타키온 정렬<br />(Alignment Charge)</th>
+                <td data-label="등장">1넴</td>
+                <td data-label="역할">분신 아래 기둥을 활성화하면 받는 중첩 버프. 코일 5개를 지나 5중첩이 되면 수류탄이 억류 수류탄으로 바뀌어 변수 제거를 반사합니다.</td>
+              </tr>
+              <tr>
+                <th>이완기<br />(Diastole)</th>
+                <td data-label="등장">2넴 · 에픽</td>
+                <td data-label="역할">일정한 박자로 쌓이는 중첩. 4중첩이 되는 순간 땅에 닿은 사람을 공중으로 띄웁니다. 그 박자에 점프하면 피합니다.</td>
+              </tr>
+              <tr>
+                <th>신종 변이<br />(Neomutation)</th>
+                <td data-label="등장">2넴</td>
+                <td data-label="역할">모래시계가 다 비면 시작되는 이아트로스의 전멸기.</td>
+              </tr>
+              <tr>
+                <th>렌즈<br />(Particle Lens · Wave Lens)</th>
+                <td data-label="등장">3넴</td>
+                <td data-label="역할">양쪽 방의 히드라. 보호막에 큰 눈 하나와 작은 눈 여섯 개가 있고, 큰 눈의 빛 속에 서야 눈을 보고 깰 수 있습니다.</td>
+              </tr>
+              <tr>
+                <th>시간의 판관<br />(Time's Magistrate)</th>
+                <td data-label="등장">3넴</td>
+                <td data-label="역할">발판 앞에 나오는 사이클롭스. 잡아야 발판이 켜집니다.</td>
+              </tr>
+              <tr>
+                <th>시간의 눈<br />(Temporal Oculus)</th>
+                <td data-label="등장">4넴 · 에픽 2넴</td>
+                <td data-label="역할">기둥 위 빛고리에 올라가면 받는 버프. 시간축 종류에 따라 모래시계 색 · 지뢰 색 · 진짜 지뢰가 보입니다.</td>
+              </tr>
+              <tr>
+                <th>흡수 장치<br />(공팟 콜 "지뢰")</th>
+                <td data-label="등장">4넴</td>
+                <td data-label="역할">맵을 떠다니는 기뢰 모양 장치 9개. 진짜를 절대 시간축이 깨면 미관측 시간 양자가 떨어집니다.</td>
+              </tr>
+              <tr>
+                <th>디지털화 · 양자 결깨짐<br />(Digitization · Decoherence)</th>
+                <td data-label="등장">4넴</td>
+                <td data-label="역할">디지털화는 화면 위 전멸 타이머. 양자 결깨짐은 코레고스 처치 직후의 폭발 경고로, 경고가 사라질 때까지 멀리 피해야 합니다.</td>
+              </tr>
+              <tr>
+                <th>실패작의 기억</th>
+                <td data-label="등장">에픽</td>
+                <td data-label="역할">직전에 잡은 보스의 공격이 다음 보스전에 추가됩니다. 코레고스 = 방산충 레이저, 에포프테스 = 억류 하피, 이아트로스 = 이완기, 아그라이오스 = 변수 제거.</td>
+              </tr>
+              <tr>
+                <th>시간 왜곡 지점<br />(Temporal Locus)</th>
+                <td data-label="등장">에픽 코레고스</td>
+                <td data-label="역할">거대한 수정. 시간축이 있는 사람이 바라보고 상호작용해 깨면, 시간축이 없는 사람이 안쪽 핵을 쏠 수 있습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="bullet-list" style="margin-top: 12px;">
+          <li><strong>용어 표기:</strong> 보스 이름과 무기·업적은 매니페스트 정식 표기입니다. 버프·기믹 이름은 매니페스트에 없어 나무위키 표기를 따랐습니다.</li>
+        </ul>
+      </section>
+
+
+      <!-- 이동: 육성소 -->
+      <section id="sec-0" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">이동</span>
+          <div>
+            <h2>육성소 — 전투 선택</h2>
+            <p class="section-lead">보스전은 없습니다. 수정 탑 꼭대기에서 어느 보스부터 갈지 고르는 곳이고, 보스를 잡을 때마다 여기로 돌아옵니다.</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">양탄자 길로 수정 탑에 올라 <mark>받침대에서 첫 보스를 고른다</mark></p>
+          <p class="key-roles">조 분배 없음 — 전원 같이 이동 (화력팀장이 순서 결정)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">양탄자 길 따라가기</span>
+              <span class="key-step-desc">착륙 발판 앞의 길 · 가운데 구역 벡스를 정리하고 올라감</span>
+            </li>
+            <li>
+              <span class="key-step-title">보라색 수정 탑 승강기</span>
+              <span class="key-step-desc">가운데 승강기를 타고 꼭대기로</span>
+            </li>
+            <li>
+              <span class="key-step-title">받침대 상호작용</span>
+              <span class="key-step-desc">왼쪽 히드라 · 오른쪽 와이번 · 뒤 홉고블린</span>
+            </li>
+            <li>
+              <span class="key-step-title">열린 길로 이동</span>
+              <span class="key-step-desc">구체들이 가리키는 방향 · 보스 문 앞에서 집결</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸 조건 없음 — 이동 구간의 낙사만 주의</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>지도와 영역 퀘스트 중이면 보스 문을 열기 전에 닻 2개를 먼저 설치</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"홉고블린부터 갑니다" · "닻 2개 놨어요" · "문 엽니다"</dd></div>
+          </dl>
+        </div>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보라색 수정 탑 — 화살표 지점의 승강기로 꼭대기에 올라갑니다 (The Game Post)">
+                <img src="./images/hub_tower.webp" alt="육성소의 보라색 수정 탑을 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>수정 탑 · 가운데 승강기 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탑 꼭대기 — 받침대 세 곳(화살표). 상호작용한 방향으로 길이 열립니다 (The Game Post)">
+                <img src="./images/hub_podiums.webp" alt="탑 꼭대기의 받침대 세 곳을 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>꼭대기 받침대 3곳 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아그라이오스(홉고블린) 받침대 — 영문 문구 Interference patterns swell, 한국어 &#x27;간섭 패턴이 증폭됩니다&#x27; (The Game Post)">
+                <img src="./images/hub_podium_agraios.webp" alt="Interference patterns swell 문구가 뜬 받침대 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>뒤쪽 = 아그라이오스 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이아트로스(와이번) 받침대 — 영문 문구 Axion is axiom, 한국어 &#x27;악시온은 절대적 원리입니다&#x27; (The Game Post)">
+                <img src="./images/hub_podium_iatros.webp" alt="Axion is axiom 문구가 뜬 받침대 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>오른쪽 = 이아트로스 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="에포프테스(히드라) 받침대 — 영문 문구 All are entangled, 한국어 &#x27;모든 것이 얽혀 있습니다&#x27; (The Game Post)">
+                <img src="./images/hub_podium_epoptes.webp" alt="All are entangled 문구가 뜬 받침대 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>왼쪽 = 에포프테스 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="육성소 중앙 — 세 보스를 잡은 뒤 코레고스와 싸우는 자리 (Sportskeeda)">
+                <img src="./images/ko_arena.jpg" alt="기둥과 피라미드 구조물이 둘러싼 육성소 중앙 광장 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>육성소 중앙 · 코레고스 전투 장소 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <ul class="bullet-list">
+          <li><strong>순서 고르기:</strong> 일반은 어느 순서든 차이가 없습니다. 에픽은 먼저 잡은 보스의 공격이 다음 전투에 따라오므로 즉사기를 주는 아그라이오스를 마지막에 잡는 팀이 많습니다 (나무위키).</li>
+          <li><strong>받침대 문구:</strong> 한국어 문구는 나무위키, 방향은 Destinypedia · gobble.tools 기준입니다.</li>
+          <li><strong>코레고스 받침대:</strong> 정면, 중앙 광장을 바라보는 쪽입니다. 한국어 문구는 <em>먼지가 영겁을 떠돕니다</em>.</li>
+          <li><strong>귀환로의 적:</strong> 보스를 잡고 돌아오는 길에 나오는 노란 체력 바 적을 잡아야 목표가 갱신됩니다 (gobble.tools).</li>
+        </ul>
+      </section>
+
+      <!-- 1넴 아그라이오스 -->
+      <section id="sec-1" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">1넴</span>
+          <div>
+            <h2>본질의 아그라이오스 (Agraios, Inherent) — 홉고블린</h2>
+            <p class="section-lead">육성소 뒤쪽 받침대. 보스가 분신 셋으로 갈라져 멀리서 저격하고, 화력팀은 가운데 코일 5개를 충전해 그 저격을 되돌려 보냅니다. (용사 없음)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">코일 5개를 충전·안정화하고 <mark>억류 수류탄으로 변수 제거를 반사</mark>해 본체를 끌어낸다</p>
+          <p class="key-roles">시간축 발판 3명 (그중 1명이 러너) · 잡몹·양자 반납 3명</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">히드라 → 시간의 짐 5기</span>
+              <span class="key-step-desc">코발트 양자를 주워 코일 1~5번에 하나씩</span>
+            </li>
+            <li>
+              <span class="key-step-title">발판 3개 동시에 밟기</span>
+              <span class="key-step-desc">왼쪽부터 순환 · 절대 · 안정 시간축</span>
+            </li>
+            <li>
+              <span class="key-step-title">저격하는 분신 이름 확인</span>
+              <span class="key-step-desc">같은 시간축이 그 분신 아래 기둥 활성화 = 러너</span>
+            </li>
+            <li>
+              <span class="key-step-title">안 붉은 코일 4개 안정화</span>
+              <span class="key-step-desc">나머지 버프 2명이 2개씩 콜 · <mark>반납은 잡몹조만</mark></span>
+            </li>
+            <li>
+              <span class="key-step-title">러너 코일 5개 통과 → 반사</span>
+              <span class="key-step-desc">미끼가 카운트 · 2초쯤에 억류 수류탄</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>변수 제거가 시작된 뒤 코일 안정화가 늦으면 중앙 에너지가 폭발해 전멸</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>분신이 파괴되면 본체가 중앙에 등장 · 러너가 코일을 다시 돌아 반사하면 연장 · 연장 2번, 딜 기회 총 3번</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>변수 제거는 10초 안에 엄폐 · 시간축을 가진 사람이 코일에 양자를 넣으면 즉사</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"절대 분신이 쏩니다" · "1번 5번 안 빨개요" · "4개째 통과, 미끼 나와요" · "3, 2, 던져요"</dd></div>
+          </dl>
+        </div>
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">자료 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="1넴 아그라이오스 자료 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-1-v1" aria-selected="true" tabindex="0">코일 번호 (인게임)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-1-v2" aria-selected="false" tabindex="-1">영문 배치도</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-1-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="코일 번호 — 스폰에서 본 화면. 왼쪽 아래가 1번, 시계 방향으로 5번까지 (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ag_rings_numbered.webp" alt="아그라이오스 방의 가속 코일 다섯 개에 1부터 5까지 번호를 붙인 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>코일 번호 · 스폰 기준 왼쪽 아래 1번 → 시계 방향 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-1-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아그라이오스 배치도 — 아래쪽 육각형 깃발 = 스폰, 가운데 = 기둥과 보스 자리, 숫자 = 코일 1~5번(스폰에서 볼 때 왼쪽 아래부터 시계 방향), 둘레의 파란 원 = 분신이 서는 발판, 원본의 ENCOUNTER 4 표기는 순서가 자유라 이 페이지 번호와 다름 (제작: @Digiphoenix22 · The Game Post 수록)">
+                <img src="./images/ag_map_en.webp" alt="아그라이오스 전투 배치도 (코일 1~5번, 분신 발판 위치)" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>영문 배치도 · 아래 깃발 = 스폰 / 가운데 = 보스 자리 / 숫자 = 코일 / 파란 원 = 분신 발판 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전투 구역 — 가운데에 가속 코일 5개와 시간축 발판 3개 (The Game Post)">
+                <img src="./images/ag_arena.webp" alt="가속 코일 다섯 개가 놓인 아그라이오스 전투 구역 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>전투 구역 · 가운데 코일 5개 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="분신 발판 — 공중 발판 위에 분신이 서고, 러너는 그 아래 기둥을 활성화합니다 (The Game Post)">
+                <img src="./images/ag_platform.webp" alt="분신이 서는 공중 발판과 그 아래 기둥 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>분신 발판 · 아래 기둥 활성화 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="분신 이름 확인 — 조준하면 이름이 뜹니다. 사진은 영문 Made Constant(안정) (The Game Post)">
+                <img src="./images/ag_copy_name.webp" alt="조준경으로 본 분신의 이름 AGRAIOS, MADE CONSTANT 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>분신 이름 · 조준해서 확인 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="Omfu9Kl2-mQ" data-yt-start="278" data-caption="1넴 본질의 아그라이오스 공략 (연이브)">
+              <img src="./images/yt_Omfu9Kl2-mQ.jpg" alt="연이브 영겁의 사막 공략 가이드 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">4:38부터</span>
+            </button>
+            <figcaption>아그라이오스 (연이브 · 2025-07) · <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ&amp;t=278s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="FoyRGL-GV8A" data-yt-start="10" data-caption="1넴 본질의 아그라이오스 공략 (겜토스)">
+              <img src="./images/yt_FoyRGL-GV8A.jpg" alt="겜토스 영겁의 사막 레이드 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:10부터</span>
+            </button>
+            <figcaption>아그라이오스 (겜토스 · 2025-07) · <a href="https://www.youtube.com/watch?v=FoyRGL-GV8A&amp;t=10s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="4seOmqWQKjg" data-yt-start="0" data-caption="1넴 기믹조 시점 + 연장 (깜달)">
+              <img src="./images/yt_4seOmqWQKjg.jpg" alt="깜달 영겁의 사막 1넴 기믹조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>기믹조 1인칭 시점 · 연장 포함 (깜달 · 2025-08 · 해설 없음) · <a href="https://www.youtube.com/watch?v=4seOmqWQKjg" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="1넴 아그라이오스 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t1-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t1-buff" aria-selected="false" tabindex="-1">시간축 3명</button>
+            <button type="button" class="tab-btn" role="tab" id="t1-add" aria-selected="false" tabindex="-1">잡몹 · 반납 3명</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t1-flow">
+            <ol class="step-list">
+              <li><strong>분열:</strong> 전투가 시작되면 아그라이오스가 분신 셋으로 갈라져 둘레의 공중 발판으로 갑니다.</li>
+              <li><strong>코일 충전:</strong> 히드라를 잡으면 시간의 짐 5기가 나옵니다. 코발트 양자를 주워 코일 5개를 하나씩 통과합니다.</li>
+              <li><strong>와이번:</strong> 5개가 다 충전되면 히드라와 와이번이 나옵니다. 와이번을 잡고 발판으로 갑니다.</li>
+              <li><strong>시간축:</strong> 가운데 발판 3개에 한 명씩 서면 버프가 들어옵니다. 이때부터 시간축 타이머 안에 끝내야 합니다.</li>
+              <li><strong>변수 제거:</strong> 분신 하나가 저격을 시작합니다. 그 분신과 같은 시간축을 가진 사람이 분신 발판 아래 기둥을 활성화해 정렬 충전을 받습니다.</li>
+              <li><strong>안정화:</strong> 나머지 버프 2명이 붉게 빛나지 않는 코일을 2개씩 부릅니다. 잡몹조가 그 4개에 양자를 다시 넣으면 코일이 모두 푸르게 바뀝니다.</li>
+              <li><strong>반사:</strong> 러너가 코일 5개를 지나 타키온 정렬을 받습니다. 미끼 한 명이 열린 곳에서 카운트하고, 2초쯤 남았을 때 러너가 억류 수류탄을 씁니다.</li>
+              <li><strong>딜:</strong> 분신이 파괴되고 잠시 뒤 본체가 중앙에 나타납니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t1-buff" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>분신과 시간축 짝:</strong> 한국어판은 분신 이름이 시간축 이름과 다릅니다. 동기화하는 자 = 순환, 절대적인 자 = 절대, 이름에 '영속'이 들어간 분신 = 안정 (나무위키).</li>
+              <li><strong>러너가 아닌 2명:</strong> 자기 눈에 붉게 빛나지 않는 코일 2개의 번호를 부르고, 시간의 짐과 히드라를 잡습니다.</li>
+              <li><strong>틀린 사람이 기둥을 만지면:</strong> <em>시간축이 어긋난다</em>는 문구만 뜨고 아무 일도 없습니다.</li>
+              <li><strong>수류탄:</strong> 타키온 정렬을 받으면 수류탄이 억류 수류탄으로 바뀝니다. 미리 던지면 없어지니 카운트를 듣고 씁니다.</li>
+              <li>억류장은 던진 자리 근처 사람을 모두 가둡니다. 미끼 옆에 붙어서 씁니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t1-add" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>충전 단계:</strong> 누가 몇 번 코일에 넣을지 미리 정합니다. 이미 충전된 코일에는 넣지 않습니다.</li>
+              <li><strong>안정화 단계:</strong> 불린 코일 4개에만 양자를 넣습니다. 양자가 모자라면 히드라를 잡아 시간의 짐을 다시 부릅니다.</li>
+              <li><strong>미끼:</strong> 러너가 코일 3~4개를 지났을 때 한 명만 열린 곳으로 나와 화면 위 타이머를 소리 내어 셉니다.</li>
+              <li>나머지는 엄폐물 뒤에서 분신이 완전히 안 보이게 숨습니다.</li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="danger-box">
+          <h4>전멸 주의 · 1넴 핵심 함정</h4>
+          <ul>
+            <li><strong>엄폐 판정:</strong> 분신이 조금이라도 보이면 사선이 안 끊깁니다. 정렬 충전을 받으러 무리해서 달리다 죽는 일이 많으니 시간을 남기고 숨습니다.</li>
+            <li><strong>딜 중 저격:</strong> 딜 페이즈에도 다른 분신의 저격과 잡몹이 들어옵니다.</li>
+            <li><strong>다음 사이클:</strong> 파괴한 분신은 다시 나오지 않습니다. 다음에는 남은 두 시간축 중 한 명이 러너가 됩니다.</li>
+          </ul>
+        </div>
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>에픽 (Epic) 변경점 — 아그라이오스</h3>
+          <ul class="bullet-list">
+            <li><strong>코일마다 색:</strong> 코일 5개가 2 · 2 · 1로 색이 나뉩니다. 중앙 고리에 아무 양자나 반납하면 같은 색 코일의 보관통이 잠깐 켜집니다. 두 색을 알아내면 나머지는 소거법.</li>
+            <li><strong>구역별 양자 색:</strong> 시간의 짐이 나오는 포탈 옆 보관통 색이 그 포탈에서 떨어지는 양자 색입니다. 한 번에 두 종류만 나옵니다.</li>
+            <li><strong>종류 바꾸기:</strong> 중앙 고리에 양자를 반납하면 나오는 종류가 바뀝니다. 필요한 색이 안 나오면 고리를 씁니다.</li>
+            <li><strong>실패작의 기억:</strong> 안정화가 시작될 때와 발악이 시작될 때 발동합니다.</li>
+            <li><strong>딜:</strong> 첫 연장 뒤로는 중앙에 돌아오지 않고 발판을 옮겨 다닙니다. 장거리 딜과 약화 수단이 필요합니다.</li>
+            <li><strong>발악 추가:</strong> 2인 1조로 발판에서 시간축을 받아, 같은 시간축의 분신을 모두 처치해야 본체를 끝낼 수 있습니다. 분신은 원래 서 있던 발판 아래에서 나옵니다.</li>
+            <li><strong>에픽 공략 영상:</strong> 연이브 에픽 가이드 0:20부터 → <a href="#sec-epic">에픽 코레고스</a> 섹션의 영상.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2넴 이아트로스 -->
+      <section id="sec-2" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">2넴</span>
+          <div>
+            <h2>내면을 보는 이아트로스 (Iatros, Inward-Turned) — 와이번</h2>
+            <p class="section-lead">육성소 오른쪽 받침대. 기둥 3개와 발판 3곳이 있는 동굴입니다. 리듬에 맞춰 상자를 쏴 발판을 만들고, 한 명이 그 발판을 타고 올라갑니다. (용사 없음)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">모래시계를 채워 깨고, <mark>이완기 4중첩 순간 상자 3개를 동시에 쏴</mark> 등반 발판을 3층까지 만든다</p>
+          <p class="key-roles">기둥 3명 · 등반 1명 · 잡몹·모래시계 보충 2명</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">시간의 짐 6기 → 고리 통과</span>
+              <span class="key-step-desc">6명이 양자 하나씩 · 다 차면 아래 다이아 사격</span>
+            </li>
+            <li>
+              <span class="key-step-title">등반자 발판에서 절대 시간축</span>
+              <span class="key-step-desc">양자 색 = 시작 발판 = 보스 등장 자리</span>
+            </li>
+            <li>
+              <span class="key-step-title">4중첩에 1층 상자 동시 사격</span>
+              <span class="key-step-desc">기둥 맨 아래 상자 · 박자를 예측해서</span>
+            </li>
+            <li>
+              <span class="key-step-title">등반 → 노드 활성화</span>
+              <span class="key-step-desc">발판 3개를 올라 노드 · "2층 주세요" 콜</span>
+            </li>
+            <li>
+              <span class="key-step-title">2층 · 3층 반복 → 딜</span>
+              <span class="key-step-desc"><mark>마지막 노드는 전원 준비 뒤</mark> · 약 5초 뒤 보스 등장</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>모래시계의 모래가 다 떨어지면 신종 변이가 터져 전멸 (딜 중에도 계속 줄어듦)</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>보스가 시작 발판에 등장해 도망 다님 · 이완기 4중첩마다 점프해서 조준 유지</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>상자를 한 명이라도 늦게 쏘면 모래가 줄어듦 · 다음 층이 생기면 이전 층 발판은 사라짐</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"빨강입니다 진사 발판" · "하나 둘 셋 쏴" · "1층 노드 완료 2층 주세요" · "마지막 누릅니다"</dd></div>
+          </dl>
+        </div>
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">자료 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="2넴 이아트로스 자료 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-2-v1" aria-selected="true" tabindex="0">발판 3곳 (색 구분)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-2-v2" aria-selected="false" tabindex="-1">전투 구역 전경</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-2-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발판 세 곳 — 빨간 원 = 진사(왼쪽 아래), 파란 원 = 코발트(중앙), 흰 원 = 안티몬(깃발 쪽). 양자 색과 같은 발판에서 등반을 시작하고 보스도 거기 나옵니다 (The Game Post)">
+                <img src="./images/ia_zones.webp" alt="이아트로스 방의 발판 세 곳을 빨강, 파랑, 흰색 원으로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>발판 3곳 · 빨강 진사 / 파랑 코발트 / 흰색 안티몬 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-2-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전투 구역 전경 — 가운데 붉은 고리가 모래시계, 주변에 기둥 3개와 발판 3곳 (The Game Post)">
+                <img src="./images/ia_arena.webp" alt="이아트로스 전투 구역 전경 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>전경 · 가운데 붉은 고리 = 모래시계 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다이아 — 양자 6개가 차면 모래시계 아래 원판에 흰 다이아가 나옵니다. 고리가 아니라 이것을 쏩니다 (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ia_oracle.webp" alt="모래시계 아래 흰 다이아 모양 오라클 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>모래시계 아래 다이아 · 쏘면 시작 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기둥 — 상자 세 개가 세로로 있습니다. 아래 = 1층, 가운데 = 2층, 위 = 3층 (The Game Post)">
+                <img src="./images/ia_pillar_boxes.webp" alt="상자 세 개가 세로로 박힌 기둥 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>기둥의 상자 · 아래 1층 / 가운데 2층 / 위 3층 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="네트워크 노드 — 층마다 발판 3개를 오르면 나오는 흰 큐브. 활성화 중 임프 무리에게 맞으면 끊깁니다 (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ia_climb_cube.webp" alt="등반 발판 끝의 흰 큐브와 활성화 상호작용 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>네트워크 노드 · 다가가 활성화 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="Omfu9Kl2-mQ" data-yt-start="30" data-caption="2넴 내면을 보는 이아트로스 공략 (연이브)">
+              <img src="./images/yt_Omfu9Kl2-mQ.jpg" alt="연이브 영겁의 사막 공략 가이드 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:30부터</span>
+            </button>
+            <figcaption>이아트로스 (연이브 · 2025-07) · <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ&amp;t=30s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="FoyRGL-GV8A" data-yt-start="597" data-caption="2넴 내면을 보는 이아트로스 공략 (겜토스)">
+              <img src="./images/yt_FoyRGL-GV8A.jpg" alt="겜토스 영겁의 사막 레이드 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">9:57부터</span>
+            </button>
+            <figcaption>이아트로스 (겜토스 · 2025-07) · <a href="https://www.youtube.com/watch?v=FoyRGL-GV8A&amp;t=597s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="MyALsuPfuLQ" data-yt-start="0" data-caption="2넴 등반조 시점 (깜달)">
+              <img src="./images/yt_MyALsuPfuLQ.jpg" alt="깜달 영겁의 사막 2넴 등반조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>등반조 1인칭 시점 (깜달 · 2025-08 · 해설 없음) · <a href="https://www.youtube.com/watch?v=MyALsuPfuLQ" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="2넴 이아트로스 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t2-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t2-pillar" aria-selected="false" tabindex="-1">기둥조 3명</button>
+            <button type="button" class="tab-btn" role="tab" id="t2-run" aria-selected="false" tabindex="-1">등반 · 보충</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-flow">
+            <ol class="step-list">
+              <li><strong>모래시계 채우기:</strong> 가운데에 시간의 짐 6기가 나옵니다. 모래시계 고리에서 쏟아지는 모래 색과 같은 양자가 떨어집니다. 6명이 하나씩 주워 고리를 통과합니다.</li>
+              <li><strong>시작:</strong> 6칸이 차면 모래시계 아래 다이아를 쏩니다. 모래가 새기 시작하고 전원에게 이완기가 쌓입니다.</li>
+              <li><strong>등반자:</strong> 양자 색과 같은 발판에서 절대 시간축을 받습니다. 버프가 없으면 노드를 활성화할 수 없습니다.</li>
+              <li><strong>1층:</strong> 기둥조 3명이 이완기 4중첩이 되는 순간 맨 아래 상자를 같이 쏩니다. 성공하면 <em>이아트로스가 위상 발판의 제어를 잃는다</em>는 문구가 뜹니다.</li>
+              <li><strong>등반:</strong> 등반자가 발판 3개를 올라 노드를 활성화하고 다음 층을 요청합니다.</li>
+              <li><strong>2층 · 3층:</strong> 가운데 상자, 위 상자 순으로 같은 방식.</li>
+              <li><strong>딜:</strong> 3층 노드를 활성화하면 약 5초 뒤 보스가 시작 발판에 나타납니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-pillar" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>타이밍:</strong> 4중첩이 된 것을 눈으로 보고 쏘면 늦습니다. 박자를 세다가 네 번째에 맞춰 쏩니다.</li>
+              <li><strong>실패하면:</strong> 한 명이라도 어긋나면 발판이 안 생기고 모래시계의 모래가 줄어듭니다.</li>
+              <li><strong>대기:</strong> 층을 만든 뒤에는 등반자가 부를 때까지 잡몹을 잡습니다.</li>
+              <li><strong>주의:</strong> 모래시계를 채우는 중에 기둥 상자를 깨면 모래가 사라집니다.</li>
+              <li>3층까지 만들면 보스가 나올 시작 발판으로 가서 딜을 준비합니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-run" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>등반자:</strong> 2층 이상에서 떨어지면 1층부터 다시 만들어야 합니다.</li>
+              <li>마지막 노드는 팀이 딜 준비를 마쳤는지 묻고 누릅니다. 누른 뒤에는 내려오면서 낙사에 주의합니다.</li>
+              <li><strong>보충 2명:</strong> 기믹 중 추가로 나오는 시간의 짐을 찾아 양자를 모래시계에 넣습니다.</li>
+              <li><strong>딜 중 보충:</strong> 모래가 모자라면 딜 중에 한 명이 빠져 채워야 합니다. 기믹 단계에서 미리 넉넉히 넣어 둡니다.</li>
+              <li><strong>보스 이동:</strong> 안티몬·진사 발판에서 나오면 중앙으로, 코발트(중앙)에서 나오면 안티몬 쪽으로 움직입니다.</li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="danger-box">
+          <h4>전멸 주의 · 2넴 핵심 함정</h4>
+          <ul>
+            <li><strong>늘어지는 기믹:</strong> 상자 실패가 쌓이거나 등반이 길어지면 딜 중에 모래가 떨어져 전멸합니다.</li>
+            <li><strong>이완기 낙사:</strong> 4중첩에 떠오르면 사격이 끊기고, 천장에 부딪혀 떨어져 죽을 수 있습니다. 박자에 맞춰 직접 점프합니다.</li>
+            <li><strong>임프 무리:</strong> 등반자를 쏘면 노드 활성화가 처음부터 다시입니다. 먼저 잡거나 방벽·은신으로 가립니다.</li>
+          </ul>
+        </div>
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>에픽 (Epic) 변경점 — 이아트로스</h3>
+          <ul class="bullet-list">
+            <li><strong>모래시계 색이 바뀜:</strong> 반납할 때마다 필요한 색이 정해진 순서로 바뀝니다. 맵 곳곳의 시간의 눈 장판에서 색을 확인하고 2명씩 같이 반납합니다.</li>
+            <li><strong>색 순서 기록:</strong> 반납한 색 순서를 적어 둡니다. 딜 중 보충 담당이 같은 순서로 넣어야 합니다.</li>
+            <li><strong>구역별 양자:</strong> 구역마다 시간의 짐 2기가 정해진 색의 양자를 떨어뜨립니다.</li>
+            <li><strong>기둥은 시간축별 고정:</strong> 안티몬 쪽 기둥 = 순환, 코발트 쪽 = 안정, 진사 쪽 = 절대. 기둥조가 시작 발판에서 시간축을 받습니다.</li>
+            <li><strong>쏠 층은 보관통 색:</strong> 시작 발판에 보관통 3개가 나옵니다. 진사(빨강) = 1층, 안티몬(흰색) = 2층, 코발트(파랑) = 3층. "빨빨흰"이면 두 명이 1층, 한 명이 2층 상자를 쏩니다.</li>
+            <li><strong>버프 섞임:</strong> 발판이 생길 때마다 기둥조의 시간축이 뒤섞입니다. 바뀐 시간축에 맞는 기둥으로 옮깁니다.</li>
+            <li><strong>등반:</strong> 절대 시간축이 필요 없습니다. 보관통이 나온 시작 발판을 등반자가 직접 찾습니다.</li>
+            <li><strong>이완기:</strong> 4중첩을 못 피하면 구속됩니다. 딜 페이즈에는 실패작의 기억이 발동합니다.</li>
+            <li><strong>에픽 공략 영상:</strong> 연이브 에픽 가이드 11:39부터 → <a href="#sec-epic">에픽 코레고스</a> 섹션의 영상.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3넴 에포프테스 -->
+      <section id="sec-3" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">3넴</span>
+          <div>
+            <h2>양자의 군주 에포프테스 (Epoptes, Lord of Quanta) — 히드라</h2>
+            <p class="section-lead">육성소 왼쪽 받침대. 좌우 방의 렌즈 히드라가 서로 얽혀 있어, 한쪽 방에서 본 눈을 반대편 방이 깨야 합니다. 말로 주고받는 콜이 전부인 전투입니다. (용사 없음)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">양쪽 방에서 <mark>서로 본 눈 번호를 불러 주고 상대가 그 눈을 깨</mark> 렌즈 히드라 둘을 부순다</p>
+          <p class="key-roles">내부 2명 (왼쪽 방 · 오른쪽 방) · 외부 2명 · 잡몹 2명</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">시간의 판관 2기 처치</span>
+              <span class="key-step-desc">발판이 켜지면 내부조 2명이 동시에 밟기</span>
+            </li>
+            <li>
+              <span class="key-step-title">방에서 빛 속에 서기</span>
+              <span class="key-step-desc">구조물에 빛나는 눈 번호를 반대편 방에 콜</span>
+            </li>
+            <li>
+              <span class="key-step-title">눈 3개 깨고 대기</span>
+              <span class="key-step-desc">외부조 준비 확인 뒤 네 번째 눈 → 전멸기 시작</span>
+            </li>
+            <li>
+              <span class="key-step-title">외부조가 전멸기 해제</span>
+              <span class="key-step-desc"><mark>안 빛나는 눈 위치</mark>를 내부조에 콜 · 서로 눈 2개 사격</span>
+            </li>
+            <li>
+              <span class="key-step-title">남은 눈 → 중앙 큰 눈</span>
+              <span class="key-step-desc">렌즈 파괴 뒤 보스 보호막의 큰 눈 2개 사격</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 때 틀린 구체·눈을 깨면 즉시 전멸 · 제한 시간 안에 못 끊거나 보스 보호막을 못 깨도 전멸</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>무작위 2명이 지목됨 · 자기 보호막의 눈 6개와 큰 눈을 깨면 연장, 3번까지 (6명 모두 한 번씩)</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>렌즈의 틀린 눈을 깨면 눈이 전부 복구 · 반대편이 다 깨기 전에 큰 눈을 깨지 말 것</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"왼방 3번" · "오른방 5번" · "세 개 깼어요 대기" · "왼쪽 위" · "저 지목됐어요 가까운 쪽"</dd></div>
+          </dl>
+        </div>
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">자료 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 에포프테스 자료 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-3-v1" aria-selected="true" tabindex="0">렌즈 보호막의 눈</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-3-v2" aria-selected="false" tabindex="-1">방 안 눈 구조물</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-3-v3" aria-selected="false" tabindex="-1">외부 기둥의 눈</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-3-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="렌즈 보호막 — 가운데 큰 눈에서 빛이 나오고 둘레에 작은 눈 6개. 위 세 개를 1 · 2 · 3, 아래 세 개를 4 · 5 · 6으로 부릅니다 (The Game Post)">
+                <img src="./images/ep_shield_eyes.webp" alt="렌즈 히드라 보호막의 큰 눈 하나와 둘레의 작은 눈 여섯 개 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>보호막의 눈 · 위 1·2·3 / 아래 4·5·6 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-3-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방 안 눈 구조물 — 빛 속에 서면 6개 중 하나가 빛납니다. 이 번호를 반대편 방에 불러 줍니다 (The Game Post)">
+                <img src="./images/ep_pillar_inner.webp" alt="방 안 구조물의 눈 여섯 개 중 하나가 빛나는 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>방 안 구조물 · 빛나는 눈 = 반대편이 깰 눈 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-3-v3" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="외부 기둥 — 전멸기 때 외부조가 보는 기둥. 면마다 눈 3개가 있습니다 (The Game Post)">
+                <img src="./images/ep_pillar_outer.webp" alt="중앙 구역 기둥의 양면에 박힌 눈 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>외부 기둥 · 면마다 눈 3개 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전투 구역 — 노란 천막 아래 중앙 구덩이 위에 에포프테스, 좌우에 방 입구 (The Game Post)">
+                <img src="./images/ep_arena.webp" alt="노란 천막 아래 에포프테스 전투 구역 전경 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>전투 구역 · 좌우에 방 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방 안 — 렌즈의 보호막을 따라 움직이며 빛 속에 머뭅니다. 빛 속에서는 시간축 타이머가 멈춥니다 (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ep_lens_room.webp" alt="방 안에서 렌즈 히드라의 보호막 빛 속에 선 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>방 안 · 빛 속에서는 타이머 정지 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="렌즈 히드라 — 전투 전 에포프테스 옆에 있다가 시작하면 각자 방으로 갑니다. 사진은 영문 Particle Lens (Sportskeeda)">
+                <img src="./images/ep_lenses.jpg" alt="에포프테스 옆에 떠 있는 히드라 Particle Lens 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>렌즈 히드라 · 시작하면 방으로 이동 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="Omfu9Kl2-mQ" data-yt-start="596" data-caption="3넴 양자의 군주 에포프테스 공략 (연이브)">
+              <img src="./images/yt_Omfu9Kl2-mQ.jpg" alt="연이브 영겁의 사막 공략 가이드 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">9:56부터</span>
+            </button>
+            <figcaption>에포프테스 (연이브 · 2025-07) · <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ&amp;t=596s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="FoyRGL-GV8A" data-yt-start="314" data-caption="3넴 양자의 군주 에포프테스 공략 (겜토스)">
+              <img src="./images/yt_FoyRGL-GV8A.jpg" alt="겜토스 영겁의 사막 레이드 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">5:14부터</span>
+            </button>
+            <figcaption>에포프테스 (겜토스 · 2025-07) · <a href="https://www.youtube.com/watch?v=FoyRGL-GV8A&amp;t=314s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="5A8pnASiKmU" data-yt-start="0" data-caption="3넴 내부조 시점 (깜달)">
+              <img src="./images/yt_5A8pnASiKmU.jpg" alt="깜달 영겁의 사막 3넴 내부조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>내부조 1인칭 시점 (깜달 · 2025-08 · 해설 없음) · <a href="https://www.youtube.com/watch?v=5A8pnASiKmU" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="FSLrl5i--0s" data-yt-start="0" data-caption="3넴 외부조 시점 (깜달)">
+              <img src="./images/yt_FSLrl5i--0s.jpg" alt="깜달 영겁의 사막 3넴 외부조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>외부조 1인칭 시점 (깜달 · 2025-08 · 해설 없음) · <a href="https://www.youtube.com/watch?v=FSLrl5i--0s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="3넴 에포프테스 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t3-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t3-in" aria-selected="false" tabindex="-1">내부조 · 잡몹조</button>
+            <button type="button" class="tab-btn" role="tab" id="t3-out" aria-selected="false" tabindex="-1">외부조</button>
+            <button type="button" class="tab-btn" role="tab" id="t3-dps" aria-selected="false" tabindex="-1">딜 연장</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 렌즈 히드라 둘이 각자 방으로 가고 잡몹이 나옵니다. 발판 앞의 시간의 판관을 잡으면 발판이 켜집니다.</li>
+              <li><strong>내부 진입:</strong> 내부조 2명이 동시에 발판을 밟아 시간축을 받고 방으로 들어갑니다. 왼쪽 = 안정, 오른쪽 = 순환. 잡몹조가 한 명씩 따라갑니다.</li>
+              <li><strong>눈 교환:</strong> 빛 속에서 구조물에 빛나는 눈 번호를 부르고, 상대가 불러 준 번호를 자기 보호막에서 깹니다. 눈을 깨면 시간축 타이머가 다시 찹니다.</li>
+              <li><strong>전멸기:</strong> 한쪽이 네 번째 눈을 깨거나 시간이 흐르면 에포프테스가 전멸기를 시작합니다. 렌즈 위에 구체 세 개가 삼각형으로 뜹니다.</li>
+              <li><strong>해제:</strong> 외부조의 콜을 듣고 내부조가 구체 하나를, 외부조가 기둥의 눈 2개씩을 깹니다. 맞으면 <em>시간 기능이 일부 복구되었다</em>는 문구가 뜹니다.</li>
+              <li><strong>마무리:</strong> 시간축이 사라지니 발판을 다시 밟고 남은 눈을 깹니다. 6개를 다 깨면 큰 눈을 깨 렌즈를 부숩니다.</li>
+              <li><strong>딜 열기:</strong> 방에서 나와 보스 주위를 도는 보호막 2개의 큰 눈을 깹니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-in" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>구조물 위치:</strong> 왼쪽 방은 천장 쪽, 오른쪽 방은 크레인에 매달린 벡스 구조물에 눈이 있습니다.</li>
+              <li><strong>구체 콜 기준:</strong> 구체 삼각형은 방 입구에서 본 왼쪽 · 위 · 오른쪽입니다. 렌즈 뒤로 돌아가면 좌우가 뒤집힙니다.</li>
+              <li>구체도 렌즈의 빛 속에 있어야 깰 수 있습니다.</li>
+              <li><strong>큰 눈:</strong> 반대편 방에 작은 눈이 남아 있을 때 먼저 깨면 반대편에 번호를 불러 줄 수 없습니다.</li>
+              <li><strong>잡몹조:</strong> 방 안 하피를 잡고, 전멸기가 시작되면 밖으로 나와 외부조를 지킵니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-out" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>준비:</strong> 내부조가 눈을 깨는 동안 밖에서 잡몹을 잡다가, 판관이 다시 나오면 잡고 발판에서 시간축을 받습니다.</li>
+              <li><strong>빛 찾기:</strong> 보스 주위를 도는 보호막 2개 중 자기에게 큰 눈이 빛나는 쪽을 따라갑니다.</li>
+              <li><strong>콜:</strong> 보스 기준 5시 방향 기둥의 자기 쪽 면에서 빛나지 않는 눈 하나를 같은 쪽 내부조에게 부릅니다.</li>
+              <li><strong>사격:</strong> 상대 쪽 면으로 넘어가, 상대가 부르지 않은 눈 2개를 깹니다. 왼쪽이 "왼"을 불렀다면 오른쪽 담당이 왼쪽 면의 가운데와 오른쪽 눈을 깹니다.</li>
+              <li><strong>죽으면:</strong> 발판부터 다시 밟아야 해서 대개 시간이 모자랍니다. 잡몹조와 내부조가 나와 엄호합니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-dps" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>지목:</strong> 보호막 2개를 깨면 무작위 2명에게 시간축이 붙습니다. 약 10초 안에 자기 눈에 큰 눈이 빛나는 보호막 앞으로 갑니다.</li>
+              <li><strong>사격:</strong> 작은 눈 6개가 나오면 빛 속에서 모두 깨고 큰 눈을 깹니다. 성공하면 <em>에포프테스의 렌즈가 갈라진다</em>는 문구와 함께 딜 시간이 이어집니다.</li>
+              <li><strong>실패하면:</strong> <em>에포프테스가 결함을 봉인한다</em>는 문구가 뜨고 다음 2명으로 넘어갑니다.</li>
+              <li>나머지 4명은 지목된 2명이 움직이는 동안에도 계속 딜합니다.</li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="danger-box">
+          <h4>전멸 주의 · 3넴 핵심 함정</h4>
+          <ul>
+            <li><strong>네 번째 눈:</strong> 외부조가 준비되기 전에 깨면 전멸기를 못 끊습니다. 세 개에서 멈추고 "준비" 콜을 기다립니다.</li>
+            <li><strong>좌우 반전:</strong> 구체를 렌즈 뒤에서 보고 깨면 좌우가 반대입니다. 방 입구 기준으로 말하고 듣습니다.</li>
+            <li><strong>외부 엄호:</strong> 전멸기 때 사이클롭스, 자폭 광신자, 미노타우르가 한꺼번에 나옵니다. 외부조가 빛을 따라가느라 숨을 곳이 없습니다.</li>
+          </ul>
+        </div>
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>에픽 (Epic) 변경점 — 에포프테스</h3>
+          <ul class="bullet-list">
+            <li><strong>억류 하피:</strong> 눈을 2개 깰 때마다 억류 하피가 나옵니다. 갇힌 사람은 혼자 못 나오고 적들이 그 사람을 집중 공격합니다.</li>
+            <li><strong>눈이 2개씩 보임:</strong> 내부조에게 빛나는 눈이 두 개 보입니다. 외부에 추가된 구조물에서 외부조가 그중 정답 하나를 가려내 반대편 내부조에게 알려 줍니다.</li>
+            <li><strong>전멸기:</strong> 실패작의 기억이 함께 발동합니다.</li>
+            <li><strong>딜:</strong> 보스 보호막이 4개로 늘고, 면역 구간 없이 바로 딜이 들어갑니다.</li>
+            <li><strong>딜 연장:</strong> 지목된 2명이 내부 방으로 끌려갑니다. 방의 렌즈 히드라를 눈 6개 → 큰 눈 순으로 다시 잡고 돌아와, 보스 보호막 4개 중 빛나는 2개를 깹니다.</li>
+            <li><strong>에픽 공략 영상:</strong> 연이브 에픽 가이드 5:47부터 → <a href="#sec-epic">에픽 코레고스</a> 섹션의 영상.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4넴 코레고스 -->
+      <section id="sec-4" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">4넴</span>
+          <div>
+            <h2>세계선의 코레고스 (Koregos, the Worldline) — 최종 보스</h2>
+            <p class="section-lead">세 보스를 잡으면 열리는 정면 받침대. 육성소 한가운데에서 싸웁니다. 시간축마다 볼 수 있는 것이 달라, 셋이 본 것을 합쳐야 답이 나옵니다. (용사 없음)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">시간축 3종이 정보를 나눠 <mark>진짜 지뢰 2개를 찾아 모래시계 6칸</mark>을 채우고 코레고스 위에서 딜한다</p>
+          <p class="key-roles">안정 3명 (왼쪽 발판) · 절대 1명 (중앙) · 순환 2명 (오른쪽)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">히드라 3기 → 발판 동시에</span>
+              <span class="key-step-desc">전 발판에 사람이 서야 시간축 지급</span>
+            </li>
+            <li>
+              <span class="key-step-title">안정이 포신 4개 파괴</span>
+              <span class="key-step-desc">광선이 끊기면 기둥 위에 시간의 눈 빛고리</span>
+            </li>
+            <li>
+              <span class="key-step-title">색 → 지뢰 → 진짜 확인</span>
+              <span class="key-step-desc">절대가 색 콜 · 안정이 그 색 지뢰 지목 · 순환이 예/아니오</span>
+            </li>
+            <li>
+              <span class="key-step-title">절대가 지뢰 2개 파괴</span>
+              <span class="key-step-desc"><mark>순환 2명이 동시에 고리 통과</mark> · 3번 반복해 6칸</span>
+            </li>
+            <li>
+              <span class="key-step-title">다이아 → 등반 → 노드 4번</span>
+              <span class="key-step-desc">안정·순환 둘 다 보이는 노드를 절대가 활성화</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>화면 위 디지털화 타이머(6분)가 끝나면 전멸 · 위에서 틀린 노드를 누르거나 늦어도 전멸</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>약점은 회전하는 붉은 눈 · 고리 색과 같은 양자를 넣으면 연장, 최대 3번 · 레이저 2줄은 피하기</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>처치 뒤 양자 결깨짐 경고가 사라질 때까지 아래로 대피 — 남아 있으면 죽고 전멸 판정</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"빨강" · "이거?" "예" · "셋 둘 하나 통과" · "왼쪽 노드" · "잡았어요 내려가요"</dd></div>
+          </dl>
+        </div>
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">자료 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 코레고스 자료 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-4-v1" aria-selected="true" tabindex="0">지뢰와 모래시계</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-4-v2" aria-selected="false" tabindex="-1">가짜 지뢰</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dp-4-v3" aria-selected="false" tabindex="-1">진짜 지뢰</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-4-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="순환 시간축 화면 — 흰빛으로 빛나는 지뢰가 진짜입니다. 가운데 큰 고리가 모래시계 (영문 클라이언트 · The Game Post)">
+                <img src="./images/ko_mines.webp" alt="떠다니는 지뢰들과 가운데 모래시계 고리 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>순환 시점 · 흰빛 지뢰 = 진짜 / 가운데 고리 = 모래시계 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-4-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="가짜 — 순환 시간축 눈에 흰빛이 없는 지뢰. &quot;아니오&quot; (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ko_mine_noglow.webp" alt="흰빛이 없는 금속 지뢰 인게임 화면" class="zoomable-img" loading="lazy" width="1000" height="750" />
+              </button>
+              <figcaption>가짜 지뢰 · 흰빛 없음 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dp-4-v3" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="진짜 — 흰 디지털 빛이 지뢰를 감쌉니다. &quot;예&quot; (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ko_mine_glow.webp" alt="흰 디지털 빛에 둘러싸인 지뢰 인게임 화면" class="zoomable-img" loading="lazy" width="1200" height="800" />
+              </button>
+              <figcaption>진짜 지뢰 · 흰 디지털 빛 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전투 시작 — 코레고스가 떠오르고 화면 위에 디지털화 타이머가 돕니다 (영문 Digitization 5:55 · The Game Post)">
+                <img src="./images/ko_start.webp" alt="하늘로 떠오른 코레고스와 화면 위 Digitization 타이머 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>시작 · 화면 위 디지털화 타이머 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="절대 시점 — 포신(토템) 아래 노드 3개가 모두 보입니다. 안정·순환은 2개씩만 봅니다 (영문 Absolute Temporality · The Game Post)">
+                <img src="./images/ko_cubes_absolute.webp" alt="절대 시간축 눈에 보이는 포신 둘레의 노드 세 개 인게임 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+              <figcaption>절대 시점 · 노드 3개 전부 보임 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="코레고스 위 — 안정과 순환이 자리를 잡아 겹치는 노드를 알려 주고 절대가 활성화합니다 (gobble.tools · Llama D2 영상 장면)">
+                <img src="./images/ko_cubes_top.webp" alt="코레고스 위에서 노드 자리에 선 화력팀 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>코레고스 위 · 겹치는 노드 찾기 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="Omfu9Kl2-mQ" data-yt-start="898" data-caption="4넴 세계선의 코레고스 공략 (연이브)">
+              <img src="./images/yt_Omfu9Kl2-mQ.jpg" alt="연이브 영겁의 사막 공략 가이드 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">14:58부터</span>
+            </button>
+            <figcaption>코레고스 (연이브 · 2025-07) · <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ&amp;t=898s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="FoyRGL-GV8A" data-yt-start="843" data-caption="4넴 세계선의 코레고스 공략 (겜토스)">
+              <img src="./images/yt_FoyRGL-GV8A.jpg" alt="겜토스 영겁의 사막 레이드 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">14:03부터</span>
+            </button>
+            <figcaption>코레고스 (겜토스 · 2025-07) · <a href="https://www.youtube.com/watch?v=FoyRGL-GV8A&amp;t=843s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="4C4vQzZgcWU" data-yt-start="0" data-caption="4넴 안정조 시점 — 기믹 + 연장 (깜달)">
+              <img src="./images/yt_4C4vQzZgcWU.jpg" alt="깜달 영겁의 사막 4넴 안정조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>안정조 시점 · 기믹 + 연장 (깜달 · 2025-08) · <a href="https://www.youtube.com/watch?v=4C4vQzZgcWU" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="U1vwM-7hMtw" data-yt-start="0" data-caption="4넴 절대조 시점 (깜달)">
+              <img src="./images/yt_U1vwM-7hMtw.jpg" alt="깜달 영겁의 사막 4넴 절대조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>절대조 시점 (깜달 · 2025-08) · <a href="https://www.youtube.com/watch?v=U1vwM-7hMtw" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="-D4_FqapXVU" data-yt-start="0" data-caption="4넴 순환조 시점 — 반납 1명 (깜달)">
+              <img src="./images/yt_-D4_FqapXVU.jpg" alt="깜달 영겁의 사막 4넴 순환조 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>순환조 시점 · 반납 1명 방식 (깜달 · 2025-08) · <a href="https://www.youtube.com/watch?v=-D4_FqapXVU" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="4넴 코레고스 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t4-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-const" aria-selected="false" tabindex="-1">안정 3명</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-abs" aria-selected="false" tabindex="-1">절대 1명</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-cyc" aria-selected="false" tabindex="-1">순환 2명</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-dps" aria-selected="false" tabindex="-1">딜 · 발악</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 중앙 노드를 활성화하면 코레고스가 깨어나 하늘로 올라가고 디지털화 타이머가 돕니다.</li>
+              <li><strong>히드라:</strong> 발판마다 나오는 히드라 3기를 잡습니다. 코레고스의 광선은 기둥 뒤로 피합니다.</li>
+              <li><strong>시간축:</strong> 안정 3명과 순환 2명이 먼저 서고, 절대가 마지막에 올라가면 다 같이 버프를 받습니다. 스폰에서 볼 때 왼쪽 = 안정, 중앙 = 절대, 오른쪽 = 순환.</li>
+              <li><strong>시간의 눈:</strong> 안정이 광선을 쏘는 포신 4개를 부수면 기둥 위에 빛고리가 생깁니다. 안정 1명 · 절대 · 순환이 올라가 버프를 받습니다.</li>
+              <li><strong>지뢰 찾기:</strong> 절대가 모래시계 색을 부르고, 안정이 그 색 지뢰를 가리키고, 순환이 흰빛이 있는지 답합니다. 같은 색 3개 중 하나는 가짜입니다.</li>
+              <li><strong>반납:</strong> 절대가 진짜 2개를 깨면 황금색 미관측 시간 양자가 떨어집니다. 순환 2명이 하나씩 주워 같이 고리를 통과합니다.</li>
+              <li><strong>등반:</strong> 6칸이 차면 모래시계 아래 다이아를 쏩니다. 코레고스가 중앙에 나타나고 11시 · 5시 기둥에 발판이 생깁니다.</li>
+              <li><strong>노드:</strong> 위에서 포신 4개마다 겹치는 노드를 절대가 활성화하면 딜이 열립니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-const" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>타이머 갱신:</strong> 코레고스의 공격이 끊기는 순간 안정 전원의 시간이 다시 찹니다. 누가 끊어도 됩니다.</li>
+              <li><strong>2명은 끊기 전담:</strong> 광선이 올 때마다 포신 4개를 부수고 잡몹을 잡습니다.</li>
+              <li><strong>1명은 지뢰 지목:</strong> 시간의 눈을 받으면 지뢰의 색이 보입니다. 절대가 부른 색의 지뢰를 쏘아 가리킵니다.</li>
+              <li><strong>위에서:</strong> 포신마다 노드 2개가 보입니다. 순환과 방식을 맞춰 겹치는 노드를 알려 줍니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-abs" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>타이머 갱신:</strong> 진짜 지뢰를 깰 때 시간이 다시 찹니다.</li>
+              <li><strong>색 콜:</strong> 시간의 눈을 받으면 가운데 모래시계의 색이 보입니다.</li>
+              <li><strong>오발 주의:</strong> 절대 시간축만 있으면 지뢰가 깨집니다. 가짜를 깨면 모래시계가 줄어드니 지뢰 근처에서는 총을 아낍니다.</li>
+              <li><strong>늦으면:</strong> 시간의 눈이 끊기면 지뢰 배치가 다시 섞여 처음부터 확인해야 합니다.</li>
+              <li><strong>위에서:</strong> 노드 3개가 다 보입니다. 안정과 순환이 알려 준 자리의 노드를 활성화합니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-cyc" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>타이머 갱신:</strong> 양자를 줍거나 반납할 때 시간이 다시 찹니다.</li>
+              <li><strong>확인:</strong> 시간의 눈을 받으면 진짜 지뢰가 흰빛으로 보입니다. 안정이 가리킨 지뢰에 "예" "아니오"로만 답합니다.</li>
+              <li><strong>동시 반납:</strong> 하나가 들어가면 곧 모래시계 색이 바뀝니다. 늦게 들어간 사람은 색이 안 맞아 즉사하니 카운트를 세고 같이 통과합니다.</li>
+              <li><strong>미관측 양자:</strong> 순환만 보고 주울 수 있습니다. 시간이 지나면 사라집니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-dps" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>레이저:</strong> 방산충 레이저 두 줄이 눈 주위를 돌고, 지나간 자리에 웅덩이가 남습니다. 빛의 샘 안에서도 피합니다.</li>
+              <li><strong>연장:</strong> 위쪽 어딘가에 고리가 생겨 색 모래를 흘립니다. 연장 담당이 같은 색 양자를 주워 통과합니다. 3번까지.</li>
+              <li><strong>못 잡으면:</strong> 코레고스가 사라지기 전에 미리 안전한 곳으로 내려가 처음부터 다시 합니다.</li>
+              <li><strong>발악:</strong> 잠깐 면역이 됐다가 다시 열립니다. 눈이 세로로 빠르게 돌아 약점을 맞히기 어렵습니다. 화력을 아껴 뒀다가 씁니다.</li>
+              <li><strong>처치 직후:</strong> 붉게 빛나는 코레고스에 계속 딜이 들어가지만 속임수입니다. 바로 뛰어내려 외곽으로 갑니다.</li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="danger-box">
+          <h4>전멸 주의 · 4넴 핵심 함정</h4>
+          <ul>
+            <li><strong>양자 결깨짐:</strong> 잡았다고 서 있으면 폭발에 휘말립니다. 경고가 화면에서 사라져야 안전합니다.</li>
+            <li><strong>순환 엇박자:</strong> 한 명이 먼저 통과하면 뒤 사람이 죽습니다.</li>
+            <li><strong>노드 시점 차이:</strong> 위에서 좌우를 말로 부르면 시점이 달라 틀리기 쉽습니다. 안정 2명이 자기 노드 위에 서고 순환이 "노드 위에 선 사람"을 부르는 방식이 덜 헷갈립니다 (나무위키).</li>
+          </ul>
+        </div>
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시뮬런트 송신기 — 코레고스를 잡으면 지휘자 석상 앞에 나오는 레이드 상점. 장비 단계 부스트 · 무기 · 방어구 조율 (영문 Simulant Ansible · The Game Post)">
+                <img src="./images/ansible.webp" alt="지휘자 석상 앞의 시뮬런트 송신기 상점 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+              </button>
+          <figcaption>시뮬런트 송신기 · 클리어 뒤 석상 앞 (클릭 시 확대)</figcaption>
+        </figure>
+        <ul class="bullet-list">
+          <li><strong>클리어 뒤:</strong> 석상 앞 시뮬런트 송신기에서 장비 조율을 겁니다. 한 번 클리어한 뒤에는 레이드에 들어가기만 해도 쓸 수 있습니다 (The Game Post). → <a href="#sec-loot">드랍 테이블</a></li>
+          <li><strong>에픽:</strong> 에픽 버전의 마지막 전투는 이 전투가 아니라 시간균열자 코레고스입니다. → <a href="#sec-epic">에픽 코레고스</a></li>
+        </ul>
+      </section>
+
+      <!-- 에픽 코레고스 -->
+      <section id="sec-epic" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">에픽</span>
+          <div>
+            <h2>시간균열자 코레고스 (Koregos, Fractured in Time) — 에픽 최종 보스</h2>
+            <p class="section-lead">에픽 버전에서만 나오는 마지막 전투입니다. 시간선이 파열되면 처음으로 되돌아가지만 화력팀의 버프와 알아낸 정보는 남는 타임루프 구조입니다. 레이드에서 가장 긴 전투입니다. (용사 없음)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">시간선을 넘기며 실패작을 부수고 <mark>시간 왜곡 지점과 안쪽 핵을 깨</mark> 코레고스를 딜한다</p>
+          <p class="key-roles">추방된 2명씩 차원문 진입 (내부) · 나머지 4명 중앙 (외부)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">첫 시간선: 정보 얻기</span>
+              <span class="key-step-desc">수정이 가리키는 차원문에 2명 · 붕괴 직전 보관통 색 확인</span>
+            </li>
+            <li>
+              <span class="key-step-title">보관통 색 정렬</span>
+              <span class="key-step-desc">차원문 임프 → 중앙 와이번 → 양자 4개로 모래시계</span>
+            </li>
+            <li>
+              <span class="key-step-title">실패작 미니게임</span>
+              <span class="key-step-desc">레이드에서 먼저 잡은 보스부터 한 종류씩</span>
+            </li>
+            <li>
+              <span class="key-step-title">왜곡 지점 → 안쪽 핵</span>
+              <span class="key-step-desc"><mark>시간축 보유자가 깨고, 없는 사람이 핵 사격</mark></span>
+            </li>
+            <li>
+              <span class="key-step-title">딜 → 다음 시간선</span>
+              <span class="key-step-desc">다섯 번째 시간선의 발악에서 마무리</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>다섯 번째 시간선의 발악에서 못 잡으면 진짜 전멸 — 첫 시간선부터 다시 (그 전의 시간선 파열은 진행의 일부)</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>안쪽 핵이 깨지면 딜 시작, 시간축 안정성이 바닥날 때까지 · 딜 중 실패작의 능력이 순서대로 발동</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>추방은 30초 뒤 즉사 — 맞는 차원문에 들어가거나 중앙 네트워크 노드로 지움</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"수정이 왼쪽 문" · "노드 씁니다" · "다음 색 파랑" · "왜곡 깼어요 핵 쏴요"</dd></div>
+          </dl>
+        </div>
+        <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="cG9yZDqKPM0" data-yt-start="1184" data-caption="에픽 시간균열자 코레고스 공략 (연이브)">
+              <img src="./images/yt_cG9yZDqKPM0.jpg" alt="연이브 영겁의 사막 에픽 레이드 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">19:44부터</span>
+            </button>
+            <figcaption>에픽 레이드 공략 · 0:20 아그라이오스 / 5:47 에포프테스 / 11:39 이아트로스 / 19:44 코레고스 (연이브 · 2026-05) · <a href="https://www.youtube.com/watch?v=cG9yZDqKPM0&amp;t=1184s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="에픽 코레고스 단계 전환">
+            <button type="button" class="tab-btn" role="tab" id="te-t1" aria-selected="true" tabindex="0">첫 시간선</button>
+            <button type="button" class="tab-btn" role="tab" id="te-t2" aria-selected="false" tabindex="-1">2~4번째 시간선</button>
+            <button type="button" class="tab-btn" role="tab" id="te-mini" aria-selected="false" tabindex="-1">실패작 미니게임</button>
+            <button type="button" class="tab-btn" role="tab" id="te-t5" aria-selected="false" tabindex="-1">다섯 번째 · 발악</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="te-t1">
+            <ol class="step-list">
+              <li><strong>장소:</strong> 육성소가 아니라 피라미디온에서 싸우고, 앞의 세 보스가 실패작으로 다시 나옵니다.</li>
+              <li><strong>수정:</strong> 큰 차원문 셋 중 하나 앞에서 시간 왜곡 지점이 레이저를 쏘고 있습니다. 이번 시간선의 목표는 이 수정을 깨는 것입니다.</li>
+              <li><strong>추방:</strong> 2명에게 추방이 걸립니다. 지우면 다음 2명으로 넘어가 6명 모두 한 번씩 걸립니다.</li>
+              <li><strong>차원문 고르기:</strong> 2명이 들어가면 안팎의 사이클롭스를 잡아야 나올 수 있습니다. 수정의 레이저가 향한 문이 열렸을 때만 들어가고, 다른 문이면 중앙 노드로 지웁니다. 노드는 4개뿐입니다.</li>
+              <li><strong>수정 파괴:</strong> 안에서 한 명이 발판으로 시간축을 받고 나와 수정을 바라보고 깹니다.</li>
+              <li><strong>색 확인:</strong> 시간축 안정성이 빠르게 줄다가 일정 수준 아래로 내려가면 중앙 보관통에 색이 보입니다. 이 색을 적고 시간선이 파열되면 처음으로 돌아갑니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="te-t2" hidden="until-found">
+            <ol class="step-list">
+              <li><strong>정렬:</strong> 적어 둔 색의 양자가 든 보관통을 중앙에서 찾아 정렬합니다.</li>
+              <li><strong>내부:</strong> 추방된 2명이 수정이 가리키는 차원문에 들어가 임프 무리 고통의 전령을 잡습니다.</li>
+              <li><strong>외부:</strong> 중앙에 시간의 짐 와이번이 나옵니다. 잡으면 양자 4개가 나오고, 모래시계에 넣어 채운 뒤 깹니다.</li>
+              <li><strong>미니게임:</strong> 내부조가 실패작을 상대합니다. 끝내면 그 실패작의 파멸 버프를 받습니다.</li>
+              <li><strong>딜:</strong> 시간축 보유자가 왜곡 지점을 깨고, 시간축이 없는 사람들이 안쪽 핵을 쏘면 중앙의 코레고스가 터지며 딜이 열립니다.</li>
+              <li><strong>다음 시간선:</strong> 파멸 버프는 남습니다. 버프가 있는 사람은 그 실패작을 중앙에서 바로 처치해 시간축을 받습니다. 깨야 할 왜곡 지점은 시간선마다 하나씩 늘어납니다.</li>
+              <li><strong>네 번째:</strong> 코레고스가 위층으로 달아납니다. 세 구역의 발판에서 3명이 시간축을 받고, 갇힌 구역의 왜곡 지점을 밖에서 깨 주는 것을 다섯 번 합니다. 깰 때마다 시간축이 무작위로 바뀝니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="te-mini" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>실패작 에포프테스:</strong> 안정 시간축과 버프 없는 사람이 각자 보이는 푸른 코일 2개를 부릅니다. 겹치는 코일 위의 노드를 활성화하면 안정이 보호막을 깰 수 있습니다. 틀린 노드를 눌러도 벌칙은 없습니다.</li>
+              <li><strong>실패작 이아트로스:</strong> 하늘에 상자 2개가 뜹니다. 시간축이 있는 사람과 없는 사람이 이완기 4중첩에 각자 상자를 깹니다. 3세트.</li>
+              <li><strong>실패작 아그라이오스:</strong> 시간축 보유자가 아래층 눈 3개 중 빛나는 것을 부르고, 버프 없는 사람이 깹니다. 3개 전부.</li>
+              <li><strong>딜 중 능력:</strong> 억류(에포프테스) · 이완기(이아트로스) · 변수 제거(아그라이오스)가 레이드에서 보스를 잡은 순서대로 나옵니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="te-t5" hidden="until-found">
+            <ol class="step-list">
+              <li><strong>입장:</strong> 중앙의 보스급 하피를 잡으면 차원문이 열리고 발악 구역으로 갑니다. 세 번째 시간선에서 발악 지점까지 깎았다면 네 번째를 건너뛰고 바로 옵니다.</li>
+              <li><strong>등반:</strong> 전원에게 추방이 걸립니다. 생기는 발판을 타고 코레고스에게 가면서 네트워크 노드로 추방을 지웁니다.</li>
+              <li><strong>떨어지면:</strong> 위로 올려 주는 점프 패드를 기다립니다.</li>
+              <li><strong>딜:</strong> 코레고스 위의 왜곡 지점 3개를 깨야 딜이 들어갑니다. 중간에 다시 생기면 바로 깹니다.</li>
+              <li><strong>처치 뒤:</strong> 일반처럼 양자 결깨짐이 옵니다. 아래층으로 내려가거나 뒤쪽 차원문으로 나갑니다.</li>
+            </ol>
+          </div>
+
+        </div>
+        <div class="danger-box">
+          <h4>전멸 주의 · 에픽 코레고스 핵심 함정</h4>
+          <ul>
+            <li><strong>색을 못 보면:</strong> 시간선이 파열되기 전에 다음 색을 꼭 확인합니다. 모르면 다음 시간선에서 양자를 찍어 넣어야 합니다.</li>
+            <li><strong>아무 차원문:</strong> 엉뚱한 문에 2명이 들어가면 사이클롭스를 잡느라 시간을 버립니다.</li>
+            <li><strong>변수 제거:</strong> 딜 중 나오는 능력 가운데 유일한 즉사기입니다. 엄폐물 위치를 미리 봐 둡니다.</li>
+            <li><strong>전투 길이:</strong> 시간선을 넘을 때마다 레이드 깃발을 새로 꽂을 수 있습니다.</li>
+          </ul>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>단계 레이스 위업:</strong> 이 전투는 딜 페이즈 수 대신 15분 전멸 타이머가 걸립니다. 처치 뒤 폭발 연출이 있어 시간을 40초 넘게 남겨야 합니다 (나무위키).</li>
+          <li><strong>출처:</strong> 이 섹션은 나무위키의 에픽 레이드 서술과 The Game Post 에픽 가이드를 대조해 정리했습니다. 시간선 이름과 추방 등 용어는 나무위키 표기입니다.</li>
+        </ul>
+      </section>
+
+      <!-- 숨겨진 상자 -->
+      <section id="sec-chests" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">비밀</span>
+          <div>
+            <h2>숨겨진 상자 (3개) &amp; 지도와 영역 퀘스트</h2>
+            <p class="section-lead">세 보스마다 하나씩, 보스를 잡고 육성소로 돌아오는 길에 있습니다. 길에 흩어진 문양 가운데 정답 4개를 켜면 떠다니는 큰 구체 안에 상자가 생깁니다. 3개를 모두 열면 업적 세 가지 축복 (Ternary Gifts)이 끝납니다.</p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="sub-card">
+            <h3>상자 여는 법</h3>
+            <ul class="bullet-list">
+              <li><strong>문양 켜기:</strong> 문양에 가까이 가서 잠깐 서 있으면 켜집니다. 쏘는 것이 아닙니다.</li>
+              <li><strong>정답 구분:</strong> 자리를 떠나도 계속 켜져 있으면 정답입니다. 떠나자마자 꺼지면 오답이니 다음 자리로 갑니다.</li>
+              <li><strong>정답은 4개, 위치 고정:</strong> 길마다 정답 4곳의 위치가 항상 같습니다. 에픽도 같습니다 (다랑어 영상 설명).</li>
+              <li><strong>완료 문구:</strong> 네 번째를 켜면 영문 클라이언트에서 <em>A whisper on unknown winds wishes its visitors well</em>이 뜹니다 (gobble.tools). 한국어 문구는 확인하지 못했습니다.</li>
+              <li><strong>상자 위치:</strong> 귀환로 끝 쪽의 움직이는 큰 구체 안으로 들어가면 있습니다.</li>
+              <li><strong>보상:</strong> 이미 수집한 영겁의 사막 무기·방어구 중 하나가 나옵니다 (Kyber's Corner).</li>
+            </ul>
+          </article>
+
+          <article class="sub-card">
+            <h3>상자 영상</h3>
+          <figure class="video-figure" style="margin:0 0 12px;">
+            <button type="button" class="video-facade" data-yt-id="C_gje6Bz9eQ" data-yt-start="0" data-caption="영겁의 사막 보너스 상자 여는 방법 (다랑어)">
+              <img src="./images/yt_C_gje6Bz9eQ.jpg" alt="다랑어 영겁의 사막 보너스 상자 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>한국어 · 상자 3곳의 정답 문양 (다랑어 · 2026-05) · <a href="https://www.youtube.com/watch?v=C_gje6Bz9eQ" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure" style="margin:0;">
+            <button type="button" class="video-facade" data-yt-id="45-b6T85YtA" data-yt-start="0" data-caption="Desert Perpetual 상자와 문양 위치 (DemiGod7)">
+              <img src="./images/yt_45-b6T85YtA.jpg" alt="DemiGod7 Desert Perpetual 상자와 문양 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>영어 · 0:00 아그라이오스 / 1:49 이아트로스 / 4:21 에포프테스, 문양마다 챕터 (DemiGod7 · 2026-01) · <a href="https://www.youtube.com/watch?v=45-b6T85YtA" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          </article>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이동 구간 — 구체와 반구가 떠다니는 길. 문양은 이런 구체·반구와 벽에 붙어 있고, 상자는 움직이는 큰 구체 안에 생깁니다 (Destinypedia)">
+                <img src="./images/chest_spheres.jpg" alt="모래 위로 크고 작은 구체가 떠다니는 이동 구간 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+          <figcaption>이동 구간의 구체들 · 상자는 움직이는 큰 구체 안 (클릭 시 확대)</figcaption>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="dp-chest-caption">
+          <table class="data-table">
+            <caption id="dp-chest-caption">상자별 정답 문양 4곳 (gobble.tools의 귀환로 순서 · 보스 방에서 육성소 쪽으로 돌아오며 1 → 4)</caption>
+            <thead>
+              <tr><th>상자</th><th>문양 1</th><th>문양 2</th><th>문양 3</th><th>문양 4</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 아그라이오스 귀환로</th>
+                <td data-label="문양 1">입구 쪽으로 되돌아가 왼쪽 아래 바깥 벽</td>
+                <td data-label="문양 2">왼쪽 위 옆방의 안쪽 깊숙이</td>
+                <td data-label="문양 3">오른쪽 벽 높은 곳의 큰 입구로 들어가 통로 끝</td>
+                <td data-label="문양 4">오른쪽 벽 중간, 머리 위 작은 구멍 안</td>
+              </tr>
+              <tr>
+                <th>2넴 이아트로스 귀환로</th>
+                <td data-label="문양 1">보스 방을 나서는 난간의 왼쪽 가장자리</td>
+                <td data-label="문양 2">왼쪽 아래, 작은 구체가 얹힌 반구</td>
+                <td data-label="문양 3">큰 파란 공을 둘러싼 구조물의 기둥</td>
+                <td data-label="문양 4">먼 쪽 오른쪽 위, 금색 반구 안의 작은 구체</td>
+              </tr>
+              <tr>
+                <th>3넴 에포프테스 귀환로</th>
+                <td data-label="문양 1">왼쪽 벽 아래, 원형 돌출부 옆에 앉아 보스 방 쪽을 봄</td>
+                <td data-label="문양 2">왼쪽 벽의 네모난 방</td>
+                <td data-label="문양 3">오른쪽 구조물의 천장 (온 길을 돌아보며)</td>
+                <td data-label="문양 4">큰 녹색 구체 근처, 맞은편 벽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>지도와 영역 (Map and Territory) · 에픽 간섭 요소</h3>
+          <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="hkHEUhbau0w" data-yt-start="0" data-caption="지도와 영역 퀘스트 (원플)">
+              <img src="./images/yt_hkHEUhbau0w.jpg" alt="원플 지도와 영역 퀘스트 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>한국어 · 지도와 영역 퀘스트 진행 (원플 · 2026-04) · <a href="https://www.youtube.com/watch?v=hkHEUhbau0w" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="CBld-DUwyy4" data-yt-start="0" data-caption="레이드 전리품 집중과 회오리 갈채 촉매제 퍼즐 (Skarrow9)">
+              <img src="./images/yt_CBld-DUwyy4.jpg" alt="Skarrow9 Desert Perpetual 비밀 퍼즐 가이드 영상 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>영어 · 에픽 퍼즐 10곳 · 0:00 설명 / 5:06 퍼즐 1 (Skarrow9 · 2025-09) · <a href="https://www.youtube.com/watch?v=CBld-DUwyy4" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>지도와 영역:</strong> 레이드를 한 번 끝낸 뒤 시뮬런트 송신기에서 이어지는 퀘스트. 레이드 곳곳에 닻 (Anchor) 12개를 설치합니다. 보상은 안료 전령의 예복 (Envoy's Togs).</li>
+            <li><strong>닻 위치:</strong> 육성소 3곳, 보스마다 가는 길 2곳과 처치 뒤 1곳 (gobble.tools).</li>
+            <li><strong>문 열기 전에:</strong> 가는 길의 2개는 누가 보스 문과 상호작용하면 사라집니다. 퀘스트 중인 사람이 다 놓았는지 묻고 엽니다.</li>
+            <li><strong>처치 뒤 1개:</strong> 에포프테스는 전투 구역 천막 아래, 이아트로스는 보상 상자 바로 옆, 아그라이오스는 깃발 자리에서 가까운 절벽 끝.</li>
+            <li><strong>에픽 간섭 요소:</strong> 에픽에서는 같은 자리를 다시 찾아가 간섭 요소를 정화합니다. 전부 끝내면 업적 네트워크 기술자 (Network Technician)가 완료되고 에픽 보상과 회오리 갈채 촉매제의 조율이 열립니다 (나무위키).</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- 위업 & 도전 -->
+      <section id="sec-challenges" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">도전</span>
+          <div>
+            <h2>위업 5종 &amp; 도전 (챌린지) 5종 &amp; 전투 업적</h2>
+            <p class="section-lead">이 레이드는 마스터 난이도 대신 위업 (Feats)으로 난이도를 올립니다. 도전은 전투 도전 위업을 켰을 때만 적용되고, 어기면 그 자리에서 전멸합니다. 칭호는 시간 초월 (Atemporal)입니다.</p>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위업 선택 화면 — 궤도에서 화력팀장이 위업 5종을 고릅니다. 사진은 Feat: Encounter Challenges 설명 (영문 클라이언트 · 2025-07 출시 당시 수치 · Sportskeeda)">
+                <img src="./images/feats_menu.jpg" alt="레이드 위업 선택 메뉴에서 Encounter Challenges 위업 설명이 뜬 화면" class="zoomable-img" loading="lazy" width="1919" height="1079" />
+              </button>
+          <figcaption>위업 선택 화면 (영문 · 출시 당시) (클릭 시 확대)</figcaption>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="dp-feat-caption">
+          <table class="data-table">
+            <caption id="dp-feat-caption">위업 5종 (이름은 매니페스트 업적 문구 · 내용은 나무위키와 Destinypedia 대조)</caption>
+            <thead>
+              <tr><th>위업</th><th>효과</th><th>실전 메모 · 업적</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>토큰 제한<br />(Token Limit)</th>
+                <td data-label="효과">전투마다 부활이 화력팀 전체 3번으로 제한됩니다.</td>
+                <td data-label="메모">가장 부담이 적어 위업을 켤 때 먼저 고릅니다. 업적 소중했던 생애 (Cherished Lifetimes).</td>
+              </tr>
+              <tr>
+                <th>단계 레이스<br />(Phase Race)</th>
+                <td data-label="효과">보스마다 딜 페이즈 2번 안에 잡아야 합니다. 넘기면 전멸.</td>
+                <td data-label="메모">연장 기믹을 빠뜨리지 않으면 됩니다. 에픽 코레고스는 15분 타이머로 대체. 업적 잔인한 효율 (Brutal Efficiency).</td>
+              </tr>
+              <tr>
+                <th>대대<br />(Battalions)</th>
+                <td data-label="효과">전투마다 파멸을 두른 강한 전투원이 추가됩니다.</td>
+                <td data-label="메모">1넴 감속 와이번 · 극초신성 히드라, 2넴 극초신성 홉고블린 · 감속 임프, 3넴 분노 미노타우르 · 지뢰 하피, 4넴 유성 미노타우르 · 와이번. 업적 대대와의 전투 (Battling Battalions).</td>
+              </tr>
+              <tr>
+                <th>전투 도전<br />(Encounter Challenges)</th>
+                <td data-label="효과">전투마다 아래 도전이 강제됩니다. 실패하면 전멸.</td>
+                <td data-label="메모">업적 승리의 도전 (Challenging Victory).</td>
+              </tr>
+              <tr>
+                <th>무도자 전투<br />(Cutthroat Combat)</th>
+                <td data-label="효과">모든 전투원이 더 강하고 공격적으로 바뀝니다. 적 전투력 +30 (출시 때 +40에서 하향).</td>
+                <td data-label="메모">난이도가 가장 크게 오릅니다. 콘테스트와 달리 장비 제한은 없습니다. 업적 전쟁 (This Is War).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="bullet-list" style="margin: 12px 0;">
+          <li><strong>극초신성 파멸:</strong> 체력이 일정 이하로 떨어지면 자폭을 준비합니다. 건드렸으면 다 같이 한 번에 잡습니다 (나무위키).</li>
+          <li><strong>위업과 보상:</strong> 위업을 켜고 전투를 끝낼수록 장비 단계가 오릅니다. 전투마다 따로 기록되므로 며칠에 걸쳐 채워도 됩니다 (나무위키).</li>
+        </ul>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="dp-chal-caption">
+          <table class="data-table">
+            <caption id="dp-chal-caption">전투 도전 5종 (한국어 이름은 나무위키 표기 · 조건은 Destinypedia 대조)</caption>
+            <thead>
+              <tr><th>구간</th><th>도전 이름</th><th>성공 조건 및 실전 팁</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 · 아그라이오스</th>
+                <td data-label="도전"><strong>시간의 봉합</strong><br />(Stitches in Time)</td>
+                <td data-label="조건">6명 모두가 한 번씩 시간 양자를 얻기 전에는 누구도 다시 얻을 수 없습니다. 화력팀 순서대로 1~6번을 정합니다. 충전 단계에서는 시간축을 받을 1~3번이 먼저 넣고, 안정화 단계에서는 양자를 아직 든 6번이 하나를 먼저 넣은 뒤 4 · 5 · 6번이 차례로 줍습니다.</td>
+              </tr>
+              <tr>
+                <th>2넴 · 이아트로스</th>
+                <td data-label="도전"><strong>심장의 리듬</strong><br />(Heart's Rhythm)</td>
+                <td data-label="조건">층마다 다른 사람이 노드를 활성화합니다. 3명이 같이 시간축을 받고 올라가, 자기 층을 누른 사람부터 빠집니다. 3층 담당의 시간축이 떨어지지 않게 기둥조가 빨리 진행합니다.</td>
+              </tr>
+              <tr>
+                <th>3넴 · 에포프테스</th>
+                <td data-label="도전"><strong>악마의 눈</strong><br />(Evil Eye)</td>
+                <td data-label="조건">한 사람이 렌즈의 눈을 연속으로 깰 수 없습니다. 잡몹조 2명도 시간축을 받아 방마다 2명이 번갈아 깹니다. 마지막 눈을 깬 사람이 큰 눈을 깨도 됩니다. 딜 페이즈의 보호막 눈은 해당 없음.</td>
+              </tr>
+              <tr>
+                <th>4넴 · 코레고스</th>
+                <td data-label="도전"><strong>성가신 모래시계</strong><br />(Ornery Hourglass)</td>
+                <td data-label="조건">6명 모두 모래시계에 양자를 반납합니다. 2개 넣을 때마다 발판 자리를 2명씩 옮깁니다. 예: 안정 1·2·3 / 절대 4 / 순환 5·6 → 안정 5·6·1 / 절대 2 / 순환 3·4 → 안정 3·4·5 / 절대 6 / 순환 1·2. 발판을 바꿔도 남은 시간은 그대로 이어집니다.</td>
+              </tr>
+              <tr>
+                <th>에픽 · 시간균열자 코레고스</th>
+                <td data-label="도전"><strong>한 방</strong><br />(One Shot)</td>
+                <td data-label="조건">한 사람은 실패작을 한 번만 파괴할 수 있습니다. 내부와 중앙 모두 셉니다. 실패작에게 막타를 넣은 사람은 다음 시간선에서 빠지고, 파멸 버프가 없는 2명이 다음 실패작을 맡습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>업적 &amp; 보상 (매니페스트)</h3>
+          <ul class="bullet-list">
+            <li><strong>세계선의 끝 (End of the Worldline):</strong> 레이드를 어느 버전으로든 완료. 문양 세 번째 미상 (Third Unknown).</li>
+            <li><strong>특별 상영 (Feature Presentation):</strong> 위업을 켠 상태로 모든 전투 완료. 경이 고스트 의체 독주자 의체 (Soloist Shell).</li>
+            <li><strong>죽음을 거스르는 자 (Death-Defiant):</strong> 한 명도 죽거나 궤도로 돌아가지 않고 모든 전투 완료 (무결점). 안료 가온음 장식 (Mediant Flourish). 에픽은 죽음을 거스르는 자 II.</li>
+            <li><strong>세 가지 축복 (Ternary Gifts):</strong> 숨겨진 상자 전부 열기.</li>
+            <li><strong>영겁 속에서 (In Perpetuity):</strong> 에픽 레이드 완료. 문양 미지 그 너머 (After the Unknown).</li>
+            <li><strong>궁극의 경지 (Ne Plus Ultra):</strong> 위업을 켠 상태로 에픽의 모든 전투 완료. 경이 차량 걷어낸 표면 (Skimmed Surface).</li>
+            <li><strong>네트워크 기술자 (Network Technician):</strong> 에픽에서 이상 현상의 간섭 요소를 모두 정화.</li>
+            <li><strong>지식 모음집:</strong> "영겁의 사막" 지식 모음집 잠금 해제.</li>
+            <li><strong>회오리 갈채 확률:</strong> 위업 업적 5종과 특별 상영은 회오리 갈채 초기 획득 확률을 올리고, 무결점은 크게 올립니다 (매니페스트 보상 문구 · dving.net 정리).</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- 경이 & 드랍 테이블 -->
+      <section id="sec-loot" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">드랍</span>
+          <div>
+            <h2>경이 로켓 발사기 '회오리 갈채' · 촉매제 &amp; 드랍 테이블</h2>
+            <p class="section-lead">전설 무기는 일반 6종과 에픽 3종이고, 패턴 제작이 아니라 <strong>장비 단계</strong>로 나옵니다. 경이 <strong>회오리 갈채</strong>는 코레고스 처치 보상에서만 확률로 나옵니다. 촉매제는 2025-09 에픽 레이드와 함께 추가됐고 9.7.0에서 새로 생긴 것이 아닙니다.</p>
+          </div>
+        </div>
+
+        <div class="catalyst-panel">
+          <div class="catalyst-media">
+            <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 로켓 발사기: 회오리 갈채 (Whirling Ovation · 초월) 인게임 상세 화면 — 고유 속성 Coronal Culmination(광환 정점)과 능력치 (영문 클라이언트 · 2025년 출시 당시 · Blueberries.gg)">
+              <img src="./images/wo_screen.jpg" alt="회오리 갈채 인게임 무기 상세 화면 (영문, 출시 당시)" class="zoomable-img" width="1920" height="1080" />
+            </button>
+          </div>
+          <div class="catalyst-info">
+            <h3>회오리 갈채 (Whirling Ovation · 초월 경이 로켓 발사기)</h3>
+            <p>중화기 탄약을 쓰는 충전식 로켓 발사기입니다. 퀘스트 없이 <strong>4넴 코레고스 처치 보상</strong>에서 확률로 나옵니다 (Blueberries.gg · Destinypedia).</p>
+            <ul class="bullet-list">
+              <li><strong>고유 속성 · 광환 정점 (Coronal Culmination):</strong> 길게 눌러 충전하고 놓으면 발사합니다. 충전된 투사체에서 일정 시간 후 태양 탄약이 폭발합니다 (매니페스트).</li>
+              <li><strong>속성 · 선제 대응 (Anticipation):</strong> 다음 발사까지의 충전 속도가 시간이 지날수록 빨라집니다. 다른 무기로 공격을 적중할수록 더 빨리 쌓입니다 (매니페스트).</li>
+              <li><strong>기회 수:</strong> 캐릭터당 주 1회입니다. 전설 무기와 방어구는 횟수 제한 없이 파밍할 수 있습니다 (Blueberries.gg 2026-05).</li>
+              <li><strong>획득 확률 올리기:</strong> 레이드 업적을 끝낼수록 초기 확률이 오릅니다. → <a href="#sec-challenges">업적 &amp; 보상</a></li>
+              <li><strong>촉매제 획득:</strong> 시뮬런트 송신기에서 회오리 갈채 촉매제 조율을 걸면, 다음에 영겁의 사막 전투를 완료할 때 나옵니다 (매니페스트).</li>
+              <li><strong>조율 조건:</strong> 촉매제 조율은 에픽의 간섭 요소 퀘스트를 끝내야 열립니다 (나무위키). → <a href="#sec-chests">에픽 간섭 요소</a></li>
+              <li><strong>촉매제 완성:</strong> 회오리 갈채로 전투원을 처치하고, 다른 플레이어가 영겁의 사막의 수수께끼를 푸는 것을 돕습니다 (매니페스트 업적 문구). 필요한 수치는 게임 안 촉매제 항목에 표시됩니다.</li>
+              <li><strong>굳건한 결의 (Filled Determination):</strong> 완전히 충전된 사격이 약한 적을 관통하고, 잠시 후 태양 폭발과 함께 소각 필드를 만듭니다 (매니페스트 속성 설명). 이 속성이 촉매제 효과인지는 열람한 공략 글에서 확인하지 못했습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 영겁의 사막 네임드별 드랍 테이블 인포그래픽 (영문 · 제작 Rocketbiscuits) — 아그라이오스 / 이아트로스 / 에포프테스 / 코레고스">
+                <img src="./images/loot_table.jpg" alt="영겁의 사막 네임드별 드랍 테이블 인포그래픽 (Blueberries.gg)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>드랍 테이블 인포그래픽 (영문) · 아래 표와 일치 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="집단 심리 방어구 — 워록 헬멧 상세 화면. 2세트 Accretion(응축) · 4세트 Doppler Effect(도플러 효과) (영문 클라이언트 · Blueberries.gg)">
+                <img src="./images/dp_armor.jpg" alt="집단 심리 방어구 헬멧 상세 화면과 세트 보너스 (영문)" class="zoomable-img" loading="lazy" width="1919" height="1079" />
+              </button>
+              <figcaption>집단 심리 방어구 · 세트 보너스 2 / 4 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="dp-loot-caption">
+          <table class="data-table">
+            <caption id="dp-loot-caption">영겁의 사막 (일반) 네임드별 드랍 무기 및 방어구 (Blueberries.gg 인포그래픽 · 매니페스트 정식명)</caption>
+            <thead>
+              <tr><th>네임드</th><th>드랍 무기</th><th>드랍 방어구</th><th>비고 / 프레임</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 · 아그라이오스</th>
+                <td data-label="무기"><strong>선행된 시간</strong> (전기 기관단총)<br /><strong>단명의 창</strong> (초월 저격총)<br /><strong>윤일</strong> (시공 자동 소총)</td>
+                <td data-label="방어구">다리</td>
+                <td data-label="비고">선행된 시간 · 윤일 = 적응형 프레임 / 단명의 창 = 속사 프레임</td>
+              </tr>
+              <tr>
+                <th>2넴 · 이아트로스</th>
+                <td data-label="무기"><strong>유한한 가능성</strong> (태양 융합 소총)<br /><strong>시공의 문턱</strong> (시공 로켓 발사기)</td>
+                <td data-label="방어구">가슴, 머리</td>
+                <td data-label="비고">유한한 가능성 = 공격적 프레임 / 시공의 문턱 = 적응형 프레임</td>
+              </tr>
+              <tr>
+                <th>3넴 · 에포프테스</th>
+                <td data-label="무기"><strong>불투명 모래시계</strong> (전기 전투 활 · 중화기)</td>
+                <td data-label="방어구">직업 아이템, 다리, 팔</td>
+                <td data-label="비고">불투명 모래시계 = 고위력 프레임</td>
+              </tr>
+              <tr>
+                <th>4넴 · 코레고스</th>
+                <td data-label="무기">전설 무기 6종 중 무작위<br />+ 경이 <strong>회오리 갈채</strong> (확률)</td>
+                <td data-label="방어구">전 부위 중 무작위</td>
+                <td data-label="비고">처치 뒤 시뮬런트 송신기 이용 가능</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card" style="margin-top: 16px;">
+          <h3>에픽 보상 · 기원 속성 · 세트 보너스 · 장비 조율</h3>
+          <ul class="bullet-list">
+            <li><strong>에픽 전용 무기 3종 (매니페스트 · 나무위키):</strong> 영원의 문턱 (Cusp Sempiternal · 공허 자동 소총 · 지원 프레임), 공허의 성운 (Starscape Null · 태양 산탄총 · 경량 프레임), 영원한 존재 (The Ever-Present · 초월 유탄 발사기 · 속사 프레임).</li>
+            <li><strong>에픽 방어구:</strong> 방황하는 의식 (Wayward Psyche) 세트. 에픽에서도 일반 무기 6종이 함께 나옵니다 (The Game Post).</li>
+            <li><strong>기원 속성 — 기준틀 (Frame of Reference):</strong> 해당 무기로 결정타를 기록하면 일시적으로 공격력, 재장전 속도, 사거리가 향상됩니다. 무기를 보관한 상태에서는 효과가 멈춘 채 유지됩니다.</li>
+            <li><strong>집단 심리 세트 보너스:</strong><br />• <strong>2세트 · 응축 (Accretion):</strong> 탄약 블록을 획득하면 죽을 때까지 무기 교체 및 조작성 속도에 중첩 보너스를 받습니다.<br />• <strong>4세트 · 도플러 효과 (Doppler Effect):</strong> 대상에게 부여된 구속, 해체, 단절, 그리고 자신에게 부여된 광채 및 회복 효과의 지속 시간이 증가합니다.</li>
+            <li><strong>방황하는 의식 세트 보너스:</strong><br />• <strong>2세트 · 특수 상대성 (Special Relativity):</strong> 탄약을 획득하면 격납 중인 특수 화기가 예비 탄약으로 재장전됩니다.<br />• <strong>4세트 · 초광속 운동 (Superluminal Motion):</strong> 궁극기 피해를 가하면 이동 중 생명력과 보호막이 시간이 지나며 회복됩니다. 추가 궁극기 피해를 가하면 효과의 지속 시간을 초기화합니다.</li>
+            <li><strong>장비 조율 (Gear Attunement):</strong> 시뮬런트 송신기에서 이전에 획득한 장비 하나를 고르면 각 전투에서 그 장비의 획득 확률이 오릅니다. 한 번에 하나만 조율할 수 있습니다 (매니페스트).</li>
+            <li><strong>물질 변환 회로 (Matter Conversion Circuit):</strong> 조율을 여는 아이템. 더 모을수록 조율할 수 있는 장비 범위가 넓어집니다 (매니페스트).</li>
+            <li><strong>장비 단계:</strong> 위업을 켜고 완료하면 상위 단계 장비가 나옵니다. 숙련 통합 업적으로 +1단계, 에픽 전 전투 완료로 구매 장비 +1단계 (매니페스트).</li>
+            <li><strong>프레임 표기:</strong> 일반 무기의 프레임은 Blueberries.gg 인포그래픽, 에픽 무기는 나무위키에 적힌 것을 옮겼습니다.</li>
+            <li><strong>추천 레이드:</strong> 영겁의 사막은 주간 추천 레이드 로테이션에 들어 있지 않습니다 (Blueberries.gg 2026-05).</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- 진행도 체크리스트 (localStorage 연동) -->
+      <section id="sec-checklist" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">체크</span>
+          <div class="checklist-header-row">
+            <div>
+              <h2>영겁의 사막 주간 진행도 체크리스트</h2>
+              <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_desert_perpetual_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
+            </div>
+            <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+          </div>
+        </div>
+
+        <div class="checklist-progress-bar">
+          <div class="progress-header">
+            <span>총 완료 항목</span>
+            <strong id="main-progress-text">0 / 18 (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <fieldset class="check-group">
+            <legend>네임드 (5)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 본질의 아그라이오스 (코일 5개 · 변수 제거 반사)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 내면을 보는 이아트로스 (이완기 상자 · 등반)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 양자의 군주 에포프테스 (눈 번호 교환)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 세계선의 코레고스 (지뢰 · 모래시계 6칸)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-epic" /><span>에픽 · 시간균열자 코레고스 (시간선 5개)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>숨겨진 상자 (3)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>아그라이오스 귀환로 상자 (정답 문양 4곳 → 움직이는 구체)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>이아트로스 귀환로 상자 (정답 문양 4곳 → 움직이는 구체)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>에포프테스 귀환로 상자 (정답 문양 4곳 → 움직이는 구체)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>도전 5종 (5)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 도전 · 시간의 봉합 (6명이 돌아가며 양자 줍기)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 도전 · 심장의 리듬 (층마다 다른 사람이 노드)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 도전 · 악마의 눈 (눈을 연속으로 깨지 않기)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 도전 · 성가신 모래시계 (6명 모두 반납)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-epic" /><span>에픽 도전 · 한 방 (실패작은 한 사람당 한 번)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>경이 · 촉매제 &amp; 업적 (5)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="exotic-wo" /><span>회오리 갈채 획득 (코레고스 처치 보상 확률 드랍)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="exotic-cat" /><span>회오리 갈채 촉매제 (에픽 간섭 요소 → 송신기 조율 → 완성)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="quest-map" /><span>지도와 영역 (닻 12개 → 안료 전령의 예복)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="feats-all" /><span>특별 상영 (위업을 켜고 모든 전투 → 독주자 의체)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="triumph-flawless" /><span>무결점 · 죽음을 거스르는 자 (전원 노데스 클리어)</span></label>
+          </fieldset>
+        </div>
+      </section>
+
+
+      <!-- 참고 가이드 및 원본 출처 -->
+      <footer id="sec-sources" class="card section-block footer-sources">
+        <div class="section-header">
+          <span class="section-num">출처</span>
+          <div>
+            <h2>참고 가이드 및 이미지 원본 출처</h2>
+            <p class="section-lead">공략 텍스트 검증 및 로컬 이미지 수집에 직접 접속해 확인한 출처 목록입니다. 고유 명칭은 저장소의 번지 공식 매니페스트 사전(<code>tools/ko_lookup.py</code>)으로 대조했습니다. 시루s · team-hexagon에는 이 레이드의 배포 자료가 없었습니다.</p>
+          </div>
+        </div>
+        <ul class="source-list">
+          <li><strong>나무위키 '영겁의 사막' 미러 (한국어 기믹 · 버프 표기 · 위업 · 도전 · 에픽 레이드 · 수집품):</strong> <a href="https://namu.moe/w/%EC%98%81%EA%B2%81%EC%9D%98%20%EC%82%AC%EB%A7%89" target="_blank" rel="noopener noreferrer">https://namu.moe/w/%EC%98%81%EA%B2%81%EC%9D%98%20%EC%82%AC%EB%A7%89</a></li>
+          <li><strong>YouTube · 연이브 (일반 공략 · 2025-07 · 챕터 0:30 / 4:38 / 9:56 / 14:58, 에픽 공략 · 2026-05 · 챕터 0:20 / 5:47 / 11:39 / 19:44):</strong> <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Omfu9Kl2-mQ</a> · <a href="https://www.youtube.com/watch?v=cG9yZDqKPM0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=cG9yZDqKPM0</a></li>
+          <li><strong>YouTube · 겜토스 (일반 공략 · 2025-07 · 챕터 0:10 / 5:14 / 9:57 / 14:03):</strong> <a href="https://www.youtube.com/watch?v=FoyRGL-GV8A" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=FoyRGL-GV8A</a></li>
+          <li><strong>YouTube · 깜달 (역할별 1인칭 시점 · 2025-08 · 1넴 기믹조 / 2넴 등반조 / 3넴 내부조 · 외부조 / 4넴 안정조 · 절대조 · 순환조):</strong> <a href="https://www.youtube.com/watch?v=4seOmqWQKjg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=4seOmqWQKjg</a> · <a href="https://www.youtube.com/watch?v=MyALsuPfuLQ" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=MyALsuPfuLQ</a> · <a href="https://www.youtube.com/watch?v=5A8pnASiKmU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5A8pnASiKmU</a> · <a href="https://www.youtube.com/watch?v=FSLrl5i--0s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=FSLrl5i--0s</a> · <a href="https://www.youtube.com/watch?v=4C4vQzZgcWU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=4C4vQzZgcWU</a> · <a href="https://www.youtube.com/watch?v=U1vwM-7hMtw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=U1vwM-7hMtw</a> · <a href="https://www.youtube.com/watch?v=-D4_FqapXVU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=-D4_FqapXVU</a></li>
+          <li><strong>YouTube · 다랑어 (보너스 상자 여는 방법 · 2026-05) / 원플 (지도와 영역 퀘스트 · 2026-04):</strong> <a href="https://www.youtube.com/watch?v=C_gje6Bz9eQ" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=C_gje6Bz9eQ</a> · <a href="https://www.youtube.com/watch?v=hkHEUhbau0w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=hkHEUhbau0w</a></li>
+          <li><strong>YouTube · DemiGod7 (상자와 문양 위치 · 2026-01 · 문양별 챕터) / Skarrow9 (전리품 집중과 촉매제 퍼즐 · 2025-09):</strong> <a href="https://www.youtube.com/watch?v=45-b6T85YtA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=45-b6T85YtA</a> · <a href="https://www.youtube.com/watch?v=CBld-DUwyy4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CBld-DUwyy4</a></li>
+          <li><strong>gobble.tools (화력팀 필드 가이드 · 2026-07 검토 · 9.7.0 이후 딜 세팅 · 숨겨진 상자 문양 위치 · 닻 · 인게임 장면):</strong> <a href="https://gobble.tools/pages/desert-perpetual-raid-guide/" target="_blank" rel="noopener noreferrer">https://gobble.tools/pages/desert-perpetual-raid-guide/</a></li>
+          <li><strong>The Game Post (일반 공략과 인게임 스크린샷 · 에픽 공략 · 에픽 드랍 · 회오리 갈채):</strong> <a href="https://thegamepost.com/destiny-2-desert-perpetual-raid-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-desert-perpetual-raid-guide/</a> · <a href="https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-guide/</a> · <a href="https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-loot-table/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-loot-table/</a> · <a href="https://thegamepost.com/destiny-2-how-to-get-whirling-ovation-exotic-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-how-to-get-whirling-ovation-exotic-guide/</a></li>
+          <li><strong>Destinypedia (The Desert Perpetual · 전투 서술 · 위업 · 도전 · 키 아트와 이동 구간 사진 / Whirling Ovation):</strong> <a href="https://www.destinypedia.com/The_Desert_Perpetual" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/The_Desert_Perpetual</a> · <a href="https://www.destinypedia.com/Whirling_Ovation" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Whirling_Ovation</a></li>
+          <li><strong>Blueberries.gg (드랍 테이블 2026-05 · 인포그래픽 · 세트 보너스 · 파밍 규칙 / 회오리 갈채):</strong> <a href="https://www.blueberries.gg/weapons/desert-perpetual-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/desert-perpetual-loot-table/</a> · <a href="https://www.blueberries.gg/weapons/whirling-ovation-exotic/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/whirling-ovation-exotic/</a></li>
+          <li><strong>Kyber's Corner (받침대 문구와 보스 · 숨겨진 상자 보상 · 2025-07 난이도 조정 공지 인용):</strong> <a href="https://kyberscorner.com/destiny-2-the-desert-perpetual-raid/" target="_blank" rel="noopener noreferrer">https://kyberscorner.com/destiny-2-the-desert-perpetual-raid/</a></li>
+          <li><strong>Sportskeeda (전투 도전 위업 · 위업 선택 화면과 인게임 스크린샷 / 첫 보스 고르는 법):</strong> <a href="https://www.sportskeeda.com/mmo/all-feat-encounter-challenges-destiny-2-the-desert-perpetual-raid" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/all-feat-encounter-challenges-destiny-2-the-desert-perpetual-raid</a> · <a href="https://www.sportskeeda.com/mmo/how-choose-first-boss-encounter-destiny-2-the-desert-perpetual" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/how-choose-first-boss-encounter-destiny-2-the-desert-perpetual</a></li>
+          <li><strong>PC Gamer (네임드별 드랍표):</strong> <a href="https://www.pcgamer.com/games/fps/destiny-2-desert-perpetual-loot-table/" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/games/fps/destiny-2-desert-perpetual-loot-table/</a></li>
+          <li><strong>dving.net (숨겨진 상자 개요 · 업적별 회오리 갈채 확률 보상 정리):</strong> <a href="https://dving.net/guides/destiny-2-desert-perpetual-raid-guide" target="_blank" rel="noopener noreferrer">https://dving.net/guides/destiny-2-desert-perpetual-raid-guide</a></li>
+          <li><strong>GamingProMax (업적의 기념비 신규 촉매제 목록 · 2026-06 · 회오리 갈채는 목록에 없음):</strong> <a href="https://gamingpromax.com/destiny-2-new-catalysts-monument-of-triumph/" target="_blank" rel="noopener noreferrer">https://gamingpromax.com/destiny-2-new-catalysts-monument-of-triumph/</a></li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 모달 -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-header">
+      <h3 id="lightbox-caption">이미지 확대 보기</h3>
+      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>

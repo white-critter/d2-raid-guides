@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>구원의 경계 (Salvation's Edge) 실시간 공팟 공략 가이드 — Destiny 2</title>
+  <meta name="description" content="공명 발판 핑퐁·도체 잠그기·공명 반납과 네임드별 핵심 기믹·전멸 조건, 한국어 지도와 영상, 숨겨진 상자 2개, 심안 공명 퍼즐 방, 조화로운 음조 촉매제." />
+  <meta name="theme-color" content="#0f1219" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:title" content="구원의 경계 공략 — 데스티니 가디언즈 레이드" />
+  <meta property="og:description" content="공명 발판 핑퐁·도체 잠그기·공명 반납과 네임드별 핵심 기믹·전멸 조건, 한국어 지도와 영상, 숨겨진 상자 2개, 심안 공명 퍼즐 방, 조화로운 음조 촉매제." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/salvations-edge/" />
+  <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/salvations-edge/images/hero_se.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1219'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23f5c542' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234fc3f7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../assets/guide.css" />
+  <script src="../assets/guide.js" defer></script>
+</head>
+<body data-storage-key="d2_salvations_edge_checklist_v1">
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- 좁은 화면(듀얼 모니터 절반 900~1000px 및 모바일) 상단 고정 네비게이션 -->
+  <header class="mobile-nav" aria-label="빠른 네임드 이동">
+    <div class="mobile-nav-top">
+      <div class="brand-badge">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <span class="brand-tag">D2 RAID GUIDE</span>
+        <strong>구원의 경계 (SE)</strong>
+      </div>
+      <div class="mobile-controls">
+        <span class="mini-progress-pill" id="mobile-progress-text">진행도 0/17</span>
+        <label for="section-jump" class="sr-only">섹션 빠른 선택</label>
+        <select id="section-jump" class="section-select">
+          <option value="#sec-prep">1. 사전 준비 &amp; 메타</option>
+          <option value="#sec-terms">2. 공용 기믹 &amp; 용어</option>
+          <option value="#sec-0">3. 이동: 석조물 진입</option>
+          <option value="#sec-1">4. 1넴: 기층</option>
+          <option value="#sec-2">5. 2넴: 소실 (결말의 전령)</option>
+          <option value="#sec-climb">6. 이동: 저장소로 등반</option>
+          <option value="#sec-3">7. 3넴: 저장소</option>
+          <option value="#sec-4">8. 4넴: 진리</option>
+          <option value="#sec-ascent">9. 이동: 천정 등정</option>
+          <option value="#sec-5">10. 5넴: 천정 (목격자)</option>
+          <option value="#sec-chests">11. 상자 &amp; 심안 공명 퍼즐</option>
+          <option value="#sec-challenges">12. 도전 (5종) &amp; 업적</option>
+          <option value="#sec-loot">13. 조화로운 음조 &amp; 드랍표</option>
+          <option value="#sec-checklist">14. 진행도 체크리스트</option>
+          <option value="#sec-sources">15. 참고 출처</option>
+        </select>
+      </div>
+    </div>
+    <nav class="mobile-scroll-tabs" aria-label="가로 목차">
+      <a href="#sec-prep">메타/세팅</a>
+      <a href="#sec-terms">용어/흐름</a>
+      <a href="#sec-0">진입</a>
+      <a href="#sec-1">1넴 기층</a>
+      <a href="#sec-2">2넴 소실</a>
+      <a href="#sec-climb">등반</a>
+      <a href="#sec-3">3넴 저장소</a>
+      <a href="#sec-4">4넴 진리</a>
+      <a href="#sec-ascent">등정</a>
+      <a href="#sec-5">5넴 목격자</a>
+      <a href="#sec-chests">상자/빨테</a>
+      <a href="#sec-challenges">도전/업적</a>
+      <a href="#sec-loot">경이/드랍</a>
+      <a href="#sec-checklist">체크리스트</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <!-- 좌측 고정 사이드바 (1100px 이상) -->
+    <aside class="sidebar" aria-label="구원의 경계 목차">
+      <div class="sidebar-header">
+        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
+        <span class="brand-tag">DESTINY 2 · 9.7.0 기준</span>
+        <h1 class="sidebar-title">구원의 경계</h1>
+        <p class="sidebar-subtitle">Salvation's Edge · 한국 공팟 실시간 시트</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-group-label">기본 세팅 &amp; 기믹</p>
+        <a href="#sec-prep" class="nav-link">1. 사전 준비 &amp; 메타</a>
+        <a href="#sec-terms" class="nav-link">2. 공용 기믹 &amp; 용어</a>
+
+        <p class="nav-group-label">네임드 &amp; 이동 구간</p>
+        <a href="#sec-0" class="nav-link">이동 · 석조물 진입 (문양 벽)</a>
+        <a href="#sec-1" class="nav-link">1넴 · 기층</a>
+        <a href="#sec-2" class="nav-link">2넴 · 소실 (결말의 전령)</a>
+        <a href="#sec-climb" class="nav-link">이동 · 저장소로 등반 (1번 상자)</a>
+        <a href="#sec-3" class="nav-link">3넴 · 저장소</a>
+        <a href="#sec-4" class="nav-link">4넴 · 진리</a>
+        <a href="#sec-ascent" class="nav-link">이동 · 천정 등정 (2번 상자)</a>
+        <a href="#sec-5" class="nav-link">5넴 · 천정 (목격자)</a>
+
+        <p class="nav-group-label">보상 &amp; 심화 기믹</p>
+        <a href="#sec-chests" class="nav-link">숨겨진 상자 2 &amp; 심안 공명 퍼즐</a>
+        <a href="#sec-challenges" class="nav-link">도전 (챌린지) 5종 &amp; 업적</a>
+        <a href="#sec-loot" class="nav-link">조화로운 음조 &amp; 드랍 테이블</a>
+        <a href="#sec-checklist" class="nav-link">진행도 체크리스트</a>
+        <a href="#sec-sources" class="nav-link">참고 가이드 &amp; 출처</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-header">
+          <span>레이드 진행도</span>
+          <strong id="sidebar-progress-text">0 / 17</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="sidebar-progress-bar-wrap">
+          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+        </div>
+        <a href="#sec-checklist" class="btn-outline btn-sm">체크리스트로 이동</a>
+      </div>
+    </aside>
+
+    <!-- 우측 메인 공략 본문 -->
+    <main id="main-content" class="main-content">
+      <!-- 히어로 배너 -->
+      <section class="hero-card">
+        <div class="hero-media">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 경계 (Salvation's Edge) 키 아트 — 목격자의 석조물 앞에 선 화력팀 6명 (Blueberries.gg 수록 번지 공식 아트)">
+            <img src="./images/hero_se.jpg" alt="데스티니 가디언즈 구원의 경계 레이드 키 아트 (석조물 앞에 선 화력팀 6명)" class="zoomable-img" width="1920" height="1080" />
+          </button>
+          <span class="zoom-hint">클릭하여 확대</span>
+        </div>
+        <div class="hero-body">
+          <div class="badge-row">
+            <span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준 (조화로운 음조 촉매제 · 장비 단계 · 추천 레이드 보상 반영)</span>
+            <span class="badge badge-cyan">등장 용사: 일반 1넴 과부하 · 3넴·4넴 저지 불가 / 마스터 2넴 과부하 추가</span>
+          </div>
+          <h2>구원의 경계 (Salvation's Edge) 듀얼 모니터 실시간 공략</h2>
+          <p class="hero-desc">
+            창백한 심장 (The Pale Heart) 속 목격자의 석조물을 올라 <strong>기층 → 소실 → 저장소 → 진리 → 천정</strong> 다섯 전투를 넘는 6인 레이드입니다.
+            1~3넴은 같은 기믹 하나로 돌아갑니다. <strong>발판 두 개를 번갈아 밟아 공명을 만들고, 도체(기둥)를 잠근 뒤, 제단에 공명을 반납해 전멸 타이머를 늘립니다.</strong> 4넴 진리는 도형 퍼즐, 5넴은 목격자와의 보스전입니다.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">전투 구간</span>
+              <strong>1~5넴 (+이동 구간 3곳)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">숨겨진 상자</span>
+              <strong>상자 2개 (2넴 뒤 · 5넴 앞)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">확정 빨간 테두리</span>
+              <strong>문양 벽 → 퍼즐 방 1·3·5번</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">레이드 경이</span>
+              <strong>조화로운 음조 (확률 드랍) + 촉매제</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. 사전 준비 & 메타 로드아웃 -->
+      <section id="sec-prep" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2>사전 준비 &amp; 구간별 메타 로드아웃</h2>
+            <p class="section-lead"><strong>대용사 2.0</strong>(업데이트 9.7.0)으로 유물 개조 부품 없이 무기 프레임만으로 용사를 상대합니다. 일반 난이도에는 과부하(1넴)와 저지 불가(3넴·4넴)가 나옵니다. 전멸 타이머를 공명 반납으로 늘려 가는 레이드라 잡몹·미니보스를 빨리 잡는 화력이 우선입니다.</p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="sub-card">
+            <h3>구간별 핵심 무기 &amp; 직업 세팅</h3>
+            <ul class="bullet-list">
+              <li><strong>대용사 2.0 무기 프레임 규칙 (9.7.0):</strong> 정밀·적응형 프레임 = 보호막 / 경량·속사 프레임 = 과부하 / 공격적·고위력 프레임 = 저지 불가.</li>
+              <li><strong>1넴 기층:</strong> 과부하 미노타우르와 박해자를 빨리 잡을 무기. 과부하 대응 무기를 조마다 1명 이상 듭니다.</li>
+              <li><strong>2넴 소실:</strong> 좁은 결투장에서 움직이는 보스를 따라가며 치는 검이 무난합니다. 고로 존재한다 (Ergo Sum) 늑대무리 탄약, 떨어지는 단두대 (Shacknews · 나무위키).</li>
+              <li><strong>3넴 저장소:</strong> 박해자 3기와 저지 불가 소각병, 기갑단 포탑을 잡을 정밀 무기와 중화기.</li>
+              <li><strong>4넴 진리:</strong> 큐레이터 기사와 저지 불가 오우거를 잡을 무기. 기관총, 빚진 친절 같은 광역 무기를 많이 씁니다.</li>
+              <li><strong>5넴 목격자:</strong> 헌터는 천공의 쏙독새 + 황금 총 + 사냥법 (Still Hunt). 패턴을 읽는 사람은 조준 없이 쓰는 소우주, 리바이어던의 숨결 (나무위키).</li>
+              <li><strong>직업 추천:</strong> 워록 빛의 샘 또는 불길의 노래 · 타이탄 황혼의 병기, 유성의 흉갑 천둥충돌 · 헌터 그림자사격 또는 황금 총.</li>
+              <li><strong>4넴 준비물:</strong> 6명이 서로 다른 방어구 실루엣과 고스트 의체를 맞춥니다. 석상이 검붉은 한 가지 색으로 나와 색으로는 구분할 수 없습니다.</li>
+              <li><strong>주의:</strong> 위 추천은 Shacknews(2024-06)와 나무위키 내용을 정식 한국어 명칭으로 옮긴 것이며, 2026년 하반기 메타 기준으로 다시 검증하지는 못했습니다.</li>
+            </ul>
+          </article>
+
+          <article class="sub-card">
+            <h3>마스터 난이도 · 용사 &amp; 레이드 개조 부품</h3>
+            <ul class="bullet-list">
+              <li><strong>레이드 전용 개조 부품 (구원의 경계 방어구 전용 · 매니페스트):</strong><br />• <strong>불변의 공명 (Persistent Resonance):</strong> 공명을 반납할 때 보주 생성.<br />• <strong>중첩 (Stacked):</strong> 공명을 소지하고 결정타를 기록하면 중화기 탄약 생성 확률 증가.<br />• <strong>손이 닿는 곳에 (Arm's Reach):</strong> 목격자의 사지와 가까운 전투원을 처치하면 궁극기 에너지 획득.<br />• <strong>전기 충격 전도체 (Electrified Conductor):</strong> 도체를 충전할 때 특수 화기 탄약 다량 획득.<br />• <strong>고가치 전투원 제거 (High-Tier Elimination):</strong> 강력한 전투원을 처치하면 능력 에너지 획득.</li>
+              <li><strong>개조 부품 얻는 법:</strong> 전투 업적 5종을 모두 끝낸 사람이 퍼즐 방 2번·4번을 맞게 활성화하면 목격자 처치 뒤 받습니다. → <a href="#sec-chests">퍼즐 방</a></li>
+              <li><strong>마스터 보상:</strong> 완료 시 경이 고스트 의체 영원한 유대 (Timeless Bond), 마스터에서 도전을 모두 완료하면 경이 차량 소용돌이 엔진 (Turmoil Engine).</li>
+            </ul>
+            <div class="table-wrapper" style="margin-top: 10px;">
+              <table class="data-table">
+                <caption>구간별 용사 (나무위키 · Sportskeeda 마스터 변경점 · 시루s 요약 지도 대조)</caption>
+                <thead>
+                  <tr><th>구간</th><th>일반</th><th>마스터 변경</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>1넴 기층</th><td data-label="일반"><strong>과부하</strong> 미노타우르</td><td data-label="마스터">히드라·홉고블린·미노타우르·예속자가 한 등급 위 체력으로 등장 · 탄원자에 전기 보호막</td></tr>
+                  <tr><th>2넴 소실</th><td data-label="일반">없음</td><td data-label="마스터">결투장 주변 굴복자 기사가 <strong>과부하</strong> 굴복자 홉고블린으로 변경 · 굴복자 기사에 태양 보호막</td></tr>
+                  <tr><th>3넴 저장소</th><td data-label="일반"><strong>저지 불가</strong> 소각병 (방마다 반납 뒤)</td><td data-label="마스터">적 구성 변화 없음</td></tr>
+                  <tr><th>4넴 진리</th><td data-label="일반"><strong>저지 불가</strong> 오우거 (외부)</td><td data-label="마스터">내부 오우거도 <strong>저지 불가</strong> · 기사에 전기 보호막</td></tr>
+                  <tr><th>5넴 천정</th><td data-label="일반">없음</td><td data-label="마스터">경멸자 족장과 예속자가 한 등급 위 체력으로 등장</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. 공용 기믹 & 핵심 용어 -->
+      <section id="sec-terms" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2>공용 기믹 &amp; 핵심 용어 · 레이드 전체 흐름</h2>
+            <p class="section-lead">1~3넴은 "발판 핑퐁으로 공명 생성 → 공명 줍기 → 도체 잠그기 → 제단 반납" 네 동작의 반복입니다. 이 네 가지만 익히면 4넴 전까지의 콜이 전부 들립니다.</p>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 경계 레이드 정보 — 구조(입구 점프맵 · 1~5네임드 · 이동 전투 구간 3곳 · 숨겨진 상자 2 · 공명 퍼즐 방 5곳 · 지식 오브젝트), 등장 용사, 드랍 아이템 (제작: 시루s · team-hexagon 배포)">
+            <img src="./images/siru_overview.png" alt="구원의 경계 레이드 구조와 드랍 아이템 한눈에 보기 (시루s)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+          </button>
+          <figcaption>레이드 구조 &amp; 드랍 요약 (시루s) · 공명 퍼즐 1·2 = 입구, 3 = 1넴 뒤, 4·5와 숨겨진 상자 1 = 2넴 뒤, 숨겨진 상자 2 = 4넴 뒤 (클릭 시 확대)</figcaption>
+        </figure>
+        <div class="sub-card" style="margin-bottom: 14px;">
+          <h3>공명 한 바퀴 (1~3넴 공통)</h3>
+          <ol class="step-list">
+            <li><strong>발판 핑퐁:</strong> 도관으로 이어진 발판 한 쌍을 두 사람이 맡습니다. 시작 발판을 밟으면 에너지가 반대편으로 흐르고, 도착 발판이 빛날 때 밟으면 되돌아갑니다.</li>
+            <li><strong>공명 생성:</strong> 에너지가 한 번 오갈 때마다 주변에 공명이 생깁니다. 빛나기 전에 미리 밟고 있으면 안 됩니다.</li>
+            <li><strong>공명 줍기:</strong> 한 사람이 3중첩까지 듭니다. 4개째를 주우면 즉사, 버프 시간이 다 돼도 즉사입니다. 종류는 마지막에 주운 것으로 바뀝니다.</li>
+            <li><strong>도체 잠그기:</strong> 공명이 1개 이상 있는 사람이 도체 가운데를 쏜 뒤, 에너지가 들어와 빛나는 발판을 밟습니다. 공명 1개가 소모됩니다.</li>
+            <li><strong>제단 반납:</strong> 도체를 모두 잠그면 제단이 나옵니다. 가진 공명을 전부 반납하면 전멸 타이머가 늘어납니다.</li>
+          </ol>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="도체 잠그기 움짤 — 도체(기둥) 가운데를 타격한 뒤 타이밍에 맞춰 발판을 밟아 잠그는 모습, 화면 위 최후의 형체 접근 타이머 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_conductor_lock.webp" alt="도체 가운데를 쏜 뒤 빛나는 발판을 밟아 도체를 잠그는 움짤 (한국어 HUD)" class="zoomable-img" loading="lazy" width="800" height="450" />
+              </button>
+              <figcaption>도체 잠그기 · 가운데 사격 → 빛나는 발판 밟기 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공명 반납 움짤 — 제단(반납대)에 다가가 상호작용으로 가진 공명을 반납 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_altar_deposit.webp" alt="제단에 다가가 공명을 반납하는 움짤" class="zoomable-img" loading="lazy" width="800" height="450" />
+              </button>
+              <figcaption>제단 반납 · 다가가 상호작용 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="생성된 공명의 모습 — 방 가운데 떠 있는 주황빛 조각, 화면 위 &quot;최후의 형체 접근&quot; 타이머 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_resonance.webp" alt="방 안에 생성된 주황빛 공명 조각과 화면 위 최후의 형체 접근 타이머 (한국어 HUD)" class="zoomable-img" loading="lazy" width="1599" height="834" />
+              </button>
+              <figcaption>생성된 공명 · 다가가면 주워짐 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="se-terms-caption">
+          <table class="data-table">
+            <caption id="se-terms-caption">핵심 버프/디버프 용어 및 공팟 콜아웃 (매니페스트 · 나무위키 · 한국어 HUD 스크린샷 대조)</caption>
+            <thead>
+              <tr><th>표기 / 용어</th><th>등장 구간</th><th>역할 및 처리 방법 (공팟 콜아웃)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>공명<br />(Resonance)</th>
+                <td data-label="등장">1~3넴 · 5넴</td>
+                <td data-label="역할">피라미드 (Pyramidal) · 구체 (Spherical) · 육면체 (Hexahedron) 세 종류. 공팟 콜은 ㅅ · ㅇ · ㅁ. 1넴은 피라미드만, 2넴은 피라미드·구체, 3넴부터 셋 다 나옴.</td>
+              </tr>
+              <tr>
+                <th>공명 발판<br />(Charging Plate)</th>
+                <td data-label="등장">1~3넴</td>
+                <td data-label="역할">두 개가 한 쌍. 번갈아 밟는 것을 공팟에서 "핑퐁"이라 부름. 한 번 성공한 뒤 끊기면 방해 몹이 나옴.</td>
+              </tr>
+              <tr>
+                <th>도체<br />(Resonant Conductor)</th>
+                <td data-label="등장">1~3넴</td>
+                <td data-label="역할">공팟 콜 "기둥". 가운데를 쏘고 발판을 이어 잠금. 2넴부터는 도체가 요구하는 모양과 같은 공명을 든 사람만 잠글 수 있음.</td>
+              </tr>
+              <tr>
+                <th>제단<br />(Resonant Altar)</th>
+                <td data-label="등장">1~3넴</td>
+                <td data-label="역할">공팟 콜 "반납대". 첫 반납은 중첩 수와 상관없이 20초, 그 뒤로는 공명 1개당 20초씩 타이머 연장 (나무위키 · TheGamer).</td>
+              </tr>
+              <tr>
+                <th>최후의 형체 접근<br />(Final Shape Looming)</th>
+                <td data-label="등장">1~3넴</td>
+                <td data-label="역할">화면 위 전멸 타이머. 초기화되지 않고 반납한 만큼만 늘어남. 4넴은 임박한 끝 (Imminent End), 5넴은 최후의 형체 (The Final Shape)로 이름이 바뀜.</td>
+              </tr>
+              <tr>
+                <th>빼앗긴 호의<br />(Stolen Favor)</th>
+                <td data-label="등장">2넴 · 3넴</td>
+                <td data-label="역할">도체가 요구하는 공명 모양을 볼 수 있는 버프. 2넴은 전령의 머리를 깬 사람, 3넴은 박해자에게 막타를 넣은 사람이 받음.</td>
+              </tr>
+              <tr>
+                <th>결단으로의 부름<br />(Call to Reckoning)</th>
+                <td data-label="등장">2넴</td>
+                <td data-label="역할">전령이 지목한 3명에게 붙는 버프. 이 사람들만 결투장에서 전령의 머리에 피해를 줌.</td>
+              </tr>
+              <tr>
+                <th>긴장성 참살<br />(Catatonic Decimation)</th>
+                <td data-label="등장">4넴</td>
+                <td data-label="역할">목격자가 화력팀원을 석상으로 만드는 기믹. 죽은 사람이 위치를 불러 주고 산 사람이 고스트를 맞는 석상에 반납.</td>
+              </tr>
+              <tr>
+                <th>상형문자 파괴자<br />(Glyphbreaker)</th>
+                <td data-label="등장">5넴</td>
+                <td data-label="역할">목격자의 손을 부수면 받는 버프. 이 버프가 있어야 목격자 몸의 상형문자(공팟 콜 "단추")를 깰 수 있음.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 이동: 석조물 진입 -->
+      <section id="sec-0" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">이동</span>
+          <div>
+            <h2>석조물 진입 — 문양 벽 확인 &amp; 퍼즐 방 1·2</h2>
+            <p class="section-lead">전투는 없고 점프맵만 있습니다. 확정 빨간 테두리 상자를 노린다면 계단 위 문양 벽을 여기서 적어 둬야 합니다. 지나치면 다시 확인하러 내려와야 합니다.</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">점프맵을 올라 1넴 방까지 간다 — <mark>문양 벽 세 번째 줄을 아래에서 위로 메모</mark></p>
+          <p class="key-roles">조 분배 없음 — 전원 같이 이동 (1명이 문양을 채팅에 적기)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">계단 위 문양 벽 찾기</span>
+              <span class="key-step-desc">큰 문 두 개가 있는 넓은 공간의 벽</span>
+            </li>
+            <li>
+              <span class="key-step-title">왼쪽에서 세 번째 줄 읽기</span>
+              <span class="key-step-desc">아래 → 위 순서로 1~5번, 채팅에 ㅅㅁㅇ로 기록</span>
+            </li>
+            <li>
+              <span class="key-step-title">퍼즐 방 1번 활성화</span>
+              <span class="key-step-desc">1넴 가는 계단 왼쪽 틈 · 1번 문양과 같은 공명으로 잠금</span>
+            </li>
+            <li>
+              <span class="key-step-title">1넴 방 입장</span>
+              <span class="key-step-desc">2번 방은 개조 부품용 · 전투 업적 완료자만</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸 조건 없음 — 낙사만 주의 (퍼즐 방에 틀린 공명을 넣으면 그 판의 빨간 테두리 상자 실패)</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>빨간 테두리 = 1·3·5번 문양 / 개조 부품 = 2·4번 문양</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"문양 아래부터 ㅅㅁㅁㅅㅇ" · "1번 방 ㅅ으로 잠급니다"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문양 벽이 있는 공간 — 점프맵을 올라오면 큰 문 두 개와 문양이 줄지어 새겨진 벽이 나옴 (Sportskeeda)">
+                <img src="./images/red_wall_area.webp" alt="큰 문과 문양 벽이 있는 넓은 공간 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>문양 벽이 있는 공간 · 입구 점프맵을 오르면 도착 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문양 읽는 법 — 왼쪽에서 세 번째 줄을 아래(1)에서 위(5)로 읽음. 1·3·5번이 빨간 테두리용, 2·4번이 개조 부품용 (Sportskeeda)">
+                <img src="./images/red_wall_numbered.webp" alt="문양 벽의 세 번째 줄에 아래부터 1~5 번호를 붙인 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>세 번째 줄 · 아래 1번 → 위 5번 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 1번 가는 길 — 1넴으로 오르는 계단에서 왼쪽 틈(화살표)으로 들어감 (Sportskeeda)">
+                <img src="./images/red_room1_way.webp" alt="1넴으로 가는 계단 왼쪽의 좁은 틈을 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>퍼즐 방 1번 · 계단 왼쪽 틈 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="video-figure">
+          <button type="button" class="video-facade" data-yt-id="TOH8zp6BfWs" data-yt-start="58" data-caption="구원의 경계 빨간 테두리 퍼즐 — 정답 문양 5개 확인 (비겜홀리)">
+            <img src="./images/yt_TOH8zp6BfWs.jpg" alt="비겜홀리 빨간 테두리 퍼즐 가이드 썸네일" loading="lazy" width="480" height="360" />
+            <span class="video-play">영상으로 보기</span>
+            <span class="video-time">0:58부터</span>
+          </button>
+          <figcaption>문양 확인과 퍼즐 방 · 0:58 문양 5개 확인 / 2:02 1번 방 / 4:12 2번 방 (비겜홀리 · 2024) · <a href="https://www.youtube.com/watch?v=TOH8zp6BfWs&amp;t=58s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+        </figure>
+
+        <ul class="bullet-list">
+          <li><strong>방 활성화 방법:</strong> 방 안의 발판 한 쌍으로 핑퐁해 공명을 꺼내고, 그 번호의 문양과 같은 공명을 마지막에 주운 사람이 도체를 잠급니다.</li>
+          <li>방은 1~3넴과 같은 기믹이라 두 명이 필요합니다.</li>
+          <li><strong>나머지 방 위치:</strong> 3번은 1넴 뒤, 4·5번은 2넴 뒤 등반 구간에 있습니다. → <a href="#sec-chests">퍼즐 방 5곳</a></li>
+        </ul>
+      </section>
+
+      <!-- 1넴 기층 -->
+      <section id="sec-1" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">1넴</span>
+          <div>
+            <h2>기층 (Substratum) — 방 돌기 &amp; 공명 반납 3회</h2>
+            <p class="section-lead">가운데 방을 여덟 방이 둘러싼 3×3 구조입니다. 두 조가 서로 반대 방향으로 방을 돌아 박해자를 두 번 잡고, 발판 핑퐁으로 공명을 모아 반납합니다. 이 과정을 세 번 합니다. (용사: 과부하 미노타우르)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">두 조가 방을 돌아 박해자를 잡고 <mark>도체 2개를 잠근 뒤 공명을 반납</mark>한다 — 3회 반복</p>
+          <p class="key-roles">3명 · 3명 두 조 (조마다 도체 발판 1 · 시작 발판 1 · 잡몹 1)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">열린 문 2곳으로 진입</span>
+              <span class="key-step-desc">왼쪽 문 조는 왼쪽으로, 오른쪽 문 조는 오른쪽으로 방 3개</span>
+            </li>
+            <li>
+              <span class="key-step-title">히드라 → 과부하 처치</span>
+              <span class="key-step-desc">히드라를 잡아야 상대 조 문이 열림 · 과부하 방 위치 기억</span>
+            </li>
+            <li>
+              <span class="key-step-title">중앙 박해자 처치 ×2</span>
+              <span class="key-step-desc">한 번 더 방을 돌고 두 번째 박해자까지 처치</span>
+            </li>
+            <li>
+              <span class="key-step-title">발판 핑퐁 → 도체 잠금</span>
+              <span class="key-step-desc"><mark>전원이 공명을 다 주운 뒤</mark> 잠금 · 잠그면 남은 공명 소멸</span>
+            </li>
+            <li>
+              <span class="key-step-title">중앙 예속자 처치 → 반납</span>
+              <span class="key-step-desc">제단에 6명 모두 반납</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>화면 위 최후의 형체 접근 타이머가 0이 되면 전멸 (공명 반납으로만 연장)</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>공명 4개째를 줍거나 버프 시간이 다 되면 즉사 · 빛나기 전 발판을 밟으면 핑퐁 실패</dd></div>
+            <div class="key-fact"><dt>용사</dt><dd>과부하 미노타우르 — 조마다 세 번째 방, 두 조 중 한쪽에만 등장</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"히드라 잡았어요 문 확인" · "과부하 여기" · "보냅니다" · "다 먹었어요 잠급니다"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="1넴 기층 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-1-v1" aria-selected="true" tabindex="0">한국어 지도 (시루s)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-1-v2" aria-selected="false" tabindex="-1">한국어 범례 지도 (비겜홀리)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-1-v3" aria-selected="false" tabindex="-1">방위 콜아웃 지도</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-1-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 기층 한국어 지도 — 가운데 방의 제단, 둘레 여덟 방의 공명 발판과 공명 기둥(도체), 발판끼리 이어진 도관, 아래쪽 레이드 배너 (제작: 시루s)">
+                <img src="./images/siru_map_1nem.png" alt="1넴 기층 한국어 지도 (공명 발판, 공명 기둥, 제단, 레이드 배너)" class="zoomable-img" loading="lazy" width="1780" height="1080" />
+              </button>
+              <figcaption>1넴 한국어 지도 (시루s) · 배너 = 아래쪽 / 선으로 이어진 발판끼리 한 쌍 / 방마다 기둥 1개 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-1-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 기층 지도 — 방 이름 VASE · GLYPH · SHELL · PILLAR · BANNER · BONES · FLAT · BASEMENT, 반납 제단 · 발판 · 공명기둥 · 과부하 용사 · 박해자 위치 (원본 aequorde · 한국어 범례: 비겜홀리)">
+                <img src="./images/holly_map_1nem.png" alt="1넴 기층 방 이름과 반납 제단, 발판, 공명 기둥, 과부하 용사, 박해자 위치 지도" class="zoomable-img" loading="lazy" width="1280" height="720" />
+              </button>
+              <figcaption>1넴 지도 (aequorde · 비겜홀리 한국어 범례) · 방마다 영문 이름 / 가운데 = 박해자와 반납 제단 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-1-v3" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 방위 콜아웃 지도 — 배너가 남쪽(S), 주황 = 발판 위치, 파랑 = 도체 위치, 분홍 삼각 = 반납 상자 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_callouts.webp" alt="1넴 기층 방을 N, NE, E, SE, S, SW, W, NW로 부르는 지도" class="zoomable-img" loading="lazy" width="768" height="432" />
+              </button>
+              <figcaption>방위 콜아웃 · 배너 = S / 주황 = 발판 / 파랑 = 도체 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방 도는 예시 — 파란 오각형 = 열린 문 두 곳, 파란 선 = 두 조의 진행 방향, 노란 오각형 = 세 번째 방 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_doors.webp" alt="열린 문 두 곳에서 두 조가 서로 반대 방향으로 방을 도는 경로 예시" class="zoomable-img" loading="lazy" width="1037" height="697" />
+              </button>
+              <figcaption>진행 예시 · 붙어 있는 문 2곳에서 서로 반대로 3방 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="석조물 파수꾼 — 방을 도는 중 나오는 히드라. 잡아야 상대 조의 다음 문이 열림 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_hydra.webp" alt="히드라 석조물 파수꾼 인게임 화면 (한국어 HUD)" class="zoomable-img" loading="lazy" width="560" height="531" />
+              </button>
+              <figcaption>석조물 파수꾼 (히드라) · 최우선 처치 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="목격자의 추종자 — 세 번째 방에 나오는 과부하 미노타우르 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_overload.webp" alt="과부하 용사 목격자의 추종자 인게임 화면 (한국어 HUD)" class="zoomable-img" loading="lazy" width="520" height="476" />
+              </button>
+              <figcaption>목격자의 추종자 · 과부하 미노타우르 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="과부하 처치 직후 화면 왼쪽 아래 문구 — &quot;용사가 처치되었습니다! / 중앙으로 결집하라 부릅니다 / 경계선 파수병이 도착합니다&quot; (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_hud_call.webp" alt="용사가 처치되었습니다, 중앙으로 결집하라 부릅니다, 경계선 파수병이 도착합니다 화면 문구" class="zoomable-img" loading="lazy" width="628" height="193" />
+              </button>
+              <figcaption>화면 문구 · 이 문구가 뜨면 전원 중앙으로 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="목격자의 전령 — 도체 2개를 잠그면 중앙에 나오는 예속자. 잡으면 제단이 나옴 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_1nem_subjugator.webp" alt="도체 2개를 잠근 뒤 중앙에 나오는 예속자 목격자의 전령 인게임 화면 (한국어 HUD)" class="zoomable-img" loading="lazy" width="445" height="493" />
+              </button>
+              <figcaption>목격자의 전령 (예속자) · 처치하면 제단 등장 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="btFwVxIe3Y8" data-yt-start="0" data-caption="1넴 기층 공략 (연이브)">
+              <img src="./images/yt_btFwVxIe3Y8.jpg" alt="연이브 구원의 경계 1넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:00부터</span>
+            </button>
+            <figcaption>1넴 기층 (연이브 · 2026-11 합본) · <a href="https://www.youtube.com/watch?v=btFwVxIe3Y8" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="HBt6koH5IsI" data-yt-start="59" data-caption="1넴 기층 공략 (비겜홀리)">
+              <img src="./images/yt_HBt6koH5IsI.jpg" alt="비겜홀리 구원의 경계 1넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">0:59부터</span>
+            </button>
+            <figcaption>1넴 기층 (비겜홀리 · 2024년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HBt6koH5IsI&amp;t=59s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="1넴 기층 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t1-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t1-plate" aria-selected="false" tabindex="-1">발판조 · 공명</button>
+            <button type="button" class="tab-btn" role="tab" id="t1-time" aria-selected="false" tabindex="-1">타이머 · 반납</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t1-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 가운데 방의 공명을 하나 주워 제단에 반납하면 타이머가 돌기 시작합니다.</li>
+              <li><strong>방 돌기:</strong> 붙어 있는 문 두 곳이 열립니다. 두 조가 하나씩 들어가 서로 반대 방향으로 방 3개를 정리합니다.</li>
+              <li><strong>히드라:</strong> 방에 나오는 석조물 파수꾼을 잡아야 상대 조의 다음 문이 열립니다.</li>
+              <li><strong>세 번째 방:</strong> 한 조에는 과부하 미노타우르, 다른 조에는 일반 미노타우르가 나옵니다. 과부하를 잡으면 <em>중앙으로 결집하라 부릅니다</em> 문구가 뜹니다.</li>
+              <li><strong>박해자:</strong> 중앙의 경계선 파수병을 잡으면 다른 문 두 곳이 열립니다. 같은 과정을 한 번 더 합니다.</li>
+              <li><strong>공명 단계:</strong> 두 번째 박해자를 잡으면 모든 문이 열립니다. 조마다 마지막 방(과부하·미노타우르 방)의 발판이 시작 발판, 진행 방향 다음 방의 빛나는 도체 앞 발판이 도착 발판입니다.</li>
+              <li><strong>반납:</strong> 양쪽 도체가 잠기면 중앙에 예속자가 나옵니다. 잡고 제단에 전원 반납하면 한 바퀴가 끝납니다. 세 바퀴째 반납이 끝나면 위로 가는 계단이 열립니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t1-plate" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>보내기 전 확인:</strong> 반대편이 준비됐는지 듣고 발판을 밟습니다.</li>
+              <li>도착 발판은 에너지가 들어와 빛나는 몇 초 동안만 받을 수 있습니다.</li>
+              <li><strong>공명 위치:</strong> 한 번 오갈 때마다 두 발판 방과 가운데 방에 공명이 생깁니다. 잡몹 담당이 가운데 방 것을 줍습니다.</li>
+              <li><strong>끊기면:</strong> 한 번 이상 성공한 뒤 핑퐁이 끊기면 시작 방 쪽에 예속자가 나와 잡을 때까지 방해합니다.</li>
+              <li><strong>잠그는 순서:</strong> 도체 담당이 가운데를 쏘고 → 에너지를 돌려보내고 → 공명을 줍고 → 다음에 들어온 에너지를 받으면 잠깁니다.</li>
+              <li>잠그면 그 조가 만든 공명이 전부 사라지니 "다 먹었다"는 콜을 듣고 잠급니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t1-time" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>반납량:</strong> 첫 반납은 몇 개를 들었든 20초, 이후 공명 1개당 20초입니다.</li>
+              <li>공명이 가장 적은 사람이 먼저 넣으면 손해가 없습니다.</li>
+              <li><strong>세 바퀴째:</strong> 타이머를 더 늘릴 필요가 없으니 공명을 조금만 줍고 바로 잠급니다.</li>
+              <li><strong>직조자:</strong> 발판 담당을 끌어당겨 발판에서 떼어 놓습니다. 잡몹 담당이 먼저 잡습니다.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸 주의 · 1넴 핵심 함정</h4>
+          <ul>
+            <li><strong>공명을 못 넣고 죽기:</strong> 공명을 든 채 죽으면 그만큼 타이머 연장이 사라집니다. 제단이 나오면 잡몹부터 정리하고 반납합니다.</li>
+            <li><strong>두 번째 바퀴의 히드라:</strong> 마지막 방에 히드라가 남아 있으면 발판 담당을 계속 방해합니다. 중앙으로 가기 전에 잡습니다.</li>
+          </ul>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>퍼즐 방 3번:</strong> 1넴을 끝내고 2넴으로 올라가는 길에 있습니다. → <a href="#sec-chests">퍼즐 방 5곳</a></li>
+        </ul>
+      </section>
+
+      <!-- 2넴 소실 -->
+      <section id="sec-2" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">2넴</span>
+          <div>
+            <h2>소실 (Dissipation) — 결말의 전령</h2>
+            <p class="section-lead">레이드의 첫 보스전입니다. 왼쪽·중앙·오른쪽 세 구역이 각자 공명을 만들고, 지목된 3명이 가운데 결투장에서 전령의 머리를 깨 도체의 정답 모양을 알아낸 뒤 잠급니다. 반납하는 순간 딜 페이즈가 열립니다.</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">세 구역 도체를 <mark>정답 모양 공명으로 잠그고</mark> 제단에 반납해 딜 페이즈를 연다</p>
+          <p class="key-roles">왼쪽 2 · 중앙 2 · 오른쪽 2 (구역마다 1명씩 결단으로의 부름)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">구역 미니보스 처치</span>
+              <span class="key-step-desc">왼쪽 마법사 · 중앙 방패병 · 오른쪽 오우거 → 발판 활성화</span>
+            </li>
+            <li>
+              <span class="key-step-title">핑퐁으로 공명 생성</span>
+              <span class="key-step-desc">구역 한쪽에 피라미드, 다른 쪽에 구체가 따로 생김</span>
+            </li>
+            <li>
+              <span class="key-step-title">결단 3명 결투장 입장</span>
+              <span class="key-step-desc">굴복자 구체(어둠그림자)를 깨고 전령 머리 사격</span>
+            </li>
+            <li>
+              <span class="key-step-title">빼앗긴 호의로 모양 확인</span>
+              <span class="key-step-desc">구역마다 "왼쪽 ㅅ" 식으로 브리핑 → <mark>그 모양을 마지막에 줍기</mark></span>
+            </li>
+            <li>
+              <span class="key-step-title">도체 3개 잠금 → 동시 반납</span>
+              <span class="key-step-desc">반납 즉시 딜 페이즈 · 전원 같이 넣기</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>도체에 틀린 모양의 공명을 넣거나 최후의 형체 접근 타이머가 0이 되면 전멸</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>제단에 첫 공명이 들어간 순간부터 결투장에서 딜 · 전령이 계속 반격</dd></div>
+            <div class="key-fact"><dt>용사</dt><dd>일반 없음 · 마스터: 과부하 굴복자 홉고블린</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"결단 떴어요 들어갑니다" · "구체 왼쪽 위" · "중앙은 ㅇ" · "셋 둘 하나 반납"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="2넴 소실 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-2-v1" aria-selected="true" tabindex="0">한국어 지도 (시루s)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-2-v2" aria-selected="false" tabindex="-1">한국어 범례 지도 (비겜홀리)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-2-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 소실 한국어 지도 — 위 = 보스 구역(결투장)과 제단, 왼쪽 구역 = 마법사 미니보스, 오른쪽 구역 = 오우거 미니보스, 아래 중앙 구역 = 방패병 미니보스, 구역마다 구체 공명·피라미드 공명이 생기는 쪽 표시 (제작: 시루s)">
+                <img src="./images/siru_map_2nem.png" alt="2넴 소실 한국어 지도 (보스 구역, 왼쪽·오른쪽·중앙 구역, 공명 발판과 기둥, 구역별 공명 생성 위치)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>2넴 한국어 지도 (시루s) · 배너에서 볼 때 위가 결투장 / 구역마다 구체·피라미드가 생기는 쪽이 정해져 있음 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-2-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 소실 지도 — 반납 제단 · 발판 · 공명기둥 · 공명도형 생성 위치 · 굴복자 방패병/마법사/오우거 · 보스 (원본 aequorde · 한국어 범례: 비겜홀리)">
+                <img src="./images/holly_map_2nem.png" alt="2넴 소실 반납 제단, 발판, 공명 기둥, 공명 도형, 굴복자 방패병·마법사·오우거, 보스 위치 지도" class="zoomable-img" loading="lazy" width="1280" height="720" />
+              </button>
+              <figcaption>2넴 지도 (aequorde · 비겜홀리 한국어 범례) · 파란 오각형 = 공명이 생기는 자리 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구역 나누기 — 시작 지점에서 본 왼쪽·중앙·오른쪽 구역 방향 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_split.webp" alt="2넴 시작 지점에서 왼쪽·중앙·오른쪽 구역 방향을 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1903" height="975" />
+              </button>
+              <figcaption>시작 지점 · 왼 2 / 중 2 / 오 2 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 공명 모양 — 왼쪽 = 구체 공명, 오른쪽 = 피라미드 공명 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_resonance_shapes.webp" alt="구체 공명과 피라미드 공명의 인게임 모습 비교" class="zoomable-img" loading="lazy" width="608" height="232" />
+              </button>
+              <figcaption>공명 모양 · 구체 / 피라미드 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="도체가 요구하는 모양 — 빼앗긴 호의가 있어야 이렇게 보임. 왼쪽 = 피라미드, 오른쪽 = 구체 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_conductor_shapes.webp" alt="빼앗긴 호의 상태에서 본 도체 가운데의 피라미드 모양과 구체 모양" class="zoomable-img" loading="lazy" width="1190" height="452" />
+              </button>
+              <figcaption>도체 정답 모양 · 빼앗긴 호의로만 보임 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="결단으로의 부름 버프 — 화면 위 타이머 옆에 표시됨 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_call_hud.webp" alt="화면 위 결단으로의 부름 버프와 최후의 형체 접근 타이머 (한국어 HUD)" class="zoomable-img" loading="lazy" width="750" height="222" />
+              </button>
+              <figcaption>결단으로의 부름 · 이 버프가 뜬 사람이 결투장으로 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="결투장 — 흰 선 안쪽에 들어가야 전령 머리에 피해가 들어감 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_arena.webp" alt="가운데 사각형 결투장과 보스 위치를 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1239" height="644" />
+              </button>
+              <figcaption>결투장 · 흰 선 안쪽 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="머리 위 문양 — 이 문양이 있으면 머리가 면역. 굴복자 구체를 먼저 깨야 함 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_head_mark.webp" alt="전령 머리 위에 뜬 굴복자 구체 문양과 Immune 표시" class="zoomable-img" loading="lazy" width="702" height="428" />
+              </button>
+              <figcaption>머리 위 문양 = 면역 · 구체부터 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="굴복자 구체(어둠그림자) — 보스 주변과 각 구역 위쪽에 생김. 전부 깨면 머리 위 문양이 사라짐 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_blight.webp" alt="구역 위쪽에 생성된 검은 굴복자 구체 인게임 화면" class="zoomable-img" loading="lazy" width="780" height="487" />
+              </button>
+              <figcaption>굴복자 구체 · 구역 담당도 같이 사격 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구체 파괴 → 머리 파괴 움짤 — 머리가 깨지는 효과가 보일 때까지 사격하면 결단으로의 부름이 빼앗긴 호의로 바뀜 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_head_break.webp" alt="굴복자 구체를 깬 뒤 전령의 머리를 깨는 움짤" class="zoomable-img" loading="lazy" width="800" height="450" />
+              </button>
+              <figcaption>움짤 · 구체 → 머리 순서 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="제단 위치 — 도체 3개를 잠그면 결투장 뒤편에 생김 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_2nem_altar.webp" alt="결투장 뒤편에 생긴 공명 반납 제단 위치 인게임 화면" class="zoomable-img" loading="lazy" width="1159" height="575" />
+              </button>
+              <figcaption>제단 · 결투장 뒤편 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="btFwVxIe3Y8" data-yt-start="289" data-caption="2넴 소실 공략 (연이브)">
+              <img src="./images/yt_btFwVxIe3Y8.jpg" alt="연이브 구원의 경계 2넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">4:49부터</span>
+            </button>
+            <figcaption>2넴 소실 (연이브 · 2026-11 합본) · <a href="https://www.youtube.com/watch?v=btFwVxIe3Y8&amp;t=289s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="HBt6koH5IsI" data-yt-start="424" data-caption="2넴 소실 공략 (비겜홀리)">
+              <img src="./images/yt_HBt6koH5IsI.jpg" alt="비겜홀리 구원의 경계 2넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">7:04부터</span>
+            </button>
+            <figcaption>2넴 소실 (비겜홀리 · 2024년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HBt6koH5IsI&amp;t=424s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="2넴 소실 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t2-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t2-duel" aria-selected="false" tabindex="-1">결단조 (3명)</button>
+            <button type="button" class="tab-btn" role="tab" id="t2-zone" aria-selected="false" tabindex="-1">구역조 · 공명</button>
+            <button type="button" class="tab-btn" role="tab" id="t2-dps" aria-selected="false" tabindex="-1">딜 페이즈</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 가운데 굴복자 구체를 깨면 타이머가 돌고 구역마다 굴복자가 나옵니다.</li>
+              <li><strong>미니보스:</strong> 구역의 미니보스(종말의 구속 · 갈등의 구속 · 시간의 구속)를 잡으면 안쪽 시작 발판이 켜집니다.</li>
+              <li><strong>공명 생성:</strong> 핑퐁으로 구역당 최대 6개를 꺼냅니다. 아직 줍지 않습니다.</li>
+              <li><strong>결단:</strong> 종소리와 함께 <em>전령이 화력팀원님을 전투로 소환합니다</em> 문구가 뜨면 버프가 붙은 3명이 결투장으로 갑니다.</li>
+              <li><strong>머리 파괴:</strong> 굴복자 구체가 남아 있으면 머리가 면역입니다. 전부 깨고 머리를 쏘면 빼앗긴 호의로 바뀝니다.</li>
+              <li><strong>브리핑:</strong> 빼앗긴 호의를 받은 사람이 자기 구역 도체의 모양을 부릅니다.</li>
+              <li><strong>잠금:</strong> 정답 모양을 마지막에 주운 사람이 도체를 잠급니다. 세 구역이 다 잠기면 결투장 뒤에 제단이 나옵니다.</li>
+              <li><strong>반복:</strong> 딜 페이즈가 끝나면 미니보스부터 다시 합니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-duel" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>입장:</strong> 세 명이 동시에 들어갈 필요는 없지만, 전령의 공격이 아파 같이 들어가는 편이 안전합니다.</li>
+              <li>머리에는 총기 피해만 들어갑니다.</li>
+              <li><strong>구체 콜:</strong> 구체는 결투장 주변과 세 구역 위쪽에 생깁니다. 결단조가 위치를 부르고 구역 담당이 같이 쏩니다.</li>
+              <li><strong>실패:</strong> 결단 버프를 가진 사람이 모두 죽으면 <em>전령이 당신의 실패를 축하합니다</em>가 뜹니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-zone" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>모양 덮어쓰기:</strong> 구체를 줍고 피라미드를 주우면 전부 피라미드가 됩니다. 한 사람은 한 모양만 줍습니다.</li>
+              <li>둘 중 한 명은 정답 모양을, 다른 한 명은 반대 모양을 줍습니다.</li>
+              <li><strong>핑퐁이 끊기면:</strong> 결단조가 빠지는 순간 핑퐁이 끊겨 미니보스가 다시 나옵니다. 남은 사람이 잡습니다.</li>
+              <li><strong>방패병:</strong> 중앙 굴복자 방패병은 방패 판정이 넓습니다. 두 명이 앞뒤로 나눠 쏩니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t2-dps" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>동시 반납:</strong> 공명 하나가 들어가는 순간 딜 시간이 흐르기 시작합니다. 카운트를 세고 같이 넣습니다.</li>
+              <li>딜 페이즈 동안에도 전멸 타이머는 계속 흐릅니다.</li>
+              <li><strong>생존:</strong> 전령이 내내 반격합니다. 빛의 샘(지속 회복)이나 불길의 노래(피해 저항)를 켜고 칩니다.</li>
+              <li><strong>발악:</strong> 체력이 일정 이하로 내려가면 잠깐 면역이 됐다가 마지막 딜 구간이 열립니다. 이때 세 구역의 미니보스가 결투장으로 들어옵니다.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸 주의 · 2넴 핵심 함정</h4>
+          <ul>
+            <li><strong>틀린 모양으로 잠그기:</strong> 정답과 다른 공명을 든 채 도체 발판을 받으면 전멸입니다. 마지막에 주운 모양을 말로 확인하고 잠급니다.</li>
+            <li><strong>한 명만 먼저 반납:</strong> 딜 시간이 먼저 흘러 나머지가 딜을 놓칩니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 이동: 저장소로 등반 -->
+      <section id="sec-climb" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">이동</span>
+          <div>
+            <h2>저장소로 등반 — 1번 숨겨진 상자 &amp; 퍼즐 방 4·5</h2>
+            <p class="section-lead">전령을 잡으면 들어왔던 입구 쪽이 위로 가는 길로 바뀝니다. 붉은 승강기를 타고 석조물 외벽과 내부를 번갈아 오릅니다. 숨겨진 상자 하나와 퍼즐 방 두 곳이 이 구간에 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">석조물을 올라 3넴 저장소까지 간다 — <mark>예속자 2기 방 뒤 왼쪽 틈에 1번 상자</mark></p>
+          <p class="key-roles">조 분배 없음 — 전원 같이 이동</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">붉은 승강기 탑승</span>
+              <span class="key-step-desc">타기 전 오른쪽 기둥에 지식 오브젝트 1개</span>
+            </li>
+            <li>
+              <span class="key-step-title">박해자 처치</span>
+              <span class="key-step-desc">잡아야 다음 문이 열림</span>
+            </li>
+            <li>
+              <span class="key-step-title">주황빛 방 예속자 2기</span>
+              <span class="key-step-desc">방 뒤편에서 왼쪽 → 노란 돌벽 아래 틈으로 1번 상자</span>
+            </li>
+            <li>
+              <span class="key-step-title">끝까지 올라 저장소 입장</span>
+              <span class="key-step-desc">퍼즐 방 4번(개조 부품) · 5번(빨간 테두리)도 이 구간에 있음</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸 조건 없음 — 낙사만 주의</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>퍼즐 방 5번을 지나치면 그 판에서는 빨간 테두리 상자를 못 엶</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"상자 먹고 갑니다" · "5번 방 ㅇ으로 잠급니다"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 — 주황빛 돌이 천장에 박힌 방. 예속자 미니보스 2기를 먼저 잡음 (Sportskeeda · 영상 출처 Cheese Forever)">
+                <img src="./images/chest1_orange.webp" alt="천장에 주황빛 돌이 박힌 방에서 예속자와 싸우는 인게임 화면" class="zoomable-img" loading="lazy" width="1919" height="1079" />
+              </button>
+              <figcaption>1번 상자 ① · 주황빛 방에서 예속자 2기 처치 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 — 방 뒤편에서 왼쪽으로 가면 노란 돌벽 아래에 낮은 틈(화살표)이 있음 (Sportskeeda · 영상 출처 Cheese Forever)">
+                <img src="./images/chest1_left.webp" alt="방 뒤편 왼쪽의 노란 돌벽 아래 틈을 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1919" height="1079" />
+              </button>
+              <figcaption>1번 상자 ② · 뒤편 왼쪽 돌벽 아래 틈 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 — 틈을 앉아서 통과하면 나오는 안쪽 공간 (Sportskeeda)">
+                <img src="./images/chest1_a.webp" alt="낮은 틈 안쪽의 어두운 공간 인게임 화면" class="zoomable-img" loading="lazy" width="1919" height="1079" />
+              </button>
+              <figcaption>1번 상자 ③ · 앉아서 통과 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="video-figure">
+          <button type="button" class="video-facade" data-yt-id="IgfpKFLUYAI" data-yt-start="0" data-caption="구원의 경계 숨겨진 상자 1번 위치 (시루s)">
+            <img src="./images/yt_IgfpKFLUYAI.jpg" alt="시루s 숨겨진 상자 위치 2곳 영상 썸네일" loading="lazy" width="480" height="360" />
+            <span class="video-play">영상으로 보기</span>
+            <span class="video-time">0:00부터</span>
+          </button>
+          <figcaption>숨겨진 상자 2곳 · 0:00 1번 / 0:25 2번 (시루s · 2024) · <a href="https://www.youtube.com/watch?v=IgfpKFLUYAI" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+        </figure>
+      </section>
+
+      <!-- 3넴 저장소 -->
+      <section id="sec-3" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">3넴</span>
+          <div>
+            <h2>저장소 (Repository) — 방 3개 연속 도체 잠그기</h2>
+            <p class="section-lead">방 세 개를 차례로 통과합니다. 방마다 발판 세 쌍과 도체 세 개가 있고, 박해자를 잡은 사람이 도체의 정답 모양을 읽어 줍니다. 두 번째 방부터 도관이 엇갈려 시작 발판과 도착 발판의 좌우가 달라집니다. (용사: 저지 불가 소각병)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">방마다 도체 3개를 <mark>정답 모양 공명으로 잠그고</mark> 반납한 뒤 소각병을 잡아 다음 방으로</p>
+          <p class="key-roles">왼쪽 2 · 중앙 2 · 오른쪽 2 (줄마다 시작 발판 1 · 도착 발판 1)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">박해자 3기 처치</span>
+              <span class="key-step-desc">막타를 넣은 사람이 빼앗긴 호의 → 도체 모양 브리핑</span>
+            </li>
+            <li>
+              <span class="key-step-title">포탑 정리 → 핑퐁</span>
+              <span class="key-step-desc">시작 발판 기준 왼쪽 ㅁ · 중앙 ㅇ · 오른쪽 ㅅ 생성</span>
+            </li>
+            <li>
+              <span class="key-step-title">자기 줄 공명만 줍기</span>
+              <span class="key-step-desc">도착 담당은 그 모양을 요구하는 도체로 이동</span>
+            </li>
+            <li>
+              <span class="key-step-title"><mark>시작 발판 동시에 밟기</mark></span>
+              <span class="key-step-desc">도착 담당 전원이 도체를 쏜 뒤 세 줄을 한 번에 보냄</span>
+            </li>
+            <li>
+              <span class="key-step-title">반납 → 저지 불가 소각병</span>
+              <span class="key-step-desc">소각병을 잡으면 다음 방 문이 열림 · 3번 반복</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>도체에 틀린 모양의 공명을 넣거나 최후의 형체 접근 타이머가 0이 되면 전멸</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>2번 방: 왼쪽↔중앙 도관 교차 · 3번 방: 도착점이 오른쪽으로 한 칸씩 밀림</dd></div>
+            <div class="key-fact"><dt>용사</dt><dd>저지 불가 소각병 — 방마다 첫 반납 뒤 출구에 등장</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"도체 왼쪽부터 ㅁㅅㅇ" · "ㅁ 들고 왼쪽 갑니다" · "다 쳤어요 한 번에 밟아 주세요"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 저장소 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-3-v1" aria-selected="true" tabindex="0">한국어 지도 (시루s)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-3-v2" aria-selected="false" tabindex="-1">한국어 범례 지도 (비겜홀리)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-3-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 저장소 한국어 지도 — 1번방 → 2번방 → 3번방. 아래 = 시작 발판, 위 = 도착 발판과 공명 기둥. 빨강 = 육면체, 노랑 = 구체, 초록 = 피라미드 줄. 2번방은 왼쪽·중앙이 교차, 3번방은 세 줄이 모두 엇갈림 (제작: 시루s)">
+                <img src="./images/siru_map_3nem.png" alt="3넴 저장소 한국어 지도 (1·2·3번 방의 발판 연결과 공명 생성 위치, 제단)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>3넴 한국어 지도 (시루s) · 아래가 시작 발판 / 선을 따라가면 도착 발판 / 위아래 도형 = 공명 생성 위치 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-3-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 저장소 지도 — FIRST · SECOND · THIRD ROOM의 발판 연결, 반납 제단, 피라미드·구체·육면체 공명, 저지 불가 용사 위치 (원본 aequorde · 한국어 범례: 비겜홀리)">
+                <img src="./images/holly_map_3nem.png" alt="3넴 저장소 세 방의 발판 연결, 공명 기둥, 공명 종류, 반납 제단, 저지 불가 용사 위치 지도" class="zoomable-img" loading="lazy" width="1280" height="720" />
+              </button>
+              <figcaption>3넴 지도 (aequorde · 비겜홀리 한국어 범례) · 제단 위치가 방마다 다름 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="btFwVxIe3Y8" data-yt-start="557" data-caption="3넴 저장소 공략 (연이브)">
+              <img src="./images/yt_btFwVxIe3Y8.jpg" alt="연이브 구원의 경계 3넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">9:17부터</span>
+            </button>
+            <figcaption>3넴 저장소 (연이브 · 2026-11 합본) · <a href="https://www.youtube.com/watch?v=btFwVxIe3Y8&amp;t=557s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="HBt6koH5IsI" data-yt-start="698" data-caption="3넴 저장소 공략 (비겜홀리)">
+              <img src="./images/yt_HBt6koH5IsI.jpg" alt="비겜홀리 구원의 경계 3넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">11:38부터</span>
+            </button>
+            <figcaption>3넴 저장소 (비겜홀리 · 2024년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HBt6koH5IsI&amp;t=698s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="se-repo-caption">
+          <table class="data-table">
+            <caption id="se-repo-caption">방별 발판 연결 (시작 발판 → 도착 발판 · 나무위키 · 시루s 지도 · aequorde 지도 일치)</caption>
+            <thead>
+              <tr><th>방</th><th>왼쪽 시작 (ㅁ)</th><th>중앙 시작 (ㅇ)</th><th>오른쪽 시작 (ㅅ)</th><th>제단 위치</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1번 방</th>
+                <td data-label="왼쪽 시작">왼쪽 도착</td>
+                <td data-label="중앙 시작">중앙 도착</td>
+                <td data-label="오른쪽 시작">오른쪽 도착</td>
+                <td data-label="제단">방 가운데</td>
+              </tr>
+              <tr>
+                <th>2번 방</th>
+                <td data-label="왼쪽 시작">중앙 도착</td>
+                <td data-label="중앙 시작">왼쪽 도착</td>
+                <td data-label="오른쪽 시작">오른쪽 도착</td>
+                <td data-label="제단">방 가운데</td>
+              </tr>
+              <tr>
+                <th>3번 방</th>
+                <td data-label="왼쪽 시작">중앙 도착</td>
+                <td data-label="중앙 시작">오른쪽 도착</td>
+                <td data-label="오른쪽 시작">왼쪽 도착</td>
+                <td data-label="제단">가장 안쪽 출구 앞</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="3넴 저장소 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t3-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t3-arrive" aria-selected="false" tabindex="-1">도착 담당</button>
+            <button type="button" class="tab-btn" role="tab" id="t3-room3" aria-selected="false" tabindex="-1">3번 방</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 첫 방의 육면체 공명을 제단에 반납하면 타이머가 돕니다.</li>
+              <li><strong>박해자:</strong> 줄마다 경계선 파수병이 발판을 잠그고 있습니다. 잡아야 발판이 켜지고, 막타를 넣은 사람이 빼앗긴 호의를 받습니다.</li>
+              <li><strong>브리핑:</strong> 빼앗긴 호의 한 명이면 세 도체를 모두 읽을 수 있습니다. 왼쪽부터 "ㅁㅅㅇ"처럼 채팅에 적습니다.</li>
+              <li><strong>포탑:</strong> 발판이 모두 켜지면 방 가운데에 기갑단 포탑이 나옵니다. 먼저 부숩니다.</li>
+              <li><strong>공명:</strong> 핑퐁 두 번이면 충분합니다. 다 꺼냈으면 일부러 끊고, 나온 예속자를 잡은 뒤 자기 줄 공명만 줍습니다.</li>
+              <li><strong>잠금:</strong> 도착 담당은 자기 공명과 같은 모양을 요구하는 도체로 갑니다. 세 명이 도체를 다 쏘면 시작 담당 세 명이 동시에 발판을 밟습니다.</li>
+              <li><strong>반납:</strong> 제단이 나올 때 포탑이 한 번 더 나옵니다. 부수고 반납하면 출구에 저지 불가 소각병이 나옵니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-arrive" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>줍는 순서:</strong> 다른 줄 공명을 주우면 모양이 바뀝니다. 자기 줄 것만 줍습니다.</li>
+              <li><strong>누구에게 밟아 달라고 할지:</strong> 2번 방부터는 내가 선 도착 발판과 이어진 시작 발판이 다른 줄입니다. 위 표에서 거꾸로 찾습니다.</li>
+              <li>예) 2번 방에서 ㅁ을 들고 왼쪽 도체로 갔다면 중앙 시작 발판 담당에게 밟아 달라고 합니다.</li>
+              <li><strong>헷갈리면:</strong> 세 명이 전부 도체를 쏜 뒤 "한 번에 밟아 주세요"라고 하면 줄을 따질 필요가 없습니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t3-room3" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>빠르게:</strong> 마지막 방은 타이머를 늘릴 필요가 없습니다. 핑퐁 한 번, 도체를 잠글 공명 1개씩만 줍습니다.</li>
+              <li>박해자 3기와 예속자 3기가 모두 출구 쪽에서 나옵니다. 6명이 같이 올라가 잡습니다.</li>
+              <li><strong>낙사:</strong> 발판이 전부 떨어져 있습니다. 박해자의 점프 공격에 밀려 떨어지는 사고가 많습니다.</li>
+              <li><strong>제단 버그:</strong> 제단이 나올 자리에 적이나 사람이 서 있으면 제단이 안 나오는 일이 있습니다. 자리를 비워 둡니다 (나무위키).</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸 주의 · 3넴 핵심 함정</h4>
+          <ul>
+            <li><strong>좌우 착각:</strong> 브리핑은 도체가 놓인 순서(왼·중·오), 발판 콜은 시작 발판 기준입니다. 둘을 섞으면 틀린 도체가 잠깁니다.</li>
+            <li><strong>공명 든 채 사망:</strong> 포탑과 소각병에 죽으면 반납량이 모자랍니다. 제단이 나오면 포탑부터 부숩니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4넴 진리 -->
+      <section id="sec-4" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">4넴</span>
+          <div>
+            <h2>진리 (Verity) — 도형 맞추기 &amp; 긴장성 참살</h2>
+            <p class="section-lead">무작위 3명이 유리벽 안쪽 독방(내부)에 갇히고 3명이 바깥(외부)에 남습니다. 규칙은 하나입니다. <strong>내 석상이 들고 있는 도형만 빼고, 나머지 두 도형을 가진다.</strong> 내부는 서로 도형을 보내서, 외부는 석상의 입체 도형을 해부해서 이 상태를 만듭니다. (용사: 저지 불가 오우거)</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">내부·외부 모두 <mark>자기 자리 석상에 없는 두 도형</mark>으로 입체 도형을 만들어 탈출하고, 참살된 팀원을 되살린다 — 3회 반복</p>
+          <p class="key-roles">내부 3 (무작위로 끌려감) · 외부 3 (해부 1 · 잡몹 2)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">내부: 석상 도형 브리핑</span>
+              <span class="key-step-desc">왼쪽·중앙·오른쪽 순서로 "ㅅㅁㅇ" 채팅</span>
+            </li>
+            <li>
+              <span class="key-step-title">내부: 정렬 → 분배</span>
+              <span class="key-step-desc">남의 도형은 주인 석상에 · 내 도형은 다른 두 석상에 하나씩</span>
+            </li>
+            <li>
+              <span class="key-step-title">외부: 석상 해부</span>
+              <span class="key-step-desc">브리핑된 도형을 <mark>그 자리 석상에서 빼서</mark> 맞바꾸기</span>
+            </li>
+            <li>
+              <span class="key-step-title">참살 → 고스트 반납</span>
+              <span class="key-step-desc">죽은 사람이 석상 번호 콜 · 산 사람이 고스트를 그 석상에</span>
+            </li>
+            <li>
+              <span class="key-step-title">탈출 → 2차 참살</span>
+              <span class="key-step-desc">오우거까지 정리하면 1명만 생존 · 전원 되살리기</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>참살된 팀원을 제한 시간 안에 못 살리거나 화면 위 임박한 끝 타이머가 0이 되면 전멸</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>고스트를 틀린 석상에 넣으면 넣은 사람 사망 · 도형은 한 사람당 3개까지</dd></div>
+            <div class="key-fact"><dt>용사</dt><dd>저지 불가 오우거 — 외부 · 마스터는 내부 오우거도 저지 불가</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"내부 ㅅㅁㅇ" · "왼쪽 정렬 끝" · "외부 해부 끝" · "2번 자리 ○○님 석상"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 진리 한국어 지도 — 위쪽 붉은 영역 = 도형 구역(외부조 기믹), 도형구역 동상 왼쪽·중앙·오른쪽, 기사가 떨구는 도형은 왼쪽 ●·가운데 ▲·오른쪽 ■. 아래쪽 푸른 영역 = 부활 구역(긴장성 참살 기믹), 동상 자리 1~6번. 내부조는 도형 구역과 똑같이 생긴 곳에 있음 (제작: 시루s)">
+            <img src="./images/siru_map_4nem.png" alt="4넴 진리 한국어 지도 (도형 구역, 부활 구역 동상 1~6, 도형구역 동상 왼쪽·중앙·오른쪽, 구역별 드랍 도형)" class="zoomable-img" loading="lazy" width="1680" height="1080" />
+          </button>
+          <figcaption>4넴 한국어 지도 (시루s) · 위 = 도형 구역 / 아래 = 부활 구역 1~6번 / 외부 기사 드랍: 왼 ● · 중 ▲ · 오 ■ (클릭 시 확대)</figcaption>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="se-verity-solve">
+          <table class="data-table">
+            <caption id="se-verity-solve">진리 정답표 — 내부·외부 공통 (내부는 내 석상, 외부는 내부가 불러 준 그 자리 도형 기준)</caption>
+            <thead>
+              <tr><th>석상이 든 도형 (브리핑)</th><th>가져야 하는 두 도형</th><th>완성 입체 도형 (버프 이름)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>○ 원 (ㅇ)</th>
+                <td data-label="두 도형">△ + □</td>
+                <td data-label="입체 도형"><strong>삼극</strong> — 삼각기둥 (Prism)</td>
+              </tr>
+              <tr>
+                <th>△ 삼각형 (ㅅ)</th>
+                <td data-label="두 도형">○ + □</td>
+                <td data-label="입체 도형"><strong>원통체</strong> — 원기둥 (Cylinder)</td>
+              </tr>
+              <tr>
+                <th>□ 사각형 (ㅁ)</th>
+                <td data-label="두 도형">○ + △</td>
+                <td data-label="입체 도형"><strong>원뿔</strong> (Cone)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-lead" style="margin: 10px 0 14px;">같은 도형 둘이 합쳐진 것(○○ 구체 · △△ 피라미드 · □□ 육면체)은 평소 정답이 아닙니다. 내부 스크린에 같은 도형 둘이 뜨는 것은 정렬 단계의 중간 모습입니다.</p>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="내부조 석상 — 왼쪽·중앙·오른쪽 석상이 평면 도형을 하나씩 들고 있음. 세 명 모두에게 똑같이 보임. 화면 위는 임박한 끝 (Imminent End) 타이머 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_inside_statue.webp" alt="내부 독방에서 본 평면 도형을 든 석상과 화면 위 Imminent End 타이머" class="zoomable-img" loading="lazy" width="536" height="443" />
+              </button>
+              <figcaption>내부 석상 · 손에 든 도형을 왼·중·오 순서로 브리핑 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="내부 스크린 — 지금 내가 가진 도형 두 개가 번갈아 표시됨 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_screen.webp" alt="내부 독방 앞쪽의 도형이 번갈아 뜨는 스크린" class="zoomable-img" loading="lazy" width="445" height="373" />
+              </button>
+              <figcaption>스크린 · 내가 가진 도형 2개가 번갈아 뜸 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="내부조 절차 요약 — 맨 위 = 시작 상태(머리 위는 스크린의 두 도형, 손은 석상 도형), 1 = 정렬(자기 도형 둘), 2 = 분배(남의 도형 둘), 3 = 기사가 떨군 둘을 주워 입체 도형 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_inside_steps.webp" alt="내부조 진행 3단계를 그린 그림 (정렬, 분배, 입체 도형)" class="zoomable-img" loading="lazy" width="1031" height="789" />
+              </button>
+              <figcaption>내부 절차 · 1 정렬 → 2 분배 → 3 입체 도형 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="예시 상황 — 가운데 사람: 석상은 삼각형, 스크린은 삼각형·사각형. 사각형이 남의 도형 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_example.webp" alt="석상 도형과 스크린 도형을 그린 예시 그림 (가운데 사람은 삼각형 석상, 스크린 삼각형·사각형)" class="zoomable-img" loading="lazy" width="1028" height="647" />
+              </button>
+              <figcaption>예시 ① · 석상 △, 스크린 △□ (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기사 처치 — 기사 두 마리가 내가 가진 도형(△, □)을 하나씩 떨굼 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_knights.webp" alt="기사 두 마리가 삼각형과 사각형을 떨군 그림" class="zoomable-img" loading="lazy" width="1080" height="770" />
+              </button>
+              <figcaption>예시 ② · 기사가 내 도형 둘을 떨굼 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="정렬 — 내 것이 아닌 □를 주워 □를 든 석상(주인)에게 보냄. 내 도형 △는 줍지 않음 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_send.webp" alt="사각형을 주워 사각형을 든 석상에 넣는 그림" class="zoomable-img" loading="lazy" width="1132" height="773" />
+              </button>
+              <figcaption>예시 ③ · 남의 도형을 주인 석상에 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="정렬 완료 — 세 사람의 스크린이 각자 자기 석상 도형 둘(○○ · △△ · □□)이 된 상태. 여기서 분배 시작 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_4nem_sorted.webp" alt="세 사람 모두 자기 석상 도형 두 개를 가진 정렬 완료 그림" class="zoomable-img" loading="lazy" width="521" height="177" />
+              </button>
+              <figcaption>정렬 완료 · 이제 내 도형을 다른 두 석상에 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Verity Shape Reference Guide — 내부 평면 도형 Circle(C) · Square(S) · Triangle(T), 외부 입체 도형 Sphere = C+C, Cube = S+S, Tetrahedron(Pyramid) = T+T, Cylinder = C+S, Cone = C+T, Prism = S+T (제작: Nec · r/destiny2 · 비겜홀리 영상 설명란 수록)">
+                <img src="./images/verity_shapes_en.png" alt="진리 전투 도형 참조표 (평면 도형 3종과 입체 도형 6종의 조합, 영문)" class="zoomable-img" loading="lazy" width="1080" height="2000" />
+              </button>
+              <figcaption>도형 참조표 (영문) · 입체 도형이 어떤 두 도형인지 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="btFwVxIe3Y8" data-yt-start="905" data-caption="4넴 진리 공략 (연이브)">
+              <img src="./images/yt_btFwVxIe3Y8.jpg" alt="연이브 구원의 경계 4넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">15:05부터</span>
+            </button>
+            <figcaption>4넴 진리 (연이브 · 2026-11 합본) · <a href="https://www.youtube.com/watch?v=btFwVxIe3Y8&amp;t=905s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="HBt6koH5IsI" data-yt-start="900" data-caption="4넴 진리 공략 (비겜홀리)">
+              <img src="./images/yt_HBt6koH5IsI.jpg" alt="비겜홀리 구원의 경계 4넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">15:00부터</span>
+            </button>
+            <figcaption>4넴 진리 (비겜홀리 · 2024년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HBt6koH5IsI&amp;t=900s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <figure class="video-figure">
+          <button type="button" class="video-facade" data-yt-id="6sdo07XwbJE" data-yt-start="0" data-caption="구원의 경계 4넴 완벽 공략 (연이브)">
+            <img src="./images/yt_6sdo07XwbJE.jpg" alt="연이브 구원의 경계 4넴 단독 공략 썸네일" loading="lazy" width="480" height="360" />
+            <span class="video-play">영상으로 보기</span>
+            <span class="video-time">0:00부터</span>
+          </button>
+          <figcaption>4넴 진리 단독 영상 (연이브 · 2024년 영상 · 챕터 없음) · <a href="https://www.youtube.com/watch?v=6sdo07XwbJE" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+        </figure>
+
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="4넴 진리 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t4-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-inside" aria-selected="false" tabindex="-1">내부조</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-outside" aria-selected="false" tabindex="-1">외부조 (해부)</button>
+            <button type="button" class="tab-btn" role="tab" id="t4-ghost" aria-selected="false" tabindex="-1">긴장성 참살</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 앞쪽 중앙 석상에 상호작용하면 무작위 3명이 내부로 끌려갑니다.</li>
+              <li><strong>브리핑:</strong> 내부조가 석상 도형을 왼쪽부터 부릅니다. 이후 참살 때 말고는 내부와 외부가 서로 맞출 일이 없습니다.</li>
+              <li><strong>동시 진행:</strong> 내부는 정렬·분배, 외부는 해부를 각자 진행합니다.</li>
+              <li><strong>1차 참살:</strong> 진행 도중 <em>목격자가 당신의 노력을 알아챕니다</em>가 뜨고 내부조가 참살됩니다. 외부조가 고스트를 석상에 반납해 살립니다.</li>
+              <li><strong>탈출:</strong> 내부 3명이 입체 도형 버프를 들고 외부 석상 3개도 맞으면 유리벽이 투명해집니다. 벽을 통과해 합류합니다.</li>
+              <li><strong>2차 참살:</strong> 잡몹과 저지 불가 오우거를 전부 잡으면 1명만 남고 5명이 참살됩니다. 살아난 사람도 바로 다른 고스트를 옮깁니다.</li>
+              <li><strong>반복:</strong> 여기까지를 세 번 하면 끝납니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-inside" hidden="until-found">
+            <ol class="step-list">
+              <li><strong>확인 두 가지:</strong> 내 모습을 한 석상이 든 도형, 그리고 스크린에 번갈아 뜨는 두 도형(지금 내가 가진 것).</li>
+              <li><strong>기사 처치:</strong> 큐레이터 기사 두 마리가 내가 가진 도형을 하나씩 떨굽니다. 기사가 안 보이면 오우거를 잡으면 나옵니다.</li>
+              <li><strong>정렬 (1차):</strong> 내 석상 도형이 아닌 것을 주워, 그 도형을 든 석상에 넣습니다. 스크린이 내 도형 둘(예: △△)이 되면 "정렬 끝"을 부릅니다.</li>
+              <li><strong>분배 (2차):</strong> 이제 떨어지는 내 도형을 다른 두 석상에 하나씩 넣습니다. 다른 두 사람도 같은 일을 하므로 내게는 남의 도형 둘이 들어옵니다. 도형은 한 번에 하나씩 줍습니다(둘을 같이 주우면 입체 도형으로 합쳐짐). 한 사람이 들 수 있는 도형은 3개까지입니다.</li>
+              <li><strong>입체 도형:</strong> 스크린에 내 것이 아닌 두 도형이 뜨면 기사 두 마리의 도형을 둘 다 주워 버프를 만듭니다. 정답표의 이름이 뜨면 완료입니다.</li>
+              <li><strong>참살 대비:</strong> 도중에 참살되면 작업이 끊깁니다. 누구에게 무엇을 보냈는지 기억해 둡니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-outside" hidden="until-found">
+            <ol class="step-list">
+              <li><strong>목표:</strong> 내부가 "ㅅㅁㅇ"라고 했다면 외부 석상은 왼쪽부터 ○□ · ○△ · △□를 들어야 합니다. 그 자리에서 불린 도형이 없어야 합니다.</li>
+              <li><strong>도형 얻기:</strong> 기사를 잡으면 왼쪽은 ○, 가운데는 △, 오른쪽은 □를 떨굽니다.</li>
+              <li><strong>해부:</strong> 기사가 떨군 도형 하나를 주워, 그 도형이 들어 있는 석상에 상호작용하면 석상에서 그 도형이 빠집니다. 다른 도형으로 다른 석상에 한 번 더 하면 빠진 두 도형이 서로 자리를 바꿉니다.</li>
+              <li><strong>예시 (브리핑 ㅅㅁㅇ · 외부 △□ / □○ / ○△):</strong> △로 왼쪽, □로 중앙을 해부 → □□ / △○ / ○△.</li>
+              <li>이어서 ○로 오른쪽, □로 왼쪽을 해부 → ○□ / △○ / □△. 완료.</li>
+              <li><strong>담당:</strong> 해부는 한 명이 맡고 나머지 둘은 잡몹과 오우거를 잡습니다. 잡몹 담당이 떨어진 도형을 건드리지 않습니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t4-ghost" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>죽은 사람:</strong> 관전 화면으로 부활 구역의 석상 자리를 봅니다. 자기에게만 불이 켜져 보이는 석상(자기 수호자 모습)의 생김새와, 왼쪽부터 몇 번 자리인지 부릅니다.</li>
+              <li><strong>산 사람:</strong> 콜을 먼저 듣고 나서 고스트를 줍습니다. 고스트 의체와 머리 장식으로 누구 것인지 확인하고 불린 자리 석상에 반납합니다.</li>
+              <li>죽은 사람마다 보이는 석상이 다릅니다. 여러 명이 겹치지 않게 이름과 번호를 같이 말합니다.</li>
+              <li><strong>2차 참살:</strong> 생존자가 1명이라 한 번 틀리면 재시도입니다. 살아난 사람이 곧바로 다음 고스트를 맡습니다.</li>
+              <li><strong>외형 준비:</strong> 석상은 홀로그램 장식이 빠지고 한 가지 색으로 나옵니다. 전투 전에 서로 실루엣을 봐 둡니다.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸 주의 · 4넴 핵심 함정</h4>
+          <ul>
+            <li><strong>받은 도형을 되돌려 보내기:</strong> 분배 단계에서 남이 보내 준 도형을 다시 주인에게 돌려보내면 끝나지 않습니다. 정렬이 끝난 뒤에는 내 도형만 보냅니다.</li>
+            <li><strong>고스트부터 줍기:</strong> 콜 없이 고스트를 들고 아무 석상에 넣으면 넣은 사람이 죽습니다.</li>
+            <li><strong>역할이 무작위:</strong> 해부를 맡기로 한 사람이 내부로 끌려갈 수 있습니다. 6명 모두 내부·외부 역할을 알고 들어갑니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 이동: 천정 등정 -->
+      <section id="sec-ascent" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">이동</span>
+          <div>
+            <h2>천정 등정 — 마지막 점프맵 &amp; 2번 숨겨진 상자</h2>
+            <p class="section-lead">진리를 끝내면 빛 기류를 타고 올라, 떠 있는 구조물 조각과 뿌리를 밟아 목격자 앞 대문까지 갑니다. 낙사가 잦아 공팟에서 "온리 업 구간"이라 부릅니다. 두 번째 숨겨진 상자가 대문 직전에 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">떠 있는 구조물을 밟고 목격자 앞 대문까지 오른다 — <mark>대문 직전 아래쪽에 2번 상자</mark></p>
+          <p class="key-roles">조 분배 없음 — 전원 같이 이동</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">빛 기류 타고 상승</span>
+              <span class="key-step-desc">진리 방 천장으로 올라감</span>
+            </li>
+            <li>
+              <span class="key-step-title">블록·뿌리 점프맵</span>
+              <span class="key-step-desc">길목의 잡몹을 정리하며 전진</span>
+            </li>
+            <li>
+              <span class="key-step-title">대문 앞에서 2번 상자</span>
+              <span class="key-step-desc">문 옆 아래로 내려가 발판 틈 안쪽</span>
+            </li>
+            <li>
+              <span class="key-step-title">대문 통과 → 5넴</span>
+              <span class="key-step-desc">배너를 꽂고 목격자에게 다가가면 시작</span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸 조건 없음 — 낙사만 주의</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>상자는 대문을 지나기 전에만 갈 수 있음</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"문 앞에서 대기" · "상자 먹고 올라갑니다"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 — 목격자 방으로 들어가는 대문 앞 계단. 화살표 쪽 아래로 뛰어내림 (Sportskeeda · 영상 출처 KackisHD)">
+                <img src="./images/chest2_jump.webp" alt="목격자 방 대문 앞 계단에서 옆 아래쪽을 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1919" height="1016" />
+              </button>
+              <figcaption>2번 상자 ① · 대문 앞에서 화살표 쪽 아래로 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 — 아래 발판에서 올려다본 작은 틈(화살표). 이 안에 상자가 있음 (Sportskeeda · 영상 출처 Skarrow9)">
+                <img src="./images/chest2_opening.webp" alt="아래쪽 발판에서 본 상자 틈 위치를 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1919" height="1016" />
+              </button>
+              <figcaption>2번 상자 ② · 발판에서 보이는 작은 틈 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="video-figure">
+          <button type="button" class="video-facade" data-yt-id="IgfpKFLUYAI" data-yt-start="25" data-caption="구원의 경계 숨겨진 상자 2번 위치 (시루s)">
+            <img src="./images/yt_IgfpKFLUYAI.jpg" alt="시루s 숨겨진 상자 위치 2곳 영상 썸네일" loading="lazy" width="480" height="360" />
+            <span class="video-play">영상으로 보기</span>
+            <span class="video-time">0:25부터</span>
+          </button>
+          <figcaption>숨겨진 상자 2번 · 0:25부터 (시루s · 2024) · <a href="https://www.youtube.com/watch?v=IgfpKFLUYAI&amp;t=25s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+        </figure>
+      </section>
+
+      <!-- 5넴 천정 (목격자) -->
+      <section id="sec-5" class="card section-block encounter-section">
+        <div class="section-header">
+          <span class="section-num">5넴</span>
+          <div>
+            <h2>천정 (Zenith) — 목격자</h2>
+            <p class="section-lead">목격자의 손 세 종류가 바닥에 장판 공격을 합니다. 그 장판 안에서 팔찌를 쏘고 공명을 얻어 손을 부수면 상형문자 파괴자를 받습니다. 그것으로 목격자 몸의 상형문자(공팟 콜 "단추") 6개를 깨면 딜 페이즈가 열립니다.</p>
+          </div>
+        </div>
+
+        <div class="key-card">
+          <span class="key-card-tag">핵심 기믹</span>
+          <p class="key-goal">손을 부숴 얻은 상형문자 파괴자로 <mark>목격자의 상형문자 6개를 깨고</mark> 가운데 발판에서 딜한다</p>
+          <p class="key-roles">기믹조 3 (손 종류 하나씩 담당) · 잡몹조 3 (잡몹 · 예속자 · 시험 담당)</p>
+          <ol class="key-steps">
+            <li>
+              <span class="key-step-title">담당 손 장판에서 팔찌 사격</span>
+              <span class="key-step-desc">팔찌에 필요한 공명의 색과 모양이 뜸</span>
+            </li>
+            <li>
+              <span class="key-step-title">그 색 손의 장판 밟기</span>
+              <span class="key-step-desc">초록 ▲ 내려오는 손 · 노랑 ● 올라오는 손 · 빨강 ■ 뻗는 손</span>
+            </li>
+            <li>
+              <span class="key-step-title">돌아와 팔찌 다시 사격</span>
+              <span class="key-step-desc">손이 부서지며 상형문자 파괴자 획득</span>
+            </li>
+            <li>
+              <span class="key-step-title">가운데 단상에서 상형문자 파괴</span>
+              <span class="key-step-desc">가진 공명이 지워짐 · 6개를 깨면 딜 시작</span>
+            </li>
+            <li>
+              <span class="key-step-title">딜: 레이저·장판 피하기</span>
+              <span class="key-step-desc">공격 3번 뒤 <mark>손을 들어 올리면 발판 이탈</mark></span>
+            </li>
+          </ol>
+          <dl class="key-facts">
+            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>목격자의 시험에서 쐐기를 정해진 모양으로 못 만들거나 화면 위 최후의 형체 타이머가 0이 되면 전멸</dd></div>
+            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>가운데 발판에서 가슴 약점 · 공격 3번 뒤 내려찍기로 종료 · 마지막은 발악</dd></div>
+            <div class="key-fact"><dt>주의</dt><dd>공명 4개째는 즉사 · 팔찌를 쏜 뒤 붙는 증오 디버프가 남아 있으면 팔찌 면역</dd></div>
+            <div class="key-fact"><dt>콜</dt><dd>"빨강 뻗는 손 떴어요" · "파괴자 받았어요" · "시험 네모!" · "점프!" · "오른쪽 위 안전"</dd></div>
+          </dl>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="img-switcher" data-img-switcher>
+            <div class="img-switcher-bar">
+              <span class="img-switcher-label">지도 버전</span>
+              <div class="img-switcher-tabs" role="tablist" aria-label="5넴 천정 지도 버전 전환">
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-5-v1" aria-selected="true" tabindex="0">한국어 지도 (시루s)</button>
+                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-se-5-v2" aria-selected="false" tabindex="-1">한국어 범례 지도 (비겜홀리)</button>
+              </div>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-5-v1">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5넴 천정 한국어 지도 — 부채꼴 전장과 가운데 딜 페이즈 구역(붉은 원), 오른쪽은 손 모양별 공명: 초록 내려오는 손 = 피라미드, 노랑 올라오는 손 = 구체, 빨강 뻗는 손 = 육면체, 그리고 시험 때 남겨야 하는 쐐기 모양 (제작: 시루s)">
+                <img src="./images/siru_map_5nem.png" alt="5넴 천정 한국어 지도 (딜 페이즈 구역, 레이드 배너, 손 모양별 공명과 쐐기 모양)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>5넴 한국어 지도 (시루s) · 붉은 원 = 딜 발판 / 오른쪽 = 손 색·공명·시험 쐐기 모양 (클릭 시 확대)</figcaption>
+            </div>
+            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-se-5-v2" hidden>
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5넴 목격자 — 초록 손 = 피라미드, 빨강 손 = 육면체, 노랑 손 = 구체. 아래는 시험 때 남겨야 하는 쐐기 배치(삼각형 · 사각형 · 원) (원본 aequorde · 한국어 범례: 비겜홀리)">
+                <img src="./images/holly_map_5nem.png" alt="5넴 목격자 손 세 종류의 색과 피라미드·육면체·구체, 시험 쐐기 모양 지도" class="zoomable-img" loading="lazy" width="1280" height="720" />
+              </button>
+              <figcaption>5넴 지도 (aequorde · 비겜홀리 한국어 범례) · 손 색과 시험 쐐기 모양 (클릭 시 확대)</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="손·색·모양 대응 — 노랑 = 원(올라오는 손), 초록 = 삼각형(내려오는 손), 빨강 = 사각형(뻗는 손) (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_5nem_hands.webp" alt="손 색과 도형의 대응 그림 (노랑 원, 초록 삼각형, 빨강 사각형)" class="zoomable-img" loading="lazy" width="850" height="356" />
+              </button>
+              <figcaption>손 · 색 · 모양 한 장 요약 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="손 공격 세 종류 — 왼쪽 위 = 아래에서 올라오는 손의 원형 장판, 오른쪽 위 = 옆으로 뻗는 손의 레이저, 아래 = 위에서 내려오는 손의 삼각형 장판 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_5nem_attacks.webp" alt="세 종류 손의 장판 공격 인게임 화면 (원형 장판, 레이저, 삼각형 장판)" class="zoomable-img" loading="lazy" width="1234" height="916" />
+              </button>
+              <figcaption>장판 세 종류 · 원형 / 레이저 / 삼각형 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="팔찌 위치 — 손목에 감긴 팔찌(흰 원). 처음에는 면역 상태 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_5nem_bracelets.webp" alt="목격자 손목의 팔찌 위치를 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="789" height="607" />
+              </button>
+              <figcaption>팔찌 · 손목의 띠 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="팔찌 색 확인 — 장판 안에서 팔찌를 쏘면 필요한 공명이 뜸. 이 화면은 빨강·사각형 = 육면체 공명이 필요 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_5nem_bracelet_color.webp" alt="팔찌를 쏜 뒤 빨간색 사각형 문양이 나타난 인게임 화면" class="zoomable-img" loading="lazy" width="706" height="464" />
+              </button>
+              <figcaption>팔찌에 뜬 색 · 빨강 ■ = 뻗는 손 장판으로 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공명 얻기 움짤 — 필요한 색 손의 장판 안에 잠깐 머물면 공명이 붙음. 화면 위는 최후의 형체 (The Final Shape) 타이머 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_5nem_get_resonance.webp" alt="손의 장판 안에 머물러 공명을 얻는 움짤" class="zoomable-img" loading="lazy" width="800" height="450" />
+              </button>
+              <figcaption>움짤 · 장판 안에 1~2초 머물기 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시험 시작 — 손이 빛나며 부서지고 화면 왼쪽 아래에 The Witness tests you(목격자가 당신을 시험합니다)가 뜸 (구원의 경계 가이드 · Notion)">
+                <img src="./images/kr_5nem_test.webp" alt="손이 빛과 소리를 내며 부서지고 목격자의 시험이 시작되는 인게임 화면" class="zoomable-img" loading="lazy" width="1235" height="629" />
+              </button>
+              <figcaption>시험 시작 신호 · 손이 빛나며 파괴 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시험 쐐기 — 목격자 앞에 늘어선 쐐기 중 남겨야 하는 것: 빨강 = 사각형, 파랑 = 원, 초록 = 삼각형. 선에 걸리지 않는 쐐기를 쏴서 없앰 (구원의 경계 가이드 · Notion)">
+            <img src="./images/kr_5nem_wedges.webp" alt="목격자 앞에 늘어선 쐐기에 사각형·원·삼각형으로 남길 위치를 그린 화면" class="zoomable-img" loading="lazy" width="546" height="549" />
+          </button>
+          <figcaption>시험 쐐기 · 방금 부순 손의 모양만 남기기 (빨강 ■ / 파랑 ● / 초록 ▲) (클릭 시 확대)</figcaption>
+        </figure>
+        <div class="video-grid">
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="btFwVxIe3Y8" data-yt-start="1539" data-caption="5넴 천정 공략 (연이브)">
+              <img src="./images/yt_btFwVxIe3Y8.jpg" alt="연이브 구원의 경계 5넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">25:39부터</span>
+            </button>
+            <figcaption>5넴 천정 (연이브 · 2026-11 합본) · <a href="https://www.youtube.com/watch?v=btFwVxIe3Y8&amp;t=1539s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+          <figure class="video-figure">
+            <button type="button" class="video-facade" data-yt-id="HBt6koH5IsI" data-yt-start="1576" data-caption="5넴 천정 공략 (비겜홀리)">
+              <img src="./images/yt_HBt6koH5IsI.jpg" alt="비겜홀리 구원의 경계 5넴 공략 썸네일" loading="lazy" width="480" height="360" />
+              <span class="video-play">영상으로 보기</span>
+              <span class="video-time">26:16부터</span>
+            </button>
+            <figcaption>5넴 천정 (비겜홀리 · 2024년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HBt6koH5IsI&amp;t=1576s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+          </figure>
+        </div>
+        <div class="tabs-container" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="5넴 천정 역할 전환">
+            <button type="button" class="tab-btn" role="tab" id="t5-flow" aria-selected="true" tabindex="0">전체 흐름</button>
+            <button type="button" class="tab-btn" role="tab" id="t5-hand" aria-selected="false" tabindex="-1">기믹조 · 손</button>
+            <button type="button" class="tab-btn" role="tab" id="t5-test" aria-selected="false" tabindex="-1">목격자의 시험</button>
+            <button type="button" class="tab-btn" role="tab" id="t5-dps" aria-selected="false" tabindex="-1">딜 페이즈 · 발악</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t5-flow">
+            <ol class="step-list">
+              <li><strong>시작:</strong> 목격자에게 가까이 가면 시작합니다. 잡몹조는 족장·직조자·수행자를 계속 정리합니다.</li>
+              <li><strong>손 부수기:</strong> 기믹조 3명이 각자 손 하나를 부숴 상형문자 파괴자를 받습니다.</li>
+              <li><strong>상형문자:</strong> 가운데 단상에 서서 목격자 몸의 상형문자를 쏩니다. 파괴자 1개로 1개를 깹니다.</li>
+              <li><strong>예속자:</strong> 상형문자를 깨면 예속자가 나옵니다. 잡몹조가 바로 잡습니다.</li>
+              <li><strong>두 바퀴:</strong> 손 부수기를 한 번 더 해 나머지 3개를 깨면 가운데 발판이 켜지고 딜 페이즈입니다.</li>
+              <li><strong>반복:</strong> 딜이 끝나면 처음부터 다시 합니다.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t5-hand" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>내려오는 손 (초록):</strong> 무작위 팀원 근처에 삼각형 장판. 여기서 얻는 공명 = 피라미드.</li>
+              <li><strong>올라오는 손 (노랑):</strong> 손이 솟은 자리 근처에 원형 장판. 여기서 얻는 공명 = 구체.</li>
+              <li><strong>뻗는 손 (빨강):</strong> 손이 가리키는 방향으로 좁고 긴 레이저 장판. 여기서 얻는 공명 = 육면체.</li>
+              <li><strong>순서:</strong> 내 손 장판 안에서 팔찌 사격 → 팔찌에 뜬 색의 손 장판에 잠깐 서기 → 내 손 장판으로 돌아와 팔찌 사격.</li>
+              <li><strong>증오 디버프:</strong> 팔찌를 쏘면 타락의 증오(삼각형 손) · 별의 증오(원형 손) · 태고의 증오(레이저 손)가 붙습니다. 사라진 뒤에야 팔찌가 깨집니다.</li>
+              <li><strong>공명 쌓임:</strong> 장판을 오래 밟으면 공명이 계속 쌓입니다. 팔찌만 쏠 때는 장판을 스치듯 밟고 나옵니다.</li>
+              <li>손은 장판 공격을 몇 번 하고 사라집니다. 다음에 나올 때 이어서 합니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t5-test" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>발동:</strong> 손을 부술 때 <em>목격자가 당신을 시험합니다</em>가 뜨면 목격자 앞에 쐐기가 줄지어 나타납니다. 여섯 번째 손에서는 항상 나옵니다.</li>
+              <li><strong>모양:</strong> 방금 부순 손의 모양(삼각형 · 원 · 사각형)만 남도록 나머지 쐐기를 쏴 없앱니다.</li>
+              <li><strong>성공:</strong> <em>목격자의 함정이 무력화되었습니다</em>가 뜹니다. 이어지는 장판은 목격자의 눈이 번쩍이고 소리가 나는 순간 점프해 피합니다.</li>
+              <li><strong>실패:</strong> 능력이 봉인되고 전멸합니다.</li>
+              <li>어느 손이 부서졌는지 기믹조가 바로 부릅니다. 쐐기는 잡몹조가 쏩니다.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" aria-labelledby="t5-dps" hidden="until-found">
+            <ul class="bullet-list">
+              <li><strong>공격 순서:</strong> 대각선 레이저가 두 번 오고, 시험 때의 점프 장판이 섞여 들어옵니다. 모두 세 번입니다.</li>
+              <li><strong>레이저:</strong> 화면 기준 왼손이 긋는 대각선이면 오른쪽 위나 왼쪽 아래, 오른손이면 왼쪽 위나 오른쪽 아래가 안전합니다.</li>
+              <li><strong>점프 장판:</strong> 눈이 주황색으로 번쩍이고 팔들을 앞으로 미는 동작이 보이면 소리에 맞춰 점프합니다. 슬라이딩으로 피하면 맞습니다.</li>
+              <li><strong>종료:</strong> 세 번이 끝나고 목격자가 손을 들어 올리면 발판에서 내려옵니다. 남아 있으면 내려찍기에 죽습니다.</li>
+              <li><strong>콜 담당:</strong> 한 명은 딜 대신 패턴을 보고 안전 지대와 점프를 부릅니다.</li>
+              <li><strong>발악:</strong> 체력이 일정 이하가 되면 잠깐 무적이 됐다가 마지막 딜 구간이 열립니다. 시간이 짧아 화력이 모자랄 것 같으면 딜 페이즈를 한 번 더 봅니다.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="danger-box">
+          <h4>전멸 주의 · 5넴 핵심 함정</h4>
+          <ul>
+            <li><strong>면역 팔찌 계속 쏘기:</strong> 증오 디버프가 남아 있는 동안은 맞는 공명을 들고 있어도 면역입니다. 그사이 장판을 더 밟아 공명이 바뀌거나 넘칩니다.</li>
+            <li><strong>단상 밖에서 상형문자 파괴:</strong> 가운데 단상에서 깨야 공명이 지워집니다. 밖에서 깨면 공명이 남아 다음 손에서 꼬입니다.</li>
+            <li><strong>딜 페이즈 부활 낭비:</strong> 딜 중에 죽은 사람을 살리느라 부활을 다 쓰면 다음 바퀴가 무너집니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 숨겨진 상자 & 퍼즐 방 -->
+      <section id="sec-chests" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">비밀</span>
+          <div>
+            <h2>숨겨진 상자 (2개) &amp; 확정 빨간 테두리 퍼즐 방</h2>
+            <p class="section-lead">숨겨진 상자 2곳을 모두 열면 업적 조각난 진실 (Fragmented Truths)과 안료 공명 셀 직조 (Resonant Cellweave)를 얻습니다. 입구 문양 벽에 맞춰 퍼즐 방 1·3·5번을 활성화하면 목격자 처치 뒤 확정 심안 공명(빨간 테두리) 상자가 추가로 나옵니다.</p>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="sub-card">
+            <h3>숨겨진 상자 2곳 위치 요약</h3>
+            <ul class="bullet-list">
+              <li><strong>1번 상자 (2넴 뒤 등반 구간):</strong> 천장에 주황빛 돌이 박힌 방에서 예속자 2기를 잡고, 방 뒤편에서 왼쪽으로 가면 노란 돌벽 아래에 낮은 틈이 있습니다. 앉아서 들어갑니다. → <a href="#sec-climb">저장소로 등반</a></li>
+              <li><strong>2번 상자 (5넴 직전):</strong> 목격자 방 대문을 지나기 전, 문 앞에서 옆 아래로 내려가면 구조물 밑 발판에 작은 틈이 있습니다. → <a href="#sec-ascent">천정 등정</a></li>
+              <li><strong>보상:</strong> 정복의 전리품 5개와 레이드 아이템 하나가 나옵니다. 새 아이템은 나오지 않습니다 (TheGamer).</li>
+              <li><strong>보상 (9.7.0):</strong> 추천 레이드 주에는 숨겨진 상자에서 5단계 방어구(주간 제한)가 나옵니다 (Blueberries.gg 2026-07).</li>
+            </ul>
+          </article>
+
+          <article class="sub-card">
+            <h3>퍼즐 방 영상</h3>
+            <figure class="video-figure" style="margin:0 0 12px;">
+              <button type="button" class="video-facade" data-yt-id="y6yDIM4MaNM" data-yt-start="0" data-caption="구원의 경계 퍼즐 방 위치 5곳 — 빨간 테두리 기믹 (시루s)">
+                <img src="./images/yt_y6yDIM4MaNM.jpg" alt="시루s 퍼즐 방 위치 5곳 영상 썸네일" loading="lazy" width="480" height="360" />
+                <span class="video-play">영상으로 보기</span>
+                <span class="video-time">0:00부터</span>
+              </button>
+              <figcaption>퍼즐 방 5곳 · 0:00 설명 / 2:39 1번 / 3:37 2번 / 3:57 3번 / 4:47 4번 / 5:10 5번 (시루s · 2024) · <a href="https://www.youtube.com/watch?v=y6yDIM4MaNM" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+            </figure>
+            <figure class="video-figure" style="margin:0;">
+              <button type="button" class="video-facade" data-yt-id="CEuO3A7acFY" data-yt-start="0" data-caption="구원의 경계 레이드 개조 부품 얻는 방법 (시루s)">
+                <img src="./images/yt_CEuO3A7acFY.jpg" alt="시루s 레이드 개조 부품 영상 썸네일" loading="lazy" width="480" height="360" />
+                <span class="video-play">영상으로 보기</span>
+                <span class="video-time">0:00부터</span>
+              </button>
+              <figcaption>레이드 개조 부품 · 0:00 사전 설명 / 4:37 1번 방부터 (시루s · 2024) · <a href="https://www.youtube.com/watch?v=CEuO3A7acFY" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <figure class="diagram-figure" style="margin-top: 16px;">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 내부 — 본 전투와 같은 발판 한 쌍과 도체가 있음 (Sportskeeda)">
+                <img src="./images/red_room_plates.webp" alt="퍼즐 방 안의 발판과 도체 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>퍼즐 방 내부 · 발판 한 쌍 + 도체 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 1번 — 계단 왼쪽 틈으로 들어가면 벽에 낮은 입구가 있음 (Sportskeeda)">
+                <img src="./images/red_room1.webp" alt="벽의 낮은 틈 너머로 보이는 1번 퍼즐 방 입구 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>1번 방 입구 · 벽의 낮은 틈 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 5번 — 주황색 블록 구간 안쪽의 발판 (Sportskeeda)">
+                <img src="./images/red_room5.webp" alt="주황색 블록 위에 발판이 놓인 5번 퍼즐 방 인게임 화면" class="zoomable-img" loading="lazy" width="1919" height="1016" />
+              </button>
+              <figcaption>5번 방 · 주황색 블록 위 발판 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 3번 가는 길 — 1넴 뒤 붉은 승강기를 지나 푸른 블록 구간에서 왼쪽 구조물을 타고 오름(화살표) (Sportskeeda)">
+                <img src="./images/red_room3_way.webp" alt="붉은 승강기 뒤 푸른 블록 구간에서 왼쪽 구조물과 오른쪽 벽을 화살표로 표시한 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>3번 방 ① · 왼쪽 구조물을 타고 오르기 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 3번 입구 — 올라간 뒤 오른쪽 벽의 좁은 틈으로 들어감 (Sportskeeda)">
+                <img src="./images/red_room3_opening.webp" alt="푸른빛 벽 사이의 좁은 틈 인게임 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>3번 방 ② · 오른쪽 벽의 틈 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>퍼즐 순서 (나무위키 · Sportskeeda · 시루s 영상 대조)</h3>
+          <ol class="step-list">
+            <li><strong>문양 벽:</strong> 석조물에 들어와 계단을 오르면 문양이 세로로 다섯 개씩 줄지어 있는 벽이 있습니다. 왼쪽에서 세 번째 줄을 아래에서 위로 읽어 1~5번으로 적습니다. (사진은 <a href="#sec-0">석조물 진입</a>)</li>
+            <li><strong>1번 방 (빨간 테두리):</strong> 1넴 가는 길, 석상 머리를 밟고 계단으로 올라가는 곳에서 계단 왼쪽의 골방.</li>
+            <li><strong>2번 방 (개조 부품):</strong> 1넴 가는 길, 예속자가 나오는 구조물에 들어가기 전 왼쪽. 계단이 위아래로 겹친 구조물 안.</li>
+            <li><strong>3번 방 (빨간 테두리):</strong> 1넴을 끝내고 2넴으로 가는 길. 푸른 블록을 밟고 오르는 구간에서 왼쪽 구조물을 타고 올라간 뒤 오른쪽 벽의 창문 틈.</li>
+            <li><strong>4번 방 (개조 부품):</strong> 2넴 뒤 등반 구간. 외부 구간을 올라 직조자 두 마리가 나오는 내부 구간에서, 진행 방향인 오른쪽이 아니라 왼쪽으로 가면 입구 반대편에 있습니다.</li>
+            <li><strong>5번 방 (빨간 테두리):</strong> 2넴 뒤 등반 구간. 외벽 등반을 마치고 주황색 블록으로 된 내부 구간에 들어서자마자 왼쪽 길을 오릅니다.</li>
+            <li><strong>방마다 할 일:</strong> 발판 핑퐁으로 공명을 꺼내고, 그 방 번호의 문양과 같은 공명을 마지막에 주운 사람이 도체를 잠급니다.</li>
+            <li>2·4번 방(개조 부품용)은 먼저 방 안 반납대에 다가가 활성화해야 시작됩니다.</li>
+            <li><strong>보상:</strong> 1·3·5번을 모두 맞히면 목격자 처치 뒤 팔찌 옆에 심안 공명 상자가 나옵니다.</li>
+          </ol>
+          <ul class="bullet-list">
+            <li><strong>실패 조건:</strong> 한 방이라도 틀린 공명으로 잠그면 그 판은 실패입니다. 다시 하려면 레이드를 처음부터 새로 시작해야 합니다.</li>
+            <li><strong>화면 문구 (영문 클라이언트):</strong> 방을 맞게 잠그면 <em>Energy flows deeper into the monolith…</em>, 틀리면 <em>Energy retreats from your grasp…</em>가 뜹니다.</li>
+            <li>세 방을 모두 맞히면 <em>A boon will be granted…</em>가 뜹니다. 한국어 문구는 확인하지 못했습니다.</li>
+            <li><strong>개조 부품 (2·4번):</strong> 전투 업적 5종을 모두 끝냈다면 활성화할 수 있습니다. 한 명이 활성화하면 업적을 끝내지 않은 팀원도 받습니다 (나무위키).</li>
+            <li><strong>문양은 판마다 다릅니다.</strong> 레이드를 새로 열 때마다 다시 읽습니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 도전 & 업적 -->
+      <section id="sec-challenges" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">도전</span>
+          <div>
+            <h2>도전 (챌린지) 5종 &amp; 전투 업적</h2>
+            <p class="section-lead">칭호 성상파괴자 (Iconoclast)에 필요한 도전 5종(마스터에서 완료하면 (숙련자) 무기)과 전투별 업적 조건입니다. 도전·업적 이름은 매니페스트 정식 표기입니다.</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="se-chal-caption">
+          <table class="data-table">
+            <caption id="se-chal-caption">구원의 경계 도전 5종 (매니페스트 공식명 · 조건은 나무위키 기준)</caption>
+            <thead>
+              <tr><th>구간</th><th>도전 이름</th><th>성공 조건 및 실전 팁</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 · 기층</th>
+                <td data-label="도전"><strong>관광 경로</strong><br />(Scenic Route)</td>
+                <td data-label="조건">바퀴마다 모든 방의 문을 엽니다. 세 번째 방에 과부하가 나온 조는 과부하를 남겨 두고, 반대 조가 일반 미노타우르를 잡으면 과부하 방에 나오는 히드라를 잡습니다. 그러면 반대 조의 네 번째 방이 열리고 거기 나온 과부하를 잡아 박해자를 부릅니다.</td>
+              </tr>
+              <tr>
+                <th>2넴 · 소실</th>
+                <td data-label="도전"><strong>전면 가동</strong><br />(At Capacity)</td>
+                <td data-label="조건">공명은 3개를 채운 상태로만 반납합니다. 도체를 잠그면 1개가 줄어드니, 잠근 사람은 다른 구역에서 다시 3개를 채웁니다. 한 명이라도 덜 들고 버티면 타이머가 늘지 않습니다.</td>
+              </tr>
+              <tr>
+                <th>3넴 · 저장소</th>
+                <td data-label="도전"><strong>균형잡힌 식이</strong><br />(Balanced Diet)</td>
+                <td data-label="조건">같은 종류의 공명을 연속으로 줍지 않습니다. 마지막에 주운 종류는 다음 방으로 넘어가도 이어집니다. 도착 담당은 남의 줄 공명 둘을 먼저 줍고 자기 것을 마지막에, 시작 담당은 자기 것 하나만 줍습니다.</td>
+              </tr>
+              <tr>
+                <th>4넴 · 진리</th>
+                <td data-label="도전"><strong>다양한 기하학</strong><br />(Varied Geometry)</td>
+                <td data-label="조건">내부조는 직전 라운드에 탈출할 때 쓴 입체 도형으로 다시 탈출할 수 없습니다. 1·3라운드는 평소대로, 2라운드는 같은 도형 둘(구체 · 피라미드 · 육면체)을 만들어 나옵니다. 외부도 같은 기준으로 해부합니다.</td>
+              </tr>
+              <tr>
+                <th>5넴 · 천정</th>
+                <td data-label="도전"><strong>공동의 노력</strong><br />(Coordinated Efforts)</td>
+                <td data-label="조건">상형문자 6개를 5초 안에 모두 깹니다. 첫 번째를 깨는 순간부터 셉니다. 6명 모두 상형문자 파괴자를 받은 뒤 카운트에 맞춰 같이 쏩니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="se-tri-caption">
+          <table class="data-table">
+            <caption id="se-tri-caption">전투 업적 5종 (매니페스트 공식명과 조건문 · 레이드 개조 부품 방을 여는 조건)</caption>
+            <thead>
+              <tr><th>구간</th><th>업적 이름</th><th>조건</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 · 기층</th>
+                <td data-label="업적"><strong>치고 빠지기</strong><br />(Touch and Go)</td>
+                <td data-label="조건">나머지 화력팀원이 공명 중첩을 얻기 전에 누구도 추가 공명을 얻지 않고 전투 완료. 6명이 순번대로 하나씩 돌아가며 줍습니다.</td>
+              </tr>
+              <tr>
+                <th>2넴 · 소실</th>
+                <td data-label="업적"><strong>전술 변경</strong><br />(Changing Tactics)</td>
+                <td data-label="조건">다른 구역의 공명만 사용해 도체를 충전하고 전투 완료. 정답 모양을 확인한 뒤 옆 구역에 가서 주워 옵니다.</td>
+              </tr>
+              <tr>
+                <th>3넴 · 저장소</th>
+                <td data-label="업적"><strong>단일 박해</strong><br />(Singular Torment)</td>
+                <td data-label="조건">한 명만 박해자를 처치하며 전투 완료. 방 3개의 박해자 9기 전부입니다. 다른 사람은 광역 피해가 닿지 않게 합니다.</td>
+              </tr>
+              <tr>
+                <th>4넴 · 진리</th>
+                <td data-label="업적"><strong>동등한 분배</strong><br />(Equal Distribution)</td>
+                <td data-label="조건">같은 동상에 두 번 연속으로 반납하지 않고 전투 완료. 내부·외부 전원에게 적용됩니다. 마지막으로 넣은 석상을 매번 말합니다.</td>
+              </tr>
+              <tr>
+                <th>5넴 · 천정</th>
+                <td data-label="업적"><strong>철저한 계산</strong><br />(Careful Calculation)</td>
+                <td data-label="조건">누구도 공명을 2중첩 넘게 쌓지 않고 전투 완료. 2중첩이 되면 가운데 단상에서 상형문자를 깰 때 같이 서서 지웁니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>그 밖의 업적 &amp; 보상 (매니페스트)</h3>
+          <ul class="bullet-list">
+            <li><strong>온 힘을 다해 (At All Costs):</strong> 화력팀원이 한 명도 죽거나 궤도로 돌아가지 않고 모든 전투 완료 (무결점). 보상 안료 대립하는 열망 (Diametric Crush).</li>
+            <li><strong>조각난 진실 (Fragmented Truths):</strong> 숨겨진 상자 2개 모두 열기.</li>
+            <li><strong>마스터 난이도 "구원의 경계":</strong> 마스터로 완료. 경이 고스트 의체 영원한 유대.</li>
+            <li><strong>통일 전선 (Unified Front):</strong> 6명이 같은 직업으로 모든 전투 완료.</li>
+            <li><strong>하위직업 통일 업적:</strong> 정전기 힘(전기) · 그슬린 손아귀(태양) · 끝없는 심연(공허) · 완벽한 빙결(시공) · 운명의 실(초월) · 만화경(프리즘).</li>
+            <li><strong>힘을 모아 한 번 더 (Once More, Together):</strong> 클랜원만으로 구성된 화력팀으로 모든 전투 완료.</li>
+            <li><strong>거대한 유품 (Monolithic Memento):</strong> 레이드에서 얻는 유품. 제작·강화 무기에 넣어 외형 옵션을 엽니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 경이 & 드랍 테이블 -->
+      <section id="sec-loot" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">드랍</span>
+          <div>
+            <h2>경이 선형 융합 소총 '조화로운 음조' · 촉매제 &amp; 드랍 테이블</h2>
+            <p class="section-lead">전설 무기 6종은 <strong>심안 공명(빨간 테두리) 패턴 제작</strong>과 9.7.0 <strong>장비 단계 강화 제작</strong>을 지원합니다. 경이 <strong>조화로운 음조</strong>는 목격자 처치 보상에서만 확률로 나오고, 촉매제는 2026년 6월 업적의 기념비 업데이트에서 추가됐습니다.</p>
+          </div>
+        </div>
+
+        <div class="catalyst-panel">
+          <div class="catalyst-media">
+            <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 선형 융합 소총: 조화로운 음조 (Euphony · 초월) 인게임 상세 화면 — 고유 속성 Unwound(방사)와 능력치 (영문 클라이언트 · 2024년 출시 당시 · Blueberries.gg)">
+              <img src="./images/euphony_screen.jpg" alt="조화로운 음조 인게임 무기 상세 화면 (영문, 출시 당시)" class="zoomable-img" width="2560" height="1600" />
+            </button>
+          </div>
+          <div class="catalyst-info">
+            <h3>조화로운 음조 (Euphony · 초월 경이 선형 융합 소총)</h3>
+            <p>특수 탄약을 쓰는 선형 융합 소총입니다. 퀘스트 없이 <strong>5넴 천정(목격자) 완료 보상</strong>에서 확률로 나옵니다 (Blueberries.gg · Destinypedia).</p>
+            <ul class="bullet-list">
+              <li><strong>고유 속성 · 방사 (Unwound):</strong> 이 무기로 지속 피해를 입히면 대상의 위치에 소형 섬조가 생성됩니다 (매니페스트).</li>
+              <li><strong>속성 · 가락 (Spindle):</strong> 소형 섬조 피해를 입히면 이 무기로 주는 피해가 증가합니다 (매니페스트).</li>
+              <li><strong>획득 확률 올리기:</strong> 레이드 업적을 끝낼수록 확률이 오릅니다. 온 힘을 다해 +3, 마스터 난이도 완료 +2, 통일 전선 +1, 도전 5종과 전투 업적 5종 각 +1 (Blueberries.gg가 정리한 가중치).</li>
+              <li><strong>기회 수:</strong> 미추천 주에는 캐릭터당 주 1회입니다. 추천 레이드 주에는 목격자를 반복해 잡을 수 있습니다 (Blueberries.gg).</li>
+              <li><strong>목격자의 기억 (Memory of the Witness):</strong> 척결 (Excision)의 보너스 상자를 여는 아이템입니다 (매니페스트). 이 상자에서도 빨간 테두리 무기나 조화로운 음조가 나온다고 나무위키에 적혀 있습니다.</li>
+              <li><strong>촉매제 획득 (9.7.0):</strong> 조화로운 음조 촉매제는 구원의 경계 마지막 전투(목격자) 완료 때 확률로 나오고, 마스터 완료 시에는 확정입니다 (Destinypedia · GamingProMax 2026-06).</li>
+              <li><strong>촉매제 효과 — 광휘 작용 (Enlightened Action):</strong> 피해를 주면 재장전 속도와 조작성이 향상됩니다 (매니페스트).</li>
+              <li><strong>촉매제 완성:</strong> 이 무기로 대상을 처치해 채웁니다 (매니페스트). 필요한 처치 수는 게임 안 촉매제 항목에 표시됩니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="diagram-figure">
+          <div class="diagram-grid">
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 경계 전설 무기 6종 — 검 최고선, 저격총 심각한 이상 현상, 기관단총 촉박, 전투 활 오지 않은 대단원, 파동 소총 무효화, 월도 다가오는 일탈 (번지 공식 이미지 · Blueberries.gg 수록)">
+                <img src="./images/se_weapons.jpg" alt="구원의 경계 전설 무기 6종 공식 이미지" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>전설 무기 6종 · 모두 패턴 제작 가능 (클릭 시 확대)</figcaption>
+            </figure>
+            <figure class="diagram-sub-item">
+              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 경계 방어구 — 약속된 승리(워록) · 약속된 통치(헌터) · 약속된 재회(타이탄) (번지 공식 이미지 · Blueberries.gg 수록)">
+                <img src="./images/se_armor.jpg" alt="구원의 경계 방어구 세트 공식 이미지 (워록, 헌터, 타이탄)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+              </button>
+              <figcaption>방어구 세트 · 약속된 승리 / 통치 / 재회 (클릭 시 확대)</figcaption>
+            </figure>
+          </div>
+        </figure>
+        <figure class="diagram-figure">
+          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 구원의 경계 네임드별 드랍 테이블 인포그래픽 (v1 · 2024-06-11 · 영문)">
+            <img src="./images/loot_table.jpg" alt="구원의 경계 네임드별 드랍 테이블 인포그래픽 (Blueberries.gg)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+          </button>
+          <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (영문 · v1) · 아래 표와 네임드별 무기·방어구가 일치 (클릭 시 확대)</figcaption>
+        </figure>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="se-loot-caption">
+          <table class="data-table">
+            <caption id="se-loot-caption">구원의 경계 네임드별 드랍 무기 및 방어구 (Blueberries.gg 인포그래픽 · 매니페스트 정식명)</caption>
+            <thead>
+              <tr><th>네임드</th><th>드랍 무기</th><th>드랍 방어구</th><th>비고 / 프레임</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1넴 · 기층</th>
+                <td data-label="무기"><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>무효화</strong> (태양 파동 소총)<br /><strong>촉박</strong> (초월 기관단총)</td>
+                <td data-label="방어구">팔, 가슴</td>
+                <td data-label="비고">오지 않은 대단원 = 정밀 프레임 · 촉박 = 경량 프레임</td>
+              </tr>
+              <tr>
+                <th>2넴 · 소실</th>
+                <td data-label="무기"><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>촉박</strong> (초월 기관단총)<br /><strong>다가오는 일탈</strong> (공허 월도)</td>
+                <td data-label="방어구">머리, 직업 아이템</td>
+                <td data-label="비고">다가오는 일탈 = 속사 프레임</td>
+              </tr>
+              <tr>
+                <th>3넴 · 저장소</th>
+                <td data-label="무기"><strong>무효화</strong> (태양 파동 소총)<br /><strong>심각한 이상 현상</strong> (시공 저격총)<br /><strong>다가오는 일탈</strong> (공허 월도)</td>
+                <td data-label="방어구">팔, 직업 아이템</td>
+                <td data-label="비고">무효화 = 중량 집중 사격 · 심각한 이상 현상 = 공격적 프레임</td>
+              </tr>
+              <tr>
+                <th>4넴 · 진리</th>
+                <td data-label="무기"><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>촉박</strong> (초월 기관단총)<br /><strong>최고선</strong> (전기 검)</td>
+                <td data-label="방어구">가슴, 다리</td>
+                <td data-label="비고">최고선 = 파장 검 프레임</td>
+              </tr>
+              <tr>
+                <th>5넴 · 천정</th>
+                <td data-label="무기"><strong>무효화</strong> (태양 파동 소총)<br /><strong>심각한 이상 현상</strong> (시공 저격총)<br /><strong>최고선</strong> (전기 검)<br />+ 경이 <strong>조화로운 음조</strong> (확률)</td>
+                <td data-label="방어구">머리, 다리</td>
+                <td data-label="비고">퍼즐 방 1·3·5번 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card" style="margin-top: 16px;">
+          <h3>기원 속성 · 방어구 세트 보너스 · 추천 레이드 보상 규칙 (9.7.0)</h3>
+          <ul class="bullet-list">
+            <li><strong>기원 속성 — 집단적 목적 (Collective Purpose):</strong> 아군 근처에서 보너스 사거리와 조작성을 획득합니다. 활은 당기는 시간이 짧아지고 검은 충전 속도가 빨라집니다. 근처 아군 수에 따라 효과가 달라집니다.</li>
+            <li><strong>레이드 전용 속성 — 카오스 재형성 (Chaos Reshaped):</strong> 이 무기로 장시간 전투에 참여하면 보너스 피해를 얻습니다. 더 오래 전투에 남으면 보너스가 커지고 주기적으로 사용자를 치유합니다.</li>
+            <li><strong>방어구 세트 보너스 (약속된 승리 · 통치 · 재회):</strong><br />• <strong>2세트 · 안정적인 공명 (Stable Resonance):</strong> 강력한 전투원을 처치하면 안정적인 공명을 생성해 일정 시간 피해 저항과 무기 피해를 올립니다.<br />• <strong>4세트 · 공명 방향 전환 (Resonance Redirection):</strong> 안정적인 공명이 있는 동안 무기 피해를 계속 주면 때때로 대상에게 피해를 주고 탈진시키는 공명 폭발이 일어납니다.</li>
+            <li><strong>프레임 표기:</strong> 표의 프레임은 나무위키에 적힌 것을 옮겼고 인게임 툴팁으로 확인한 것은 아닙니다.</li>
+            <li><strong>추천(피처드) 주 보상 (Blueberries.gg 2026-07 기준):</strong> 전투·도전 반복 파밍 가능. 일반은 심안 무기 또는 5단계 방어구, 마스터 도전은 (숙련자) 무기, 숨겨진 상자는 5단계 방어구(주간 제한), 심안 상자는 심안 무기(패턴을 다 모았으면 5단계 방어구).</li>
+            <li><strong>미추천 주 보상:</strong> 일반 전투는 확률로 심안 무기와 3단계 방어구, 마스터·도전·심안 상자는 심안 무기와 5단계 방어구.</li>
+            <li><strong>강화 제작 (9.7.0):</strong> 무기 레벨 11 / 25 / 30에서 장비 단계를 올려 강화 속성 · 강화 구성품 · 강화 기원 속성을 엽니다.</li>
+            <li><strong>주간 심안 구매:</strong> 마지막 상자의 상점에서 주 1회 심안 무기를 살 수 있습니다. 마스터에서는 (숙련자) 무기를 정복의 전리품 25개에 팝니다 (Blueberries.gg).</li>
+            <li><strong>호손 주간 심안 퀘스트 · 만신전:</strong> 구원의 경계 전용 호손 퀘스트와 만신전 2.0의 목격자 등장 여부는 매니페스트와 열람한 자료에서 확인하지 못했습니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 진행도 체크리스트 (localStorage 연동) -->
+      <section id="sec-checklist" class="card section-block">
+        <div class="section-header">
+          <span class="section-num">체크</span>
+          <div class="checklist-header-row">
+            <div>
+              <h2>구원의 경계 주간 진행도 체크리스트</h2>
+              <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_salvations_edge_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
+            </div>
+            <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+          </div>
+        </div>
+
+        <div class="checklist-progress-bar">
+          <div class="progress-header">
+            <span>총 완료 항목</span>
+            <strong id="main-progress-text">0 / 17 (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <fieldset class="check-group">
+            <legend>네임드 (5)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 기층 (방 돌기 · 공명 반납 3회)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 소실 (결말의 전령 처치)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 저장소 (방 3개 도체 잠그기)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 진리 (도형 맞추기 3라운드)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="enc-5" /><span>5넴 · 천정 (목격자 처치)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>숨겨진 상자 &amp; 확정 빨테 (3)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (2넴 뒤 등반 · 주황빛 방 뒤편 왼쪽 틈)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (5넴 대문 직전 아래쪽 발판 틈)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="red-chest" /><span>확정 빨테 · 문양 벽 세 번째 줄 → 퍼즐 방 1 · 3 · 5번</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>도전 5종 (5)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 도전 · 관광 경로 (바퀴마다 모든 방 문 열기)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 도전 · 전면 가동 (반납은 항상 3중첩)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 도전 · 균형잡힌 식이 (같은 공명 연속 금지)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 도전 · 다양한 기하학 (직전 라운드와 다른 입체 도형)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="chal-5" /><span>5넴 도전 · 공동의 노력 (상형문자 6개 5초 안에)</span></label>
+          </fieldset>
+
+          <fieldset class="check-group">
+            <legend>경이 · 촉매제 &amp; 업적 (4)</legend>
+            <label class="check-item"><input type="checkbox" data-check-id="exotic-euphony" /><span>조화로운 음조 획득 (목격자 처치 보상 확률 드랍)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="exotic-cat" /><span>조화로운 음조 촉매제 (목격자 처치 시 확률 · 마스터 확정 → 처치로 완성)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="raid-mods" /><span>레이드 개조 부품 (전투 업적 5종 → 퍼즐 방 2 · 4번)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="triumph-flawless" /><span>무결점 · 온 힘을 다해 (전원 노데스 클리어)</span></label>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 참고 가이드 및 원본 출처 -->
+      <footer id="sec-sources" class="card section-block footer-sources">
+        <div class="section-header">
+          <span class="section-num">출처</span>
+          <div>
+            <h2>참고 가이드 및 이미지 원본 출처</h2>
+            <p class="section-lead">공략 텍스트 검증 및 로컬 이미지 수집에 직접 접속해 확인한 출처 목록입니다. 고유 명칭은 저장소의 번지 공식 매니페스트 사전(<code>tools/ko_lookup.py</code>)으로 대조했습니다.</p>
+          </div>
+        </div>
+        <ul class="source-list">
+          <li><strong>시루s · team-hexagon (구원의 경계 한국어 지도 6종 원본 ZIP v1.0.3):</strong> <a href="https://team-hexagon.tistory.com/15" target="_blank" rel="noopener noreferrer">https://team-hexagon.tistory.com/15</a> · 배포 안내 영상 <a href="https://www.youtube.com/watch?v=ua_ViYbX3kg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=ua_ViYbX3kg</a></li>
+          <li><strong>YouTube · 시루s (숨겨진 상자 2곳 · 퍼즐 방 5곳 · 레이드 개조 부품 · 2024-07):</strong> <a href="https://www.youtube.com/watch?v=IgfpKFLUYAI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=IgfpKFLUYAI</a> · <a href="https://www.youtube.com/watch?v=y6yDIM4MaNM" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=y6yDIM4MaNM</a> · <a href="https://www.youtube.com/watch?v=CEuO3A7acFY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CEuO3A7acFY</a></li>
+          <li><strong>YouTube · 연이브 (1~5네임드 공략 합본 · 2026-11 · 챕터 0:00 / 4:49 / 9:17 / 15:05 / 25:39, 4넴 단독 영상 · 2024-07):</strong> <a href="https://www.youtube.com/watch?v=btFwVxIe3Y8" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=btFwVxIe3Y8</a> · <a href="https://www.youtube.com/watch?v=6sdo07XwbJE" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=6sdo07XwbJE</a></li>
+          <li><strong>YouTube · 비겜홀리 (전체 공략 · 2024-07 · 챕터 0:59 / 7:04 / 11:38 / 15:00 / 26:16, 빨간 테두리 퍼즐 가이드):</strong> <a href="https://www.youtube.com/watch?v=HBt6koH5IsI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=HBt6koH5IsI</a> · <a href="https://www.youtube.com/watch?v=TOH8zp6BfWs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=TOH8zp6BfWs</a></li>
+          <li><strong>비겜홀리 배포 지도 (영상 설명란 Imgur 원본 · aequorde 지도에 한국어 범례 · 1넴 / 2넴 / 3넴 / 5넴 / Nec 도형 참조표):</strong> <a href="https://i.imgur.com/5da2khr.png" target="_blank" rel="noopener noreferrer">https://i.imgur.com/5da2khr.png</a> · <a href="https://i.imgur.com/Wd7l4p8.png" target="_blank" rel="noopener noreferrer">https://i.imgur.com/Wd7l4p8.png</a> · <a href="https://i.imgur.com/v6oyxhr.png" target="_blank" rel="noopener noreferrer">https://i.imgur.com/v6oyxhr.png</a> · <a href="https://i.imgur.com/8x3k2em.png" target="_blank" rel="noopener noreferrer">https://i.imgur.com/8x3k2em.png</a> · <a href="https://i.imgur.com/uMIHKFI.png" target="_blank" rel="noopener noreferrer">https://i.imgur.com/uMIHKFI.png</a></li>
+          <li><strong>구원의 경계 가이드 (Notion · 한국어 HUD 스크린샷 · 움짤 · 4넴 도형 그림 · 5넴 손/쐐기 그림):</strong> <a href="https://hilarious-sidecar-edc.notion.site/4b826109799d454c82f485575d7786e0" target="_blank" rel="noopener noreferrer">https://hilarious-sidecar-edc.notion.site/4b826109799d454c82f485575d7786e0</a></li>
+          <li><strong>나무위키 '구원의 경계' 미러 (한국어 기믹 · 화면 문구 · 버프 표기 · 도전/업적 · 마스터 · 퍼즐 방 위치):</strong> <a href="https://namu.moe/w/%EA%B5%AC%EC%9B%90%EC%9D%98%20%EA%B2%BD%EA%B3%84" target="_blank" rel="noopener noreferrer">https://namu.moe/w/%EA%B5%AC%EC%9B%90%EC%9D%98%20%EA%B2%BD%EA%B3%84</a></li>
+          <li><strong>Shacknews (전체 공략 · 2024-06):</strong> <a href="https://www.shacknews.com/article/140025/salvations-edge-raid-guide-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/140025/salvations-edge-raid-guide-destiny-2</a></li>
+          <li><strong>TheGamer (전체 공략 · 숨겨진 상자 · 빨간 테두리 상자 · 2024-06):</strong> <a href="https://www.thegamer.com/destiny-2-final-shape-salvations-edge-raid-encounters-hidden-chests/" target="_blank" rel="noopener noreferrer">https://www.thegamer.com/destiny-2-final-shape-salvations-edge-raid-encounters-hidden-chests/</a></li>
+          <li><strong>Sportskeeda (숨겨진 상자 2곳 · 확정 빨간 테두리 퍼즐 인게임 스크린샷 / 마스터 난이도 적 변경점):</strong> <a href="https://www.sportskeeda.com/mmo/all-secret-chest-locations-guide-destiny-2-salvation-s-edge" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/all-secret-chest-locations-guide-destiny-2-salvation-s-edge</a> · <a href="https://www.sportskeeda.com/mmo/how-get-guaranteed-red-border-drop-destiny-2-salvation-s-edge-raid" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/how-get-guaranteed-red-border-drop-destiny-2-salvation-s-edge-raid</a> · <a href="https://www.sportskeeda.com/mmo/destiny-2-master-salvation-s-edge-enemy-guide-all-changes-normal-version" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/destiny-2-master-salvation-s-edge-enemy-guide-all-changes-normal-version</a></li>
+          <li><strong>Blueberries.gg (드랍 테이블 2026-07 · 인포그래픽 · 세트 보너스 · 추천 레이드 보상 / 조화로운 음조 획득 확률 업적):</strong> <a href="https://www.blueberries.gg/weapons/salvations-edge-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/salvations-edge-loot-table/</a> · <a href="https://www.blueberries.gg/weapons/euphony-exotic-catalyst/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/euphony-exotic-catalyst/</a></li>
+          <li><strong>Destinypedia (Euphony · 획득처 · 촉매제 획득처와 속성):</strong> <a href="https://www.destinypedia.com/Euphony" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Euphony</a></li>
+          <li><strong>GamingProMax (업적의 기념비 신규 촉매제 목록 · 2026-06 · 조화로운 음조 촉매제 획득처):</strong> <a href="https://gamingpromax.com/destiny-2-new-catalysts-monument-of-triumph/" target="_blank" rel="noopener noreferrer">https://gamingpromax.com/destiny-2-new-catalysts-monument-of-triumph/</a></li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 모달 -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-header">
+      <h3 id="lightbox-caption">이미지 확대 보기</h3>
+      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage"></div>
+  </dialog>
+</body>
+</html>
