@@ -870,6 +870,11 @@ code {
     display: none;
   }
 
+  /* 표가 block이 되면 caption이 글자 폭만큼 세로로 쪼그라들어서 같이 block으로 */
+  .data-table caption {
+    display: block;
+  }
+
   .data-table tbody tr {
     margin: 10px;
     border: 1px solid var(--border);
