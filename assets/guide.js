@@ -228,7 +228,7 @@
   }
 
   /**
-   * 0. 공략 이미지 2버전 스위처 ([data-img-switcher])
+   * 0. 공략 이미지 스위처 (탭 2~3개) ([data-img-switcher])
    * modern-web-guidance: tabs 준수 (selection follows focus + 화살표/Home/End)
    */
   function initImageSwitchers() {

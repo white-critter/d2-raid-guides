@@ -11,7 +11,7 @@
 - **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
 - **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
   - `assets/guide.css`: 다크 테마 (`#0f1219` 배경, `#171c28` 카드, `#f5c542` 골드, `#4fc3f7` 시안, Pretendard 폰트), 듀얼 모니터 절반 화면(`900px~1000px`) 최적화, 좌측 고정 사이드바 + 좁은 화면 상단 드롭다운/가로 탭
-  - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 목차 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 2버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 스크롤 스파이
+  - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 목차 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 스크롤 스파이
 - **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `garden-of-salvation/`, `last-wish/`) 아래에는 다음 2가지만 둡니다.
   - `index.html`: 전체 공략 본문 (생략·축약 금지, `../assets/guide.css`, `../assets/guide.js` 연결 및 `<body data-storage-key="d2_<raid-slug>_checklist_v1">` 지정)
   - `images/`: 로컬 저장된 모든 공략 맵·스크린샷·드랍 테이블 이미지
@@ -85,6 +85,7 @@
 1. **실제 가이드 페이지 탐색 (우선순위):**
    - **1순위 (한국어 맵/콜아웃/기믹 도식·GIF):**
      - **시루s [Siru_s] 유튜브 + team-hexagon 배포 글 (가장 먼저 확인):** 사용자가 "보기 좋은 자료"로 직접 짚은 출처입니다. 네임드별 가이드 영상 설명란에 챕터와 `team-hexagon.tistory.com/<글번호>` 배포 링크가 있고, 배포 글에 구간별 한국어 지도·문양 모음·진행 움짤·역할별 루트가 있습니다. 확인된 글번호와 받는 요령은 [AGENT_NOTES.md](AGENT_NOTES.md) 4절.
+     - **SCA(scaro25) Steam 한국어 가이드:** 사용자가 "안 쓰기 아쉽다"고 직접 짚은 출처입니다. 한국어 지도, 한국어 HUD 스크린샷, 기믹 움짤이 있습니다 (유리 금고 `id=2920746510`, 악몽의 뿌리 `id=2943105037`, 크로타의 최후 `id=3031135948`).
      - **Steam 커뮤니티 가이드:** `site:steamcommunity.com/sharedfiles/filedetails "<레이드 한국어명>"` 검색 → HTML 파싱해 섹션 제목별 `images.steamusercontent.com` 이미지 URL 추출.
      - **나무위키:** `https://namu.wiki/w/<레이드 한국어명>` 직접 HTTP 요청 → `data-src="//i.namu.wiki/i/..."` 속성에서 한국어 맵 구조도·기믹 비교 이미지·GIF 추출 (`Referer: https://namu.wiki/` 헤더로 다운로드).
    - **2순위 (드랍 테이블 & 리프레시 무기/상자):** `Blueberries.gg` (`blueberries.gg`)의 최신 인포그래픽 및 무기 이미지.
@@ -96,7 +97,7 @@
    - **시각 확인이 필요한 핵심 기믹** (바닥 웅덩이, 정화 우물, 텔레포트 링 전/후, 구금/억류, 오라클/문양 보는 시점 등)
    - **드랍 테이블 인포그래픽 & 경이 무기 이미지**
    - **GIF·영상:** 움직임을 봐야 이해되는 기믹은 GIF(5MB 이하) 또는 1-2절의 YouTube 타임스탬프 영상을 붙입니다.
-   - **한국어 자료 우선, 버리지 않기:** 한국어 지도·도식이 있으면 1번으로 쓰고, 더 나은 영문 자료가 있으면 버리지 말고 `data-img-switcher`(최대 2버전)로 함께 보여 줍니다.
+   - **한국어 자료 우선, 버리지 않기:** 한국어 지도·도식이 있으면 1번으로 쓰고, 더 나은 영문 자료가 있으면 버리지 말고 `data-img-switcher`(최대 3버전)로 함께 보여 줍니다.
 3. **다운로드 및 파일 검증:**
    - `User-Agent`와 해당 출처의 `Referer` 헤더를 포함해 `<raid-slug>/images/`에 저장합니다.
    - 응답의 실제 바이너리 매직 바이트(`PNG`, `JPEG`, `WebP`, `GIF`)를 검사해 올바른 확장자를 부여하고, **5KB 미만이거나 HTML 에러 페이지인 파일은 즉시 폐기**합니다.
