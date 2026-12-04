@@ -94,6 +94,17 @@ def main():
                 entry["ktype"] = (ko_def.get("itemTypeAndTierDisplayName") or ko_def.get("itemTypeDisplayName") or "").strip()
             glossary.append(entry)
             count += 1
+            # 칭호는 displayProperties가 아니라 인장 기록의 titleInfo에만 있다.
+            en_title = ((en_def.get("titleInfo") or {}).get("titlesByGender") or {}).get("Male", "").strip()
+            ko_title = ((ko_def.get("titleInfo") or {}).get("titlesByGender") or {}).get("Male", "").strip()
+            if en_title:
+                glossary.append({
+                    "t": "Title",
+                    "en": en_title,
+                    "ko": ko_title,
+                    "end": f"Title from seal: {en_name}",
+                    "kod": f"인장 칭호: {ko_name}",
+                })
         print(table, count)
         sys.stdout.flush()
     out = os.path.join(OUT_DIR, "glossary.json")
