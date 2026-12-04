@@ -158,6 +158,8 @@ code {
 .mobile-nav-top .hub-back-link {
   margin-bottom: 0;
   margin-right: 4px;
+  min-height: 32px;
+  padding: 0 4px;
 }
 
 .brand-tag {
@@ -394,7 +396,8 @@ code {
 
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* 항목이 늘 4개라 auto-fit이면 3+1로 갈라짐 → 2x2 고정 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1227,7 +1230,14 @@ dialog#lightbox[open] {
     gap: 6px;
     overflow-x: auto;
     padding-bottom: 2px;
-    scrollbar-width: thin;
+    padding-right: 28px; /* 끝까지 밀었을 때 마지막 탭이 흐림에 가리지 않게 */
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .mobile-scroll-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .mobile-scroll-tabs a {
@@ -1681,6 +1691,7 @@ body.focus-mode .encounter-section:not(.is-expanded) .section-lead {
 
 @media (max-width: 1099px) {
   .mobile-controls .focus-toggle {
+    min-height: 32px;
     padding: 4px 10px;
     font-size: 13px;
   }
