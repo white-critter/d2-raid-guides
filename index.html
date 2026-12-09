@@ -56,8 +56,8 @@
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         font-family: var(--font-ui);
-        font-size: 16px;
-        line-height: 1.6;
+        font-size: 17.5px;
+        line-height: 1.64;
         -webkit-font-smoothing: antialiased;
         padding: 28px clamp(24px, 3vw, 44px) 76px;
         word-break: keep-all;
@@ -78,8 +78,9 @@
     @layer components {
       .hero {
         background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
         border-radius: var(--radius);
-        padding: 22px 26px;
+        padding: 24px 28px;
         display: flex;
         flex-direction: column;
         gap: 14px;
@@ -88,24 +89,24 @@
       .tag {
         display: inline-block;
         font-family: var(--font-mono);
-        font-size: 11.5px;
+        font-size: 13px;
         font-weight: 600;
         color: var(--accent-nav);
         background: var(--accent-nav-soft);
-        padding: 2px 9px;
+        padding: 3px 10px;
         border-radius: var(--radius-sm);
       }
 
       h1 {
-        margin: 8px 0 4px;
-        font-size: clamp(24px, 2.2vw, 30px);
+        margin: 8px 0 6px;
+        font-size: clamp(28px, 2.4vw, 34px);
         font-weight: 800;
         letter-spacing: -0.02em;
       }
 
       .lead {
         color: var(--ink-secondary);
-        font-size: 15.2px;
+        font-size: 17px;
       }
 
       .tips {
@@ -117,17 +118,18 @@
 
       .tips li {
         background: var(--bg-canvas);
+        border: 1px solid var(--border-subtle);
         border-radius: var(--radius-sm);
-        padding: 10px 12px;
-        font-size: 13.5px;
+        padding: 12px 14px;
+        font-size: 14.8px;
         color: var(--ink-muted);
       }
 
       .tips strong {
         display: block;
         color: var(--accent-nav);
-        font-size: 14px;
-        margin-block-end: 2px;
+        font-size: 15.5px;
+        margin-block-end: 3px;
       }
 
       .section-head {
@@ -139,7 +141,7 @@
       }
 
       .section-title {
-        font-size: 15px;
+        font-size: 17px;
         font-weight: 700;
         color: var(--ink-muted);
       }
@@ -152,7 +154,7 @@
 
       .raid-card {
         display: grid;
-        grid-template-columns: 42% minmax(0, 1fr);
+        grid-template-columns: 40% minmax(0, 1fr);
         background: var(--bg-surface);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius);
@@ -187,40 +189,40 @@
       }
 
       .raid-body {
-        padding: 16px 18px;
+        padding: 18px 20px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
       }
 
       .raid-body h2 {
-        font-size: 18.5px;
+        font-size: 21px;
         font-weight: 800;
         color: var(--ink-primary);
         line-height: 1.3;
       }
 
       .raid-body p {
-        font-size: 14px;
+        font-size: 15.8px;
         color: var(--ink-secondary);
-        line-height: 1.5;
+        line-height: 1.54;
         flex: 1 1 auto;
       }
 
       .chip-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 5px;
+        gap: 6px;
         list-style: none;
       }
 
       .chip-row li {
-        font-size: 12px;
+        font-size: 13.5px;
         font-weight: 600;
         color: var(--ink-secondary);
         background: var(--bg-canvas);
         border-radius: 4px;
-        padding: 2px 8px;
+        padding: 3px 9px;
       }
 
       .chip-row li.exotic {
@@ -229,7 +231,7 @@
       }
 
       .cta {
-        font-size: 13.5px;
+        font-size: 15px;
         font-weight: 700;
         color: var(--accent-nav);
       }
@@ -291,7 +293,7 @@
 
       .diff-num {
         font-family: var(--font-condensed);
-        font-size: 15px;
+        font-size: 16.5px;
         font-weight: 700;
         color: var(--c);
         font-variant-numeric: tabular-nums;
@@ -299,14 +301,14 @@
 
       .diff-num small {
         margin-inline-start: 1px;
-        font-size: 11px;
+        font-size: 12px;
         color: var(--ink-muted);
       }
 
       .diff-word {
         padding-inline-start: 7px;
         border-inline-start: 1px solid var(--border-subtle);
-        font-size: 11.5px;
+        font-size: 12.5px;
         font-weight: 700;
         color: var(--ink-primary);
       }
@@ -316,7 +318,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 8px;
-        font-size: 12.5px;
+        font-size: 14px;
         color: var(--ink-muted);
       }
 
@@ -335,7 +337,7 @@
 
       footer {
         text-align: center;
-        font-size: 13px;
+        font-size: 14.5px;
         color: var(--ink-muted);
         padding-block-start: 8px;
       }
@@ -388,10 +390,10 @@
         <p class="lead">레이드 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
       </div>
       <ul class="tips">
-        <li><strong>핵심만 보기</strong>공략 페이지 상단 버튼을 켜면 네임드별 핵심 카드·지도·전멸기만 남습니다.</li>
-        <li><strong>한눈에 보는 전체 공략</strong>각 페이지 맨 위 요약에서 네임드를 누르면 바로 이동합니다.</li>
-        <li><strong>지도·영상</strong>이미지는 눌러서 확대(한 번 더 누르면 원본 크기), 영상은 해당 구간부터 재생됩니다.</li>
-        <li><strong>진행도 체크</strong>상자·챌린지 체크는 이 브라우저에 저장됩니다.</li>
+        <li><strong>핵심만 보기</strong>상단 버튼을 켜면 핵심 카드·지도·전멸기만 남습니다.</li>
+        <li><strong>한눈에 보는 전체 공략</strong>페이지 상단 요약에서 줄을 누르면 해당 네임드로 바로 이동합니다.</li>
+        <li><strong>지도·영상</strong>이미지를 누르면 확대(한 번 더 누르면 원본 크기), 영상은 해당 구간부터 재생됩니다.</li>
+        <li><strong>진행도 체크</strong>상자·도전 체크 기록은 이 브라우저에 자동 저장됩니다.</li>
       </ul>
     </header>
 

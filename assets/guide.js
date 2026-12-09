@@ -132,7 +132,7 @@
         const btn = sec.querySelector(":scope > .section-expand-btn");
         if (!btn) return;
         const expanded = sec.classList.contains("is-expanded");
-        btn.textContent = expanded ? "상세 공략 접기" : "이 네임드 상세 공략 펼치기 (역할별 설명)";
+        btn.textContent = expanded ? "상세 공략 접기" : "상세 공략 펼치기 (역할별 설명)";
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");
       });
     }
