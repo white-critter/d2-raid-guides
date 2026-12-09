@@ -10,12 +10,12 @@
 
 - **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
 - **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
-  - `assets/guide.css`: 다크 테마 (`#0f1219` 배경, `#171c28` 카드, `#f5c542` 골드, `#4fc3f7` 시안, Pretendard 폰트), 듀얼 모니터 절반 화면(`900px~1000px`) 최적화, 좌측 고정 사이드바 + 좁은 화면 상단 드롭다운/가로 탭
-  - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 목차 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 스크롤 스파이
+  - `assets/guide.css`: 오비탈 클린 시트 다크 테마 (`#0A0C10` 카본 블랙 배경, `#12161E` 서피스, `#6ED3C0` 민트 틸, `#F0A854` 시그널 앰버, `#F25C66` 전멸 레드, `Wanted Sans Variable` + `Barlow Condensed` + `IBM Plex Mono`), **FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한(모바일 대응 제외)**, 전 해상도 상단 1줄 고정 내비게이션 바(`.topbar-nav`)
+  - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 `.topbar-tabs` 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드 감지
 - **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `garden-of-salvation/`, `last-wish/`) 아래에는 다음 2가지만 둡니다.
   - `index.html`: 전체 공략 본문 (생략·축약 금지, `../assets/guide.css`, `../assets/guide.js` 연결 및 `<body data-storage-key="d2_<raid-slug>_checklist_v1">` 지정)
   - `images/`: 로컬 저장된 모든 공략 맵·스크린샷·드랍 테이블 이미지
-- **기준 템플릿:** HTML 구조, CSS 클래스(`.key-card`, `.video-figure`, `.diagram-figure`, `.diagram-grid`, `.chest-card-media`, `.tabs-container`, `.danger-box` 등)는 [vog/](vog/) 및 [garden-of-salvation/](garden-of-salvation/)을 표준 레퍼런스로 삼아 일관성을 유지합니다.
+- **기준 템플릿:** HTML 구조, CSS 클래스(`.topbar-nav`, `.key-card`, `.video-figure`, `.diagram-figure`, `.diagram-grid`, `.chest-card-media`, `.tabs-container`, `.danger-box` 등)는 [vog/](vog/) 및 [vow-of-the-disciple/](vow-of-the-disciple/)을 표준 레퍼런스로 삼아 일관성을 유지합니다.
 - **도구 ([tools/](tools/)):**
   - `python tools/build_glossary.py` → 번지 공식 매니페스트(영문·한국어, API 키 불필요)를 받아 `tools/manifest/glossary.json` 생성 (`.gitignore` 대상, 게임 업데이트 후 폴더를 지우고 재실행)
   - `python tools/ko_lookup.py "Queenbreaker"` → 영문↔한국어 정식 명칭 조회 (`-x` 완전 일치, `-d` 설명문 검색, `-n60` 결과 수)
@@ -76,7 +76,7 @@
 3. **임시 `<svg>` 도식 도피 금지:** Steam 가이드나 웹 공략에 실제 맵 구조도·심볼표·자리 배치도가 존재할 때는 절대 인라인 `<svg>`로 대체하지 않습니다. (`<svg>`는 웹상에서 도저히 이미지를 찾을 수 없는 예외적인 소형 보조 도식에만 최후 수단으로 사용)
 4. **D2 최신 패치 기준 엄수:** 복각 레이드라도 데스티니 1(D1) 시절 기믹·상자 위치·챌린지를 절대 섞지 말고, 데스티니 가디언즈(D2) 최신 패치(무기 리프레시, 심안 제작, 호손 주간 퀘스트, 2026년 6월 업적의 기념비(Monument of Triumph) 업데이트의 레이드 경이 촉매제·만신전 등) 기준으로만 작성합니다. "촉매제 없음"처럼 없다고 단정하는 내용은 반드시 최신 자료로 재확인합니다.
 5. **끝까지 완성 (생략 금지):** 후반부 네임드, 부가 기믹, HTML/CSS/JS 코드를 `...`, `// 나머지 동일` 등으로 축약하지 않습니다.
-6. **용어는 한국판 '데스티니 가디언즈' 정식 표기:** 무기·방어구·경이·촉매제·특성·기원 속성·네임드·활동·챌린지·업적·퀘스트 등 모든 고유 명칭은 `python tools/ko_lookup.py`로 번지 공식 한국어 표기를 확인해 씁니다 (예: The Queenbreaker → `여왕의 배반자`, Deepsight → `심안`, Conditional Finality → `조건부 최종성`, Pantheon → `만신전`). 첫 등장에는 `정식 한국어 (English)`로 병기합니다. 매니페스트에 없는 적 이름·버프/디버프·지형은 나무위키 등 한국어 자료로 확인하고, 그래도 못 찾으면 `번역(원문 영문)` 형태로 쓴 뒤 **미확인 목록을 모아 사용자에게 질문**합니다 (사용자가 직접 돕겠다고 했습니다). 임의 번역을 정식 명칭처럼 쓰지 않습니다. 공팟 은어(토사물, 야구장, 빨테 등)는 "공팟 콜아웃"으로 구분해 유지합니다.
+6. **용어는 한국판 '데스티니 가디언즈' 정식 표기(한글만 표기):** 무기·방어구·경이·촉매제·특성·기원 속성·네임드·활동·챌린지·업적·퀘스트 등 모든 고유 명칭은 `python tools/ko_lookup.py`로 번지 공식 한국어 표기를 확인해 씁니다 (예: The Queenbreaker → `여왕의 배반자`, Deepsight → `심안`, Conditional Finality → `조건부 최종성`, Pantheon → `만신전`). **본문·제목·표에는 영문 원문을 괄호 병기하지 않고 한국어 표기만 남깁니다** (`구원의 경계 (Salvation's Edge)` → `구원의 경계`). 예외는 출처·제작자 표기, 공팟 전술 약호(`L1/R1`), 첨부된 영문 지도 판독 보조, 그리고 매니페스트·한국어 자료에서 못 찾아 사용자에게 확인이 필요한 미확인 용어(`번역(원문 영문)`)뿐입니다. 임의 번역을 정식 명칭처럼 쓰지 않습니다. 공팟 은어(토사물, 야구장, 빨테 등)는 "공팟 콜아웃"으로 구분해 유지합니다.
 
 ---
 

@@ -4,1298 +4,1242 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>악몽의 뿌리 (Root of Nightmares) 실시간 공팟 공략 가이드 — Destiny 2</title>
+  <title>악몽의 뿌리 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="빛/어둠 노드 연결과 네임드별 핵심 기믹·전멸 조건, 한국어 지도·GIF·영상, 조건부 최종성 촉매제." />
-  <meta name="theme-color" content="#0f1219" />
+  <meta name="theme-color" content="#0a0c10" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
   <meta property="og:title" content="악몽의 뿌리 공략 — 데스티니 가디언즈 레이드" />
   <meta property="og:description" content="빛/어둠 노드 연결과 네임드별 핵심 기믹·전멸 조건, 한국어 지도·GIF·영상, 조건부 최종성 촉매제." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/root-of-nightmares/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/root-of-nightmares/images/hero_ron.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1219'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23f5c542' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234fc3f7'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/guide.css" />
-  <script src="../assets/guide.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261209b" />
+  <script src="../assets/guide.js?v=20261209b" defer></script>
 </head>
 <body data-storage-key="d2_root_of_nightmares_checklist_v1">
-  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
-
-  <!-- 좁은 화면(듀얼 모니터 절반 900~1000px 및 모바일) 상단 고정 네비게이션 -->
-  <header class="mobile-nav" aria-label="빠른 네임드 이동">
-    <div class="mobile-nav-top">
-      <div class="brand-badge">
-        <a href="../" class="hub-back-link">← 목록</a>
-        <span class="brand-tag">D2 RAID GUIDE</span>
-        <strong>악몽의 뿌리 (RoN)</strong>
-      </div>
-      <div class="mobile-controls">
-        <span class="mini-progress-pill" id="mobile-progress-text">진행도 0/18</span>
-        <label for="section-jump" class="sr-only">섹션 빠른 선택</label>
-        <select id="section-jump" class="section-select">
-          <option value="#sec-prep">1. 사전 준비 &amp; 메타</option>
-          <option value="#sec-terms">2. 공용 기믹 &amp; 용어 표</option>
-          <option value="#sec-1">3. 1넴: 대재앙 (노드/박해자)</option>
-          <option value="#sec-2">4. 2넴: 분열 (점프대/향기)</option>
-          <option value="#sec-chasm">5. 이동: 균열 통과 점프맵</option>
-          <option value="#sec-3">6. 3넴: 대우주 (행성 정렬)</option>
-          <option value="#sec-4">7. 4넴: 네자렉 (막넴)</option>
-          <option value="#sec-chests">8. 숨겨진 상자 &amp; 빨테 3방</option>
-          <option value="#sec-challenges">9. 도전 (4종)</option>
-          <option value="#sec-loot">10. 조건부 최종성 &amp; 드랍표</option>
-          <option value="#sec-checklist">11. 진행도 체크리스트</option>
-          <option value="#sec-sources">12. 참고 출처</option>
-        </select>
-      </div>
-    </div>
-    <nav class="mobile-scroll-tabs" aria-label="가로 목차">
-      <a href="#sec-prep">메타/세팅</a>
-      <a href="#sec-terms">공용 기믹</a>
-      <a href="#sec-1">1넴 대재앙</a>
-      <a href="#sec-2">2넴 분열</a>
-      <a href="#sec-chasm">균열 통과</a>
-      <a href="#sec-3">3넴 대우주</a>
-      <a href="#sec-4">4넴 네자렉</a>
-      <a href="#sec-chests">상자/빨테</a>
-      <a href="#sec-challenges">도전</a>
-      <a href="#sec-loot">경이/드랍</a>
-      <a href="#sec-checklist">체크리스트</a>
-    </nav>
-  </header>
-
-  <div class="app-shell">
-    <!-- 좌측 고정 사이드바 (1100px 이상) -->
-    <aside class="sidebar" aria-label="악몽의 뿌리 목차">
-      <div class="sidebar-header">
-        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
-        <span class="brand-tag">DESTINY 2 · 9.7.0 기준</span>
-        <h1 class="sidebar-title">악몽의 뿌리</h1>
-        <p class="sidebar-subtitle">Root of Nightmares · 한국 공팟 실시간 시트</p>
-      </div>
-
-      <nav class="sidebar-nav">
-        <p class="nav-group-label">기본 세팅 &amp; 기믹</p>
-        <a href="#sec-prep" class="nav-link">1. 사전 준비 &amp; 메타</a>
-        <a href="#sec-terms" class="nav-link">2. 공용 기믹 &amp; 용어 표</a>
-
-        <p class="nav-group-label">네임드 &amp; 이동 구간</p>
-        <a href="#sec-1" class="nav-link">1넴 · 대재앙 (Cataclysm)</a>
-        <a href="#sec-2" class="nav-link">2넴 · 분열 (Scission)</a>
-        <a href="#sec-chasm" class="nav-link">이동 · 균열 통과 점프맵</a>
-        <a href="#sec-3" class="nav-link">3넴 · 대우주 (행성 정렬)</a>
-        <a href="#sec-4" class="nav-link">4넴 · 네자렉 (막넴)</a>
-
-        <p class="nav-group-label">보상 &amp; 심화 기믹</p>
-        <a href="#sec-chests" class="nav-link">숨겨진 상자 &amp; 빨간 테두리 3방</a>
-        <a href="#sec-challenges" class="nav-link">도전 (챌린지) 4종</a>
-        <a href="#sec-loot" class="nav-link">조건부 최종성 &amp; 드랍 테이블</a>
-        <a href="#sec-checklist" class="nav-link">진행도 체크리스트</a>
-        <a href="#sec-sources" class="nav-link">참고 가이드 &amp; 출처</a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="progress-header">
-          <span>레이드 진행도</span>
-          <strong id="sidebar-progress-text">0 / 18</strong>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="sidebar-progress-bar-wrap">
-          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
-        </div>
-        <a href="#sec-checklist" class="btn-outline btn-sm">체크리스트로 이동</a>
-      </div>
-    </aside>
-
-    <!-- 우측 메인 공략 본문 -->
-    <main id="main-content" class="main-content">
-      <!-- 히어로 배너 -->
-      <section class="hero-card">
-        <div class="hero-media">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 (Root of Nightmares) 테라포밍된 목격자 피라미드 기함">
-            <img src="./images/hero_ron.jpg" alt="데스티니 가디언즈 악몽의 뿌리 레이드 전경 키 아트" class="zoomable-img" width="1920" height="1080" />
-          </button>
-          <span class="zoom-hint">클릭하여 확대</span>
-        </div>
-        <div class="hero-body">
-          <div class="badge-row">
-            <span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준 (장비 단계 · 방어구 세트 · 촉매제 반영)</span>
-            <span class="badge badge-cyan">등장 용사: 보호막 (1·2넴 · 마스터 전 구간) / 저지 불가 (2넴 마스터)</span>
-          </div>
-          <h2>악몽의 뿌리 (Root of Nightmares) 듀얼 모니터 실시간 공략</h2>
-          <p class="hero-desc">
-            여행자의 빛으로 테라포밍된 목격자의 기함 <em>정수(Essence)</em> 내부에서 <strong>빛의 들판·어둠의 유동 노드 연결</strong>과 <strong>행성 정렬</strong> 기믹을 돌파해 부활한 고통의 신 네자렉을 처치하는 6인 기갑단 레이드입니다.
-            공팟 숙련 기준 1~2인 러닝 속도가 매우 빠르며, 매주 1회 <strong>단일 런 3방 퍼즐</strong>로 확정 <strong>심안 공명(Deepsight Resonance · 공팟 콜아웃 "빨간 테두리/빨테")</strong> 무기를 챙길 수 있습니다.
-          </p>
-          <div class="hero-stats">
-            <div class="stat-pill">
-              <span class="stat-label">전투 구간</span>
-              <strong>총 4개 네임드 (1~4넴)</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">숨겨진 상자</span>
-              <strong>상자 2개 + 빨간 테두리 퍼즐</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">확정 빨간 테두리</span>
-              <strong>3방 퍼즐 + 막넴 상자(20전리품)</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">레이드 경이</span>
-              <strong>조건부 최종성 + 촉매제 (2026-06 추가)</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 1. 사전 준비 & 메타 로드아웃 -->
-      <section id="sec-prep" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">01</span>
-          <div>
-            <h2>사전 준비 &amp; 구간별 메타 로드아웃</h2>
-            <p class="section-lead"><strong>러너조 기동력</strong>(열정의 칼날·갈고리·이카루스 질주)과 <strong>1·2넴 대보호막 · 3·4넴 보스 화력</strong>을 분리해 세팅하면 쾌적합니다.</p>
-          </div>
-        </div>
-
-        <div class="meta-grid">
-          <article class="sub-card">
-            <h3>보스 딜 &amp; 러너/잡몹 추천 장비</h3>
-            <ul class="bullet-list">
-              <li><strong>러너조 (1·2·4넴 핵심):</strong> <strong>열정의 칼날(Eager Edge) 검 + 갈고리(Grapple · 초월 수류탄)</strong> 또는 워록 이카루스 질주(Icarus Dash)로 노드 연결 동선을 극단적으로 단축할 수 있습니다. (단, 2넴 도전 <em>십자 포화</em> 시 이동기 스킵 금지)</li>
-              <li><strong>1·2넴 (대보호막 &amp; 박해자):</strong> 일반 난이도 1·2넴에 <strong>보호막 거상</strong>(보호막 용사 · 대보호막/보호막 관통 수단 필요)이 꾸준히 나옵니다. 1넴 <strong>박해자</strong>는 어깨→가슴 정밀 타격만 박히므로 <strong>선형 융합 소총·저격총·기관총</strong>이 좋으며, 시공 빙결·초월 구속으로 무력화할 수도 있습니다.</li>
-              <li><strong>3넴 (조아르크) &amp; 4넴 (네자렉) 보스 딜:</strong> 조아르크와 네자렉 모두 체력이 낮은 편이라 <strong>걀라르호른(Gjallarhorn) + 전설 로켓 발사기, 중화기 유탄 발사기, 여왕의 배반자(The Queenbreaker)·소우주(Microcosm), 천둥의 왕(Thunderlord)/검·천둥충돌(Thundercrash)</strong> 등 어떤 최신 메타 딜 조합으로도 1~2페이즈 컷이 무난합니다.</li>
-              <li><strong>4넴 네자렉 필수 유틸:</strong> 네자렉은 딜타임 중 <strong>억압(궁극기 해제)</strong> 근접/점프 찍기를 계속 날리므로 <strong>빛의 샘(Well of Radiance)</strong> 워록 1~2명이 매우 안정적입니다.</li>
-            </ul>
-          </article>
-
-          <article class="sub-card">
-            <h3>마스터 난이도 &amp; 생존 세팅</h3>
-            <ul class="bullet-list">
-              <li><strong>일반 vs 마스터 용사 구분:</strong> 일반에서는 <strong>1·2넴만 보호막 거상</strong>이 나옵니다. <strong>마스터</strong>에서는 1넴 보호막 거상이 더 많이 나오고, 2넴(분열)은 층마다 후반에 <strong>저지 불가 소각병</strong>이 추가되며, 3넴은 <em>지상파 부관</em>이, 4넴은 <em>위명의 거상</em>이 <strong>보호막 거상</strong>으로 바뀝니다. (Shacknews 마스터 변경점 기준)</li>
-              <li><strong>3넴 태양 저항 &amp; 4넴 공허 저항:</strong> 조아르크의 태양(화염) 폭격과 네자렉의 공허·사이오닉 폭발이 매우 아픕니다. 가슴 방어구 피해 저항을 태양/공허에 맞춰 주세요.</li>
-              <li><strong>3·4넴 특수 적:</strong> 3넴 1·2차 행성 정렬의 <em>지상파 부관(Terrestrial Lieutenant) 거상</em>은 반드시 결정타를 낸 사람이 <em>행성 통찰</em> 버프를 얻으므로 단발 폭딜 무기(산탄총·융합소총)가 좋습니다.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- 2. 공용 기믹 & 용어 표 -->
-      <section id="sec-terms" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <div>
-            <h2>핵심 공용 기믹 &amp; 용어 · 피난처 규칙</h2>
-            <p class="section-lead">1·2·4넴 공통인 노드 연결과 피난처(Refuge) 교차 생성 규칙이 공략의 80%입니다.</p>
-          </div>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="모체 노드(버프 노드)와 씨앗 노드: 원형 오라 안으로 들어가 사격하면 팀원 모두 버프 획득">
-                <img src="./images/kr_gimmick_node.webp" alt="악몽의 뿌리 씨앗 노드 및 버프 오라 모습" class="zoomable-img" loading="lazy" width="1000" height="318" />
-              </button>
-              <figcaption>노드 · 오라 안에서 사격 시 20초 버프 획득 및 다음 노드 실선 표시 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빛의 들판(하양 · 왼쪽)과 어둠의 유동(주황 · 오른쪽) 버프 노드">
-                <img src="./images/kr_gimmick_buffs.webp" alt="빛의 들판 노드와 어둠의 유동 노드 비교" class="zoomable-img" loading="lazy" width="1000" height="266" />
-              </button>
-              <figcaption>빛의 들판(하양) vs 어둠의 유동(주황/검정) · 교차 사격 시 피난처 생성 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 행성 정렬: 빛(흰색) 행성과 어둠(주황) 행성 구분 모습">
-                <img src="./images/kr_gimmick_planet.webp" alt="3넴 대우주 빛 행성과 어둠 행성 외형 비교" class="zoomable-img" loading="lazy" width="1000" height="321" />
-              </button>
-              <figcaption>행성 통찰 · 빛(파랑/흰색) vs 어둠(주황) 행성 시각 구분 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ron-terms-caption">
-          <table class="data-table">
-            <caption id="ron-terms-caption">공용 버프 · 전멸기 · 노드 규칙 정리</caption>
-            <thead>
-              <tr>
-                <th>기믹 / 버프</th>
-                <th>획득 / 발동 조건</th>
-                <th>효과 및 핵심 주의점</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>빛의 들판 (Field of Light) / 어둠의 유동 (Flux of Darkness)</th>
-                <td data-label="획득">빛(하얀) 또는 어둠(주황) 모체 노드(버프를 주는 오라 노드 · 공팟 콜아웃) 오라 안에서 사격</td>
-                <td data-label="효과"><strong>20초</strong> 지속. 다음 미완성 노드로 가는 실선이 보입니다. 그 노드를 쏴 연결하거나(2넴) 무적 향기 몹을 타격할 수 있습니다. 같은 모체 노드에서 버프를 3회 획득(사격)하면 오라가 다음 연결 노드로 전진합니다.</td>
-              </tr>
-              <tr>
-                <th>노드 분열 (사고 원인)</th>
-                <td data-label="발생">버프를 가진 팀원이 있는 상태에서 모체 노드를 재사격</td>
-                <td data-label="결과"><em>"광휘의 노드가 분열되었습니다"</em>(어둠 쪽은 <em>"어둠의 노드가 분열되었습니다"</em>) 문구가 뜨고 버프 구체가 몇 초간 사라져 연결이 끊깁니다. 모체 노드는 <strong>러너가 다음 노드를 연결해 버프를 쓴 직후</strong>에만 다시 쏩니다.</td>
-              </tr>
-              <tr>
-                <th>빛의 피난처 / 어둠의 피난처 (Light's / Darkness's Refuge)</th>
-                <td data-label="생성">빛 버프로 이미 연결된 어둠 노드(모체 오라 제외) 사격 → 어둠의 피난처<br />어둠 버프로 이미 연결된 빛 노드(모체 오라 제외) 사격 → 빛의 피난처</td>
-                <td data-label="효과">피난처에 들어가면 약 15초 보호 버프가 붙고, 다시 밟으면 갱신됩니다. 4넴은 <strong>네자렉 어깨 파괴 파동 색</strong>(노랑=어둠, 푸른 흰색=빛)과 같은 피난처를 밟아야 삽니다. 4넴 피난처는 이미 연결된 반대 속성 노드 중 모체 오라가 없는 노드(보통 반대편 1번 노드)를 쏴야 생깁니다. 오라가 떠 있는 모체 노드를 쏘면 그 구역 버프만 받습니다.</td>
-              </tr>
-              <tr>
-                <th>행성 통찰 / 행성 친화 / 행성 변화</th>
-                <td data-label="발생">3넴 지상파 부관(거상) 처치</td>
-                <td data-label="효과">거상 막타를 친 수호자가 행성 통찰(Planetary Insight)로 자기 구역 행성의 빛/어둠을 식별합니다. 행성 아래에서 상호작용(행성 조율)하면 행성 친화(Planetary Affinity · 행성 소지 상태 · 사망해도 유지)가 붙습니다. 행성 변화(Planetary Shift) 타이머가 끝나기 전에 목적지에서 상호작용(행성 정렬)해 넣습니다.</td>
-              </tr>
-              <tr>
-                <th>전멸 타이머</th>
-                <td data-label="발생">1넴 광범위한 공포(Sweeping Terror) · 2넴 축출 임박(Imminent Expulsion)</td>
-                <td data-label="효과">1넴은 약 30초에서 시작하고 박해자를 잡을 때마다 약 30초 연장됩니다. 2넴은 층마다 약 2분이며 연장 수단이 없습니다. 0초가 되면 전멸합니다.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 3. 1넴: 대재앙 -->
-      <section id="sec-1" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">1넴</span>
-          <div>
-            <h2>대재앙 — 맹공격에서 살아남기 (Cataclysm)</h2>
-            <p class="section-lead">러너가 빛 노드를 잇는 동안 잡몹조가 사이온 2기 → 박해자(네자렉의 공동 · Tormentor)를 잡아 전멸 타이머를 늘리는 전투입니다. (등장 용사: 보호막 거상)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">빛 노드를 차례로 이어 4구역을 돌파한다 — <mark>광범위한 공포 0초면 전멸</mark></p>
-          <p class="key-roles">러너 1~2명 (노드 연결) · 잡몹·박해자조 4~5명</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">모체 노드 사격</span>
-              <span class="key-step-desc">오라 안에서 쏴 빛의 들판 20초 획득</span>
-            </li>
-            <li>
-              <span class="key-step-title">다음 노드 연결</span>
-              <span class="key-step-desc">빛줄기 끝 작은 구체 사격 → 모체로 돌아와 리필</span>
-            </li>
-            <li>
-              <span class="key-step-title">사이온 2기 컷</span>
-              <span class="key-step-desc">보호막 돔 안으로 들어가 처치 → 박해자 소환</span>
-            </li>
-            <li>
-              <span class="key-step-title">박해자 컷</span>
-              <span class="key-step-desc">어깨 2곳 → 가슴, 타이머 약 30초 연장</span>
-            </li>
-            <li>
-              <span class="key-step-title">4구역 반복</span>
-              <span class="key-step-desc">구역별 노드 4 → 5 → 6 → 7개</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>광범위한 공포 타이머(약 30초)가 0초 도달</dd></div>
-            <div class="key-fact"><dt>용사</dt><dd>보호막 거상</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>러너 이동 중 모체 노드 재사격 금지 (노드 분열)</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"완!" · "모체 쏜다" · "박해자 왼쪽"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="img-switcher" data-img-switcher>
-            <div class="img-switcher-bar">
-              <span class="img-switcher-label">지도 버전</span>
-              <div class="img-switcher-tabs" role="tablist" aria-label="1넴 대재앙 지도 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-1-v1" aria-selected="true" tabindex="0">한국어 지도</button>
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-1-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
-              </div>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-1-v1">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 한국어 전체 지도 (좌하단 1페이즈 → 우상단 4페이즈 · 시작/빛/끝 노드·사이온·박해자 범례)">
-                <img src="./images/kr_map_1nem.jpg" alt="1넴 대재앙 한국어 전체 지도 및 시작·빛·끝 노드·사이온·박해자 범례" class="zoomable-img" width="1272" height="1168" />
-              </button>
-              <figcaption>1넴 대재앙 한국어 전체 지도 · 좌하단 입구(1페이즈) → 우상단(4페이즈) 진행 · 파랑=시작 노드 / 흰원=빛 노드 / 노랑=끝 노드 / 주황=사이온 / 빨강=박해자 (클릭 시 확대)</figcaption>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-1-v2" hidden>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 영문 상세 지도 (Phase I~IV 노드 위치, 사이온 스폰 원, 박해자 스폰 다이아 · u/pryanie)">
-                <img src="./images/map_1nem_cataclysm.jpg" alt="1넴 대재앙 영문 상세 지도 (Phase 1~4, 사이온·박해자 위치 · u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
-              </button>
-              <figcaption>1넴 대재앙 영문 상세 지도 (u/pryanie) · 좌측 입구(SPAWN) → Phase I~IV 진행 · 청록=빛 노드 / 빨간 원=사이온 / 빨간 마름모=박해자 (클릭 시 확대)</figcaption>
-            </div>
-          </div>
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 노드 연결 GIF: 빛의 들판 버프 획득 후 빛줄기가 가리키는 다음 빈 구체 사격">
-                <img src="./images/kr_1nem_node.gif" alt="1넴 노드 연결 가이드 빛줄기 및 구체 사격 GIF" class="zoomable-img" loading="lazy" width="533" height="300" />
-              </button>
-              <figcaption>노드 연결 · 빛줄기가 가리키는 위치의 작은 구체 사격 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 사이온: 보호막 돔 안으로 직접 들어가야 처치 가능">
-                <img src="./images/kr_1nem_psion.jpg" alt="1넴 면역 구체를 두른 사이온 모습" class="zoomable-img" loading="lazy" width="636" height="239" />
-              </button>
-              <figcaption>사이온 · 돔 안으로 들어가 컷 (2기를 잡아야 박해자 소환) (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 박해자(네자렉의 공동 · Tormentor): 처치 시 광범위한 공포 타이머 약 30초 연장 (어깨→가슴 약점)">
-                <img src="./images/kr_1nem_tormentor.jpg" alt="1넴 박해자 등장 모습" class="zoomable-img" loading="lazy" width="636" height="302" />
-              </button>
-              <figcaption>박해자 · 어깨 두 개 파괴 후 가슴 약점 집중 사격 (약 +30초) (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 다음 노드 표시: 연결된 노드에서 뻗은 빛줄기 끝 발판 위에만 작은 구체가 생성됨">
-                <img src="./images/kr_1nem_next_node.jpg" alt="1넴 연결된 노드에서 다음 노드 방향으로 뻗은 빛줄기" class="zoomable-img" loading="lazy" width="636" height="323" />
-              </button>
-              <figcaption>다음 노드 찾기 · 빛줄기가 가리키는 발판에만 작은 구체 생성 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 한국어 지도 (시루s판) — 왼쪽 아래 = 레이드 시작 지점 · 번호 1~4 = 구역 · 초록 원 = 노드 / 별 초록 = 시작·전환점 노드 / 빨강 = 사이온 / 노란 삼각 = 박해자(네자렉의 공동) (제작: 시루s · team-hexagon 배포)">
-            <img src="./images/siru_map_1nem.webp" alt="1넴 대재앙 한국어 지도 시루s판 (구역 1~4, 노드, 시작·전환점 노드, 사이온, 박해자 위치)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-          </button>
-          <figcaption>1넴 지도 (시루s판) · 왼쪽 = 시작, 오른쪽 = 4구역 · 숫자 = 구역 번호 · 노란 삼각 = 그 구역 박해자 위치 (위 지도와 방향이 다릅니다) (클릭 시 확대)</figcaption>
-        </figure>
-
-        <div class="video-grid">
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="zvhyq1ISBO4" data-yt-start="179" data-caption="1넴 대재앙 맵과 기믹 해설 영상 (시루s)">
-              <img src="./images/yt_zvhyq1ISBO4.jpg" alt="1넴 대재앙 맵과 기믹 해설 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">2:59부터</span>
-            </button>
-            <figcaption>1넴 맵과 기믹을 지도 위에서 해설 (2023년 영상 · 0:14 레이드 전체 기믹 · 6:07 팀 배치) · <a href="https://www.youtube.com/watch?v=zvhyq1ISBO4&amp;t=179s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s)</figcaption>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="oiMBMhKh1VM" data-yt-start="82" data-caption="1넴 대재앙 공략 영상 (연이브)">
-              <img src="./images/yt_oiMBMhKh1VM.jpg" alt="악몽의 뿌리 1넴 대재앙 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">1:22부터</span>
-            </button>
-            <figcaption>1넴 대재앙 한국어 공략 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=oiMBMhKh1VM&amp;t=82s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
-          </figure>
-        </div>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="1넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-1-runner" aria-selected="true" tabindex="0">러너조 (1~2명)</button>
-            <button type="button" role="tab" id="tab-1-ads" aria-selected="false" tabindex="-1">잡몹 · 박해자조 (4~5명)</button>
-            <button type="button" role="tab" id="tab-1-master" aria-selected="false" tabindex="-1">마스터 &amp; 노드 분열 방지</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-1-runner" tabindex="0">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>시작:</strong> 레이드 배너 앞 모체 노드를 오라 안에서 쏘면 전투가 시작되고 광범위한 공포 타이머가 돕니다.</li>
-                <li><strong>구역별 노드 수:</strong> 구역(페이즈)마다 <code>4 → 5 → 6 → 7개</code>로 늘어납니다.</li>
-                <li><strong>모체 노드 이동:</strong> 같은 모체 노드에서 버프를 3회 사격(획득)하면 오라가 다음 연결 노드로 전진합니다. 시작점까지 돌아가지 말고 지금 오라가 빛나는 가장 앞 모체 노드에서 받습니다.</li>
-                <li><strong>2인 교대 러닝:</strong> 러너는 1명으로도 충분합니다. 2명이면 모체 오라 안에서 같이 버프를 받고 각자 하나씩 쏴 2개를 한꺼번에 채운 뒤 모체로 돌아와 더 빠릅니다.</li>
-                <li>한 명이 노드를 못 찍었는데 모체 노드를 먼저 쏘면 분열합니다. "완!" 콜을 확인하고 쏩니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-1-ads" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>노드 사격 금지:</strong> 잡몹조는 실수로라도 빛 노드를 쏘지 않습니다. 러너가 모체 노드를 쏠 때 오라 안에 같이 서 있으면 함께 버프를 받습니다.</li>
-                <li><strong>사이온 2기 즉시 처치:</strong> 구역마다 무작위 두 곳에 뜹니다. 보호막 돔 안으로 들어가야 피해가 들어갑니다.</li>
-                <li><strong>박해자 소환:</strong> 사이온을 둘 다 잡으면 <em>"고통이 박해자를 불러냅니다"</em> 문구와 함께 박해자가, 반대편에는 보호막 거상이 나옵니다.</li>
-                <li><strong>타이머 연장:</strong> 박해자를 잡으면 <em>"증오심이 잠시 지연됩니다"</em> 문구와 함께 타이머가 늘고 사이온이 다시 나옵니다. 한 구역에서 연장은 최대 2회(Steam 한국어 가이드).</li>
-                <li><strong>박해자 시간 이월:</strong> 페이즈가 거의 끝날 때 뜬 박해자는 살려 둡니다. 다음 페이즈가 시작돼 타이머가 다시 30초로 돌 때 잡으면 60초로 출발합니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-1-master" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>마스터 변경점:</strong> 보호막 거상이 한 차례 더 나오고 백인대장이 태양 보호막을 두릅니다(Shacknews). 화력이 아파 생존이 위험하니 대보호막 무기로 즉시 정리합니다.</li>
-                <li><strong>노드 분열 대처:</strong> 잠시 기다렸다가 노드가 재생성되면 바로 모체 노드에 다시 모입니다. 시간이 부족하면 남은 20초 즈음 미리 모체 노드 앞에서 대기합니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>광범위한 공포 0초 도달:</strong> 타이머(약 30초) 안에 그 구역 노드를 다 잇거나 박해자를 잡아 연장하지 못하면 전멸합니다. 구역을 완성하면 <em>"증오가 멈춥니다"</em> 문구와 함께 타이머가 잠시 멈춥니다.</li>
-            <li><strong>노드 분열 사고:</strong> 러너가 버프를 들고 가는 중에 다른 사람이 모체 노드를 쏘면 노드가 사라져 시간을 크게 잃습니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 4. 2넴: 분열 -->
-      <section id="sec-2" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">2넴</span>
-          <div>
-            <h2>분열 (Scission)</h2>
-            <p class="section-lead">양분된 탑을 점프대로 오가며 1층 → 2층 → 3층의 빛·어둠 노드를 잇고 무적 향기 백인대장을 처치합니다. (등장 용사: 보호막 거상 · 마스터는 층마다 저지 불가 소각병 추가)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">3개 층에서 빛·어둠 노드를 지그재그로 잇는다 — <mark>층마다 약 2분 제한</mark></p>
-          <p class="key-roles">러너조 (빛·어둠 노드) · 잡몹·향기 몹조</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">좌 어둠 · 우 빛 분담</span>
-              <span class="key-step-desc">2층만 좌우 반전, 3층은 1층과 동일</span>
-            </li>
-            <li>
-              <span class="key-step-title">1→6번 지그재그 연결</span>
-              <span class="key-step-desc">짝수는 건너편, 홀수 3·5번은 본진 새 모체</span>
-            </li>
-            <li>
-              <span class="key-step-title">점프대로 균열 횡단</span>
-              <span class="key-step-desc">발판 뒤쪽에 붙어 쐐기 사격</span>
-            </li>
-            <li>
-              <span class="key-step-title">향기 백인대장 컷</span>
-              <span class="key-step-desc">같은 구역 버프가 있어야 피해가 들어감</span>
-            </li>
-            <li>
-              <span class="key-step-title">끝 점프대로 위층 이동</span>
-              <span class="key-step-desc">3층까지 완료하면 클리어</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>축출 임박(Imminent Expulsion) 약 2분 안에 한 층 노드 12개 미완성</dd></div>
-            <div class="key-fact"><dt>용사</dt><dd>보호막 거상 · 마스터는 저지 불가 소각병 추가</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>러너 이동 중 모체 노드 재사격 금지 (노드 분열)</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"2번 완" · "3번 완, 모체 이동" · "버프 받으세요"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="img-switcher" data-img-switcher>
-            <div class="img-switcher-bar">
-              <span class="img-switcher-label">지도 버전</span>
-              <div class="img-switcher-tabs" role="tablist" aria-label="2넴 분열 지도 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-2-v1" aria-selected="true" tabindex="0">한국어 1~3층</button>
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-2-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
-              </div>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-2-v1">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 1~3층 한국어 전체 지도 (1→6번 노드 · 1층▶2층 · 2층▶3층 점프대 · 빛/어둠 구역)">
-                <img src="./images/kr_map_2nem.png" alt="2넴 분열 1층~3층 한국어 전체 지도 및 노드 1~6·점프대 범례" class="zoomable-img" width="760" height="1025" />
-              </button>
-              <figcaption>2넴 분열 한국어 1~3층 전체 지도 · 1·3층(좌 어둠/우 빛) · 2층(좌 빛/우 어둠 반전) · 파랑 화살표=층간 이동 점프대 (클릭 시 확대)</figcaption>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-2-v2" hidden>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 영문 상세 지도 (시작 모체=▲, 연결 노드 1~5 표기, 빨강=점프대 · u/pryanie)">
-                <img src="./images/map_2nem_scission.jpg" alt="2넴 분열 영문 상세 지도 (1~3층 노드 및 점프대 · u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
-              </button>
-              <figcaption>2넴 분열 영문 상세 지도 (u/pryanie) · 시작 모체(▲) + 1~5번 표기 (한국어 지도의 1→6과 동일 경로) · 빨강=점프대 (클릭 시 확대)</figcaption>
-            </div>
-          </div>
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 1층 빛 기준 지그재그 연결 순서 (1 시작 노드 → 2 → 3 → 4 → 5 → 6 끝 노드)">
-                <img src="./images/kr_2nem_order.jpg" alt="2넴 1층 빛 노드 1번에서 6번 지그재그 연결 순서 도식" class="zoomable-img" loading="lazy" width="1520" height="838" />
-              </button>
-              <figcaption>노드 연결 순서 · 1(시작)→2(반대)→3(본진)→4(반대)→5(본진)→6(끝) (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 시작 노드 — 왼쪽 주황빛 = 활성화된 어둠 노드, 오른쪽 흰빛 = 활성화된 빛 노드 (Steam 한국어 가이드 · SCA)">
-                <img src="./images/kr_2nem_nodes_active.jpg" alt="활성화된 어둠 노드와 빛 노드를 나란히 비교한 인게임 화면" class="zoomable-img" loading="lazy" width="636" height="268" />
-              </button>
-              <figcaption>활성 노드 · 왼쪽 어둠(주황) / 오른쪽 빛(흰색) (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 노드 방향 — 연결한 노드에서 나온 빛줄기가 다음 노드 쪽을 가리킴 (Steam 한국어 가이드 · SCA)">
-                <img src="./images/kr_2nem_node_beam.jpg" alt="노드에서 다음 노드 방향으로 뻗은 빛줄기 인게임 화면" class="zoomable-img" loading="lazy" width="636" height="219" />
-              </button>
-              <figcaption>빛줄기가 가리키는 쪽이 다음 노드 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 한국어 빛 구역 기준 층간 이동 경로 (1F 우측 빛 → 2F 좌측 빛 → 3F 우측 빛)">
-                <img src="./images/kr_2nem_route.jpg" alt="2넴 분열 1층에서 3층 상승 이동 경로 도식" class="zoomable-img" loading="lazy" width="1920" height="768" />
-              </button>
-              <figcaption>층간 상승 경로 · 빛 기준 1F 우 → 2F 좌 → 3F 우 지그재그 상승 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 무적 정예 '화려함의 향기 / 부패의 향기': 빛·어둠 버프가 있어야 처치 가능">
-                <img src="./images/kr_2nem_scent.jpg" alt="2넴 화려함의 향기 정예 백인대장 인게임 스샷" class="zoomable-img" loading="lazy" width="636" height="233" />
-              </button>
-              <figcaption>향기 정예 · 러너가 모체 노드 쏠 때 같이 서서 버프 받고 처치 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 구역 이동 점프대: 모서리 다이아 쐐기를 사격해 작동">
-                <img src="./images/kr_2nem_jumppad.jpg" alt="2넴 분열 점프대 장치 모습" class="zoomable-img" loading="lazy" width="636" height="222" />
-              </button>
-              <figcaption>점프대 · 발판 뒤(S키)에 바짝 붙어 쐐기 사격 시 최대 고도로 점프 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 보호막 거상(보호막 용사): 한 층 노드를 약 80% 이었을 때 등장">
-                <img src="./images/kr_2nem_barrier_colossus.jpg" alt="2넴 분열 보호막 거상 용사 인게임 스크린샷" class="zoomable-img" loading="lazy" width="636" height="305" />
-              </button>
-              <figcaption>보호막 거상 · 층 후반에 등장하는 보호막 용사 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="Teq3mFbBKXk" data-caption="2넴 분열 공략 영상 (연이브)">
-            <img src="./images/yt_Teq3mFbBKXk.jpg" alt="악몽의 뿌리 2넴 분열 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-          </button>
-          <figcaption>2넴 분열 한국어 공략 전체 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=Teq3mFbBKXk" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
-        </figure>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="2넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-2-run" aria-selected="true" tabindex="0">러너조 (2인 · 1인 · 교차)</button>
-            <button type="button" role="tab" id="tab-2-ads" aria-selected="false" tabindex="-1">잡몹 &amp; 향기 몹조</button>
-            <button type="button" role="tab" id="tab-2-tips" aria-selected="false" tabindex="-1">점프대 요령 &amp; 마스터</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-2-run" tabindex="0">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>① 구역별 2인 러너 (내부 3·5 / 외부 2·4·6 · 한국 공팟 정석):</strong> 한 구역에 내부 러너(1·3·5번 본진)와 외부 러너(2·4·6번 반대편)를 둡니다.</li>
-                <li>외부가 <code>1번</code>에서 버프를 받고 건너가 <code>2번</code> 연결 콜 → 내부가 <code>1번</code>에서 받아 <code>3번</code> 연결(3번이 새 모체) → 외부가 본진으로 돌아와 <code>3번</code>에서 받아 <code>4번</code> 연결 → 같은 순으로 <code>6번</code>까지. "완!" 콜 뒤에 모체를 쏴 분열을 막습니다.</li>
-                <li><strong>② 1인 러너 (1인 1속성):</strong> 빛 러너 1명(빛 <code>1→6</code>), 어둠 러너 1명(어둠 <code>1→6</code>)이 혼자 왕복합니다. 6번을 마치면 반대 구역에 서 있으니 다음 층 점프대로 엇갈려 올라가거나 다시 건너갑니다.</li>
-                <li><strong>③ 숙련 교차 러닝 (도전 십자 포화 필수):</strong> 빛1→빛2로 건너간 뒤 돌아오지 않고 그 자리의 어둠1(또는 3)→어둠3/어둠4… 식으로 서 있는 쪽 속성을 교차 연결해 점프 횟수를 크게 줄입니다. 양쪽 호흡이 안 맞으면 분열하니 콜이 필수입니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-2-ads" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>버프 받기:</strong> 1명은 일반 잡몹·보호막 거상을 계속 밉니다. 나머지는 러너가 모체 노드(1·3·5번)를 쏠 때 오라에 같이 서서 버프를 받습니다.</li>
-                <li>버프를 받은 뒤 화려함의 향기(Redolence of Splendor · 빛 구역)/부패의 향기(Redolence of Decay · 어둠 구역) 백인대장을 잡습니다.</li>
-                <li><strong>보호막 거상:</strong> 한 층 노드를 약 80% 이으면 나옵니다(Steam 한국어 가이드).</li>
-                <li><strong>향기 무리 정리 후 위층 이동:</strong> 양쪽 6번 노드가 모두 연결되면 약 2분짜리 전멸 타이머(축출 임박(Imminent Expulsion))가 멈추고 후반부(5~6번 쪽)에 향기 무리가 여럿 뜹니다. 활성 모체 노드에서 버프를 받아 잡으면 가장 끝 층간 이동 점프대(지도 파란 화살표)가 열립니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-2-tips" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>점프대 낙사/물리 버그 방지:</strong> 발판 중앙에서 <code>S</code>키로 벽에 최대한 붙어 멈춘 채 쏩니다. 특히 워록은 발사 직후 살짝 점프(활공 캔슬)하거나 열정의 칼날·갈고리를 보험으로 두면 낙사를 막습니다. (도전 때는 이동기 금지)</li>
-                <li><strong>마스터 변경점:</strong> 층마다 후반에 저지 불가 소각병이 추가됩니다(Shacknews). 일반에서도 3층에는 소각병이 섞여 나옵니다(Steam 한국어 가이드). 저지 불가 + 대보호막 수단을 미리 나눕니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>축출 임박(Imminent Expulsion) 약 2분 초과:</strong> 한 층 노드 12개(빛 1~6 + 어둠 1~6)를 약 2분 안에 다 못 이으면 벽이 밀려와 전원 낙사합니다. 박해자처럼 타이머를 늘릴 수단은 없습니다.</li>
-            <li><strong>단독 모체 사격으로 노드 분열:</strong> 잡몹조가 버프를 받으려고 러너가 뛰는 도중 모체 노드를 혼자 쏘면 러너 진행이 끊겨 2분 초과로 이어집니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 5. 이동 구간: 균열 통과 -->
-      <section id="sec-chasm" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">이동</span>
-          <div>
-            <h2>균열 통과 — 점프맵 &amp; 피난처 생존 (Chasm)</h2>
-            <p class="section-lead">2넴과 3넴 사이의 거대한 계곡 구간입니다. 주기적으로 오는 네자렉의 전멸기 파동을 어둠의 피난처로 버티며 건넙니다. (2번 상자 및 빨간 테두리 2번 방 포함)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">노드로 길을 열고 점프맵을 건넌다 — <mark>파동은 어둠의 피난처로 버틴다</mark></p>
-          <p class="key-roles">조 분배 없음 — 노드 담당이 길을 열고 전원 이동</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">초반 노드 연결</span>
-              <span class="key-step-desc">빛·어둠 노드를 끝까지 이으면 길 개방</span>
-            </li>
-            <li>
-              <span class="key-step-title">빛의 들판 받기</span>
-              <span class="key-step-desc">길가 빛 노드 오라 안에서 사격</span>
-            </li>
-            <li>
-              <span class="key-step-title">어둠 노드 사격</span>
-              <span class="key-step-desc">어둠의 피난처 생성, 안에서 버프 약 15초</span>
-            </li>
-            <li>
-              <span class="key-step-title">전원 문 앞 집결</span>
-              <span class="key-step-desc">6명이 모이면 파동이 멈추고 문 개방</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 없음 — 피난처 버프 없이 파동에 닿으면 개별 사망</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>빨간 테두리 2번 방 · 2번 숨겨진 상자가 이 구간</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"파동 온다" · "피난처 여기"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="균열 통과 초반: 길목의 빛·어둠 노드를 2넴처럼 끝까지 이으면 뿌리 길이 열림">
-                <img src="./images/kr_chasm_nodes.jpg" alt="균열 통과 초반 뿌리 통로와 어둠 노드" class="zoomable-img" loading="lazy" width="1264" height="556" />
-              </button>
-              <figcaption>초반 · 빛·어둠 노드를 끝까지 이어 길 열기 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="균열 통과 구간 어둠의 피난처: 빛의 들판을 받은 상태로 어둠 노드를 쏴 피난처 생성 (우측 상단 구체에서 노란 장막이 퍼져 나옴)">
-                <img src="./images/kr_chasm_refuge.jpg" alt="균열 통과 점프맵 어둠 피난처 기둥 앞 모습" class="zoomable-img" loading="lazy" width="636" height="262" />
-              </button>
-              <figcaption>후반 · 우측 상단 구체에서 노란 장막이 퍼지기 전에 '어둠의 피난처' 생성 (버프 약 15초) (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="N828GyswO-8" data-caption="균열 통과(2.5넴) 공략 영상 (연이브)">
-            <img src="./images/yt_N828GyswO-8.jpg" alt="악몽의 뿌리 2.5넴 균열 통과 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-          </button>
-          <figcaption>균열 통과(2.5넴) 한국어 공략 전체 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=N828GyswO-8" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
-        </figure>
-
-        <ul class="bullet-list">
-          <li><strong>초반 길 열기:</strong> 초입 길목의 빛·어둠 노드를 2넴과 같은 방식으로 끝까지 이으면 뿌리 길이 열립니다.</li>
-          <li><strong>피난처 생성:</strong> 이후 구간은 전멸 파동 타이머가 계속 돕니다. 근처 빛 노드를 쏴 빛의 들판을 얻고 어둠 노드를 쏘면 어둠의 피난처가 열립니다.</li>
-          <li>피난처 안에서 버프(약 15초)를 받은 상태여야 맵 구석에서 퍼져 오는 노란 장막에 죽지 않습니다.</li>
-          <li>6명 전원이 끝 문 앞에 도착하면 파동이 멈추고 문이 열립니다.</li>
-          <li><strong>보너스 챙기기:</strong> 중간 왼쪽 폐허 건물 안에 빨간 테두리 2번 방이, 맨 끝 계단 위 절벽 아래 어둠 파편 너머에 2번 숨겨진 상자가 있습니다. (스크린샷은 <a href="#sec-chests">상자/퍼즐 섹션</a> 참고)</li>
-        </ul>
-      </section>
-
-      <!-- 6. 3넴: 대우주 -->
-      <section id="sec-3" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">3넴</span>
-          <div>
-            <h2>대우주 (Macrocosm) — 행성의 해설자 조아르크 (Zo'aurc, Explicator of Planets)</h2>
-            <p class="section-lead">좌(빛)·우(어둠) 삼각 발판 4곳에서 발판마다 1개씩 섞인 틀린 행성을 좌우로 맞교환합니다(1차). 이어서 중앙에 뜬 3개 행성 색에 맞춰 중앙 발판 3개에 행성을 반납(2차)하면 딜 페이즈입니다. (일반 용사 없음 · 마스터 보호막 거상)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">행성을 좌 빛·우 어둠으로 정렬해 조아르크를 잡는다 — <mark>정렬 실패 시 행성 충돌 전멸</mark></p>
-          <p class="key-roles">발판조 4명 (행성 정렬) · 나머지 잡몹</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">백인대장 → 거상 컷</span>
-              <span class="key-step-desc">발판 담당이 막타, 행성 통찰 획득</span>
-            </li>
-            <li>
-              <span class="key-step-title">틀린 행성 맞교환</span>
-              <span class="key-step-desc">좌의 어둠 2개 ↔ 우의 빛 2개, 같은 높이끼리</span>
-            </li>
-            <li>
-              <span class="key-step-title">중앙 3행성 색 콜</span>
-              <span class="key-step-desc">거상을 다시 잡고 좌·중·우 색 확인</span>
-            </li>
-            <li>
-              <span class="key-step-title">중앙에 행성 반납</span>
-              <span class="key-step-desc">한 발판에서 1개씩, 색 맞춰 L·MID·R</span>
-            </li>
-            <li>
-              <span class="key-step-title">색 맞는 발판에서 딜</span>
-              <span class="key-step-desc">다수 색 → 반대 색 → 다수 색 순서</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>시간 초과 또는 중앙 행성 색 오정렬 시 행성 충돌</dd></div>
-            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>2차 반납 직후, 중앙 발판 3개를 차례로 밟으며</dd></div>
-            <div class="key-fact"><dt>용사</dt><dd>일반 없음 · 마스터 보호막 거상</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"빛 상단 2번" · "좌 빛, 중 어둠, 우 빛" · "다음 발판"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="img-switcher" data-img-switcher>
-            <div class="img-switcher-bar">
-              <span class="img-switcher-label">지도 버전</span>
-              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 대우주 지도 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-3-v1" aria-selected="true" tabindex="0">한국어 (상단 123)</button>
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-3-v2" aria-selected="false" tabindex="-1">영문 상세 (하단 123)</button>
-              </div>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-3-v1">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 한국어 전체 구조도 (L 빛 구역 · R 어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R 보스딜 위치)">
-                <img src="./images/kr_map_3nem.jpg" alt="3넴 대우주 한국어 전체 구조도 및 상단 123 하단 456 행성 번호·L MID R 딜 발판" class="zoomable-img" width="1273" height="1054" />
-              </button>
-              <figcaption>3넴 대우주 한국어 전체 구조도 · 좌(L)=빛 구역 · 우(R)=어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R=보스딜 위치 (클릭 시 확대)</figcaption>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-3-v2" hidden>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 영문 상세 지도 (u/pryanie · 주의: 영문 지도는 아래 1·2·3 / 위 4·5·6 표기)">
-                <img src="./images/map_3nem_macrocosm.jpg" alt="3넴 대우주 영문 상세 지도 (아래 123 위 456 행성 번호 · u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
-              </button>
-              <figcaption>3넴 대우주 영문 상세 지도 (u/pryanie) · 좌=빛 / 우=어둠 · ※ 영문 지도는 아래 1·2·3 / 위 4·5·6 표기이므로 한국 공팟과 상하 번호가 반대입니다 (클릭 시 확대)</figcaption>
-            </div>
-          </div>
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="한국 공팟 표준 3넴 1차 행성 정렬 GIF (L/R 각각 상단 123 · 하단 456 기준 빛/어둠 맞교환)">
-                <img src="./images/kr_3nem_planets.gif" alt="3넴 대우주 한국어 1차 행성 정렬 애니메이션 도식" class="zoomable-img" loading="lazy" width="636" height="334" />
-              </button>
-              <figcaption>1차 정렬 · 상단 123 · 하단 456 맞바꾼 뒤 중앙 공허 쐐기 사격으로 조기 전환 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 1차 정렬 실전 GIF: 행성 변화가 끝나면 지정한 행성들이 방을 가로질러 서로 자리를 바꿈">
-                <img src="./images/kr_3nem_mid_planets.gif" alt="3넴 대우주 행성이 방을 가로질러 자리를 바꾸는 인게임 GIF" class="zoomable-img" loading="lazy" width="636" height="171" />
-              </button>
-              <figcaption>1차 정렬 실전 · 행성 변화가 끝나면 지정한 행성이 좌우로 날아가 자리 교환 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 2차 반납 후 딜 페이즈: 중앙 행성 3개(빛·어둠·빛) 아래 발판 중 조아르크 오라 색과 같은 발판을 밟고 사격">
-                <img src="./images/kr_3nem_dps.gif" alt="3넴 대우주 조아르크 딜 페이즈 발판 활성화 모습" class="zoomable-img" loading="lazy" width="636" height="256" />
-              </button>
-              <figcaption>조아르크 딜 · 중앙 3행성(2:1) 아래 발판을 보스 오라 색 순서대로 밟기 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 전경: 입구에서 본 조아르크 단상과 좌(빛)·우(어둠) 행성, 중앙 3행성">
-                <img src="./images/kr_3nem_arena.jpg" alt="3넴 대우주 경기장 전경과 좌우 행성 배치" class="zoomable-img" loading="lazy" width="636" height="252" />
-              </button>
-              <figcaption>경기장 전경 · 입구 시점, 좌=빛 구역 / 우=어둠 구역 / 정면=보스 단상 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="jxCl46tWlb4" data-caption="3넴 대우주 공략 영상 (연이브)">
-            <img src="./images/yt_jxCl46tWlb4.jpg" alt="악몽의 뿌리 3넴 대우주 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-          </button>
-          <figcaption>3넴 대우주 한국어 공략 전체 영상 (0:00~4:28 3넴 · 이후 4넴 가는 길) · <a href="https://www.youtube.com/watch?v=jxCl46tWlb4" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
-        </figure>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="3넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-3-p1" aria-selected="true" tabindex="0">1차 행성 정렬 (4인 발판조)</button>
-            <button type="button" role="tab" id="tab-3-p2" aria-selected="false" tabindex="-1">2차 중앙 행성 반납</button>
-            <button type="button" role="tab" id="tab-3-dps" aria-selected="false" tabindex="-1">보스 딜 &amp; 발악 주의</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-3-p1" tabindex="0">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>자리 분배:</strong> 발판 4명(빛 상 123, 빛 하 456, 어둠 상 123, 어둠 하 456) + 중앙 잡몹 2명.</li>
-                <li>발판 4명은 지상파 부관 거상의 막타를 본인이 직접 쳐야 행성 통찰이 켜집니다.</li>
-                <li><strong>번호 읽기:</strong> 한국어 지도 번호는 삼각 발판마다 <code>꼭대기 → 왼쪽 아래 → 오른쪽 아래</code> 순서입니다. 상단 발판 <code>1·2·3</code> = 보스 단상 쪽, 하단 발판 <code>4·5·6</code> = 입구 쪽.</li>
-                <li>왼쪽(빛) 구역은 2·5번이 바깥쪽 / 3·6번이 중앙 쪽, 오른쪽(어둠) 구역은 2·5번이 중앙 쪽 / 3·6번이 바깥쪽입니다.</li>
-                <li><strong>맞교환:</strong> 짝(상단↔상단, 하단↔하단 또는 대각선)을 맞춰 자기 발판의 틀린 행성을 집습니다. 건너편에서 상대가 집어 간 틀린 행성 자리에 넣습니다.</li>
-                <li><strong>사망해도 유지:</strong> 행성 조율로 얻은 행성 친화 버프는 죽어도 사라지지 않습니다. 제한 시간 안에 빠르게 부활해 반납합니다.</li>
-                <li><strong>중앙 공허 쐐기 사격:</strong> 양쪽 4개 발판의 행성 지정이 끝나면 행성 변화 타이머를 기다리지 말고 중앙 공중의 작은 쐐기(공명 노드)를 쏴 바로 페이즈를 넘깁니다. 잘못 옮겼을 때도 이 쐐기를 쏘면 1차를 리셋해 다시 시도할 수 있습니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-3-p2" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>연동 행성 식별 (빛2+어둠1 또는 어둠2+빛1):</strong> 1차에 성공하면 <em>"연동된 행성들이 모습을 드러냅니다"</em> 문구와 함께 중앙 백인대장 → 거상이 다시 나옵니다.</li>
-                <li>거상을 잡아 통찰이 켜진 사람이 왼쪽·가운데·오른쪽 중앙 행성 3개의 색을 부릅니다. (예: "좌 빛, 중 어둠, 우 빛!")</li>
-                <li><strong>한 발판 1행성 제한:</strong> 한 삼각 발판에서 행성 1개를 들면 그 발판 나머지 2개가 잠깁니다. 중앙에 빛이 2개 필요하면 빛 위(123) 1명 + 빛 아래(456) 1명이 하나씩 들고 중앙 해당 발판(<code>L/MID/R</code>)으로 갑니다.</li>
-                <li><strong>딜 시작:</strong> 반납 후 다시 중앙 쐐기를 쏘면 조아르크가 단상에서 내려오며 딜 페이즈가 시작됩니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-3-dps" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>발판 밟는 순서:</strong> 조아르크의 보호막이 벗겨지면 가장 수가 많은 색 발판(빛2+어둠1이면 빛 중 1개)이 먼저 켜집니다 → 딜을 일정량 넣으면 <em>"해설자가 집중을 이동시킵니다"</em> 문구와 함께 보호막이 감기며 반대 색으로 바뀝니다 → 마지막 3번째 발판.</li>
-                <li><strong>발판 버프:</strong> 발판을 밟으면 빛의 들판/어둠의 유동 버프(Shacknews 기준 약 7초)가 붙습니다. 버프만 있으면 발판 위에 계속 서 있지 않아도 피해가 들어갑니다.</li>
-                <li><code>L/MID/R</code> 중앙 바닥에 빛의 샘을 깔고, 버프가 끊기기 전에 발판을 다시 스쳐 갱신하며 딜합니다.</li>
-                <li><strong>체력 눈금:</strong> 발판마다 체력 바의 눈금까지 깎아야 다음 발판으로 이어집니다. 눈금에 닿으면 2초쯤 더 쏘고 반대 색 발판으로 이동합니다(u/pryanie 지도).</li>
-                <li>눈금을 못 채우면 남은 발판을 쓰지 못합니다. 발판 3개를 다 쓰면 조아르크가 다시 면역이 되어 1차 정렬부터 반복합니다.</li>
-                <li><strong>발악 주의:</strong> 마지막 눈금(발악 페이즈)에 닿으면 유독 긴 무적 변신 연출 뒤 연속 딜 페이즈가 열립니다. 발악에서 시간을 끌면 행성 충돌로 전멸합니다.</li>
-                <li>발악 때도 보스 오라 색에 맞는 발판을 밟습니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>행성 충돌 전멸:</strong> 정렬을 제한 시간 안에 못 끝내거나(1차 정렬 기회는 총 3회 — Steam 한국어 가이드), 2차에서 중앙 3행성과 다른 색 행성을 넣으면 행성이 충돌해 전멸합니다.</li>
-            <li><strong>거상 막타 스틸:</strong> 중앙 잡몹조나 다른 사람이 지상파 부관 거상 막타를 치면 발판 담당이 행성 색을 못 봅니다.</li>
-            <li><strong>1회성 발판 중복 밟기:</strong> 이미 소모된 발판을 밟아 버프를 못 받으면 조아르크에게 딜이 거의 들어가지 않습니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 7. 4넴: 네자렉 -->
-      <section id="sec-4" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">4넴</span>
-          <div>
-            <h2>마지막 고통의 신, 네자렉 (Nezarec, Final God of Pain)</h2>
-            <p class="section-lead">러너 2명이 빛·어둠 노드를 각 6개씩 잇고, 어그로 1~2명이 어깨·가슴 약점을 부숴 전멸기 속성을 알리고 띄우기 패턴을 막은 뒤 폭딜하는 최종 보스전입니다. (일반 용사 없음 · 마스터 보호막 거상)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">빛·어둠 노드를 6개씩 이어 네자렉 딜을 연다 — <mark>전멸기는 같은 색 피난처로</mark></p>
-          <p class="key-roles">러너 2명 (빛·어둠) · 보스 어그로·잡몹조 4명</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">양쪽 노드 6개씩 연결</span>
-              <span class="key-step-desc">좌 빛 러너 · 우 어둠 러너</span>
-            </li>
-            <li>
-              <span class="key-step-title">어깨 2곳 파괴 → 색 콜</span>
-              <span class="key-step-desc">노랑은 어둠, 푸른 흰색은 빛</span>
-            </li>
-            <li>
-              <span class="key-step-title">가슴 파괴로 어그로</span>
-              <span class="key-step-desc">네자렉의 증오를 보스조가 가져옴</span>
-            </li>
-            <li>
-              <span class="key-step-title">콜 색 피난처 생성</span>
-              <span class="key-step-desc">반대 버프로 연결된 노드(보통 1번) 사격</span>
-            </li>
-            <li>
-              <span class="key-step-title">완성 후 가슴 깨고 딜</span>
-              <span class="key-step-desc">빛·어둠 줄기가 꽂히면 단차 위에서 폭딜</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸 파동과 같은 색 피난처 버프가 없으면 전멸</dd></div>
-            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>양쪽 노드 완성 후 가슴 파괴 → 면역 전까지</dd></div>
-            <div class="key-fact"><dt>용사</dt><dd>일반 없음 · 마스터 보호막 거상</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"어둠!" · "빛!" · "가슴 깼다" · "피난처 1번"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="img-switcher" data-img-switcher>
-            <div class="img-switcher-bar">
-              <span class="img-switcher-label">지도 버전</span>
-              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 네자렉 지도 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-4-v1" aria-selected="true" tabindex="0">한국어 가이드 지도</button>
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-4-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
-              </div>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-4-v1">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 노드·거상 배치도 (Steam 한국어 가이드 수록 · 좌=빛 노드 START→END / 우=어둠 노드 START→END / 빨간 마름모=거상 / 상단 중앙=네자렉)">
-                <img src="./images/kr_map_4nem.png" alt="4넴 네자렉 노드·거상·보스 위치 지도 (Steam 한국어 가이드)" class="zoomable-img" width="761" height="766" />
-              </button>
-              <figcaption>4넴 네자렉 지도 (Steam 한국어 가이드) · 하단=입구 · 좌=빛 노드(LIGHT NODE) / 우=어둠 노드(DARK NODE) · 빨간 마름모=거상 · 상단 중앙=네자렉 (클릭 시 확대)</figcaption>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-4-v2" hidden>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 영문 상세 지도 (좌 LIGHT SIDE START→1→2/3→4/5→END, 우 DARK SIDE START→1→2/3→4/5→END, 거상 스폰 표시, 좌측 단차 hatred cheese spot · u/pryanie)">
-                <img src="./images/map_4nem_nezarec.jpg" alt="4넴 네자렉 영문 상세 지도 및 빛·어둠 노드 경로·거상 위치·좌측 안전 단차 (u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
-              </button>
-              <figcaption>4넴 네자렉 영문 상세 지도 (u/pryanie) · 좌=빛(START→1→2/3→4/5→END) · 우=어둠(START→1→2/3→4/5→END) · 좌측 hatred cheese spot=안전 단차 딜 포인트 (클릭 시 확대)</figcaption>
-            </div>
-          </div>
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 전멸기: 등에서 광채를 낸 뒤 전멸 파동 시전 — 맞는 색 피난처 버프가 없으면 사망">
-                <img src="./images/kr_4nem_wipe_aura.gif" alt="4넴 네자렉이 광채를 낸 뒤 전멸 파동을 시전하는 GIF" class="zoomable-img" loading="lazy" width="636" height="312" />
-              </button>
-              <figcaption>전멸기 · 네자렉이 광채를 내면 곧 파동 — 어깨를 깼을 때 본 색(흰빛=빛 / 노랑=어둠)의 피난처로 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 피난처 생성: 반대 버프 소지 상태에서 이미 연결된 반대쪽 노드(보통 1번)를 쏴 피난처 개방">
-                <img src="./images/kr_4nem_refuge_create.gif" alt="4넴 반대 버프로 연결된 반대쪽 노드를 쏴 피난처 생성하는 모습" class="zoomable-img" loading="lazy" width="636" height="261" />
-              </button>
-              <figcaption>피난처 생성 · 반대 버프로 연결 완료된 반대 노드(모체 오라 제외 · 보통 1번) 사격 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉의 증오: 걸린 수호자가 발밑 사이오닉 폭발로 계속 공중에 띄워짐 — 보스조가 가슴 약점을 깨서 가져옴">
-                <img src="./images/kr_4nem_hatred.gif" alt="4넴 네자렉의 증오에 걸려 공중으로 띄워지는 GIF" class="zoomable-img" loading="lazy" width="636" height="252" />
-              </button>
-              <figcaption>네자렉의 증오 · 걸리면 계속 띄워짐 → 보스조가 가슴 약점을 깨서 회수 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 딜 페이즈: 양쪽 6노드 완료 시 중앙 단차 또는 좌측 안전 단차에서 폭딜">
-                <img src="./images/kr_4nem_dps_plate.jpg" alt="4넴 네자렉 딜 페이즈 중앙 단차 위치 스크린샷" class="zoomable-img" loading="lazy" width="636" height="226" />
-              </button>
-              <figcaption>딜 페이즈 위치 · 중앙 단차 또는 좌/우 단차 위 빛의 샘에서 안정적 딜링 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 위명의 거상(Esteemed Colossus): 맵 상단 고정 위치에서 스폰 — 마스터에서는 보호막 거상으로 교체">
-                <img src="./images/kr_4nem_colossus.jpg" alt="4넴 네자렉 구간 위명의 거상 스폰 위치 스크린샷" class="zoomable-img" loading="lazy" width="636" height="330" />
-              </button>
-              <figcaption>위명의 거상 · 맵 상단 고정 스폰, 잡몹조 최우선 처치 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="HMBp0zLY1DE" data-caption="4넴 네자렉 공략 영상 (연이브)">
-            <img src="./images/yt_HMBp0zLY1DE.jpg" alt="악몽의 뿌리 4넴 네자렉 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-          </button>
-          <figcaption>4넴 네자렉 한국어 공략 전체 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HMBp0zLY1DE" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
-        </figure>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="4넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-4-run" aria-selected="true" tabindex="0">러너 &amp; 피난처 담당 (2명)</button>
-            <button type="button" role="tab" id="tab-4-aggro" aria-selected="false" tabindex="-1">보스 어그로 &amp; 잡몹조 (4명)</button>
-            <button type="button" role="tab" id="tab-4-dps" aria-selected="false" tabindex="-1">딜 페이즈 &amp; 안전 단차 팁</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-4-run" tabindex="0">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>빛(좌) / 어둠(우) 6개씩 연결:</strong> 영문 상세 지도 기준 <code>START</code> 모체 노드에서 버프를 받고 <code>1</code> → <code>2/3</code> 표기 2곳 → <code>4/5</code> 표기 2곳 → <code>END</code> 순서로 6개를 잇습니다.</li>
-                <li><code>2/3</code>·<code>4/5</code>는 각각 2곳이고, 둘 중 어느 쪽이 먼저 켜질지는 매번 다릅니다. 빛줄기를 보고 따라갑니다.</li>
-                <li>모체 노드는 같은 노드를 3번 쏘면 다음 노드로 옮겨 갑니다.</li>
-                <li><strong>피난처 만들기 (교차 규칙):</strong> 보스조가 "어둠!"을 부르면 빛 러너(빛 버프 소지)가 이미 연결된 어둠 노드 중 모체 오라가 없는 노드(보통 반대편 1번 노드)를 쏴 어둠의 피난처를 만듭니다. "빛!"을 부르면 어둠 러너가 이미 연결된 빛 노드(보통 1번)를 쏩니다.</li>
-                <li>보통 시작 직후 피난처 담당 1~2명이 미리 모체 버프를 받고, 반대쪽 1번 노드가 연결되자마자 대기합니다.</li>
-                <li><strong>초고속 스킵 주의:</strong> 러너 둘 다 열정의 칼날·갈고리 숙련자면 전멸기 전에 6노드를 다 이어 스킵할 수 있습니다. 다만 2페이즈부터 전멸기 발동이 조금 빨라지니, 공팟은 무리하지 말고 피난처 1개를 만드는 편이 안전합니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-4-aggro" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>보스조 1순위 (양 어깨 파괴 → 색 콜):</strong> 전투 시작 후 네자렉의 양 어깨가 빛나면 저격총·선형 융합 소총 등으로 빠르게 터트립니다.</li>
-                <li>터질 때 번쩍이는 빛줄기/안개 색이 노랑(주황)=어둠 / 푸른 흰색=빛입니다. 거상 미사일에 시야가 가려 놓치기 쉽습니다.</li>
-                <li><strong>보스조 2순위 (가슴 파괴 → 네자렉의 증오 회수):</strong> 네자렉은 화력팀원 한 명에게 네자렉의 증오를 걸어 발밑 사이오닉 폭발로 계속 공중에 띄웁니다(방방이 · 러너가 걸리면 치명적).</li>
-                <li>이때 열리는 가슴 약점을 연사 무기(기관단총·자동 소총 등 흰탄)로 즉시 부숩니다. 증오(약 10초)가 가슴을 깬 사람에게 옮겨 오고 네자렉이 그 사람을 쫓습니다.</li>
-                <li><strong>잡몹조 핵심:</strong> 맵 상단 양쪽에 고정 스폰되는 위명의 거상(Esteemed Colossus)의 집속 미사일은 화면을 가리고 둔화를 걸어 보스조·러너조를 함께 방해합니다. 거상과 중앙 잡몹을 최우선으로 잡습니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-4-dps" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>딜 시작:</strong> 양쪽 노드가 모두 완성된 상태에서 네자렉의 가슴 약점을 한 번 더 깨면 빛·어둠 줄기가 네자렉에게 꽂히며 딜 페이즈가 열립니다(Steam 한국어 가이드 · Shacknews).</li>
-                <li>네자렉이 면역이 되면 억압을 거는 내려찍기를 준비합니다. 흩어져 처음 자리로 돌아갑니다.</li>
-                <li><strong>딜 위치 (중앙 깃발 앞 또는 좌/우 안전 단차):</strong> 네자렉은 딜타임 내내 돌진 내려찍기(억압 부여)와 순간이동을 반복합니다. 맵 중앙이나 지도 표시 좌측 빛 <code>2/3</code> 단차(hatred cheese spot) 또는 우측 단차 위에 빛의 샘을 깔고 네자렉을 아래쪽으로 유도하면 내려찍기/밀쳐내기를 거의 맞지 않습니다.</li>
-                <li><strong>발악 페이즈:</strong> 마지막 눈금 이하로 깎이면 짧은 무적 뒤 발악에 들어가지만 추가 기믹은 없습니다. 전멸기가 터지기 전에 남은 화력을 모두 쏟습니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>피난처 색 오판:</strong> 어깨 파동 색과 반대되는 피난처를 밟으면 전멸 파동(압도적인 에너지 · Overwhelming Energy)에 전멸합니다.</li>
-            <li><strong>모체 노드 사격:</strong> 오라가 떠 있는 모체 노드를 쏘면 피난처가 아니라 버프만 받습니다. 이미 연결된 다른 노드(보통 1번)를 쏩니다.</li>
-            <li><strong>가슴 약점 방치:</strong> 보스조가 가슴 약점을 늦게 깨면 네자렉의 증오가 걸린 팀원(특히 러너)이 계속 공중으로 뜨다가 낙사·노드 꼬임이 이어집니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 8. 숨겨진 상자 (2곳) & 심안 공명(빨간 테두리) 3방 퍼즐 -->
-      <section id="sec-chests" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">보물</span>
-          <div>
-            <h2>숨겨진 상자 (2개) &amp; 빨간 테두리 (심안 공명) 3방 퍼즐</h2>
-            <p class="section-lead">일반 숨겨진 상자는 2곳입니다(둘 다 열면 업적 테라포밍된 비밀). 또 레이드 시작 광장의 3개 씨앗 순서에 맞춰 숨겨진 방 3곳을 연결하면 막넴 처치 시 주 1회 확정 심안 공명(빨간 테두리) 보너스 상자가 추가로 나옵니다.</p>
-          </div>
-        </div>
-
-        <div class="chest-grid">
-          <article class="sub-card">
-            <h3>1번 숨겨진 상자 · 1넴 → 2넴 사이 절벽 통로 (박해자 방)</h3>
-            <p><strong>위치:</strong> 1넴 대재앙 클리어 후 거대한 하얀 뿌리 줄기를 타고 2넴 입구 직전까지 올라갑니다. 2넴 문으로 바로 가지 말고, 오른쪽 협곡 건너편 절벽 벽에 뚫린 큰 구멍 3개(가운데/우측 구멍)로 점프(또는 갈고리)해 건넙니다. 내부 복도 오른쪽 계단을 내려가 박해자를 처치합니다. 계단을 올라 거대 석상 앞을 보면 1번 상자가 있습니다.</p>
-            <div class="chest-card-media-pair">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 진입점: 2넴 직전 하얀 뿌리 위에서 협곡 건너 절벽 구멍 3곳 중 안쪽 통로로 진입">
-                <img src="./images/chest_1_entrance.jpg" alt="1번 숨겨진 상자 협곡 건너편 절벽 입구 위치" class="zoomable-img" loading="lazy" width="1600" height="900" />
-              </button>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 실물: 박해자 처치 후 계단 위 붉은 빛 거대 석상 앞">
-                <img src="./images/chest_1_box.jpg" alt="1번 숨겨진 상자 석상 앞 실물 스크린샷" class="zoomable-img" loading="lazy" width="1600" height="900" />
-              </button>
-            </div>
-          </article>
-
-          <article class="sub-card">
-            <h3>2번 숨겨진 상자 · 2넴 → 3넴 균열 통과 끝 어둠 파편 퍼즐</h3>
-            <p><strong>위치:</strong> 균열 통과 점프맵 끝 잠긴 문(전원 도착 시 개방)을 지나 긴 지그재그 계단을 맨 위까지 올라갑니다. 곧장 안으로 가지 말고, 오른쪽 난간 밖 아래쪽 발판에 떠 있는 어둠 파편(Darkness Splinter) 스위치를 쏩니다. 방금 올라온 계단 위 맞은편 신전 건물 문이 열립니다. 들어가면 빛·어둠 발판 사이에 2번 상자가 있습니다.</p>
-            <div class="chest-card-media-pair">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 스위치: 계단 최상단 오른쪽 난간 아래 플랫폼 위 어둠 파편 사격">
-                <img src="./images/chest_2_splinter.jpg" alt="2번 숨겨진 상자 어둠 파편 스위치 위치" class="zoomable-img" loading="lazy" width="1600" height="900" />
-              </button>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 실물: 맞은편 열린 신전 문 안쪽 빛·어둠 발판 중앙">
-                <img src="./images/chest_2_box.jpg" alt="2번 숨겨진 상자 신전 내부 실물 스크린샷" class="zoomable-img" loading="lazy" width="1600" height="900" />
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="oiMBMhKh1VM" data-yt-start="463" data-caption="1번 숨겨진 상자 가는 길 영상 (연이브)">
-            <img src="./images/yt_oiMBMhKh1VM.jpg" alt="악몽의 뿌리 1넴 공략 영상 썸네일 (2넴 가는 길과 추가 상자 구간)" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-            <span class="video-time">7:43부터</span>
-          </button>
-          <figcaption>1번 숨겨진 상자 가는 길 (챕터 "2네임드 가는 길과 추가상자") · <a href="https://www.youtube.com/watch?v=oiMBMhKh1VM&amp;t=463s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
-        </figure>
-
-        <div class="sub-card">
-          <h3>확정 빨간 테두리 (심안 공명 상자) — 시작 3씨앗 &amp; 3개 숨은 방 퍼즐 (단일 런 필수)</h3>
-          <p style="margin-bottom: 10px;">
-            레이드 시작 지점 광장에서 계단과 통로를 지나면 정면 왼쪽 거대 식물 덩어리에 빛/어둠 구체(씨앗) 3개가 박혀 있습니다(왼쪽부터 1·2·3번 방 순서). 아래 3개 방에 들어가 시작 3씨앗과 <strong>정확히 같은 속성(빛=하양 / 어둠=주황)의 노드만</strong> 반대쪽 빈 노드로 연결합니다.
-            성공하면 "당신의 행동이 뿌리를 내립니다…"(Your actions take root…), 3방을 모두 마치면 "대단한 수확이 기다립니다…"(A great harvest awaits…) 문구가 뜹니다. 네자렉 처치 후 낫이 떨어진 자리 왼쪽에 확정 상자가 생깁니다.
-          </p>
-          <figure class="diagram-figure">
-            <div class="diagram-grid">
-              <figure class="diagram-sub-item">
-                <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 ① 시작 광장 왼쪽 식물 속 3개 씨앗 순서 확인 (왼쪽부터 1·2·3번 방 — 예시: 빛·빛·어둠)">
-                  <img src="./images/red_seed_seq.jpg" alt="악몽의 뿌리 시작 광장 3개 씨앗 순서 확인 위치" class="zoomable-img" loading="lazy" width="1600" height="900" />
-                </button>
-                <figcaption>시작 광장 · 3씨앗 순서 확인 (좌→우 = 1·2·3방) (클릭 시 확대)</figcaption>
-              </figure>
-              <figure class="diagram-sub-item">
-                <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 1번 방: 1넴 대재앙 올라가는 큰 뿌리 바로 전 방 구석(빨간 원) 뒤돌아 지하 계단">
-                  <img src="./images/red_room_1.jpg" alt="빨간 테두리 1번 비밀 방 지하 통로 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
-                </button>
-                <figcaption>1번 방 · 1넴 직전 구석 지하 통로 (클릭 시 확대)</figcaption>
-              </figure>
-              <figure class="diagram-sub-item">
-                <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 2번 방: 균열 통과 중반 좌/우 갈림길에서 왼쪽 폐허(빨간 원) 건물 내부 (전멸기 파동 주의)">
-                  <img src="./images/red_room_2.jpg" alt="빨간 테두리 2번 비밀 방 왼쪽 폐허 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
-                </button>
-                <figcaption>2번 방 · 균열 통과 중반 왼쪽 건물 (파동 주의!) (클릭 시 확대)</figcaption>
-              </figure>
-              <figure class="diagram-sub-item">
-                <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 3번 방: 4넴 직전 마지막 긴 뿌리 아래(빨간 원)로 내려가 천장 구멍 점프 진입">
-                  <img src="./images/red_room_3.jpg" alt="빨간 테두리 3번 비밀 방 네자렉 직전 뿌리 아래 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
-                </button>
-                <figcaption>3번 방 · 네자렉 앞 마지막 뿌리 아래 천장 구멍 (클릭 시 확대)</figcaption>
-              </figure>
-            </div>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="TjfqQOSwo4E" data-caption="빨간 테두리 3방 퍼즐 위치 영상 (시루s)">
-              <img src="./images/yt_TjfqQOSwo4E.jpg" alt="악몽의 뿌리 숨겨진 노드 퍼즐 3곳 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-            </button>
-            <figcaption>숨겨진 노드 퍼즐 3곳 위치 (0:57 첫 번째 · 2:18 두 번째 · 3:11 세 번째) · <a href="https://www.youtube.com/watch?v=TjfqQOSwo4E" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
-          </figure>
-          <div class="danger-box">
-            <h4>심안 공명 퍼즐 치명적 주의 (취소 불가!)</h4>
-            <ul>
-              <li><strong>오답 연결 시 세션 영구 실패:</strong> 다른 레이드와 달리 오답 문양을 쏴도 재사격으로 취소할 수 없습니다. 잘못 연결하면 "전리품이 돌이킬 수 없는 피해를 입었습니다"(Your spoils have suffered irrecoverable damage.) 문구가 뜨고 인스턴스를 초기화해 처음부터 다시 해야 합니다.</li>
-              <li><strong>2번 방 파동 주의:</strong> 전멸기 파동을 막으려고 피난처를 만들 때 반대 속성을 건드리지 않습니다. 또는 파동 직후 들어가 빠르게 연결하고 나옵니다.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. 도전 4종 -->
-      <section id="sec-challenges" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">도전</span>
-          <div>
-            <h2>도전 (챌린지) 4종 공략</h2>
-            <p class="section-lead">도전을 완료하면 추가 상자(마스터는 숙련자 무기 포함)를 얻습니다. 칭호 '꿈의 전사(Dream Warrior)' 업적(마스터 전 도전 완료 포함)과 경이 초기 획득 확률 상승에도 반영됩니다.</p>
-          </div>
-        </div>
-
-        <div class="challenge-grid">
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">1넴 · 대재앙</span>
-              <h3>빛나는 고통 (Illuminated Torment)</h3>
-            </div>
-            <p><strong>조건:</strong> 모든 박해자를 '빛의 들판' 버프를 가진 수호자가 마지막 일격으로 처치합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 잡몹조가 박해자 체력을 딸피로 깎아 두고 러너가 버프를 들고 마무리합니다. 또는 모두 모체 노드 근처에 모여 같이 빛 버프를 받은 순간 한꺼번에 터트립니다. (버프 없이 죽이면 즉시 실패)</p>
-          </article>
-
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">2넴 · 분열</span>
-              <h3>십자 포화 (Crossfire)</h3>
-            </div>
-            <p><strong>조건:</strong> 틈을 건너거나 위층으로 올라갈 때 본인 쪽 점프대가 아니라 반대편 구역의 팀원이 쏴 준 점프대만 씁니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 균열은 점프대로만 건너야 하므로 열정의 칼날·갈고리 스킵은 실패입니다. 점프 횟수를 최소화하는 교차 러닝(빛둠둠빛빛)을 쓰고, 버프 없는 잡몹조 1명이 러너 콜에 맞춰 반대쪽 점프대 스위치를 쏴 줍니다. (양 러너가 버프를 들고 동시에 건널 때는 양쪽 발판이 모두 즉시 작동해야 실패하지 않음)</p>
-          </article>
-
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">3넴 · 대우주</span>
-              <h3>우주적 평형 (Cosmic Equilibrium)</h3>
-            </div>
-            <p><strong>조건:</strong> 1차 행성 정렬에서 왼쪽 구역 행성 전부를 어둠으로, 오른쪽 구역 행성 전부를 빛으로 교차 정렬합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 평소와 정반대입니다. 한 페이즈에 양쪽에서 각 2개(총 4개)씩 옮기므로 정확히 2번의 행성 변화 회전으로 좌 어둠 6 / 우 빛 6 완전 반전을 완성합니다. 중앙 쐐기를 잘못 쏘지 않게 주의합니다. 2차 중앙 반납 때도 빛/어둠 행성을 가져오는 구역이 좌우 반전됩니다.</p>
-          </article>
-
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">4넴 · 네자렉</span>
-              <h3>전원 참가 (All Hands)</h3>
-            </div>
-            <p><strong>조건:</strong> 딜 페이즈 전까지 6명 모두 빛 노드 1개와 어둠 노드 1개를 각각 연결하고, 양쪽 마지막(6번) 노드는 동시에 완성합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 왼 1·2·3 / 우 1·2·3 순번을 정하고 각자 앞쪽 1~3번을 먼저 완성합니다. 피난처 타임에 왼조와 오른조가 자리를 통째로 맞바꿔 뒤쪽 4~6번을 잇습니다. 피난처 생성은 1인 1노드 제한에 들어가지 않아 누가 만들어도 됩니다. 마지막 6번 두 명은 보이스 카운트("3, 2, 1")에 맞춰 동시에 쏩니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 10. 경이 산탄총 '조건부 최종성' & 드랍 테이블 -->
-      <section id="sec-loot" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">드랍</span>
-          <div>
-            <h2>경이 산탄총 '조건부 최종성' · 촉매제 &amp; 드랍 테이블</h2>
-            <p class="section-lead">전설 무기 6종 모두 <strong>심안 공명(빨간 테두리) 패턴 5개 제작</strong>과 업데이트 9.7.0의 <strong>장비 단계(Gear Tier) 강화 제작</strong>을 지원하며, 레이드 업적 달성 시 경이 초기 획득 확률이 올라갑니다. 경이 산탄총에는 2026년 6월 <strong>촉매제</strong>가 추가됐습니다.</p>
-          </div>
-        </div>
-
-        <div class="catalyst-panel">
-          <div class="catalyst-media">
-            <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 산탄총: 조건부 최종성 (Conditional Finality · 시공/태양 이중 탄창)">
-              <img src="./images/conditional_finality.jpg" alt="데스티니 가디언즈 경이 산탄총 조건부 최종성" class="zoomable-img" width="1920" height="1080" />
-            </button>
-          </div>
-          <div class="catalyst-info">
-            <h3>조건부 최종성 (Conditional Finality · 시공 경이 산탄총)</h3>
-            <p>4넴 <strong>네자렉</strong> 처치 시 확률 드랍됩니다. (PvE·PvP 최상위권 산탄총 · 레이드 업적을 완료할수록 초기 획득 확률 상승 — 인포그래픽 기준 최대 10개 업적)</p>
-            <ul class="bullet-list">
-              <li><strong>분열된 판정 (Split Decision):</strong> 이중 총열이 <strong>시공</strong> 피해와 <strong>태양</strong> 피해로 나뉘어 발사됩니다. 저지 불가 용사에게 강합니다.</li>
-              <li><strong>초인과적 산탄 (Paracausal Pellets):</strong> 대부분의 시공 산탄을 명중시키면 대상을 <strong>얼리고</strong>, 대부분의 태양 산탄을 명중시키면 대상을 <strong>점화</strong>(인게임 설명문 표기는 "소각")시켜 용사 견제·순간 폭딜에 독보적입니다.</li>
-              <li><strong>조건부 최종성 촉매제 (Conditional Finality Catalyst · 2026-06 업데이트 9.7.0 추가):</strong> 악몽의 뿌리 <strong>네자렉</strong>에게서 얻습니다. 일반 난이도는 확률 드랍, <strong>마스터 네자렉 첫 클리어는 확정</strong>으로 보도됐고 무기를 먼저 보유해야 합니다(Nerds Chalk · PC Gamer는 "레이드 무작위 드랍"으로만 표기). 완성 조건은 이 무기로 <strong>대상 400 처치</strong>.</li>
-              <li><strong>촉매제 효과:</strong> <strong>치유 탄창 (Heal Clip)</strong> — 결정타 직후 재장전하면 본인과 주변 아군에게 치료 부여 · <strong>서리 도둑 (Rimestealer)</strong> — 이 무기로 시공 수정을 파괴하거나 빙결된 대상을 처치하면 서리 방어구 획득.</li>
-            </ul>
-          </div>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 전설 무기 6종 (기원 속성: 조화 공명 · 전용 속성: 초인과적 친화)">
-                <img src="./images/ron_weapons.jpg" alt="악몽의 뿌리 전설 무기 6종 외형 모음" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-              </button>
-              <figcaption>악몽의 뿌리 전설 무기 6종 · '재구성 / 탄약 되감기 / 초인과적 친화' (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <div class="img-switcher" data-img-switcher>
-                <div class="img-switcher-bar">
-                  <span class="img-switcher-label">드랍표 버전</span>
-                  <div class="img-switcher-tabs" role="tablist" aria-label="드랍 테이블 이미지 버전 전환">
-                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-loot-v1" aria-selected="true" tabindex="0">한국어 무기표</button>
-                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-loot-v2" aria-selected="false" tabindex="-1">전체 (무기+방어구 · 영문)</button>
-                  </div>
-                </div>
-                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-loot-v1">
-                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 한국어 네임드별 무기 드랍표 (좌→우 1·2·3·4넴 · Steam 한국어 가이드)">
-                    <img src="./images/kr_loot_table.png" alt="악몽의 뿌리 1~4넴 한국어 무기 드랍 테이블" class="zoomable-img" width="1520" height="913" />
-                  </button>
-                  <figcaption>한국어 무기 드랍표 (좌→우 1·2·3·4넴 무기명·탄종·속성 표시) (클릭 시 확대)</figcaption>
-                </div>
-                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-loot-v2" hidden>
-                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 악몽의 뿌리 네임드별 드랍 테이블 인포그래픽 (무기·방어구·경이 업적 · 2023년 제작본)">
-                    <img src="./images/loot_table.jpg" alt="악몽의 뿌리 드랍 테이블 인포그래픽 (영문)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-                  </button>
-                  <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (무기·방어구·경이 업적 · 2023년 제작본이라 촉매제 미표기) (클릭 시 전체 화면 확대)</figcaption>
-                </div>
-              </div>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ron-loot-caption">
-          <table class="data-table">
-            <caption id="ron-loot-caption">악몽의 뿌리 네임드별 드랍 무기 및 방어구 (한국어 공식 무기명 · 인포그래픽과 대조 완료)</caption>
-            <thead>
-              <tr>
-                <th>네임드</th>
-                <th>드랍 무기 (전부 심안 공명 패턴 5개로 제작 가능)</th>
-                <th>드랍 방어구 (워록 증오 · 헌터 두려움 · 타이탄 괴로움)</th>
-                <th>추천 속성 / 파밍 포인트</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>1넴 · 대재앙</th>
-                <td data-label="드랍 무기"><strong>브라이어의 경멸</strong> (태양 선형 융합 소총)<br /><strong>코락시스의 괴로움</strong> (초월 중화기 유탄 발사기)<br /><strong>네사의 봉헌</strong> (공허 정밀 납탄 산탄총)</td>
-                <td data-label="드랍 방어구">머리(투구), 팔, 가슴</td>
-                <td data-label="비고">브라이어의 경멸(<em>탄약 되감기/재구성 + 집중된 분노·포위</em>) · 네사의 봉헌(<em>재구성 + 초인과적 친화</em>)</td>
-              </tr>
-              <tr>
-                <th>2넴 · 분열</th>
-                <td data-label="드랍 무기"><strong>마이켈의 숭배</strong> (초월 속사 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>네사의 봉헌</strong> (공허 산탄총)</td>
-                <td data-label="드랍 방어구">팔, 가슴, 다리</td>
-                <td data-label="비고">아카시아의 실의(<em>탄약 되감기/재구성 + 백열</em>) 더블 스페셜·태양 빌드 최상위권</td>
-              </tr>
-              <tr>
-                <th>3넴 · 대우주</th>
-                <td data-label="드랍 무기"><strong>마이켈의 숭배</strong> (초월 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>루퍼스의 분노</strong> (초월 속사 자동 소총)</td>
-                <td data-label="드랍 방어구">가슴, 다리, 직업 아이템</td>
-                <td data-label="비고"><strong>루퍼스의 분노</strong>(<em>재구성/폭파 전문가·탄약 되감기 + 초인과적 친화·대상 조준·부화</em>) 1순위 인기 무기</td>
-              </tr>
-              <tr>
-                <th>4넴 · 네자렉</th>
-                <td data-label="드랍 무기"><strong>이전 전투의 모든 전설 무기 6종 중 랜덤</strong><br />+ <strong>조건부 최종성 (시공 경이 산탄총)</strong></td>
-                <td data-label="드랍 방어구">머리(투구), 다리, 직업 아이템</td>
-                <td data-label="비고">3방 퍼즐 성공 시 네자렉 옆에 <strong>확정 빨간 테두리 상자</strong> 추가 스폰</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-card" style="margin-top: 16px;">
-          <h3>기원 속성 · 강화 제작 · 방어구 세트 보너스 · 확정 빨테 2중 획득</h3>
-          <ul class="bullet-list">
-            <li><strong>주간 최대 2개 확정 심안 공명(빨간 테두리):</strong> 3방 퍼즐 보너스 상자(주 1회 1개)와 별개로, 막넴 네자렉 최종 전리품 상자에서 <strong>정복의 전리품(Spoils of Conquest) 20개</strong>(2023년 인포그래픽 기준 · 9.7.0 이후 가격은 다시 확인하지 못함)로 주 1회 심안 공명 무기를 구매할 수 있습니다. (패턴을 모두 모은 뒤에는 심안 상자에서 5단계 방어구가 나올 수 있습니다.)</li>
-            <li><strong>추천(피처드) 레이드 로테이션 (업데이트 9.7.0):</strong> 매주 레이드 2개·던전 2개가 추천 활동으로 지정되고, 악몽의 뿌리가 추천인 주에는 전투·도전 보상을 <strong>반복 파밍</strong>할 수 있습니다. 추천 주 일반 난이도는 심안 공명 무기 또는 5단계 방어구, 마스터는 여기에 도전 보상으로 <strong>숙련자 무기</strong>가 추가되며(상자 상점에서 숙련자 무기는 전리품 25개), 숨겨진 상자는 5단계 방어구(주 1회)입니다. 추천이 아닌 주에는 일반 난이도에서 심안 공명 무기 확률 + 3단계 방어구가 나옵니다. (Blueberries.gg 2026-06 기준)</li>
-            <li><strong>기원 속성 — 조화 공명 (Harmonic Resonance):</strong> 이 세트의 무기를 여러 개 장착하면 재장전 속도와 조작성이 오르고, <em>빛과 어둠을 휘두르는 대상</em>(박해자·네자렉 등)에 대한 공격력이 증가합니다.</li>
-            <li><strong>전용 속성 초인과적 친화 (Paracausal Affinity) &amp; 강화 제작:</strong> 무기 정렬에 맞는 에너지 유형으로 결정타를 내면 잠시 피해가 증가합니다(빛 결정타 → 전기·태양·공허 무기 / 어둠 결정타 → 시공·초월 무기). 제작 무기는 무기 레벨 <strong>11</strong>에 장비 단계 2(강화된 좌·우 속성), <strong>25</strong>에 단계 4(강화 부품), <strong>30</strong>에 단계 5(강화된 기원 속성)로 올릴 수 있고, 숙련자 무기도 같은 단계 업그레이드를 받습니다.</li>
-            <li><strong>방어구 세트 보너스 (증오/두려움/괴로움):</strong> 2세트 <em>악몽 (Bad Dreams)</em> — 하위직업 약화 효과가 걸린 대상에게 결정타를 내면 점점 높은 확률로 힘의 보주 생성 · 4세트 <em>꿈 섭취자 (Dream-Devourer)</em> — 강력한 전투원에게 필살기를 쓰면 <strong>섭취</strong> 획득 + 섭취 중 전투원에게 받는 피해 저항 증가.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 11. 진행도 체크리스트 (localStorage 연동) -->
-      <section id="sec-checklist" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">체크</span>
-          <div class="checklist-header-row">
-            <div>
-              <h2>악몽의 뿌리 주간 진행도 체크리스트</h2>
-              <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_root_of_nightmares_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
-            </div>
-            <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
-          </div>
-        </div>
-
-        <div class="checklist-progress-bar">
-          <div class="progress-header">
-            <span>총 완료 항목</span>
-            <strong id="main-progress-text">0 / 18 (0%)</strong>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="checklist-grid">
-          <fieldset class="check-group">
-            <legend>네임드 클리어 (4)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 대재앙 (노드 &amp; 박해자)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 분열 (1~3층 점프대)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 대우주 (조아르크)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 마지막 고통의 신 네자렉</span></label>
-          </fieldset>
-
-          <fieldset class="check-group">
-            <legend>숨겨진 상자 &amp; 빨간 테두리 (4)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (1넴→2넴 절벽 구멍 · 박해자 석상)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (균열 통과 끝 어둠 파편 사격)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="red-puzzle" /><span>확정 빨테 · 시작 3씨앗 &amp; 3방 퍼즐 완료</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="red-vendor" /><span>확정 빨테 · 네자렉 최종 상자 정복의 전리품 20개 구매</span></label>
-          </fieldset>
-
-          <fieldset class="check-group">
-            <legend>도전 4종 (4)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 · 빛나는 고통 (빛 버프로 박해자 막타)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 · 십자 포화 (반대편에서 점프대 작동)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 · 우주적 평형 (좌 어둠 / 우 빛 전체 교차)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 · 전원 참가 (전원 빛1·어둠1 + 6번 동시)</span></label>
-          </fieldset>
-
-          <fieldset class="check-group">
-            <legend>칭호 &amp; 경이 드랍률 UP 업적 (6)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-1" /><span>1넴 업적 · 사이오닉 제거 (사이온 1초 이내 동시 처치)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-2" /><span>2넴 업적 · 방어 준비 (층 노드 완성 전 향기 처치 금지)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-3" /><span>3넴 업적 · 단일 궤도 (한 행성 변화에 통찰 중복 금지)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-4" /><span>4넴 업적 · 동시성 (양쪽 노드 5초 내 활성화)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-strand" /><span>하위직업 업적 · 꿈 방직공 (6인 전원 초월 클리어)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-exotic" /><span>주간 '조건부 최종성' · 촉매제 파밍 확인</span></label>
-          </fieldset>
-        </div>
-      </section>
-
-      <!-- 12. 참고 가이드 및 원본 출처 -->
-      <footer id="sec-sources" class="card section-block footer-sources">
+ <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+ <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
+ <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <div class="topbar-inner">
+ <div class="topbar-brand">
+ <a href="../" class="hub-back-link">← 목록</a>
+ <strong class="topbar-title">악몽의 뿌리</strong>
+ </div>
+ <nav class="topbar-tabs" aria-label="구간 빠른 이동">
+ <a href="#sec-prep">메타/세팅</a>
+ <a href="#sec-terms">공용 기믹</a>
+ <a href="#sec-1">1넴 대재앙</a>
+ <a href="#sec-2">2넴 분열</a>
+ <a href="#sec-chasm">균열 통과</a>
+ <a href="#sec-3">3넴 대우주</a>
+ <a href="#sec-4">4넴 네자렉</a>
+ <a href="#sec-chests">상자/빨테</a>
+ <a href="#sec-challenges">도전</a>
+ <a href="#sec-loot">경이/드랍</a>
+ <a href="#sec-checklist">체크리스트</a>
+ </nav>
+ <div class="topbar-controls">
+ <a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/18</a>
+ </div>
+ </div>
+ </header>
+
+ <main id="main-content" class="main-content">
+ <!-- 히어로 배너 -->
+ <section class="hero-card">
+ <div class="hero-media">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 테라포밍된 목격자 피라미드 기함">
+ <img src="./images/hero_ron.jpg" alt="데스티니 가디언즈 악몽의 뿌리 레이드 전경 키 아트" class="zoomable-img" width="1920" height="1080" />
+ </button>
+ <span class="zoom-hint">클릭하여 확대</span>
+ </div>
+ <div class="hero-body">
+ <div class="badge-row">
+ <span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준 (장비 단계 · 방어구 세트 · 촉매제 반영)</span>
+ <span class="badge badge-cyan">등장 용사: 보호막 (1·2넴 · 마스터 전 구간) / 저지 불가 (2넴 마스터)</span>
+ </div>
+ <h1>악몽의 뿌리 듀얼 모니터 실시간 공략</h1>
+ <p class="hero-desc">
+ 여행자의 빛으로 테라포밍된 목격자의 기함 <em>정수</em> 내부에서 <strong>빛의 들판·어둠의 유동 노드 연결</strong>과 <strong>행성 정렬</strong> 기믹을 돌파해 부활한 고통의 신 네자렉을 처치하는 6인 기갑단 레이드입니다.
+ 공팟 숙련 기준 1~2인 러닝 속도가 매우 빠르며, 매주 1회 <strong>단일 런 3방 퍼즐</strong>로 확정 <strong>심안 공명(공팟 콜아웃 "빨간 테두리/빨테")</strong> 무기를 챙길 수 있습니다.
+ </p>
+ <div class="hero-stats">
+ <div class="stat-pill">
+ <span class="stat-label">전투 구간</span>
+ <strong>총 4개 네임드 (1~4넴)</strong>
+ </div>
+ <div class="stat-pill">
+ <span class="stat-label">숨겨진 상자</span>
+ <strong>상자 2개 + 빨간 테두리 퍼즐</strong>
+ </div>
+ <div class="stat-pill">
+ <span class="stat-label">확정 빨간 테두리</span>
+ <strong>3방 퍼즐 + 막넴 상자(20전리품)</strong>
+ </div>
+ <div class="stat-pill">
+ <span class="stat-label">레이드 경이</span>
+ <strong>조건부 최종성 + 촉매제 (2026-06 추가)</strong>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- 1. 사전 준비 & 메타 로드아웃 -->
+ <section id="sec-prep" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">01</span>
+ <div>
+ <h2>사전 준비 &amp; 구간별 메타 로드아웃</h2>
+ <p class="section-lead"><strong>러너조 기동력</strong>(열정의 칼날·갈고리·이카루스 질주)과 <strong>1·2넴 대보호막 · 3·4넴 보스 화력</strong>을 분리해 세팅하면 쾌적합니다.</p>
+ </div>
+ </div>
+
+ <div class="meta-grid">
+ <article class="sub-card">
+ <h3>보스 딜 &amp; 러너/잡몹 추천 장비</h3>
+ <ul class="bullet-list">
+ <li><strong>러너조 (1·2·4넴 핵심):</strong> <strong>열정의 칼날 검 + 갈고리(초월 수류탄)</strong> 또는 워록 이카루스 질주로 노드 연결 동선을 극단적으로 단축할 수 있습니다. (단, 2넴 도전 <em>십자 포화</em> 시 이동기 스킵 금지)</li>
+ <li><strong>1·2넴 (대보호막 &amp; 박해자):</strong> 일반 난이도 1·2넴에 <strong>보호막 거상</strong>(보호막 용사 · 대보호막/보호막 관통 수단 필요)이 꾸준히 나옵니다. 1넴 <strong>박해자</strong>는 어깨→가슴 정밀 타격만 박히므로 <strong>선형 융합 소총·저격총·기관총</strong>이 좋으며, 시공 빙결·초월 구속으로 무력화할 수도 있습니다.</li>
+ <li><strong>3넴 (조아르크) &amp; 4넴 (네자렉) 보스 딜:</strong> 조아르크와 네자렉 모두 체력이 낮은 편이라 <strong>걀라르호른 + 전설 로켓 발사기, 중화기 유탄 발사기, 여왕의 배반자·소우주, 천둥의 왕/검·천둥충돌</strong> 등 어떤 최신 메타 딜 조합으로도 1~2페이즈 컷이 무난합니다.</li>
+ <li><strong>4넴 네자렉 필수 유틸:</strong> 네자렉은 딜타임 중 <strong>억압(궁극기 해제)</strong> 근접/점프 찍기를 계속 날리므로 <strong>빛의 샘</strong> 워록 1~2명이 매우 안정적입니다.</li>
+ </ul>
+ </article>
+
+ <article class="sub-card">
+ <h3>마스터 난이도 &amp; 생존 세팅</h3>
+ <ul class="bullet-list">
+ <li><strong>일반 vs 마스터 용사 구분:</strong> 일반에서는 <strong>1·2넴만 보호막 거상</strong>이 나옵니다. <strong>마스터</strong>에서는 1넴 보호막 거상이 더 많이 나오고, 2넴(분열)은 층마다 후반에 <strong>저지 불가 소각병</strong>이 추가되며, 3넴은 <em>지상파 부관</em>이, 4넴은 <em>위명의 거상</em>이 <strong>보호막 거상</strong>으로 바뀝니다. (Shacknews 마스터 변경점 기준)</li>
+ <li><strong>3넴 태양 저항 &amp; 4넴 공허 저항:</strong> 조아르크의 태양(화염) 폭격과 네자렉의 공허·사이오닉 폭발이 매우 아픕니다. 가슴 방어구 피해 저항을 태양/공허에 맞춰 주세요.</li>
+ <li><strong>3·4넴 특수 적:</strong> 3넴 1·2차 행성 정렬의 <em>지상파 부관 거상</em>은 반드시 결정타를 낸 사람이 <em>행성 통찰</em> 버프를 얻으므로 단발 폭딜 무기(산탄총·융합소총)가 좋습니다.</li>
+ </ul>
+ </article>
+ </div>
+ </section>
+
+ <!-- 2. 공용 기믹 & 용어 표 -->
+ <section id="sec-terms" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">02</span>
+ <div>
+ <h2>핵심 공용 기믹 &amp; 용어 · 피난처 규칙</h2>
+ <p class="section-lead">1·2·4넴 공통인 노드 연결과 피난처 교차 생성 규칙이 공략의 80%입니다.</p>
+ </div>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="모체 노드(버프 노드)와 씨앗 노드: 원형 오라 안으로 들어가 사격하면 팀원 모두 버프 획득">
+ <img src="./images/kr_gimmick_node.webp" alt="악몽의 뿌리 씨앗 노드 및 버프 오라 모습" class="zoomable-img" loading="lazy" width="1000" height="318" />
+ </button>
+ <figcaption>노드 · 오라 안에서 사격 시 20초 버프 획득 및 다음 노드 실선 표시 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빛의 들판(하양 · 왼쪽)과 어둠의 유동(주황 · 오른쪽) 버프 노드">
+ <img src="./images/kr_gimmick_buffs.webp" alt="빛의 들판 노드와 어둠의 유동 노드 비교" class="zoomable-img" loading="lazy" width="1000" height="266" />
+ </button>
+ <figcaption>빛의 들판(하양) vs 어둠의 유동(주황/검정) · 교차 사격 시 피난처 생성 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 행성 정렬: 빛(흰색) 행성과 어둠(주황) 행성 구분 모습">
+ <img src="./images/kr_gimmick_planet.webp" alt="3넴 대우주 빛 행성과 어둠 행성 외형 비교" class="zoomable-img" loading="lazy" width="1000" height="321" />
+ </button>
+ <figcaption>행성 통찰 · 빛(파랑/흰색) vs 어둠(주황) 행성 시각 구분 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ron-terms-caption">
+ <table class="data-table">
+ <caption id="ron-terms-caption">공용 버프 · 전멸기 · 노드 규칙 정리</caption>
+ <thead>
+ <tr>
+ <th>기믹 / 버프</th>
+ <th>획득 / 발동 조건</th>
+ <th>효과 및 핵심 주의점</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <th>빛의 들판 / 어둠의 유동</th>
+ <td data-label="획득">빛(하얀) 또는 어둠(주황) 모체 노드(버프를 주는 오라 노드 · 공팟 콜아웃) 오라 안에서 사격</td>
+ <td data-label="효과"><strong>20초</strong> 지속. 다음 미완성 노드로 가는 실선이 보입니다. 그 노드를 쏴 연결하거나(2넴) 무적 향기 몹을 타격할 수 있습니다. 같은 모체 노드에서 버프를 3회 획득(사격)하면 오라가 다음 연결 노드로 전진합니다.</td>
+ </tr>
+ <tr>
+ <th>노드 분열 (사고 원인)</th>
+ <td data-label="발생">버프를 가진 팀원이 있는 상태에서 모체 노드를 재사격</td>
+ <td data-label="결과"><em>"광휘의 노드가 분열되었습니다"</em>(어둠 쪽은 <em>"어둠의 노드가 분열되었습니다"</em>) 문구가 뜨고 버프 구체가 몇 초간 사라져 연결이 끊깁니다. 모체 노드는 <strong>러너가 다음 노드를 연결해 버프를 쓴 직후</strong>에만 다시 쏩니다.</td>
+ </tr>
+ <tr>
+ <th>빛의 피난처 / 어둠의 피난처</th>
+ <td data-label="생성">빛 버프로 이미 연결된 어둠 노드(모체 오라 제외) 사격 → 어둠의 피난처<br />어둠 버프로 이미 연결된 빛 노드(모체 오라 제외) 사격 → 빛의 피난처</td>
+ <td data-label="효과">피난처에 들어가면 약 15초 보호 버프가 붙고, 다시 밟으면 갱신됩니다. 4넴은 <strong>네자렉 어깨 파괴 파동 색</strong>(노랑=어둠, 푸른 흰색=빛)과 같은 피난처를 밟아야 삽니다. 4넴 피난처는 이미 연결된 반대 속성 노드 중 모체 오라가 없는 노드(보통 반대편 1번 노드)를 쏴야 생깁니다. 오라가 떠 있는 모체 노드를 쏘면 그 구역 버프만 받습니다.</td>
+ </tr>
+ <tr>
+ <th>행성 통찰 / 행성 친화 / 행성 변화</th>
+ <td data-label="발생">3넴 지상파 부관(거상) 처치</td>
+ <td data-label="효과">거상 막타를 친 수호자가 행성 통찰로 자기 구역 행성의 빛/어둠을 식별합니다. 행성 아래에서 상호작용(행성 조율)하면 행성 친화(행성 소지 상태 · 사망해도 유지)가 붙습니다. 행성 변화 타이머가 끝나기 전에 목적지에서 상호작용(행성 정렬)해 넣습니다.</td>
+ </tr>
+ <tr>
+ <th>전멸 타이머</th>
+ <td data-label="발생">1넴 광범위한 공포 · 2넴 축출 임박</td>
+ <td data-label="효과">1넴은 약 30초에서 시작하고 박해자를 잡을 때마다 약 30초 연장됩니다. 2넴은 층마다 약 2분이며 연장 수단이 없습니다. 0초가 되면 전멸합니다.</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <!-- 3. 1넴: 대재앙 -->
+ <section id="sec-1" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">1넴</span>
+ <div>
+ <h2>대재앙 — 맹공격에서 살아남기</h2>
+ <p class="section-lead">러너가 빛 노드를 잇는 동안 잡몹조가 사이온 2기 → 박해자(네자렉의 공동)를 잡아 전멸 타이머를 늘리는 전투입니다. (등장 용사: 보호막 거상)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">빛 노드를 차례로 이어 4구역을 돌파한다 — <mark>광범위한 공포 0초면 전멸</mark></p>
+ <p class="key-roles">러너 1~2명 (노드 연결) · 잡몹·박해자조 4~5명</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">모체 노드 사격</span>
+ <span class="key-step-desc">오라 안에서 쏴 빛의 들판 20초 획득</span>
+ </li>
+ <li>
+ <span class="key-step-title">다음 노드 연결</span>
+ <span class="key-step-desc">빛줄기 끝 작은 구체 사격 → 모체로 돌아와 리필</span>
+ </li>
+ <li>
+ <span class="key-step-title">사이온 2기 컷</span>
+ <span class="key-step-desc">보호막 돔 안으로 들어가 처치 → 박해자 소환</span>
+ </li>
+ <li>
+ <span class="key-step-title">박해자 컷</span>
+ <span class="key-step-desc">어깨 2곳 → 가슴, 타이머 약 30초 연장</span>
+ </li>
+ <li>
+ <span class="key-step-title">4구역 반복</span>
+ <span class="key-step-desc">구역별 노드 4 → 5 → 6 → 7개</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>광범위한 공포 타이머(약 30초)가 0초 도달</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>보호막 거상</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>러너 이동 중 모체 노드 재사격 금지 (노드 분열)</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"완!" · "모체 쏜다" · "박해자 왼쪽"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="1넴 대재앙 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-1-v1" aria-selected="true" tabindex="0">한국어 지도</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-1-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-1-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 한국어 전체 지도 (좌하단 1페이즈 → 우상단 4페이즈 · 시작/빛/끝 노드·사이온·박해자 범례)">
+ <img src="./images/kr_map_1nem.jpg" alt="1넴 대재앙 한국어 전체 지도 및 시작·빛·끝 노드·사이온·박해자 범례" class="zoomable-img" width="1272" height="1168" />
+ </button>
+ <figcaption>1넴 대재앙 한국어 전체 지도 · 좌하단 입구(1페이즈) → 우상단(4페이즈) 진행 · 파랑=시작 노드 / 흰원=빛 노드 / 노랑=끝 노드 / 주황=사이온 / 빨강=박해자 (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-1-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 영문 상세 지도 (Phase I~IV 노드 위치, 사이온 스폰 원, 박해자 스폰 다이아 · u/pryanie)">
+ <img src="./images/map_1nem_cataclysm.jpg" alt="1넴 대재앙 영문 상세 지도 (Phase 1~4, 사이온·박해자 위치 · u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
+ </button>
+ <figcaption>1넴 대재앙 영문 상세 지도 (u/pryanie) · 좌측 입구 → Phase I~IV 진행 · 청록=빛 노드 / 빨간 원=사이온 / 빨간 마름모=박해자 (클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 노드 연결 GIF: 빛의 들판 버프 획득 후 빛줄기가 가리키는 다음 빈 구체 사격">
+ <img src="./images/kr_1nem_node.gif" alt="1넴 노드 연결 가이드 빛줄기 및 구체 사격 GIF" class="zoomable-img" loading="lazy" width="533" height="300" />
+ </button>
+ <figcaption>노드 연결 · 빛줄기가 가리키는 위치의 작은 구체 사격 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 사이온: 보호막 돔 안으로 직접 들어가야 처치 가능">
+ <img src="./images/kr_1nem_psion.jpg" alt="1넴 면역 구체를 두른 사이온 모습" class="zoomable-img" loading="lazy" width="636" height="239" />
+ </button>
+ <figcaption>사이온 · 돔 안으로 들어가 컷 (2기를 잡아야 박해자 소환) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 박해자(네자렉의 공동): 처치 시 광범위한 공포 타이머 약 30초 연장 (어깨→가슴 약점)">
+ <img src="./images/kr_1nem_tormentor.jpg" alt="1넴 박해자 등장 모습" class="zoomable-img" loading="lazy" width="636" height="302" />
+ </button>
+ <figcaption>박해자 · 어깨 두 개 파괴 후 가슴 약점 집중 사격 (약 +30초) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 다음 노드 표시: 연결된 노드에서 뻗은 빛줄기 끝 발판 위에만 작은 구체가 생성됨">
+ <img src="./images/kr_1nem_next_node.jpg" alt="1넴 연결된 노드에서 다음 노드 방향으로 뻗은 빛줄기" class="zoomable-img" loading="lazy" width="636" height="323" />
+ </button>
+ <figcaption>다음 노드 찾기 · 빛줄기가 가리키는 발판에만 작은 구체 생성 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="diagram-figure">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 대재앙 한국어 지도 (시루s판) — 왼쪽 아래 = 레이드 시작 지점 · 번호 1~4 = 구역 · 초록 원 = 노드 / 별 초록 = 시작·전환점 노드 / 빨강 = 사이온 / 노란 삼각 = 박해자(네자렉의 공동) (제작: 시루s · team-hexagon 배포)">
+ <img src="./images/siru_map_1nem.webp" alt="1넴 대재앙 한국어 지도 시루s판 (구역 1~4, 노드, 시작·전환점 노드, 사이온, 박해자 위치)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>1넴 지도 (시루s판) · 왼쪽 = 시작, 오른쪽 = 4구역 · 숫자 = 구역 번호 · 노란 삼각 = 그 구역 박해자 위치 (위 지도와 방향이 다릅니다) (클릭 시 확대)</figcaption>
+ </figure>
+
+ <div class="video-grid">
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="zvhyq1ISBO4" data-yt-start="179" data-caption="1넴 대재앙 맵과 기믹 해설 영상 (시루s)">
+ <img src="./images/yt_zvhyq1ISBO4.jpg" alt="1넴 대재앙 맵과 기믹 해설 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">2:59부터</span>
+ </button>
+ <figcaption>1넴 맵과 기믹을 지도 위에서 해설 (2023년 영상 · 0:14 레이드 전체 기믹 · 6:07 팀 배치) · <a href="https://www.youtube.com/watch?v=zvhyq1ISBO4&amp;t=179s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s)</figcaption>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="oiMBMhKh1VM" data-yt-start="82" data-caption="1넴 대재앙 공략 영상 (연이브)">
+ <img src="./images/yt_oiMBMhKh1VM.jpg" alt="악몽의 뿌리 1넴 대재앙 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">1:22부터</span>
+ </button>
+ <figcaption>1넴 대재앙 한국어 공략 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=oiMBMhKh1VM&amp;t=82s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+ </figure>
+ </div>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="1넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-1-runner" aria-selected="true" tabindex="0">러너조 (1~2명)</button>
+ <button type="button" role="tab" id="tab-1-ads" aria-selected="false" tabindex="-1">잡몹 · 박해자조 (4~5명)</button>
+ <button type="button" role="tab" id="tab-1-master" aria-selected="false" tabindex="-1">마스터 &amp; 노드 분열 방지</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-1-runner" tabindex="0">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>시작:</strong> 레이드 배너 앞 모체 노드를 오라 안에서 쏘면 전투가 시작되고 광범위한 공포 타이머가 돕니다.</li>
+ <li><strong>구역별 노드 수:</strong> 구역(페이즈)마다 <code>4 → 5 → 6 → 7개</code>로 늘어납니다.</li>
+ <li><strong>모체 노드 이동:</strong> 같은 모체 노드에서 버프를 3회 사격(획득)하면 오라가 다음 연결 노드로 전진합니다. 시작점까지 돌아가지 말고 지금 오라가 빛나는 가장 앞 모체 노드에서 받습니다.</li>
+ <li><strong>2인 교대 러닝:</strong> 러너는 1명으로도 충분합니다. 2명이면 모체 오라 안에서 같이 버프를 받고 각자 하나씩 쏴 2개를 한꺼번에 채운 뒤 모체로 돌아와 더 빠릅니다.</li>
+ <li>한 명이 노드를 못 찍었는데 모체 노드를 먼저 쏘면 분열합니다. "완!" 콜을 확인하고 쏩니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-1-ads" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>노드 사격 금지:</strong> 잡몹조는 실수로라도 빛 노드를 쏘지 않습니다. 러너가 모체 노드를 쏠 때 오라 안에 같이 서 있으면 함께 버프를 받습니다.</li>
+ <li><strong>사이온 2기 즉시 처치:</strong> 구역마다 무작위 두 곳에 뜹니다. 보호막 돔 안으로 들어가야 피해가 들어갑니다.</li>
+ <li><strong>박해자 소환:</strong> 사이온을 둘 다 잡으면 <em>"고통이 박해자를 불러냅니다"</em> 문구와 함께 박해자가, 반대편에는 보호막 거상이 나옵니다.</li>
+ <li><strong>타이머 연장:</strong> 박해자를 잡으면 <em>"증오심이 잠시 지연됩니다"</em> 문구와 함께 타이머가 늘고 사이온이 다시 나옵니다. 한 구역에서 연장은 최대 2회(Steam 한국어 가이드).</li>
+ <li><strong>박해자 시간 이월:</strong> 페이즈가 거의 끝날 때 뜬 박해자는 살려 둡니다. 다음 페이즈가 시작돼 타이머가 다시 30초로 돌 때 잡으면 60초로 출발합니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-1-master" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>마스터 변경점:</strong> 보호막 거상이 한 차례 더 나오고 백인대장이 태양 보호막을 두릅니다(Shacknews). 화력이 아파 생존이 위험하니 대보호막 무기로 즉시 정리합니다.</li>
+ <li><strong>노드 분열 대처:</strong> 잠시 기다렸다가 노드가 재생성되면 바로 모체 노드에 다시 모입니다. 시간이 부족하면 남은 20초 즈음 미리 모체 노드 앞에서 대기합니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>광범위한 공포 0초 도달:</strong> 타이머(약 30초) 안에 그 구역 노드를 다 잇거나 박해자를 잡아 연장하지 못하면 전멸합니다. 구역을 완성하면 <em>"증오가 멈춥니다"</em> 문구와 함께 타이머가 잠시 멈춥니다.</li>
+ <li><strong>노드 분열 사고:</strong> 러너가 버프를 들고 가는 중에 다른 사람이 모체 노드를 쏘면 노드가 사라져 시간을 크게 잃습니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 4. 2넴: 분열 -->
+ <section id="sec-2" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">2넴</span>
+ <div>
+ <h2>분열</h2>
+ <p class="section-lead">양분된 탑을 점프대로 오가며 1층 → 2층 → 3층의 빛·어둠 노드를 잇고 무적 향기 백인대장을 처치합니다. (등장 용사: 보호막 거상 · 마스터는 층마다 저지 불가 소각병 추가)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">3개 층에서 빛·어둠 노드를 지그재그로 잇는다 — <mark>층마다 약 2분 제한</mark></p>
+ <p class="key-roles">러너조 (빛·어둠 노드) · 잡몹·향기 몹조</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">좌 어둠 · 우 빛 분담</span>
+ <span class="key-step-desc">2층만 좌우 반전, 3층은 1층과 동일</span>
+ </li>
+ <li>
+ <span class="key-step-title">1→6번 지그재그 연결</span>
+ <span class="key-step-desc">짝수는 건너편, 홀수 3·5번은 본진 새 모체</span>
+ </li>
+ <li>
+ <span class="key-step-title">점프대로 균열 횡단</span>
+ <span class="key-step-desc">발판 뒤쪽에 붙어 쐐기 사격</span>
+ </li>
+ <li>
+ <span class="key-step-title">향기 백인대장 컷</span>
+ <span class="key-step-desc">같은 구역 버프가 있어야 피해가 들어감</span>
+ </li>
+ <li>
+ <span class="key-step-title">끝 점프대로 위층 이동</span>
+ <span class="key-step-desc">3층까지 완료하면 클리어</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>축출 임박 약 2분 안에 한 층 노드 12개 미완성</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>보호막 거상 · 마스터는 저지 불가 소각병 추가</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>러너 이동 중 모체 노드 재사격 금지 (노드 분열)</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"2번 완" · "3번 완, 모체 이동" · "버프 받으세요"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="2넴 분열 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-2-v1" aria-selected="true" tabindex="0">한국어 1~3층</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-2-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-2-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 1~3층 한국어 전체 지도 (1→6번 노드 · 1층▶2층 · 2층▶3층 점프대 · 빛/어둠 구역)">
+ <img src="./images/kr_map_2nem.png" alt="2넴 분열 1층~3층 한국어 전체 지도 및 노드 1~6·점프대 범례" class="zoomable-img" width="760" height="1025" />
+ </button>
+ <figcaption>2넴 분열 한국어 1~3층 전체 지도 · 1·3층(좌 어둠/우 빛) · 2층(좌 빛/우 어둠 반전) · 파랑 화살표=층간 이동 점프대 (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-2-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 영문 상세 지도 (시작 모체=▲, 연결 노드 1~5 표기, 빨강=점프대 · u/pryanie)">
+ <img src="./images/map_2nem_scission.jpg" alt="2넴 분열 영문 상세 지도 (1~3층 노드 및 점프대 · u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
+ </button>
+ <figcaption>2넴 분열 영문 상세 지도 (u/pryanie) · 시작 모체(▲) + 1~5번 표기 (한국어 지도의 1→6과 동일 경로) · 빨강=점프대 (클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 1층 빛 기준 지그재그 연결 순서 (1 시작 노드 → 2 → 3 → 4 → 5 → 6 끝 노드)">
+ <img src="./images/kr_2nem_order.jpg" alt="2넴 1층 빛 노드 1번에서 6번 지그재그 연결 순서 도식" class="zoomable-img" loading="lazy" width="1520" height="838" />
+ </button>
+ <figcaption>노드 연결 순서 · 1(시작)→2(반대)→3(본진)→4(반대)→5(본진)→6(끝) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 시작 노드 — 왼쪽 주황빛 = 활성화된 어둠 노드, 오른쪽 흰빛 = 활성화된 빛 노드 (Steam 한국어 가이드 · SCA)">
+ <img src="./images/kr_2nem_nodes_active.jpg" alt="활성화된 어둠 노드와 빛 노드를 나란히 비교한 인게임 화면" class="zoomable-img" loading="lazy" width="636" height="268" />
+ </button>
+ <figcaption>활성 노드 · 왼쪽 어둠(주황) / 오른쪽 빛(흰색) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 노드 방향 — 연결한 노드에서 나온 빛줄기가 다음 노드 쪽을 가리킴 (Steam 한국어 가이드 · SCA)">
+ <img src="./images/kr_2nem_node_beam.jpg" alt="노드에서 다음 노드 방향으로 뻗은 빛줄기 인게임 화면" class="zoomable-img" loading="lazy" width="636" height="219" />
+ </button>
+ <figcaption>빛줄기가 가리키는 쪽이 다음 노드 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 한국어 빛 구역 기준 층간 이동 경로 (1F 우측 빛 → 2F 좌측 빛 → 3F 우측 빛)">
+ <img src="./images/kr_2nem_route.jpg" alt="2넴 분열 1층에서 3층 상승 이동 경로 도식" class="zoomable-img" loading="lazy" width="1920" height="768" />
+ </button>
+ <figcaption>층간 상승 경로 · 빛 기준 1F 우 → 2F 좌 → 3F 우 지그재그 상승 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 무적 정예 '화려함의 향기 / 부패의 향기': 빛·어둠 버프가 있어야 처치 가능">
+ <img src="./images/kr_2nem_scent.jpg" alt="2넴 화려함의 향기 정예 백인대장 인게임 스샷" class="zoomable-img" loading="lazy" width="636" height="233" />
+ </button>
+ <figcaption>향기 정예 · 러너가 모체 노드 쏠 때 같이 서서 버프 받고 처치 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 분열 구역 이동 점프대: 모서리 다이아 쐐기를 사격해 작동">
+ <img src="./images/kr_2nem_jumppad.jpg" alt="2넴 분열 점프대 장치 모습" class="zoomable-img" loading="lazy" width="636" height="222" />
+ </button>
+ <figcaption>점프대 · 발판 뒤(S키)에 바짝 붙어 쐐기 사격 시 최대 고도로 점프 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 보호막 거상(보호막 용사): 한 층 노드를 약 80% 이었을 때 등장">
+ <img src="./images/kr_2nem_barrier_colossus.jpg" alt="2넴 분열 보호막 거상 용사 인게임 스크린샷" class="zoomable-img" loading="lazy" width="636" height="305" />
+ </button>
+ <figcaption>보호막 거상 · 층 후반에 등장하는 보호막 용사 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="Teq3mFbBKXk" data-caption="2넴 분열 공략 영상 (연이브)">
+ <img src="./images/yt_Teq3mFbBKXk.jpg" alt="악몽의 뿌리 2넴 분열 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>2넴 분열 한국어 공략 전체 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=Teq3mFbBKXk" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+ </figure>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="2넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-2-run" aria-selected="true" tabindex="0">러너조 (2인 · 1인 · 교차)</button>
+ <button type="button" role="tab" id="tab-2-ads" aria-selected="false" tabindex="-1">잡몹 &amp; 향기 몹조</button>
+ <button type="button" role="tab" id="tab-2-tips" aria-selected="false" tabindex="-1">점프대 요령 &amp; 마스터</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-2-run" tabindex="0">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>① 구역별 2인 러너 (내부 3·5 / 외부 2·4·6 · 한국 공팟 정석):</strong> 한 구역에 내부 러너(1·3·5번 본진)와 외부 러너(2·4·6번 반대편)를 둡니다.</li>
+ <li>외부가 <code>1번</code>에서 버프를 받고 건너가 <code>2번</code> 연결 콜 → 내부가 <code>1번</code>에서 받아 <code>3번</code> 연결(3번이 새 모체) → 외부가 본진으로 돌아와 <code>3번</code>에서 받아 <code>4번</code> 연결 → 같은 순으로 <code>6번</code>까지. "완!" 콜 뒤에 모체를 쏴 분열을 막습니다.</li>
+ <li><strong>② 1인 러너 (1인 1속성):</strong> 빛 러너 1명(빛 <code>1→6</code>), 어둠 러너 1명(어둠 <code>1→6</code>)이 혼자 왕복합니다. 6번을 마치면 반대 구역에 서 있으니 다음 층 점프대로 엇갈려 올라가거나 다시 건너갑니다.</li>
+ <li><strong>③ 숙련 교차 러닝 (도전 십자 포화 필수):</strong> 빛1→빛2로 건너간 뒤 돌아오지 않고 그 자리의 어둠1(또는 3)→어둠3/어둠4… 식으로 서 있는 쪽 속성을 교차 연결해 점프 횟수를 크게 줄입니다. 양쪽 호흡이 안 맞으면 분열하니 콜이 필수입니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-2-ads" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>버프 받기:</strong> 1명은 일반 잡몹·보호막 거상을 계속 밉니다. 나머지는 러너가 모체 노드(1·3·5번)를 쏠 때 오라에 같이 서서 버프를 받습니다.</li>
+ <li>버프를 받은 뒤 화려함의 향기(빛 구역)/부패의 향기(어둠 구역) 백인대장을 잡습니다.</li>
+ <li><strong>보호막 거상:</strong> 한 층 노드를 약 80% 이으면 나옵니다(Steam 한국어 가이드).</li>
+ <li><strong>향기 무리 정리 후 위층 이동:</strong> 양쪽 6번 노드가 모두 연결되면 약 2분짜리 전멸 타이머(축출 임박)가 멈추고 후반부(5~6번 쪽)에 향기 무리가 여럿 뜹니다. 활성 모체 노드에서 버프를 받아 잡으면 가장 끝 층간 이동 점프대(지도 파란 화살표)가 열립니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-2-tips" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>점프대 낙사/물리 버그 방지:</strong> 발판 중앙에서 <code>S</code>키로 벽에 최대한 붙어 멈춘 채 쏩니다. 특히 워록은 발사 직후 살짝 점프(활공 캔슬)하거나 열정의 칼날·갈고리를 보험으로 두면 낙사를 막습니다. (도전 때는 이동기 금지)</li>
+ <li><strong>마스터 변경점:</strong> 층마다 후반에 저지 불가 소각병이 추가됩니다(Shacknews). 일반에서도 3층에는 소각병이 섞여 나옵니다(Steam 한국어 가이드). 저지 불가 + 대보호막 수단을 미리 나눕니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>축출 임박 약 2분 초과:</strong> 한 층 노드 12개(빛 1~6 + 어둠 1~6)를 약 2분 안에 다 못 이으면 벽이 밀려와 전원 낙사합니다. 박해자처럼 타이머를 늘릴 수단은 없습니다.</li>
+ <li><strong>단독 모체 사격으로 노드 분열:</strong> 잡몹조가 버프를 받으려고 러너가 뛰는 도중 모체 노드를 혼자 쏘면 러너 진행이 끊겨 2분 초과로 이어집니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 5. 이동 구간: 균열 통과 -->
+ <section id="sec-chasm" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">이동</span>
+ <div>
+ <h2>균열 통과 — 점프맵 &amp; 피난처 생존</h2>
+ <p class="section-lead">2넴과 3넴 사이의 거대한 계곡 구간입니다. 주기적으로 오는 네자렉의 전멸기 파동을 어둠의 피난처로 버티며 건넙니다. (2번 상자 및 빨간 테두리 2번 방 포함)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">노드로 길을 열고 점프맵을 건넌다 — <mark>파동은 어둠의 피난처로 버틴다</mark></p>
+ <p class="key-roles">조 분배 없음 — 노드 담당이 길을 열고 전원 이동</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">초반 노드 연결</span>
+ <span class="key-step-desc">빛·어둠 노드를 끝까지 이으면 길 개방</span>
+ </li>
+ <li>
+ <span class="key-step-title">빛의 들판 받기</span>
+ <span class="key-step-desc">길가 빛 노드 오라 안에서 사격</span>
+ </li>
+ <li>
+ <span class="key-step-title">어둠 노드 사격</span>
+ <span class="key-step-desc">어둠의 피난처 생성, 안에서 버프 약 15초</span>
+ </li>
+ <li>
+ <span class="key-step-title">전원 문 앞 집결</span>
+ <span class="key-step-desc">6명이 모이면 파동이 멈추고 문 개방</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 없음 — 피난처 버프 없이 파동에 닿으면 개별 사망</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>빨간 테두리 2번 방 · 2번 숨겨진 상자가 이 구간</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"파동 온다" · "피난처 여기"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="균열 통과 초반: 길목의 빛·어둠 노드를 2넴처럼 끝까지 이으면 뿌리 길이 열림">
+ <img src="./images/kr_chasm_nodes.jpg" alt="균열 통과 초반 뿌리 통로와 어둠 노드" class="zoomable-img" loading="lazy" width="1264" height="556" />
+ </button>
+ <figcaption>초반 · 빛·어둠 노드를 끝까지 이어 길 열기 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="균열 통과 구간 어둠의 피난처: 빛의 들판을 받은 상태로 어둠 노드를 쏴 피난처 생성 (우측 상단 구체에서 노란 장막이 퍼져 나옴)">
+ <img src="./images/kr_chasm_refuge.jpg" alt="균열 통과 점프맵 어둠 피난처 기둥 앞 모습" class="zoomable-img" loading="lazy" width="636" height="262" />
+ </button>
+ <figcaption>후반 · 우측 상단 구체에서 노란 장막이 퍼지기 전에 '어둠의 피난처' 생성 (버프 약 15초) (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="N828GyswO-8" data-caption="균열 통과(2.5넴) 공략 영상 (연이브)">
+ <img src="./images/yt_N828GyswO-8.jpg" alt="악몽의 뿌리 2.5넴 균열 통과 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>균열 통과(2.5넴) 한국어 공략 전체 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=N828GyswO-8" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+ </figure>
+
+ <ul class="bullet-list">
+ <li><strong>초반 길 열기:</strong> 초입 길목의 빛·어둠 노드를 2넴과 같은 방식으로 끝까지 이으면 뿌리 길이 열립니다.</li>
+ <li><strong>피난처 생성:</strong> 이후 구간은 전멸 파동 타이머가 계속 돕니다. 근처 빛 노드를 쏴 빛의 들판을 얻고 어둠 노드를 쏘면 어둠의 피난처가 열립니다.</li>
+ <li>피난처 안에서 버프(약 15초)를 받은 상태여야 맵 구석에서 퍼져 오는 노란 장막에 죽지 않습니다.</li>
+ <li>6명 전원이 끝 문 앞에 도착하면 파동이 멈추고 문이 열립니다.</li>
+ <li><strong>보너스 챙기기:</strong> 중간 왼쪽 폐허 건물 안에 빨간 테두리 2번 방이, 맨 끝 계단 위 절벽 아래 어둠 파편 너머에 2번 숨겨진 상자가 있습니다. (스크린샷은 <a href="#sec-chests">상자/퍼즐 섹션</a> 참고)</li>
+ </ul>
+ </section>
+
+ <!-- 6. 3넴: 대우주 -->
+ <section id="sec-3" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">3넴</span>
+ <div>
+ <h2>대우주 — 행성의 해설자 조아르크</h2>
+ <p class="section-lead">좌(빛)·우(어둠) 삼각 발판 4곳에서 발판마다 1개씩 섞인 틀린 행성을 좌우로 맞교환합니다(1차). 이어서 중앙에 뜬 3개 행성 색에 맞춰 중앙 발판 3개에 행성을 반납(2차)하면 딜 페이즈입니다. (일반 용사 없음 · 마스터 보호막 거상)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">행성을 좌 빛·우 어둠으로 정렬해 조아르크를 잡는다 — <mark>정렬 실패 시 행성 충돌 전멸</mark></p>
+ <p class="key-roles">발판조 4명 (행성 정렬) · 나머지 잡몹</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">백인대장 → 거상 컷</span>
+ <span class="key-step-desc">발판 담당이 막타, 행성 통찰 획득</span>
+ </li>
+ <li>
+ <span class="key-step-title">틀린 행성 맞교환</span>
+ <span class="key-step-desc">좌의 어둠 2개 ↔ 우의 빛 2개, 같은 높이끼리</span>
+ </li>
+ <li>
+ <span class="key-step-title">중앙 3행성 색 콜</span>
+ <span class="key-step-desc">거상을 다시 잡고 좌·중·우 색 확인</span>
+ </li>
+ <li>
+ <span class="key-step-title">중앙에 행성 반납</span>
+ <span class="key-step-desc">한 발판에서 1개씩, 색 맞춰 L·MID·R</span>
+ </li>
+ <li>
+ <span class="key-step-title">색 맞는 발판에서 딜</span>
+ <span class="key-step-desc">다수 색 → 반대 색 → 다수 색 순서</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>시간 초과 또는 중앙 행성 색 오정렬 시 행성 충돌</dd></div>
+ <div class="key-fact key-fact-dps"><dt>딜</dt><dd>2차 반납 직후, 중앙 발판 3개를 차례로 밟으며</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>일반 없음 · 마스터 보호막 거상</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"빛 상단 2번" · "좌 빛, 중 어둠, 우 빛" · "다음 발판"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="3넴 대우주 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-3-v1" aria-selected="true" tabindex="0">한국어 (상단 123)</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-3-v2" aria-selected="false" tabindex="-1">영문 상세 (하단 123)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-3-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 한국어 전체 구조도 (L 빛 구역 · R 어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R 보스딜 위치)">
+ <img src="./images/kr_map_3nem.jpg" alt="3넴 대우주 한국어 전체 구조도 및 상단 123 하단 456 행성 번호·L MID R 딜 발판" class="zoomable-img" width="1273" height="1054" />
+ </button>
+ <figcaption>3넴 대우주 한국어 전체 구조도 · 좌(L)=빛 구역 · 우(R)=어둠 구역 · 상단 1·2·3 / 하단 4·5·6 · 중앙 L/MID/R=보스딜 위치 (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-3-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 영문 상세 지도 (u/pryanie · 주의: 영문 지도는 아래 1·2·3 / 위 4·5·6 표기)">
+ <img src="./images/map_3nem_macrocosm.jpg" alt="3넴 대우주 영문 상세 지도 (아래 123 위 456 행성 번호 · u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
+ </button>
+ <figcaption>3넴 대우주 영문 상세 지도 (u/pryanie) · 좌=빛 / 우=어둠 · ※ 영문 지도는 아래 1·2·3 / 위 4·5·6 표기이므로 한국 공팟과 상하 번호가 반대입니다 (클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="한국 공팟 표준 3넴 1차 행성 정렬 GIF (L/R 각각 상단 123 · 하단 456 기준 빛/어둠 맞교환)">
+ <img src="./images/kr_3nem_planets.gif" alt="3넴 대우주 한국어 1차 행성 정렬 애니메이션 도식" class="zoomable-img" loading="lazy" width="636" height="334" />
+ </button>
+ <figcaption>1차 정렬 · 상단 123 · 하단 456 맞바꾼 뒤 중앙 공허 쐐기 사격으로 조기 전환 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 1차 정렬 실전 GIF: 행성 변화가 끝나면 지정한 행성들이 방을 가로질러 서로 자리를 바꿈">
+ <img src="./images/kr_3nem_mid_planets.gif" alt="3넴 대우주 행성이 방을 가로질러 자리를 바꾸는 인게임 GIF" class="zoomable-img" loading="lazy" width="636" height="171" />
+ </button>
+ <figcaption>1차 정렬 실전 · 행성 변화가 끝나면 지정한 행성이 좌우로 날아가 자리 교환 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 2차 반납 후 딜 페이즈: 중앙 행성 3개(빛·어둠·빛) 아래 발판 중 조아르크 오라 색과 같은 발판을 밟고 사격">
+ <img src="./images/kr_3nem_dps.gif" alt="3넴 대우주 조아르크 딜 페이즈 발판 활성화 모습" class="zoomable-img" loading="lazy" width="636" height="256" />
+ </button>
+ <figcaption>조아르크 딜 · 중앙 3행성(2:1) 아래 발판을 보스 오라 색 순서대로 밟기 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 대우주 전경: 입구에서 본 조아르크 단상과 좌(빛)·우(어둠) 행성, 중앙 3행성">
+ <img src="./images/kr_3nem_arena.jpg" alt="3넴 대우주 경기장 전경과 좌우 행성 배치" class="zoomable-img" loading="lazy" width="636" height="252" />
+ </button>
+ <figcaption>경기장 전경 · 입구 시점, 좌=빛 구역 / 우=어둠 구역 / 정면=보스 단상 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="jxCl46tWlb4" data-caption="3넴 대우주 공략 영상 (연이브)">
+ <img src="./images/yt_jxCl46tWlb4.jpg" alt="악몽의 뿌리 3넴 대우주 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>3넴 대우주 한국어 공략 전체 영상 (0:00~4:28 3넴 · 이후 4넴 가는 길) · <a href="https://www.youtube.com/watch?v=jxCl46tWlb4" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+ </figure>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="3넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-3-p1" aria-selected="true" tabindex="0">1차 행성 정렬 (4인 발판조)</button>
+ <button type="button" role="tab" id="tab-3-p2" aria-selected="false" tabindex="-1">2차 중앙 행성 반납</button>
+ <button type="button" role="tab" id="tab-3-dps" aria-selected="false" tabindex="-1">보스 딜 &amp; 발악 주의</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-3-p1" tabindex="0">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>자리 분배:</strong> 발판 4명(빛 상 123, 빛 하 456, 어둠 상 123, 어둠 하 456) + 중앙 잡몹 2명.</li>
+ <li>발판 4명은 지상파 부관 거상의 막타를 본인이 직접 쳐야 행성 통찰이 켜집니다.</li>
+ <li><strong>번호 읽기:</strong> 한국어 지도 번호는 삼각 발판마다 <code>꼭대기 → 왼쪽 아래 → 오른쪽 아래</code> 순서입니다. 상단 발판 <code>1·2·3</code> = 보스 단상 쪽, 하단 발판 <code>4·5·6</code> = 입구 쪽.</li>
+ <li>왼쪽(빛) 구역은 2·5번이 바깥쪽 / 3·6번이 중앙 쪽, 오른쪽(어둠) 구역은 2·5번이 중앙 쪽 / 3·6번이 바깥쪽입니다.</li>
+ <li><strong>맞교환:</strong> 짝(상단↔상단, 하단↔하단 또는 대각선)을 맞춰 자기 발판의 틀린 행성을 집습니다. 건너편에서 상대가 집어 간 틀린 행성 자리에 넣습니다.</li>
+ <li><strong>사망해도 유지:</strong> 행성 조율로 얻은 행성 친화 버프는 죽어도 사라지지 않습니다. 제한 시간 안에 빠르게 부활해 반납합니다.</li>
+ <li><strong>중앙 공허 쐐기 사격:</strong> 양쪽 4개 발판의 행성 지정이 끝나면 행성 변화 타이머를 기다리지 말고 중앙 공중의 작은 쐐기(공명 노드)를 쏴 바로 페이즈를 넘깁니다. 잘못 옮겼을 때도 이 쐐기를 쏘면 1차를 리셋해 다시 시도할 수 있습니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-3-p2" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>연동 행성 식별 (빛2+어둠1 또는 어둠2+빛1):</strong> 1차에 성공하면 <em>"연동된 행성들이 모습을 드러냅니다"</em> 문구와 함께 중앙 백인대장 → 거상이 다시 나옵니다.</li>
+ <li>거상을 잡아 통찰이 켜진 사람이 왼쪽·가운데·오른쪽 중앙 행성 3개의 색을 부릅니다. (예: "좌 빛, 중 어둠, 우 빛!")</li>
+ <li><strong>한 발판 1행성 제한:</strong> 한 삼각 발판에서 행성 1개를 들면 그 발판 나머지 2개가 잠깁니다. 중앙에 빛이 2개 필요하면 빛 위(123) 1명 + 빛 아래(456) 1명이 하나씩 들고 중앙 해당 발판(<code>L/MID/R</code>)으로 갑니다.</li>
+ <li><strong>딜 시작:</strong> 반납 후 다시 중앙 쐐기를 쏘면 조아르크가 단상에서 내려오며 딜 페이즈가 시작됩니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-3-dps" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>발판 밟는 순서:</strong> 조아르크의 보호막이 벗겨지면 가장 수가 많은 색 발판(빛2+어둠1이면 빛 중 1개)이 먼저 켜집니다 → 딜을 일정량 넣으면 <em>"해설자가 집중을 이동시킵니다"</em> 문구와 함께 보호막이 감기며 반대 색으로 바뀝니다 → 마지막 3번째 발판.</li>
+ <li><strong>발판 버프:</strong> 발판을 밟으면 빛의 들판/어둠의 유동 버프(Shacknews 기준 약 7초)가 붙습니다. 버프만 있으면 발판 위에 계속 서 있지 않아도 피해가 들어갑니다.</li>
+ <li><code>L/MID/R</code> 중앙 바닥에 빛의 샘을 깔고, 버프가 끊기기 전에 발판을 다시 스쳐 갱신하며 딜합니다.</li>
+ <li><strong>체력 눈금:</strong> 발판마다 체력 바의 눈금까지 깎아야 다음 발판으로 이어집니다. 눈금에 닿으면 2초쯤 더 쏘고 반대 색 발판으로 이동합니다(u/pryanie 지도).</li>
+ <li>눈금을 못 채우면 남은 발판을 쓰지 못합니다. 발판 3개를 다 쓰면 조아르크가 다시 면역이 되어 1차 정렬부터 반복합니다.</li>
+ <li><strong>발악 주의:</strong> 마지막 눈금(발악 페이즈)에 닿으면 유독 긴 무적 변신 연출 뒤 연속 딜 페이즈가 열립니다. 발악에서 시간을 끌면 행성 충돌로 전멸합니다.</li>
+ <li>발악 때도 보스 오라 색에 맞는 발판을 밟습니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>행성 충돌 전멸:</strong> 정렬을 제한 시간 안에 못 끝내거나(1차 정렬 기회는 총 3회 — Steam 한국어 가이드), 2차에서 중앙 3행성과 다른 색 행성을 넣으면 행성이 충돌해 전멸합니다.</li>
+ <li><strong>거상 막타 스틸:</strong> 중앙 잡몹조나 다른 사람이 지상파 부관 거상 막타를 치면 발판 담당이 행성 색을 못 봅니다.</li>
+ <li><strong>1회성 발판 중복 밟기:</strong> 이미 소모된 발판을 밟아 버프를 못 받으면 조아르크에게 딜이 거의 들어가지 않습니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 7. 4넴: 네자렉 -->
+ <section id="sec-4" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">4넴</span>
+ <div>
+ <h2>마지막 고통의 신, 네자렉</h2>
+ <p class="section-lead">러너 2명이 빛·어둠 노드를 각 6개씩 잇고, 어그로 1~2명이 어깨·가슴 약점을 부숴 전멸기 속성을 알리고 띄우기 패턴을 막은 뒤 폭딜하는 최종 보스전입니다. (일반 용사 없음 · 마스터 보호막 거상)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">빛·어둠 노드를 6개씩 이어 네자렉 딜을 연다 — <mark>전멸기는 같은 색 피난처로</mark></p>
+ <p class="key-roles">러너 2명 (빛·어둠) · 보스 어그로·잡몹조 4명</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">양쪽 노드 6개씩 연결</span>
+ <span class="key-step-desc">좌 빛 러너 · 우 어둠 러너</span>
+ </li>
+ <li>
+ <span class="key-step-title">어깨 2곳 파괴 → 색 콜</span>
+ <span class="key-step-desc">노랑은 어둠, 푸른 흰색은 빛</span>
+ </li>
+ <li>
+ <span class="key-step-title">가슴 파괴로 어그로</span>
+ <span class="key-step-desc">네자렉의 증오를 보스조가 가져옴</span>
+ </li>
+ <li>
+ <span class="key-step-title">콜 색 피난처 생성</span>
+ <span class="key-step-desc">반대 버프로 연결된 노드(보통 1번) 사격</span>
+ </li>
+ <li>
+ <span class="key-step-title">완성 후 가슴 깨고 딜</span>
+ <span class="key-step-desc">빛·어둠 줄기가 꽂히면 단차 위에서 폭딜</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸 파동과 같은 색 피난처 버프가 없으면 전멸</dd></div>
+ <div class="key-fact key-fact-dps"><dt>딜</dt><dd>양쪽 노드 완성 후 가슴 파괴 → 면역 전까지</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>일반 없음 · 마스터 보호막 거상</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"어둠!" · "빛!" · "가슴 깼다" · "피난처 1번"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="4넴 네자렉 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-4-v1" aria-selected="true" tabindex="0">한국어 가이드 지도</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-4-v2" aria-selected="false" tabindex="-1">영문 상세 (u/pryanie)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-4-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 노드·거상 배치도 (Steam 한국어 가이드 수록 · 좌=빛 노드 START→END / 우=어둠 노드 START→END / 빨간 마름모=거상 / 상단 중앙=네자렉)">
+ <img src="./images/kr_map_4nem.png" alt="4넴 네자렉 노드·거상·보스 위치 지도 (Steam 한국어 가이드)" class="zoomable-img" width="761" height="766" />
+ </button>
+ <figcaption>4넴 네자렉 지도 (Steam 한국어 가이드) · 하단=입구 · 좌=빛 노드 / 우=어둠 노드 · 빨간 마름모=거상 · 상단 중앙=네자렉 (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-4-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 영문 상세 지도 (좌 LIGHT SIDE START→1→2/3→4/5→END, 우 DARK SIDE START→1→2/3→4/5→END, 거상 스폰 표시, 좌측 단차 hatred cheese spot · u/pryanie)">
+ <img src="./images/map_4nem_nezarec.jpg" alt="4넴 네자렉 영문 상세 지도 및 빛·어둠 노드 경로·거상 위치·좌측 안전 단차 (u/pryanie)" class="zoomable-img" loading="lazy" width="5120" height="2880" />
+ </button>
+ <figcaption>4넴 네자렉 영문 상세 지도 (u/pryanie) · 좌=빛 · 우=어둠 · 좌측 hatred cheese spot=안전 단차 딜 포인트 (클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 전멸기: 등에서 광채를 낸 뒤 전멸 파동 시전 — 맞는 색 피난처 버프가 없으면 사망">
+ <img src="./images/kr_4nem_wipe_aura.gif" alt="4넴 네자렉이 광채를 낸 뒤 전멸 파동을 시전하는 GIF" class="zoomable-img" loading="lazy" width="636" height="312" />
+ </button>
+ <figcaption>전멸기 · 네자렉이 광채를 내면 곧 파동 — 어깨를 깼을 때 본 색(흰빛=빛 / 노랑=어둠)의 피난처로 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 피난처 생성: 반대 버프 소지 상태에서 이미 연결된 반대쪽 노드(보통 1번)를 쏴 피난처 개방">
+ <img src="./images/kr_4nem_refuge_create.gif" alt="4넴 반대 버프로 연결된 반대쪽 노드를 쏴 피난처 생성하는 모습" class="zoomable-img" loading="lazy" width="636" height="261" />
+ </button>
+ <figcaption>피난처 생성 · 반대 버프로 연결 완료된 반대 노드(모체 오라 제외 · 보통 1번) 사격 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉의 증오: 걸린 수호자가 발밑 사이오닉 폭발로 계속 공중에 띄워짐 — 보스조가 가슴 약점을 깨서 가져옴">
+ <img src="./images/kr_4nem_hatred.gif" alt="4넴 네자렉의 증오에 걸려 공중으로 띄워지는 GIF" class="zoomable-img" loading="lazy" width="636" height="252" />
+ </button>
+ <figcaption>네자렉의 증오 · 걸리면 계속 띄워짐 → 보스조가 가슴 약점을 깨서 회수 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 네자렉 딜 페이즈: 양쪽 6노드 완료 시 중앙 단차 또는 좌측 안전 단차에서 폭딜">
+ <img src="./images/kr_4nem_dps_plate.jpg" alt="4넴 네자렉 딜 페이즈 중앙 단차 위치 스크린샷" class="zoomable-img" loading="lazy" width="636" height="226" />
+ </button>
+ <figcaption>딜 페이즈 위치 · 중앙 단차 또는 좌/우 단차 위 빛의 샘에서 안정적 딜링 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 위명의 거상: 맵 상단 고정 위치에서 스폰 — 마스터에서는 보호막 거상으로 교체">
+ <img src="./images/kr_4nem_colossus.jpg" alt="4넴 네자렉 구간 위명의 거상 스폰 위치 스크린샷" class="zoomable-img" loading="lazy" width="636" height="330" />
+ </button>
+ <figcaption>위명의 거상 · 맵 상단 고정 스폰, 잡몹조 최우선 처치 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="HMBp0zLY1DE" data-caption="4넴 네자렉 공략 영상 (연이브)">
+ <img src="./images/yt_HMBp0zLY1DE.jpg" alt="악몽의 뿌리 4넴 네자렉 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>4넴 네자렉 한국어 공략 전체 영상 (2023년 영상 · 기믹 동일) · <a href="https://www.youtube.com/watch?v=HMBp0zLY1DE" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+ </figure>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="4넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-4-run" aria-selected="true" tabindex="0">러너 &amp; 피난처 담당 (2명)</button>
+ <button type="button" role="tab" id="tab-4-aggro" aria-selected="false" tabindex="-1">보스 어그로 &amp; 잡몹조 (4명)</button>
+ <button type="button" role="tab" id="tab-4-dps" aria-selected="false" tabindex="-1">딜 페이즈 &amp; 안전 단차 팁</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-4-run" tabindex="0">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>빛(좌) / 어둠(우) 6개씩 연결:</strong> 영문 상세 지도 기준 <code>START</code> 모체 노드에서 버프를 받고 <code>1</code> → <code>2/3</code> 표기 2곳 → <code>4/5</code> 표기 2곳 → <code>END</code> 순서로 6개를 잇습니다.</li>
+ <li><code>2/3</code>·<code>4/5</code>는 각각 2곳이고, 둘 중 어느 쪽이 먼저 켜질지는 매번 다릅니다. 빛줄기를 보고 따라갑니다.</li>
+ <li>모체 노드는 같은 노드를 3번 쏘면 다음 노드로 옮겨 갑니다.</li>
+ <li><strong>피난처 만들기 (교차 규칙):</strong> 보스조가 "어둠!"을 부르면 빛 러너(빛 버프 소지)가 이미 연결된 어둠 노드 중 모체 오라가 없는 노드(보통 반대편 1번 노드)를 쏴 어둠의 피난처를 만듭니다. "빛!"을 부르면 어둠 러너가 이미 연결된 빛 노드(보통 1번)를 쏩니다.</li>
+ <li>보통 시작 직후 피난처 담당 1~2명이 미리 모체 버프를 받고, 반대쪽 1번 노드가 연결되자마자 대기합니다.</li>
+ <li><strong>초고속 스킵 주의:</strong> 러너 둘 다 열정의 칼날·갈고리 숙련자면 전멸기 전에 6노드를 다 이어 스킵할 수 있습니다. 다만 2페이즈부터 전멸기 발동이 조금 빨라지니, 공팟은 무리하지 말고 피난처 1개를 만드는 편이 안전합니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-4-aggro" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>보스조 1순위 (양 어깨 파괴 → 색 콜):</strong> 전투 시작 후 네자렉의 양 어깨가 빛나면 저격총·선형 융합 소총 등으로 빠르게 터트립니다.</li>
+ <li>터질 때 번쩍이는 빛줄기/안개 색이 노랑(주황)=어둠 / 푸른 흰색=빛입니다. 거상 미사일에 시야가 가려 놓치기 쉽습니다.</li>
+ <li><strong>보스조 2순위 (가슴 파괴 → 네자렉의 증오 회수):</strong> 네자렉은 화력팀원 한 명에게 네자렉의 증오를 걸어 발밑 사이오닉 폭발로 계속 공중에 띄웁니다(방방이 · 러너가 걸리면 치명적).</li>
+ <li>이때 열리는 가슴 약점을 연사 무기(기관단총·자동 소총 등 흰탄)로 즉시 부숩니다. 증오(약 10초)가 가슴을 깬 사람에게 옮겨 오고 네자렉이 그 사람을 쫓습니다.</li>
+ <li><strong>잡몹조 핵심:</strong> 맵 상단 양쪽에 고정 스폰되는 위명의 거상의 집속 미사일은 화면을 가리고 둔화를 걸어 보스조·러너조를 함께 방해합니다. 거상과 중앙 잡몹을 최우선으로 잡습니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-4-dps" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>딜 시작:</strong> 양쪽 노드가 모두 완성된 상태에서 네자렉의 가슴 약점을 한 번 더 깨면 빛·어둠 줄기가 네자렉에게 꽂히며 딜 페이즈가 열립니다(Steam 한국어 가이드 · Shacknews).</li>
+ <li>네자렉이 면역이 되면 억압을 거는 내려찍기를 준비합니다. 흩어져 처음 자리로 돌아갑니다.</li>
+ <li><strong>딜 위치 (중앙 깃발 앞 또는 좌/우 안전 단차):</strong> 네자렉은 딜타임 내내 돌진 내려찍기(억압 부여)와 순간이동을 반복합니다. 맵 중앙이나 지도 표시 좌측 빛 <code>2/3</code> 단차 또는 우측 단차 위에 빛의 샘을 깔고 네자렉을 아래쪽으로 유도하면 내려찍기/밀쳐내기를 거의 맞지 않습니다.</li>
+ <li><strong>발악 페이즈:</strong> 마지막 눈금 이하로 깎이면 짧은 무적 뒤 발악에 들어가지만 추가 기믹은 없습니다. 전멸기가 터지기 전에 남은 화력을 모두 쏟습니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>피난처 색 오판:</strong> 어깨 파동 색과 반대되는 피난처를 밟으면 전멸 파동(압도적인 에너지)에 전멸합니다.</li>
+ <li><strong>모체 노드 사격:</strong> 오라가 떠 있는 모체 노드를 쏘면 피난처가 아니라 버프만 받습니다. 이미 연결된 다른 노드(보통 1번)를 쏩니다.</li>
+ <li><strong>가슴 약점 방치:</strong> 보스조가 가슴 약점을 늦게 깨면 네자렉의 증오가 걸린 팀원(특히 러너)이 계속 공중으로 뜨다가 낙사·노드 꼬임이 이어집니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 8. 숨겨진 상자 (2곳) & 심안 공명(빨간 테두리) 3방 퍼즐 -->
+ <section id="sec-chests" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">보물</span>
+ <div>
+ <h2>숨겨진 상자 (2개) &amp; 빨간 테두리 (심안 공명) 3방 퍼즐</h2>
+ <p class="section-lead">일반 숨겨진 상자는 2곳입니다(둘 다 열면 업적 테라포밍된 비밀). 또 레이드 시작 광장의 3개 씨앗 순서에 맞춰 숨겨진 방 3곳을 연결하면 막넴 처치 시 주 1회 확정 심안 공명(빨간 테두리) 보너스 상자가 추가로 나옵니다.</p>
+ </div>
+ </div>
+
+ <div class="chest-grid">
+ <article class="sub-card">
+ <h3>1번 숨겨진 상자 · 1넴 → 2넴 사이 절벽 통로 (박해자 방)</h3>
+ <p><strong>위치:</strong> 1넴 대재앙 클리어 후 거대한 하얀 뿌리 줄기를 타고 2넴 입구 직전까지 올라갑니다. 2넴 문으로 바로 가지 말고, 오른쪽 협곡 건너편 절벽 벽에 뚫린 큰 구멍 3개(가운데/우측 구멍)로 점프(또는 갈고리)해 건넙니다. 내부 복도 오른쪽 계단을 내려가 박해자를 처치합니다. 계단을 올라 거대 석상 앞을 보면 1번 상자가 있습니다.</p>
+ <div class="chest-card-media-pair">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 진입점: 2넴 직전 하얀 뿌리 위에서 협곡 건너 절벽 구멍 3곳 중 안쪽 통로로 진입">
+ <img src="./images/chest_1_entrance.jpg" alt="1번 숨겨진 상자 협곡 건너편 절벽 입구 위치" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 실물: 박해자 처치 후 계단 위 붉은 빛 거대 석상 앞">
+ <img src="./images/chest_1_box.jpg" alt="1번 숨겨진 상자 석상 앞 실물 스크린샷" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ </div>
+ </article>
+
+ <article class="sub-card">
+ <h3>2번 숨겨진 상자 · 2넴 → 3넴 균열 통과 끝 어둠 파편 퍼즐</h3>
+ <p><strong>위치:</strong> 균열 통과 점프맵 끝 잠긴 문(전원 도착 시 개방)을 지나 긴 지그재그 계단을 맨 위까지 올라갑니다. 곧장 안으로 가지 말고, 오른쪽 난간 밖 아래쪽 발판에 떠 있는 어둠 파편 스위치를 쏩니다. 방금 올라온 계단 위 맞은편 신전 건물 문이 열립니다. 들어가면 빛·어둠 발판 사이에 2번 상자가 있습니다.</p>
+ <div class="chest-card-media-pair">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 스위치: 계단 최상단 오른쪽 난간 아래 플랫폼 위 어둠 파편 사격">
+ <img src="./images/chest_2_splinter.jpg" alt="2번 숨겨진 상자 어둠 파편 스위치 위치" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 실물: 맞은편 열린 신전 문 안쪽 빛·어둠 발판 중앙">
+ <img src="./images/chest_2_box.jpg" alt="2번 숨겨진 상자 신전 내부 실물 스크린샷" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ </div>
+ </article>
+ </div>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="oiMBMhKh1VM" data-yt-start="463" data-caption="1번 숨겨진 상자 가는 길 영상 (연이브)">
+ <img src="./images/yt_oiMBMhKh1VM.jpg" alt="악몽의 뿌리 1넴 공략 영상 썸네일 (2넴 가는 길과 추가 상자 구간)" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">7:43부터</span>
+ </button>
+ <figcaption>1번 숨겨진 상자 가는 길 (챕터 "2네임드 가는 길과 추가상자") · <a href="https://www.youtube.com/watch?v=oiMBMhKh1VM&amp;t=463s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+ </figure>
+
+ <div class="sub-card">
+ <h3>확정 빨간 테두리 (심안 공명 상자) — 시작 3씨앗 &amp; 3개 숨은 방 퍼즐 (단일 런 필수)</h3>
+ <p style="margin-bottom: 10px;">
+ 레이드 시작 지점 광장에서 계단과 통로를 지나면 정면 왼쪽 거대 식물 덩어리에 빛/어둠 구체(씨앗) 3개가 박혀 있습니다(왼쪽부터 1·2·3번 방 순서). 아래 3개 방에 들어가 시작 3씨앗과 <strong>정확히 같은 속성(빛=하양 / 어둠=주황)의 노드만</strong> 반대쪽 빈 노드로 연결합니다.
+ 성공하면 "당신의 행동이 뿌리를 내립니다…", 3방을 모두 마치면 "대단한 수확이 기다립니다…" 문구가 뜹니다. 네자렉 처치 후 낫이 떨어진 자리 왼쪽에 확정 상자가 생깁니다.
+ </p>
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 ① 시작 광장 왼쪽 식물 속 3개 씨앗 순서 확인 (왼쪽부터 1·2·3번 방 — 예시: 빛·빛·어둠)">
+ <img src="./images/red_seed_seq.jpg" alt="악몽의 뿌리 시작 광장 3개 씨앗 순서 확인 위치" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ <figcaption>시작 광장 · 3씨앗 순서 확인 (좌→우 = 1·2·3방) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 1번 방: 1넴 대재앙 올라가는 큰 뿌리 바로 전 방 구석(빨간 원) 뒤돌아 지하 계단">
+ <img src="./images/red_room_1.jpg" alt="빨간 테두리 1번 비밀 방 지하 통로 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ <figcaption>1번 방 · 1넴 직전 구석 지하 통로 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 2번 방: 균열 통과 중반 좌/우 갈림길에서 왼쪽 폐허(빨간 원) 건물 내부 (전멸기 파동 주의)">
+ <img src="./images/red_room_2.jpg" alt="빨간 테두리 2번 비밀 방 왼쪽 폐허 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ <figcaption>2번 방 · 균열 통과 중반 왼쪽 건물 (파동 주의!) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 테두리 3번 방: 4넴 직전 마지막 긴 뿌리 아래(빨간 원)로 내려가 천장 구멍 점프 진입">
+ <img src="./images/red_room_3.jpg" alt="빨간 테두리 3번 비밀 방 네자렉 직전 뿌리 아래 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
+ </button>
+ <figcaption>3번 방 · 네자렉 앞 마지막 뿌리 아래 천장 구멍 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="TjfqQOSwo4E" data-caption="빨간 테두리 3방 퍼즐 위치 영상 (시루s)">
+ <img src="./images/yt_TjfqQOSwo4E.jpg" alt="악몽의 뿌리 숨겨진 노드 퍼즐 3곳 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>숨겨진 노드 퍼즐 3곳 위치 (0:57 첫 번째 · 2:18 두 번째 · 3:11 세 번째) · <a href="https://www.youtube.com/watch?v=TjfqQOSwo4E" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+ </figure>
+ <div class="danger-box">
+ <h4>심안 공명 퍼즐 치명적 주의 (취소 불가!)</h4>
+ <ul>
+ <li><strong>오답 연결 시 세션 영구 실패:</strong> 다른 레이드와 달리 오답 문양을 쏴도 재사격으로 취소할 수 없습니다. 잘못 연결하면 "전리품이 돌이킬 수 없는 피해를 입었습니다" 문구가 뜨고 인스턴스를 초기화해 처음부터 다시 해야 합니다.</li>
+ <li><strong>2번 방 파동 주의:</strong> 전멸기 파동을 막으려고 피난처를 만들 때 반대 속성을 건드리지 않습니다. 또는 파동 직후 들어가 빠르게 연결하고 나옵니다.</li>
+ </ul>
+ </div>
+ </div>
+ </section>
+
+ <!-- 9. 도전 4종 -->
+ <section id="sec-challenges" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">도전</span>
+ <div>
+ <h2>도전 (챌린지) 4종 공략</h2>
+ <p class="section-lead">도전을 완료하면 추가 상자(마스터는 숙련자 무기 포함)를 얻습니다. 칭호 '꿈의 전사' 업적(마스터 전 도전 완료 포함)과 경이 초기 획득 확률 상승에도 반영됩니다.</p>
+ </div>
+ </div>
+
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">1넴 · 대재앙</span>
+ <h3>빛나는 고통</h3>
+ </div>
+ <p><strong>조건:</strong> 모든 박해자를 '빛의 들판' 버프를 가진 수호자가 마지막 일격으로 처치합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 잡몹조가 박해자 체력을 딸피로 깎아 두고 러너가 버프를 들고 마무리합니다. 또는 모두 모체 노드 근처에 모여 같이 빛 버프를 받은 순간 한꺼번에 터트립니다. (버프 없이 죽이면 즉시 실패)</p>
+ </article>
+
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">2넴 · 분열</span>
+ <h3>십자 포화</h3>
+ </div>
+ <p><strong>조건:</strong> 틈을 건너거나 위층으로 올라갈 때 본인 쪽 점프대가 아니라 반대편 구역의 팀원이 쏴 준 점프대만 씁니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 균열은 점프대로만 건너야 하므로 열정의 칼날·갈고리 스킵은 실패입니다. 점프 횟수를 최소화하는 교차 러닝(빛둠둠빛빛)을 쓰고, 버프 없는 잡몹조 1명이 러너 콜에 맞춰 반대쪽 점프대 스위치를 쏴 줍니다. (양 러너가 버프를 들고 동시에 건널 때는 양쪽 발판이 모두 즉시 작동해야 실패하지 않음)</p>
+ </article>
+
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">3넴 · 대우주</span>
+ <h3>우주적 평형</h3>
+ </div>
+ <p><strong>조건:</strong> 1차 행성 정렬에서 왼쪽 구역 행성 전부를 어둠으로, 오른쪽 구역 행성 전부를 빛으로 교차 정렬합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 평소와 정반대입니다. 한 페이즈에 양쪽에서 각 2개(총 4개)씩 옮기므로 정확히 2번의 행성 변화 회전으로 좌 어둠 6 / 우 빛 6 완전 반전을 완성합니다. 중앙 쐐기를 잘못 쏘지 않게 주의합니다. 2차 중앙 반납 때도 빛/어둠 행성을 가져오는 구역이 좌우 반전됩니다.</p>
+ </article>
+
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">4넴 · 네자렉</span>
+ <h3>전원 참가</h3>
+ </div>
+ <p><strong>조건:</strong> 딜 페이즈 전까지 6명 모두 빛 노드 1개와 어둠 노드 1개를 각각 연결하고, 양쪽 마지막(6번) 노드는 동시에 완성합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 왼 1·2·3 / 우 1·2·3 순번을 정하고 각자 앞쪽 1~3번을 먼저 완성합니다. 피난처 타임에 왼조와 오른조가 자리를 통째로 맞바꿔 뒤쪽 4~6번을 잇습니다. 피난처 생성은 1인 1노드 제한에 들어가지 않아 누가 만들어도 됩니다. 마지막 6번 두 명은 보이스 카운트("3, 2, 1")에 맞춰 동시에 쏩니다.</p>
+ </article>
+ </div>
+ </section>
+
+ <!-- 10. 경이 산탄총 '조건부 최종성' & 드랍 테이블 -->
+ <section id="sec-loot" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">드랍</span>
+ <div>
+ <h2>경이 산탄총 '조건부 최종성' · 촉매제 &amp; 드랍 테이블</h2>
+ <p class="section-lead">전설 무기 6종 모두 <strong>심안 공명(빨간 테두리) 패턴 5개 제작</strong>과 업데이트 9.7.0의 <strong>장비 단계 강화 제작</strong>을 지원하며, 레이드 업적 달성 시 경이 초기 획득 확률이 올라갑니다. 경이 산탄총에는 2026년 6월 <strong>촉매제</strong>가 추가됐습니다.</p>
+ </div>
+ </div>
+
+ <div class="catalyst-panel">
+ <div class="catalyst-media">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 산탄총: 조건부 최종성 (시공/태양 이중 탄창)">
+ <img src="./images/conditional_finality.jpg" alt="데스티니 가디언즈 경이 산탄총 조건부 최종성" class="zoomable-img" width="1920" height="1080" />
+ </button>
+ </div>
+ <div class="catalyst-info">
+ <h3>조건부 최종성 (시공 경이 산탄총)</h3>
+ <p>4넴 <strong>네자렉</strong> 처치 시 확률 드랍됩니다. (PvE·PvP 최상위권 산탄총 · 레이드 업적을 완료할수록 초기 획득 확률 상승 — 인포그래픽 기준 최대 10개 업적)</p>
+ <ul class="bullet-list">
+ <li><strong>분열된 판정:</strong> 이중 총열이 <strong>시공</strong> 피해와 <strong>태양</strong> 피해로 나뉘어 발사됩니다. 저지 불가 용사에게 강합니다.</li>
+ <li><strong>초인과적 산탄:</strong> 대부분의 시공 산탄을 명중시키면 대상을 <strong>얼리고</strong>, 대부분의 태양 산탄을 명중시키면 대상을 <strong>점화</strong>(인게임 설명문 표기는 "소각")시켜 용사 견제·순간 폭딜에 독보적입니다.</li>
+ <li><strong>조건부 최종성 촉매제 (2026-06 업데이트 9.7.0 추가):</strong> 악몽의 뿌리 <strong>네자렉</strong>에게서 얻습니다. 일반 난이도는 확률 드랍, <strong>마스터 네자렉 첫 클리어는 확정</strong>으로 보도됐고 무기를 먼저 보유해야 합니다(Nerds Chalk · PC Gamer는 "레이드 무작위 드랍"으로만 표기). 완성 조건은 이 무기로 <strong>대상 400 처치</strong>.</li>
+ <li><strong>촉매제 효과:</strong> <strong>치유 탄창</strong> — 결정타 직후 재장전하면 본인과 주변 아군에게 치료 부여 · <strong>서리 도둑</strong> — 이 무기로 시공 수정을 파괴하거나 빙결된 대상을 처치하면 서리 방어구 획득.</li>
+ </ul>
+ </div>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 전설 무기 6종 (기원 속성: 조화 공명 · 전용 속성: 초인과적 친화)">
+ <img src="./images/ron_weapons.jpg" alt="악몽의 뿌리 전설 무기 6종 외형 모음" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>악몽의 뿌리 전설 무기 6종 · '재구성 / 탄약 되감기 / 초인과적 친화' (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">드랍표 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="드랍 테이블 이미지 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-loot-v1" aria-selected="true" tabindex="0">한국어 무기표</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-ron-loot-v2" aria-selected="false" tabindex="-1">전체 (무기+방어구 · 영문)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-loot-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 한국어 네임드별 무기 드랍표 (좌→우 1·2·3·4넴 · Steam 한국어 가이드)">
+ <img src="./images/kr_loot_table.png" alt="악몽의 뿌리 1~4넴 한국어 무기 드랍 테이블" class="zoomable-img" width="1520" height="913" />
+ </button>
+ <figcaption>한국어 무기 드랍표 (좌→우 1·2·3·4넴 무기명·탄종·속성 표시) (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-ron-loot-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 악몽의 뿌리 네임드별 드랍 테이블 인포그래픽 (무기·방어구·경이 업적 · 2023년 제작본)">
+ <img src="./images/loot_table.jpg" alt="악몽의 뿌리 드랍 테이블 인포그래픽 (영문)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (무기·방어구·경이 업적 · 2023년 제작본이라 촉매제 미표기) (클릭 시 전체 화면 확대)</figcaption>
+ </div>
+ </div>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ron-loot-caption">
+ <table class="data-table">
+ <caption id="ron-loot-caption">악몽의 뿌리 네임드별 드랍 무기 및 방어구 (한국어 공식 무기명 · 인포그래픽과 대조 완료)</caption>
+ <thead>
+ <tr>
+ <th>네임드</th>
+ <th>드랍 무기 (전부 심안 공명 패턴 5개로 제작 가능)</th>
+ <th>드랍 방어구 (워록 증오 · 헌터 두려움 · 타이탄 괴로움)</th>
+ <th>추천 속성 / 파밍 포인트</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <th>1넴 · 대재앙</th>
+ <td data-label="드랍 무기"><strong>브라이어의 경멸</strong> (태양 선형 융합 소총)<br /><strong>코락시스의 괴로움</strong> (초월 중화기 유탄 발사기)<br /><strong>네사의 봉헌</strong> (공허 정밀 납탄 산탄총)</td>
+ <td data-label="드랍 방어구">머리(투구), 팔, 가슴</td>
+ <td data-label="비고">브라이어의 경멸(<em>탄약 되감기/재구성 + 집중된 분노·포위</em>) · 네사의 봉헌(<em>재구성 + 초인과적 친화</em>)</td>
+ </tr>
+ <tr>
+ <th>2넴 · 분열</th>
+ <td data-label="드랍 무기"><strong>마이켈의 숭배</strong> (초월 속사 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>네사의 봉헌</strong> (공허 산탄총)</td>
+ <td data-label="드랍 방어구">팔, 가슴, 다리</td>
+ <td data-label="비고">아카시아의 실의(<em>탄약 되감기/재구성 + 백열</em>) 더블 스페셜·태양 빌드 최상위권</td>
+ </tr>
+ <tr>
+ <th>3넴 · 대우주</th>
+ <td data-label="드랍 무기"><strong>마이켈의 숭배</strong> (초월 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>루퍼스의 분노</strong> (초월 속사 자동 소총)</td>
+ <td data-label="드랍 방어구">가슴, 다리, 직업 아이템</td>
+ <td data-label="비고"><strong>루퍼스의 분노</strong>(<em>재구성/폭파 전문가·탄약 되감기 + 초인과적 친화·대상 조준·부화</em>) 1순위 인기 무기</td>
+ </tr>
+ <tr>
+ <th>4넴 · 네자렉</th>
+ <td data-label="드랍 무기"><strong>이전 전투의 모든 전설 무기 6종 중 랜덤</strong><br />+ <strong>조건부 최종성 (시공 경이 산탄총)</strong></td>
+ <td data-label="드랍 방어구">머리(투구), 다리, 직업 아이템</td>
+ <td data-label="비고">3방 퍼즐 성공 시 네자렉 옆에 <strong>확정 빨간 테두리 상자</strong> 추가 스폰</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="sub-card" style="margin-top: 16px;">
+ <h3>기원 속성 · 강화 제작 · 방어구 세트 보너스 · 확정 빨테 2중 획득</h3>
+ <ul class="bullet-list">
+ <li><strong>주간 최대 2개 확정 심안 공명(빨간 테두리):</strong> 3방 퍼즐 보너스 상자(주 1회 1개)와 별개로, 막넴 네자렉 최종 전리품 상자에서 <strong>정복의 전리품 20개</strong>(2023년 인포그래픽 기준 · 9.7.0 이후 가격은 다시 확인하지 못함)로 주 1회 심안 공명 무기를 구매할 수 있습니다. (패턴을 모두 모은 뒤에는 심안 상자에서 5단계 방어구가 나올 수 있습니다.)</li>
+ <li><strong>추천(피처드) 레이드 로테이션 (업데이트 9.7.0):</strong> 매주 레이드 2개·던전 2개가 추천 활동으로 지정되고, 악몽의 뿌리가 추천인 주에는 전투·도전 보상을 <strong>반복 파밍</strong>할 수 있습니다. 추천 주 일반 난이도는 심안 공명 무기 또는 5단계 방어구, 마스터는 여기에 도전 보상으로 <strong>숙련자 무기</strong>가 추가되며(상자 상점에서 숙련자 무기는 전리품 25개), 숨겨진 상자는 5단계 방어구(주 1회)입니다. 추천이 아닌 주에는 일반 난이도에서 심안 공명 무기 확률 + 3단계 방어구가 나옵니다. (Blueberries.gg 2026-06 기준)</li>
+ <li><strong>기원 속성 — 조화 공명:</strong> 이 세트의 무기를 여러 개 장착하면 재장전 속도와 조작성이 오르고, <em>빛과 어둠을 휘두르는 대상</em>(박해자·네자렉 등)에 대한 공격력이 증가합니다.</li>
+ <li><strong>전용 속성 초인과적 친화 &amp; 강화 제작:</strong> 무기 정렬에 맞는 에너지 유형으로 결정타를 내면 잠시 피해가 증가합니다(빛 결정타 → 전기·태양·공허 무기 / 어둠 결정타 → 시공·초월 무기). 제작 무기는 무기 레벨 <strong>11</strong>에 장비 단계 2(강화된 좌·우 속성), <strong>25</strong>에 단계 4(강화 부품), <strong>30</strong>에 단계 5(강화된 기원 속성)로 올릴 수 있고, 숙련자 무기도 같은 단계 업그레이드를 받습니다.</li>
+ <li><strong>방어구 세트 보너스 (증오/두려움/괴로움):</strong> 2세트 <em>악몽</em> — 하위직업 약화 효과가 걸린 대상에게 결정타를 내면 점점 높은 확률로 힘의 보주 생성 · 4세트 <em>꿈 섭취자</em> — 강력한 전투원에게 필살기를 쓰면 <strong>섭취</strong> 획득 + 섭취 중 전투원에게 받는 피해 저항 증가.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 11. 진행도 체크리스트 (localStorage 연동) -->
+ <section id="sec-checklist" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">체크</span>
+ <div class="checklist-header-row">
+ <div>
+ <h2>악몽의 뿌리 주간 진행도 체크리스트</h2>
+ <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_root_of_nightmares_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
+ </div>
+ <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+ </div>
+ </div>
+
+ <div class="checklist-progress-bar">
+ <div class="progress-header">
+ <span>총 완료 항목</span>
+ <strong id="main-progress-text">0 / 18 (0%)</strong>
+ </div>
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+ </div>
+ </div>
+
+ <div class="checklist-grid">
+ <fieldset class="check-group">
+ <legend>네임드 클리어 (4)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 대재앙 (노드 &amp; 박해자)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 분열 (1~3층 점프대)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 대우주 (조아르크)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 마지막 고통의 신 네자렉</span></label>
+ </fieldset>
+
+ <fieldset class="check-group">
+ <legend>숨겨진 상자 &amp; 빨간 테두리 (4)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (1넴→2넴 절벽 구멍 · 박해자 석상)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (균열 통과 끝 어둠 파편 사격)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="red-puzzle" /><span>확정 빨테 · 시작 3씨앗 &amp; 3방 퍼즐 완료</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="red-vendor" /><span>확정 빨테 · 네자렉 최종 상자 정복의 전리품 20개 구매</span></label>
+ </fieldset>
+
+ <fieldset class="check-group">
+ <legend>도전 4종 (4)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 · 빛나는 고통 (빛 버프로 박해자 막타)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 · 십자 포화 (반대편에서 점프대 작동)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 · 우주적 평형 (좌 어둠 / 우 빛 전체 교차)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 · 전원 참가 (전원 빛1·어둠1 + 6번 동시)</span></label>
+ </fieldset>
+
+ <fieldset class="check-group">
+ <legend>칭호 &amp; 경이 드랍률 UP 업적 (6)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-1" /><span>1넴 업적 · 사이오닉 제거 (사이온 1초 이내 동시 처치)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-2" /><span>2넴 업적 · 방어 준비 (층 노드 완성 전 향기 처치 금지)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-3" /><span>3넴 업적 · 단일 궤도 (한 행성 변화에 통찰 중복 금지)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-4" /><span>4넴 업적 · 동시성 (양쪽 노드 5초 내 활성화)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-strand" /><span>하위직업 업적 · 꿈 방직공 (6인 전원 초월 클리어)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-exotic" /><span>주간 '조건부 최종성' · 촉매제 파밍 확인</span></label>
+ </fieldset>
+ </div>
+ </section>
+
+ <!-- 12. 참고 가이드 및 원본 출처 -->
+ <footer id="sec-sources" class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1324,7 +1268,6 @@
         </ul>
       </footer>
     </main>
-  </div>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">

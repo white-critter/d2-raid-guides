@@ -1,9 +1,12 @@
 /**
  * Destiny 2 레이드 공략 가이드 인터랙션 스크립트
- * - 이미지/SVG 라이트박스 (<dialog closedby="any"> + Safari 좌표 폴백)
+ * - 상단 "한눈에 보는 전체 공략" (#sec-overview) 자동 생성
+ * - 핵심만 보기 모드 (localStorage: d2_guide_focus_mode)
+ * - YouTube 타임스탬프 영상 퍼사드 (.video-facade[data-yt-id])
+ * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any">)
  * - 역할별 탭 전환 (WAI-ARIA 키보드 내비게이션 + hidden="until-found" beforematch 동기화)
  * - 진행도 체크리스트 (body[data-storage-key] 기반 localStorage 연동)
- * - 사이드바 및 모바일 상단 네비게이션 스크롤 스파이
+ * - 상단 1줄 내비게이션 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드 감지
  */
 
 (function () {
@@ -25,7 +28,7 @@
   /**
    * A. 한눈에 보는 전체 공략 (#sec-overview)
    * 각 네임드 섹션의 .key-card(.key-goal / .key-fact-wipe)에서 자동 생성해
-   * 본문과 요약이 어긋나지 않게 한다. 목차(사이드바·상단 탭·드롭다운)에도 항목을 넣는다.
+   * 본문과 요약이 어긋나지 않게 한다. 상단 목차에도 항목을 넣는다.
    */
   function initOverview() {
     const hero = document.querySelector("main > .hero-card");
@@ -93,21 +96,12 @@
       sidebarNav.prepend(navLink);
     }
 
-    const mobileTabs = document.querySelector(".mobile-scroll-tabs");
-    if (mobileTabs) {
+    const topbarTabs = document.querySelector(".topbar-tabs, .mobile-scroll-tabs");
+    if (topbarTabs) {
       const tabLink = document.createElement("a");
       tabLink.href = "#sec-overview";
       tabLink.textContent = "★ 한눈에";
-      mobileTabs.prepend(tabLink);
-    }
-
-    const select = document.getElementById("section-jump");
-    if (select) {
-      const option = document.createElement("option");
-      option.value = "#sec-overview";
-      option.textContent = "★ 한눈에 보는 전체 공략";
-      select.prepend(option);
-      select.value = "#sec-overview";
+      topbarTabs.prepend(tabLink);
     }
   }
 
@@ -186,8 +180,8 @@
     const sidebarFooter = document.querySelector(".sidebar-footer");
     if (sidebarFooter) sidebarFooter.prepend(makeToggle());
 
-    const mobileControls = document.querySelector(".mobile-controls");
-    if (mobileControls) mobileControls.prepend(makeToggle());
+    const topbarControls = document.querySelector(".topbar-controls, .mobile-controls");
+    if (topbarControls) topbarControls.prepend(makeToggle());
 
     encounters.forEach((sec) => {
       const btn = document.createElement("button");
@@ -229,7 +223,6 @@
 
   /**
    * 0. 공략 이미지 스위처 (탭 2~3개) ([data-img-switcher])
-   * modern-web-guidance: tabs 준수 (selection follows focus + 화살표/Home/End)
    */
   function initImageSwitchers() {
     document.querySelectorAll("[data-img-switcher]").forEach((switcher) => {
@@ -291,7 +284,6 @@
 
   /**
    * 1. 이미지 및 인라인 SVG 전술 도식 라이트박스
-   * modern-web-guidance: light-dismiss-a-dialog 준수
    */
   function initLightbox() {
     const dialog = document.getElementById("lightbox");
@@ -321,7 +313,6 @@
         fullImg.src = sourceImg.src;
         fullImg.alt = sourceImg.alt || caption;
         fullImg.title = "클릭: 원본 크기로 확대 / 다시 클릭: 화면에 맞춤";
-        // 지도처럼 글씨가 작은 이미지는 한 번 더 눌러 원본 크기로 보고 스크롤할 수 있게 한다
         fullImg.addEventListener("click", () => {
           const zoomed = stage.classList.toggle("is-zoomed");
           fullImg.classList.toggle("is-zoomed", zoomed);
@@ -448,7 +439,6 @@
 
   /**
    * 2. 네임드별 역할 탭 전환 ([전체 흐름 / 기믹조 / 잡몹조])
-   * modern-web-guidance: tabs 준수 (hidden="until-found" + beforematch)
    */
   function initTabs() {
     const tabContainers = document.querySelectorAll("[data-tabs]");
@@ -524,10 +514,11 @@
     const resetBtn = document.getElementById("reset-checklist-btn");
     const mainText = document.getElementById("main-progress-text");
     const mainFill = document.getElementById("main-progress-fill");
+    const mainWrap = document.getElementById("main-progress-bar-wrap");
     const sidebarText = document.getElementById("sidebar-progress-text");
     const sidebarFill = document.getElementById("sidebar-progress-fill");
     const sidebarWrap = document.getElementById("sidebar-progress-bar-wrap");
-    const mobileText = document.getElementById("mobile-progress-text");
+    const topbarText = document.getElementById("topbar-progress-text") || document.getElementById("mobile-progress-text");
 
     if (checkboxes.length === 0) return;
 
@@ -557,10 +548,11 @@
 
       if (mainText) mainText.textContent = `${done} / ${total} (${pct}%)`;
       if (mainFill) mainFill.style.width = `${pct}%`;
+      if (mainWrap) mainWrap.setAttribute("aria-valuenow", String(done));
       if (sidebarText) sidebarText.textContent = `${done} / ${total}`;
       if (sidebarFill) sidebarFill.style.width = `${pct}%`;
       if (sidebarWrap) sidebarWrap.setAttribute("aria-valuenow", String(done));
-      if (mobileText) mobileText.textContent = `진행도 ${done}/${total}`;
+      if (topbarText) topbarText.textContent = `진행도 ${done}/${total}`;
     }
 
     const saved = loadState();
@@ -594,32 +586,49 @@
   }
 
   /**
-   * 4. 좌측 사이드바 / 상단 바 스크롤 스파이 & 드롭다운 이동
+   * 4. 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드
    */
   function initNavigation() {
-    const sectionSelect = document.getElementById("section-jump");
-    const navLinks = Array.from(document.querySelectorAll(".sidebar-nav a, .mobile-scroll-tabs a"));
+    const topbarNav = document.querySelector(".topbar-nav, .mobile-nav");
+    const topbarTabs = document.querySelector(".topbar-tabs, .mobile-scroll-tabs");
+    const navLinks = Array.from(document.querySelectorAll(".sidebar-nav a, .topbar-tabs a, .mobile-scroll-tabs a"));
     const sections = Array.from(document.querySelectorAll("main > section[id], main > footer[id]"));
 
-    if (sectionSelect) {
-      sectionSelect.addEventListener("change", () => {
-        const targetId = sectionSelect.value;
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
+    if (topbarNav && "ResizeObserver" in window) {
+      const syncScrollPadding = () => {
+        const height = topbarNav.offsetHeight;
+        document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 14}px` : "";
+      };
+      new ResizeObserver(syncScrollPadding).observe(topbarNav);
+      syncScrollPadding();
     }
 
-    // 상단 고정 바 높이(줄바꿈되면 달라짐)에 맞춰 앵커 이동 위치를 보정
-    const mobileNav = document.querySelector(".mobile-nav");
-    if (mobileNav && "ResizeObserver" in window) {
-      const syncScrollPadding = () => {
-        const height = mobileNav.offsetHeight;
-        document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 12}px` : "";
+    if (topbarTabs) {
+      const syncOverflowMask = () => {
+        const sl = topbarTabs.scrollLeft;
+        const cw = topbarTabs.clientWidth;
+        const sw = topbarTabs.scrollWidth;
+        topbarTabs.classList.toggle("can-scroll-left", sl > 4);
+        topbarTabs.classList.toggle("can-scroll-right", sl + cw < sw - 4);
       };
-      new ResizeObserver(syncScrollPadding).observe(mobileNav);
-      syncScrollPadding();
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(syncOverflowMask).observe(topbarTabs);
+      }
+      window.addEventListener("resize", syncOverflowMask);
+      topbarTabs.addEventListener("scroll", syncOverflowMask, { passive: true });
+      syncOverflowMask();
+
+      topbarTabs.addEventListener(
+        "wheel",
+        (event) => {
+          if (topbarTabs.scrollWidth <= topbarTabs.clientWidth + 2) return;
+          if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+            event.preventDefault();
+            topbarTabs.scrollLeft += event.deltaY;
+          }
+        },
+        { passive: false }
+      );
     }
 
     if (sections.length === 0 || !("IntersectionObserver" in window)) return;
@@ -629,11 +638,10 @@
       navLinks.forEach((link) => {
         const isActive = link.getAttribute("href") === href;
         link.classList.toggle("active", isActive);
-        // 가로 목차·사이드바에서 현재 항목이 보이도록 목차만 스크롤 (본문 스크롤은 건드리지 않음)
         if (isActive) {
-          const scroller = link.closest(".mobile-scroll-tabs, .sidebar");
+          const scroller = link.closest(".topbar-tabs, .mobile-scroll-tabs, .sidebar");
           if (scroller && scroller.offsetParent !== null) {
-            if (scroller.classList.contains("mobile-scroll-tabs")) {
+            if (scroller.classList.contains("topbar-tabs") || scroller.classList.contains("mobile-scroll-tabs")) {
               scroller.scrollTo({
                 left: link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2,
                 behavior: "smooth",
@@ -647,13 +655,33 @@
           }
         }
       });
-      if (sectionSelect) {
-        const matchingOption = Array.from(sectionSelect.options).find((opt) => opt.value === href);
-        if (matchingOption) {
-          sectionSelect.value = href;
-        }
-      }
     }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          setActiveLink(href.slice(1));
+        }
+      });
+    });
+
+    const lastTabHref = topbarTabs
+      ? Array.from(topbarTabs.querySelectorAll("a[href^='#']")).pop()?.getAttribute("href")
+      : null;
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (
+          lastTabHref &&
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+        ) {
+          setActiveLink(lastTabHref.slice(1));
+        }
+      },
+      { passive: true }
+    );
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -666,7 +694,7 @@
         }
       },
       {
-        rootMargin: "-18% 0px -65% 0px",
+        rootMargin: "-14% 0px -68% 0px",
         threshold: [0.05, 0.25, 0.5],
       }
     );

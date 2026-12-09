@@ -4,1357 +4,1299 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>딥스톤 무덤 (Deep Stone Crypt) 실시간 공팟 공략 가이드 — Destiny 2</title>
+  <title>딥스톤 무덤 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="증강 3종 역할과 네임드별 핵심 기믹·전멸 조건, 구간별 지도와 영상, 숨겨진 상자, 내일의 눈 촉매제." />
-  <meta name="theme-color" content="#0f1219" />
+  <meta name="theme-color" content="#0a0c10" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
   <meta property="og:title" content="딥스톤 무덤 공략 — 데스티니 가디언즈 레이드" />
   <meta property="og:description" content="증강 3종 역할과 네임드별 핵심 기믹·전멸 조건, 구간별 지도와 영상, 숨겨진 상자, 내일의 눈 촉매제." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/deep-stone-crypt/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/deep-stone-crypt/images/hero_dsc_1.webp" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1219'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23f5c542' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234fc3f7'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="../assets/guide.css" />
-  <script src="../assets/guide.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261209b" />
+  <script src="../assets/guide.js?v=20261209b" defer></script>
 </head>
 <body data-storage-key="d2_deep_stone_crypt_checklist_v1">
-  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
-
-  <!-- 좁은 화면(듀얼 모니터 절반 900~1000px 및 모바일) 상단 고정 네비게이션 -->
-  <header class="mobile-nav" aria-label="빠른 네임드 이동">
-    <div class="mobile-nav-top">
-      <div class="brand-badge">
-        <a href="../" class="hub-back-link">← 목록</a>
-        <span class="brand-tag">D2 RAID GUIDE</span>
-        <strong>딥스톤 무덤 (DSC)</strong>
-      </div>
-      <div class="mobile-controls">
-        <span class="mini-progress-pill" id="mobile-progress-text">진행도 0/19</span>
-        <label for="section-jump" class="sr-only">섹션 빠른 선택</label>
-        <select id="section-jump" class="section-select">
-          <option value="#sec-prep">1. 사전 준비 &amp; 메타</option>
-          <option value="#sec-terms">2. 3대 증강 &amp; 용어 표</option>
-          <option value="#sec-0">3. 0넴: 황무지 (참새 구간)</option>
-          <option value="#sec-1">4. 1넴: 무덤 보안 우회</option>
-          <option value="#sec-2">5. 2넴: 아트락스-1</option>
-          <option value="#sec-spacewalk">6. 이동: 샛별 정거장 (우주 점프맵)</option>
-          <option value="#sec-3">7. 3넴: 강하 생존</option>
-          <option value="#sec-4">8. 4넴: 괴인 타닉스 (막넴)</option>
-          <option value="#sec-chests">9. 숨겨진 상자 &amp; 기록 5개</option>
-          <option value="#sec-challenges">10. 도전 (4종)</option>
-          <option value="#sec-loot">11. 내일의 눈 &amp; 드랍표</option>
-          <option value="#sec-checklist">12. 진행도 체크리스트</option>
-          <option value="#sec-sources">13. 참고 출처</option>
-        </select>
-      </div>
-    </div>
-    <nav class="mobile-scroll-tabs" aria-label="가로 목차">
-      <a href="#sec-prep">메타/세팅</a>
-      <a href="#sec-terms">3대 증강</a>
-      <a href="#sec-0">0넴 황무지</a>
-      <a href="#sec-1">1넴 보안</a>
-      <a href="#sec-2">2넴 아트락스</a>
-      <a href="#sec-spacewalk">우주 점프</a>
-      <a href="#sec-3">3넴 강하</a>
-      <a href="#sec-4">4넴 타닉스</a>
-      <a href="#sec-chests">상자/기록</a>
-      <a href="#sec-challenges">도전</a>
-      <a href="#sec-loot">경이/드랍</a>
-      <a href="#sec-checklist">체크리스트</a>
-    </nav>
-  </header>
-
-  <div class="app-shell">
-    <!-- 좌측 고정 사이드바 (1100px 이상) -->
-    <aside class="sidebar" aria-label="딥스톤 무덤 목차">
-      <div class="sidebar-header">
-        <a href="../" class="hub-back-link">← 레이드 목록으로</a>
-        <span class="brand-tag">DESTINY 2 · 9.7.0 기준</span>
-        <h1 class="sidebar-title">딥스톤 무덤</h1>
-        <p class="sidebar-subtitle">Deep Stone Crypt · 한국 공팟 실시간 시트</p>
-      </div>
-
-      <nav class="sidebar-nav">
-        <p class="nav-group-label">기본 세팅 &amp; 기믹</p>
-        <a href="#sec-prep" class="nav-link">1. 사전 준비 &amp; 메타</a>
-        <a href="#sec-terms" class="nav-link">2. 3대 증강 &amp; 용어 표</a>
-
-        <p class="nav-group-label">네임드 &amp; 이동 구간</p>
-        <a href="#sec-0" class="nav-link">0넴 · 황무지 (참새 구간)</a>
-        <a href="#sec-1" class="nav-link">1넴 · 무덤 보안 우회</a>
-        <a href="#sec-2" class="nav-link">2넴 · 아트락스-1</a>
-        <a href="#sec-spacewalk" class="nav-link">이동 · 샛별 정거장 우주 유영</a>
-        <a href="#sec-3" class="nav-link">3넴 · 강하 생존</a>
-        <a href="#sec-4" class="nav-link">4넴 · 괴인 타닉스 (막넴)</a>
-
-        <p class="nav-group-label">보상 &amp; 심화 기믹</p>
-        <a href="#sec-chests" class="nav-link">숨겨진 상자 &amp; 엑소 기록</a>
-        <a href="#sec-challenges" class="nav-link">도전 (챌린지) 4종</a>
-        <a href="#sec-loot" class="nav-link">내일의 눈 &amp; 드랍 테이블</a>
-        <a href="#sec-checklist" class="nav-link">진행도 체크리스트</a>
-        <a href="#sec-sources" class="nav-link">참고 가이드 &amp; 출처</a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="progress-header">
-          <span>레이드 진행도</span>
-          <strong id="sidebar-progress-text">0 / 19</strong>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" id="sidebar-progress-bar-wrap">
-          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
-        </div>
-        <a href="#sec-checklist" class="btn-outline btn-sm">체크리스트로 이동</a>
-      </div>
-    </aside>
-
-    <!-- 우측 메인 공략 본문 -->
-    <main id="main-content" class="main-content">
-      <!-- 히어로 배너 -->
-      <section class="hero-card">
-        <div class="hero-media">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="딥스톤 무덤 (Deep Stone Crypt) 최종 보스 괴인 타닉스">
-            <img src="./images/hero_dsc_1.webp" alt="데스티니 가디언즈 딥스톤 무덤 괴인 타닉스 키 아트" class="zoomable-img" width="1000" height="562" />
-          </button>
-          <span class="zoom-hint">클릭하여 확대</span>
-        </div>
-        <div class="hero-body">
-          <div class="badge-row">
-            <span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준 (단계형 방어구 · 촉매제 반영)</span>
-            <span class="badge badge-cyan">등장 용사: 과부하 대장 (1넴 · 3넴)</span>
-          </div>
-          <h2>딥스톤 무덤 (Deep Stone Crypt) 듀얼 모니터 실시간 공략</h2>
-          <p class="hero-desc">
-            유로파의 혹한 속 클로비스 브레이 비밀 시설과 궤도의 샛별 정거장을 오가며 <strong>조작·스캐너·억압자 3대 증강</strong>과 <strong>원자핵 폐기</strong> 기믹을 수행하는 6인 몰락자 레이드입니다.
-            공팟 숙련 기준 2넴 아트락스-1 원턴 폭딜과 4넴 타닉스 원자핵 4개 동시 사출(도전 '네 핵심' 방식)을 쓰면 매우 빠르고 쾌적하게 클리어할 수 있습니다.
-          </p>
-          <div class="hero-stats">
-            <div class="stat-pill">
-              <span class="stat-label">전투 구간</span>
-              <strong>0넴(황무지) + 1~4넴</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">숨겨진 상자</span>
-              <strong>총 2개 (1번 솔로 가능)</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">주간 심안 구매</span>
-              <strong>막넴 최종 상자 (주 1회 · 정복의 전리품)</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">레이드 경이</span>
-              <strong>내일의 눈 + 촉매제 (타닉스 확률 드랍)</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 1. 사전 준비 & 메타 로드아웃 -->
-      <section id="sec-prep" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">01</span>
-          <div>
-            <h2>사전 준비 &amp; 구간별 메타 로드아웃</h2>
-            <p class="section-lead">딥스톤 무덤은 보스마다 유효 무기군이 확연히 다릅니다. 특히 <strong>1넴 퓨즈(비정밀 폭딜)</strong>와 <strong>2넴 아트락스-1(순간 버스트)</strong>용 무기를 분리해 지참하세요.</p>
-          </div>
-        </div>
-
-        <div class="meta-grid">
-          <article class="sub-card">
-            <h3>네임드별 핵심 무기 메타</h3>
-            <ul class="bullet-list">
-              <li><strong>1넴 (무덤 보안 우회 · 퓨즈 파괴):</strong> 퓨즈는 정밀 타격이 뜨지 않고 근접 공격이 닿기 어렵습니다. <strong>제노파지 (Xenophage), 웅장한 서곡 (Grand Overture), 성채 (Bastion), 워드클리프 코일 (The Wardcliff Coil), 산탄총·유탄 발사기</strong>처럼 한 발 피해가 큰 무기가 최상위 효율을 보입니다.</li>
-              <li><strong>2넴 (아트락스-1 · 순간 폭딜):</strong> 약 3초의 짧은 창에 체력을 깎아야 하므로 <strong>기생충 (Parasite) 20중첩 + 유성의 흉갑 (Cuirass of the Falling Star) 천둥충돌 (Thundercrash)</strong>, 집속 미사일 20발을 채운 <strong>웅장한 서곡</strong>, 또는 단발 궁극기(황금 총 (Golden Gun)·신성 폭탄 (Nova Bomb))를 조합하면 1페이즈에 발악까지 직행합니다.</li>
-              <li><strong>3넴 (강하 생존 · 억압 팁):</strong> <strong>무정부 (Anarchy)</strong>나 <strong>금고파쇄기 (Witherhoard)</strong> 같은 지속 피해 무기를 타닉스에게 붙여두고 파란 경비 드론 아래를 순서대로 밟으면 빠르게 억압됩니다.</li>
-              <li><strong>4넴 (괴인 타닉스 · 최종 보스):</strong> <strong>걀라르호른 (Gjallarhorn) 1명 + 전설 로켓 발사기(최고의 포식자 (Apex Predator) / 차가운 위로 (Cold Comfort) 등)</strong> 조합 또는 <strong>신성 (Divinity) 1명 + 선형 융합 소총(여왕의 배반자 (The Queenbreaker)) / 저격총·벌레의 속삭임 (Whisper of the Worm)</strong> 모두 잘 통합니다. 발악 페이즈용 예비 특수/중화기 탄약을 반드시 남기세요.</li>
-            </ul>
-          </article>
-
-          <article class="sub-card">
-            <h3>생존 · 용사 · 이동 세팅 팁</h3>
-            <ul class="bullet-list">
-              <li><strong>등장 용사: 과부하 대장 (Overload Captain)</strong> — <strong>1넴 무덤 보안 우회</strong>와 <strong>3넴 강하 생존</strong>에서만 등장합니다. (2넴·4넴 용사 없음) 9.7.0의 <strong>대용사 2.0</strong>으로 유물의 용사 대응 개조 부품이 삭제되고 <strong>무기 프레임 고유 효과</strong>로 바뀌었습니다. 과부하는 <strong>경량 프레임·속사 프레임</strong> 무기(예: 이 레이드의 <strong>수탁자</strong> — 속사 프레임 정찰 소총)를 맞히기만 하면 걸리며, 하위직업의 <strong>충격·감속·억압</strong> 효과로도 기절시킬 수 있습니다. 순간이동이 잦으니 1명 이상 꼭 챙기세요.</li>
-              <li><strong>4넴 대장 보호막:</strong> 4넴에서 증강 반달이 나오는 조건인 몰락자 대장은 <strong>공허 속성 보호막</strong>을 두릅니다.</li>
-              <li><strong>참새 &amp; 우주 구간 이동:</strong> 23시즌(소원의 시즌)부터 모든 참새 속도가 같아져 경이 참새가 없어도 황무지 주파가 쉬워졌습니다. 낙사 방어용 <strong>초월 갈고리 (Grapple)</strong>나 <strong>열정의 칼날 (Eager Edge)</strong> 속성 검을 챙기면 0넴과 샛별 정거장 우주 유영에서 안정성이 높아집니다.</li>
-              <li><strong>폭발 섕크 / 추적 섕크 주의:</strong> 1넴 딜타임의 폭발 섕크와 2넴·우주 유영의 와이어 소총 추적 섕크 피해가 매섭습니다. 사거리가 있는 정찰 소총이나 파동 소총, <strong>전기 저항</strong> 개조 부품을 권장합니다.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- 2. 3대 증강 & 용어/콜아웃 표 -->
-      <section id="sec-terms" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <div>
-            <h2>딥스톤 무덤 3대 증강 &amp; 필수 공용 기믹</h2>
-            <p class="section-lead">증강은 1인당 최대 1개만 듭니다. 3~4넴에서는 타닉스 억압 시 무작위 증강 1개가 비활성화되어 단말기로 교대합니다. 인게임 정식 명칭은 조작 (Operator) · 스캐너 (Scanner) · 억압자 (Suppressor)이며, 이 문서의 "조작 담당"은 그 증강을 든 사람입니다.</p>
-          </div>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="증강 단말기(Augmentation Terminal): 전 필드 단말기가 공유되며 동시에 1개만 보관 가능">
-                <img src="./images/kr_aug_terminal.webp" alt="딥스톤 무덤 증강 단말기 인게임 모습" class="zoomable-img" loading="lazy" width="1000" height="540" />
-              </button>
-              <figcaption>증강 단말기 · 모든 단말기 연동, 파수병 생존 시 잠김 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조작 증강(Operator · 빨간색): 빨간 격자 패널·에어로크 사격 및 억제장 해제">
-                <img src="./images/kr_aug_operator.webp" alt="조작 증강 빨간 격자 패널 사격 모습" class="zoomable-img" loading="lazy" width="1000" height="384" />
-              </button>
-              <figcaption>조작 (빨강) · 패널/에어로크 사격, 4넴 억제장 파괴 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="스캐너 증강(Scanner · 노란색): 노란 격자로 정답 패널·본체·폐기함 식별">
-                <img src="./images/kr_aug_scanner.webp" alt="스캐너 증강 노란 격자 식별 모습" class="zoomable-img" loading="lazy" width="1000" height="417" />
-              </button>
-              <figcaption>스캐너 (노랑) · 정답 패널/아트락스-1 본체/폐기함 브리핑 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="억압자 증강(Suppressor · 파란색): 파란 격자 경비 드론 3개 아래에서 타닉스 공격">
-                <img src="./images/kr_aug_suppressor.webp" alt="억압자 증강 파란 경비 드론 모습" class="zoomable-img" loading="lazy" width="1000" height="435" />
-              </button>
-              <figcaption>억압자 (파랑) · 파란 드론 아래에서 타닉스 3회 타격해 기절 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="원자핵(Nuclear Core): 생성 후 10초 내 미픽업 시 전멸 · 방사선 10중첩 도달 시 사망">
-                <img src="./images/kr_nuclear_core.webp" alt="원자핵 운반 및 타이머 표시 인게임 모습" class="zoomable-img" loading="lazy" width="972" height="358" />
-              </button>
-              <figcaption>원자핵 · 10초 내 픽업 필수, 방사선 10중첩 전 아군 교대/폐기 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-table-caption">
-          <table class="data-table">
-            <caption id="terms-table-caption">핵심 시스템 · 디버프 · 콜아웃 용어 정리</caption>
-            <thead>
-              <tr>
-                <th>용어 / 디버프</th>
-                <th>색상 / 아이콘</th>
-                <th>역할 및 대응 요령</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>조작 (Operator)</th>
-                <td data-label="구분">빨간색</td>
-                <td data-label="역할">빨간 격자가 뜬 패널·문·에어로크를 <strong>사격</strong>해 작동시킵니다. 4넴에서는 원자핵 운반자를 가두는 억제장을 쏴서 풀어 주는 유일한 역할입니다.</td>
-              </tr>
-              <tr>
-                <th>스캐너 (Scanner)</th>
-                <td data-label="구분">노란색</td>
-                <td data-label="역할">노란 격자로 표시된 <strong>정답 패널·퓨즈·아트락스-1 본체·정답 폐기함</strong>을 팀원에게 브리핑합니다. 오답을 치면 전멸이나 즉사가 납니다.</td>
-              </tr>
-              <tr>
-                <th>억압자 (Suppressor)</th>
-                <td data-label="구분">파란색</td>
-                <td data-label="역할">3·4넴 전용. 파란 경비 드론 밑에서 <strong>타닉스 본체를 총 3회 타격</strong>(각기 다른 드론 3곳)하면 타닉스가 기절하고 폐기함의 오프라인이 풀립니다.</td>
-              </tr>
-              <tr>
-                <th>파수병 (Sentinel Servitor)</th>
-                <td data-label="구분">보라 서비터</td>
-                <td data-label="역할">파수병이 살아 있으면 <em>"파수병이 증강 단말기를 파괴하고 있습니다"</em> 경고가 뜨고 <strong>단말기가 잠깁니다.</strong> 1순위로 컷합니다.</td>
-              </tr>
-              <tr>
-                <th>증강 비활성화 / 증강 폐쇄</th>
-                <td data-label="구분">디버프</td>
-                <td data-label="역할">3·4넴 억압 성공 시 3개 증강 중 무작위 1개가 빨갛게 X표시되며 멈춥니다(증강 비활성화). 단말기에 반납하면 반납자는 <strong>증강 폐쇄</strong>(45초간 증강 재획득 불가)에 걸리고 다른 팀원이 꺼내 씁니다.</td>
-              </tr>
-              <tr>
-                <th>원자핵 &amp; 방사선</th>
-                <td data-label="구분">핵 구슬 / 10중첩</td>
-                <td data-label="역할">사출 후 <strong>10초 안에 줍지 않으면 전멸</strong>. 들고 있으면 무기·능력·질주를 쓸 수 없고 방사선이 쌓이며, 10중첩이 되면 즉사합니다. 옆 팀원이 상호작용(E)으로 넘겨받을 수 있고, 내려놓으면 중첩이 천천히 줄어듭니다.</td>
-              </tr>
-              <tr>
-                <th>아트락스-1의 복제 (Atraks-1 Replication)</th>
-                <td data-label="구분">디버프 / 45초</td>
-                <td data-label="역할">2넴에서 본체를 친 자리에 떨어지는 구체. 방치하면 보스로 되살아나 전멸기를 쓰므로 누군가 주워야 하고, 주운 사람은 <strong>45초</strong> 안에 조작 담당에게 떼어 달라고 해야 합니다. 조작 담당 본인은 줍지 않습니다.</td>
-              </tr>
-              <tr>
-                <th>억제장</th>
-                <td data-label="구분">보라색 구체</td>
-                <td data-label="역할">4넴에서 타닉스가 원자핵 운반자 1명을 가두는 보라색 장막. 갇히면 움직일 수 없고 방사선만 쌓이므로 <strong>조작 담당이 쏴서</strong> 깨 줘야 합니다.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 3. 0넴: 황무지 (참새 구간) -->
-      <section id="sec-0" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">0넴</span>
-          <div>
-            <h2>황무지 — 딥스톤 무덤 찾기 (Desolation · 참새 구간)</h2>
-            <p class="section-lead">이븐타이드 폐허의 눈폭풍 속에서 열기 방울을 거점 삼아 딥스톤 무덤 시설 입구까지 가는 도입 구간입니다. (용사 없음 · 마지막 방울 옆에 1번 숨겨진 상자)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">눈보라 속 열기 방울을 건너뛰며 무덤 입구까지 달린다 — <mark>동상 10중첩이면 즉사</mark></p>
-          <p class="key-roles">조 분배 없음 — 전원 같이 이동</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">문 열고 탑승</span>
-              <span class="key-step-desc">시작 벙커 앞 몰락자 정리 → 파이크·참새</span>
-            </li>
-            <li>
-              <span class="key-step-title">방울에서 방울로</span>
-              <span class="key-step-desc">붉은 빛기둥과 몰락자 지뢰를 따라 이동</span>
-            </li>
-            <li>
-              <span class="key-step-title">방울 안에서 녹이기</span>
-              <span class="key-step-desc">폭풍의 대피처 버프로 동상을 0까지</span>
-            </li>
-            <li>
-              <span class="key-step-title">마지막 방울 집결</span>
-              <span class="key-step-desc">브리그 2기 무시 · 1번 상자 열고 터널 진입</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 없음 — 동상 10중첩이면 그 사람만 즉사</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>방울 안 단말기를 만지면 이전 방울로 전송된다</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"다음 방울 왼쪽" · "상자 열게 다 모여"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="황무지 시작 전 이븐타이드 폐허 벙커 입구: 앞 몰락자 무리를 정리하면 파이크 문이 개방됩니다.">
-                <img src="./images/hero_dsc_2.webp" alt="딥스톤 무덤 도입부 이븐타이드 폐허 입구" class="zoomable-img" loading="lazy" width="1000" height="562" />
-              </button>
-              <figcaption>시작 벙커 · 앞의 몰락자를 정리하면 파이크 통로 개방 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="황무지 열기 방울 이동 루트 지도 (우하단 시작 → 좌상단 최종 방울 · 노란 점선 루프가 1번 상자)">
-                <img src="./images/kr_0nem_sparrow_map.webp" alt="황무지 참새 구간 열기 방울 루트 지형 지도" class="zoomable-img" loading="lazy" width="1000" height="525" />
-              </button>
-              <figcaption>황무지 루트 지도 · 우하단 출발 → 좌상단 최종 방울 · 노란 루프=1번 상자 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="0Lx7Am_ZkGo" data-yt-start="105" data-caption="0넴 황무지 참새 구간 루트 영상">
-            <img src="./images/yt_0Lx7Am_ZkGo.jpg" alt="0넴 황무지 참새 구간 루트 영상 썸네일" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-            <span class="video-time">1:45부터</span>
-          </button>
-          <figcaption>0넴 황무지 방울 루트 실제 주행 · <a href="https://www.youtube.com/watch?v=0Lx7Am_ZkGo&amp;t=105s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년 영상, 구간 구조는 동일)</figcaption>
-        </figure>
-
-        <ul class="bullet-list">
-          <li><strong>동상 10중첩 관리:</strong> 바깥 눈보라에 노출되면 동상 (Frostbite)이 쌓이고 화면 가장자리에 서리가 끼며, 10중첩에 즉사합니다.</li>
-          <li>하늘의 붉은 빛기둥과 지뢰를 따라 열기 방울에 들어가면 폭풍의 대피처 (Shelter from the Storm) 버프로 중첩이 빠르게 줄어듭니다. 0까지 녹이고 다음 거점으로 이동합니다.</li>
-          <li><strong>방울 6곳 돌파 + 브리그 2기:</strong> 출발지 → 1~5번 거점을 거쳐 마지막 대형 방울(출구 앞)에 도착하면 몰락자 브리그 2기가 기다립니다.</li>
-          <li>브리그는 잡을 필요 없이 바로 터널 안으로 들어가거나 1번 상자를 먼저 엽니다.</li>
-          <li><strong>대피소 전송 단말기 주의:</strong> 열기 방울 안 장치에 상호작용하면 이전 대피소로 전송됩니다. 낙오자 안내용이 아니면 건드리지 않습니다.</li>
-          <li><strong>업적 '긁힌 상처도 없이 (Not a Scratch)':</strong> 첫 번째 열기 방울의 파이크 6대를 전부 마지막 열기 방울까지 가져가면 완료됩니다. (보상: 경이 참새 '역인과성')</li>
-        </ul>
-
-        <div class="danger-box">
-          <h4>주의 사항</h4>
-          <ul>
-            <li><strong>참새 파괴 시:</strong> 길 중간에 몰락자 지뢰와 섕크가 많아 참새가 터지기 쉽습니다. 다음 방울이 멀면 바로 새 참새를 소환해 진입합니다.</li>
-            <li><strong>1번 숨겨진 상자 타이머:</strong> 1번 상자는 누군가 열면 일정 시간 뒤 닫히므로, 전원이 마지막 방울에 모인 뒤 함께 올라가 엽니다. (상자 위치 스크린샷은 아래 <a href="#sec-chests">숨겨진 상자 섹션</a> 참고)</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 4. 1넴: 무덤 보안 우회 -->
-      <section id="sec-1" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">1넴</span>
-          <div>
-            <h2>무덤 보안 우회 (Crypt Security)</h2>
-            <p class="section-lead">스캐너 담당이 하얀방(밝은 방)과 검은방(어두운 방)의 유리 바닥 너머를 정찰해 지하의 조작 담당에게 브리핑하고, 차폐 해제 후 정답 퓨즈를 순서대로 부수는 전투입니다. (등장 용사: 과부하 대장)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">스캐너가 본 패널 4개를 지하 조작이 쏘고, <mark>불러준 퓨즈만 차례로 부순다</mark></p>
-          <p class="key-roles">스캐너 1~2명 · 조작(지하) 1명 · 잡몹·딜조 3~4명</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">조작 꺼내면 시작</span>
-              <span class="key-step-desc">조작 1명은 문 패널 쏘고 혼자 지하로</span>
-            </li>
-            <li>
-              <span class="key-step-title">스캐너가 패널 콜</span>
-              <span class="key-step-desc">유리 바닥 아래 노란 패널 — 방마다 2개</span>
-            </li>
-            <li>
-              <span class="key-step-title">지하에서 4개 사격</span>
-              <span class="key-step-desc">하얀방 2개 + 검은방 2개 → 차폐 해제</span>
-            </li>
-            <li>
-              <span class="key-step-title">증강 맞교환</span>
-              <span class="key-step-desc">조작 반납 → 지상이 회수 → 스캐너 반납 → 지하 수령</span>
-            </li>
-            <li>
-              <span class="key-step-title">콜한 퓨즈만 딜</span>
-              <span class="key-step-desc">지하 스캐너가 노란 퓨즈를 1개씩 부른다</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>콜하지 않은 퓨즈 파괴 · 패널 스캔 시간 초과</dd></div>
-            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>차폐 해제 후 제한 시간 동안 퓨즈 6개 (남으면 한 바퀴 더)</dd></div>
-            <div class="key-fact"><dt>용사</dt><dd>과부하 대장</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"검은방 2·4" · "하얀방 가운데" · "조작 뺐어"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <div class="img-switcher" data-img-switcher>
-                <div class="img-switcher-bar">
-                  <span class="img-switcher-label">지도 버전</span>
-                  <div class="img-switcher-tabs" role="tablist" aria-label="1넴 지상 지도 버전 전환">
-                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-1up-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
-                    <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-1up-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
-                  </div>
-                </div>
-                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-1up-v1">
-                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 지상 지도 (좌=하얀방 1~5번, 우=검은방 1~5번 · 하단 좌측 entrance, 중앙 6개 퓨즈, 상단 지하 문, 우측 exit)">
-                    <img src="./images/map_1nem_upstairs.png" alt="1넴 무덤 보안 우회 지상 전체 구조도" class="zoomable-img" width="1920" height="1080" />
-                  </button>
-                  <figcaption>1넴 지상 지도 · 좌=하얀방(1~5) · 우=검은방(1~5) · 상단 지하 입구 (클릭 시 확대)</figcaption>
-                </div>
-                <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-1up-v2" hidden>
-                  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 지상 고대비 벡터 지도 (Lasz 제작 · 하단 지하 입구 기준 좌=DARK D1~D5 / 우=LIGHT L1~L5 — Reddit 지도와 위아래·좌우가 뒤집혀 있음)">
-                    <img src="./images/alt_1nem_upstairs.png" alt="1넴 무덤 보안 우회 지상 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" width="1999" height="1593" />
-                  </button>
-                  <figcaption>1넴 지상 벡터 지도 (Lasz) · 좌=DARK D1~D5 / 우=LIGHT L1~L5 · 중앙 6개 퓨즈 · Reddit 지도와 방향 반대 (클릭 시 확대)</figcaption>
-                </div>
-              </div>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 지하 지도 (좌=하얀방 1~5번 패널, 우=검은방 1~5번 패널 · 상단 AUG 단말기 앞 6개 퓨즈 위치)">
-                <img src="./images/map_1nem_basement.png" alt="1넴 무덤 보안 우회 지하 패널 및 퓨즈 구조도" class="zoomable-img" width="1920" height="1080" />
-              </button>
-              <figcaption>1넴 지하 지도 · 좌=하얀방 1~5 · 우=검은방 1~5 · 상단 AUG 앞 퓨즈 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 하얀방 전경: 방 가운데 커다란 흰 원통 3개가 보안 차폐 퓨즈, 그 앞 주황빛 장치가 증강 단말기">
-                <img src="./images/kr_1nem_room.jpg" alt="1넴 무덤 보안 우회 하얀방 전경과 퓨즈 원통" class="zoomable-img" loading="lazy" width="1000" height="562" />
-              </button>
-              <figcaption>하얀방 전경 · 가운데 흰 원통 3개가 퓨즈(반대편 검은방에도 3개) (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="video-grid">
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="Xm2-jqk7m2E" data-yt-start="71" data-caption="1넴 무덤 보안 우회 공략 영상 (맵·단말기·패널 위치)">
-              <img src="./images/yt_Xm2-jqk7m2E.jpg" alt="1넴 무덤 보안 우회 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">1:11부터</span>
-            </button>
-            <figcaption>1넴 맵·패널 위치 → 조작/스캐너 시점 · <a href="https://www.youtube.com/watch?v=Xm2-jqk7m2E&amp;t=71s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="189" data-caption="1넴 무덤 보안 우회 기믹 요약 영상 (영어)">
-              <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">3:09부터</span>
-            </button>
-            <figcaption>1넴 기믹 → 딜 1분 요약 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=189s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
-          </figure>
-        </div>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="1넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-1-scan" aria-selected="true" tabindex="0">스캐너 (1~2명)</button>
-            <button type="button" role="tab" id="tab-1-op" aria-selected="false" tabindex="-1">조작 · 지하 (1명)</button>
-            <button type="button" role="tab" id="tab-1-add" aria-selected="false" tabindex="-1">잡몹 · 딜조 (3~4명)</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-1-scan" tabindex="0">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>콜아웃 통일 (지도 대조):</strong> Reddit 지도 상단(지하 문 방향) 기준으로 좌=하얀방(1~5번), 우=검은방(1~5번)입니다.</li>
-                <li>레이드 깃발이 있는 쪽이 하얀방입니다. 입구(<code>entrance</code>)는 하얀방 하단 좌측, 출구(<code>exit</code>)는 검은방 우측입니다.</li>
-                <li>패널 번호는 깃발 쪽이 아니라 지하 문에 가까운 쪽부터 1번으로 그려져 있습니다. 시작 전에 파티 기준을 맞춥니다.</li>
-                <li><strong>검은방 스캔 → 하얀방 넘기기:</strong> 스캐너 증강을 든 반달은 항상 검은방에 나옵니다.</li>
-                <li>반달을 잡고 바닥 유리창을 내려다봐 노란 격자 패널 2개를 불러 줍니다. (각 방 4·5번은 같은 유리창에서 동시 확인 가능)</li>
-                <li><strong>스캐너 1명 원스캔 vs 2명 맞스캔:</strong> 2명이면 단말기에 스캐너를 넣고 하얀방 담당이 꺼냅니다.</li>
-                <li>1명이면 조작 담당이 중앙 대문 옆 빨간 패널을 열어 줬을 때 하얀방으로 건너가 스캔합니다.</li>
-                <li><strong>딜타임 직전 반납:</strong> 양쪽 방 패널 4개가 모두 작동해 차폐가 열리면 바로 스캐너를 단말기에 반납해 지하 팀원이 집어 가게 합니다. (지하에서 조작을 먼저 반납하고 지상에서 누군가 꺼내 줘야 단말기가 빕니다.)</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-1-op" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>지하 진입:</strong> 단말기에서 조작을 꺼내고(이때 전투 시작), 하얀방·검은방 사이 상단 문(지하 입구)의 빨간 패널을 쏴 지하로 내려갑니다. (지하 문은 1명씩만 진입 가능)</li>
-                <li><strong>정답 패널 4개 사격:</strong> 지상 스캐너가 불러 준 노란 패널(하얀방 2개 · 검은방 2개)만 쏩니다. 잘못된 패널을 쏘면 지하의 조작 담당이 즉사합니다.</li>
-                <li><strong>증강 맞교환 (핵심):</strong> 패널 4개를 다 찍으면 지상에서 차폐가 해제됩니다.</li>
-                <li>지하 <code>AUG</code> 단말기에 조작을 반납 → 지상 팀원 1명이 조작을 꺼내 단말기가 빔 → 지상 스캐너가 단말기에 스캐너 반납 → 지하가 스캐너 픽업.</li>
-                <li><strong>퓨즈 브리핑:</strong> 스캐너를 들자마자 지하 단말기 위쪽 벽의 좌·우 3개씩 소형 퓨즈 중 노랗게 빛나는 1개를 콜합니다(예: "검은방 가운데"). 1개가 부서지면 바로 다음 노란 퓨즈를 찾아 콜합니다.</li>
-                <li><strong>1페이즈 미완 시 탈출:</strong> 제한시간 내 퓨즈 6개를 다 못 부쉈다면 지상에서 조작을 든 팀원이 지하 출입문을 쏴 열어 줘야 합니다. 그래야 지하 인원이 타 죽지 않고 올라와 2페이즈를 진행합니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-1-add" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>파수병 서비터 &amp; 과부하 대장 최우선 컷:</strong> 파수병 서비터가 살아 있으면 증강 단말기가 잠겨 교대할 수 없습니다. 과부하 대장과 파수병은 발견 즉시 처리합니다.</li>
-                <li><strong>임시 조작 회수 담당:</strong> 딜타임 직전 지하가 조작을 반납하면 지상 딜러 1명이 단말기에서 조작을 잠깐 꺼내 비워 줍니다. 그래야 지상의 스캐너 담당이 스캐너를 넣을 수 있습니다.</li>
-                <li><strong>퓨즈 딜 &amp; 폭발 섕크 주의:</strong> 보안 차폐가 열리면 검은방·하얀방 사이 문이 열립니다.</li>
-                <li>지하가 콜한 정답 퓨즈 1개만 제노파지·성채·유탄·산탄으로 집중 사격해 파괴합니다.</li>
-                <li>오발로 다른 퓨즈가 깨지면 즉시 전멸합니다. 분산탄/연쇄 번개/도탄 오폭에 주의합니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>오답 퓨즈 타격:</strong> 지하 스캐너가 콜하지 않은 퓨즈에 데미지가 누적돼 터지면 즉시 전멸합니다. (오답 패널을 쏘면 전멸이 아니라 지하 조작 담당이 즉사합니다.)</li>
-            <li><strong>단말기 1칸 착각:</strong> 단말기에는 증강이 1개만 들어갑니다. 지하가 조작을 넣은 직후 지상에서 조작을 안 빼 주면 스캐너가 반납을 못 해 딜타임 절반을 날립니다.</li>
-            <li><strong>지하 과열 사망:</strong> 패널 스캔이 너무 느리거나, 퓨즈 딜이 끝나고 지하 문을 열어 주지 않으면 지하에 화재가 발생해 즉사합니다.</li>
-            <li>스캔이 계속 지체되면 보안 차폐가 한도에 도달해 전멸합니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 5. 2넴: 아트락스-1 -->
-      <section id="sec-2" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">2넴</span>
-          <div>
-            <h2>아트락스-1 처치 (Atraks-1)</h2>
-            <p class="section-lead">1층(지상)과 2층(우주)으로 나뉘어 파수병을 컷한 뒤, 복제체 중 노란 본체만 빠르게 터트리고 떨어지는 아트락스-1의 복제 구체를 관리하는 보스전입니다. (용사 없음 · 최신 메타는 2층 5인 기생충/천둥충돌 원턴 컷)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">복제 중 스캐너가 본 노란 본체만 약 3초 안에 폭딜 — <mark>가짜를 건드리면 전멸</mark></p>
-          <p class="key-roles">정석은 1층 3명 · 2층 3명 (공팟은 2층 5인 원턴)</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">증강 줍기</span>
-              <span class="key-step-desc">조작=1층 · 스캐너=2층 (조작은 바로 2층 합류)</span>
-            </li>
-            <li>
-              <span class="key-step-title">서비터 6기 컷</span>
-              <span class="key-step-desc">파수병 지상 3 + 우주 3 → 멸종 프로토콜 시작</span>
-            </li>
-            <li>
-              <span class="key-step-title">본체 콜 → 동시 폭딜</span>
-              <span class="key-step-desc">"3, 2, 1" 카운트 후 한꺼번에 궁극기·중화기</span>
-            </li>
-            <li>
-              <span class="key-step-title">복제 구체 줍기</span>
-              <span class="key-step-desc">조작·스캐너 아닌 사람 · 45초 안에 에어로크 사출</span>
-            </li>
-            <li>
-              <span class="key-step-title">발악은 전원 2층</span>
-              <span class="key-step-desc">스캐너가 다음 노란 본체를 계속 콜</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>가짜 복제체 타격 · 본체 미처치 · 복제 구체 방치/45초 초과</dd></div>
-            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>멸종 프로토콜 중 본체를 친 순간부터 약 3초 (2층→1층→2층→1층)</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>조작 담당은 복제 구체를 줍지 않는다</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"뒤쪽 본체" · "3, 2, 1 딜" · "복제 먹었어"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 1층 지상(Downstairs) 지도: 하단 entrance 기준 상단 엘리베이터 포드 4개, Top Left · Bottom Left · Middle · Right 보스 위치 및 AUG 단말기 3곳">
-                <img src="./images/map_2nem_downstairs.webp" alt="2넴 아트락스-1 1층 지상 전역 지도" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-              </button>
-              <figcaption>1층(지상) 지도 · 하단 입구 · 상단 엘리베이터 포드 4개 · Top Left / Bottom Left / Middle / Right + AUG 3곳 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 2층 우주(Space) 지도: 하단 엘리베이터 포드 4개, 보라색 일반 4체(Front/Left/Back/Right), 초록색 발악 4체(Front Left/Bottom Left/Bottom Right/Front Right), 빨간 에어로크 3곳">
-                <img src="./images/map_2nem_space.png" alt="2넴 아트락스-1 2층 우주 전역 지도" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-              </button>
-              <figcaption>2층(우주) 지도 · 하단 포드 기준 · 일반(보라) · 발악(초록 4체) · 에어로크(빨강) (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="스캐너 시점: 전멸기 시전 중 노란 격자 무늬로 빛나는 아트락스-1 본체 모습">
-                <img src="./images/kr_2nem_scanner_boss.webp" alt="스캐너로 식별한 노란 격자 아트락스-1 본체" class="zoomable-img" loading="lazy" width="1000" height="500" />
-              </button>
-              <figcaption>스캐너 시점 · 4체 중 노란 격자가 뜬 1체가 진짜 본체 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조작 담당 시점: 팀원 머리 위에 뜬 아트락스-1의 복제(45초 디버프) 빨간 격자 구체 — 화면 왼쪽 버프 목록에 Operator · Atraks-1 Replication 타이머 표시 (만신전 플레이 영문 캡처)">
-                <img src="./images/kr_2nem_replication.webp" alt="조작 담당에게 보이는 아트락스-1의 복제 구체" class="zoomable-img" loading="lazy" width="1000" height="562" />
-              </button>
-              <figcaption>조작 시점 · 복제 소지자를 에어로크에 넣고 쏘면 디버프 해제/리셋 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="video-grid">
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="pQGmYrRfcFU" data-yt-start="291" data-caption="2넴 아트락스-1 공략 영상 (페이즈 진행)">
-              <img src="./images/yt_pQGmYrRfcFU.jpg" alt="2넴 아트락스-1 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">4:51부터</span>
-            </button>
-            <figcaption>2넴 페이즈 진행 → 스캐너/조작 시점 (정석 3:3) · <a href="https://www.youtube.com/watch?v=pQGmYrRfcFU&amp;t=291s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="435" data-caption="2넴 아트락스-1 원턴 딜 영상 (영어)">
-              <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">7:15부터</span>
-            </button>
-            <figcaption>2넴 원턴 딜 → 발악 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=435s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
-          </figure>
-        </div>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="2넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-2-burst" aria-selected="true" tabindex="0">공팟 원턴 전략 (추천)</button>
-            <button type="button" role="tab" id="tab-2-op" aria-selected="false" tabindex="-1">조작 역할 (1층 → 2층)</button>
-            <button type="button" role="tab" id="tab-2-scan" aria-selected="false" tabindex="-1">스캐너 &amp; 정석 3:3 사이클</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-2-burst" tabindex="0">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>포지션 배분:</strong> 조작(1명) 포함 4명이 1층에서 초기 엘리베이터 포드 4자리로 먼저 2층에 올라갑니다. (조작 담당이 포드 1개를 1층으로 다시 내려 5번째 인원 호출, 또는 2인+3인/1인+5인 구성)</li>
-                <li>지상에는 최소 인원만 남겨 지상 서비터 3기만 컷합니다.</li>
-                <li><strong>원턴 폭딜 타이밍:</strong> 2층에서 스캐너를 먹은 뒤 2층 서비터 3기를 모두 잡으면 <em>멸종 프로토콜 활성화</em> 메시지와 함께 전멸기 '복제된 폐허' 시전이 시작됩니다.</li>
-                <li>스캐너 담당이 노란 보스 위치를 외치면(예: "뒤쪽(Back)" / "우측(Right)"), 3-2-1 카운트 후 5명이 동시에 기생충 + 천둥충돌·단발 궁극기를 꽂아 딜창 1번 만에 발악 체력까지 깎습니다.</li>
-                <li><strong>발악 직행 장점:</strong> 체력을 끝까지 깎으면 중간 2층→1층 교대 순환을 전부 건너뛰고 바로 2층 발악 페이즈로 넘어갑니다.</li>
-                <li>에어로크에 복제를 하나도 안 버려도 끝나므로 도전 '복제의 복제'도 함께 달성됩니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-2-op" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>1층 조작 픽업 후 즉시 우주행:</strong> 조작 증강 반달은 1층 지상에서만 나옵니다. 시작 직후 조작을 줍고 곧바로 엘리베이터로 2층에 올라갑니다.</li>
-                <li><strong>엘리베이터 포드 관리:</strong> 2층에 도착하면 엘리베이터 앞 빨간 패널을 쏴 포드를 1층으로 미리 내려 보냅니다(비상용 1개 제외 3개 하강 권장). 1층 팀원이 언제든 올라올 수 있게 하기 위해서입니다.</li>
-                <li><strong>복제 구체 리셋 &amp; 에어로크 사출:</strong> 본체를 치면 떨어지는 아트락스-1의 복제는 조작 담당이 줍지 않습니다(스스로 쏘지 못함 — 도탄 무기 제외).</li>
-                <li>팀원이 주우면 45초 카운트가 돕니다. 에어로크 패널을 쏴 문을 열고, 팀원이 안으로 들어오면 머리 위 빨간 구체를 한 발 쏴 날려 줍니다.</li>
-                <li>한 번 쓴 에어로크는 다음 딜 페이즈까지 다시 열리지 않으니 매번 다른 에어로크를 씁니다.</li>
-                <li>도전/대기 중에는 에어로크 밖에서 쏴 바닥에 떨어뜨린 뒤 다시 줍게 해 45초를 리셋합니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-2-scan" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>정석 3:3 교대 (원턴 실패 시 대비):</strong> 스캐너는 2층 우주에서만 나옵니다.</li>
-                <li>딜 페이즈는 2층 → 1층 → 2층 → 1층 순서로 총 4번이 한 사이클입니다. 각 층에서 딜이 끊기면 스캐너를 단말기에 바로 반납하고, 반대층 스캐너 담당이 꺼내 다음 본체를 콜합니다.</li>
-                <li><strong>발악 페이즈 스캐너 주의:</strong> 모든 보스가 2층으로 모이는 최종 발악 구간에는 아트락스-1이 최소 5체 이상 돌아다닙니다.</li>
-                <li>스캐너 담당은 딜 욕심을 내지 말고 계속 주변을 살피며 "제가 때리는 이놈" 식으로 다음 노란 본체를 연속 콜합니다.</li>
-                <li><strong>발악 진입 시 1층 정리:</strong> 정석 3:3 진행 중 1층에서 마지막 타격을 넣었다면, 1층 팀은 스캐너를 먼저 반납하고 바닥의 복제 구체를 챙겨 3명 전원 엘리베이터로 2층에 합류한 뒤 마무리합니다.</li>
-                <li><strong>비상 대처 (스캐너 누락 시):</strong> 스캐너를 못 옮겼다면 정찰 소총·활 등으로 각 복제를 1~2발씩 쏴 봅니다. 하단 보스 전체 체력바가 깎이는 개체가 진짜입니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>가짜 복제체 오폭:</strong> 전기 영혼, 도탄 탄약, 트랙터 대포/장판 등 부수 데미지라도 가짜 아트락스-1을 건드리면 즉시 전멸기가 발동합니다.</li>
-            <li><strong>복제 구체 방치 / 1층 유기:</strong> 본체 타격 후 바닥에 떨어진 구슬을 안 줍거나, 1층에 구슬/스캐너를 두고 발악으로 올라오면 1층 구슬이 되살아나 막을 수 없는 전멸기를 씁니다.</li>
-            <li><strong>45초 복제 초과 사망:</strong> 복제를 든 인원이 45초 안에 사출 또는 리셋을 못 받으면 그 자리에서 사망하며 즉시 전멸합니다.</li>
-            <li><strong>엘리베이터 탑승 사망 (수정됨):</strong> 2026-06 업데이트 직후 포드를 타다 죽는 버그가 있었으나 9.7.0.3(2026-07-07)에서 수정됐습니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 6. 이동 구간: 샛별 정거장 (우주 유영) -->
-      <section id="sec-spacewalk" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">이동</span>
-          <div>
-            <h2>샛별 정거장 — 우주 유영 점프맵 (Morning Star · Deep Stone Lullaby)</h2>
-            <p class="section-lead">아트락스-1 처치 후 궤도 정거장 외벽을 건너며 Deep Stone Lullaby를 감상하는 우주 점프맵 구간입니다. (2번 숨겨진 상자 및 엑소 스트레인저의 기록 3·4번 포함)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">정거장 외벽 발판을 건너 핵위기 대응실로 간다 — <mark>풍차 지나 왼쪽에 2번 상자</mark></p>
-          <p class="key-roles">조 분배 없음 — 각자 건너기</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">추적 섕크 먼저 컷</span>
-              <span class="key-step-desc">와이어 소총이 아프다 — 정찰 소총·활로 정리</span>
-            </li>
-            <li>
-              <span class="key-step-title">풍차 지나 왼쪽 확인</span>
-              <span class="key-step-desc">붉은 불빛 작은 발판을 타고 올라가면 2번 상자</span>
-            </li>
-            <li>
-              <span class="key-step-title">기록 3·4번 회수</span>
-              <span class="key-step-desc">중반 원형 발판 아래 · 마지막 해치 직전 난간</span>
-            </li>
-            <li>
-              <span class="key-step-title">해치로 진입</span>
-              <span class="key-step-desc">3넴 방 앞 오른쪽 빨간 파이프에 기록 5번</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 없음 — 낙사와 추적 섕크 저격만 조심</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"상자는 왼쪽" · "섕크 정리하고 가자"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아트락스-1 처치 직후 열린 에어로크에서 본 우주 유영 시작 지점: 철골 발판과 태양 전지판 너머로 유로파가 보입니다.">
-                <img src="./images/kr_spacewalk_start.png" alt="샛별 정거장 우주 유영 시작 지점 전경" class="zoomable-img" loading="lazy" width="1000" height="562" />
-              </button>
-              <figcaption>우주 유영 시작 지점 · 2넴 방 에어로크를 나선 직후 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="샛별 정거장 외벽 우주 유영 구간: 유로파 상공에서 정거장 발판을 건너 핵위기 대응실로 진입">
-                <img src="./images/kr_spacewalk.webp" alt="샛별 우주 정거장 외벽 점프맵 인게임 전경" class="zoomable-img" loading="lazy" width="1000" height="562" />
-              </button>
-              <figcaption>샛별 정거장 우주 유영 · 회전 풍차 이후 왼쪽 발판 경로에 2번 숨겨진 상자 위치 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <figure class="video-figure">
-          <button type="button" class="video-facade" data-yt-id="TsKKyk2GIqg" data-caption="2번 숨겨진 상자와 엑소 스트레인저의 기록 위치 영상">
-            <img src="./images/yt_TsKKyk2GIqg.jpg" alt="2번 숨겨진 상자와 엑소 기록 5개 영상 썸네일" loading="lazy" width="1280" height="720" />
-            <span class="video-play">영상으로 보기</span>
-          </button>
-          <figcaption>2번 숨겨진 상자 가는 길 (영상 첫 구간, 전체 영상) · <a href="https://www.youtube.com/watch?v=TsKKyk2GIqg" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
-        </figure>
-
-        <ul class="bullet-list">
-          <li><strong>와이어 소총 섕크 주의:</strong> 정거장 외벽 곳곳에 원거리 추적 섕크(와이어 소총)가 다수 배치되어 있어 한눈팔면 금방 쓰러집니다. 정찰 소총·저격총·활로 먼저 정리하면서 건넙니다.</li>
-          <li><strong>2번 숨겨진 상자 확인:</strong> 회전하는 풍차 날개 구조를 지난 뒤 왼쪽 붉은 불빛 발판 경로로 빠지면 2번 숨겨진 상자가 있습니다. (자세한 스크린샷은 <a href="#sec-chests">상자 섹션</a> 확인)</li>
-        </ul>
-      </section>
-
-      <!-- 7. 3넴: 강하 생존 -->
-      <section id="sec-3" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">3넴</span>
-          <div>
-            <h2>강하 생존 (Descent Survived)</h2>
-            <p class="section-lead">타닉스의 방해를 억압으로 끊어 가며 매 라운드 사출되는 원자핵 2개를 정답 폐기함에 넣고, 6라운드 완료 후 추락하는 정거장에서 탈출하는 전투입니다. (등장 용사: 과부하 대장)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">사이렌마다 원자핵 2개를 노란 폐기함에 넣는다 — <mark>6라운드 뒤 중앙 해치로 탈출</mark></p>
-          <p class="key-roles">조작 · 스캐너 · 억압 각 1명 + 잡몹조 3명</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">증강 3종 확보</span>
-              <span class="key-step-desc">조작·스캐너·억압자 반달 처치 후 줍기</span>
-            </li>
-            <li>
-              <span class="key-step-title">조작이 패널 1개</span>
-              <span class="key-step-desc">사이렌 울리면 즉시. 늦으면 핵이 3개 나온다</span>
-            </li>
-            <li>
-              <span class="key-step-title">폐기함 2개 콜</span>
-              <span class="key-step-desc">스캐너: 왼1·왼2·오1·오2 중 노란 것</span>
-            </li>
-            <li>
-              <span class="key-step-title">드론 3곳에서 억압</span>
-              <span class="key-step-desc">억압자: 타닉스 기절 → 폐기함 열림 → 투입</span>
-            </li>
-            <li>
-              <span class="key-step-title">꺼진 증강은 교대</span>
-              <span class="key-step-desc">단말기 반납 → 다른 사람이 수령 (반납자 45초 폐쇄)</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>사출된 원자핵을 10초 안에 아무도 줍지 않으면 전멸</dd></div>
-            <div class="key-fact"><dt>용사</dt><dd>과부하 대장</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>방사선 10중첩 즉사 · 꺼진 폐기함에 넣으면 운반자 사망</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"왼1 오2" · "억압 끝, 넣어" · "핵 받아줘"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="img-switcher" data-img-switcher>
-            <div class="img-switcher-bar">
-              <span class="img-switcher-label">지도 버전</span>
-              <div class="img-switcher-tabs" role="tablist" aria-label="3넴 강하 생존 지도 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-3-v1" aria-selected="true" tabindex="0">한국어 지도</button>
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-3-v2" aria-selected="false" tabindex="-1">상세 컬러 (Reddit)</button>
-              </div>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-3-v1">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 한국어 지도 (Lasz 지도 한글화 · 하단 입구 기준 상단 보스 스폰 · 왼1/왼2 · 오1/오2 폐기함 · 가운데 홀/통로=탈출 해치 · 노란 C=코어 스폰 4곳 · 하늘색=억압자 드론 · 분홍=증강 단말기)">
-                <img src="./images/kr_3nem_map.png" alt="3넴 강하 생존 한국어 지도 (왼1·왼2·오1·오2 폐기함과 드론)" class="zoomable-img" width="435" height="346" />
-              </button>
-              <figcaption>3넴 한국어 지도 · 왼1/왼2 · 오1/오2 폐기함 · C=코어 스폰 · 하늘색=억압자 드론 · 가운데 홀=탈출 해치 (클릭 시 확대 · 저해상도 원본)</figcaption>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-3-v2" hidden>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 전체 지도: 하단 entrance 기준 상단 보스 스폰 앞 L1/L2(좌) · R1/R2(우) 폐기함, 주황 코어 스폰 4곳, 파란 억압자 드론 3개, AUG 단말기 3대">
-                <img src="./images/map_3nem_descent.png" alt="3넴 강하 생존 전체 구조도 (L1/L2 · R1/R2 폐기함 및 드론)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-              </button>
-              <figcaption>3넴 전체 지도 · 하단 입구 기준 L1/L2(좌) · R1/R2(우) 폐기함 · 주황=코어 스폰(4곳) · 파랑=억압 드론(3곳) (클릭 시 확대)</figcaption>
-            </div>
-          </div>
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 고대비 벡터 지도 (Lasz 제작 · LEFT 1·2 / RIGHT 1·2 폐기함 · 노란 C 코어 스폰 4곳 · 파란 억압 드론)">
-                <img src="./images/alt_3nem_descent.png" alt="3넴 강하 생존 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" width="1999" height="1593" />
-              </button>
-              <figcaption>3넴 벡터 지도 (Lasz 영문 고해상도) · 상단 LEFT 1·2 / RIGHT 1·2 · 빨간 C=코어 스폰 · 파랑=억압 드론 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 지도 번호 표기 버전: 폐기함을 왼쪽 앞 1 · 왼쪽 뒤 2 · 오른쪽 뒤 3 · 오른쪽 앞 4로 부르는 파티용 (왼1=1, 왼2=2, 오2=3, 오1=4)">
-                <img src="./images/map_2nem_ground.png" alt="3넴 강하 생존 지도 폐기함 1~4 번호 표기 버전" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-              </button>
-              <figcaption>폐기함 1~4 번호 표기 버전 · 왼1=1 · 왼2=2 · 오2=3 · 오1=4 (번호로 부르는 파티용 · 클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 방 전경: 가운데 주황색 대형 원통 아래로 노란 폐기함과 증강 단말기가 놓여 있습니다.">
-                <img src="./images/kr_3nem_room.jpg" alt="3넴 강하 생존 방 전경" class="zoomable-img" loading="lazy" width="1000" height="562" />
-              </button>
-              <figcaption>3넴 방 전경 · 가운데 주황 원통이 지도 중앙 구조물 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 원자핵을 운반해 빛나는 정답 폐기함에 반납하는 인게임 스크린샷">
-                <img src="./images/kr_3nem_carry.webp" alt="3넴 원자핵 운반 및 폐기함 투입 모습" class="zoomable-img" loading="lazy" width="493" height="277" />
-              </button>
-              <figcaption>원자핵 투입 · 10초 픽업 제한 &amp; 방사선 10중첩 전 반납/교대 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="video-grid">
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="83jd0A_rCm0" data-caption="3넴 강하 생존 공략 영상">
-              <img src="./images/yt_83jd0A_rCm0.jpg" alt="3넴 강하 생존 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-            </button>
-            <figcaption>3넴 요약 → 스캐너·조작·억압자 → 맵 (전체 영상 5:48) · <a href="https://www.youtube.com/watch?v=83jd0A_rCm0" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="554" data-caption="3넴 강하 생존 기믹 요약 영상 (영어)">
-              <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">9:14부터</span>
-            </button>
-            <figcaption>3넴 기믹 1분 요약 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=554s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
-          </figure>
-        </div>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="3넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-3-flow" aria-selected="true" tabindex="0">라운드 흐름 &amp; 역할 분담</button>
-            <button type="button" role="tab" id="tab-3-aug" aria-selected="false" tabindex="-1">조작 · 스캐너 · 억압 팁</button>
-            <button type="button" role="tab" id="tab-3-escape" aria-selected="false" tabindex="-1">탈출 런 주의사항</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-3-flow" tabindex="0">
-            <div class="tab-panel-inner">
-              <ol class="step-list">
-                <li><strong>자리 배치 (2:2:2):</strong> 보스 스폰을 정면(12시)으로 보고 왼쪽(2명) · 중앙(2명) · 오른쪽(2명)에 서서 잡몹과 과부하 대장을 정리하며 증강 3종을 챙깁니다.</li>
-                <li><strong>사이렌 → 원자핵 2개 사출:</strong> 스캐너 담당이 L1/L2(왼1·왼2) · R1/R2(오1·오2) 중 노란 빛이 들어온 폐기함 2개를 콜하고, 조작 담당이 빨간 원자핵 패널 1개를 쏘면 원자핵이 2개만 나옵니다. (10초 내 가까운 팀원이 픽업 — 억압자 담당은 타닉스를 쏴야 하므로 들지 않습니다)</li>
-                <li><strong>타닉스 억압 → 폐기 &amp; 증강 교대:</strong> 억압자 담당이 파란 경비 드론 3곳 아래를 순서대로 밟으며 타닉스를 쳐 기절시키면 폐기함의 오프라인이 풀립니다. 원자핵을 넣은 뒤 비활성화된 증강(X표시)을 단말기에 반납하고, 증강 폐쇄(45초)가 없는 팀원이 꺼내 다음 라운드를 준비합니다.</li>
-              </ol>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-3-aug" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>조작 팁:</strong> 빨간 불빛이 뜬 원자핵 패널을 늦게 치면 원자핵이 3개 나와 혼선이 생깁니다. 사이렌이 울리면 좌·중앙·우 4개 코어 스폰을 둘러보고 1개만 빠르게 사격합니다.</li>
-                <li>한 라운드에 패널 2개를 쏘면 도전 '다양한 재주'도 실패하니 1개만 쏘는 습관이 좋습니다.</li>
-                <li><strong>스캐너 팁:</strong> 지도 상단 <code>exit</code>(탈출 해치) 양옆의 폐기함 4개 L1·L2(왼1·왼2) / R1·R2(오1·오2)를 한눈에 보고 두 곳을 채팅·보이스로 알려 줍니다.</li>
-                <li>원자핵이 3개 나온 라운드에는 폐기함도 3개가 빛납니다.</li>
-                <li><strong>억압자 팁:</strong> 무정부나 금고파쇄기를 타닉스에게 붙여 두면 드론 3개 아래로 달리기만 해도 지속 피해가 들어가 금방 기절시킬 수 있습니다. (단, 3넴에서는 타닉스 억압을 바로 끝내도 큰 무리가 없습니다.)</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-3-escape" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>6라운드(원자핵 12개) 반납 완료 후:</strong> 중앙 게이지가 꽉 차면 전투가 끝나지 않고 바로 탈출 시퀀스(배경음악 Reckless)가 시작됩니다.</li>
-                <li><strong>탈출 경로:</strong> 폐기함 4개 사이 방 가운데 바닥 해치(지도의 <code>exit</code> · 홀/통로)가 열리면 전원 뛰어내려 복도를 끝까지 달립니다.</li>
-                <li>타닉스가 쫓아오며 따라잡힌 사람을 죽입니다. 멈추지 말고 탈출선 구역까지 달려야 상자가 열립니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>원자핵 10초 미픽업:</strong> 사출된 원자핵이 땅/장치에 10초 이상 방치되면 전멸합니다.</li>
-            <li><strong>오답 폐기함 반납:</strong> 스캐너 담당이 불러주지 않은 꺼진 폐기함에 넣으면 운반자가 즉사합니다. 한 번 넣은 폐기함에는 다시 넣을 수 없으니 운반자끼리 나눠 넣습니다.</li>
-            <li><strong>방사선 10중첩:</strong> 폐기함이 오프라인인데 오래 들고 있다가 10중첩이 차면 죽습니다. 7~8중첩이면 옆 팀원이 다가가 E키로 교대합니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 8. 4넴: 괴인 타닉스 (막넴) -->
-      <section id="sec-4" class="card section-block encounter-section">
-        <div class="section-header">
-          <span class="section-num">4넴</span>
-          <div>
-            <h2>괴인 타닉스 처치 (Taniks, the Abomination)</h2>
-            <p class="section-lead">유로파 추락 잔해 위에서 원자핵 4개를 동시에 사출·폐기(공팟 표준 4핵 전략 · 도전 '네 핵심' 방식)한 뒤 중앙 원형 고리에서 폭딜해 마무리하는 최종 보스전입니다. (용사 없음 · 공허 보호막 대장 등장)</p>
-          </div>
-        </div>
-
-        <div class="key-card">
-          <span class="key-card-tag">핵심 기믹</span>
-          <p class="key-goal">추진기를 부숴 나온 원자핵 4개를 폐기함에 넣고 <mark>중앙 고리 안에서 폭딜</mark></p>
-          <p class="key-roles">조작·억압 핵심 2명 · 나머지 원자핵 운반·잡몹</p>
-          <ol class="key-steps">
-            <li>
-              <span class="key-step-title">증강 확보</span>
-              <span class="key-step-desc">스폰=조작 · 파란방=스캐너 · 주황방=억압자</span>
-            </li>
-            <li>
-              <span class="key-step-title">추진기 4개 파괴</span>
-              <span class="key-step-desc">원자핵 4개가 다 떨어진 뒤 4명이 줍기</span>
-            </li>
-            <li>
-              <span class="key-step-title">타닉스 없는 구역으로</span>
-              <span class="key-step-desc">남은 두 구역 폐기함 4개에 1개씩</span>
-            </li>
-            <li>
-              <span class="key-step-title">조작이 억제장 사격</span>
-              <span class="key-step-desc">갇힌 운반자를 바로 풀어 준다</span>
-            </li>
-            <li>
-              <span class="key-step-title">억압 3타는 마지막에</span>
-              <span class="key-step-desc">운반조가 폐기함 앞에 온 뒤 기절시키기</span>
-            </li>
-          </ol>
-          <dl class="key-facts">
-            <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>추진기 파괴 지연 · 원자핵 10초 방치 · 발악 딜 부족</dd></div>
-            <div class="key-fact key-fact-dps"><dt>딜</dt><dd>원자핵 4개 반납 후 중앙 — 작은 원 밖 · 큰 원 안</dd></div>
-            <div class="key-fact"><dt>주의</dt><dd>조작 담당은 원자핵을 줍지 않는다</dd></div>
-            <div class="key-fact"><dt>콜</dt><dd>"4개 다 떴다" · "억제장!" · "억압 쳐"</dd></div>
-          </dl>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="img-switcher" data-img-switcher>
-            <div class="img-switcher-bar">
-              <span class="img-switcher-label">지도 버전</span>
-              <div class="img-switcher-tabs" role="tablist" aria-label="4넴 타닉스 지도 버전 전환">
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-4-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
-                <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-4-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
-              </div>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-4-v1">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 경기장 전체 지도 (하단 좌측 레이드 깃발 기준: 좌측 스폰 1·2 / 상단 파란방 3·4 / 우측 주황방 5·6 · 시계방향 1→6 · 주황 원=빛의 샘 자리 / 보라 원=새벽의 수호물 자리 · 억압 드론 · AUG 단말기)">
-                <img src="./images/map_4nem_taniks.png" alt="4넴 괴인 타닉스 전체 지도 (스폰 1·2, 파란방 3·4, 주황방 5·6 및 딜 위치)" class="zoomable-img" width="1920" height="1080" />
-              </button>
-              <figcaption>4넴 타닉스 전체 지도 · 좌=스폰(1·2) → 상=파란방(3·4) → 우=주황방(5·6) 시계 방향 · 주황 원=빛의 샘 / 보라 원=새벽의 수호물 자리 (클릭 시 확대)</figcaption>
-            </div>
-            <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-4-v2" hidden>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 고대비 벡터 지도 (Lasz 제작 · 우하단 FLAG 기준 하단 1·2, 좌측 3·4, 상단 주황 5·6 · 파란 억압 드론 · AUG 단말기 — Reddit 지도를 시계 반대 방향으로 90° 돌린 방향)">
-                <img src="./images/alt_4nem_taniks.png" alt="4넴 괴인 타닉스 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" width="640" height="510" />
-              </button>
-              <figcaption>4넴 타닉스 벡터 지도 (Lasz) · 하단 스폰 1·2 → 좌측 3·4 → 상단 5·6 (시계 방향 배치 동일 · 지도 방향만 다름 · 클릭 시 확대)</figcaption>
-            </div>
-          </div>
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1·2번 스폰(Spawn) 구역: 깃발 근처 개활지 (조작 증강 출현 구역)">
-                <img src="./images/steam_4nem_2.png" alt="4넴 스폰 구역 1·2번 전경" class="zoomable-img" loading="lazy" width="846" height="485" />
-              </button>
-              <figcaption>스폰 구역 (1·2번 · 조작 증강) — 눈 덮인 개활지, 타닉스 이동 시 폭격 엄폐 주의 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3·4번 파란방(Blue) 구역: 파란 유리 튜브 구조물이 늘어선 벽면 (스캐너 증강 출현 구역)">
-                <img src="./images/steam_4nem_3.png" alt="4넴 파란방 3·4번 구역 모습" class="zoomable-img" loading="lazy" width="835" height="432" />
-              </button>
-              <figcaption>파란방 (3·4번 · 스캐너) — 푸른 유리 튜브가 랜드마크 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5·6번 주황방(Orange) 구역: 주황 조명이 비치는 구역 내부 (억압자 증강 출현 구역)">
-                <img src="./images/steam_4nem_4.png" alt="4넴 주황방 5·6번 내부 모습" class="zoomable-img" loading="lazy" width="851" height="472" />
-              </button>
-              <figcaption>주황방 (5·6번 · 억압자) — 안쪽 주황 조명 구역 (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="타닉스가 한 구역으로 이동해 떠 있는 인게임 모습 — 억압자 담당은 이 구역의 경비 드론 아래에서 타격 (프랑스어 클라이언트 캡처)">
-                <img src="./images/steam_4nem_5.png" alt="4넴 구역으로 이동한 타닉스 모습" class="zoomable-img" loading="lazy" width="856" height="486" />
-              </button>
-              <figcaption>타닉스 억압 · 드론 2개 먼저 친 뒤 3번째 드론에서 콜 맞춰 마무리 (클릭 시 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="video-grid">
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="Tbs3HO1aKVQ" data-caption="4넴 괴인 타닉스 공략 영상">
-              <img src="./images/yt_Tbs3HO1aKVQ.jpg" alt="4넴 괴인 타닉스 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-            </button>
-            <figcaption>4넴 공략 (전체 영상 4:50 · 출시 당시 2핵 정석 기준) · <a href="https://www.youtube.com/watch?v=Tbs3HO1aKVQ" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브 · 한국어 · 2020년)</figcaption>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="763" data-caption="4넴 괴인 타닉스 기믹 요약 영상 (영어)">
-              <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">12:43부터</span>
-            </button>
-            <figcaption>4넴 기믹 → 딜 요약 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=763s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
-          </figure>
-        </div>
-
-        <div class="tabs-container" data-tabs>
-          <div role="tablist" aria-label="4넴 역할별 안내" class="tablist">
-            <button type="button" role="tab" id="tab-4-core4" aria-selected="true" tabindex="0">공팟 표준 (4핵 동시 · 추천)</button>
-            <button type="button" role="tab" id="tab-4-op-sup" aria-selected="false" tabindex="-1">조작 &amp; 억압자 (핵심 2인)</button>
-            <button type="button" role="tab" id="tab-4-2core" aria-selected="false" tabindex="-1">정석 2핵 방식 &amp; 딜 페이즈</button>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-4-core4" tabindex="0">
-            <div class="tab-panel-inner">
-              <ol class="step-list">
-                <li><strong>초반 증강 확보 (3구역 · 시계 방향 1→6):</strong> 잡몹과 공허 보호막 대장을 컷하면 좌측 스폰(1·2=조작), 상단 파란방(3·4=스캐너), 우측 주황방(5·6=억압자)에서 증강 반달이 뜹니다. 4핵 공략에서는 조작·억압자만 필수이고 스캐너는 선택입니다.</li>
-                <li><strong>자리 배정:</strong> 조작(1명), 억압자(1명), 원자핵 운반조(4명: 1번·2번·3번·4번 등 담당 또는 남는 4칸 기준 좌/우 분배)를 정합니다. 4핵에서는 나머지 2개 구역의 폐기함 4개가 전부 정답이라 스캐너를 안 써도 됩니다. (단, 안전하게 스캐너도 뽑아 반납 교대 보험을 두기도 합니다.)</li>
-                <li><strong>추진기 4개 동시 파괴:</strong> 타닉스가 구역 중 한 곳으로 이동해 추진기(다리) 4개가 빨갛게 빛나면, 하늘에서 떨어지는 폭격(맞으면 즉사)을 피하며 4개를 빠르게 모두 부숩니다. (※ 원자핵 4개가 전부 땅에 떨어지기 전에는 먼저 줍지 않습니다.)</li>
-                <li><strong>반납 위치 규칙:</strong> 타닉스가 현재 서 있는 구역의 폐기함 2개는 쓸 수 없습니다. 운반조 4명은 다른 두 구역의 폐기함 4개로 각각 달려 반납합니다.</li>
-                <li><strong>중앙 고리 딜 &amp; 발악 마무리:</strong> 4개를 다 넣으면 타닉스가 중앙으로 돌아오고, 작은 원(전기장 밖) ~ 큰 원(잔해 안) 사이의 도넛 구간(지도의 주황/보라 원 위치)이 딜 자리가 됩니다. 여기서 딜(밀려나면 복귀)한 뒤 발악 페이즈에서 순간이동하는 타닉스를 쫓아가 마무리합니다.</li>
-              </ol>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-4-op-sup" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>조작 (Operator):</strong> 원자핵을 줍지 않습니다. 운반조가 원자핵을 들고 가는 도중 타닉스가 주기적으로 한 명을 보라색 억제장에 가둬 이동 불가로 만듭니다.</li>
-                <li>전체 시야가 확보되는 위치에서 억제장이 보이면 바로 총으로 깨 줍니다.</li>
-                <li><strong>억압자 (Suppressor — 가장 중요한 타이밍):</strong> 원자핵 4개가 떨어진 순간 타닉스가 있는 쪽 파란 경비 드론 3개 중 2개까지만 미리 쳐 두고, 3번째 드론 밑에서 대기합니다.</li>
-                <li>3타째를 너무 빨리 치면 조작 증강이 무작위로 비활성화되어, 억제장에 갇힌 운반조가 방사선 10중첩으로 죽을 수 있습니다.</li>
-                <li>운반조가 폐기함 앞에 도착한 콜(또는 두 번째 억제장이 깨진 직후)을 듣고 3번째 드론을 쳐 기절시킵니다.</li>
-                <li><strong>비활성화 대처:</strong> 억압 성공 후 증강 하나가 비활성화되면, 다음 사이클(2페이즈로 갈 경우) 전까지 단말기에 반납해 다른 팀원이 꺼내 쓰게 합니다.</li>
-              </ul>
-            </div>
-          </div>
-          <div role="tabpanel" aria-labelledby="tab-4-2core" hidden="until-found">
-            <div class="tab-panel-inner">
-              <ul class="bullet-list">
-                <li><strong>정석 2핵 방식 (초행/안정 지향):</strong> 스캐너 담당이 1~6번 중 노란 폐기함 2개를 미리 채팅(예: <code>3 6</code>)에 적어 둡니다.</li>
-                <li>추진기는 약속한 쪽 2개만 깨 원자핵 2개만 사출하고 스캐너가 부른 폐기함 2개에 넣습니다. 이를 1번 더 반복해 총 4개를 채우면 딜 페이즈에 진입합니다. (4핵 방식보다 밀치기 패턴이 한 번 적어 딜 시간이 짧습니다)</li>
-                <li><strong>딜 페이즈 위치 (도넛 구간):</strong> 4개 반납이 끝나면 타닉스가 중앙으로 옵니다. 중앙 잔해 안쪽의 고리 사이 안전지대에 빛의 샘 (Well of Radiance)을 깔고 딜합니다. (작은 흰 원 안은 전기장 피해, 큰 원 바깥은 회전하는 잔해가 딜을 막음)</li>
-                <li>새벽의 수호물 (Ward of Dawn)은 9.7.0부터 돔 안에 있는 동안에만 무기 피해 버프를 줍니다. 예전처럼 밖에 깔고 버프만 받아 넘어오는 방식은 시전 타이탄이 세인트-14의 투구를 썼을 때만 통합니다.</li>
-                <li><strong>밀치기 회피 &amp; 발악:</strong> 타닉스가 중간에 면역이 되며 전원을 밖으로 튕겨 냅니다. 회전하는 잔해에 치이지 않게 점프로 돌아와 다시 딜합니다.</li>
-                <li>발악 체력에 도달하면 1·2 / 3·4 / 5·6 구역으로 연속 순간이동하니 끝까지 따라가 마무리합니다. 여기서 못 잡으면 전멸입니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="danger-box">
-          <h4>전멸기 및 자주 하는 실수</h4>
-          <ul>
-            <li><strong>원자핵 선픽업 실패:</strong> 4핵 공략 시 추진기 4개가 다 부서져 원자핵 4개가 떨어지기 전에 1개를 먼저 주우면 나머지 추진기가 면역 상태가 됩니다. "4개 다 떴다" 콜을 확인한 뒤 줍습니다.</li>
-            <li><strong>억압자 조기 기절 참사:</strong> 원자핵을 줍자마자 3번 다 억압해 조작이 비활성화되면 억제장에 갇힌 운반자가 방사선 10중첩으로 죽습니다. 운반조가 폐기함 근처에 도착한 뒤(또는 첫·둘째 억제장 해제 후) 3번째 드론을 칩니다.</li>
-            <li><strong>딜 도중 전기장/잔해 사망:</strong> 타닉스 바로 발밑 작은 원 안쪽은 감전사하고, 밀려난 뒤 복귀하다 회전하는 큰 잔해에 부딪히면 날아가 즉사합니다.</li>
-            <li><strong>진행 불가 버그 (수정됨):</strong> 타닉스가 특정 상황에서 전투를 진행 불가 상태로 만들던 문제는 9.7.0에서 수정됐습니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 9. 숨겨진 상자 (2개) & 엑소 스트레인저 기록 (5개) -->
-      <section id="sec-chests" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">보물</span>
-          <div>
-            <h2>숨겨진 상자 (2개) &amp; 엑소 스트레인저의 기록 (5개)</h2>
-            <p class="section-lead">숨겨진 상자 2곳에서는 이미 획득한 적이 있는 레이드 무기·방어구·레이드 개조 부품·정복의 전리품이 나오며, 무기는 패턴 해금 상태에 따라 심안 (Deepsight · 공팟 은어 '빨간 테두리') 버전으로도 드랍됩니다. 9.7.0부터 딥스톤 무덤이 추천 레이드인 주에는 숨겨진 상자에서 5단계 방어구가 나옵니다(주간 제한). 두 상자를 모두 열면 업적 '무덤 지킴이 (Cryptkeeper)'가 완료됩니다.</p>
-          </div>
-        </div>
-
-        <div class="chest-grid">
-          <article class="sub-card">
-            <h3>1번 상자 · 0넴 황무지 마지막 방울 (솔로 가능)</h3>
-            <p><strong>위치:</strong> 황무지 참새 구간 끝, 대형 문(1넴 진입 벙커) 바로 앞의 마지막 열기 방울(브리그 2기 있는 곳)입니다. 벙커 문을 등지고 서서 왼쪽 얼음 절벽을 올려다보면 좁은 균열/발판(아래 붉은 화살표 스크린샷 참고)이 보입니다. 눈길 발판을 밟고 왼쪽으로 감아 올라가 동굴 안쪽으로 들어가면 상자가 있습니다. (한 명이라도 먼저 열면 타이머가 돌므로 전원 도착 후 개봉 권장)</p>
-            <div class="chest-card-media-pair">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 진입점: 마지막 열기 방울 안에서 벙커 반대편 왼쪽 절벽 균열 방향 (화살표)">
-                <img src="./images/chest_1_cave.jpg" alt="1번 숨겨진 상자 절벽 균열 진입 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
-              </button>
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 숨겨진 상자 실물: 얼음 동굴 안쪽 선반 위">
-                <img src="./images/chest_1_box.png" alt="1번 숨겨진 상자 동굴 내부 스크린샷" class="zoomable-img" loading="lazy" width="825" height="413" />
-              </button>
-            </div>
-          </article>
-
-          <article class="sub-card">
-            <h3>2번 상자 · 2넴 후 샛별 정거장 우주 유영 점프맵</h3>
-            <p><strong>위치:</strong> 아트락스-1 처치 후 Deep Stone Lullaby가 흐르는 우주 외벽 점프맵입니다. 초반 회전하는 거대 풍차(Windmill) 날개 구간을 건넌 뒤, 정거장 외벽 가운데 통로에서 길이 갈라질 때 왼쪽의 붉은 불빛이 켜진 작은 발판들을 타고 위로 점프해 올라갑니다. 철골 격자 발판 끝에 2번 상자가 있습니다.</p>
-            <div class="chest-card-media">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 숨겨진 상자 실물: 샛별 정거장 우주 유영 왼쪽 붉은 불빛 발판 경로 상단 격자 플랫폼">
-                <img src="./images/chest_2_box.jpg" alt="2번 숨겨진 상자 우주 정거장 발판 스크린샷" class="zoomable-img" loading="lazy" width="1200" height="675" />
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <div class="video-grid">
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="0Lx7Am_ZkGo" data-yt-start="364" data-caption="1번 숨겨진 상자 위치 영상">
-              <img src="./images/yt_0Lx7Am_ZkGo.jpg" alt="1번 숨겨진 상자 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">6:04부터</span>
-            </button>
-            <figcaption>1번 상자 올라가는 길 · <a href="https://www.youtube.com/watch?v=0Lx7Am_ZkGo&amp;t=364s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어)</figcaption>
-          </figure>
-          <figure class="video-figure">
-            <button type="button" class="video-facade" data-yt-id="TsKKyk2GIqg" data-yt-start="73" data-caption="엑소 스트레인저의 기록 5개 위치 영상">
-              <img src="./images/yt_TsKKyk2GIqg.jpg" alt="엑소 스트레인저의 기록 5개 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
-              <span class="video-play">영상으로 보기</span>
-              <span class="video-time">1:13부터</span>
-            </button>
-            <figcaption>엑소 스트레인저의 기록 1~5번 (2번 상자는 영상 맨 앞) · <a href="https://www.youtube.com/watch?v=TsKKyk2GIqg&amp;t=73s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어)</figcaption>
-          </figure>
-        </div>
-
-        <div class="sub-card">
-          <h3>보너스 수집: 엑소 스트레인저의 기록 5개 — 업적 '최저 (Rock Bottom)' → 경이 고스트 의체 '식지 않는 사랑 (No Love Lost)'</h3>
-          <ol class="step-list">
-            <li><strong>기록 1 (1넴 진입 직전):</strong> 황무지를 지나 무덤 보안(1넴) 문으로 들어가기 전 긴 복도 뒤쪽 막다른 구석 상자 뒤편.</li>
-            <li><strong>기록 2 (1넴 후 어둠의 여신상 방):</strong> 무덤 보안 클리어 후 내려가는 거대 암실(장막 덮인 조각상 방) 왼쪽 벽을 가로지르는 굵은 파이프 위.</li>
-            <li><strong>기록 3 (우주 유영 중간):</strong> 우주 점프맵 중반 큰 플랫폼에 오른 뒤 오른쪽에 떠 있는 작은 발판들 중 대각선 원형 발판의 아래쪽 고리 위.</li>
-            <li><strong>기록 4 (우주 유영 최상단):</strong> 우주 외벽 점프맵 마지막 지점(정거장 내부 해치로 들어가기 직전) 오른쪽 난간 절벽 끝.</li>
-            <li><strong>기록 5 (3넴 강하 생존 진입 직전):</strong> 정거장 내부로 들어와 3넴 방으로 들어가기 바로 앞, 오른쪽에 놓인 굵은 빨간 튜브/파이프 위 끝부분.</li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- 10. 도전 4종 -->
-      <section id="sec-challenges" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">도전</span>
-          <div>
-            <h2>도전 (챌린지) 4종 공략</h2>
-            <p class="section-lead">도전을 완료하면 전투 보상에 더해 심안 무기 또는 5단계 방어구가 추가로 나오고(9.7.0 기준 · 추천 레이드가 아닌 주에도 도전 보상은 심안 무기·5단계 방어구), 칭호 '후대 (Descendant)' 달성에 필수입니다. 도전 4종과 아래 네임드 업적은 모두 내일의 눈 초기 획득률도 올려 줍니다.</p>
-          </div>
-        </div>
-
-        <div class="challenge-grid">
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">1넴 · 무덤 보안 우회</span>
-              <h3>붉은 방랑자 (Red Rover)</h3>
-            </div>
-            <p><strong>조건:</strong> 수호자 6명 전원이 지하 조작 패널을 정확히 2개씩 작동시키고 클리어합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 1페이즈에 패널 4개 작동이 필요하므로, 1페이즈당 2명이 순차로 지하에 내려가 패널 2개씩(=페이즈당 2명 완수) 치고 올라옵니다. (1번 조작 담당이 패널 2개 사격 후 지하 단말기에 반납 → 2번 조작 담당이 지상에서 꺼내 지하 문을 열고 내려가 교대 → 나머지 패널 2개 사격) 총 3페이즈 만에 6명 전원이 2개씩 완료됩니다. 한 번에 퓨즈를 3개 이상 부수면 3페이즈 전에 전투가 끝나 실패하므로 페이즈당 퓨즈 2개씩만 깨고 멈춥니다. (지하에서 조작 담당이 죽으면 즉시 실패)</p>
-          </article>
-
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">2넴 · 아트락스-1</span>
-              <h3>복제의 복제 (Copies of Copies)</h3>
-            </div>
-            <p><strong>조건:</strong> 아트락스-1의 복제 구체를 에어로크로 한 번도 사출하지 않고 처치합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 현재 메타인 2층 5인 기생충/천둥충돌 원턴 컷으로 한 번에 발악 페이즈로 넘어가면 에어로크를 쓸 일이 없어 자동으로 달성됩니다. 원턴이 안 되면 조작 담당이 에어로크 밖에서 머리 위 구체를 쏴 떨어뜨리고 팀원이 다시 주워 45초 타이머를 계속 초기화(저글링)합니다.</p>
-          </article>
-
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">3넴 · 강하 생존</span>
-              <h3>다양한 재주 (Of All Trades)</h3>
-            </div>
-            <p><strong>조건:</strong> 수호자 6명 전원이 스캐너 · 조작 · 억압자를 각 1회씩 모두 담당해야 하며, 같은 증강을 두 번 주우면 실패합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 아래 JoeGibbons 6인 순환표를 보며 1~6번 순서를 정하고, 매 라운드가 끝날 때마다 단말기에 증강을 넣어 다음 번호 팀원에게 넘깁니다. (예: P1 스캐너→P2→P3…). 조작 담당은 라운드당 빨간 패널을 1개만 쏩니다(실수로 2개 사격 시 라운드 종료 후 실패). 증강 소지 중 사망하면 다시 주울 수 없어 재시작해야 합니다.</p>
-          </article>
-
-          <article class="challenge-card">
-            <div class="challenge-head">
-              <span class="badge badge-gold">4넴 · 괴인 타닉스</span>
-              <h3>네 핵심 (The Core Four)</h3>
-            </div>
-            <p><strong>조건:</strong> 타닉스의 추진기(다리) 4개를 모두 부숴 원자핵 4개를 한꺼번에 사출·반납해 클리어합니다.</p>
-            <p class="challenge-tip"><strong>공략 팁:</strong> 공팟에서 평소 표준으로 쓰는 4핵 동시 사출 전략과 같습니다. 원자핵 4개가 모두 땅에 떨어진 뒤 4명이 집어 타닉스가 없는 구역의 폐기함 4개에 넣고 딜 페이즈로 진입하면 성공입니다.</p>
-          </article>
-        </div>
-
-        <figure class="diagram-figure">
-          <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 도전 '다양한 재주 (Of All Trades)' 6라운드 증강 순환표 (JoeGibbons)">
-            <img src="./images/kr_3nem_challenge_table.webp" alt="3넴 다양한 재주 도전 6인 증강 교대 순환표" class="zoomable-img" loading="lazy" width="1000" height="562" />
-          </button>
-          <figcaption>3넴 도전 '다양한 재주' 6인 증강 교대 순환표 · 스캐너 → 조작 → 억압자 순서로 반납·인계 (클릭 시 확대)</figcaption>
-        </figure>
-      </section>
-
-      <!-- 11. 내일의 눈 & 드랍 테이블 -->
-      <section id="sec-loot" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">드랍</span>
-          <div>
-            <h2>경이 로켓 발사기 '내일의 눈' · 촉매제 &amp; 드랍 테이블</h2>
-            <p class="section-lead">딥스톤 무덤의 전설 무기 6종은 모두 <strong>패턴 5개로 제작</strong>할 수 있고, 9.7.0부터 제작 무기도 <strong>장비 단계 5단계까지 업그레이드</strong>됩니다. 기원 속성은 <strong>브레이 상속 (Bray Inheritance)</strong>입니다.</p>
-          </div>
-        </div>
-
-        <div class="catalyst-panel">
-          <div class="catalyst-media">
-            <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 로켓 발사기: 내일의 눈 (Eyes of Tomorrow)">
-              <img src="./images/eyes_of_tomorrow.jpg" alt="데스티니 가디언즈 경이 무기 내일의 눈" class="zoomable-img" width="1280" height="720" />
-            </button>
-          </div>
-          <div class="catalyst-info">
-            <h3>내일의 눈 (Eyes of Tomorrow · 태양 경이 로켓 발사기)</h3>
-            <p>4넴 <strong>괴인 타닉스</strong> 클리어 시 일정 확률로 드랍됩니다. 딥스톤 무덤이 추천 레이드인 주에는 타닉스를 반복 클리어해 계속 도전할 수 있고, 도전·업적을 완료할수록 <strong>초기 획득률</strong>이 올라갑니다(활동 정보의 '부스트 획득' 표시).</p>
-            <ul class="bullet-list">
-              <li><strong>모두를 보는 눈 (Eyes on All):</strong> 동시에 다수의 대상을 추적하고 사격합니다. (조준 시 최대 6개의 적을 락온해 유도 로켓을 일제 사격)</li>
-              <li><strong>적응형 포신 (Adaptive Ordnance):</strong> 한 번의 일제 사격으로 전투원을 4명 이상 처치하면 다음 일제 사격의 공격력이 증가하고 탄약이 반환됩니다.</li>
-              <li><strong>내일의 눈 촉매제 (2026-06 · 9.7.0 '업적의 기념비'에서 추가):</strong> 딥스톤 무덤 <strong>타닉스 클리어 시 확률 드랍</strong>(반복 파밍 가능 · 인게임 안내 문구는 "레이드 또는 던전에서 찾았습니다."). 얻은 뒤 <strong>내일의 눈으로 대상 400 처치</strong>하면 완성되며, 다음 두 특성이 붙습니다.
-                <ul class="bullet-list">
-                  <li><strong>폭파 전문가 (Demolitionist):</strong> 이 무기로 적을 처치하면 수류탄 에너지가 충전되고, 수류탄 능력을 발동하면 예비 탄약에서 무기가 재장전됩니다.</li>
-                  <li><strong>폭발 분산기 (Blast Distributor):</strong> 방사 피해를 입히면 수류탄 능력치가 향상됩니다.</li>
-                </ul>
-              </li>
-              <li><strong>초기 획득률을 올려 주는 업적 11종:</strong> 도전 4종(붉은 방랑자 · 복제의 복제 · 다양한 재주 · 네 핵심), 네임드 업적 4종(자원 경합 · 낙원까지 5초 전 · 합선 · 제자리에, 준비, 출발!), 그리고 적자생존(전원 무사망 클리어) · 통제된 그룹(전원 같은 직업) · 빙점(전원 시공 하위직업).</li>
-            </ul>
-          </div>
-        </div>
-
-        <figure class="diagram-figure">
-          <div class="diagram-grid">
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="딥스톤 무덤 전설 무기 6종 (기원 속성: 브레이 상속 · 전부 제작 가능)">
-                <img src="./images/dsc_weapons.webp" alt="딥스톤 무덤 전설 무기 6종 외형 모음" class="zoomable-img" loading="lazy" width="1920" height="1080" />
-              </button>
-              <figcaption>딥스톤 무덤 전설 무기 6종 · 전용 속성 '재구성 / 재결합 / 방향 전환' (클릭 시 확대)</figcaption>
-            </figure>
-            <figure class="diagram-sub-item">
-              <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 딥스톤 무덤 네임드별 드랍 테이블 인포그래픽 (2022-12 제작본 — 이후 3넴에 상속(Heritage) 드랍이 추가됐고, 하단의 정복의 전리품 20개 심안 구매 안내도 당시 기준)">
-                <img src="./images/loot_table.jpg" alt="딥스톤 무덤 드랍 테이블 인포그래픽" class="zoomable-img" width="1920" height="1080" />
-              </button>
-              <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (2022-12 제작본 · 3넴 상속 추가 전 · 클릭 시 전체 화면 확대)</figcaption>
-            </figure>
-          </div>
-        </figure>
-
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-table-caption">
-          <table class="data-table">
-            <caption id="loot-table-caption">딥스톤 무덤 네임드별 드랍 무기 및 방어구 (유산의 맹세 세트 · 9.7.0 기준)</caption>
-            <thead>
-              <tr>
-                <th>네임드</th>
-                <th>드랍 무기 (전부 패턴 5개로 제작 가능)</th>
-                <th>드랍 방어구 (유산의 맹세)</th>
-                <th>추천 속성 / 파밍 포인트</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>1넴 · 무덤 보안 우회</th>
-                <td data-label="드랍 무기"><strong>수탁자 (Trustee)</strong> — 태양 속사 프레임 정찰 소총</td>
-                <td data-label="드랍 방어구">팔, 다리, 직업 아이템</td>
-                <td data-label="비고"><em>재구성 + 백열</em> 태양 정찰 최상위권 · 속사 프레임이라 과부하 용사 대응 고유</td>
-              </tr>
-              <tr>
-                <th>2넴 · 아트락스-1</th>
-                <td data-label="드랍 무기"><strong>상속 (Heritage)</strong> — 물리 정밀 프레임 산탄총<br /><strong>계승 (Succession)</strong> — 물리 공격적 프레임 저격총</td>
-                <td data-label="드랍 방어구">팔, 다리, 직업 아이템</td>
-                <td data-label="비고">상속(<em>재구성 + 재결합</em>), 계승(<em>재구성 + 치명적인 무기/재결합</em>) 1순위 파밍 네임드</td>
-              </tr>
-              <tr>
-                <th>3넴 · 강하 생존</th>
-                <td data-label="드랍 무기"><strong>후세 (Posterity)</strong> — 전기 정밀 프레임 핸드 캐논<br /><strong>상속 (Heritage)</strong> — 물리 정밀 프레임 산탄총</td>
-                <td data-label="드랍 방어구">팔, 가슴, 직업 아이템</td>
-                <td data-label="비고">후세 <em>볼트샷 + 광란 / 광폭</em> 등 전기 잡몹 처리 빌드 인기</td>
-              </tr>
-              <tr>
-                <th>4넴 · 괴인 타닉스</th>
-                <td data-label="드랍 무기"><strong>유증 (Bequest)</strong> — 전기 적응형 프레임 검<br /><strong>기념 (Commemoration)</strong> — 공허 적응형 프레임 기관총<br />+ <strong>내일의 눈 (경이 로켓 발사기)</strong> · <strong>내일의 눈 촉매제</strong></td>
-                <td data-label="드랍 방어구">머리, 가슴, 다리</td>
-                <td data-label="비고"><strong>기념</strong>(<em>재구성 + 살육의 기록</em>)은 인기 잡몹 기관총 · <strong>유증</strong>은 검 기본 공격력 최상위권</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-card" style="margin-top: 16px;">
-          <h3>9.7.0 보상 구조 · 심안 · 제작 · 방어구 세트 보너스</h3>
-          <ul class="bullet-list">
-            <li><strong>추천 레이드 순환 (9.7.0):</strong> 매주 레이드 2개·던전 2개가 <strong>추천</strong>으로 선정됩니다. 딥스톤 무덤이 <strong>추천 레이드</strong>인 주에는 전투·도전에서 <strong>심안 무기 또는 5단계 방어구</strong>가 나오고 반복 파밍이 됩니다(항해도 도전·숨겨진 상자는 주간 제한). <strong>추천이 아닌 주</strong>에는 일반 클리어로 일정 확률의 심안 무기와 <strong>3단계 방어구</strong>를, 도전으로는 심안 무기와 5단계 방어구를 얻습니다. 딥스톤 무덤에는 마스터 난이도와 숙련자 무기가 없습니다.</li>
-            <li><strong>주간 심안 구매 (공팟 은어 '확정 빨테'):</strong> 4넴 타닉스 처치 후 최종 상자(상인)에서 <strong>주 1회</strong> <strong>정복의 전리품</strong>으로 심안 무기 1정을 살 수 있습니다. (가격은 무기 리프레시 당시 기준 20개 — 9.7.0 공지는 "주간 심안 구매 가능"만 명시)</li>
-            <li><strong>기원 속성 — 브레이 상속 (Bray Inheritance):</strong> 피해를 주면 소량의 능력 에너지가 재생됩니다. (강화된 기원 속성은 재생량 증가)</li>
-            <li><strong>제작 &amp; 장비 단계 업그레이드:</strong> 패턴 5개를 모으면 화성 거주지 (The Enclave)의 성물 (The Relic)에서 제작할 수 있습니다. 9.7.0부터 제작 무기는 무기 레벨 11에서 2단계(강화된 속성), 25에서 4단계(강화 부품), 30에서 5단계(강화된 기원 속성)까지 올릴 수 있고, 레이드 제작 무기에는 열마다 새 속성 2개가 추가됐습니다.</li>
-            <li><strong>유산의 맹세 (Legacy's Oath) 세트 보너스:</strong> 2세트 <em>증강 서보 (Augmented Servos)</em> — 강화 근접 공격으로 대상을 처치하면 혼란을 주는 파동을 추가로 방출 · 4세트 <em>신과 같은 심판 (God-like Judgment)</em> — 전투원에게 보호막이 파괴되거나 궁극기를 시전하면 열 추적 마이크로 미사일 무리를 발사.</li>
-            <li><strong>방어구 집중 &amp; 레이드 개조 부품:</strong> 9.7.0부터 호손에게서 레이드 방어구(레이드 개조 부품 슬롯 포함)를 높은 능력치로 집중할 수 있습니다 — 부위당 정복의 전리품 10개. 딥스톤 무덤 레이드 개조 부품은 <em>강화 조작 증강 · 강화 스캐너 증강 · 강화 억압자 증강 · 무리 감쇠기</em> 4종입니다.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 12. 진행도 체크리스트 (localStorage 연동) -->
-      <section id="sec-checklist" class="card section-block">
-        <div class="section-header">
-          <span class="section-num">체크</span>
-          <div class="checklist-header-row">
-            <div>
-              <h2>딥스톤 무덤 주간 진행도 체크리스트</h2>
-              <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_deep_stone_crypt_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
-            </div>
-            <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
-          </div>
-        </div>
-
-        <div class="checklist-progress-bar">
-          <div class="progress-header">
-            <span>총 완료 항목</span>
-            <strong id="main-progress-text">0 / 19 (0%)</strong>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="checklist-grid">
-          <fieldset class="check-group">
-            <legend>도입 &amp; 네임드 클리어 (5)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-0" /><span>0넴 · 황무지 참새 돌파</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 무덤 보안 우회</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 아트락스-1</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 강하 생존 &amp; 탈출</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 괴인 타닉스 (막넴)</span></label>
-          </fieldset>
-
-          <fieldset class="check-group">
-            <legend>숨겨진 상자 · 기록 · 심안 (4)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (황무지 마지막 방울 왼쪽 절벽 동굴)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (샛별 정거장 우주 유영 왼쪽 붉은 발판 위)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="exo-logs" /><span>엑소 스트레인저의 기록 5개 (식지 않는 사랑 고스트 의체)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="red-vendor" /><span>주간 심안 구매 · 최종 상자 (정복의 전리품)</span></label>
-          </fieldset>
-
-          <fieldset class="check-group">
-            <legend>도전 4종 (4)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 · 붉은 방랑자 (전원 패널 2개씩)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 · 복제의 복제 (에어로크 사출 0회)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 · 다양한 재주 (전원 3대 증강 1회씩)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 · 네 핵심 (원자핵 4개 동시 사출)</span></label>
-          </fieldset>
-
-          <fieldset class="check-group">
-            <legend>칭호 '후대' 핵심 업적 &amp; 경이 (6)</legend>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-1" /><span>1넴 · 자원 경합 (증강 단말기 3대 중 2대만 사용)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-2" /><span>2넴 · 낙원까지 5초 전 (서비터 6기를 5초 간격 안에 컷)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-3" /><span>3넴 · 합선 (1명만 원자핵 반납)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-4" /><span>4넴 · 제자리에, 준비, 출발! (도관 노드 한 쌍을 5초 안에 활성화)</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="triumph-raid" /><span>전체 클리어 &amp; 주간 '내일의 눈' 파밍 체크</span></label>
-            <label class="check-item"><input type="checkbox" data-check-id="catalyst-eot" /><span>내일의 눈 촉매제 (타닉스 확률 드랍 → 400 처치)</span></label>
-          </fieldset>
-        </div>
-      </section>
-
-      <!-- 13. 참고 가이드 및 원본 출처 -->
-      <footer id="sec-sources" class="card section-block footer-sources">
+ <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+ <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
+ <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <div class="topbar-inner">
+ <div class="topbar-brand">
+ <a href="../" class="hub-back-link">← 목록</a>
+ <strong class="topbar-title">딥스톤 무덤</strong>
+ </div>
+ <nav class="topbar-tabs" aria-label="구간 빠른 이동">
+ <a href="#sec-prep">메타/세팅</a>
+ <a href="#sec-terms">3대 증강</a>
+ <a href="#sec-0">0넴 황무지</a>
+ <a href="#sec-1">1넴 보안</a>
+ <a href="#sec-2">2넴 아트락스</a>
+ <a href="#sec-spacewalk">우주 점프</a>
+ <a href="#sec-3">3넴 강하</a>
+ <a href="#sec-4">4넴 타닉스</a>
+ <a href="#sec-chests">상자/기록</a>
+ <a href="#sec-challenges">도전</a>
+ <a href="#sec-loot">경이/드랍</a>
+ <a href="#sec-checklist">체크리스트</a>
+ </nav>
+ <div class="topbar-controls">
+ <a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/19</a>
+ </div>
+ </div>
+ </header>
+
+ <main id="main-content" class="main-content">
+ <!-- 히어로 배너 -->
+ <section class="hero-card">
+ <div class="hero-media">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="딥스톤 무덤 최종 보스 괴인 타닉스">
+ <img src="./images/hero_dsc_1.webp" alt="데스티니 가디언즈 딥스톤 무덤 괴인 타닉스 키 아트" class="zoomable-img" width="1000" height="562" />
+ </button>
+ <span class="zoom-hint">클릭하여 확대</span>
+ </div>
+ <div class="hero-body">
+ <div class="badge-row">
+ <span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준 (단계형 방어구 · 촉매제 반영)</span>
+ <span class="badge badge-cyan">등장 용사: 과부하 대장 (1넴 · 3넴)</span>
+ </div>
+ <h1>딥스톤 무덤 듀얼 모니터 실시간 공략</h1>
+ <p class="hero-desc">
+ 유로파의 혹한 속 클로비스 브레이 비밀 시설과 궤도의 샛별 정거장을 오가며 <strong>조작·스캐너·억압자 3대 증강</strong>과 <strong>원자핵 폐기</strong> 기믹을 수행하는 6인 몰락자 레이드입니다.
+ 공팟 숙련 기준 2넴 아트락스-1 원턴 폭딜과 4넴 타닉스 원자핵 4개 동시 사출(도전 '네 핵심' 방식)을 쓰면 매우 빠르고 쾌적하게 클리어할 수 있습니다.
+ </p>
+ <div class="hero-stats">
+ <div class="stat-pill">
+ <span class="stat-label">전투 구간</span>
+ <strong>0넴(황무지) + 1~4넴</strong>
+ </div>
+ <div class="stat-pill">
+ <span class="stat-label">숨겨진 상자</span>
+ <strong>총 2개 (1번 솔로 가능)</strong>
+ </div>
+ <div class="stat-pill">
+ <span class="stat-label">주간 심안 구매</span>
+ <strong>막넴 최종 상자 (주 1회 · 정복의 전리품)</strong>
+ </div>
+ <div class="stat-pill">
+ <span class="stat-label">레이드 경이</span>
+ <strong>내일의 눈 + 촉매제 (타닉스 확률 드랍)</strong>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- 1. 사전 준비 & 메타 로드아웃 -->
+ <section id="sec-prep" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">01</span>
+ <div>
+ <h2>사전 준비 &amp; 구간별 메타 로드아웃</h2>
+ <p class="section-lead">딥스톤 무덤은 보스마다 유효 무기군이 확연히 다릅니다. 특히 <strong>1넴 퓨즈(비정밀 폭딜)</strong>와 <strong>2넴 아트락스-1(순간 버스트)</strong>용 무기를 분리해 지참하세요.</p>
+ </div>
+ </div>
+
+ <div class="meta-grid">
+ <article class="sub-card">
+ <h3>네임드별 핵심 무기 메타</h3>
+ <ul class="bullet-list">
+ <li><strong>1넴 (무덤 보안 우회 · 퓨즈 파괴):</strong> 퓨즈는 정밀 타격이 뜨지 않고 근접 공격이 닿기 어렵습니다. <strong>제노파지, 웅장한 서곡, 성채, 워드클리프 코일, 산탄총·유탄 발사기</strong>처럼 한 발 피해가 큰 무기가 최상위 효율을 보입니다.</li>
+ <li><strong>2넴 (아트락스-1 · 순간 폭딜):</strong> 약 3초의 짧은 창에 체력을 깎아야 하므로 <strong>기생충 20중첩 + 유성의 흉갑 천둥충돌</strong>, 집속 미사일 20발을 채운 <strong>웅장한 서곡</strong>, 또는 단발 궁극기(황금 총·신성 폭탄)를 조합하면 1페이즈에 발악까지 직행합니다.</li>
+ <li><strong>3넴 (강하 생존 · 억압 팁):</strong> <strong>무정부</strong>나 <strong>금고파쇄기</strong> 같은 지속 피해 무기를 타닉스에게 붙여두고 파란 경비 드론 아래를 순서대로 밟으면 빠르게 억압됩니다.</li>
+ <li><strong>4넴 (괴인 타닉스 · 최종 보스):</strong> <strong>걀라르호른 1명 + 전설 로켓 발사기(최고의 포식자 / 차가운 위로 등)</strong> 조합 또는 <strong>신성 1명 + 선형 융합 소총(여왕의 배반자) / 저격총·벌레의 속삭임</strong> 모두 잘 통합니다. 발악 페이즈용 예비 특수/중화기 탄약을 반드시 남기세요.</li>
+ </ul>
+ </article>
+
+ <article class="sub-card">
+ <h3>생존 · 용사 · 이동 세팅 팁</h3>
+ <ul class="bullet-list">
+ <li><strong>등장 용사: 과부하 대장</strong> — <strong>1넴 무덤 보안 우회</strong>와 <strong>3넴 강하 생존</strong>에서만 등장합니다. (2넴·4넴 용사 없음) 9.7.0의 <strong>대용사 2.0</strong>으로 유물의 용사 대응 개조 부품이 삭제되고 <strong>무기 프레임 고유 효과</strong>로 바뀌었습니다. 과부하는 <strong>경량 프레임·속사 프레임</strong> 무기(예: 이 레이드의 <strong>수탁자</strong> — 속사 프레임 정찰 소총)를 맞히기만 하면 걸리며, 하위직업의 <strong>충격·감속·억압</strong> 효과로도 기절시킬 수 있습니다. 순간이동이 잦으니 1명 이상 꼭 챙기세요.</li>
+ <li><strong>4넴 대장 보호막:</strong> 4넴에서 증강 반달이 나오는 조건인 몰락자 대장은 <strong>공허 속성 보호막</strong>을 두릅니다.</li>
+ <li><strong>참새 &amp; 우주 구간 이동:</strong> 23시즌(소원의 시즌)부터 모든 참새 속도가 같아져 경이 참새가 없어도 황무지 주파가 쉬워졌습니다. 낙사 방어용 <strong>초월 갈고리</strong>나 <strong>열정의 칼날</strong> 속성 검을 챙기면 0넴과 샛별 정거장 우주 유영에서 안정성이 높아집니다.</li>
+ <li><strong>폭발 섕크 / 추적 섕크 주의:</strong> 1넴 딜타임의 폭발 섕크와 2넴·우주 유영의 와이어 소총 추적 섕크 피해가 매섭습니다. 사거리가 있는 정찰 소총이나 파동 소총, <strong>전기 저항</strong> 개조 부품을 권장합니다.</li>
+ </ul>
+ </article>
+ </div>
+ </section>
+
+ <!-- 2. 3대 증강 & 용어/콜아웃 표 -->
+ <section id="sec-terms" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">02</span>
+ <div>
+ <h2>딥스톤 무덤 3대 증강 &amp; 필수 공용 기믹</h2>
+ <p class="section-lead">증강은 1인당 최대 1개만 듭니다. 3~4넴에서는 타닉스 억압 시 무작위 증강 1개가 비활성화되어 단말기로 교대합니다. 인게임 정식 명칭은 조작 · 스캐너 · 억압자이며, 이 문서의 "조작 담당"은 그 증강을 든 사람입니다.</p>
+ </div>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="증강 단말기: 전 필드 단말기가 공유되며 동시에 1개만 보관 가능">
+ <img src="./images/kr_aug_terminal.webp" alt="딥스톤 무덤 증강 단말기 인게임 모습" class="zoomable-img" loading="lazy" width="1000" height="540" />
+ </button>
+ <figcaption>증강 단말기 · 모든 단말기 연동, 파수병 생존 시 잠김 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조작 증강(빨간색): 빨간 격자 패널·에어로크 사격 및 억제장 해제">
+ <img src="./images/kr_aug_operator.webp" alt="조작 증강 빨간 격자 패널 사격 모습" class="zoomable-img" loading="lazy" width="1000" height="384" />
+ </button>
+ <figcaption>조작 (빨강) · 패널/에어로크 사격, 4넴 억제장 파괴 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="스캐너 증강(Scanner · 노란색): 노란 격자로 정답 패널·본체·폐기함 식별">
+ <img src="./images/kr_aug_scanner.webp" alt="스캐너 증강 노란 격자 식별 모습" class="zoomable-img" loading="lazy" width="1000" height="417" />
+ </button>
+ <figcaption>스캐너 (노랑) · 정답 패널/아트락스-1 본체/폐기함 브리핑 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="억압자 증강(파란색): 파란 격자 경비 드론 3개 아래에서 타닉스 공격">
+ <img src="./images/kr_aug_suppressor.webp" alt="억압자 증강 파란 경비 드론 모습" class="zoomable-img" loading="lazy" width="1000" height="435" />
+ </button>
+ <figcaption>억압자 (파랑) · 파란 드론 아래에서 타닉스 3회 타격해 기절 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="원자핵: 생성 후 10초 내 미픽업 시 전멸 · 방사선 10중첩 도달 시 사망">
+ <img src="./images/kr_nuclear_core.webp" alt="원자핵 운반 및 타이머 표시 인게임 모습" class="zoomable-img" loading="lazy" width="972" height="358" />
+ </button>
+ <figcaption>원자핵 · 10초 내 픽업 필수, 방사선 10중첩 전 아군 교대/폐기 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-table-caption">
+ <table class="data-table">
+ <caption id="terms-table-caption">핵심 시스템 · 디버프 · 콜아웃 용어 정리</caption>
+ <thead>
+ <tr>
+ <th>용어 / 디버프</th>
+ <th>색상 / 아이콘</th>
+ <th>역할 및 대응 요령</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <th>조작</th>
+ <td data-label="구분">빨간색</td>
+ <td data-label="역할">빨간 격자가 뜬 패널·문·에어로크를 <strong>사격</strong>해 작동시킵니다. 4넴에서는 원자핵 운반자를 가두는 억제장을 쏴서 풀어 주는 유일한 역할입니다.</td>
+ </tr>
+ <tr>
+ <th>스캐너</th>
+ <td data-label="구분">노란색</td>
+ <td data-label="역할">노란 격자로 표시된 <strong>정답 패널·퓨즈·아트락스-1 본체·정답 폐기함</strong>을 팀원에게 브리핑합니다. 오답을 치면 전멸이나 즉사가 납니다.</td>
+ </tr>
+ <tr>
+ <th>억압자</th>
+ <td data-label="구분">파란색</td>
+ <td data-label="역할">3·4넴 전용. 파란 경비 드론 밑에서 <strong>타닉스 본체를 총 3회 타격</strong>(각기 다른 드론 3곳)하면 타닉스가 기절하고 폐기함의 오프라인이 풀립니다.</td>
+ </tr>
+ <tr>
+ <th>파수병</th>
+ <td data-label="구분">보라 서비터</td>
+ <td data-label="역할">파수병이 살아 있으면 <em>"파수병이 증강 단말기를 파괴하고 있습니다"</em> 경고가 뜨고 <strong>단말기가 잠깁니다.</strong> 1순위로 컷합니다.</td>
+ </tr>
+ <tr>
+ <th>증강 비활성화 / 증강 폐쇄</th>
+ <td data-label="구분">디버프</td>
+ <td data-label="역할">3·4넴 억압 성공 시 3개 증강 중 무작위 1개가 빨갛게 X표시되며 멈춥니다(증강 비활성화). 단말기에 반납하면 반납자는 <strong>증강 폐쇄</strong>(45초간 증강 재획득 불가)에 걸리고 다른 팀원이 꺼내 씁니다.</td>
+ </tr>
+ <tr>
+ <th>원자핵 &amp; 방사선</th>
+ <td data-label="구분">핵 구슬 / 10중첩</td>
+ <td data-label="역할">사출 후 <strong>10초 안에 줍지 않으면 전멸</strong>. 들고 있으면 무기·능력·질주를 쓸 수 없고 방사선이 쌓이며, 10중첩이 되면 즉사합니다. 옆 팀원이 상호작용(E)으로 넘겨받을 수 있고, 내려놓으면 중첩이 천천히 줄어듭니다.</td>
+ </tr>
+ <tr>
+ <th>아트락스-1의 복제</th>
+ <td data-label="구분">디버프 / 45초</td>
+ <td data-label="역할">2넴에서 본체를 친 자리에 떨어지는 구체. 방치하면 보스로 되살아나 전멸기를 쓰므로 누군가 주워야 하고, 주운 사람은 <strong>45초</strong> 안에 조작 담당에게 떼어 달라고 해야 합니다. 조작 담당 본인은 줍지 않습니다.</td>
+ </tr>
+ <tr>
+ <th>억제장</th>
+ <td data-label="구분">보라색 구체</td>
+ <td data-label="역할">4넴에서 타닉스가 원자핵 운반자 1명을 가두는 보라색 장막. 갇히면 움직일 수 없고 방사선만 쌓이므로 <strong>조작 담당이 쏴서</strong> 깨 줘야 합니다.</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <!-- 3. 0넴: 황무지 (참새 구간) -->
+ <section id="sec-0" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">0넴</span>
+ <div>
+ <h2>황무지 — 딥스톤 무덤 찾기 (참새 구간)</h2>
+ <p class="section-lead">이븐타이드 폐허의 눈폭풍 속에서 열기 방울을 거점 삼아 딥스톤 무덤 시설 입구까지 가는 도입 구간입니다. (용사 없음 · 마지막 방울 옆에 1번 숨겨진 상자)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">눈보라 속 열기 방울을 건너뛰며 무덤 입구까지 달린다 — <mark>동상 10중첩이면 즉사</mark></p>
+ <p class="key-roles">조 분배 없음 — 전원 같이 이동</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">문 열고 탑승</span>
+ <span class="key-step-desc">시작 벙커 앞 몰락자 정리 → 파이크·참새</span>
+ </li>
+ <li>
+ <span class="key-step-title">방울에서 방울로</span>
+ <span class="key-step-desc">붉은 빛기둥과 몰락자 지뢰를 따라 이동</span>
+ </li>
+ <li>
+ <span class="key-step-title">방울 안에서 녹이기</span>
+ <span class="key-step-desc">폭풍의 대피처 버프로 동상을 0까지</span>
+ </li>
+ <li>
+ <span class="key-step-title">마지막 방울 집결</span>
+ <span class="key-step-desc">브리그 2기 무시 · 1번 상자 열고 터널 진입</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 없음 — 동상 10중첩이면 그 사람만 즉사</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>방울 안 단말기를 만지면 이전 방울로 전송된다</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"다음 방울 왼쪽" · "상자 열게 다 모여"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="황무지 시작 전 이븐타이드 폐허 벙커 입구: 앞 몰락자 무리를 정리하면 파이크 문이 개방됩니다.">
+ <img src="./images/hero_dsc_2.webp" alt="딥스톤 무덤 도입부 이븐타이드 폐허 입구" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>시작 벙커 · 앞의 몰락자를 정리하면 파이크 통로 개방 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="황무지 열기 방울 이동 루트 지도 (우하단 시작 → 좌상단 최종 방울 · 노란 점선 루프가 1번 상자)">
+ <img src="./images/kr_0nem_sparrow_map.webp" alt="황무지 참새 구간 열기 방울 루트 지형 지도" class="zoomable-img" loading="lazy" width="1000" height="525" />
+ </button>
+ <figcaption>황무지 루트 지도 · 우하단 출발 → 좌상단 최종 방울 · 노란 루프=1번 상자 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="0Lx7Am_ZkGo" data-yt-start="105" data-caption="0넴 황무지 참새 구간 루트 영상">
+ <img src="./images/yt_0Lx7Am_ZkGo.jpg" alt="0넴 황무지 참새 구간 루트 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">1:45부터</span>
+ </button>
+ <figcaption>0넴 황무지 방울 루트 실제 주행 · <a href="https://www.youtube.com/watch?v=0Lx7Am_ZkGo&amp;t=105s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년 영상, 구간 구조는 동일)</figcaption>
+ </figure>
+
+ <ul class="bullet-list">
+ <li><strong>동상 10중첩 관리:</strong> 바깥 눈보라에 노출되면 동상이 쌓이고 화면 가장자리에 서리가 끼며, 10중첩에 즉사합니다.</li>
+ <li>하늘의 붉은 빛기둥과 지뢰를 따라 열기 방울에 들어가면 폭풍의 대피처 버프로 중첩이 빠르게 줄어듭니다. 0까지 녹이고 다음 거점으로 이동합니다.</li>
+ <li><strong>방울 6곳 돌파 + 브리그 2기:</strong> 출발지 → 1~5번 거점을 거쳐 마지막 대형 방울(출구 앞)에 도착하면 몰락자 브리그 2기가 기다립니다.</li>
+ <li>브리그는 잡을 필요 없이 바로 터널 안으로 들어가거나 1번 상자를 먼저 엽니다.</li>
+ <li><strong>대피소 전송 단말기 주의:</strong> 열기 방울 안 장치에 상호작용하면 이전 대피소로 전송됩니다. 낙오자 안내용이 아니면 건드리지 않습니다.</li>
+ <li><strong>업적 '긁힌 상처도 없이':</strong> 첫 번째 열기 방울의 파이크 6대를 전부 마지막 열기 방울까지 가져가면 완료됩니다. (보상: 경이 참새 '역인과성')</li>
+ </ul>
+
+ <div class="danger-box">
+ <h4>주의 사항</h4>
+ <ul>
+ <li><strong>참새 파괴 시:</strong> 길 중간에 몰락자 지뢰와 섕크가 많아 참새가 터지기 쉽습니다. 다음 방울이 멀면 바로 새 참새를 소환해 진입합니다.</li>
+ <li><strong>1번 숨겨진 상자 타이머:</strong> 1번 상자는 누군가 열면 일정 시간 뒤 닫히므로, 전원이 마지막 방울에 모인 뒤 함께 올라가 엽니다. (상자 위치 스크린샷은 아래 <a href="#sec-chests">숨겨진 상자 섹션</a> 참고)</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 4. 1넴: 무덤 보안 우회 -->
+ <section id="sec-1" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">1넴</span>
+ <div>
+ <h2>무덤 보안 우회</h2>
+ <p class="section-lead">스캐너 담당이 하얀방(밝은 방)과 검은방(어두운 방)의 유리 바닥 너머를 정찰해 지하의 조작 담당에게 브리핑하고, 차폐 해제 후 정답 퓨즈를 순서대로 부수는 전투입니다. (등장 용사: 과부하 대장)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">스캐너가 본 패널 4개를 지하 조작이 쏘고, <mark>불러준 퓨즈만 차례로 부순다</mark></p>
+ <p class="key-roles">스캐너 1~2명 · 조작(지하) 1명 · 잡몹·딜조 3~4명</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">조작 꺼내면 시작</span>
+ <span class="key-step-desc">조작 1명은 문 패널 쏘고 혼자 지하로</span>
+ </li>
+ <li>
+ <span class="key-step-title">스캐너가 패널 콜</span>
+ <span class="key-step-desc">유리 바닥 아래 노란 패널 — 방마다 2개</span>
+ </li>
+ <li>
+ <span class="key-step-title">지하에서 4개 사격</span>
+ <span class="key-step-desc">하얀방 2개 + 검은방 2개 → 차폐 해제</span>
+ </li>
+ <li>
+ <span class="key-step-title">증강 맞교환</span>
+ <span class="key-step-desc">조작 반납 → 지상이 회수 → 스캐너 반납 → 지하 수령</span>
+ </li>
+ <li>
+ <span class="key-step-title">콜한 퓨즈만 딜</span>
+ <span class="key-step-desc">지하 스캐너가 노란 퓨즈를 1개씩 부른다</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>콜하지 않은 퓨즈 파괴 · 패널 스캔 시간 초과</dd></div>
+ <div class="key-fact key-fact-dps"><dt>딜</dt><dd>차폐 해제 후 제한 시간 동안 퓨즈 6개 (남으면 한 바퀴 더)</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>과부하 대장</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"검은방 2·4" · "하얀방 가운데" · "조작 뺐어"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="1넴 지상 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-1up-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-1up-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-1up-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 지상 지도 (좌=하얀방 1~5번, 우=검은방 1~5번 · 하단 좌측 entrance, 중앙 6개 퓨즈, 상단 지하 문, 우측 exit)">
+ <img src="./images/map_1nem_upstairs.png" alt="1넴 무덤 보안 우회 지상 전체 구조도" class="zoomable-img" width="1920" height="1080" />
+ </button>
+ <figcaption>1넴 지상 지도 · 좌=하얀방(1~5) · 우=검은방(1~5) · 상단 지하 입구 (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-1up-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 지상 고대비 벡터 지도 (Lasz 제작 · 하단 지하 입구 기준 좌=DARK D1~D5 / 우=LIGHT L1~L5 — Reddit 지도와 위아래·좌우가 뒤집혀 있음)">
+ <img src="./images/alt_1nem_upstairs.png" alt="1넴 무덤 보안 우회 지상 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" width="1999" height="1593" />
+ </button>
+ <figcaption>1넴 지상 벡터 지도 (Lasz) · 좌=DARK D1~D5 / 우=LIGHT L1~L5 · 중앙 6개 퓨즈 · Reddit 지도와 방향 반대 (클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 지하 지도 (좌=하얀방 1~5번 패널, 우=검은방 1~5번 패널 · 상단 AUG 단말기 앞 6개 퓨즈 위치)">
+ <img src="./images/map_1nem_basement.png" alt="1넴 무덤 보안 우회 지하 패널 및 퓨즈 구조도" class="zoomable-img" width="1920" height="1080" />
+ </button>
+ <figcaption>1넴 지하 지도 · 좌=하얀방 1~5 · 우=검은방 1~5 · 상단 AUG 앞 퓨즈 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1넴 무덤 보안 우회 하얀방 전경: 방 가운데 커다란 흰 원통 3개가 보안 차폐 퓨즈, 그 앞 주황빛 장치가 증강 단말기">
+ <img src="./images/kr_1nem_room.jpg" alt="1넴 무덤 보안 우회 하얀방 전경과 퓨즈 원통" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>하얀방 전경 · 가운데 흰 원통 3개가 퓨즈(반대편 검은방에도 3개) (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="video-grid">
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="Xm2-jqk7m2E" data-yt-start="71" data-caption="1넴 무덤 보안 우회 공략 영상 (맵·단말기·패널 위치)">
+ <img src="./images/yt_Xm2-jqk7m2E.jpg" alt="1넴 무덤 보안 우회 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">1:11부터</span>
+ </button>
+ <figcaption>1넴 맵·패널 위치 → 조작/스캐너 시점 · <a href="https://www.youtube.com/watch?v=Xm2-jqk7m2E&amp;t=71s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="189" data-caption="1넴 무덤 보안 우회 기믹 요약 영상 (영어)">
+ <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">3:09부터</span>
+ </button>
+ <figcaption>1넴 기믹 → 딜 1분 요약 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=189s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
+ </figure>
+ </div>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="1넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-1-scan" aria-selected="true" tabindex="0">스캐너 (1~2명)</button>
+ <button type="button" role="tab" id="tab-1-op" aria-selected="false" tabindex="-1">조작 · 지하 (1명)</button>
+ <button type="button" role="tab" id="tab-1-add" aria-selected="false" tabindex="-1">잡몹 · 딜조 (3~4명)</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-1-scan" tabindex="0">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>콜아웃 통일 (지도 대조):</strong> Reddit 지도 상단(지하 문 방향) 기준으로 좌=하얀방(1~5번), 우=검은방(1~5번)입니다.</li>
+ <li>레이드 깃발이 있는 쪽이 하얀방입니다. 입구(<code>entrance</code>)는 하얀방 하단 좌측, 출구(<code>exit</code>)는 검은방 우측입니다.</li>
+ <li>패널 번호는 깃발 쪽이 아니라 지하 문에 가까운 쪽부터 1번으로 그려져 있습니다. 시작 전에 파티 기준을 맞춥니다.</li>
+ <li><strong>검은방 스캔 → 하얀방 넘기기:</strong> 스캐너 증강을 든 반달은 항상 검은방에 나옵니다.</li>
+ <li>반달을 잡고 바닥 유리창을 내려다봐 노란 격자 패널 2개를 불러 줍니다. (각 방 4·5번은 같은 유리창에서 동시 확인 가능)</li>
+ <li><strong>스캐너 1명 원스캔 vs 2명 맞스캔:</strong> 2명이면 단말기에 스캐너를 넣고 하얀방 담당이 꺼냅니다.</li>
+ <li>1명이면 조작 담당이 중앙 대문 옆 빨간 패널을 열어 줬을 때 하얀방으로 건너가 스캔합니다.</li>
+ <li><strong>딜타임 직전 반납:</strong> 양쪽 방 패널 4개가 모두 작동해 차폐가 열리면 바로 스캐너를 단말기에 반납해 지하 팀원이 집어 가게 합니다. (지하에서 조작을 먼저 반납하고 지상에서 누군가 꺼내 줘야 단말기가 빕니다.)</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-1-op" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>지하 진입:</strong> 단말기에서 조작을 꺼내고(이때 전투 시작), 하얀방·검은방 사이 상단 문(지하 입구)의 빨간 패널을 쏴 지하로 내려갑니다. (지하 문은 1명씩만 진입 가능)</li>
+ <li><strong>정답 패널 4개 사격:</strong> 지상 스캐너가 불러 준 노란 패널(하얀방 2개 · 검은방 2개)만 쏩니다. 잘못된 패널을 쏘면 지하의 조작 담당이 즉사합니다.</li>
+ <li><strong>증강 맞교환 (핵심):</strong> 패널 4개를 다 찍으면 지상에서 차폐가 해제됩니다.</li>
+ <li>지하 <code>AUG</code> 단말기에 조작을 반납 → 지상 팀원 1명이 조작을 꺼내 단말기가 빔 → 지상 스캐너가 단말기에 스캐너 반납 → 지하가 스캐너 픽업.</li>
+ <li><strong>퓨즈 브리핑:</strong> 스캐너를 들자마자 지하 단말기 위쪽 벽의 좌·우 3개씩 소형 퓨즈 중 노랗게 빛나는 1개를 콜합니다(예: "검은방 가운데"). 1개가 부서지면 바로 다음 노란 퓨즈를 찾아 콜합니다.</li>
+ <li><strong>1페이즈 미완 시 탈출:</strong> 제한시간 내 퓨즈 6개를 다 못 부쉈다면 지상에서 조작을 든 팀원이 지하 출입문을 쏴 열어 줘야 합니다. 그래야 지하 인원이 타 죽지 않고 올라와 2페이즈를 진행합니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-1-add" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>파수병 서비터 &amp; 과부하 대장 최우선 컷:</strong> 파수병 서비터가 살아 있으면 증강 단말기가 잠겨 교대할 수 없습니다. 과부하 대장과 파수병은 발견 즉시 처리합니다.</li>
+ <li><strong>임시 조작 회수 담당:</strong> 딜타임 직전 지하가 조작을 반납하면 지상 딜러 1명이 단말기에서 조작을 잠깐 꺼내 비워 줍니다. 그래야 지상의 스캐너 담당이 스캐너를 넣을 수 있습니다.</li>
+ <li><strong>퓨즈 딜 &amp; 폭발 섕크 주의:</strong> 보안 차폐가 열리면 검은방·하얀방 사이 문이 열립니다.</li>
+ <li>지하가 콜한 정답 퓨즈 1개만 제노파지·성채·유탄·산탄으로 집중 사격해 파괴합니다.</li>
+ <li>오발로 다른 퓨즈가 깨지면 즉시 전멸합니다. 분산탄/연쇄 번개/도탄 오폭에 주의합니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>오답 퓨즈 타격:</strong> 지하 스캐너가 콜하지 않은 퓨즈에 데미지가 누적돼 터지면 즉시 전멸합니다. (오답 패널을 쏘면 전멸이 아니라 지하 조작 담당이 즉사합니다.)</li>
+ <li><strong>단말기 1칸 착각:</strong> 단말기에는 증강이 1개만 들어갑니다. 지하가 조작을 넣은 직후 지상에서 조작을 안 빼 주면 스캐너가 반납을 못 해 딜타임 절반을 날립니다.</li>
+ <li><strong>지하 과열 사망:</strong> 패널 스캔이 너무 느리거나, 퓨즈 딜이 끝나고 지하 문을 열어 주지 않으면 지하에 화재가 발생해 즉사합니다.</li>
+ <li>스캔이 계속 지체되면 보안 차폐가 한도에 도달해 전멸합니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 5. 2넴: 아트락스-1 -->
+ <section id="sec-2" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">2넴</span>
+ <div>
+ <h2>아트락스-1 처치</h2>
+ <p class="section-lead">1층(지상)과 2층(우주)으로 나뉘어 파수병을 컷한 뒤, 복제체 중 노란 본체만 빠르게 터트리고 떨어지는 아트락스-1의 복제 구체를 관리하는 보스전입니다. (용사 없음 · 최신 메타는 2층 5인 기생충/천둥충돌 원턴 컷)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">복제 중 스캐너가 본 노란 본체만 약 3초 안에 폭딜 — <mark>가짜를 건드리면 전멸</mark></p>
+ <p class="key-roles">정석은 1층 3명 · 2층 3명 (공팟은 2층 5인 원턴)</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">증강 줍기</span>
+ <span class="key-step-desc">조작=1층 · 스캐너=2층 (조작은 바로 2층 합류)</span>
+ </li>
+ <li>
+ <span class="key-step-title">서비터 6기 컷</span>
+ <span class="key-step-desc">파수병 지상 3 + 우주 3 → 멸종 프로토콜 시작</span>
+ </li>
+ <li>
+ <span class="key-step-title">본체 콜 → 동시 폭딜</span>
+ <span class="key-step-desc">"3, 2, 1" 카운트 후 한꺼번에 궁극기·중화기</span>
+ </li>
+ <li>
+ <span class="key-step-title">복제 구체 줍기</span>
+ <span class="key-step-desc">조작·스캐너 아닌 사람 · 45초 안에 에어로크 사출</span>
+ </li>
+ <li>
+ <span class="key-step-title">발악은 전원 2층</span>
+ <span class="key-step-desc">스캐너가 다음 노란 본체를 계속 콜</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>가짜 복제체 타격 · 본체 미처치 · 복제 구체 방치/45초 초과</dd></div>
+ <div class="key-fact key-fact-dps"><dt>딜</dt><dd>멸종 프로토콜 중 본체를 친 순간부터 약 3초 (2층→1층→2층→1층)</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>조작 담당은 복제 구체를 줍지 않는다</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"뒤쪽 본체" · "3, 2, 1 딜" · "복제 먹었어"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 1층 지상 지도: 하단 entrance 기준 상단 엘리베이터 포드 4개, Top Left · Bottom Left · Middle · Right 보스 위치 및 AUG 단말기 3곳">
+ <img src="./images/map_2nem_downstairs.webp" alt="2넴 아트락스-1 1층 지상 전역 지도" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>1층(지상) 지도 · 하단 입구 · 상단 엘리베이터 포드 4개 · Top Left / Bottom Left / Middle / Right + AUG 3곳 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 2층 우주 지도: 하단 엘리베이터 포드 4개, 보라색 일반 4체, 초록색 발악 4체, 빨간 에어로크 3곳">
+ <img src="./images/map_2nem_space.png" alt="2넴 아트락스-1 2층 우주 전역 지도" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>2층(우주) 지도 · 하단 포드 기준 · 일반(보라) · 발악(초록 4체) · 에어로크(빨강) (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="스캐너 시점: 전멸기 시전 중 노란 격자 무늬로 빛나는 아트락스-1 본체 모습">
+ <img src="./images/kr_2nem_scanner_boss.webp" alt="스캐너로 식별한 노란 격자 아트락스-1 본체" class="zoomable-img" loading="lazy" width="1000" height="500" />
+ </button>
+ <figcaption>스캐너 시점 · 4체 중 노란 격자가 뜬 1체가 진짜 본체 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조작 담당 시점: 팀원 머리 위에 뜬 아트락스-1의 복제(45초 디버프) 빨간 격자 구체 — 화면 왼쪽 버프 목록에 Operator · Atraks-1 Replication 타이머 표시 (만신전 플레이 영문 캡처)">
+ <img src="./images/kr_2nem_replication.webp" alt="조작 담당에게 보이는 아트락스-1의 복제 구체" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>조작 시점 · 복제 소지자를 에어로크에 넣고 쏘면 디버프 해제/리셋 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="video-grid">
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="pQGmYrRfcFU" data-yt-start="291" data-caption="2넴 아트락스-1 공략 영상 (페이즈 진행)">
+ <img src="./images/yt_pQGmYrRfcFU.jpg" alt="2넴 아트락스-1 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">4:51부터</span>
+ </button>
+ <figcaption>2넴 페이즈 진행 → 스캐너/조작 시점 (정석 3:3) · <a href="https://www.youtube.com/watch?v=pQGmYrRfcFU&amp;t=291s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="435" data-caption="2넴 아트락스-1 원턴 딜 영상 (영어)">
+ <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">7:15부터</span>
+ </button>
+ <figcaption>2넴 원턴 딜 → 발악 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=435s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
+ </figure>
+ </div>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="2넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-2-burst" aria-selected="true" tabindex="0">공팟 원턴 전략 (추천)</button>
+ <button type="button" role="tab" id="tab-2-op" aria-selected="false" tabindex="-1">조작 역할 (1층 → 2층)</button>
+ <button type="button" role="tab" id="tab-2-scan" aria-selected="false" tabindex="-1">스캐너 &amp; 정석 3:3 사이클</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-2-burst" tabindex="0">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>포지션 배분:</strong> 조작(1명) 포함 4명이 1층에서 초기 엘리베이터 포드 4자리로 먼저 2층에 올라갑니다. (조작 담당이 포드 1개를 1층으로 다시 내려 5번째 인원 호출, 또는 2인+3인/1인+5인 구성)</li>
+ <li>지상에는 최소 인원만 남겨 지상 서비터 3기만 컷합니다.</li>
+ <li><strong>원턴 폭딜 타이밍:</strong> 2층에서 스캐너를 먹은 뒤 2층 서비터 3기를 모두 잡으면 <em>멸종 프로토콜 활성화</em> 메시지와 함께 전멸기 '복제된 폐허' 시전이 시작됩니다.</li>
+ <li>스캐너 담당이 노란 보스 위치를 외치면(예: "뒤쪽" / "우측"), 3-2-1 카운트 후 5명이 동시에 기생충 + 천둥충돌·단발 궁극기를 꽂아 딜창 1번 만에 발악 체력까지 깎습니다.</li>
+ <li><strong>발악 직행 장점:</strong> 체력을 끝까지 깎으면 중간 2층→1층 교대 순환을 전부 건너뛰고 바로 2층 발악 페이즈로 넘어갑니다.</li>
+ <li>에어로크에 복제를 하나도 안 버려도 끝나므로 도전 '복제의 복제'도 함께 달성됩니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-2-op" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>1층 조작 픽업 후 즉시 우주행:</strong> 조작 증강 반달은 1층 지상에서만 나옵니다. 시작 직후 조작을 줍고 곧바로 엘리베이터로 2층에 올라갑니다.</li>
+ <li><strong>엘리베이터 포드 관리:</strong> 2층에 도착하면 엘리베이터 앞 빨간 패널을 쏴 포드를 1층으로 미리 내려 보냅니다(비상용 1개 제외 3개 하강 권장). 1층 팀원이 언제든 올라올 수 있게 하기 위해서입니다.</li>
+ <li><strong>복제 구체 리셋 &amp; 에어로크 사출:</strong> 본체를 치면 떨어지는 아트락스-1의 복제는 조작 담당이 줍지 않습니다(스스로 쏘지 못함 — 도탄 무기 제외).</li>
+ <li>팀원이 주우면 45초 카운트가 돕니다. 에어로크 패널을 쏴 문을 열고, 팀원이 안으로 들어오면 머리 위 빨간 구체를 한 발 쏴 날려 줍니다.</li>
+ <li>한 번 쓴 에어로크는 다음 딜 페이즈까지 다시 열리지 않으니 매번 다른 에어로크를 씁니다.</li>
+ <li>도전/대기 중에는 에어로크 밖에서 쏴 바닥에 떨어뜨린 뒤 다시 줍게 해 45초를 리셋합니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-2-scan" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>정석 3:3 교대 (원턴 실패 시 대비):</strong> 스캐너는 2층 우주에서만 나옵니다.</li>
+ <li>딜 페이즈는 2층 → 1층 → 2층 → 1층 순서로 총 4번이 한 사이클입니다. 각 층에서 딜이 끊기면 스캐너를 단말기에 바로 반납하고, 반대층 스캐너 담당이 꺼내 다음 본체를 콜합니다.</li>
+ <li><strong>발악 페이즈 스캐너 주의:</strong> 모든 보스가 2층으로 모이는 최종 발악 구간에는 아트락스-1이 최소 5체 이상 돌아다닙니다.</li>
+ <li>스캐너 담당은 딜 욕심을 내지 말고 계속 주변을 살피며 "제가 때리는 이놈" 식으로 다음 노란 본체를 연속 콜합니다.</li>
+ <li><strong>발악 진입 시 1층 정리:</strong> 정석 3:3 진행 중 1층에서 마지막 타격을 넣었다면, 1층 팀은 스캐너를 먼저 반납하고 바닥의 복제 구체를 챙겨 3명 전원 엘리베이터로 2층에 합류한 뒤 마무리합니다.</li>
+ <li><strong>비상 대처 (스캐너 누락 시):</strong> 스캐너를 못 옮겼다면 정찰 소총·활 등으로 각 복제를 1~2발씩 쏴 봅니다. 하단 보스 전체 체력바가 깎이는 개체가 진짜입니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>가짜 복제체 오폭:</strong> 전기 영혼, 도탄 탄약, 트랙터 대포/장판 등 부수 데미지라도 가짜 아트락스-1을 건드리면 즉시 전멸기가 발동합니다.</li>
+ <li><strong>복제 구체 방치 / 1층 유기:</strong> 본체 타격 후 바닥에 떨어진 구슬을 안 줍거나, 1층에 구슬/스캐너를 두고 발악으로 올라오면 1층 구슬이 되살아나 막을 수 없는 전멸기를 씁니다.</li>
+ <li><strong>45초 복제 초과 사망:</strong> 복제를 든 인원이 45초 안에 사출 또는 리셋을 못 받으면 그 자리에서 사망하며 즉시 전멸합니다.</li>
+ <li><strong>엘리베이터 탑승 사망 (수정됨):</strong> 2026-06 업데이트 직후 포드를 타다 죽는 버그가 있었으나 9.7.0.3(2026-07-07)에서 수정됐습니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 6. 이동 구간: 샛별 정거장 (우주 유영) -->
+ <section id="sec-spacewalk" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">이동</span>
+ <div>
+ <h2>샛별 정거장 — 우주 유영 점프맵</h2>
+ <p class="section-lead">아트락스-1 처치 후 궤도 정거장 외벽을 건너며 Deep Stone Lullaby를 감상하는 우주 점프맵 구간입니다. (2번 숨겨진 상자 및 엑소 스트레인저의 기록 3·4번 포함)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">정거장 외벽 발판을 건너 핵위기 대응실로 간다 — <mark>풍차 지나 왼쪽에 2번 상자</mark></p>
+ <p class="key-roles">조 분배 없음 — 각자 건너기</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">추적 섕크 먼저 컷</span>
+ <span class="key-step-desc">와이어 소총이 아프다 — 정찰 소총·활로 정리</span>
+ </li>
+ <li>
+ <span class="key-step-title">풍차 지나 왼쪽 확인</span>
+ <span class="key-step-desc">붉은 불빛 작은 발판을 타고 올라가면 2번 상자</span>
+ </li>
+ <li>
+ <span class="key-step-title">기록 3·4번 회수</span>
+ <span class="key-step-desc">중반 원형 발판 아래 · 마지막 해치 직전 난간</span>
+ </li>
+ <li>
+ <span class="key-step-title">해치로 진입</span>
+ <span class="key-step-desc">3넴 방 앞 오른쪽 빨간 파이프에 기록 5번</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>전멸기 없음 — 낙사와 추적 섕크 저격만 조심</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"상자는 왼쪽" · "섕크 정리하고 가자"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아트락스-1 처치 직후 열린 에어로크에서 본 우주 유영 시작 지점: 철골 발판과 태양 전지판 너머로 유로파가 보입니다.">
+ <img src="./images/kr_spacewalk_start.png" alt="샛별 정거장 우주 유영 시작 지점 전경" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>우주 유영 시작 지점 · 2넴 방 에어로크를 나선 직후 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="샛별 정거장 외벽 우주 유영 구간: 유로파 상공에서 정거장 발판을 건너 핵위기 대응실로 진입">
+ <img src="./images/kr_spacewalk.webp" alt="샛별 우주 정거장 외벽 점프맵 인게임 전경" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>샛별 정거장 우주 유영 · 회전 풍차 이후 왼쪽 발판 경로에 2번 숨겨진 상자 위치 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="TsKKyk2GIqg" data-caption="2번 숨겨진 상자와 엑소 스트레인저의 기록 위치 영상">
+ <img src="./images/yt_TsKKyk2GIqg.jpg" alt="2번 숨겨진 상자와 엑소 기록 5개 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>2번 숨겨진 상자 가는 길 (영상 첫 구간, 전체 영상) · <a href="https://www.youtube.com/watch?v=TsKKyk2GIqg" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
+ </figure>
+
+ <ul class="bullet-list">
+ <li><strong>와이어 소총 섕크 주의:</strong> 정거장 외벽 곳곳에 원거리 추적 섕크(와이어 소총)가 다수 배치되어 있어 한눈팔면 금방 쓰러집니다. 정찰 소총·저격총·활로 먼저 정리하면서 건넙니다.</li>
+ <li><strong>2번 숨겨진 상자 확인:</strong> 회전하는 풍차 날개 구조를 지난 뒤 왼쪽 붉은 불빛 발판 경로로 빠지면 2번 숨겨진 상자가 있습니다. (자세한 스크린샷은 <a href="#sec-chests">상자 섹션</a> 확인)</li>
+ </ul>
+ </section>
+
+ <!-- 7. 3넴: 강하 생존 -->
+ <section id="sec-3" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">3넴</span>
+ <div>
+ <h2>강하 생존</h2>
+ <p class="section-lead">타닉스의 방해를 억압으로 끊어 가며 매 라운드 사출되는 원자핵 2개를 정답 폐기함에 넣고, 6라운드 완료 후 추락하는 정거장에서 탈출하는 전투입니다. (등장 용사: 과부하 대장)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">사이렌마다 원자핵 2개를 노란 폐기함에 넣는다 — <mark>6라운드 뒤 중앙 해치로 탈출</mark></p>
+ <p class="key-roles">조작 · 스캐너 · 억압 각 1명 + 잡몹조 3명</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">증강 3종 확보</span>
+ <span class="key-step-desc">조작·스캐너·억압자 반달 처치 후 줍기</span>
+ </li>
+ <li>
+ <span class="key-step-title">조작이 패널 1개</span>
+ <span class="key-step-desc">사이렌 울리면 즉시. 늦으면 핵이 3개 나온다</span>
+ </li>
+ <li>
+ <span class="key-step-title">폐기함 2개 콜</span>
+ <span class="key-step-desc">스캐너: 왼1·왼2·오1·오2 중 노란 것</span>
+ </li>
+ <li>
+ <span class="key-step-title">드론 3곳에서 억압</span>
+ <span class="key-step-desc">억압자: 타닉스 기절 → 폐기함 열림 → 투입</span>
+ </li>
+ <li>
+ <span class="key-step-title">꺼진 증강은 교대</span>
+ <span class="key-step-desc">단말기 반납 → 다른 사람이 수령 (반납자 45초 폐쇄)</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>사출된 원자핵을 10초 안에 아무도 줍지 않으면 전멸</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>과부하 대장</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>방사선 10중첩 즉사 · 꺼진 폐기함에 넣으면 운반자 사망</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"왼1 오2" · "억압 끝, 넣어" · "핵 받아줘"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="3넴 강하 생존 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-3-v1" aria-selected="true" tabindex="0">한국어 지도</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-3-v2" aria-selected="false" tabindex="-1">상세 컬러 (Reddit)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-3-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 한국어 지도 (Lasz 지도 한글화 · 하단 입구 기준 상단 보스 스폰 · 왼1/왼2 · 오1/오2 폐기함 · 가운데 홀/통로=탈출 해치 · 노란 C=코어 스폰 4곳 · 하늘색=억압자 드론 · 분홍=증강 단말기)">
+ <img src="./images/kr_3nem_map.png" alt="3넴 강하 생존 한국어 지도 (왼1·왼2·오1·오2 폐기함과 드론)" class="zoomable-img" width="435" height="346" />
+ </button>
+ <figcaption>3넴 한국어 지도 · 왼1/왼2 · 오1/오2 폐기함 · C=코어 스폰 · 하늘색=억압자 드론 · 가운데 홀=탈출 해치 (클릭 시 확대 · 저해상도 원본)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-3-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 전체 지도: 하단 entrance 기준 상단 보스 스폰 앞 L1/L2(좌) · R1/R2(우) 폐기함, 주황 코어 스폰 4곳, 파란 억압자 드론 3개, AUG 단말기 3대">
+ <img src="./images/map_3nem_descent.png" alt="3넴 강하 생존 전체 구조도 (L1/L2 · R1/R2 폐기함 및 드론)" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>3넴 전체 지도 · 하단 입구 기준 L1/L2(좌) · R1/R2(우) 폐기함 · 주황=코어 스폰(4곳) · 파랑=억압 드론(3곳) (클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 고대비 벡터 지도 (Lasz 제작 · LEFT 1·2 / RIGHT 1·2 폐기함 · 노란 C 코어 스폰 4곳 · 파란 억압 드론)">
+ <img src="./images/alt_3nem_descent.png" alt="3넴 강하 생존 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" width="1999" height="1593" />
+ </button>
+ <figcaption>3넴 벡터 지도 (Lasz 영문 고해상도) · 상단 LEFT 1·2 / RIGHT 1·2 · 빨간 C=코어 스폰 · 파랑=억압 드론 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 지도 번호 표기 버전: 폐기함을 왼쪽 앞 1 · 왼쪽 뒤 2 · 오른쪽 뒤 3 · 오른쪽 앞 4로 부르는 파티용 (왼1=1, 왼2=2, 오2=3, 오1=4)">
+ <img src="./images/map_2nem_ground.png" alt="3넴 강하 생존 지도 폐기함 1~4 번호 표기 버전" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>폐기함 1~4 번호 표기 버전 · 왼1=1 · 왼2=2 · 오2=3 · 오1=4 (번호로 부르는 파티용 · 클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 강하 생존 방 전경: 가운데 주황색 대형 원통 아래로 노란 폐기함과 증강 단말기가 놓여 있습니다.">
+ <img src="./images/kr_3nem_room.jpg" alt="3넴 강하 생존 방 전경" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>3넴 방 전경 · 가운데 주황 원통이 지도 중앙 구조물 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 원자핵을 운반해 빛나는 정답 폐기함에 반납하는 인게임 스크린샷">
+ <img src="./images/kr_3nem_carry.webp" alt="3넴 원자핵 운반 및 폐기함 투입 모습" class="zoomable-img" loading="lazy" width="493" height="277" />
+ </button>
+ <figcaption>원자핵 투입 · 10초 픽업 제한 &amp; 방사선 10중첩 전 반납/교대 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="video-grid">
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="83jd0A_rCm0" data-caption="3넴 강하 생존 공략 영상">
+ <img src="./images/yt_83jd0A_rCm0.jpg" alt="3넴 강하 생존 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>3넴 요약 → 스캐너·조작·억압자 → 맵 (전체 영상 5:48) · <a href="https://www.youtube.com/watch?v=83jd0A_rCm0" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어 · 2020년)</figcaption>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="554" data-caption="3넴 강하 생존 기믹 요약 영상 (영어)">
+ <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">9:14부터</span>
+ </button>
+ <figcaption>3넴 기믹 1분 요약 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=554s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
+ </figure>
+ </div>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="3넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-3-flow" aria-selected="true" tabindex="0">라운드 흐름 &amp; 역할 분담</button>
+ <button type="button" role="tab" id="tab-3-aug" aria-selected="false" tabindex="-1">조작 · 스캐너 · 억압 팁</button>
+ <button type="button" role="tab" id="tab-3-escape" aria-selected="false" tabindex="-1">탈출 런 주의사항</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-3-flow" tabindex="0">
+ <div class="tab-panel-inner">
+ <ol class="step-list">
+ <li><strong>자리 배치 (2:2:2):</strong> 보스 스폰을 정면(12시)으로 보고 왼쪽(2명) · 중앙(2명) · 오른쪽(2명)에 서서 잡몹과 과부하 대장을 정리하며 증강 3종을 챙깁니다.</li>
+ <li><strong>사이렌 → 원자핵 2개 사출:</strong> 스캐너 담당이 L1/L2(왼1·왼2) · R1/R2(오1·오2) 중 노란 빛이 들어온 폐기함 2개를 콜하고, 조작 담당이 빨간 원자핵 패널 1개를 쏘면 원자핵이 2개만 나옵니다. (10초 내 가까운 팀원이 픽업 — 억압자 담당은 타닉스를 쏴야 하므로 들지 않습니다)</li>
+ <li><strong>타닉스 억압 → 폐기 &amp; 증강 교대:</strong> 억압자 담당이 파란 경비 드론 3곳 아래를 순서대로 밟으며 타닉스를 쳐 기절시키면 폐기함의 오프라인이 풀립니다. 원자핵을 넣은 뒤 비활성화된 증강(X표시)을 단말기에 반납하고, 증강 폐쇄(45초)가 없는 팀원이 꺼내 다음 라운드를 준비합니다.</li>
+ </ol>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-3-aug" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>조작 팁:</strong> 빨간 불빛이 뜬 원자핵 패널을 늦게 치면 원자핵이 3개 나와 혼선이 생깁니다. 사이렌이 울리면 좌·중앙·우 4개 코어 스폰을 둘러보고 1개만 빠르게 사격합니다.</li>
+ <li>한 라운드에 패널 2개를 쏘면 도전 '다양한 재주'도 실패하니 1개만 쏘는 습관이 좋습니다.</li>
+ <li><strong>스캐너 팁:</strong> 지도 상단 <code>exit</code>(탈출 해치) 양옆의 폐기함 4개 L1·L2(왼1·왼2) / R1·R2(오1·오2)를 한눈에 보고 두 곳을 채팅·보이스로 알려 줍니다.</li>
+ <li>원자핵이 3개 나온 라운드에는 폐기함도 3개가 빛납니다.</li>
+ <li><strong>억압자 팁:</strong> 무정부나 금고파쇄기를 타닉스에게 붙여 두면 드론 3개 아래로 달리기만 해도 지속 피해가 들어가 금방 기절시킬 수 있습니다. (단, 3넴에서는 타닉스 억압을 바로 끝내도 큰 무리가 없습니다.)</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-3-escape" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>6라운드(원자핵 12개) 반납 완료 후:</strong> 중앙 게이지가 꽉 차면 전투가 끝나지 않고 바로 탈출 시퀀스(배경음악 Reckless)가 시작됩니다.</li>
+ <li><strong>탈출 경로:</strong> 폐기함 4개 사이 방 가운데 바닥 해치(지도의 <code>exit</code>· 홀/통로)가 열리면 전원 뛰어내려 복도를 끝까지 달립니다.</li>
+ <li>타닉스가 쫓아오며 따라잡힌 사람을 죽입니다. 멈추지 말고 탈출선 구역까지 달려야 상자가 열립니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>원자핵 10초 미픽업:</strong> 사출된 원자핵이 땅/장치에 10초 이상 방치되면 전멸합니다.</li>
+ <li><strong>오답 폐기함 반납:</strong> 스캐너 담당이 불러주지 않은 꺼진 폐기함에 넣으면 운반자가 즉사합니다. 한 번 넣은 폐기함에는 다시 넣을 수 없으니 운반자끼리 나눠 넣습니다.</li>
+ <li><strong>방사선 10중첩:</strong> 폐기함이 오프라인인데 오래 들고 있다가 10중첩이 차면 죽습니다. 7~8중첩이면 옆 팀원이 다가가 E키로 교대합니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 8. 4넴: 괴인 타닉스 (막넴) -->
+ <section id="sec-4" class="card section-block encounter-section">
+ <div class="section-header">
+ <span class="section-num">4넴</span>
+ <div>
+ <h2>괴인 타닉스 처치</h2>
+ <p class="section-lead">유로파 추락 잔해 위에서 원자핵 4개를 동시에 사출·폐기(공팟 표준 4핵 전략 · 도전 '네 핵심' 방식)한 뒤 중앙 원형 고리에서 폭딜해 마무리하는 최종 보스전입니다. (용사 없음 · 공허 보호막 대장 등장)</p>
+ </div>
+ </div>
+
+ <div class="key-card">
+ <span class="key-card-tag">핵심 기믹</span>
+ <p class="key-goal">추진기를 부숴 나온 원자핵 4개를 폐기함에 넣고 <mark>중앙 고리 안에서 폭딜</mark></p>
+ <p class="key-roles">조작·억압 핵심 2명 · 나머지 원자핵 운반·잡몹</p>
+ <ol class="key-steps">
+ <li>
+ <span class="key-step-title">증강 확보</span>
+ <span class="key-step-desc">스폰=조작 · 파란방=스캐너 · 주황방=억압자</span>
+ </li>
+ <li>
+ <span class="key-step-title">추진기 4개 파괴</span>
+ <span class="key-step-desc">원자핵 4개가 다 떨어진 뒤 4명이 줍기</span>
+ </li>
+ <li>
+ <span class="key-step-title">타닉스 없는 구역으로</span>
+ <span class="key-step-desc">남은 두 구역 폐기함 4개에 1개씩</span>
+ </li>
+ <li>
+ <span class="key-step-title">조작이 억제장 사격</span>
+ <span class="key-step-desc">갇힌 운반자를 바로 풀어 준다</span>
+ </li>
+ <li>
+ <span class="key-step-title">억압 3타는 마지막에</span>
+ <span class="key-step-desc">운반조가 폐기함 앞에 온 뒤 기절시키기</span>
+ </li>
+ </ol>
+ <dl class="key-facts">
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>추진기 파괴 지연 · 원자핵 10초 방치 · 발악 딜 부족</dd></div>
+ <div class="key-fact key-fact-dps"><dt>딜</dt><dd>원자핵 4개 반납 후 중앙 — 작은 원 밖 · 큰 원 안</dd></div>
+ <div class="key-fact"><dt>주의</dt><dd>조작 담당은 원자핵을 줍지 않는다</dd></div>
+ <div class="key-fact"><dt>콜</dt><dd>"4개 다 떴다" · "억제장!" · "억압 쳐"</dd></div>
+ </dl>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="img-switcher" data-img-switcher>
+ <div class="img-switcher-bar">
+ <span class="img-switcher-label">지도 버전</span>
+ <div class="img-switcher-tabs" role="tablist" aria-label="4넴 타닉스 지도 버전 전환">
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-4-v1" aria-selected="true" tabindex="0">상세 컬러 (Reddit)</button>
+ <button type="button" class="img-switcher-tab" role="tab" id="imgsw-dsc-4-v2" aria-selected="false" tabindex="-1">고대비 벡터 (Lasz)</button>
+ </div>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-4-v1">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 경기장 전체 지도 (하단 좌측 레이드 깃발 기준: 좌측 스폰 1·2 / 상단 파란방 3·4 / 우측 주황방 5·6 · 시계방향 1→6 · 주황 원=빛의 샘 자리 / 보라 원=새벽의 수호물 자리 · 억압 드론 · AUG 단말기)">
+ <img src="./images/map_4nem_taniks.png" alt="4넴 괴인 타닉스 전체 지도 (스폰 1·2, 파란방 3·4, 주황방 5·6 및 딜 위치)" class="zoomable-img" width="1920" height="1080" />
+ </button>
+ <figcaption>4넴 타닉스 전체 지도 · 좌=스폰(1·2) → 상=파란방(3·4) → 우=주황방(5·6) 시계 방향 · 주황 원=빛의 샘 / 보라 원=새벽의 수호물 자리 (클릭 시 확대)</figcaption>
+ </div>
+ <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-dsc-4-v2" hidden>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4넴 괴인 타닉스 고대비 벡터 지도 (Lasz 제작 · 우하단 FLAG 기준 하단 1·2, 좌측 3·4, 상단 주황 5·6 · 파란 억압 드론 · AUG 단말기 — Reddit 지도를 시계 반대 방향으로 90° 돌린 방향)">
+ <img src="./images/alt_4nem_taniks.png" alt="4넴 괴인 타닉스 고대비 벡터 지도 (Lasz)" class="zoomable-img" loading="lazy" width="640" height="510" />
+ </button>
+ <figcaption>4넴 타닉스 벡터 지도 (Lasz) · 하단 스폰 1·2 → 좌측 3·4 → 상단 5·6 (시계 방향 배치 동일 · 지도 방향만 다름 · 클릭 시 확대)</figcaption>
+ </div>
+ </div>
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1·2번 스폰 구역: 깃발 근처 개활지 (조작 증강 출현 구역)">
+ <img src="./images/steam_4nem_2.png" alt="4넴 스폰 구역 1·2번 전경" class="zoomable-img" loading="lazy" width="846" height="485" />
+ </button>
+ <figcaption>스폰 구역 (1·2번 · 조작 증강) — 눈 덮인 개활지, 타닉스 이동 시 폭격 엄폐 주의 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3·4번 파란방 구역: 파란 유리 튜브 구조물이 늘어선 벽면 (스캐너 증강 출현 구역)">
+ <img src="./images/steam_4nem_3.png" alt="4넴 파란방 3·4번 구역 모습" class="zoomable-img" loading="lazy" width="835" height="432" />
+ </button>
+ <figcaption>파란방 (3·4번 · 스캐너) — 푸른 유리 튜브가 랜드마크 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="5·6번 주황방 구역: 주황 조명이 비치는 구역 내부 (억압자 증강 출현 구역)">
+ <img src="./images/steam_4nem_4.png" alt="4넴 주황방 5·6번 내부 모습" class="zoomable-img" loading="lazy" width="851" height="472" />
+ </button>
+ <figcaption>주황방 (5·6번 · 억압자) — 안쪽 주황 조명 구역 (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="타닉스가 한 구역으로 이동해 떠 있는 인게임 모습 — 억압자 담당은 이 구역의 경비 드론 아래에서 타격 (프랑스어 클라이언트 캡처)">
+ <img src="./images/steam_4nem_5.png" alt="4넴 구역으로 이동한 타닉스 모습" class="zoomable-img" loading="lazy" width="856" height="486" />
+ </button>
+ <figcaption>타닉스 억압 · 드론 2개 먼저 친 뒤 3번째 드론에서 콜 맞춰 마무리 (클릭 시 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="video-grid">
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="Tbs3HO1aKVQ" data-caption="4넴 괴인 타닉스 공략 영상">
+ <img src="./images/yt_Tbs3HO1aKVQ.jpg" alt="4넴 괴인 타닉스 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ </button>
+ <figcaption>4넴 공략 (전체 영상 4:50 · 출시 당시 2핵 정석 기준) · <a href="https://www.youtube.com/watch?v=Tbs3HO1aKVQ" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브 · 한국어 · 2020년)</figcaption>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="h5HA6E9zH90" data-yt-start="763" data-caption="4넴 괴인 타닉스 기믹 요약 영상 (영어)">
+ <img src="./images/yt_h5HA6E9zH90.jpg" alt="딥스톤 무덤 숙련자 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">12:43부터</span>
+ </button>
+ <figcaption>4넴 기믹 → 딜 요약 · <a href="https://www.youtube.com/watch?v=h5HA6E9zH90&amp;t=763s" target="_blank" rel="noopener">YouTube에서 열기</a> (Llama · 영어 · 2023년)</figcaption>
+ </figure>
+ </div>
+
+ <div class="tabs-container" data-tabs>
+ <div role="tablist" aria-label="4넴 역할별 안내" class="tablist">
+ <button type="button" role="tab" id="tab-4-core4" aria-selected="true" tabindex="0">공팟 표준 (4핵 동시 · 추천)</button>
+ <button type="button" role="tab" id="tab-4-op-sup" aria-selected="false" tabindex="-1">조작 &amp; 억압자 (핵심 2인)</button>
+ <button type="button" role="tab" id="tab-4-2core" aria-selected="false" tabindex="-1">정석 2핵 방식 &amp; 딜 페이즈</button>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-4-core4" tabindex="0">
+ <div class="tab-panel-inner">
+ <ol class="step-list">
+ <li><strong>초반 증강 확보 (3구역 · 시계 방향 1→6):</strong> 잡몹과 공허 보호막 대장을 컷하면 좌측 스폰(1·2=조작), 상단 파란방(3·4=스캐너), 우측 주황방(5·6=억압자)에서 증강 반달이 뜹니다. 4핵 공략에서는 조작·억압자만 필수이고 스캐너는 선택입니다.</li>
+ <li><strong>자리 배정:</strong> 조작(1명), 억압자(1명), 원자핵 운반조(4명: 1번·2번·3번·4번 등 담당 또는 남는 4칸 기준 좌/우 분배)를 정합니다. 4핵에서는 나머지 2개 구역의 폐기함 4개가 전부 정답이라 스캐너를 안 써도 됩니다. (단, 안전하게 스캐너도 뽑아 반납 교대 보험을 두기도 합니다.)</li>
+ <li><strong>추진기 4개 동시 파괴:</strong> 타닉스가 구역 중 한 곳으로 이동해 추진기(다리) 4개가 빨갛게 빛나면, 하늘에서 떨어지는 폭격(맞으면 즉사)을 피하며 4개를 빠르게 모두 부숩니다. (※ 원자핵 4개가 전부 땅에 떨어지기 전에는 먼저 줍지 않습니다.)</li>
+ <li><strong>반납 위치 규칙:</strong> 타닉스가 현재 서 있는 구역의 폐기함 2개는 쓸 수 없습니다. 운반조 4명은 다른 두 구역의 폐기함 4개로 각각 달려 반납합니다.</li>
+ <li><strong>중앙 고리 딜 &amp; 발악 마무리:</strong> 4개를 다 넣으면 타닉스가 중앙으로 돌아오고, 작은 원(전기장 밖) ~ 큰 원(잔해 안) 사이의 도넛 구간(지도의 주황/보라 원 위치)이 딜 자리가 됩니다. 여기서 딜(밀려나면 복귀)한 뒤 발악 페이즈에서 순간이동하는 타닉스를 쫓아가 마무리합니다.</li>
+ </ol>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-4-op-sup" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>조작:</strong> 원자핵을 줍지 않습니다. 운반조가 원자핵을 들고 가는 도중 타닉스가 주기적으로 한 명을 보라색 억제장에 가둬 이동 불가로 만듭니다.</li>
+ <li>전체 시야가 확보되는 위치에서 억제장이 보이면 바로 총으로 깨 줍니다.</li>
+ <li><strong>억압자 (가장 중요한 타이밍):</strong> 원자핵 4개가 떨어진 순간 타닉스가 있는 쪽 파란 경비 드론 3개 중 2개까지만 미리 쳐 두고, 3번째 드론 밑에서 대기합니다.</li>
+ <li>3타째를 너무 빨리 치면 조작 증강이 무작위로 비활성화되어, 억제장에 갇힌 운반조가 방사선 10중첩으로 죽을 수 있습니다.</li>
+ <li>운반조가 폐기함 앞에 도착한 콜(또는 두 번째 억제장이 깨진 직후)을 듣고 3번째 드론을 쳐 기절시킵니다.</li>
+ <li><strong>비활성화 대처:</strong> 억압 성공 후 증강 하나가 비활성화되면, 다음 사이클(2페이즈로 갈 경우) 전까지 단말기에 반납해 다른 팀원이 꺼내 쓰게 합니다.</li>
+ </ul>
+ </div>
+ </div>
+ <div role="tabpanel" aria-labelledby="tab-4-2core" hidden="until-found">
+ <div class="tab-panel-inner">
+ <ul class="bullet-list">
+ <li><strong>정석 2핵 방식 (초행/안정 지향):</strong> 스캐너 담당이 1~6번 중 노란 폐기함 2개를 미리 채팅(예: <code>3 6</code>)에 적어 둡니다.</li>
+ <li>추진기는 약속한 쪽 2개만 깨 원자핵 2개만 사출하고 스캐너가 부른 폐기함 2개에 넣습니다. 이를 1번 더 반복해 총 4개를 채우면 딜 페이즈에 진입합니다. (4핵 방식보다 밀치기 패턴이 한 번 적어 딜 시간이 짧습니다)</li>
+ <li><strong>딜 페이즈 위치 (도넛 구간):</strong> 4개 반납이 끝나면 타닉스가 중앙으로 옵니다. 중앙 잔해 안쪽의 고리 사이 안전지대에 빛의 샘을 깔고 딜합니다. (작은 흰 원 안은 전기장 피해, 큰 원 바깥은 회전하는 잔해가 딜을 막음)</li>
+ <li>새벽의 수호물은 9.7.0부터 돔 안에 있는 동안에만 무기 피해 버프를 줍니다. 예전처럼 밖에 깔고 버프만 받아 넘어오는 방식은 시전 타이탄이 세인트-14의 투구를 썼을 때만 통합니다.</li>
+ <li><strong>밀치기 회피 &amp; 발악:</strong> 타닉스가 중간에 면역이 되며 전원을 밖으로 튕겨 냅니다. 회전하는 잔해에 치이지 않게 점프로 돌아와 다시 딜합니다.</li>
+ <li>발악 체력에 도달하면 1·2 / 3·4 / 5·6 구역으로 연속 순간이동하니 끝까지 따라가 마무리합니다. 여기서 못 잡으면 전멸입니다.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="danger-box">
+ <h4>전멸기 및 자주 하는 실수</h4>
+ <ul>
+ <li><strong>원자핵 선픽업 실패:</strong> 4핵 공략 시 추진기 4개가 다 부서져 원자핵 4개가 떨어지기 전에 1개를 먼저 주우면 나머지 추진기가 면역 상태가 됩니다. "4개 다 떴다" 콜을 확인한 뒤 줍습니다.</li>
+ <li><strong>억압자 조기 기절 참사:</strong> 원자핵을 줍자마자 3번 다 억압해 조작이 비활성화되면 억제장에 갇힌 운반자가 방사선 10중첩으로 죽습니다. 운반조가 폐기함 근처에 도착한 뒤(또는 첫·둘째 억제장 해제 후) 3번째 드론을 칩니다.</li>
+ <li><strong>딜 도중 전기장/잔해 사망:</strong> 타닉스 바로 발밑 작은 원 안쪽은 감전사하고, 밀려난 뒤 복귀하다 회전하는 큰 잔해에 부딪히면 날아가 즉사합니다.</li>
+ <li><strong>진행 불가 버그 (수정됨):</strong> 타닉스가 특정 상황에서 전투를 진행 불가 상태로 만들던 문제는 9.7.0에서 수정됐습니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 9. 숨겨진 상자 (2개) & 엑소 스트레인저 기록 (5개) -->
+ <section id="sec-chests" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">보물</span>
+ <div>
+ <h2>숨겨진 상자 (2개) &amp; 엑소 스트레인저의 기록 (5개)</h2>
+ <p class="section-lead">숨겨진 상자 2곳에서는 이미 획득한 적이 있는 레이드 무기·방어구·레이드 개조 부품·정복의 전리품이 나오며, 무기는 패턴 해금 상태에 따라 심안 (공팟 은어 '빨간 테두리') 버전으로도 드랍됩니다. 9.7.0부터 딥스톤 무덤이 추천 레이드인 주에는 숨겨진 상자에서 5단계 방어구가 나옵니다(주간 제한). 두 상자를 모두 열면 업적 '무덤 지킴이'가 완료됩니다.</p>
+ </div>
+ </div>
+
+ <div class="chest-grid">
+ <article class="sub-card">
+ <h3>1번 상자 · 0넴 황무지 마지막 방울 (솔로 가능)</h3>
+ <p><strong>위치:</strong> 황무지 참새 구간 끝, 대형 문(1넴 진입 벙커) 바로 앞의 마지막 열기 방울(브리그 2기 있는 곳)입니다. 벙커 문을 등지고 서서 왼쪽 얼음 절벽을 올려다보면 좁은 균열/발판(아래 붉은 화살표 스크린샷 참고)이 보입니다. 눈길 발판을 밟고 왼쪽으로 감아 올라가 동굴 안쪽으로 들어가면 상자가 있습니다. (한 명이라도 먼저 열면 타이머가 돌므로 전원 도착 후 개봉 권장)</p>
+ <div class="chest-card-media-pair">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 진입점: 마지막 열기 방울 안에서 벙커 반대편 왼쪽 절벽 균열 방향 (화살표)">
+ <img src="./images/chest_1_cave.jpg" alt="1번 숨겨진 상자 절벽 균열 진입 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+ </button>
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 숨겨진 상자 실물: 얼음 동굴 안쪽 선반 위">
+ <img src="./images/chest_1_box.png" alt="1번 숨겨진 상자 동굴 내부 스크린샷" class="zoomable-img" loading="lazy" width="825" height="413" />
+ </button>
+ </div>
+ </article>
+
+ <article class="sub-card">
+ <h3>2번 상자 · 2넴 후 샛별 정거장 우주 유영 점프맵</h3>
+ <p><strong>위치:</strong> 아트락스-1 처치 후 Deep Stone Lullaby가 흐르는 우주 외벽 점프맵입니다. 초반 회전하는 거대 풍차 날개 구간을 건넌 뒤, 정거장 외벽 가운데 통로에서 길이 갈라질 때 왼쪽의 붉은 불빛이 켜진 작은 발판들을 타고 위로 점프해 올라갑니다. 철골 격자 발판 끝에 2번 상자가 있습니다.</p>
+ <div class="chest-card-media">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 숨겨진 상자 실물: 샛별 정거장 우주 유영 왼쪽 붉은 불빛 발판 경로 상단 격자 플랫폼">
+ <img src="./images/chest_2_box.jpg" alt="2번 숨겨진 상자 우주 정거장 발판 스크린샷" class="zoomable-img" loading="lazy" width="1200" height="675" />
+ </button>
+ </div>
+ </article>
+ </div>
+
+ <div class="video-grid">
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="0Lx7Am_ZkGo" data-yt-start="364" data-caption="1번 숨겨진 상자 위치 영상">
+ <img src="./images/yt_0Lx7Am_ZkGo.jpg" alt="1번 숨겨진 상자 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">6:04부터</span>
+ </button>
+ <figcaption>1번 상자 올라가는 길 · <a href="https://www.youtube.com/watch?v=0Lx7Am_ZkGo&amp;t=364s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어)</figcaption>
+ </figure>
+ <figure class="video-figure">
+ <button type="button" class="video-facade" data-yt-id="TsKKyk2GIqg" data-yt-start="73" data-caption="엑소 스트레인저의 기록 5개 위치 영상">
+ <img src="./images/yt_TsKKyk2GIqg.jpg" alt="엑소 스트레인저의 기록 5개 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+ <span class="video-play">영상으로 보기</span>
+ <span class="video-time">1:13부터</span>
+ </button>
+ <figcaption>엑소 스트레인저의 기록 1~5번 (2번 상자는 영상 맨 앞) · <a href="https://www.youtube.com/watch?v=TsKKyk2GIqg&amp;t=73s" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem · 한국어)</figcaption>
+ </figure>
+ </div>
+
+ <div class="sub-card">
+ <h3>보너스 수집: 엑소 스트레인저의 기록 5개 — 업적 '최저' → 경이 고스트 의체 '식지 않는 사랑'</h3>
+ <ol class="step-list">
+ <li><strong>기록 1 (1넴 진입 직전):</strong> 황무지를 지나 무덤 보안(1넴) 문으로 들어가기 전 긴 복도 뒤쪽 막다른 구석 상자 뒤편.</li>
+ <li><strong>기록 2 (1넴 후 어둠의 여신상 방):</strong> 무덤 보안 클리어 후 내려가는 거대 암실(장막 덮인 조각상 방) 왼쪽 벽을 가로지르는 굵은 파이프 위.</li>
+ <li><strong>기록 3 (우주 유영 중간):</strong> 우주 점프맵 중반 큰 플랫폼에 오른 뒤 오른쪽에 떠 있는 작은 발판들 중 대각선 원형 발판의 아래쪽 고리 위.</li>
+ <li><strong>기록 4 (우주 유영 최상단):</strong> 우주 외벽 점프맵 마지막 지점(정거장 내부 해치로 들어가기 직전) 오른쪽 난간 절벽 끝.</li>
+ <li><strong>기록 5 (3넴 강하 생존 진입 직전):</strong> 정거장 내부로 들어와 3넴 방으로 들어가기 바로 앞, 오른쪽에 놓인 굵은 빨간 튜브/파이프 위 끝부분.</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- 10. 도전 4종 -->
+ <section id="sec-challenges" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">도전</span>
+ <div>
+ <h2>도전 (챌린지) 4종 공략</h2>
+ <p class="section-lead">도전을 완료하면 전투 보상에 더해 심안 무기 또는 5단계 방어구가 추가로 나오고(9.7.0 기준 · 추천 레이드가 아닌 주에도 도전 보상은 심안 무기·5단계 방어구), 칭호 '후대' 달성에 필수입니다. 도전 4종과 아래 네임드 업적은 모두 내일의 눈 초기 획득률도 올려 줍니다.</p>
+ </div>
+ </div>
+
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">1넴 · 무덤 보안 우회</span>
+ <h3>붉은 방랑자</h3>
+ </div>
+ <p><strong>조건:</strong> 수호자 6명 전원이 지하 조작 패널을 정확히 2개씩 작동시키고 클리어합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 1페이즈에 패널 4개 작동이 필요하므로, 1페이즈당 2명이 순차로 지하에 내려가 패널 2개씩(=페이즈당 2명 완수) 치고 올라옵니다. (1번 조작 담당이 패널 2개 사격 후 지하 단말기에 반납 → 2번 조작 담당이 지상에서 꺼내 지하 문을 열고 내려가 교대 → 나머지 패널 2개 사격) 총 3페이즈 만에 6명 전원이 2개씩 완료됩니다. 한 번에 퓨즈를 3개 이상 부수면 3페이즈 전에 전투가 끝나 실패하므로 페이즈당 퓨즈 2개씩만 깨고 멈춥니다. (지하에서 조작 담당이 죽으면 즉시 실패)</p>
+ </article>
+
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">2넴 · 아트락스-1</span>
+ <h3>복제의 복제</h3>
+ </div>
+ <p><strong>조건:</strong> 아트락스-1의 복제 구체를 에어로크로 한 번도 사출하지 않고 처치합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 현재 메타인 2층 5인 기생충/천둥충돌 원턴 컷으로 한 번에 발악 페이즈로 넘어가면 에어로크를 쓸 일이 없어 자동으로 달성됩니다. 원턴이 안 되면 조작 담당이 에어로크 밖에서 머리 위 구체를 쏴 떨어뜨리고 팀원이 다시 주워 45초 타이머를 계속 초기화(저글링)합니다.</p>
+ </article>
+
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">3넴 · 강하 생존</span>
+ <h3>다양한 재주</h3>
+ </div>
+ <p><strong>조건:</strong> 수호자 6명 전원이 스캐너 · 조작 · 억압자를 각 1회씩 모두 담당해야 하며, 같은 증강을 두 번 주우면 실패합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 아래 JoeGibbons 6인 순환표를 보며 1~6번 순서를 정하고, 매 라운드가 끝날 때마다 단말기에 증강을 넣어 다음 번호 팀원에게 넘깁니다. (예: P1 스캐너→P2→P3…). 조작 담당은 라운드당 빨간 패널을 1개만 쏩니다(실수로 2개 사격 시 라운드 종료 후 실패). 증강 소지 중 사망하면 다시 주울 수 없어 재시작해야 합니다.</p>
+ </article>
+
+ <article class="challenge-card">
+ <div class="challenge-head">
+ <span class="badge badge-gold">4넴 · 괴인 타닉스</span>
+ <h3>네 핵심</h3>
+ </div>
+ <p><strong>조건:</strong> 타닉스의 추진기(다리) 4개를 모두 부숴 원자핵 4개를 한꺼번에 사출·반납해 클리어합니다.</p>
+ <p class="challenge-tip"><strong>공략 팁:</strong> 공팟에서 평소 표준으로 쓰는 4핵 동시 사출 전략과 같습니다. 원자핵 4개가 모두 땅에 떨어진 뒤 4명이 집어 타닉스가 없는 구역의 폐기함 4개에 넣고 딜 페이즈로 진입하면 성공입니다.</p>
+ </article>
+ </div>
+
+ <figure class="diagram-figure">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 도전 '다양한 재주' 6라운드 증강 순환표">
+ <img src="./images/kr_3nem_challenge_table.webp" alt="3넴 다양한 재주 도전 6인 증강 교대 순환표" class="zoomable-img" loading="lazy" width="1000" height="562" />
+ </button>
+ <figcaption>3넴 도전 '다양한 재주' 6인 증강 교대 순환표 · 스캐너 → 조작 → 억압자 순서로 반납·인계 (클릭 시 확대)</figcaption>
+ </figure>
+ </section>
+
+ <!-- 11. 내일의 눈 & 드랍 테이블 -->
+ <section id="sec-loot" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">드랍</span>
+ <div>
+ <h2>경이 로켓 발사기 '내일의 눈' · 촉매제 &amp; 드랍 테이블</h2>
+ <p class="section-lead">딥스톤 무덤의 전설 무기 6종은 모두 <strong>패턴 5개로 제작</strong>할 수 있고, 9.7.0부터 제작 무기도 <strong>장비 단계 5단계까지 업그레이드</strong>됩니다. 기원 속성은 <strong>브레이 상속</strong>입니다.</p>
+ </div>
+ </div>
+
+ <div class="catalyst-panel">
+ <div class="catalyst-media">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이드 경이 로켓 발사기: 내일의 눈">
+ <img src="./images/eyes_of_tomorrow.jpg" alt="데스티니 가디언즈 경이 무기 내일의 눈" class="zoomable-img" width="1280" height="720" />
+ </button>
+ </div>
+ <div class="catalyst-info">
+ <h3>내일의 눈 (태양 경이 로켓 발사기)</h3>
+ <p>4넴 <strong>괴인 타닉스</strong> 클리어 시 일정 확률로 드랍됩니다. 딥스톤 무덤이 추천 레이드인 주에는 타닉스를 반복 클리어해 계속 도전할 수 있고, 도전·업적을 완료할수록 <strong>초기 획득률</strong>이 올라갑니다(활동 정보의 '부스트 획득' 표시).</p>
+ <ul class="bullet-list">
+ <li><strong>모두를 보는 눈:</strong> 동시에 다수의 대상을 추적하고 사격합니다. (조준 시 최대 6개의 적을 락온해 유도 로켓을 일제 사격)</li>
+ <li><strong>적응형 포신:</strong> 한 번의 일제 사격으로 전투원을 4명 이상 처치하면 다음 일제 사격의 공격력이 증가하고 탄약이 반환됩니다.</li>
+ <li><strong>내일의 눈 촉매제 (2026-06 · 9.7.0 '업적의 기념비'에서 추가):</strong> 딥스톤 무덤 <strong>타닉스 클리어 시 확률 드랍</strong>(반복 파밍 가능 · 인게임 안내 문구는 "레이드 또는 던전에서 찾았습니다."). 얻은 뒤 <strong>내일의 눈으로 대상 400 처치</strong>하면 완성되며, 다음 두 특성이 붙습니다.
+ <ul class="bullet-list">
+ <li><strong>폭파 전문가:</strong> 이 무기로 적을 처치하면 수류탄 에너지가 충전되고, 수류탄 능력을 발동하면 예비 탄약에서 무기가 재장전됩니다.</li>
+ <li><strong>폭발 분산기:</strong> 방사 피해를 입히면 수류탄 능력치가 향상됩니다.</li>
+ </ul>
+ </li>
+ <li><strong>초기 획득률을 올려 주는 업적 11종:</strong> 도전 4종(붉은 방랑자 · 복제의 복제 · 다양한 재주 · 네 핵심), 네임드 업적 4종(자원 경합 · 낙원까지 5초 전 · 합선 · 제자리에, 준비, 출발!), 그리고 적자생존(전원 무사망 클리어) · 통제된 그룹(전원 같은 직업) · 빙점(전원 시공 하위직업).</li>
+ </ul>
+ </div>
+ </div>
+
+ <figure class="diagram-figure">
+ <div class="diagram-grid">
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="딥스톤 무덤 전설 무기 6종 (기원 속성: 브레이 상속 · 전부 제작 가능)">
+ <img src="./images/dsc_weapons.webp" alt="딥스톤 무덤 전설 무기 6종 외형 모음" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+ </button>
+ <figcaption>딥스톤 무덤 전설 무기 6종 · 전용 속성 '재구성 / 재결합 / 방향 전환' (클릭 시 확대)</figcaption>
+ </figure>
+ <figure class="diagram-sub-item">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="Blueberries.gg 딥스톤 무덤 네임드별 드랍 테이블 인포그래픽 (2022-12 제작본 — 이후 3넴에 상속 드랍이 추가됐고, 하단의 정복의 전리품 20개 심안 구매 안내도 당시 기준)">
+ <img src="./images/loot_table.jpg" alt="딥스톤 무덤 드랍 테이블 인포그래픽" class="zoomable-img" width="1920" height="1080" />
+ </button>
+ <figcaption>Blueberries.gg 드랍 테이블 인포그래픽 (2022-12 제작본 · 3넴 상속 추가 전 · 클릭 시 전체 화면 확대)</figcaption>
+ </figure>
+ </div>
+ </figure>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-table-caption">
+ <table class="data-table">
+ <caption id="loot-table-caption">딥스톤 무덤 네임드별 드랍 무기 및 방어구 (유산의 맹세 세트 · 9.7.0 기준)</caption>
+ <thead>
+ <tr>
+ <th>네임드</th>
+ <th>드랍 무기 (전부 패턴 5개로 제작 가능)</th>
+ <th>드랍 방어구 (유산의 맹세)</th>
+ <th>추천 속성 / 파밍 포인트</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <th>1넴 · 무덤 보안 우회</th>
+ <td data-label="드랍 무기"><strong>수탁자</strong> — 태양 속사 프레임 정찰 소총</td>
+ <td data-label="드랍 방어구">팔, 다리, 직업 아이템</td>
+ <td data-label="비고"><em>재구성 + 백열</em> 태양 정찰 최상위권 · 속사 프레임이라 과부하 용사 대응 고유</td>
+ </tr>
+ <tr>
+ <th>2넴 · 아트락스-1</th>
+ <td data-label="드랍 무기"><strong>상속</strong> — 물리 정밀 프레임 산탄총<br /><strong>계승</strong> — 물리 공격적 프레임 저격총</td>
+ <td data-label="드랍 방어구">팔, 다리, 직업 아이템</td>
+ <td data-label="비고">상속(<em>재구성 + 재결합</em>), 계승(<em>재구성 + 치명적인 무기/재결합</em>) 1순위 파밍 네임드</td>
+ </tr>
+ <tr>
+ <th>3넴 · 강하 생존</th>
+ <td data-label="드랍 무기"><strong>후세</strong> — 전기 정밀 프레임 핸드 캐논<br /><strong>상속</strong> — 물리 정밀 프레임 산탄총</td>
+ <td data-label="드랍 방어구">팔, 가슴, 직업 아이템</td>
+ <td data-label="비고">후세 <em>볼트샷 + 광란 / 광폭</em> 등 전기 잡몹 처리 빌드 인기</td>
+ </tr>
+ <tr>
+ <th>4넴 · 괴인 타닉스</th>
+ <td data-label="드랍 무기"><strong>유증</strong> — 전기 적응형 프레임 검<br /><strong>기념</strong> — 공허 적응형 프레임 기관총<br />+ <strong>내일의 눈 (경이 로켓 발사기)</strong>· <strong>내일의 눈 촉매제</strong></td>
+ <td data-label="드랍 방어구">머리, 가슴, 다리</td>
+ <td data-label="비고"><strong>기념</strong>(<em>재구성 + 살육의 기록</em>)은 인기 잡몹 기관총 · <strong>유증</strong>은 검 기본 공격력 최상위권</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="sub-card" style="margin-top: 16px;">
+ <h3>9.7.0 보상 구조 · 심안 · 제작 · 방어구 세트 보너스</h3>
+ <ul class="bullet-list">
+ <li><strong>추천 레이드 순환 (9.7.0):</strong> 매주 레이드 2개·던전 2개가 <strong>추천</strong>으로 선정됩니다. 딥스톤 무덤이 <strong>추천 레이드</strong>인 주에는 전투·도전에서 <strong>심안 무기 또는 5단계 방어구</strong>가 나오고 반복 파밍이 됩니다(항해도 도전·숨겨진 상자는 주간 제한). <strong>추천이 아닌 주</strong>에는 일반 클리어로 일정 확률의 심안 무기와 <strong>3단계 방어구</strong>를, 도전으로는 심안 무기와 5단계 방어구를 얻습니다. 딥스톤 무덤에는 마스터 난이도와 숙련자 무기가 없습니다.</li>
+ <li><strong>주간 심안 구매 (공팟 은어 '확정 빨테'):</strong> 4넴 타닉스 처치 후 최종 상자(상인)에서 <strong>주 1회</strong> <strong>정복의 전리품</strong>으로 심안 무기 1정을 살 수 있습니다. (가격은 무기 리프레시 당시 기준 20개 — 9.7.0 공지는 "주간 심안 구매 가능"만 명시)</li>
+ <li><strong>기원 속성 — 브레이 상속:</strong> 피해를 주면 소량의 능력 에너지가 재생됩니다. (강화된 기원 속성은 재생량 증가)</li>
+ <li><strong>제작 &amp; 장비 단계 업그레이드:</strong> 패턴 5개를 모으면 화성 거주지의 성물에서 제작할 수 있습니다. 9.7.0부터 제작 무기는 무기 레벨 11에서 2단계(강화된 속성), 25에서 4단계(강화 부품), 30에서 5단계(강화된 기원 속성)까지 올릴 수 있고, 레이드 제작 무기에는 열마다 새 속성 2개가 추가됐습니다.</li>
+ <li><strong>유산의 맹세 세트 보너스:</strong> 2세트 <em>증강 서보</em> — 강화 근접 공격으로 대상을 처치하면 혼란을 주는 파동을 추가로 방출 · 4세트 <em>신과 같은 심판</em> — 전투원에게 보호막이 파괴되거나 궁극기를 시전하면 열 추적 마이크로 미사일 무리를 발사.</li>
+ <li><strong>방어구 집중 &amp; 레이드 개조 부품:</strong> 9.7.0부터 호손에게서 레이드 방어구(레이드 개조 부품 슬롯 포함)를 높은 능력치로 집중할 수 있습니다 — 부위당 정복의 전리품 10개. 딥스톤 무덤 레이드 개조 부품은 <em>강화 조작 증강 · 강화 스캐너 증강 · 강화 억압자 증강 · 무리 감쇠기</em> 4종입니다.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- 12. 진행도 체크리스트 (localStorage 연동) -->
+ <section id="sec-checklist" class="card section-block">
+ <div class="section-header">
+ <span class="section-num">체크</span>
+ <div class="checklist-header-row">
+ <div>
+ <h2>딥스톤 무덤 주간 진행도 체크리스트</h2>
+ <p class="section-lead">체크 상태는 브라우저 <code>localStorage</code>(<code>d2_deep_stone_crypt_checklist_v1</code>)에 자동 저장되어 새로고침 후에도 유지됩니다.</p>
+ </div>
+ <button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+ </div>
+ </div>
+
+ <div class="checklist-progress-bar">
+ <div class="progress-header">
+ <span>총 완료 항목</span>
+ <strong id="main-progress-text">0 / 19 (0%)</strong>
+ </div>
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+ </div>
+ </div>
+
+ <div class="checklist-grid">
+ <fieldset class="check-group">
+ <legend>도입 &amp; 네임드 클리어 (5)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-0" /><span>0넴 · 황무지 참새 돌파</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 무덤 보안 우회</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 아트락스-1</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 강하 생존 &amp; 탈출</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 괴인 타닉스 (막넴)</span></label>
+ </fieldset>
+
+ <fieldset class="check-group">
+ <legend>숨겨진 상자 · 기록 · 심안 (4)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자 (황무지 마지막 방울 왼쪽 절벽 동굴)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자 (샛별 정거장 우주 유영 왼쪽 붉은 발판 위)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="exo-logs" /><span>엑소 스트레인저의 기록 5개 (식지 않는 사랑 고스트 의체)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="red-vendor" /><span>주간 심안 구매 · 최종 상자 (정복의 전리품)</span></label>
+ </fieldset>
+
+ <fieldset class="check-group">
+ <legend>도전 4종 (4)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-1" /><span>1넴 · 붉은 방랑자 (전원 패널 2개씩)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-2" /><span>2넴 · 복제의 복제 (에어로크 사출 0회)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-3" /><span>3넴 · 다양한 재주 (전원 3대 증강 1회씩)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="chal-4" /><span>4넴 · 네 핵심 (원자핵 4개 동시 사출)</span></label>
+ </fieldset>
+
+ <fieldset class="check-group">
+ <legend>칭호 '후대' 핵심 업적 &amp; 경이 (6)</legend>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-1" /><span>1넴 · 자원 경합 (증강 단말기 3대 중 2대만 사용)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-2" /><span>2넴 · 낙원까지 5초 전 (서비터 6기를 5초 간격 안에 컷)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-3" /><span>3넴 · 합선 (1명만 원자핵 반납)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-4" /><span>4넴 · 제자리에, 준비, 출발! (도관 노드 한 쌍을 5초 안에 활성화)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="triumph-raid" /><span>전체 클리어 &amp; 주간 '내일의 눈' 파밍 체크</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="catalyst-eot" /><span>내일의 눈 촉매제 (타닉스 확률 드랍 → 400 처치)</span></label>
+ </fieldset>
+ </div>
+ </section>
+
+ <!-- 13. 참고 가이드 및 원본 출처 -->
+ <footer id="sec-sources" class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1384,7 +1326,6 @@
         </ul>
       </footer>
     </main>
-  </div>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">

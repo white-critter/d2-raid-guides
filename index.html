@@ -4,357 +4,389 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>데스티니 가디언즈 레이드 공략 모음 — Destiny 2 Raid Guides</title>
+  <title>데스티니 가디언즈 레이드 공략 모음</title>
   <meta name="description" content="레이드 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
-  <meta name="theme-color" content="#0f1219" />
+  <meta name="theme-color" content="#0a0c10" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
   <meta property="og:title" content="데스티니 가디언즈 레이드 공략 모음" />
   <meta property="og:description" content="레이드 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/vog/images/hero_vog.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1219'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23f5c542' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234fc3f7'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <style>
-    :root {
-      --bg: #0f1219;
-      --card: #171c28;
-      --card-elevated: #1e2536;
-      --gold: #f5c542;
-      --cyan: #4fc3f7;
-      --text: #e6ebf5;
-      --muted: #94a3b8;
-      --border: #273147;
+    @layer reset, tokens, layout, components, modes, utilities;
+
+    @layer reset {
+      html { color-scheme: dark; }
+      body, h1, h2, p, ul { margin: 0; }
+      :where(ul) { padding: 0; }
+      :where(*, *::before, *::after) { box-sizing: border-box; }
+      img { display: block; max-width: 100%; height: auto; }
     }
-    * { box-sizing: border-box; }
-    html { color-scheme: dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 12%, rgba(79, 195, 247, 0.1), transparent 36%),
-        radial-gradient(circle at 85% 20%, rgba(245, 197, 66, 0.08), transparent 36%);
-      color: var(--text);
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      padding: 40px 20px 64px;
-      word-break: keep-all;
-      overflow-wrap: break-word;
+
+    @layer tokens {
+      :root {
+        --bg-canvas: #0a0c10;
+        --bg-rail: #0d1016;
+        --bg-surface: #12161e;
+        --bg-elevated: #1a202c;
+        --border-subtle: rgba(244, 246, 249, 0.09);
+        --ink-primary: #f4f6f9;
+        --ink-secondary: #cbd3df;
+        --ink-muted: #909bad;
+        --accent-nav: #6ed3c0;
+        --accent-nav-soft: rgba(110, 211, 192, 0.14);
+        --accent-goal: #f0a854;
+        --accent-goal-soft: rgba(240, 168, 84, 0.14);
+        --radius: 8px;
+        --radius-sm: 6px;
+        --font-ui: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-condensed: "Barlow Condensed", "Wanted Sans Variable", sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      body {
+        min-block-size: 100dvb;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-ui);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding: 28px clamp(24px, 3vw, 44px) 76px;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
     }
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
+
+    @layer layout {
+      .container {
+        max-inline-size: 1600px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
     }
-    .hero {
-      background: var(--card);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+
+    @layer components {
+      .hero {
+        background: var(--bg-surface);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .tag {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--accent-nav);
+        background: var(--accent-nav-soft);
+        padding: 2px 9px;
+        border-radius: var(--radius-sm);
+      }
+
+      h1 {
+        margin: 8px 0 4px;
+        font-size: clamp(24px, 2.2vw, 30px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .lead {
+        color: var(--ink-secondary);
+        font-size: 15.2px;
+      }
+
+      .tips {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        list-style: none;
+      }
+
+      .tips li {
+        background: var(--bg-canvas);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        font-size: 13.5px;
+        color: var(--ink-muted);
+      }
+
+      .tips strong {
+        display: block;
+        color: var(--accent-nav);
+        font-size: 14px;
+        margin-block-end: 2px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .raid-card {
+        display: grid;
+        grid-template-columns: 42% minmax(0, 1fr);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius);
+        overflow: clip;
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .raid-card.active:hover {
+        border-color: var(--accent-nav);
+        background: var(--bg-elevated);
+        text-decoration: none;
+      }
+
+      .raid-card:focus-visible {
+        outline: 2px solid var(--accent-nav);
+        outline-offset: 3px;
+      }
+
+      .raid-media {
+        position: relative;
+        block-size: 100%;
+      }
+
+      .raid-thumb {
+        inline-size: 100%;
+        block-size: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: var(--bg-rail);
+      }
+
+      .raid-body {
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .raid-body h2 {
+        font-size: 18.5px;
+        font-weight: 800;
+        color: var(--ink-primary);
+        line-height: 1.3;
+      }
+
+      .raid-body p {
+        font-size: 14px;
+        color: var(--ink-secondary);
+        line-height: 1.5;
+        flex: 1 1 auto;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        list-style: none;
+      }
+
+      .chip-row li {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        background: var(--bg-canvas);
+        border-radius: 4px;
+        padding: 2px 8px;
+      }
+
+      .chip-row li.exotic {
+        color: var(--accent-goal);
+        background: var(--accent-goal-soft);
+      }
+
+      .cta {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--accent-nav);
+      }
+
+      /* 난이도: 10단계 계단 막대. data-score = 1~10 */
+      .diff {
+        --c: #6ed3c0;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        line-height: 1;
+        background: rgba(10, 12, 16, 0.85);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .diff[data-score="1"], .diff[data-score="2"] { --c: #6ed3c0; }
+      .diff[data-score="3"] { --c: #75dbb0; }
+      .diff[data-score="4"] { --c: #98dc8a; }
+      .diff[data-score="5"] { --c: #dbd163; }
+      .diff[data-score="6"] { --c: #f0a854; }
+      .diff[data-score="7"] { --c: #f5934c; }
+      .diff[data-score="8"] { --c: #f47a54; }
+      .diff[data-score="9"] { --c: #f25c66; }
+      .diff[data-score="10"] { --c: #f2436e; }
+
+      .raid-media .diff {
+        position: absolute;
+        inset-inline-end: 8px;
+        inset-block-start: 8px;
+        backdrop-filter: blur(6px);
+      }
+
+      .diff-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 1.5px;
+        block-size: 12px;
+      }
+
+      .diff-bars i {
+        inline-size: 3px;
+        border-radius: 1px;
+        background: rgba(244, 246, 249, 0.18);
+      }
+
+      .diff-bars i:nth-child(1) { block-size: 3px; }
+      .diff-bars i:nth-child(2) { block-size: 4px; }
+      .diff-bars i:nth-child(3) { block-size: 5px; }
+      .diff-bars i:nth-child(4) { block-size: 6px; }
+      .diff-bars i:nth-child(5) { block-size: 7px; }
+      .diff-bars i:nth-child(6) { block-size: 8px; }
+      .diff-bars i:nth-child(7) { block-size: 9px; }
+      .diff-bars i:nth-child(8) { block-size: 10px; }
+      .diff-bars i:nth-child(9) { block-size: 11px; }
+      .diff-bars i:nth-child(10) { block-size: 12px; }
+      .diff-bars i.on { background: var(--c); }
+
+      .diff-num {
+        font-family: var(--font-condensed);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--c);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .diff-num small {
+        margin-inline-start: 1px;
+        font-size: 11px;
+        color: var(--ink-muted);
+      }
+
+      .diff-word {
+        padding-inline-start: 7px;
+        border-inline-start: 1px solid var(--border-subtle);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .diff-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+
+      .diff-legend .diff {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .diff-legend-label {
+        font-weight: 700;
+        color: var(--ink-secondary);
+      }
+
+      .diff-legend-note { opacity: 0.85; }
+
+      footer {
+        text-align: center;
+        font-size: 13px;
+        color: var(--ink-muted);
+        padding-block-start: 8px;
+      }
+
+      footer a {
+        color: var(--accent-nav);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
     }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      background: rgba(245, 197, 66, 0.14);
-      border: 1px solid rgba(245, 197, 66, 0.38);
-      padding: 3px 10px;
-      border-radius: 999px;
+
+    @layer modes {
+      @media (max-width: 1280px) {
+        .tips {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+          max-inline-size: 1020px;
+        }
+      }
     }
-    h1 {
-      margin: 12px 0 8px;
-      font-size: clamp(24px, 3vw, 32px);
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 15px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .raid-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      text-decoration: none;
-      color: inherit;
-    }
-    .raid-card.active:hover {
-      transform: translateY(-3px);
-      border-color: var(--cyan);
-    }
-    .raid-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      background: #0b0f18;
-      border-bottom: 1px solid var(--border);
-    }
-    .raid-thumb.placeholder {
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      background: linear-gradient(135deg, #131823, #1b2232);
-    }
-    .raid-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1 1 auto;
-    }
-    .raid-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--cyan);
-      font-weight: 700;
-    }
-    .raid-body h2 {
-      margin: 0;
-      font-size: 19px;
-      color: var(--gold);
-    }
-    .raid-body p {
-      margin: 0;
-      font-size: 13.8px;
-      color: #cbd5e1;
-      flex: 1 1 auto;
-    }
-    .cta {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .chip-row li {
-      font-size: 12px;
-      font-weight: 600;
-      color: #cbd5e1;
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 9px;
-    }
-    .chip-row li.exotic {
-      color: var(--gold);
-      border-color: rgba(245, 197, 66, 0.4);
-    }
-    .tips {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .tips li {
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .tips strong {
-      display: block;
-      color: var(--gold);
-      font-size: 13.5px;
-      margin-bottom: 2px;
-    }
-    .section-title {
-      margin: 0 0 -12px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .upcoming-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .upcoming-grid li {
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: var(--muted);
-    }
-    .upcoming-grid strong {
-      display: block;
-      color: var(--text);
-      font-size: 15px;
-    }
-    .upcoming-grid span {
-      font-size: 12px;
-    }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-      margin-bottom: -12px;
-    }
-    .section-head .section-title { margin: 0; }
-    .raid-media { position: relative; }
-    .raid-media .raid-thumb { display: block; }
-    /* 난이도: 10단계 계단 막대. data-score = 1~10 */
-    .diff {
-      --c: #f5c542;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 9px 4px 8px;
-      border-radius: 8px;
-      line-height: 1;
-      background: rgba(9, 12, 20, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .diff[data-score="1"], .diff[data-score="2"] { --c: #4fd8c4; }
-    .diff[data-score="3"] { --c: #5fdcb0; }
-    .diff[data-score="4"] { --c: #8fdc8a; }
-    .diff[data-score="5"] { --c: #d6d35a; }
-    .diff[data-score="6"] { --c: #f5c542; }
-    .diff[data-score="7"] { --c: #ffa94d; }
-    .diff[data-score="8"] { --c: #ff8a5c; }
-    .diff[data-score="9"] { --c: #ff6b62; }
-    .diff[data-score="10"] { --c: #ff4f6d; }
-    .raid-media .diff {
-      position: absolute;
-      right: 8px;
-      top: 8px;
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-    }
-    .diff-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 1.5px;
-      height: 13px;
-    }
-    .diff-bars i {
-      width: 3px;
-      border-radius: 1px;
-      background: rgba(230, 235, 245, 0.18);
-    }
-    .diff-bars i:nth-child(1) { height: 4px; }
-    .diff-bars i:nth-child(2) { height: 5px; }
-    .diff-bars i:nth-child(3) { height: 6px; }
-    .diff-bars i:nth-child(4) { height: 7px; }
-    .diff-bars i:nth-child(5) { height: 8px; }
-    .diff-bars i:nth-child(6) { height: 9px; }
-    .diff-bars i:nth-child(7) { height: 10px; }
-    .diff-bars i:nth-child(8) { height: 11px; }
-    .diff-bars i:nth-child(9) { height: 12px; }
-    .diff-bars i:nth-child(10) { height: 13px; }
-    .diff-bars i.on:nth-child(-n+2) { background: #4fd8c4; }
-    .diff-bars i.on:nth-child(3) { background: #5fdcb0; }
-    .diff-bars i.on:nth-child(4) { background: #8fdc8a; }
-    .diff-bars i.on:nth-child(5) { background: #d6d35a; }
-    .diff-bars i.on:nth-child(6) { background: #f5c542; }
-    .diff-bars i.on:nth-child(7) { background: #ffa94d; }
-    .diff-bars i.on:nth-child(8) { background: #ff8a5c; }
-    .diff-bars i.on:nth-child(9) { background: #ff6b62; }
-    .diff-bars i.on:nth-child(10) { background: #ff4f6d; }
-    .diff-num {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--c);
-      font-variant-numeric: tabular-nums;
-    }
-    .diff-num small {
-      margin-left: 1px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-    .diff-word {
-      padding-left: 7px;
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #e6ebf5;
-    }
-    .diff-legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .diff-legend .diff { background: transparent; border: 0; padding: 0; }
-    .diff-legend-label { font-weight: 700; }
-    .diff-legend-note { opacity: 0.8; }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .raid-card:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
-    }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      padding-top: 8px;
-    }
-    footer a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
+
+    @layer utilities {
+      .visually-hidden {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      @media (forced-colors: active) {
+        .raid-card, .hero { border: 1px solid CanvasText; }
+      }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <header class="hero">
-      <span class="tag">DESTINY 2 · 데스티니 가디언즈</span>
-      <h1>레이드 공략 모음</h1>
-      <p class="lead">레이드 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
+      <div>
+        <span class="tag">데스티니 가디언즈</span>
+        <h1>레이드 공략 모음</h1>
+        <p class="lead">레이드 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
+      </div>
       <ul class="tips">
         <li><strong>핵심만 보기</strong>공략 페이지 상단 버튼을 켜면 네임드별 핵심 카드·지도·전멸기만 남습니다.</li>
         <li><strong>한눈에 보는 전체 공략</strong>각 페이지 맨 위 요약에서 네임드를 누르면 바로 이동합니다.</li>
@@ -379,7 +411,7 @@
           <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
         </div>
         <div class="raid-body">
-          <h2>유리 금고 (Vault of Glass)</h2>
+          <h2>유리 금고</h2>
           <p>오라클 순서 콜아웃이 핵심. 한국어 지도, 고르곤 미궁 루트, 숨겨진 상자 4개, 도전 5종.</p>
           <ul class="chip-row"><li>0~5넴</li><li>복각 레이드</li><li class="exotic">경이: 벡스 신화배격자</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -392,7 +424,7 @@
           <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
         </div>
         <div class="raid-body">
-          <h2>구원의 정원 (Garden of Salvation)</h2>
+          <h2>구원의 정원</h2>
           <p>테더(줄 잇기)와 티끌 입금이 핵심. 2넴 야구장·3넴 눈/티끌 지도, 신성 7퍼즐, 숨겨진 상자 2개, 도전 4종.</p>
           <ul class="chip-row"><li>1~4넴</li><li>섀도우킵</li><li class="exotic">경이: 신성</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -405,7 +437,7 @@
           <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
         </div>
         <div class="raid-body">
-          <h2>딥스톤 무덤 (Deep Stone Crypt)</h2>
+          <h2>딥스톤 무덤</h2>
           <p>증강 3종 역할 분담이 핵심. 구간별 지도, 아트락스·타닉스 공략, 숨겨진 상자 2개, 도전 4종.</p>
           <ul class="chip-row"><li>0~4넴</li><li>빛의 저편</li><li class="exotic">경이: 내일의 눈</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -418,7 +450,7 @@
           <span class="diff" data-score="2"><span class="visually-hidden">난이도 10단계 중 2단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">2<small>/10</small></span><span class="diff-word">쉬움</span></span>
         </div>
         <div class="raid-body">
-          <h2>악몽의 뿌리 (Root of Nightmares)</h2>
+          <h2>악몽의 뿌리</h2>
           <p>빛/어둠 노드 잇기가 핵심. 한국어 지도와 GIF, 3넴 행성 정렬, 숨겨진 상자 2개, 도전 4종.</p>
           <ul class="chip-row"><li>1~4넴</li><li>빛의 추락</li><li class="exotic">경이: 조건부 최종성</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -431,7 +463,7 @@
           <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
         </div>
         <div class="raid-body">
-          <h2>마지막 소원 (Last Wish)</h2>
+          <h2>마지막 소원</h2>
           <p>문양 콜아웃과 금고 해독이 핵심. 문양 16종, 리븐 정공/글리칭, 소원의 벽 코드, 숨겨진 상자 2개, 도전 5종.</p>
           <ul class="chip-row"><li>1~6넴</li><li>포세이큰</li><li class="exotic">경이: 천의 목소리</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -444,7 +476,7 @@
           <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
         </div>
         <div class="raid-body">
-          <h2>신봉자의 서약 (Vow of the Disciple)</h2>
+          <h2>신봉자의 서약</h2>
           <p>문양 콜아웃이 핵심. 한국어 정식 문양표 26종, 관리자 층별 지도, 전시 유물 릴레이, 숨겨진 상자 2개, 도전 4종.</p>
           <ul class="chip-row"><li>진입~4넴</li><li>마녀 여왕</li><li class="exotic">경이: 공동의 의무</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -457,7 +489,7 @@
           <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
         </div>
         <div class="raid-body">
-          <h2>왕의 몰락 (King's Fall)</h2>
+          <h2>왕의 몰락</h2>
           <p>낙인 탈취와 발판 연결이 핵심. 한국어 지도 10종, 문양 9곳, 숨겨진 상자 3개, 도전 5종.</p>
           <ul class="chip-row"><li>0~5넴</li><li>복각 레이드</li><li class="exotic">경이: 악의의 손길</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -470,7 +502,7 @@
           <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
         </div>
         <div class="raid-body">
-          <h2>크로타의 최후 (Crota's End)</h2>
+          <h2>크로타의 최후</h2>
           <p>빛의 성배로 만든 광휘 쓰기가 핵심. 한국어 지도 14장, 석상 퍼즐, 숨겨진 상자 2개, 도전 4종.</p>
           <ul class="chip-row"><li>0~4넴</li><li>복각 레이드</li><li class="exotic">경이: 괴사의 균열</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -483,7 +515,7 @@
           <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
         </div>
         <div class="raid-body">
-          <h2>구원의 경계 (Salvation's Edge)</h2>
+          <h2>구원의 경계</h2>
           <p>발판으로 공명을 만들어 도체를 잠그고 반납하기가 핵심. 한국어 지도 6장, 4넴 도형 해체 풀이표, 숨겨진 상자 2개, 도전 5종.</p>
           <ul class="chip-row"><li>1~5넴</li><li>최후의 형체</li><li class="exotic">경이: 조화로운 음조</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
@@ -496,7 +528,7 @@
           <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
         </div>
         <div class="raid-body">
-          <h2>영겁의 사막 (The Desert Perpetual)</h2>
+          <h2>영겁의 사막</h2>
           <p>시간축 버프와 시간 양자 반납이 핵심. 한국어 지도 3장, 한국어 영상 12개, 에픽 변경점, 숨겨진 상자 3개, 도전 5종.</p>
           <ul class="chip-row"><li>1~4넴 (순서 자유)</li><li>운명의 경계</li><li class="exotic">경이: 회오리 갈채</li></ul>
           <span class="cta">공략 페이지 열기 →</span>
