@@ -1010,6 +1010,31 @@
     margin-inline: auto;
   }
 
+  /* 전 해상도 공통 — 주 지도·자료(그림 바로 밑 또는 스위처 패널 바로 밑)만 높이 제한 — 아래에 보조 그림 묶음(.diagram-grid)이 있어도 동일.
+     참고 구간(용어·문양표·드랍 표 등)은 한 화면 높이(80dvb), 전투 구간은 핵심 카드와 한 화면에 공존(64dvb). 원본보다 키우지 않음.
+     guide.js가 width·height 속성으로 --w(원본 폭)·--ar(가로세로비)를 넣어 두므로, 지연 로딩 이미지도 불러오기 전에
+     최종 크기만큼 자리를 잡는다 (뒤늦게 커지며 목차·링크 이동 위치가 밀리던 문제 방지). --ar이 없으면 예전처럼 동작. */
+  .diagram-figure > .zoom-trigger,
+  .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger {
+    --cap: 80dvb;
+    inline-size: fit-content;
+    max-inline-size: min(100%, calc(var(--cap) * var(--ar, 1000)));
+    margin-inline: auto;
+  }
+
+  .encounter-section .diagram-figure > .zoom-trigger,
+  .encounter-section .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger {
+    --cap: 64dvb;
+  }
+
+  .diagram-figure > .zoom-trigger > .zoomable-img,
+  .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger > .zoomable-img {
+    inline-size: var(--w, auto);
+    max-inline-size: 100%;
+    block-size: auto;
+    max-block-size: var(--cap);
+  }
+
   .diagram-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1073,10 +1098,12 @@
     margin-block: auto;
   }
 
+  /* 보조 그림도 --w·--ar로 불러오기 전에 자리를 잡음 (높이 520px까지, 원본보다 키우지 않음) */
   .diagram-sub-item .zoomable-img {
     max-block-size: 520px;
-    inline-size: auto;
-    max-inline-size: 100%;
+    inline-size: var(--w, auto);
+    max-inline-size: min(100%, calc(520px * var(--ar, 1000)));
+    block-size: auto;
   }
 
   .diagram-sub-item figcaption {
@@ -1666,29 +1693,42 @@
     overflow: auto;
     overscroll-behavior: contain;
     display: flex;
-    justify-content: center;
-    align-items: center;
   }
 
-  .lightbox-stage img,
-  .lightbox-stage svg {
+  .lightbox-stage:focus-visible {
+    outline: 2px solid var(--accent-nav);
+    outline-offset: -4px;
+  }
+
+  /* 가운데 정렬은 margin: auto — 확대해서 무대보다 커지면 여백이 0이 되어 왼쪽·위가 잘리지 않음 */
+  .lightbox-stage > img,
+  .lightbox-stage > svg {
+    flex: none;
+    margin: auto;
     max-inline-size: 100%;
     max-block-size: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
+    inline-size: auto;
+    block-size: auto;
     cursor: zoom-in;
   }
 
-  .lightbox-stage.is-zoomed {
-    justify-content: flex-start;
-    align-items: flex-start;
-  }
-
-  .lightbox-stage img.is-zoomed {
+  /* guide.js가 무대 크기로 계산한 크기를 그대로 씀 (작은 이미지는 화면에 맞춰 키움) */
+  .lightbox-stage > img.is-sized {
     max-inline-size: none;
     max-block-size: none;
-    cursor: zoom-out;
+  }
+
+  .lightbox-stage.is-zoomed {
+    user-select: none;
+  }
+
+  .lightbox-stage.is-zoomed > img {
+    cursor: grab;
+  }
+
+  .lightbox-stage.is-panning,
+  .lightbox-stage.is-panning > img {
+    cursor: grabbing;
   }
 
   .section-expand-btn {
@@ -1744,26 +1784,6 @@
       margin: 0;
       padding-inline-start: 24px;
       border-inline-start: 1px solid var(--border-subtle);
-    }
-
-    /* 주 지도·자료(그림 바로 밑 또는 스위처 패널 바로 밑)만 높이 제한 — 아래에 보조 그림 묶음(.diagram-grid)이 있어도 동일.
-       참고 구간(용어·문양표·드랍 표 등)은 한 화면 높이(80dvb), 전투 구간은 핵심 카드와 한 화면에 공존(64dvb). 원본보다 키우지 않음. */
-    .diagram-figure > .zoom-trigger,
-    .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger {
-      inline-size: fit-content;
-      max-inline-size: 100%;
-      margin-inline: auto;
-    }
-
-    .diagram-figure > .zoom-trigger > .zoomable-img,
-    .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger > .zoomable-img {
-      max-block-size: 80dvb;
-      inline-size: auto;
-    }
-
-    .encounter-section .diagram-figure > .zoom-trigger > .zoomable-img,
-    .encounter-section .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger > .zoomable-img {
-      max-block-size: 64dvb;
     }
 
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box),

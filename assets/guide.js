@@ -2,6 +2,7 @@
  * Destiny 2 레이드 공략 가이드 인터랙션 스크립트
  * - 상단 "한눈에 보는 전체 공략" (#sec-overview) 자동 생성
  * - 핵심만 보기 모드 (localStorage: d2_guide_focus_mode)
+ * - 지연 로딩 이미지 자리 미리 잡기 (width·height 속성 → --w·--ar)
  * - YouTube 타임스탬프 영상 퍼사드 (.video-facade[data-yt-id])
  * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any">)
  * - 역할별 탭 전환 (WAI-ARIA 키보드 내비게이션 + hidden="until-found" beforematch 동기화)
@@ -15,6 +16,7 @@
   const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
 
   document.addEventListener("DOMContentLoaded", () => {
+    initImageBoxes();
     initOverview();
     initFocusMode();
     initVideoFacades();
@@ -24,6 +26,24 @@
     initChecklist();
     initNavigation();
   });
+
+  /**
+   * 0. 지연 로딩 이미지 자리 미리 잡기
+   * 주 지도·보조 그림은 높이 제한 때문에 폭을 원본 기준으로 계산하는데, 불러오기 전에는 원본 크기를 몰라
+   * 크기가 0이었다가 뒤늦게 커지며 아래 내용이 밀렸다 (목차·링크로 이동한 위치가 수천 px 어긋남).
+   * width·height 속성(tools/check_pages.py --fix-dims로 채움)으로 원본 폭(--w)·가로세로비(--ar)를 넣어
+   * guide.css가 불러오기 전부터 최종 크기만큼 자리를 잡게 한다.
+   */
+  function initImageBoxes() {
+    document.querySelectorAll(".zoom-trigger > img[width][height]").forEach((img) => {
+      const w = parseInt(img.getAttribute("width"), 10);
+      const h = parseInt(img.getAttribute("height"), 10);
+      if (!(w > 0 && h > 0)) return;
+      const box = img.parentElement;
+      box.style.setProperty("--w", `${w}px`);
+      box.style.setProperty("--ar", (w / h).toFixed(5));
+    });
+  }
 
   /**
    * A. 한눈에 보는 전체 공략 (#sec-overview)
@@ -300,25 +320,167 @@
       if (existing) existing.remove();
     }
 
+    /*
+     * 확대 크기 규칙
+     * - 맞춤: 무대(이미지 영역)에 꼭 맞게. 작은 이미지도 무대에 맞춰 키움(최대 원본의 3배).
+     * - 확대(이미지 클릭): 맞춤의 2배, 원본이 그보다 크면 원본 크기(최대 원본의 4배). 클릭한 지점을 기준으로 확대.
+     * - 확대 중: 마우스로 끌어서 이동, 다시 클릭하면 맞춤으로.
+     */
+    const MAX_FIT_UPSCALE = 3;
+    const MAX_ZOOM_UPSCALE = 4;
+    const HINT_FIT = "클릭: 확대";
+    const HINT_ZOOMED = "클릭: 화면에 맞춤 · 끌어서 이동";
+    let pan = null;
+    let dragMoved = false;
+
+    // 키보드: Tab으로 이미지 영역에 들어와 Enter·Space로 확대/맞춤, 방향키로 이동
+    stage.tabIndex = 0;
+    stage.setAttribute("role", "region");
+    stage.setAttribute("aria-label", "확대 이미지 (Enter: 확대·맞춤 전환, 방향키: 이동)");
+
+    function stageImage() {
+      const img = stage.querySelector(":scope > img");
+      return img && img.naturalWidth ? img : null;
+    }
+
+    function stageInnerSize() {
+      const rect = stage.getBoundingClientRect();
+      const cs = getComputedStyle(stage);
+      return {
+        w: rect.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+        h: rect.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+      };
+    }
+
+    function fitScale(img) {
+      const { w, h } = stageInnerSize();
+      if (w <= 0 || h <= 0) return 0;
+      return Math.min(w / img.naturalWidth, h / img.naturalHeight, MAX_FIT_UPSCALE);
+    }
+
+    function zoomScale(img) {
+      const fit = fitScale(img);
+      return Math.min(Math.max(1, fit * 2), Math.max(MAX_ZOOM_UPSCALE, fit));
+    }
+
+    function applyScale(img, scale) {
+      img.style.inlineSize = `${Math.max(1, Math.floor(img.naturalWidth * scale))}px`;
+      img.style.blockSize = `${Math.max(1, Math.floor(img.naturalHeight * scale))}px`;
+      img.classList.add("is-sized");
+    }
+
+    function fitStageImage() {
+      const img = stageImage();
+      if (!img || stage.classList.contains("is-zoomed")) return;
+      const scale = fitScale(img);
+      if (scale > 0) applyScale(img, scale);
+    }
+
+    function setZoom(zoomed, clientX, clientY) {
+      const img = stageImage();
+      if (!img) return;
+      const before = img.getBoundingClientRect();
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const fx = clientX == null ? 0.5 : clamp01((clientX - before.left) / before.width);
+      const fy = clientY == null ? 0.5 : clamp01((clientY - before.top) / before.height);
+      stage.classList.toggle("is-zoomed", zoomed);
+      img.title = zoomed ? HINT_ZOOMED : HINT_FIT;
+      if (!zoomed) {
+        fitStageImage();
+        return;
+      }
+      applyScale(img, zoomScale(img));
+      // 클릭한 지점이 확대 뒤에도 마우스 아래에 오도록 스크롤
+      const box = stage.getBoundingClientRect();
+      const after = img.getBoundingClientRect();
+      const anchorX = clientX == null ? box.left + box.width / 2 : clientX;
+      const anchorY = clientY == null ? box.top + box.height / 2 : clientY;
+      stage.scrollLeft += after.left + fx * after.width - anchorX;
+      stage.scrollTop += after.top + fy * after.height - anchorY;
+    }
+
+    function onStageScrollbar(event) {
+      return event.target === stage && (event.offsetX >= stage.clientWidth || event.offsetY >= stage.clientHeight);
+    }
+
+    stage.addEventListener("click", (event) => {
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
+      if (onStageScrollbar(event)) return;
+      const img = stageImage();
+      if (!img) return;
+      const zoomed = stage.classList.contains("is-zoomed");
+      if (!zoomed && event.target !== img) return;
+      setZoom(!zoomed, event.clientX, event.clientY);
+    });
+
+    stage.addEventListener("keydown", (event) => {
+      if (event.target !== stage || (event.key !== "Enter" && event.key !== " ")) return;
+      if (!stageImage()) return;
+      event.preventDefault();
+      setZoom(!stage.classList.contains("is-zoomed"));
+    });
+
+    // 확대 중 마우스로 끌어서 이동 (터치는 브라우저 기본 스크롤 사용)
+    stage.addEventListener("pointerdown", (event) => {
+      dragMoved = false;
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (!stage.classList.contains("is-zoomed") || onStageScrollbar(event)) return;
+      pan = { id: event.pointerId, x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+    });
+
+    stage.addEventListener("pointermove", (event) => {
+      if (!pan || event.pointerId !== pan.id) return;
+      const dx = event.clientX - pan.x;
+      const dy = event.clientY - pan.y;
+      if (!dragMoved) {
+        if (Math.abs(dx) + Math.abs(dy) < 5) return;
+        dragMoved = true;
+        stage.classList.add("is-panning");
+        stage.setPointerCapture(pan.id);
+      }
+      stage.scrollLeft = pan.left - dx;
+      stage.scrollTop = pan.top - dy;
+    });
+
+    function endPan() {
+      pan = null;
+      stage.classList.remove("is-panning");
+    }
+
+    stage.addEventListener("pointerup", endPan);
+    stage.addEventListener("pointercancel", endPan);
+    stage.addEventListener("lostpointercapture", endPan);
+
+    // 창 크기·머리말 높이(캡션 길이)가 바뀌면 다시 맞춤
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => fitStageImage()).observe(stage);
+    } else {
+      window.addEventListener("resize", fitStageImage);
+    }
+
     function renderTriggerToStage(trigger) {
       const zoomType = trigger.getAttribute("data-zoom-type");
       const caption = trigger.getAttribute("data-caption") || "확대 보기";
       captionEl.textContent = caption;
       stage.innerHTML = "";
+      stage.classList.remove("is-zoomed", "is-panning");
+      stage.scrollTo(0, 0);
+      pan = null;
 
       if (zoomType === "img") {
         const sourceImg = trigger.querySelector("img");
         if (!sourceImg) return;
         const fullImg = document.createElement("img");
-        fullImg.src = sourceImg.src;
         fullImg.alt = sourceImg.alt || caption;
-        fullImg.title = "클릭: 원본 크기로 확대 / 다시 클릭: 화면에 맞춤";
-        fullImg.addEventListener("click", () => {
-          const zoomed = stage.classList.toggle("is-zoomed");
-          fullImg.classList.toggle("is-zoomed", zoomed);
-        });
-        stage.classList.remove("is-zoomed");
+        fullImg.title = HINT_FIT;
+        fullImg.draggable = false;
+        fullImg.addEventListener("load", fitStageImage);
+        fullImg.src = sourceImg.currentSrc || sourceImg.src;
         stage.appendChild(fullImg);
+        if (fullImg.complete) fitStageImage();
       } else if (zoomType === "svg") {
         const sourceSvg = trigger.querySelector("svg");
         if (!sourceSvg) return;
@@ -416,7 +578,9 @@
 
     dialog.addEventListener("close", () => {
       stage.innerHTML = "";
-      stage.classList.remove("is-zoomed");
+      stage.classList.remove("is-zoomed", "is-panning");
+      pan = null;
+      dragMoved = false;
       clearLightboxSwitcher();
     });
 
@@ -633,10 +797,10 @@
       );
     }
 
-    if (sections.length === 0 || !("IntersectionObserver" in window)) return;
+    if (sections.length === 0) return;
 
     function setActiveLink(sectionId) {
-      const href = `#${sectionId}`;
+      const href = sectionId ? `#${sectionId}` : null;
       navLinks.forEach((link) => {
         const isActive = link.getAttribute("href") === href;
         link.classList.toggle("active", isActive);
@@ -659,48 +823,111 @@
       });
     }
 
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        const href = link.getAttribute("href");
-        if (href && href.startsWith("#")) {
-          setActiveLink(href.slice(1));
-        }
-      });
-    });
-
+    /*
+     * 스크롤 스파이 — 위치로 계산 (IntersectionObserver는 섹션이 기준선을 "지나갈 때"만 알려 줘서,
+     * 링크로 멀리 이동하면 중간에 지나친 섹션이 마지막으로 남아 강조가 한 칸 어긋나곤 했다)
+     * - 상단 바 아래 기준선(바 높이 + 화면 20%)을 넘어선 마지막 섹션을 강조
+     * - 페이지 맨 아래면 상단 바 마지막 항목
+     * - 목차·본문 링크로 이동했으면, 사용자가 직접 스크롤하기 전까지 그 섹션을 유지
+     *   (맨 아래 근처 섹션처럼 기준선까지 못 올라오는 경우에도 누른 항목이 강조됨)
+     */
+    const root = document.documentElement;
     const lastTabHref = topbarTabs
       ? Array.from(topbarTabs.querySelectorAll("a[href^='#']")).pop()?.getAttribute("href")
       : null;
+    let activeId;
+    let clickedId = null;
+    let clickY = null;
+    let settleTimer = 0;
+    let ticking = false;
+
+    function computeActiveId() {
+      if (clickedId) return clickedId;
+      if (lastTabHref && window.innerHeight + window.scrollY >= root.scrollHeight - 24) {
+        return lastTabHref.slice(1);
+      }
+      const line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + window.innerHeight * 0.2;
+      let current = null;
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.height === 0) continue;
+        if (rect.top > line) break;
+        current = sec.id;
+      }
+      return current;
+    }
+
+    function refresh() {
+      ticking = false;
+      const id = computeActiveId();
+      if (id !== activeId) {
+        activeId = id;
+        setActiveLink(id);
+      }
+    }
+
+    function requestRefresh() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(refresh);
+    }
+
+    // 링크 이동이 끝난 위치를 기록 — 그 뒤로 위치가 바뀌면(직접 스크롤·찾기 등) 위치 기준으로 돌아감.
+    // scrollend를 지원하면 그걸로(부드러운 스크롤 도중 잠깐 멈칫해도 끝으로 오인하지 않음), 아니면 160ms 정지로 판단
+    const hasScrollEnd = "onscrollend" in window;
+    function markSettled() {
+      if (clickedId) clickY = window.scrollY;
+    }
+    function armSettle() {
+      if (hasScrollEnd) return;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(markSettled, 160);
+    }
+    if (hasScrollEnd) window.addEventListener("scrollend", markSettled);
+
+    function releaseClick(event) {
+      if (event && event.target instanceof Element && event.target.closest(".topbar-nav, .mobile-nav")) return;
+      if (!clickedId) return;
+      clickedId = null;
+      clickY = null;
+      requestRefresh();
+    }
+
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      if (!link || event.defaultPrevented) return;
+      let id = link.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch (_err) {
+        // 잘못된 인코딩은 그대로 비교
+      }
+      clickedId = sections.some((sec) => sec.id === id) ? id : null;
+      clickY = null;
+      armSettle();
+      requestRefresh();
+    });
 
     window.addEventListener(
       "scroll",
       () => {
-        if (
-          lastTabHref &&
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
-        ) {
-          setActiveLink(lastTabHref.slice(1));
+        if (clickedId && clickY !== null && Math.abs(window.scrollY - clickY) > 4) {
+          clickedId = null;
+          clickY = null;
         }
+        armSettle();
+        requestRefresh();
       },
       { passive: true }
     );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveLink(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-14% 0px -68% 0px",
-        threshold: [0.05, 0.25, 0.5],
-      }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
+    window.addEventListener("wheel", releaseClick, { passive: true });
+    window.addEventListener("touchstart", releaseClick, { passive: true });
+    window.addEventListener("keydown", releaseClick);
+    window.addEventListener("resize", requestRefresh);
+    // 핵심만 보기·펼치기처럼 스크롤 없이 본문 높이만 바뀌어도 다시 계산
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(requestRefresh).observe(document.querySelector("main") || document.body);
+    }
+    requestRefresh();
   }
 })();

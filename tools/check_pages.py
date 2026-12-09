@@ -5,7 +5,9 @@
   python tools/check_pages.py --fix-dims # <img>에 width/height 속성을 실제 크기로 채움 (Pillow 필요)
 
 검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드 섹션의 .key-card /
-.key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일.
+.key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일,
+<img> width/height 속성 누락·실제 크기와 불일치 (guide.js가 이 속성으로 지연 로딩 이미지의 자리를 미리 잡으므로
+틀리면 그림이 엉뚱한 크기로 보임 — 이미지를 바꿨으면 --fix-dims).
 """
 import os
 import re
@@ -24,6 +26,7 @@ class Audit(HTMLParser):
         self.errors = []
         self.ids = {}
         self.imgs = []
+        self.img_dims = []  # (src, width, height)
         self.svg = 0
         self.checks = 0
         self.sections = []  # [id, has_key_card, wipe_count, has_summary]
@@ -38,6 +41,7 @@ class Audit(HTMLParser):
             self.ids[a["id"]] = self.ids.get(a["id"], 0) + 1
         if tag == "img" and a.get("src"):
             self.imgs.append(a["src"])
+            self.img_dims.append((a["src"], a.get("width"), a.get("height")))
         if tag == "svg":
             self.svg += 1
         if tag == "input" and "data-check-id" in a:
@@ -103,6 +107,11 @@ def fix_dims(path, folder):
 def main():
     do_fix = "--fix-dims" in sys.argv
     failed = False
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+        print("(Pillow가 없어 width/height 실제 크기 대조는 건너뜀 — pip install pillow)")
     for slug in sorted(os.listdir(ROOT)):
         folder = os.path.join(ROOT, slug)
         page = os.path.join(folder, "index.html")
@@ -149,6 +158,21 @@ def main():
         if totals != {str(audit.checks)}:
             problems.append(f"체크리스트 표기 {sorted(totals)} != 실제 {audit.checks}개")
         no_dims = len(re.findall(r"<img\b(?![^>]*\bwidth=)[^>]*>", text))
+        if no_dims:
+            problems.append(f"width/height 속성 없는 img {no_dims}개 → python tools/check_pages.py --fix-dims")
+        if Image is not None:
+            mismatched = []
+            for src, width, height in audit.img_dims:
+                if not src.startswith("./images/") or not (width and height):
+                    continue
+                file_path = os.path.join(folder, "images", src[len("./images/"):])
+                if not os.path.exists(file_path):
+                    continue
+                with Image.open(file_path) as im:
+                    if im.size != (int(width), int(height)):
+                        mismatched.append(f"{src[len('./images/'):]} (속성 {width}x{height}, 실제 {im.size[0]}x{im.size[1]})")
+            if mismatched:
+                problems.append(f"width/height 속성이 실제 크기와 다름 {len(mismatched)}개 → --fix-dims: {mismatched[:5]}")
 
         status = "OK" if not problems else "문제"
         print(

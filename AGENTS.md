@@ -11,7 +11,7 @@
 - **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
 - **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
   - `assets/guide.css`: 오비탈 클린 시트 다크 테마 (`#0A0C10` 카본 블랙 배경, `#12161E` 서피스, `#6ED3C0` 민트 틸, `#F0A854` 시그널 앰버, `#F25C66` 전멸 레드, `Pretendard Variable` + `Barlow Condensed` + `IBM Plex Mono`), **FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한(모바일 대응 제외)**, 전 해상도 상단 1줄 고정 내비게이션 바(`.topbar-nav`)
-  - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 `.topbar-tabs` 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드 감지
+  - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 `.topbar-tabs` 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백 · 작은 이미지도 무대에 맞춰 최대 원본 3배까지 키움 · 이미지 클릭 시 누른 지점 기준 확대(맞춤의 2배, 최대 원본 4배) · 끌어서 이동 · 키보드 Tab→Enter·방향키), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 지연 로딩 이미지 자리 미리 잡기(`width`·`height` 속성 → `--w`·`--ar`), 상단 1줄 바 스크롤 스파이(섹션 위치 기준 · 목차로 이동한 항목은 직접 스크롤하기 전까지 유지) · 가로 휠 스크롤 · 오버플로 페이드 감지
 - **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `garden-of-salvation/`, `last-wish/`) 아래에는 다음 2가지만 둡니다.
   - `index.html`: 전체 공략 본문 (생략·축약 금지, `../assets/guide.css`, `../assets/guide.js` 연결 및 `<body data-storage-key="d2_<raid-slug>_checklist_v1">` 지정)
   - `images/`: 로컬 저장된 모든 공략 맵·스크린샷·드랍 테이블 이미지
@@ -19,7 +19,7 @@
 - **도구 ([tools/](tools/)):**
   - `python tools/build_glossary.py` → 번지 공식 매니페스트(영문·한국어, API 키 불필요)를 받아 `tools/manifest/glossary.json` 생성 (`.gitignore` 대상, 게임 업데이트 후 폴더를 지우고 재실행)
   - `python tools/ko_lookup.py "Queenbreaker"` → 영문↔한국어 정식 명칭 조회 (`-x` 완전 일치, `-d` 설명문 검색, `-n60` 결과 수)
-  - `python tools/check_pages.py` → 전 페이지 무결성 검사, `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가했으면 반드시 실행)
+  - `python tools/check_pages.py` → 전 페이지 무결성 검사(`<img>` `width`/`height` 누락·실제 크기 불일치 포함), `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가하거나 바꿨으면 반드시 실행 — `guide.js`가 이 속성으로 불러오기 전 자리를 잡으므로 틀리면 그림 크기가 어긋남)
 
 ### 1-1. 핵심 기믹 카드 (`.key-card`) — 네임드 섹션 필수
 
@@ -88,7 +88,7 @@
 
 - **히어로 통계**: 심안 칸 라벨은 `확정 심안 (빨간 테두리)`.
 - **간격**: 섹션 바로 밑 블록 사이 여백은 `guide.css`의 `.section-block > …` 규칙이 맞춥니다. 새 `style="margin…"`을 넣지 않습니다.
-- **주 지도 높이**: 1440px 이상에서 그림 바로 밑(또는 스위처 패널 바로 밑) 이미지는 전투 구간 `64dvb`, 참고 구간 `80dvb`까지로 제한되고 원본보다 커지지 않습니다. 작은 보조 그림은 `.diagram-grid > .diagram-sub-item`에 넣습니다.
+- **주 지도 높이**: 모든 해상도에서 그림 바로 밑(또는 스위처 패널 바로 밑) 이미지는 전투 구간 `64dvb`, 참고 구간 `80dvb`까지로 제한되고 원본보다 커지지 않습니다. 작은 보조 그림은 `.diagram-grid > .diagram-sub-item`(높이 520px까지)에 넣습니다. 두 경우 모두 불러오기 전부터 최종 크기만큼 자리를 잡으므로, 새 이미지 규칙을 만들 때도 `inline-size: auto`만 두지 말고 `var(--w, auto)`·`--ar` 방식을 따릅니다 (안 그러면 지연 로딩 이미지가 뒤늦게 커지며 목차·링크 이동 위치가 밀림).
 
 ---
 
@@ -141,7 +141,7 @@
 - [ ] **숨겨진 상자 & 촉매제:** D1과 D2 차이를 혼동하지 않았으며, 상자 개수·위치·퍼즐 조건이 최신 D2 기준과 일치하는가?
 - [ ] **드랍 테이블 & 심안(빨간 테두리):** 본문 표의 네임드별 무기/방어구 드랍과 첨부한 인포그래픽이 100% 일치하는가? 호손 주간 퀘스트명·확정 빨간 테두리 규칙이 최신 기준인가?
 - [ ] **경이 무기 & 촉매제:** 레이드 경이의 획득처·촉매제 유무·획득처·효과가 최신 기준인가?
-- [ ] **파일 & 링크 검증:** `python tools/check_pages.py`가 문제 없이 통과하는가? (참조된 모든 `./images/...` 파일 존재·5KB 초과, 중복 id 없음, 체크리스트 개수 일치) `#sec-sources`의 모든 URL과 영상 ID가 실제로 유효한가?
+- [ ] **파일 & 링크 검증:** `python tools/check_pages.py`가 문제 없이 통과하는가? (참조된 모든 `./images/...` 파일 존재·5KB 초과, `width`/`height` 속성이 실제 크기와 같음, 중복 id 없음, 체크리스트 개수 일치) `#sec-sources`의 모든 URL과 영상 ID가 실제로 유효한가?
 - [ ] **가이드 간 통일:** 1-3절 공통 구성(섹션 배지·전멸 박스·탭·도전 카드·업적 카드·상자 구간)이 이 가이드에도 같은 모양으로 있는가?
 - [ ] **브라우저 확인:** FHD 가로 1920×1080과 세로 1080×1920에서 실제로 열어 핵심 카드·이미지·영상·탭이 깨지지 않고 가로 스크롤이 생기지 않는지 보았는가?
 
