@@ -542,3 +542,7 @@
   - 고아/불균형 그리드 정비: `.key-facts` 1줄 세로 스택, `.challenge-grid`/`.chest-grid` 2열(5종 도전은 3+2 벤토), `.diagram-grid` 항목 수별 균형 배치(1·2·3·4·5·7·8), `.video-grid` 1개 중앙·3개 3열 배치, `.red-border-panel`/`.catalyst-panel` 수직 중앙 정렬, `<details>` 스타일 정리.
   - 본문 다듬기: 공략 `<h1>` "듀얼 모니터 실시간 공략" → "실시간 공략", 허브 `.tips` 간결화, `guide.js` 펼치기 버튼 문구 단축, 악몽의 뿌리 1넴 러너조 5번째 불릿 강조 라벨 보충.
   - **커밋·푸시 원칙 변경**: 별도 지시가 없어도 작업 완료 + 자체 검증 통과 후 바로 커밋·푸시.
+- **라이트박스 버튼 위치 고정 · Pretendard Variable 폰트 교체 · 글자 2차 확대 (2026-12-09 사용자 3차 피드백)**:
+  - **폰트 교체 및 굴림체 폴백 제거**: 한국어 가독성이 부족하고 `IBM Plex Mono` / `Barlow Condensed` 한국어 미지원으로 Windows `굴림체` 폴백이 나던 문제를 해결하기 위해 `Pretendard Variable`로 교체. `--font-mono`는 `"IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, monospace` 순으로 지정해 `<code>` 안 한글(`4 → 5 → 6 → 7개`)도 `Pretendard Variable`로 렌더되고, `.key-card-tag` · `.key-fact dt` · `.section-num` · `.overview-num` · `.mini-progress-pill` · 허브 `.tag` 등 한글이 들어가는 라벨은 `var(--font-ui)`를 사용.
+  - **글자 2차 확대**: 기본 본문 `18.5px`, 목록·탭·전멸 박스 `18px`, `.overview-goal` `19.5px`, `.key-goal` `clamp(24px, 2.1vw, 28px)`, `.key-step-title` `20px`, `.key-card-tag` `15px`, `.key-fact dt` `15.5px`, 최소 보조 라벨 하한 `14.5~15px` (12~13.5px 극소 라벨 제거).
+  - **라이트박스 클릭 위치 고정**: `dialog#lightbox` 높이를 `90dvb`로 고정(`inline-size: min(94vw, 1380px)`)하고, `.lightbox-header`를 2행 Grid(1행: 좌측 스위처 탭 + 우측 닫기 버튼 고정, 2행: 캡션 전체 폭)로 분리해 가로/세로 이미지나 긴/짧은 캡션 전환 시에도 버튼 `(x, y)` 좌표가 1px도 움직이지 않음. `guide.js`에서 마우스 클릭 시 불필요한 `scrollIntoView` 호출도 제거(키보드 방향키 이동 시에만 실행).

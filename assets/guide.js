@@ -245,8 +245,8 @@
         switcher.dataset.activeIndex = String(targetIndex);
         if (moveFocus) {
           tabs[targetIndex].focus();
+          tabs[targetIndex].scrollIntoView({ block: "nearest", inline: "nearest" });
         }
-        tabs[targetIndex].scrollIntoView({ block: "nearest", inline: "nearest" });
       }
 
       const initialIndex = Math.max(
@@ -467,8 +467,8 @@
 
         if (moveFocus) {
           targetTab.focus();
+          targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
         }
-        targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
 
       tabs.forEach((tab, index) => {

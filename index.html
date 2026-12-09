@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <style>
     @layer reset, tokens, layout, components, modes, utilities;
@@ -46,9 +46,9 @@
         --accent-goal-soft: rgba(240, 168, 84, 0.14);
         --radius: 8px;
         --radius-sm: 6px;
-        --font-ui: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --font-condensed: "Barlow Condensed", "Wanted Sans Variable", sans-serif;
-        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+        --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+        --font-condensed: "Barlow Condensed", "Pretendard Variable", Pretendard, sans-serif;
+        --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, monospace;
       }
 
       body {
@@ -56,8 +56,8 @@
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         font-family: var(--font-ui);
-        font-size: 17.5px;
-        line-height: 1.64;
+        font-size: 18.5px;
+        line-height: 1.68;
         -webkit-font-smoothing: antialiased;
         padding: 28px clamp(24px, 3vw, 44px) 76px;
         word-break: keep-all;
@@ -67,7 +67,7 @@
 
     @layer layout {
       .container {
-        max-inline-size: 1600px;
+        max-inline-size: 1640px;
         margin-inline: auto;
         display: flex;
         flex-direction: column;
@@ -88,25 +88,25 @@
 
       .tag {
         display: inline-block;
-        font-family: var(--font-mono);
-        font-size: 13px;
-        font-weight: 600;
+        font-family: var(--font-ui);
+        font-size: 15px;
+        font-weight: 700;
         color: var(--accent-nav);
         background: var(--accent-nav-soft);
-        padding: 3px 10px;
+        padding: 4px 11px;
         border-radius: var(--radius-sm);
       }
 
       h1 {
         margin: 8px 0 6px;
-        font-size: clamp(28px, 2.4vw, 34px);
+        font-size: clamp(30px, 2.5vw, 36px);
         font-weight: 800;
         letter-spacing: -0.02em;
       }
 
       .lead {
         color: var(--ink-secondary);
-        font-size: 17px;
+        font-size: 18.5px;
       }
 
       .tips {
@@ -120,16 +120,16 @@
         background: var(--bg-canvas);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-sm);
-        padding: 12px 14px;
-        font-size: 14.8px;
+        padding: 13px 15px;
+        font-size: 16px;
         color: var(--ink-muted);
       }
 
       .tips strong {
         display: block;
         color: var(--accent-nav);
-        font-size: 15.5px;
-        margin-block-end: 3px;
+        font-size: 17px;
+        margin-block-end: 4px;
       }
 
       .section-head {
@@ -141,7 +141,7 @@
       }
 
       .section-title {
-        font-size: 17px;
+        font-size: 18.5px;
         font-weight: 700;
         color: var(--ink-muted);
       }
@@ -154,7 +154,7 @@
 
       .raid-card {
         display: grid;
-        grid-template-columns: 40% minmax(0, 1fr);
+        grid-template-columns: 38% minmax(0, 1fr);
         background: var(--bg-surface);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius);
@@ -196,16 +196,16 @@
       }
 
       .raid-body h2 {
-        font-size: 21px;
+        font-size: 22.5px;
         font-weight: 800;
         color: var(--ink-primary);
         line-height: 1.3;
       }
 
       .raid-body p {
-        font-size: 15.8px;
+        font-size: 17px;
         color: var(--ink-secondary);
-        line-height: 1.54;
+        line-height: 1.56;
         flex: 1 1 auto;
       }
 
@@ -217,12 +217,12 @@
       }
 
       .chip-row li {
-        font-size: 13.5px;
+        font-size: 15px;
         font-weight: 600;
         color: var(--ink-secondary);
         background: var(--bg-canvas);
         border-radius: 4px;
-        padding: 3px 9px;
+        padding: 4px 10px;
       }
 
       .chip-row li.exotic {
@@ -231,7 +231,7 @@
       }
 
       .cta {
-        font-size: 15px;
+        font-size: 16.5px;
         font-weight: 700;
         color: var(--accent-nav);
       }
@@ -293,7 +293,7 @@
 
       .diff-num {
         font-family: var(--font-condensed);
-        font-size: 16.5px;
+        font-size: 17.5px;
         font-weight: 700;
         color: var(--c);
         font-variant-numeric: tabular-nums;
@@ -301,14 +301,14 @@
 
       .diff-num small {
         margin-inline-start: 1px;
-        font-size: 12px;
+        font-size: 13px;
         color: var(--ink-muted);
       }
 
       .diff-word {
         padding-inline-start: 7px;
         border-inline-start: 1px solid var(--border-subtle);
-        font-size: 12.5px;
+        font-size: 14px;
         font-weight: 700;
         color: var(--ink-primary);
       }
@@ -318,7 +318,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 8px;
-        font-size: 14px;
+        font-size: 15.5px;
         color: var(--ink-muted);
       }
 
@@ -337,7 +337,7 @@
 
       footer {
         text-align: center;
-        font-size: 14.5px;
+        font-size: 15.5px;
         color: var(--ink-muted);
         padding-block-start: 8px;
       }
