@@ -4,7 +4,7 @@
  * - 핵심만 보기 모드 (localStorage: d2_guide_focus_mode)
  * - 지연 로딩 이미지 자리 미리 잡기 (width·height 속성 → --w·--ar)
  * - YouTube 타임스탬프 영상 퍼사드 (.video-facade[data-yt-id])
- * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any">)
+ * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any"> · 창이 그림을 감싸는 크기 · 누른 지점 확대 · 끌어서 이동)
  * - 역할별 탭 전환 (WAI-ARIA 키보드 내비게이션 + hidden="until-found" beforematch 동기화)
  * - 진행도 체크리스트 (body[data-storage-key] 기반 localStorage 연동)
  * - 상단 1줄 내비게이션 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드 감지
@@ -347,8 +347,12 @@
       const rect = stage.getBoundingClientRect();
       const cs = getComputedStyle(stage);
       return {
-        w: rect.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
-        h: rect.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+        w:
+          rect.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) -
+          parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth),
+        h:
+          rect.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) -
+          parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth),
       };
     }
 
@@ -454,21 +458,162 @@
     stage.addEventListener("pointercancel", endPan);
     stage.addEventListener("lostpointercapture", endPan);
 
-    // 창 크기·머리말 높이(캡션 길이)가 바뀌면 다시 맞춤
+    // 이미지 영역 크기가 바뀌면 다시 맞춤
     if ("ResizeObserver" in window) {
       new ResizeObserver(() => fitStageImage()).observe(stage);
-    } else {
-      window.addEventListener("resize", fitStageImage);
     }
+
+    /*
+     * 창 구성 — 머리말 카드(버전 탭·캡션·닫기) 위, 그림 카드 아래. 둘 다 그림 크기에 맞춰 줄여 빈 여백이 생기지 않게 함.
+     * - 최대 크기는 예전과 같음: 폭 min(94vw, 1380px), 높이 90dvb (guide.css dialog#lightbox의 max-*와 같은 값)
+     * - 머리말 카드: 열 때 모든 버전을 담는 폭·위치로 한 번 정하고, 캡션 줄도 가장 긴 캡션만큼 잡아 둔다.
+     *   그래서 창 안에서 버전을 바꿔도 탭·닫기 버튼이 1px도 움직이지 않는다 (AGENT_NOTES 10절 피드백).
+     * - 그림 카드: 지금 보이는 버전에 꼭 맞게. 모양이 다른 버전(세로로 긴 한국어 지도 ↔ 가로로 긴 영문 지도)으로
+     *   바꿔도 큰 빈 틀이 남지 않는다. 그림 카드 옆·아래 빈 곳은 투명해서 배경이 보이고, 누르면 닫힌다.
+     * - 크기를 모르는 그림이면 예전처럼 최대 크기로 연다.
+     */
+    const LB_MAX_W = 1380;
+    const LB_MAX_W_RATIO = 0.94;
+    const LB_MAX_H_RATIO = 0.9;
+    const LB_MIN_W = 560;
+    let versions = [];
+    let shownTrigger = null;
+    let lbLayout = null;
+
+    function versionOf(trigger) {
+      const img = trigger.querySelector("img");
+      const w = img ? img.naturalWidth || parseInt(img.getAttribute("width"), 10) : 0;
+      const h = img ? img.naturalHeight || parseInt(img.getAttribute("height"), 10) : 0;
+      return {
+        trigger,
+        w: w > 0 ? w : 0,
+        h: h > 0 ? h : 0,
+        fitW: 0,
+        fitH: 0,
+        caption: trigger.getAttribute("data-caption") || "확대 보기",
+      };
+    }
+
+    function collectVersions(trigger, switcher) {
+      const list = [];
+      if (switcher && header && header.querySelector(".lightbox-switcher")) {
+        switcher.querySelectorAll(':scope > [role="tabpanel"]').forEach((panel) => {
+          const panelTrigger = panel.querySelector(".zoom-trigger");
+          if (panelTrigger) list.push(panelTrigger);
+        });
+      }
+      if (!list.includes(trigger)) list.push(trigger);
+      return list.map(versionOf);
+    }
+
+    // 캡션 줄 높이를 버전들 중 가장 긴 캡션에 맞춰 잡아 두고, 그때의 머리말 높이를 돌려줌
+    // (버전을 바꿔도 그림 카드의 위쪽 끝이 그대로라 두 지도를 번갈아 비교하기 쉬움)
+    function reserveCaption() {
+      captionEl.style.minBlockSize = "";
+      if (versions.length > 1) {
+        const shown = captionEl.textContent;
+        let tallest = 0;
+        new Set(versions.map((v) => v.caption)).forEach((text) => {
+          captionEl.textContent = text;
+          tallest = Math.max(tallest, captionEl.getBoundingClientRect().height);
+        });
+        captionEl.textContent = shown;
+        captionEl.style.minBlockSize = `${Math.ceil(tallest)}px`;
+      }
+      return header.getBoundingClientRect().height;
+    }
+
+    // 머리말 1행(버전 탭 + 닫기 버튼)이 한 줄에 들어가는 최소 폭
+    function headerMinWidth() {
+      const cs = getComputedStyle(header);
+      const tabs = header.querySelector(".lightbox-switcher");
+      const closeW = closeBtn ? closeBtn.getBoundingClientRect().width : 0;
+      const tabsW = tabs ? tabs.scrollWidth + (parseFloat(cs.columnGap) || 0) : 0;
+      return (
+        parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+        parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) + tabsW + closeW
+      );
+    }
+
+    function layoutLightbox() {
+      if (!dialog.open || !header || versions.length === 0) return;
+      const scs = getComputedStyle(stage);
+      const chromeX = Math.ceil(
+        parseFloat(scs.borderLeftWidth) + parseFloat(scs.borderRightWidth) +
+          parseFloat(scs.paddingLeft) + parseFloat(scs.paddingRight)
+      );
+      const chromeY = Math.ceil(
+        parseFloat(scs.borderTopWidth) + parseFloat(scs.borderBottomWidth) +
+          parseFloat(scs.paddingTop) + parseFloat(scs.paddingBottom)
+      );
+      const gap = parseFloat(scs.marginTop) || 0;
+      const maxW = Math.floor(Math.min(window.innerWidth * LB_MAX_W_RATIO, LB_MAX_W));
+      const maxH = Math.floor(window.innerHeight * LB_MAX_H_RATIO);
+      const known = versions.every((v) => v.w > 0 && v.h > 0);
+      const cardMinW = Math.min(maxW, LB_MIN_W);
+      let width = maxW;
+      let headH = 0;
+
+      // 폭이 줄면 캡션이 더 줄바꿈될 수 있어, 폭이 더 줄지 않을 때까지 몇 번 다시 잼
+      for (let pass = 0; pass < 4; pass += 1) {
+        dialog.style.setProperty("--lb-w", `${width}px`);
+        headH = reserveCaption();
+        if (!known) break;
+        const availW = maxW - chromeX;
+        const availH = Math.floor(maxH - headH - gap - chromeY);
+        let unionW = 0;
+        // 올림으로 잡아야 맞춤 계산(fitStageImage)이 같은 배율을 다시 얻음 — 내림이면 아주 넓은 그림 좌우에 3~4px 틈이 생김
+        versions.forEach((v) => {
+          const s = Math.max(0, Math.min(availW / v.w, availH / v.h, MAX_FIT_UPSCALE));
+          v.fitW = Math.ceil(v.w * s - 1e-6);
+          v.fitH = Math.ceil(v.h * s - 1e-6);
+          unionW = Math.max(unionW, v.fitW);
+        });
+        const headMinW = Math.min(maxW, Math.max(cardMinW, Math.ceil(headerMinWidth())));
+        const nextW = Math.min(maxW, Math.max(headMinW, unionW + chromeX));
+        if (nextW === width) break;
+        width = nextW;
+      }
+
+      // 가장 큰 버전 기준으로 가운데에 놓고 위쪽 끝을 고정 → 버전을 바꾸면 그림 카드 아래쪽만 늘거나 줄어듦
+      const fallbackH = Math.max(0, Math.floor(maxH - headH - gap));
+      const tallest = known ? Math.max(...versions.map((v) => v.fitH + chromeY)) : fallbackH;
+      const top = Math.max(0, Math.floor((window.innerHeight - (headH + gap + tallest)) / 2));
+      dialog.style.setProperty("--lb-w", `${width}px`);
+      dialog.style.setProperty("--lb-top", `${top}px`);
+      lbLayout = { width, cardMinW, chromeX, chromeY, known, fallbackH };
+      sizeStage();
+    }
+
+    // 그림 카드를 지금 보이는 버전 크기로
+    function sizeStage() {
+      if (!lbLayout) return;
+      const { width, cardMinW, chromeX, chromeY, known, fallbackH } = lbLayout;
+      const version = versions.find((v) => v.trigger === shownTrigger);
+      if (known && version) {
+        stage.style.setProperty("--lb-stage-w", `${Math.min(width, Math.max(cardMinW, version.fitW + chromeX))}px`);
+        stage.style.setProperty("--lb-stage-h", `${version.fitH + chromeY}px`);
+      } else {
+        stage.style.setProperty("--lb-stage-w", `${width}px`);
+        stage.style.setProperty("--lb-stage-h", `${fallbackH}px`);
+      }
+      fitStageImage();
+    }
+
+    window.addEventListener("resize", () => {
+      if (dialog.open) layoutLightbox();
+    });
 
     function renderTriggerToStage(trigger) {
       const zoomType = trigger.getAttribute("data-zoom-type");
       const caption = trigger.getAttribute("data-caption") || "확대 보기";
       captionEl.textContent = caption;
+      shownTrigger = trigger;
       stage.innerHTML = "";
       stage.classList.remove("is-zoomed", "is-panning");
       stage.scrollTo(0, 0);
       pan = null;
+      sizeStage();
 
       if (zoomType === "img") {
         const sourceImg = trigger.querySelector("img");
@@ -477,7 +622,17 @@
         fullImg.alt = sourceImg.alt || caption;
         fullImg.title = HINT_FIT;
         fullImg.draggable = false;
-        fullImg.addEventListener("load", fitStageImage);
+        fullImg.addEventListener("load", () => {
+          // width·height 속성이 실제 크기와 다르면(check_pages.py가 잡지만 혹시 몰라) 실제 크기로 창을 다시 맞춤
+          const version = versions.find((v) => v.trigger === trigger);
+          if (version && (version.w !== fullImg.naturalWidth || version.h !== fullImg.naturalHeight)) {
+            version.w = fullImg.naturalWidth;
+            version.h = fullImg.naturalHeight;
+            layoutLightbox();
+          } else {
+            fitStageImage();
+          }
+        });
         fullImg.src = sourceImg.currentSrc || sourceImg.src;
         stage.appendChild(fullImg);
         if (fullImg.complete) fitStageImage();
@@ -564,9 +719,13 @@
 
     document.querySelectorAll(".zoom-trigger").forEach((trigger) => {
       trigger.addEventListener("click", () => {
+        const switcher = trigger.closest("[data-img-switcher]");
         renderTriggerToStage(trigger);
-        mountLightboxSwitcher(trigger.closest("[data-img-switcher]"));
+        mountLightboxSwitcher(switcher);
+        versions = collectVersions(trigger, switcher);
         dialog.showModal();
+        // 화면에 그리기 전에 같은 작업 안에서 크기를 정하므로 큰 창이 잠깐 보였다 줄어드는 일은 없음
+        layoutLightbox();
       });
     });
 
@@ -577,28 +736,35 @@
     }
 
     dialog.addEventListener("close", () => {
+      // close 이벤트는 다음 작업에서 오므로, 그 사이 다시 열렸으면 새 그림을 지우지 않음
+      if (dialog.open) return;
       stage.innerHTML = "";
       stage.classList.remove("is-zoomed", "is-panning");
       pan = null;
       dragMoved = false;
+      versions = [];
+      shownTrigger = null;
+      lbLayout = null;
+      dialog.style.removeProperty("--lb-w");
+      dialog.style.removeProperty("--lb-top");
+      stage.style.removeProperty("--lb-stage-w");
+      stage.style.removeProperty("--lb-stage-h");
+      captionEl.style.minBlockSize = "";
       clearLightboxSwitcher();
     });
 
-    // closedby="any" 미지원 브라우저(예: Safari)용 백드롭 클릭 폴백
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      dialog.addEventListener("click", (event) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        const isDialogContent =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-
-        if (isDialogContent) return;
-        dialog.close();
-      });
-    }
+    // 머리말·그림 카드 바깥(투명한 빈 곳·배경)을 누르면 닫음.
+    // closedby="any" 미지원 브라우저(예: Safari)의 배경 클릭 폴백도 겸함. 두 카드 사이 좁은 틈은 잘못 누르기 쉬워 제외.
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog || !header) return;
+      const h = header.getBoundingClientRect();
+      const s = stage.getBoundingClientRect();
+      const inGap =
+        event.clientY >= h.bottom && event.clientY <= s.top &&
+        event.clientX >= Math.min(h.left, s.left) && event.clientX <= Math.max(h.right, s.right);
+      if (inGap) return;
+      dialog.close();
+    });
   }
 
   /**

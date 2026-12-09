@@ -1604,17 +1604,21 @@
   /* ========================================================================
      라이트박스 모달 (<dialog id="lightbox" closedby="any">)
      ======================================================================== */
+  /* 창 = 투명한 틀 안에 머리말 카드(위) + 그림 카드(아래). 크기·위치는 guide.js가 그림에 맞춰 정함.
+     --lb-w: 머리말 카드 폭(모든 버전을 담는 폭) · --lb-top: 위쪽 끝(가장 큰 버전 기준 가운데) — 열 때 한 번 정하므로
+     창 안에서 버전을 바꿔도 탭·닫기 버튼이 움직이지 않음. 그림 카드(.lightbox-stage)는 지금 보이는 버전에 꼭 맞춤.
+     최대 크기(폭 min(94vw, 1380px) · 높이 90dvb)는 guide.js의 LB_MAX_*와 같은 값으로 맞춰 둠. */
   dialog#lightbox {
-    inline-size: min(94vw, 1380px);
-    block-size: 90dvb;
+    inline-size: var(--lb-w, min(94vw, 1380px));
+    max-inline-size: min(94vw, 1380px);
+    block-size: fit-content;
     max-block-size: 90dvb;
+    margin-block-start: var(--lb-top, auto);
     padding: 0;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--bg-rail);
+    border: 0;
+    background: transparent;
     color: var(--ink-primary);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    overflow: clip;
+    overflow: visible;
   }
 
   dialog#lightbox::backdrop {
@@ -1635,7 +1639,9 @@
     gap: 10px 16px;
     padding: 14px 20px;
     background: var(--bg-surface);
-    border-block-end: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
   }
 
   .lightbox-header:has(.lightbox-switcher) .lightbox-switcher {
@@ -1687,9 +1693,18 @@
   }
 
   .lightbox-stage {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    align-self: center;
+    inline-size: var(--lb-stage-w, 100%);
+    max-inline-size: 100%;
+    block-size: var(--lb-stage-h, auto);
     min-block-size: 0;
+    margin-block-start: 10px;
     padding: 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg-rail);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     overflow: auto;
     overscroll-behavior: contain;
     display: flex;
