@@ -476,6 +476,7 @@
   }
 
   .section-header > div {
+    flex: 1 1 auto;
     min-inline-size: 0;
   }
 
@@ -509,7 +510,6 @@
     font-size: 18px;
     line-height: 1.62;
     color: var(--ink-muted);
-    max-inline-size: 82ch;
   }
 
   .section-lead code,
@@ -647,7 +647,6 @@
     line-height: 1.42;
     letter-spacing: -0.02em;
     color: #fff;
-    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
