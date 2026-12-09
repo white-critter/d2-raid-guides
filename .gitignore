@@ -4,3 +4,6 @@ tools/manifest/
 # 로컬 도구 설정
 .claude/
 __pycache__/
+
+# Playwright MCP 스크린샷·스냅샷 출력 (브라우저 확인용, 커밋하지 않음)
+.playwright-mcp/

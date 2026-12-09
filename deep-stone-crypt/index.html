@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209e" />
-  <script src="../assets/guide.js?v=20261209e" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261209f" />
+  <script src="../assets/guide.js?v=20261209f" defer></script>
 </head>
 <body data-storage-key="d2_deep_stone_crypt_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -42,7 +42,7 @@
  <a href="#sec-3">3넴 강하</a>
  <a href="#sec-4">4넴 타닉스</a>
  <a href="#sec-chests">상자/기록</a>
- <a href="#sec-challenges">도전</a>
+ <a href="#sec-challenges">도전/업적</a>
  <a href="#sec-loot">경이/드랍</a>
  <a href="#sec-checklist">체크리스트</a>
  </nav>
@@ -81,8 +81,8 @@
  <strong>총 2개 (1번 솔로 가능)</strong>
  </div>
  <div class="stat-pill">
- <span class="stat-label">주간 심안 구매</span>
- <strong>막넴 최종 상자 (주 1회 · 정복의 전리품)</strong>
+ <span class="stat-label">확정 심안 (빨간 테두리)</span>
+ <strong>막넴 최종 상자에서 구매 (주 1회 · 정복의 전리품)</strong>
  </div>
  <div class="stat-pill">
  <span class="stat-label">레이드 경이</span>
@@ -301,8 +301,9 @@
  </ul>
 
  <div class="danger-box">
- <h4>주의 사항</h4>
+ <h4>전멸기 및 자주 하는 실수</h4>
  <ul>
+ <li><strong>전멸기 없음 (동상 즉사):</strong> 바깥 눈보라에서 동상이 10중첩되면 그 사람만 즉사합니다. 열기 방울에서 0까지 녹인 뒤 다음 방울로 이동합니다.</li>
  <li><strong>참새 파괴 시:</strong> 길 중간에 몰락자 지뢰와 섕크가 많아 참새가 터지기 쉽습니다. 다음 방울이 멀면 바로 새 참새를 소환해 진입합니다.</li>
  <li><strong>1번 숨겨진 상자 타이머:</strong> 1번 상자는 누군가 열면 일정 시간 뒤 닫히므로, 전원이 마지막 방울에 모인 뒤 함께 올라가 엽니다. (상자 위치 스크린샷은 아래 <a href="#sec-chests">숨겨진 상자 섹션</a> 참고)</li>
  </ul>
@@ -515,13 +516,13 @@
  <figure class="diagram-figure">
  <div class="diagram-grid">
  <figure class="diagram-sub-item">
- <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 1층 지상 지도: 하단 entrance 기준 상단 엘리베이터 포드 4개, Top Left · Bottom Left · Middle · Right 보스 위치 및 AUG 단말기 3곳">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 1층 지상(Downstairs) 지도: 하단 entrance 기준 상단 엘리베이터 포드 4개, Top Left · Bottom Left · Middle · Right 보스 위치 및 AUG 단말기 3곳">
  <img src="./images/map_2nem_downstairs.webp" alt="2넴 아트락스-1 1층 지상 전역 지도" class="zoomable-img" loading="lazy" width="1920" height="1080" />
  </button>
  <figcaption>1층(지상) 지도 · 하단 입구 · 상단 엘리베이터 포드 4개 · Top Left / Bottom Left / Middle / Right + AUG 3곳 (클릭 시 확대)</figcaption>
  </figure>
  <figure class="diagram-sub-item">
- <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 2층 우주 지도: 하단 엘리베이터 포드 4개, 보라색 일반 4체, 초록색 발악 4체, 빨간 에어로크 3곳">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 아트락스-1 2층 우주(Space) 지도: 하단 엘리베이터 포드 4개, 보라색 일반 4체(Front/Left/Back/Right), 초록색 발악 4체(Front Left/Bottom Left/Bottom Right/Front Right), 빨간 에어로크 3곳">
  <img src="./images/map_2nem_space.png" alt="2넴 아트락스-1 2층 우주 전역 지도" class="zoomable-img" loading="lazy" width="1920" height="1080" />
  </button>
  <figcaption>2층(우주) 지도 · 하단 포드 기준 · 일반(보라) · 발악(초록 4체) · 에어로크(빨강) (클릭 시 확대)</figcaption>
@@ -572,7 +573,7 @@
  <li><strong>포지션 배분:</strong> 조작(1명) 포함 4명이 1층에서 초기 엘리베이터 포드 4자리로 먼저 2층에 올라갑니다. (조작 담당이 포드 1개를 1층으로 다시 내려 5번째 인원 호출, 또는 2인+3인/1인+5인 구성)</li>
  <li>지상에는 최소 인원만 남겨 지상 서비터 3기만 컷합니다.</li>
  <li><strong>원턴 폭딜 타이밍:</strong> 2층에서 스캐너를 먹은 뒤 2층 서비터 3기를 모두 잡으면 <em>멸종 프로토콜 활성화</em> 메시지와 함께 전멸기 '복제된 폐허' 시전이 시작됩니다.</li>
- <li>스캐너 담당이 노란 보스 위치를 외치면(예: "뒤쪽" / "우측"), 3-2-1 카운트 후 5명이 동시에 기생충 + 천둥충돌·단발 궁극기를 꽂아 딜창 1번 만에 발악 체력까지 깎습니다.</li>
+ <li>스캐너 담당이 노란 보스 위치를 외치면(예: "뒤쪽(Back)" / "우측(Right)"), 3-2-1 카운트 후 5명이 동시에 기생충 + 천둥충돌·단발 궁극기를 꽂아 딜창 1번 만에 발악 체력까지 깎습니다.</li>
  <li><strong>발악 직행 장점:</strong> 체력을 끝까지 깎으면 중간 2층→1층 교대 순환을 전부 건너뛰고 바로 2층 발악 페이즈로 넘어갑니다.</li>
  <li>에어로크에 복제를 하나도 안 버려도 끝나므로 도전 '복제의 복제'도 함께 달성됩니다.</li>
  </ul>
@@ -722,8 +723,8 @@
  </ol>
  <dl class="key-facts">
  <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>사출된 원자핵을 10초 안에 아무도 줍지 않으면 전멸</dd></div>
- <div class="key-fact"><dt>용사</dt><dd>과부하 대장</dd></div>
  <div class="key-fact"><dt>주의</dt><dd>방사선 10중첩 즉사 · 꺼진 폐기함에 넣으면 운반자 사망</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>과부하 대장</dd></div>
  <div class="key-fact"><dt>콜</dt><dd>"왼1 오2" · "억압 끝, 넣어" · "핵 받아줘"</dd></div>
  </dl>
  </div>
@@ -1080,7 +1081,7 @@
  <div class="section-header">
  <span class="section-num">도전</span>
  <div>
- <h2>도전 (챌린지) 4종 공략</h2>
+ <h2>도전 (챌린지) 4종 &amp; 전투 업적</h2>
  <p class="section-lead">도전을 완료하면 전투 보상에 더해 심안 무기 또는 5단계 방어구가 추가로 나오고(9.7.0 기준 · 추천 레이드가 아닌 주에도 도전 보상은 심안 무기·5단계 방어구), 칭호 '후대' 달성에 필수입니다. 도전 4종과 아래 네임드 업적은 모두 내일의 눈 초기 획득률도 올려 줍니다.</p>
  </div>
  </div>
@@ -1124,11 +1125,23 @@
  </div>
 
  <figure class="diagram-figure">
- <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 도전 '다양한 재주' 6라운드 증강 순환표">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 도전 '다양한 재주' 6라운드 증강 순환표 (JoeGibbons)">
  <img src="./images/kr_3nem_challenge_table.webp" alt="3넴 다양한 재주 도전 6인 증강 교대 순환표" class="zoomable-img" loading="lazy" width="1000" height="562" />
  </button>
  <figcaption>3넴 도전 '다양한 재주' 6인 증강 교대 순환표 · 스캐너 → 조작 → 억압자 순서로 반납·인계 (클릭 시 확대)</figcaption>
  </figure>
+ <div class="sub-card">
+ <h3>전투 업적 5종 &amp; 그 밖의 업적 (매니페스트 공식명)</h3>
+ <ul class="bullet-list">
+ <li><strong>0넴 · 긁힌 상처도 없이:</strong> 첫 번째 열기 방울의 모든 파이크를 마지막 열기 방울까지 가져가기.</li>
+ <li><strong>1넴 · 자원 경합:</strong> 증강 단말기 3대 중 2대만 사용해 무덤 보안 차단.</li>
+ <li><strong>2넴 · 낙원까지 5초 전:</strong> 각각 5초 이내의 간격으로 서비터를 모두 파괴하고 아트락스-1 처치.</li>
+ <li><strong>3넴 · 합선:</strong> 화력팀의 플레이어 한 명만 원자핵을 반납하면서 타닉스와 맞서 싸우기.</li>
+ <li><strong>4넴 · 제자리에, 준비, 출발!:</strong> 5초 이내의 간격으로 도관 노드 한 쌍을 활성화하면서 괴인 타닉스 처치.</li>
+ <li><strong>그 밖의 업적:</strong> 적자생존(화력팀원이 한 명도 죽지 않고 모든 전투 완료) · 무덤 지킴이(숨겨진 상자 열기) · 최저(엑소 스트레인저의 기록 전부 수집) · 클랜의 밤: 딥스톤 무덤(클랜원만으로 완료) · 통제된 그룹(같은 직업만으로 모든 전투).</li>
+ <li><strong>하위직업 통일 업적:</strong> 전기 양(전기) · 붕괴(태양) · 나머지의 결여(공허) · 빙점(시공) · 직조공(초월).</li>
+ </ul>
+ </div>
  </section>
 
  <!-- 11. 내일의 눈 & 드랍 테이블 -->

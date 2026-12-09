@@ -574,6 +574,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
+        const doneCount = checkboxes.filter((cb) => cb.checked).length;
+        if (doneCount && !window.confirm(`체크한 ${doneCount}개 항목을 모두 지울까요? 되돌릴 수 없습니다.`)) return;
         checkboxes.forEach((cb) => {
           cb.checked = false;
         });

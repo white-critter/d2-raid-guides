@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209e" />
-  <script src="../assets/guide.js?v=20261209e" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261209f" />
+  <script src="../assets/guide.js?v=20261209f" defer></script>
 </head>
 <body data-storage-key="d2_vog_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -42,8 +42,8 @@
  <a href="#sec-gorgon">고르곤/점프</a>
  <a href="#sec-4">4넴 문지기</a>
  <a href="#sec-5">5넴 아테온</a>
- <a href="#sec-chests">상자/빨테</a>
- <a href="#sec-challenges">도전</a>
+ <a href="#sec-chests">상자/심안</a>
+ <a href="#sec-challenges">도전/업적</a>
  <a href="#sec-loot">경이/드랍</a>
  <a href="#sec-checklist">체크리스트</a>
  </nav>
@@ -191,13 +191,13 @@
  </tr>
  <tr>
  <th>디버프</th>
- <td data-label="인게임 명칭">부정 대상</td>
+ <td data-label="인게임 명칭">부정 대상 (Marked for Negation)</td>
  <td data-label="국룰 콜아웃"><strong>부정 / 독 / 웅덩이 밟음</strong></td>
- <td data-label="설명">1~3넴에서 광신자가 죽은 자리의 빛나는 웅덩이를 밟거나 오라클 순서를 틀리면 걸립니다. 기사단원의 부정의 의식이 끝날 때까지 남아 있으면 사망합니다. 중앙 정화 우물에서 해제합니다. 우물은 한 번 쓰면 잠시 사라지므로 여럿이 걸렸으면 동시에 밟습니다.</td>
+ <td data-label="설명">1~3넴에서 광신자가 죽은 자리의 빛나는 웅덩이를 밟거나 오라클 순서를 틀리면 걸립니다. 기사단원의 부정의 의식(Ritual of Negation)이 끝날 때까지 남아 있으면 사망합니다. 중앙 정화 우물에서 해제합니다. 우물은 한 번 쓰면 잠시 사라지므로 여럿이 걸렸으면 동시에 밟습니다.</td>
  </tr>
  <tr>
  <th>시공간 디버프</th>
- <td data-label="인게임 명칭">공허의 표식</td>
+ <td data-label="인게임 명칭">공허의 표식 (Marked by the Void)</td>
  <td data-label="국룰 콜아웃"><strong>시야 가림 / 정화 요청</strong></td>
  <td data-label="설명">5넴에서 과거·미래로 전송된 3명과, 딜 페이즈 중 전원에게 걸려 화면이 점점 까매집니다. 방패수의 성물 가드(정화 보호막) 안에 들어가 정화합니다.</td>
  </tr>
@@ -823,7 +823,7 @@
  <!-- 7. 고르곤의 미궁 & 점프맵 -->
  <section id="sec-gorgon" class="card section-block encounter-section">
  <div class="section-header">
- <span class="section-num">구간</span>
+ <span class="section-num">이동</span>
  <div>
  <h2>고르곤의 미궁 &amp; 사라지는 발판 점프맵</h2>
  <p class="section-lead">전투 없이 은신과 점프로 돌파하는 구간입니다. 미궁 안에 숨겨진 상자 1개(3번 · 3큐브 퍼즐)가 있고, 점프맵 끝 절벽에 4번 상자가 있습니다.</p>
@@ -878,7 +878,7 @@
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="고르곤의 미궁 영문 LFG 지도 (u/TheRedDelilah · 보라=출구, 초록=상자, 3개 벡스 큐브)">
  <img src="./images/alt_gorgon_maze.png" alt="고르곤의 미궁 영문 LFG 구조도 (Gorgon's Maze)" class="zoomable-img" loading="lazy" width="1080" height="1920" />
  </button>
- <figcaption>고르곤 영문 LFG 지도 (u/TheRedDelilah) · 보라 / 초록 / 빨강(순찰) (클릭 시 확대)</figcaption>
+ <figcaption>고르곤 영문 LFG 지도 (u/TheRedDelilah) · 보라 = 출구(Exit) / 초록 = 숨겨진 상자(Secret Chest) / 빨강 = 순찰 (클릭 시 확대)</figcaption>
  </div>
  </div>
  </figure>
@@ -962,8 +962,8 @@
  </ol>
  <dl class="key-facts">
  <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>근위병·와이번이 융합체(화성·금성·중앙)에 희생 / 성물 10초 방치</dd></div>
- <div class="key-fact"><dt>용사</dt><dd>과부하 미노타우르 (외부 단상 습격)</dd></div>
  <div class="key-fact"><dt>주의</dt><dd>성물 들고 포털 통과 시 45초간 재통과 불가 — 반드시 넘기기</dd></div>
+ <div class="key-fact"><dt>용사</dt><dd>과부하 미노타우르 (외부 단상 습격)</dd></div>
  <div class="key-fact"><dt>콜</dt><dd>"화성 근위병" · "성물 들고 나감" · "문지기 떴다"</dd></div>
  </dl>
  </div>
@@ -1267,7 +1267,7 @@
  <div class="section-header">
  <span class="section-num">보물</span>
  <div>
- <h2>숨겨진 상자 (4개) &amp; 확정 심안 (공팟 은어: 빨간 테두리)</h2>
+ <h2>숨겨진 상자 (4개) &amp; 확정 심안 (빨간 테두리)</h2>
  <p class="section-lead">숨겨진 상자에서는 정복의 전리품 + 이미 획득해 본 레이드 장비가 나옵니다(캐릭터당 주 1회). 유리 금고가 추천 레이드인 주에는 5단계 방어구가 나옵니다. 4개를 모두 열면 업적 시간의 보관함이 완료됩니다.</p>
  </div>
  </div>
@@ -1283,7 +1283,7 @@
  </div>
  </article>
  <article class="sub-card">
- <h3>2번 상자 · 케이버의 시련 비밀 통로 (1넴 전)</h3>
+ <h3>2번 상자 · 케이버의 시련 (Trial of Kabr) 비밀 통로 (1넴 전)</h3>
  <p>1번 상자 뒤 녹색 동굴이 왼쪽으로 크게 꺾이기 직전, 절벽 아래로 뛰어내려 <strong>180도 뒤쪽 절벽 밑 입구</strong>로 들어갑니다. 통로를 따라 내려가면 나무가 있는 방 맞은편 플랫폼에 상자가 있습니다.</p>
  <div class="chest-card-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 위치: 비밀 통로 끝 나무가 있는 방 맞은편 플랫폼">
@@ -1350,7 +1350,7 @@
  <div class="section-header">
  <span class="section-num">도전</span>
  <div>
- <h2>도전 (챌린지) 5종 공략</h2>
+ <h2>도전 (챌린지) 5종 &amp; 전투 업적</h2>
  <p class="section-lead">도전(전투 도전) 5개는 매주 모두 활성화되어 있습니다(예전의 주 1개 순환은 업데이트 9.7.0 이후 없어짐). 도전을 완료하면 해당 전투 보상을 한 번 더 받고, 마스터 난이도에서는 숙련자 무기인 잃어버린 시간 무기를 얻습니다.</p>
  </div>
  </div>
@@ -1400,6 +1400,20 @@
  <p><strong>조건:</strong> 오라클 라운드마다 전송된 3명이 각자 정확히 1개씩만 오라클을 파괴합니다. (한 사람이 2개 부수면 즉시 실패)</p>
  <p class="challenge-tip"><strong>공략 팁:</strong> 전송 시 미리 1번(방패수), 2번, 3번 역할을 정해 둡니다. 외부가 부른 3개의 오라클 중 1번째는 1번이, 2번째는 2번이, 3번째는 3번이 하나씩만 부숩니다. 방패수도 매 라운드 하나를 직접 부숴야 하므로 방패를 잠깐 내려놓고(10초 이내) 총으로 쏜 뒤 다시 듭니다.</p>
  </article>
+ </div>
+ <div class="sub-card">
+ <h3>전투 업적 7종 &amp; 그 밖의 업적 (매니페스트 공식명)</h3>
+ <ul class="bullet-list">
+ <li><strong>0넴 · 단상 파괴 금지:</strong> 동기화 단상을 벡스에게 하나도 내주지 않고 깨어나는 폐허 전투 완료.</li>
+ <li><strong>1넴 · 용의 굴:</strong> 궁극기 피해로만 와이번을 처치하면서 융합체 전투 완료.</li>
+ <li><strong>2넴 · 숨어:</strong> 오라클 전투에서 홉고블린을 하나도 처치하지 않기.</li>
+ <li><strong>3넴 · 순간이동 억제:</strong> 기사단원의 순간이동을 막지 않고 기사단원 전투 완료.</li>
+ <li><strong>고르곤의 미궁 · 너무 빠른 두 고르곤:</strong> 각각 3초 이내의 간격으로 고르곤을 2마리 이상 제거하고 고르곤의 미궁 완료.</li>
+ <li><strong>4넴 · 광적인 성물:</strong> 성물 궁극기 피해로만 근위병을 처치하면서 문지기 전투 완료.</li>
+ <li><strong>5넴 · 아테온을 주시하며:</strong> 탄원자를 하나도 처치하지 않고 아테온 파괴.</li>
+ <li><strong>그 밖의 업적:</strong> 무결점 유리 금고(죽지 않고 완료) · 시간의 보관함(숨겨진 상자 전부) · 클랜 금고(클랜원만으로 모든 전투) · 직업 금고(같은 직업만으로 모든 전투) · 유리 마스터(마스터 완료) · 유리 거장(마스터에서 모든 전투 도전).</li>
+ <li><strong>하위직업 통일 업적:</strong> 충전된 유리(전기) · 녹은 유리(태양) · 빈 유리잔(공허) · 서리에 뒤덮인 유리(시공) · 유리 섬유(초월).</li>
+ </ul>
  </div>
  </section>
 

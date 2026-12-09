@@ -927,6 +927,15 @@
     grid-column: span 2;
   }
 
+  /* 섹션 바로 밑 블록 사이 간격 — 도전 카드·요약/업적 카드·표·목록 뒤에 다음 블록이 0px로 붙지 않게 (세로 여백은 겹쳐서 계산) */
+  .section-block > :is(.challenge-grid, .sub-card, .table-wrapper, .bullet-list, .step-list):not(:last-child) {
+    margin-block-end: 18px;
+  }
+
+  .section-block > .section-lead:not(:last-child) {
+    margin-block-end: 14px;
+  }
+
   .challenge-grid:has(> :nth-child(5):last-child) > :nth-child(n+4) {
     grid-column: span 3;
   }
@@ -1655,6 +1664,7 @@
     min-block-size: 0;
     padding: 18px;
     overflow: auto;
+    overscroll-behavior: contain;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1736,15 +1746,24 @@
       border-inline-start: 1px solid var(--border-subtle);
     }
 
-    .diagram-figure:not(:has(.diagram-grid)) .zoom-trigger {
+    /* 주 지도·자료(그림 바로 밑 또는 스위처 패널 바로 밑)만 높이 제한 — 아래에 보조 그림 묶음(.diagram-grid)이 있어도 동일.
+       참고 구간(용어·문양표·드랍 표 등)은 한 화면 높이(80dvb), 전투 구간은 핵심 카드와 한 화면에 공존(64dvb). 원본보다 키우지 않음. */
+    .diagram-figure > .zoom-trigger,
+    .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger {
       inline-size: fit-content;
       max-inline-size: 100%;
       margin-inline: auto;
     }
 
-    .diagram-figure:not(:has(.diagram-grid)) .zoomable-img {
-      max-block-size: 64dvb;
+    .diagram-figure > .zoom-trigger > .zoomable-img,
+    .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger > .zoomable-img {
+      max-block-size: 80dvb;
       inline-size: auto;
+    }
+
+    .encounter-section .diagram-figure > .zoom-trigger > .zoomable-img,
+    .encounter-section .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger > .zoomable-img {
+      max-block-size: 64dvb;
     }
 
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box),
