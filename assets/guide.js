@@ -468,14 +468,17 @@
      * - 최대 크기는 예전과 같음: 폭 min(94vw, 1380px), 높이 90dvb (guide.css dialog#lightbox의 max-*와 같은 값)
      * - 머리말 카드: 열 때 모든 버전을 담는 폭·위치로 한 번 정하고, 캡션 줄도 가장 긴 캡션만큼 잡아 둔다.
      *   그래서 창 안에서 버전을 바꿔도 탭·닫기 버튼이 1px도 움직이지 않는다 (AGENT_NOTES 10절 피드백).
-     * - 그림 카드: 지금 보이는 버전에 꼭 맞게. 모양이 다른 버전(세로로 긴 한국어 지도 ↔ 가로로 긴 영문 지도)으로
-     *   바꿔도 큰 빈 틀이 남지 않는다. 그림 카드 옆·아래 빈 곳은 투명해서 배경이 보이고, 누르면 닫힌다.
+     * - 그림 카드: 언제나 지금 보이는 버전에 꼭 맞게(최소 폭 없음). 모양이 다른 버전(세로로 긴 한국어 지도 ↔ 가로로 긴
+     *   영문 지도)으로 바꿔도, 세로로 아주 긴 그림이어도 빈 틀이 남지 않는다. 머리말보다 좁으면 가운데에 놓인다.
+     *   그림 카드 옆·아래 빈 곳은 투명해서 배경이 보이고, 누르면 닫힌다.
+     * - 머리말 카드는 캡션이 너무 잘게 줄바꿈되지 않게 기본 최소 폭(560px)을 두되, 그림이 그보다 좁으면
+     *   캡션 줄 수가 늘지 않는 한 그림 폭까지 좁혀 두 카드의 가장자리를 맞춘다.
      * - 크기를 모르는 그림이면 예전처럼 최대 크기로 연다.
      */
     const LB_MAX_W = 1380;
     const LB_MAX_W_RATIO = 0.94;
     const LB_MAX_H_RATIO = 0.9;
-    const LB_MIN_W = 560;
+    const LB_HEAD_MIN_W = 560;
     let versions = [];
     let shownTrigger = null;
     let lbLayout = null;
@@ -550,29 +553,47 @@
       const maxW = Math.floor(Math.min(window.innerWidth * LB_MAX_W_RATIO, LB_MAX_W));
       const maxH = Math.floor(window.innerHeight * LB_MAX_H_RATIO);
       const known = versions.every((v) => v.w > 0 && v.h > 0);
-      const cardMinW = Math.min(maxW, LB_MIN_W);
-      let width = maxW;
-      let headH = 0;
 
-      // 폭이 줄면 캡션이 더 줄바꿈될 수 있어, 폭이 더 줄지 않을 때까지 몇 번 다시 잼
-      for (let pass = 0; pass < 4; pass += 1) {
-        dialog.style.setProperty("--lb-w", `${width}px`);
-        headH = reserveCaption();
-        if (!known) break;
+      // 머리말 높이가 headH일 때 버전마다 맞춤 크기를 구하고, 모든 버전을 담는 그림 카드 폭을 돌려줌
+      // (올림으로 잡아야 맞춤 계산(fitStageImage)이 같은 배율을 다시 얻음 — 내림이면 아주 넓은 그림 좌우에 3~4px 틈이 생김)
+      const fitAll = (headH) => {
         const availW = maxW - chromeX;
         const availH = Math.floor(maxH - headH - gap - chromeY);
         let unionW = 0;
-        // 올림으로 잡아야 맞춤 계산(fitStageImage)이 같은 배율을 다시 얻음 — 내림이면 아주 넓은 그림 좌우에 3~4px 틈이 생김
         versions.forEach((v) => {
           const s = Math.max(0, Math.min(availW / v.w, availH / v.h, MAX_FIT_UPSCALE));
           v.fitW = Math.ceil(v.w * s - 1e-6);
           v.fitH = Math.ceil(v.h * s - 1e-6);
           unionW = Math.max(unionW, v.fitW);
         });
-        const headMinW = Math.min(maxW, Math.max(cardMinW, Math.ceil(headerMinWidth())));
-        const nextW = Math.min(maxW, Math.max(headMinW, unionW + chromeX));
-        if (nextW === width) break;
-        width = nextW;
+        return unionW + chromeX;
+      };
+      // 머리말 카드를 폭 w로 놓고 그때의 높이를 잼
+      const measureHead = (w) => {
+        dialog.style.setProperty("--lb-w", `${w}px`);
+        return reserveCaption();
+      };
+
+      let width = maxW;
+      let headH = measureHead(width);
+      if (known) {
+        const headMinW = Math.min(maxW, Math.max(LB_HEAD_MIN_W, Math.ceil(headerMinWidth())));
+        let cardW = fitAll(headH);
+        // 폭이 줄면 캡션이 더 줄바꿈될 수 있어, 폭이 더 줄지 않을 때까지 몇 번 다시 잼
+        // (매번 잰 폭의 머리말 높이로 맞춤 크기를 다시 구하므로, 중간에 멈춰도 그림은 머리말 폭 안에 들어감)
+        for (let pass = 0; pass < 4; pass += 1) {
+          const nextW = Math.min(maxW, Math.max(headMinW, cardW));
+          if (nextW === width) break;
+          width = nextW;
+          headH = measureHead(width);
+          cardW = fitAll(headH);
+        }
+        // 기본 최소 폭 때문에 머리말이 그림 카드보다 넓으면 그림 폭까지 좁혀 본다 — 두 카드의 가장자리가 맞음.
+        // 캡션 줄 수가 늘면(머리말이 높아지면 그림이 작아지므로) 넓은 머리말을 그대로 두고 그림 카드만 가운데에 놓음
+        if (cardW < width && cardW >= Math.ceil(headerMinWidth())) {
+          if (measureHead(cardW) <= headH + 0.5) width = cardW;
+          else measureHead(width);
+        }
       }
 
       // 가장 큰 버전 기준으로 가운데에 놓고 위쪽 끝을 고정 → 버전을 바꾸면 그림 카드 아래쪽만 늘거나 줄어듦
@@ -581,17 +602,17 @@
       const top = Math.max(0, Math.floor((window.innerHeight - (headH + gap + tallest)) / 2));
       dialog.style.setProperty("--lb-w", `${width}px`);
       dialog.style.setProperty("--lb-top", `${top}px`);
-      lbLayout = { width, cardMinW, chromeX, chromeY, known, fallbackH };
+      lbLayout = { width, chromeX, chromeY, known, fallbackH };
       sizeStage();
     }
 
-    // 그림 카드를 지금 보이는 버전 크기로
+    // 그림 카드를 지금 보이는 버전 크기로 (언제나 그림에 꼭 맞음, 머리말보다 좁으면 가운데)
     function sizeStage() {
       if (!lbLayout) return;
-      const { width, cardMinW, chromeX, chromeY, known, fallbackH } = lbLayout;
+      const { width, chromeX, chromeY, known, fallbackH } = lbLayout;
       const version = versions.find((v) => v.trigger === shownTrigger);
       if (known && version) {
-        stage.style.setProperty("--lb-stage-w", `${Math.min(width, Math.max(cardMinW, version.fitW + chromeX))}px`);
+        stage.style.setProperty("--lb-stage-w", `${Math.min(width, version.fitW + chromeX)}px`);
         stage.style.setProperty("--lb-stage-h", `${version.fitH + chromeY}px`);
       } else {
         stage.style.setProperty("--lb-stage-w", `${width}px`);
