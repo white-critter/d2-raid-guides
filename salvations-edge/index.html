@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>구원의 경계 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="공명 발판 핑퐁·도체 잠그기·공명 반납과 네임드별 핵심 기믹·전멸 조건, 한국어 지도와 영상, 숨겨진 상자 2개, 심안 공명 퍼즐 방, 조화로운 음조 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_salvations_edge_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -54,12 +55,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 경계 키 아트 — 목격자의 석조물 앞에 선 화력팀 6명 (Blueberries.gg 수록 번지 공식 아트)">
- <img src="./images/hero_se.jpg" alt="데스티니 가디언즈 구원의 경계 레이드 키 아트 (석조물 앞에 선 화력팀 6명)" class="zoomable-img" width="1920" height="1080" />
+ <img src="./images/hero_se.jpg" alt="데스티니 가디언즈 구원의 경계 레이드 키 아트 (석조물 앞에 선 화력팀 6명)" class="zoomable-img" width="1920" height="1080" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -127,22 +128,24 @@
  <li><strong>개조 부품 얻는 법:</strong> 전투 업적 5종을 모두 끝낸 사람이 퍼즐 방 2번·4번을 맞게 활성화하면 목격자 처치 뒤 받습니다. → <a href="#sec-chests">퍼즐 방</a></li>
  <li><strong>마스터 보상:</strong> 완료 시 경이 고스트 의체 영원한 유대, 마스터에서 도전을 모두 완료하면 경이 차량 소용돌이 엔진.</li>
  </ul>
- <div class="table-wrapper" style="margin-top: 10px;">
+ 
+ </article>
+ </div>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="prep-table-caption">
  <table class="data-table">
- <caption>구간별 용사 (나무위키 · Sportskeeda 마스터 변경점 · 시루s 요약 지도 대조)</caption>
+ <caption id="prep-table-caption">구간별 용사 (나무위키 · Sportskeeda 마스터 변경점 · 시루s 요약 지도 대조)</caption>
  <thead>
- <tr><th>구간</th><th>일반</th><th>마스터 변경</th></tr>
+ <tr><th scope="col">구간</th><th scope="col">일반</th><th scope="col">마스터 변경</th></tr>
  </thead>
  <tbody>
- <tr><th>1넴 기층</th><td data-label="일반"><strong>과부하</strong> 미노타우르</td><td data-label="마스터">히드라·홉고블린·미노타우르·예속자가 한 등급 위 체력으로 등장 · 탄원자에 전기 보호막</td></tr>
- <tr><th>2넴 소실</th><td data-label="일반">없음</td><td data-label="마스터">결투장 주변 굴복자 기사가 <strong>과부하</strong> 굴복자 홉고블린으로 변경 · 굴복자 기사에 태양 보호막</td></tr>
- <tr><th>3넴 저장소</th><td data-label="일반"><strong>저지 불가</strong> 소각병 (방마다 반납 뒤)</td><td data-label="마스터">적 구성 변화 없음</td></tr>
- <tr><th>4넴 진리</th><td data-label="일반"><strong>저지 불가</strong> 오우거 (외부)</td><td data-label="마스터">내부 오우거도 <strong>저지 불가</strong>· 기사에 전기 보호막</td></tr>
- <tr><th>5넴 천정</th><td data-label="일반">없음</td><td data-label="마스터">경멸자 족장과 예속자가 한 등급 위 체력으로 등장</td></tr>
+ <tr><th scope="row">1넴 기층</th><td><strong>과부하</strong> 미노타우르</td><td>히드라·홉고블린·미노타우르·예속자가 한 등급 위 체력으로 등장 · 탄원자에 전기 보호막</td></tr>
+ <tr><th scope="row">2넴 소실</th><td>없음</td><td>결투장 주변 굴복자 기사가 <strong>과부하</strong> 굴복자 홉고블린으로 변경 · 굴복자 기사에 태양 보호막</td></tr>
+ <tr><th scope="row">3넴 저장소</th><td><strong>저지 불가</strong> 소각병 (방마다 반납 뒤)</td><td>적 구성 변화 없음</td></tr>
+ <tr><th scope="row">4넴 진리</th><td><strong>저지 불가</strong> 오우거 (외부)</td><td>내부 오우거도 <strong>저지 불가</strong>· 기사에 전기 보호막</td></tr>
+ <tr><th scope="row">5넴 천정</th><td>없음</td><td>경멸자 족장과 예속자가 한 등급 위 체력으로 등장</td></tr>
  </tbody>
  </table>
- </div>
- </article>
  </div>
  </section>
 
@@ -162,7 +165,7 @@
  </button>
  <figcaption>레이드 구조 &amp; 드랍 요약 (시루s) · 공명 퍼즐 1·2 = 입구, 3 = 1넴 뒤, 4·5와 숨겨진 상자 1 = 2넴 뒤, 숨겨진 상자 2 = 4넴 뒤 (클릭 시 확대)</figcaption>
  </figure>
- <div class="sub-card" style="margin-bottom: 14px;">
+ <div class="sub-card">
  <h3>공명 한 바퀴 (1~3넴 공통)</h3>
  <ol class="step-list">
  <li><strong>발판 핑퐁:</strong> 도관으로 이어진 발판 한 쌍을 두 사람이 맡습니다. 시작 발판을 밟으면 에너지가 반대편으로 흐르고, 도착 발판이 빛날 때 밟으면 되돌아갑니다.</li>
@@ -199,53 +202,53 @@
  <table class="data-table">
  <caption id="se-terms-caption">핵심 버프/디버프 용어 및 공팟 콜아웃 (매니페스트 · 나무위키 · 한국어 HUD 스크린샷 대조)</caption>
  <thead>
- <tr><th>표기 / 용어</th><th>등장 구간</th><th>역할 및 처리 방법 (공팟 콜아웃)</th></tr>
+ <tr><th scope="col">표기 / 용어</th><th scope="col">등장 구간</th><th scope="col">역할 및 처리 방법 (공팟 콜아웃)</th></tr>
  </thead>
  <tbody>
  <tr>
- <th>공명<br /></th>
- <td data-label="등장">1~3넴 · 5넴</td>
- <td data-label="역할">피라미드 · 구체 · 육면체 세 종류. 공팟 콜은 ㅅ · ㅇ · ㅁ. 1넴은 피라미드만, 2넴은 피라미드·구체, 3넴부터 셋 다 나옴.</td>
+ <th scope="row">공명<br /></th>
+ <td>1~3넴 · 5넴</td>
+ <td>피라미드 · 구체 · 육면체 세 종류. 공팟 콜은 ㅅ · ㅇ · ㅁ. 1넴은 피라미드만, 2넴은 피라미드·구체, 3넴부터 셋 다 나옴.</td>
  </tr>
  <tr>
- <th>공명 발판<br /></th>
- <td data-label="등장">1~3넴</td>
- <td data-label="역할">두 개가 한 쌍. 번갈아 밟는 것을 공팟에서 "핑퐁"이라 부름. 한 번 성공한 뒤 끊기면 방해 몹이 나옴.</td>
+ <th scope="row">공명 발판<br /></th>
+ <td>1~3넴</td>
+ <td>두 개가 한 쌍. 번갈아 밟는 것을 공팟에서 "핑퐁"이라 부름. 한 번 성공한 뒤 끊기면 방해 몹이 나옴.</td>
  </tr>
  <tr>
- <th>도체<br /></th>
- <td data-label="등장">1~3넴</td>
- <td data-label="역할">공팟 콜 "기둥". 가운데를 쏘고 발판을 이어 잠금. 2넴부터는 도체가 요구하는 모양과 같은 공명을 든 사람만 잠글 수 있음.</td>
+ <th scope="row">도체<br /></th>
+ <td>1~3넴</td>
+ <td>공팟 콜 "기둥". 가운데를 쏘고 발판을 이어 잠금. 2넴부터는 도체가 요구하는 모양과 같은 공명을 든 사람만 잠글 수 있음.</td>
  </tr>
  <tr>
- <th>제단<br /></th>
- <td data-label="등장">1~3넴</td>
- <td data-label="역할">공팟 콜 "반납대". 첫 반납은 중첩 수와 상관없이 20초, 그 뒤로는 공명 1개당 20초씩 타이머 연장 (나무위키 · TheGamer).</td>
+ <th scope="row">제단<br /></th>
+ <td>1~3넴</td>
+ <td>공팟 콜 "반납대". 첫 반납은 중첩 수와 상관없이 20초, 그 뒤로는 공명 1개당 20초씩 타이머 연장 (나무위키 · TheGamer).</td>
  </tr>
  <tr>
- <th>최후의 형체 접근<br /></th>
- <td data-label="등장">1~3넴</td>
- <td data-label="역할">화면 위 전멸 타이머. 초기화되지 않고 반납한 만큼만 늘어남. 4넴은 임박한 끝, 5넴은 최후의 형체로 이름이 바뀜.</td>
+ <th scope="row">최후의 형체 접근<br /></th>
+ <td>1~3넴</td>
+ <td>화면 위 전멸 타이머. 초기화되지 않고 반납한 만큼만 늘어남. 4넴은 임박한 끝, 5넴은 최후의 형체로 이름이 바뀜.</td>
  </tr>
  <tr>
- <th>빼앗긴 호의<br /></th>
- <td data-label="등장">2넴 · 3넴</td>
- <td data-label="역할">도체가 요구하는 공명 모양을 볼 수 있는 버프. 2넴은 전령의 머리를 깬 사람, 3넴은 박해자에게 막타를 넣은 사람이 받음.</td>
+ <th scope="row">빼앗긴 호의<br /></th>
+ <td>2넴 · 3넴</td>
+ <td>도체가 요구하는 공명 모양을 볼 수 있는 버프. 2넴은 전령의 머리를 깬 사람, 3넴은 박해자에게 막타를 넣은 사람이 받음.</td>
  </tr>
  <tr>
- <th>결단으로의 부름<br /></th>
- <td data-label="등장">2넴</td>
- <td data-label="역할">전령이 지목한 3명에게 붙는 버프. 이 사람들만 결투장에서 전령의 머리에 피해를 줌.</td>
+ <th scope="row">결단으로의 부름<br /></th>
+ <td>2넴</td>
+ <td>전령이 지목한 3명에게 붙는 버프. 이 사람들만 결투장에서 전령의 머리에 피해를 줌.</td>
  </tr>
  <tr>
- <th>긴장성 참살<br /></th>
- <td data-label="등장">4넴</td>
- <td data-label="역할">목격자가 화력팀원을 석상으로 만드는 기믹. 죽은 사람이 위치를 불러 주고 산 사람이 고스트를 맞는 석상에 반납.</td>
+ <th scope="row">긴장성 참살<br /></th>
+ <td>4넴</td>
+ <td>목격자가 화력팀원을 석상으로 만드는 기믹. 죽은 사람이 위치를 불러 주고 산 사람이 고스트를 맞는 석상에 반납.</td>
  </tr>
  <tr>
- <th>상형문자 파괴자<br /></th>
- <td data-label="등장">5넴</td>
- <td data-label="역할">목격자의 손을 부수면 받는 버프. 이 버프가 있어야 목격자 몸의 상형문자(공팟 콜 "단추")를 깰 수 있음.</td>
+ <th scope="row">상형문자 파괴자<br /></th>
+ <td>5넴</td>
+ <td>목격자의 손을 부수면 받는 버프. 이 버프가 있어야 목격자 몸의 상형문자(공팟 콜 "단추")를 깰 수 있음.</td>
  </tr>
  </tbody>
  </table>
@@ -501,7 +504,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>공명을 못 넣고 죽기:</strong> 공명을 든 채 죽으면 그만큼 타이머 연장이 사라집니다. 제단이 나오면 잡몹부터 정리하고 반납합니다.</li>
  <li><strong>두 번째 바퀴의 히드라:</strong> 마지막 방에 히드라가 남아 있으면 발판 담당을 계속 방해합니다. 중앙으로 가기 전에 잡습니다.</li>
@@ -715,7 +718,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>틀린 모양으로 잠그기:</strong> 정답과 다른 공명을 든 채 도체 발판을 받으면 전멸입니다. 마지막에 주운 모양을 말로 확인하고 잠급니다.</li>
  <li><strong>한 명만 먼저 반납:</strong> 딜 시간이 먼저 흘러 나머지가 딜을 놓칩니다.</li>
@@ -883,29 +886,29 @@
  <table class="data-table">
  <caption id="se-repo-caption">방별 발판 연결 (시작 발판 → 도착 발판 · 나무위키 · 시루s 지도 · aequorde 지도 일치)</caption>
  <thead>
- <tr><th>방</th><th>왼쪽 시작 (ㅁ)</th><th>중앙 시작 (ㅇ)</th><th>오른쪽 시작 (ㅅ)</th><th>제단 위치</th></tr>
+ <tr><th scope="col">방</th><th scope="col">왼쪽 시작 (ㅁ)</th><th scope="col">중앙 시작 (ㅇ)</th><th scope="col">오른쪽 시작 (ㅅ)</th><th scope="col">제단 위치</th></tr>
  </thead>
  <tbody>
  <tr>
- <th>1번 방</th>
- <td data-label="왼쪽 시작">왼쪽 도착</td>
- <td data-label="중앙 시작">중앙 도착</td>
- <td data-label="오른쪽 시작">오른쪽 도착</td>
- <td data-label="제단">방 가운데</td>
+ <th scope="row">1번 방</th>
+ <td>왼쪽 도착</td>
+ <td>중앙 도착</td>
+ <td>오른쪽 도착</td>
+ <td>방 가운데</td>
  </tr>
  <tr>
- <th>2번 방</th>
- <td data-label="왼쪽 시작">중앙 도착</td>
- <td data-label="중앙 시작">왼쪽 도착</td>
- <td data-label="오른쪽 시작">오른쪽 도착</td>
- <td data-label="제단">방 가운데</td>
+ <th scope="row">2번 방</th>
+ <td>중앙 도착</td>
+ <td>왼쪽 도착</td>
+ <td>오른쪽 도착</td>
+ <td>방 가운데</td>
  </tr>
  <tr>
- <th>3번 방</th>
- <td data-label="왼쪽 시작">중앙 도착</td>
- <td data-label="중앙 시작">오른쪽 도착</td>
- <td data-label="오른쪽 시작">왼쪽 도착</td>
- <td data-label="제단">가장 안쪽 출구 앞</td>
+ <th scope="row">3번 방</th>
+ <td>중앙 도착</td>
+ <td>오른쪽 도착</td>
+ <td>왼쪽 도착</td>
+ <td>가장 안쪽 출구 앞</td>
  </tr>
  </tbody>
  </table>
@@ -950,7 +953,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>좌우 착각:</strong> 브리핑은 도체가 놓인 순서(왼·중·오), 발판 콜은 시작 발판 기준입니다. 둘을 섞으면 틀린 도체가 잠깁니다.</li>
  <li><strong>공명 든 채 사망:</strong> 포탑과 소각병에 죽으면 반납량이 모자랍니다. 제단이 나오면 포탑부터 부숩니다.</li>
@@ -1012,28 +1015,28 @@
  <table class="data-table">
  <caption id="se-verity-solve">진리 정답표 — 내부·외부 공통 (내부는 내 석상, 외부는 내부가 불러 준 그 자리 도형 기준)</caption>
  <thead>
- <tr><th>석상이 든 도형 (브리핑)</th><th>가져야 하는 두 도형</th><th>완성 입체 도형 (버프 이름)</th></tr>
+ <tr><th scope="col">석상이 든 도형 (브리핑)</th><th scope="col">가져야 하는 두 도형</th><th scope="col">완성 입체 도형 (버프 이름)</th></tr>
  </thead>
  <tbody>
  <tr>
- <th>○ 원 (ㅇ)</th>
- <td data-label="두 도형">△ + □</td>
- <td data-label="입체 도형"><strong>삼극</strong> — 삼각기둥</td>
+ <th scope="row">○ 원 (ㅇ)</th>
+ <td>△ + □</td>
+ <td><strong>삼극</strong> — 삼각기둥</td>
  </tr>
  <tr>
- <th>△ 삼각형 (ㅅ)</th>
- <td data-label="두 도형">○ + □</td>
- <td data-label="입체 도형"><strong>원통체</strong> — 원기둥</td>
+ <th scope="row">△ 삼각형 (ㅅ)</th>
+ <td>○ + □</td>
+ <td><strong>원통체</strong> — 원기둥</td>
  </tr>
  <tr>
- <th>□ 사각형 (ㅁ)</th>
- <td data-label="두 도형">○ + △</td>
- <td data-label="입체 도형"><strong>원뿔</strong></td>
+ <th scope="row">□ 사각형 (ㅁ)</th>
+ <td>○ + △</td>
+ <td><strong>원뿔</strong></td>
  </tr>
  </tbody>
  </table>
  </div>
- <p class="section-lead" style="margin: 10px 0 14px;">같은 도형 둘이 합쳐진 것(○○ 구체 · △△ 피라미드 · □□ 육면체)으로도 탈출은 되지만 평소 방식은 아닙니다(도전 다양한 기하학에서만 씀). 내부 스크린에 같은 도형 둘이 뜨는 것은 정렬 단계의 중간 모습입니다.</p>
+ <p class="section-lead">같은 도형 둘이 합쳐진 것(○○ 구체 · △△ 피라미드 · □□ 육면체)으로도 탈출은 되지만 평소 방식은 아닙니다(도전 다양한 기하학에서만 씀). 내부 스크린에 같은 도형 둘이 뜨는 것은 정렬 단계의 중간 모습입니다.</p>
  <figure class="diagram-figure">
  <div class="diagram-grid">
  <figure class="diagram-sub-item">
@@ -1176,7 +1179,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>받은 도형을 되돌려 보내기:</strong> 분배 단계에서 남이 보내 준 도형을 다시 주인에게 돌려보내면 끝나지 않습니다. 정렬이 끝난 뒤에는 내 도형만 보냅니다.</li>
  <li><strong>고스트부터 줍기:</strong> 콜 없이 고스트를 들고 아무 석상에 넣으면 넣은 사람이 죽습니다.</li>
@@ -1440,7 +1443,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>면역 팔찌 계속 쏘기:</strong> 증오 디버프가 남아 있는 동안은 맞는 공명을 들고 있어도 면역입니다. 그사이 장판을 더 밟아 공명이 바뀌거나 넘칩니다.</li>
  <li><strong>단상 밖에서 상형문자 파괴:</strong> 가운데 단상에서 깨야 공명이 지워집니다. 밖에서 깨면 공명이 남아 다음 손에서 꼬입니다.</li>
@@ -1488,7 +1491,7 @@
  </figure>
  </div>
 
- <figure class="diagram-figure" style="margin-top: 16px;">
+ <figure class="diagram-figure">
  <div class="diagram-grid">
  <figure class="diagram-sub-item">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퍼즐 방 내부 — 본 전투와 같은 발판 한 쌍과 도체가 있음 (Sportskeeda)">
@@ -1526,7 +1529,7 @@
  </figure>
  </div>
  </figure>
- <div class="sub-card" style="margin-top: 14px;">
+ <div class="sub-card">
  <h3>퍼즐 순서 (나무위키 · Sportskeeda · 시루s 영상 대조)</h3>
  <ol class="step-list">
  <li><strong>문양 벽:</strong> 석조물에 들어와 계단을 오르면 문양이 세로로 다섯 개씩 줄지어 있는 벽이 있습니다. 왼쪽에서 세 번째 줄을 아래에서 위로 읽어 1~5번으로 적습니다. (사진은 <a href="#sec-0">석조물 진입</a>)</li>
@@ -1613,7 +1616,7 @@
  </ul>
 </div>
 
- <div class="sub-card" style="margin-top: 14px;">
+ <div class="sub-card">
  <h3>그 밖의 업적 &amp; 보상 (매니페스트)</h3>
  <ul class="bullet-list">
  <li><strong>온 힘을 다해:</strong> 화력팀원이 한 명도 죽거나 궤도로 돌아가지 않고 모든 전투 완료 (무결점). 보상 안료 대립하는 열망.</li>
@@ -1685,44 +1688,44 @@
  <table class="data-table">
  <caption id="se-loot-caption">구원의 경계 네임드별 드랍 무기 및 방어구 (Blueberries.gg 인포그래픽 · 매니페스트 정식명)</caption>
  <thead>
- <tr><th>네임드</th><th>드랍 무기</th><th>드랍 방어구</th><th>비고 / 프레임</th></tr>
+ <tr><th scope="col">네임드</th><th scope="col">드랍 무기</th><th scope="col">드랍 방어구</th><th scope="col">비고 / 프레임</th></tr>
  </thead>
  <tbody>
  <tr>
- <th>1넴 · 기층</th>
- <td data-label="무기"><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>무효화</strong> (태양 파동 소총)<br /><strong>촉박</strong> (초월 기관단총)</td>
- <td data-label="방어구">팔, 가슴</td>
- <td data-label="비고">오지 않은 대단원 = 정밀 프레임 · 촉박 = 경량 프레임</td>
+ <th scope="row">1넴 · 기층</th>
+ <td><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>무효화</strong> (태양 파동 소총)<br /><strong>촉박</strong> (초월 기관단총)</td>
+ <td>팔, 가슴</td>
+ <td>오지 않은 대단원 = 정밀 프레임 · 촉박 = 경량 프레임</td>
  </tr>
  <tr>
- <th>2넴 · 소실</th>
- <td data-label="무기"><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>촉박</strong> (초월 기관단총)<br /><strong>다가오는 일탈</strong> (공허 월도)</td>
- <td data-label="방어구">머리, 직업 아이템</td>
- <td data-label="비고">다가오는 일탈 = 속사 프레임</td>
+ <th scope="row">2넴 · 소실</th>
+ <td><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>촉박</strong> (초월 기관단총)<br /><strong>다가오는 일탈</strong> (공허 월도)</td>
+ <td>머리, 직업 아이템</td>
+ <td>다가오는 일탈 = 속사 프레임</td>
  </tr>
  <tr>
- <th>3넴 · 저장소</th>
- <td data-label="무기"><strong>무효화</strong> (태양 파동 소총)<br /><strong>심각한 이상 현상</strong> (시공 저격총)<br /><strong>다가오는 일탈</strong> (공허 월도)</td>
- <td data-label="방어구">팔, 직업 아이템</td>
- <td data-label="비고">무효화 = 중량 집중 사격 · 심각한 이상 현상 = 공격적 프레임</td>
+ <th scope="row">3넴 · 저장소</th>
+ <td><strong>무효화</strong> (태양 파동 소총)<br /><strong>심각한 이상 현상</strong> (시공 저격총)<br /><strong>다가오는 일탈</strong> (공허 월도)</td>
+ <td>팔, 직업 아이템</td>
+ <td>무효화 = 중량 집중 사격 · 심각한 이상 현상 = 공격적 프레임</td>
  </tr>
  <tr>
- <th>4넴 · 진리</th>
- <td data-label="무기"><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>촉박</strong> (초월 기관단총)<br /><strong>최고선</strong> (전기 검)</td>
- <td data-label="방어구">가슴, 다리</td>
- <td data-label="비고">최고선 = 파장 검 프레임</td>
+ <th scope="row">4넴 · 진리</th>
+ <td><strong>오지 않은 대단원</strong> (전기 전투 활)<br /><strong>촉박</strong> (초월 기관단총)<br /><strong>최고선</strong> (전기 검)</td>
+ <td>가슴, 다리</td>
+ <td>최고선 = 파장 검 프레임</td>
  </tr>
  <tr>
- <th>5넴 · 천정</th>
- <td data-label="무기"><strong>무효화</strong> (태양 파동 소총)<br /><strong>심각한 이상 현상</strong> (시공 저격총)<br /><strong>최고선</strong> (전기 검)<br />+ 경이 <strong>조화로운 음조</strong> (확률)</td>
- <td data-label="방어구">머리, 다리</td>
- <td data-label="비고">퍼즐 방 1·3·5번 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가</td>
+ <th scope="row">5넴 · 천정</th>
+ <td><strong>무효화</strong> (태양 파동 소총)<br /><strong>심각한 이상 현상</strong> (시공 저격총)<br /><strong>최고선</strong> (전기 검)<br />+ 경이 <strong>조화로운 음조</strong> (확률)</td>
+ <td>머리, 다리</td>
+ <td>퍼즐 방 1·3·5번 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가</td>
  </tr>
  </tbody>
  </table>
  </div>
 
- <div class="sub-card" style="margin-top: 16px;">
+ <div class="sub-card">
  <h3>기원 속성 · 방어구 세트 보너스 · 추천 레이드 보상 규칙 (9.7.0)</h3>
  <ul class="bullet-list">
  <li><strong>기원 속성 — 집단적 목적:</strong> 아군 근처에서 보너스 사거리와 조작성을 획득합니다. 활은 당기는 시간이 짧아지고 검은 충전 속도가 빨라집니다. 근처 아군 수에 따라 효과가 달라집니다.</li>
@@ -1753,10 +1756,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 17 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1798,7 +1801,10 @@
  </section>
 
  <!-- 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1821,14 +1827,17 @@
           <li><strong>Destinypedia (Euphony · 획득처 · 촉매제 획득처와 속성):</strong> <a href="https://www.destinypedia.com/Euphony" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Euphony</a></li>
           <li><strong>GamingProMax (업적의 기념비 신규 촉매제 목록 · 2026-06 · 조화로운 음조 촉매제 획득처):</strong> <a href="https://gamingpromax.com/destiny-2-new-catalysts-monument-of-triumph/" target="_blank" rel="noopener noreferrer">https://gamingpromax.com/destiny-2-new-catalysts-monument-of-triumph/</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>

@@ -12,7 +12,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 76px;
+    scroll-padding-top: 70px;
   }
 
   body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
@@ -69,11 +69,15 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-ui);
-    font-size: 18.5px;
+    font-size: 1.15625rem;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     word-break: keep-all;
     overflow-wrap: break-word;
+  }
+
+  main:focus {
+    outline: none;
   }
 
   a {
@@ -105,7 +109,7 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 40;
-    block-size: 62px;
+    block-size: 56px;
     background: rgba(13, 16, 22, 0.9);
     backdrop-filter: blur(12px);
     border-block-end: 1px solid var(--border-subtle);
@@ -126,10 +130,17 @@
     inline-size: 100%;
     max-inline-size: 1640px;
     margin-inline: auto;
-    padding: 26px clamp(20px, 2.8vw, 44px) 84px;
+    padding: 22px clamp(20px, 2.8vw, 44px) 8px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .footer-shell {
+    inline-size: 100%;
+    max-inline-size: 1640px;
+    margin-inline: auto;
+    padding: 0 clamp(20px, 2.8vw, 44px) 84px;
   }
 }
 
@@ -175,7 +186,7 @@
     border-radius: var(--radius-sm);
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink-secondary);
     white-space: nowrap;
@@ -190,7 +201,7 @@
 
   .topbar-title,
   .brand-badge strong {
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 800;
     letter-spacing: -0.015em;
     color: var(--ink-primary);
@@ -199,12 +210,14 @@
 
   .topbar-tabs,
   .mobile-scroll-tabs {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
     min-inline-size: 0;
     flex: 1 1 auto;
     overflow-x: auto;
+    scroll-padding-inline: 28px;
     scrollbar-width: none;
   }
 
@@ -236,7 +249,7 @@
     border: 1px solid transparent;
     background: var(--bg-surface);
     color: var(--ink-secondary);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
     transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -269,7 +282,7 @@
     align-items: center;
     font-family: var(--font-ui);
     font-variant-numeric: tabular-nums;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--accent-nav);
     background: var(--accent-nav-soft);
@@ -296,7 +309,7 @@
     gap: 7px;
     padding: 8px 14px;
     border-radius: var(--radius-sm);
-    font-size: 15.5px;
+    font-size: 0.96875rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -327,7 +340,7 @@
 
   .focus-toggle {
     padding: 5px 12px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     border: 1px solid var(--accent-nav-border);
     background: transparent;
     color: var(--accent-nav);
@@ -383,7 +396,7 @@
   }
 
   .zoom-hint {
-    font-size: 14.5px;
+    font-size: 0.90625rem;
     color: var(--ink-muted);
     text-align: end;
   }
@@ -399,7 +412,7 @@
     align-items: center;
     padding: 4px 12px;
     border-radius: 999px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
   }
 
@@ -416,7 +429,7 @@
   .hero-body h1,
   .hero-body h2 {
     margin: 10px 0 8px;
-    font-size: clamp(28px, 2.3vw, 34px);
+    font-size: clamp(1.75rem, 1.1rem + 1vw, 2.125rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.3;
@@ -426,7 +439,7 @@
   .hero-desc {
     margin: 0 0 16px;
     color: var(--ink-secondary);
-    font-size: 18.5px;
+    font-size: 1.15625rem;
     line-height: 1.68;
   }
 
@@ -449,13 +462,13 @@
 
   .stat-label {
     display: block;
-    font-size: 14.5px;
+    font-size: 0.90625rem;
     color: var(--ink-muted);
     margin-block-end: 3px;
   }
 
   .stat-pill strong {
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.38;
     color: var(--ink-primary);
   }
@@ -464,7 +477,7 @@
      섹션 & 한눈에 보는 전체 공략
      ======================================================================== */
   .section-block {
-    padding-block: 34px 22px;
+    padding-block: 24px 20px;
     border-block-start: 1px solid var(--border-subtle);
   }
 
@@ -472,7 +485,11 @@
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    margin-block-end: 18px;
+    margin-block-end: 16px;
+  }
+
+  .encounter-section .section-header {
+    margin-block-end: 14px;
   }
 
   .section-header > div {
@@ -491,7 +508,7 @@
     font-family: var(--font-ui);
     font-variant-numeric: tabular-nums;
     font-weight: 800;
-    font-size: 19px;
+    font-size: 1.1875rem;
     letter-spacing: -0.01em;
     color: #0a0c10;
     background: var(--ink-primary);
@@ -500,14 +517,14 @@
 
   .section-header h2 {
     margin: 0 0 4px;
-    font-size: clamp(25px, 2.1vw, 30px);
+    font-size: clamp(1.5625rem, 1rem + 0.85vw, 1.875rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--ink-primary);
   }
 
   .section-lead {
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.62;
     color: var(--ink-muted);
   }
@@ -570,7 +587,7 @@
     background: var(--accent-nav-soft);
     font-family: var(--font-ui);
     font-variant-numeric: tabular-nums;
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 800;
     color: var(--accent-nav);
     white-space: nowrap;
@@ -579,7 +596,7 @@
   .overview-name {
     grid-column: 2;
     grid-row: 1;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--ink-muted);
   }
@@ -587,7 +604,7 @@
   .overview-goal {
     grid-column: 2;
     grid-row: 2;
-    font-size: 19.5px;
+    font-size: 1.21875rem;
     font-weight: 700;
     line-height: 1.42;
     color: var(--ink-primary);
@@ -599,23 +616,27 @@
     align-self: center;
     padding-inline-start: 18px;
     border-inline-start: 1px solid var(--border-subtle);
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.5;
     color: var(--danger-ink);
   }
 
-  .overview-wipe::before {
-    content: "전멸";
+  .overview-wipe-label,
+  .overview-wipe:not(:has(> .overview-wipe-label))::before {
     display: inline-block;
     margin-inline-end: 8px;
     padding: 2px 7px;
     border-radius: 4px;
     background: var(--danger-soft);
     border: 1px solid rgba(242, 92, 102, 0.35);
-    font-size: 14.5px;
+    font-size: 0.90625rem;
     font-weight: 700;
     color: var(--danger-ink);
     vertical-align: 0.06em;
+  }
+
+  .overview-wipe:not(:has(> .overview-wipe-label))::before {
+    content: "전멸";
   }
 
   /* ========================================================================
@@ -632,7 +653,7 @@
   .key-card-tag {
     display: inline-block;
     font-family: var(--font-ui);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 700;
     color: var(--accent-nav);
     background: var(--accent-nav-soft);
@@ -642,7 +663,7 @@
 
   .key-goal {
     margin: 10px 0;
-    font-size: clamp(24px, 2.1vw, 28px);
+    font-size: clamp(1.5rem, 0.85rem + 1vw, 1.75rem);
     font-weight: 800;
     line-height: 1.42;
     letter-spacing: -0.02em;
@@ -650,35 +671,45 @@
     overflow-wrap: anywhere;
   }
 
-  .key-goal::before,
-  .key-roles::before {
+  .key-goal-label,
+  .key-roles-label,
+  .key-goal:not(:has(> .key-goal-label))::before,
+  .key-roles:not(:has(> .key-roles-label))::before {
     display: inline-block;
     margin-inline-end: 9px;
     padding: 2px 9px;
     border-radius: 4px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 700;
     vertical-align: 0.14em;
   }
 
-  .key-goal::before {
-    content: "목표";
+  .key-goal-label,
+  .key-goal:not(:has(> .key-goal-label))::before {
     background: var(--accent-goal-soft);
     color: var(--accent-goal);
   }
 
+  .key-goal:not(:has(> .key-goal-label))::before {
+    content: "목표";
+  }
+
   .key-roles {
     margin: 0 0 16px;
-    font-size: 18.5px;
+    font-size: 1.15625rem;
     font-weight: 600;
     color: var(--ink-secondary);
     overflow-wrap: anywhere;
   }
 
-  .key-roles::before {
-    content: "조 분배";
+  .key-roles-label,
+  .key-roles:not(:has(> .key-roles-label))::before {
     background: var(--accent-nav-soft);
     color: var(--accent-nav);
+  }
+
+  .key-roles:not(:has(> .key-roles-label))::before {
+    content: "조 분배";
   }
 
   .key-card mark,
@@ -714,9 +745,10 @@
 
   .key-steps > li::before {
     content: "0" counter(key-step);
+    content: "0" counter(key-step) / "";
     grid-row: 1 / span 2;
     font-family: var(--font-condensed);
-    font-size: 25px;
+    font-size: 1.5625rem;
     font-weight: 700;
     line-height: 1;
     color: var(--ink-muted);
@@ -724,7 +756,7 @@
 
   .key-step-title {
     grid-column: 2;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.35;
     color: var(--ink-primary);
@@ -732,7 +764,7 @@
 
   .key-step-desc {
     grid-column: 2;
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     line-height: 1.54;
     color: var(--ink-muted);
     overflow-wrap: anywhere;
@@ -752,7 +784,7 @@
     border-radius: var(--radius-sm);
     background: var(--bg-canvas);
     border: 1px solid var(--border-subtle);
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     line-height: 1.5;
   }
 
@@ -760,7 +792,7 @@
     flex: none;
     min-inline-size: 3.4em;
     font-family: var(--font-ui);
-    font-size: 15.5px;
+    font-size: 0.96875rem;
     font-weight: 700;
     color: var(--accent-nav);
     white-space: nowrap;
@@ -816,13 +848,13 @@
 
   .sub-card h3 {
     margin-block-end: 12px;
-    font-size: 20.5px;
+    font-size: 1.28125rem;
     font-weight: 700;
     color: var(--accent-nav);
   }
 
   .sub-card p {
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--ink-secondary);
   }
 
@@ -832,7 +864,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--ink-secondary);
   }
 
@@ -909,8 +941,39 @@
   .red-border-info h3,
   .catalyst-info h3 {
     margin: 0 0 12px;
-    font-size: 20.5px;
+    font-size: 1.28125rem;
     color: var(--accent-goal);
+  }
+
+  :is(.sub-card, .catalyst-info, .red-border-info) > :not(h3, h4, :last-child) {
+    margin-block-end: 12px;
+  }
+
+  :is(.chest-card-media, .chest-card-media-pair, .red-border-media, .catalyst-media) .zoom-trigger {
+    position: relative;
+  }
+
+  :is(.chest-card-media, .chest-card-media-pair, .red-border-media, .catalyst-media) .zoom-trigger::after {
+    content: "확대";
+    content: "확대" / "";
+    position: absolute;
+    inset-inline-end: 8px;
+    inset-block-end: 8px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(10, 12, 16, 0.86);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    pointer-events: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  :is(.chest-card-media, .chest-card-media-pair, .red-border-media, .catalyst-media) .zoom-trigger:is(:hover, :focus-visible)::after {
+    border-color: var(--accent-nav);
+    color: var(--accent-nav);
   }
 
   .challenge-grid {
@@ -927,8 +990,8 @@
     grid-column: span 2;
   }
 
-  /* 섹션 바로 밑 블록 사이 간격 — 도전 카드·요약/업적 카드·표·목록 뒤에 다음 블록이 0px로 붙지 않게 (세로 여백은 겹쳐서 계산) */
-  .section-block > :is(.challenge-grid, .sub-card, .table-wrapper, .bullet-list, .step-list):not(:last-child) {
+  /* 섹션 바로 밑 블록 사이 간격 — 인라인 margin 없이 guide.css에서 일괄 정렬 */
+  .section-block > :is(.challenge-grid, .chest-grid, .meta-grid, .red-border-panel, .catalyst-panel, .sub-card, .table-wrapper, .diagram-figure, .video-figure, .video-grid, .tabs-container, .danger-box, details, .bullet-list, .step-list):not(:last-child) {
     margin-block-end: 18px;
   }
 
@@ -952,12 +1015,12 @@
 
   .challenge-head h3 {
     margin: 8px 0 0;
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--ink-primary);
   }
 
   .challenge-card p {
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     color: var(--ink-secondary);
   }
 
@@ -983,7 +1046,7 @@
   .diagram-figure figcaption {
     margin-block-start: 10px;
     text-align: center;
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--ink-muted);
   }
 
@@ -1106,12 +1169,17 @@
     block-size: auto;
   }
 
+  .diagram-sub-item:has(> .video-figure) {
+    justify-content: center;
+    gap: 10px;
+  }
+
   .diagram-sub-item figcaption {
     margin-block-start: 10px;
     padding-block-start: 8px;
     border-block-start: 1px solid var(--border-subtle);
     text-align: center;
-    font-size: 15.5px;
+    font-size: 0.96875rem;
     color: var(--ink-muted);
   }
 
@@ -1142,7 +1210,7 @@
   .img-switcher-label {
     flex: none;
     white-space: nowrap;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--ink-muted);
   }
@@ -1167,7 +1235,7 @@
     border: 1px solid transparent;
     border-radius: 4px;
     color: var(--ink-muted);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 600;
     padding: 7px 14px;
     cursor: pointer;
@@ -1229,9 +1297,13 @@
 
   .video-figure figcaption {
     margin-block-start: 10px;
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--ink-muted);
     text-align: center;
+  }
+
+  :is(.video-figure figcaption, .diagram-figure figcaption, .source-list, .bullet-list, .step-list, .sub-card p, .catalyst-info p, .red-border-info p, .section-lead) a {
+    padding-block: 3px;
   }
 
   .video-facade {
@@ -1272,7 +1344,7 @@
     background: rgba(10, 12, 16, 0.9);
     border: 1px solid var(--accent-nav-border);
     color: var(--accent-nav);
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -1293,7 +1365,7 @@
     background: rgba(10, 12, 16, 0.9);
     color: var(--ink-primary);
     font-family: var(--font-mono);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
   }
 
@@ -1349,7 +1421,7 @@
     background: transparent;
     border: 0;
     color: var(--ink-muted);
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     font-weight: 600;
     padding: 13px 16px;
     cursor: pointer;
@@ -1395,13 +1467,13 @@
     flex-direction: column;
   }
 
-  .danger-box h4 {
+  .danger-box :is(h3, h4) {
     min-block-size: 56px;
     display: flex;
     align-items: center;
     margin: 0;
     padding: 12px 20px;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     color: var(--danger-ink);
     background: rgba(242, 92, 102, 0.14);
@@ -1413,7 +1485,7 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--ink-secondary);
   }
 
@@ -1429,11 +1501,15 @@
   }
 
   details > summary {
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     color: var(--accent-nav);
     cursor: pointer;
     list-style-position: inside;
+  }
+
+  details > :not(summary) {
+    margin-block-start: 12px;
   }
 
   details > summary:hover {
@@ -1444,25 +1520,42 @@
      데이터 테이블 (1080px·1920px 모두 표 형태 유지)
      ======================================================================== */
   .table-wrapper {
+    position: relative;
     overflow: auto;
     max-inline-size: 100%;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius);
     background: var(--bg-surface);
-    margin-block-start: 16px;
+    margin-block-start: 0;
+  }
+
+  .table-wrapper.can-scroll-right:not(.can-scroll-left) {
+    box-shadow: inset -22px 0 18px -10px rgba(0, 0, 0, 0.9), inset -2px 0 0 0 rgba(110, 211, 192, 0.35);
+  }
+
+  .table-wrapper.can-scroll-left:not(.can-scroll-right) {
+    box-shadow: inset 22px 0 18px -10px rgba(0, 0, 0, 0.9), inset 2px 0 0 0 rgba(110, 211, 192, 0.35);
+  }
+
+  .table-wrapper.can-scroll-left.can-scroll-right {
+    box-shadow:
+      inset 22px 0 18px -10px rgba(0, 0, 0, 0.9),
+      inset -22px 0 18px -10px rgba(0, 0, 0, 0.9),
+      inset 2px 0 0 0 rgba(110, 211, 192, 0.35),
+      inset -2px 0 0 0 rgba(110, 211, 192, 0.35);
   }
 
   .data-table {
     inline-size: 100%;
     border-collapse: collapse;
-    font-size: 17.5px;
+    font-size: 1.09375rem;
   }
 
   .data-table caption {
     text-align: start;
     padding: 14px 18px;
     font-weight: 700;
-    font-size: 18.5px;
+    font-size: 1.15625rem;
     color: var(--ink-primary);
     background: var(--bg-elevated);
   }
@@ -1474,6 +1567,9 @@
     text-align: start;
     padding: 12px 16px;
     border-block-end: 1px solid var(--border-strong);
+  }
+
+  .data-table thead th:first-child {
     white-space: nowrap;
   }
 
@@ -1515,13 +1611,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 16.5px;
+    font-size: 1.03125rem;
     color: var(--ink-muted);
   }
 
   .progress-header strong {
     font-family: var(--font-condensed);
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--accent-nav);
   }
 
@@ -1559,7 +1655,7 @@
   .check-group legend {
     padding: 0 6px;
     font-weight: 700;
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     color: var(--accent-nav);
   }
 
@@ -1570,7 +1666,7 @@
     padding: 7px 9px;
     border-radius: var(--radius-sm);
     cursor: pointer;
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     color: var(--ink-secondary);
   }
 
@@ -1596,7 +1692,7 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
-    font-size: 16.5px;
+    font-size: 1.03125rem;
     color: var(--ink-secondary);
     overflow-wrap: anywhere;
   }
@@ -1621,9 +1717,15 @@
     overflow: visible;
   }
 
+  dialog#lightbox:modal {
+    overscroll-behavior: contain;
+  }
+
   dialog#lightbox::backdrop {
     background-color: rgba(6, 7, 10, 0.88);
     backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   dialog#lightbox[open] {
@@ -1651,26 +1753,27 @@
     max-inline-size: 100%;
   }
 
-  .lightbox-header:has(.lightbox-switcher) .lightbox-close-btn {
+  .lightbox-header:has(.lightbox-switcher) .lightbox-actions,
+  .lightbox-header:has(.lightbox-switcher) .lightbox-close-btn:not(.lightbox-actions *) {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
   }
 
-  .lightbox-header:has(.lightbox-switcher) h3 {
+  .lightbox-header:has(.lightbox-switcher) :is(h2, h3) {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
   /* 버전 탭이 없는 머리말: 캡션이 여러 줄이면 닫기 버튼을 위쪽에 둠 (한 줄이면 버튼이 줄 높이를 정하므로 지금과 같음) */
-  .lightbox-header:not(:has(.lightbox-switcher)) .lightbox-close-btn {
+  .lightbox-header:not(:has(.lightbox-switcher)) :is(.lightbox-actions, .lightbox-close-btn:not(.lightbox-actions *)) {
     align-self: start;
   }
 
-  .lightbox-header h3 {
+  .lightbox-header :is(h2, h3) {
     margin: 0;
     min-inline-size: 0;
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     line-height: 1.45;
     font-weight: 600;
     color: var(--ink-secondary);
@@ -1680,13 +1783,27 @@
     flex: 0 0 auto;
   }
 
+  .lightbox-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+
+  .lightbox-zoom-hint {
+    font-size: 0.90625rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
   .lightbox-close-btn {
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     color: var(--ink-primary);
     border-radius: var(--radius-sm);
     padding: 8px 14px;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -1754,13 +1871,13 @@
   .section-expand-btn {
     display: none;
     inline-size: 100%;
-    margin-block-start: 14px;
+    margin-block: 0 14px;
     padding: 12px 14px;
     border: 1px dashed var(--border-strong);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--ink-muted);
-    font-size: 17.5px;
+    font-size: 1.09375rem;
     font-weight: 600;
     cursor: pointer;
   }
@@ -1776,7 +1893,7 @@
      FHD 가로 (>= 1440px):
      1) .key-card 좌(44% 목표·조분배·전멸) | 우(56% 번호 01..05) 2단 대시보드
      2) 단독 지도 높이 제한 -> 핵심 카드 + 지도가 한 화면에 공존
-     3) 역할 탭 (좌) + 전멸 경고 (우) 상·하단 라인 일치 병렬 배치
+     3) 역할 탭 (좌) + 전멸 경고 (우) 상단 라인 일치 병렬 배치 (높이 고정 늘림 없음)
      ======================================================================== */
   @media (min-width: 1440px) {
     .key-card {
@@ -1784,6 +1901,8 @@
       grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
       column-gap: 28px;
       align-items: start;
+      padding: 18px 24px;
+      margin-block-end: 14px;
     }
 
     .key-card-tag {
@@ -1797,6 +1916,10 @@
       grid-column: 1;
     }
 
+    .key-roles {
+      margin-block-end: 12px;
+    }
+
     .key-steps {
       grid-column: 2;
       grid-row: 1 / span 5;
@@ -1806,12 +1929,20 @@
       border-inline-start: 1px solid var(--border-subtle);
     }
 
+    .key-steps > li {
+      padding: 6px 0;
+    }
+
+    .key-fact {
+      padding: 7px 12px;
+    }
+
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box),
     body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) {
       display: grid;
       grid-template-columns: minmax(0, 15fr) minmax(0, 9fr);
       column-gap: 22px;
-      align-items: stretch;
+      align-items: start;
     }
 
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > :not(.tabs-container, .danger-box),
@@ -1822,20 +1953,28 @@
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > .tabs-container,
     body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > .tabs-container {
       grid-column: 1;
-      align-self: stretch;
+      align-self: start;
       margin-block-end: 0;
     }
 
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > .danger-box,
     body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > .danger-box {
       grid-column: 2;
-      align-self: stretch;
+      align-self: start;
       margin-block-end: 0;
     }
 
     body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > .danger-box ~ *,
     body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > .danger-box ~ * {
       margin-block-start: 16px;
+    }
+  }
+
+  /* FHD 가로(1920x1080, 90% 줌 포함)에서 핵심 카드 + 주 지도가 첫 화면에 함께 들어오도록 지도 높이 상한 조정 */
+  @media (min-width: 1440px) and (max-height: 1220px) {
+    .encounter-section .diagram-figure > .zoom-trigger,
+    .encounter-section .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger {
+      --cap: 52dvb;
     }
   }
 
@@ -1859,17 +1998,22 @@
      ======================================================================== */
   @media (max-width: 1280px) {
     html {
-      scroll-padding-top: 72px;
+      scroll-padding-top: 66px;
     }
 
     .topbar-nav,
     .mobile-nav {
-      block-size: 58px;
+      block-size: 54px;
     }
 
     .main-content {
       max-inline-size: 1040px;
-      padding: 20px 24px 72px;
+      padding: 20px 24px 8px;
+    }
+
+    .footer-shell {
+      max-inline-size: 1040px;
+      padding: 0 24px 72px;
     }
 
     .hero-card {
@@ -1909,6 +2053,7 @@
     .red-border-panel,
     .catalyst-panel {
       grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+      align-items: start;
     }
 
     .challenge-grid:has(> :nth-child(5):last-child) {
@@ -1934,6 +2079,48 @@
 
     .diagram-grid:has(> :nth-child(8):last-child) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ========================================================================
+     듀얼 모니터 절반 폭 대응 (<= 1024px, 타겟 폭 960px)
+     ======================================================================== */
+  @media (max-width: 1024px) {
+    .meta-grid,
+    .chest-grid,
+    .checklist-grid,
+    .challenge-grid,
+    .challenge-grid:has(> :nth-child(5):last-child),
+    .video-grid,
+    .video-grid:has(> :nth-child(3):last-child),
+    .red-border-panel,
+    .catalyst-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .challenge-grid:has(> :nth-child(5):last-child) > * {
+      grid-column: auto;
+    }
+
+    .red-border-media,
+    .catalyst-media {
+      max-inline-size: 460px;
+    }
+
+    .diagram-grid,
+    .diagram-grid:has(> :nth-child(5):last-child),
+    .diagram-grid:has(> :nth-child(7):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .diagram-grid:has(> :nth-child(5):last-child) > *,
+    .diagram-grid:has(> :nth-child(7):last-child) > * {
+      grid-column: auto;
+    }
+
+    .diagram-grid:has(> :nth-child(5):last-child) > :last-child,
+    .diagram-grid:has(> :nth-child(7):last-child) > :last-child {
+      grid-column: 1 / -1;
     }
   }
 }

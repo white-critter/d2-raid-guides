@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>왕의 몰락 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="낙인 탈취·발판 연결과 네임드별 핵심 기믹·전멸 조건, 한국어 지도와 영상, 숨겨진 상자 3개, 문양 9곳, 악의의 손길 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_kings-fall_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -53,12 +54,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왕의 몰락 키 아트 — 드레드노트의 거대한 관문 앞에 선 화력팀 6인">
- <img src="./images/hero_kf.jpg" alt="데스티니 가디언즈 왕의 몰락 레이드 키 아트 (드레드노트 관문 앞 화력팀)" class="zoomable-img" width="1920" height="1080" />
+ <img src="./images/hero_kf.jpg" alt="데스티니 가디언즈 왕의 몰락 레이드 키 아트 (드레드노트 관문 앞 화력팀)" class="zoomable-img" width="1920" height="1080" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -126,23 +127,25 @@
  <br />• <strong>빛의 의지 (물리/전기/태양/시공/공허):</strong> 해당 속성 피해를 주는 무기 장착 시 굴복자 전투원에게 더 큰 피해를 줍니다 (중첩 가능).</li>
  <li><strong>마스터 주의점:</strong> 방어막 적 증가 + 구간별 용사 추가. <strong>2넴 전쟁 사제</strong>만 전반부(보호막 기사)와 후반부 50% 이하(과부하 굴복자 홉고블린)로 용사 2종이 함께 나옵니다.</li>
  </ul>
- <div class="table-wrapper" style="margin-top: 10px;">
+ 
+ </article>
+ </div>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="prep-table-caption">
  <table class="data-table">
- <caption>마스터 난이도 구간별 용사 및 방어막 (Shacknews · 나무위키 대조)</caption>
+ <caption id="prep-table-caption">마스터 난이도 구간별 용사 및 방어막 (Shacknews · 나무위키 대조)</caption>
  <thead>
- <tr><th>구간</th><th>추가 용사</th><th>속성 방어막</th></tr>
+ <tr><th scope="col">구간</th><th scope="col">추가 용사</th><th scope="col">속성 방어막</th></tr>
  </thead>
  <tbody>
- <tr><th>0넴 입구</th><td data-label="용사"><strong>과부하</strong>(깃발), <strong>저지 불가</strong>(방패병)</td><td data-label="방어막">공허 (굴복자 시종) / 전기</td></tr>
- <tr><th>1넴 대성당</th><td data-label="용사"><strong>저지 불가</strong> 오우거 (좌·중·우 동시 스폰)</td><td data-label="방어막">태양 (군체 마법사)</td></tr>
- <tr><th>2넴 전쟁 사제</th><td data-label="용사">전반 <strong>보호막</strong> 기사 → 50%↓ <strong>과부하</strong></td><td data-label="방어막">태양(전반) → 공허(후반)</td></tr>
- <tr><th>3넴 골고로스</th><td data-label="용사"><strong>보호막</strong> 기사 (중앙)</td><td data-label="방어막">태양 / 공허</td></tr>
- <tr><th>4넴 딸들</th><td data-label="용사"><strong>보호막</strong> 기사 (발판)</td><td data-label="방어막">전기 (굴복자 백인대장)</td></tr>
- <tr><th>5넴 오릭스</th><td data-label="용사"><strong>과부하</strong> 홉고블린 (발판)</td><td data-label="방어막">전기(기사·백인대장) / 공허(시종)</td></tr>
+ <tr><th scope="row">0넴 입구</th><td><strong>과부하</strong>(깃발), <strong>저지 불가</strong>(방패병)</td><td>공허 (굴복자 시종) / 전기</td></tr>
+ <tr><th scope="row">1넴 대성당</th><td><strong>저지 불가</strong> 오우거 (좌·중·우 동시 스폰)</td><td>태양 (군체 마법사)</td></tr>
+ <tr><th scope="row">2넴 전쟁 사제</th><td>전반 <strong>보호막</strong> 기사 → 50%↓ <strong>과부하</strong></td><td>태양(전반) → 공허(후반)</td></tr>
+ <tr><th scope="row">3넴 골고로스</th><td><strong>보호막</strong> 기사 (중앙)</td><td>태양 / 공허</td></tr>
+ <tr><th scope="row">4넴 딸들</th><td><strong>보호막</strong> 기사 (발판)</td><td>전기 (굴복자 백인대장)</td></tr>
+ <tr><th scope="row">5넴 오릭스</th><td><strong>과부하</strong> 홉고블린 (발판)</td><td>전기(기사·백인대장) / 공허(시종)</td></tr>
  </tbody>
  </table>
- </div>
- </article>
  </div>
  </section>
 
@@ -168,51 +171,51 @@
  <caption id="kf-terms-caption">구간별 핵심 버프/디버프 용어 및 공팟 콜아웃 (나무위키 · 매니페스트 대조)</caption>
  <thead>
  <tr>
- <th>표기 / 용어</th>
- <th>등장 구간</th>
- <th>역할 및 처리 방법 (공팟 콜아웃)</th>
+ <th scope="col">표기 / 용어</th>
+ <th scope="col">등장 구간</th>
+ <th scope="col">역할 및 처리 방법 (공팟 콜아웃)</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>낙인 부여물<br /></th>
- <td data-label="등장">1넴 · 2넴 · 4넴 · 5넴</td>
- <td data-label="역할">D2 신규 핵심 기믹. 적/오브젝트에서 얻어 <strong>상호작용 키</strong>로 타인의 낙인을 빼앗거나(1·2넴) 보스에게서 불멸의 낙인을 훔침(4·5넴).</td>
+ <th scope="row">낙인 부여물<br /></th>
+ <td>1넴 · 2넴 · 4넴 · 5넴</td>
+ <td>D2 신규 핵심 기믹. 적/오브젝트에서 얻어 <strong>상호작용 키</strong>로 타인의 낙인을 빼앗거나(1·2넴) 보스에게서 불멸의 낙인을 훔침(4·5넴).</td>
  </tr>
  <tr>
- <th>해체자의 낙인 / 베 짜는 자의 낙인</th>
- <td data-label="등장">1넴 대성당</td>
- <td data-label="역할">왼쪽(해체자) · 오른쪽(베 짜는 자) 30초 보호막 버프. 토템을 밟아 전멸기를 막고 적을 잡아 죽음 노래꾼의 힘 스택을 모음.</td>
+ <th scope="row">해체자의 낙인 / 베 짜는 자의 낙인</th>
+ <td>1넴 대성당</td>
+ <td>왼쪽(해체자) · 오른쪽(베 짜는 자) 30초 보호막 버프. 토템을 밟아 전멸기를 막고 적을 잡아 죽음 노래꾼의 힘 스택을 모음.</td>
  </tr>
  <tr>
- <th>전수자의 낙인<br /></th>
- <td data-label="등장">2넴 전쟁 사제</td>
- <td data-label="역할">발판 3개를 밟으면 얻는 20초 붉은 오라. 오라 안에 함께 모인 팀원만 보스에게 피해를 입힐 수 있음. 만료 전 탈취 필수.</td>
+ <th scope="row">전수자의 낙인<br /></th>
+ <td>2넴 전쟁 사제</td>
+ <td>발판 3개를 밟으면 얻는 20초 붉은 오라. 오라 안에 함께 모인 팀원만 보스에게 피해를 입힐 수 있음. 만료 전 탈취 필수.</td>
  </tr>
  <tr>
- <th>골고로스의 시선 &amp; 되찾은 빛</th>
- <td data-label="등장">3넴 골고로스</td>
- <td data-label="역할">시선조가 20초간 등 약점을 쏴 어그로를 끌면, 딜조가 천장 거품을 깨고 내려온 되찾은 빛의 웅덩이 안에서 배 약점을 딜함.</td>
+ <th scope="row">골고로스의 시선 &amp; 되찾은 빛</th>
+ <td>3넴 골고로스</td>
+ <td>시선조가 20초간 등 약점을 쏴 어그로를 끌면, 딜조가 천장 거품을 깨고 내려온 되찾은 빛의 웅덩이 안에서 배 약점을 딜함.</td>
  </tr>
  <tr>
- <th>불안정한 빛<br /></th>
- <td data-label="등장">3넴 골고로스</td>
- <td data-label="역할">딜조 중 1명에게 무작위 부여되는 10초 폭탄 디버프. 아군 웅덩이에서 멀리 벗어나 <strong>보스 배 앞</strong>에서 터지면 아군은 살고 보스에 50만+ 추가 피해.</td>
+ <th scope="row">불안정한 빛<br /></th>
+ <td>3넴 골고로스</td>
+ <td>딜조 중 1명에게 무작위 부여되는 10초 폭탄 디버프. 아군 웅덩이에서 멀리 벗어나 <strong>보스 배 앞</strong>에서 터지면 아군은 살고 보스에 50만+ 추가 피해.</td>
  </tr>
  <tr>
- <th>두 차원 사이<br /></th>
- <td data-label="등장">4넴 딸들 · 5넴 오릭스</td>
- <td data-label="역할">흑백 시야가 되어 총기를 쓸 수 없는 주자 상태. 발판을 밟아 만든 공중 투명 길을 밟고 위쪽 빛·낙인 부여물을 주움.</td>
+ <th scope="row">두 차원 사이<br /></th>
+ <td>4넴 딸들 · 5넴 오릭스</td>
+ <td>흑백 시야가 되어 총기를 쓸 수 없는 주자 상태. 발판을 밟아 만든 공중 투명 길을 밟고 위쪽 빛·낙인 부여물을 주움.</td>
  </tr>
  <tr>
- <th>불멸의 낙인<br /></th>
- <td data-label="등장">4넴 딸들 · 5넴 오릭스</td>
- <td data-label="역할">보스/함선에게서 훔치는 무적 오라. 이 돔 안에 있어야 전멸기(딸들 전멸기 및 오릭스 타락한 빛 폭발 피해)를 막음. (오릭스 찬가 제외)</td>
+ <th scope="row">불멸의 낙인<br /></th>
+ <td>4넴 딸들 · 5넴 오릭스</td>
+ <td>보스/함선에게서 훔치는 무적 오라. 이 돔 안에 있어야 전멸기(딸들 전멸기 및 오릭스 타락한 빛 폭발 피해)를 막음. (오릭스 찬가 제외)</td>
  </tr>
  <tr>
- <th>타락한 빛 &amp; 찬가<br /></th>
- <td data-label="등장">5넴 오릭스</td>
- <td data-label="역할">빛 포식자 오우거가 떨어뜨리는 검은 구체. 구체 안에 머물러 타락한 빛 전달 후 폭발 메시지를 보고 중앙 무적 오라로 복귀하면 찬가(전멸기)를 끊고 딜 시작.</td>
+ <th scope="row">타락한 빛 &amp; 찬가<br /></th>
+ <td>5넴 오릭스</td>
+ <td>빛 포식자 오우거가 떨어뜨리는 검은 구체. 구체 안에 머물러 타락한 빛 전달 후 폭발 메시지를 보고 중앙 무적 오라로 복귀하면 찬가(전멸기)를 끊고 딜 시작.</td>
  </tr>
  </tbody>
  </table>
@@ -301,7 +304,7 @@
  </ul>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 없음 (해당 쌍만 리셋):</strong> 30초를 넘기거나 성물을 든 채 떨어지면 그 쌍만 리셋됩니다. 레이드가 전멸하지는 않습니다.</li>
  <li><strong>타이머 함정 (D2 변경점):</strong> 2명 중 1명이라도 성물을 집으면 양쪽 모두 30초 타이머가 보이지 않아도 돌아갑니다.</li>
@@ -469,7 +472,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>시간 임박 시 마중 나가기:</strong> 교대자가 늦어 내 낙인이 3초 이하로 남으면 토템 위에서 죽지 말고 계단 쪽으로 뛰어나와 교대자와 닿아 낙인을 먼저 넘깁니다. 잠시 토템을 비워도 금방 다시 밟으면 삽니다.</li>
  <li><strong>3번 문양 위치:</strong> 왼쪽(해체자) 구역 2층 난간 벽에 <a href="#sec-chests">3번 문양</a>이 숨어 있습니다.</li>
@@ -581,7 +584,7 @@
  </div>
  </div>
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 (이글거리는 격류):</strong> 오라가 끝나고 <em>"전쟁사제가 눈을 소환합니다."</em> 자막이 뜨면 전원 약속된 비석 1개 뒤에 숨어야 합니다. 숨은 비석은 파괴되므로 4페이즈 안에 잡지 못하면 전멸합니다.</li>
  <li><strong>낙인 만료:</strong> 전수자의 낙인(20초)은 만료 전에 빼앗아 이어 가야 합니다. 만료되면 즉사합니다.</li>
@@ -662,8 +665,8 @@
  </button>
  <figcaption>직전 구간 '골고로스의 지하실' · ①(우하)→②(좌상)→③(좌하)→④(좌중)→⑤(우중) 발판 밟으면 중앙 상자 개방 (클릭 시 확대)</figcaption>
  </figure>
- <figure class="diagram-sub-item" style="display:flex; flex-direction:column; justify-content:center;">
- <figure class="video-figure" style="margin:0;">
+ <div class="diagram-sub-item">
+ <figure class="video-figure">
  <button type="button" class="video-facade" data-yt-id="LI9a1eC_pMg" data-yt-start="430" data-caption="3넴 골고로스 압축 공략 (시루s)">
  <img src="./images/yt_LI9a1eC_pMg.jpg" alt="시루s 3넴 골고로스 공략 썸네일" loading="lazy" width="480" height="360" />
  <span class="video-play">영상으로 보기</span>
@@ -671,7 +674,7 @@
  </button>
  <figcaption>3넴 골고로스 핵심 영상 (시루s · 7:10) · <a href="https://www.youtube.com/watch?v=LI9a1eC_pMg&amp;t=430s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
  </figure>
- </figure>
+ </div>
  </div>
  </figure>
 
@@ -709,7 +712,7 @@
  </div>
  </div>
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 (폐허의 비석):</strong> 시선을 놓쳐 천장에 수포가 남으면 안쪽(출구 쪽) 폐허의 비석에 문양이 차고, 6칸이 차면 전멸합니다. D2에서는 죽어도 칸이 차지 않습니다.</li>
  <li><strong>불안정한 빛 즉사:</strong> 불안정한 빛(10초)에 걸린 사람이 웅덩이 안에서 그대로 터지면 4명이 한꺼번에 즉사합니다. 걸리면 바로 웅덩이 밖 골고로스 배 앞으로 뛰어나갑니다.</li>
@@ -830,7 +833,7 @@
  </div>
  </div>
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 (해체의 만가):</strong> 2분 해체의 만가가 끝나기 전에 불멸의 낙인을 훔치지 못하면 전멸합니다. 낙인의 오라 안에서만 전멸기 폭발을 버틸 수 있습니다.</li>
  <li><strong>남은 딸 처치:</strong> 한 딸을 먼저 죽였으면 다음 회차에는 남은 딸을 잡아야 생존합니다.</li>
@@ -915,8 +918,8 @@
  </button>
  <figcaption>딜 페이즈 · 타락한 빛 기폭으로 찬가를 끊으면 가슴 약점이 열림 · 불멸의 낙인 안에서 사격 (클릭 시 확대)</figcaption>
  </figure>
- <figure class="diagram-sub-item" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
- <figure class="video-figure" style="margin:0;">
+ <div class="diagram-sub-item">
+ <figure class="video-figure">
  <button type="button" class="video-facade" data-yt-id="LI9a1eC_pMg" data-yt-start="723" data-caption="5넴 오릭스 압축 공략 (시루s)">
  <img src="./images/yt_LI9a1eC_pMg.jpg" alt="시루s 5넴 오릭스 공략 썸네일" loading="lazy" width="480" height="360" />
  <span class="video-play">영상으로 보기</span>
@@ -924,7 +927,7 @@
  </button>
  <figcaption>5넴 오릭스 요약 (시루s · 12:03) · <a href="https://www.youtube.com/watch?v=LI9a1eC_pMg&amp;t=723s" target="_blank" rel="noopener">YouTube에서 열기</a></figcaption>
  </figure>
- </figure>
+ </div>
  </div>
  </figure>
 
@@ -982,7 +985,7 @@
  </div>
  </div>
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 (찬가):</strong> 타락한 빛을 기폭해 찬가를 끊지 못하면 전멸합니다. 기폭할 때 중앙 무적 오라 밖에 있으면 폭발에 맞아 죽습니다.</li>
  <li><strong>오릭스의 그림자 · 최후의 발악:</strong> 어둠 차원 안의 그림자를 6명 모두 끌려가기 전까지 못 잡으면 전멸합니다. 발악 단계에서는 오우거 2마리의 타락한 빛 2개를 쓰는 동안 잡아야 합니다.</li>
@@ -1029,7 +1032,7 @@
  </figure>
  </div>
 
- <figure class="diagram-figure" style="margin-top: 16px;">
+ <figure class="diagram-figure">
  <div class="diagram-grid">
  <figure class="diagram-sub-item">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="0넴 차원문 아래층 기준 문양 3개 확인 위치 — 입구에서 천장과 좌·우 벽 3개를 보고 기억 (Shacknews)">
@@ -1047,16 +1050,16 @@
  </figure>
 
  <div class="danger-box">
- <h4>문양 퍼즐 주의사항 (오폭 · 리셋 방지)</h4>
+ <h3>문양 퍼즐 주의사항 (오폭 · 리셋 방지)</h3>
  <ul>
  <li><strong>오폭 금지 (특히 3번 1넴 / 4번 2넴):</strong> 유탄·폭발 탄약·수류탄 등이 빗나가 다른 문양을 맞추면 순서가 틀어집니다. 전투가 끝난 뒤 정밀 무기로 확인하고 쏘는 것이 안전합니다.</li>
  <li><strong>단일 인스턴스 필수:</strong> 궤도로 나갔다 재입장하면 초기화됩니다. 3개를 모두 정확히 활성화하면 화면 하단에 <em>"룬이 당신의 공물을 인식합니다…"</em> 문구가 뜹니다.</li>
  </ul>
  </div>
 
- <details style="margin-top: 14px;">
+ <details>
  <summary><strong>문양 1~9번 상세 인게임 스크린샷 펼치기 (Shacknews)</strong></summary>
- <div class="diagram-grid" style="margin-top: 12px;">
+ <div class="diagram-grid">
  <figure class="diagram-sub-item">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 문양 — 입구 차원문 이후 점프맵 첫 큰 등불 아래쪽 벽 (Shacknews)">
  <img src="./images/rune_01.jpg" alt="1번 문양 위치 (입구 후 점프맵 입구)" class="zoomable-img" loading="lazy" width="2560" height="1440" />
@@ -1168,7 +1171,7 @@
  </article>
 </div>
 
- <div class="video-grid" style="margin-top: 14px;">
+ <div class="video-grid">
  <figure class="video-figure">
  <button type="button" class="video-facade" data-yt-id="SvyatNIqjZs" data-yt-start="0" data-caption="1넴 도전: 남의 떡이 더 큰 법 (시루s)">
  <img src="./images/yt_SvyatNIqjZs.jpg" alt="시루s 1넴 도전 영상 썸네일" loading="lazy" width="480" height="360" />
@@ -1202,7 +1205,7 @@
  </figure>
  </div>
 
- <div class="sub-card" style="margin-top: 14px;">
+ <div class="sub-card">
  <h3>전투 업적 및 칭호 특별 업적 (매니페스트 공식명)</h3>
  <ul class="bullet-list">
  <li><strong>0넴 · 신중히 던져 넣기:</strong> 모든 플레이어가 1회씩 반납하기 전에 같은 플레이어가 2번 반납 금지.</li>
@@ -1286,54 +1289,54 @@
  <caption id="kf-loot-caption">왕의 몰락 네임드별 드랍 무기 및 방어구 (Blueberries.gg 2026-06 최신 표 · 매니페스트 정식명)</caption>
  <thead>
  <tr>
- <th>네임드</th>
- <th>드랍 무기</th>
- <th>드랍 방어구</th>
- <th>비고 / 대용사 프레임</th>
+ <th scope="col">네임드</th>
+ <th scope="col">드랍 무기</th>
+ <th scope="col">드랍 방어구</th>
+ <th scope="col">비고 / 대용사 프레임</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>0넴 · 영혼의 전당 (입구)</th>
- <td data-label="무기"><strong>첼시스의 비운</strong> (공허 정찰 소총)</td>
- <td data-label="방어구">직업 아이템</td>
- <td data-label="비고">Blueberries 2026-06 표의 Opening area 기준 · 인포그래픽(v1.1)은 퀼림의 종착지도 함께 표기</td>
+ <th scope="row">0넴 · 영혼의 전당 (입구)</th>
+ <td><strong>첼시스의 비운</strong> (공허 정찰 소총)</td>
+ <td>직업 아이템</td>
+ <td>Blueberries 2026-06 표의 Opening area 기준 · 인포그래픽(v1.1)은 퀼림의 종착지도 함께 표기</td>
  </tr>
  <tr>
- <th>1넴 · 대성당 (토템)</th>
- <td data-label="무기"><strong>첼시스의 비운</strong> (공허 정찰 소총)<br /><strong>퀼림의 종착지</strong> (시공 기관총)</td>
- <td data-label="방어구">가슴, 다리, 직업 아이템</td>
- <td data-label="비고">첼시스의 비운(정밀=보호막) · 퀼림(고위력=저지 불가) — 인포그래픽 v1.1 기준 입구 항목에 직업 아이템 분리 표기</td>
+ <th scope="row">1넴 · 대성당 (토템)</th>
+ <td><strong>첼시스의 비운</strong> (공허 정찰 소총)<br /><strong>퀼림의 종착지</strong> (시공 기관총)</td>
+ <td>가슴, 다리, 직업 아이템</td>
+ <td>첼시스의 비운(정밀=보호막) · 퀼림(고위력=저지 불가) — 인포그래픽 v1.1 기준 입구 항목에 직업 아이템 분리 표기</td>
  </tr>
  <tr>
- <th>2넴 · 전쟁 사제</th>
- <td data-label="무기"><strong>머레인의 공격</strong> (물리 파동 소총)<br /><strong>야스민의 불복종</strong> (물리 저격총)<br />(+ v1.1 인포그래픽: <strong>퀼림의 종착지</strong> 병기)</td>
- <td data-label="방어구">팔, 가슴</td>
- <td data-label="비고">머레인(적응형=보호막) · 야스민(적응형=보호막)</td>
+ <th scope="row">2넴 · 전쟁 사제</th>
+ <td><strong>머레인의 공격</strong> (물리 파동 소총)<br /><strong>야스민의 불복종</strong> (물리 저격총)<br />(+ v1.1 인포그래픽: <strong>퀼림의 종착지</strong> 병기)</td>
+ <td>팔, 가슴</td>
+ <td>머레인(적응형=보호막) · 야스민(적응형=보호막)</td>
  </tr>
  <tr>
- <th>3넴 · 골고로스</th>
- <td data-label="무기"><strong>자울리의 파멸</strong> (태양 핸드 캐논)<br /><strong>미드하의 결단</strong> (전기 융합 소총)<br /><strong>퀼림의 종착지</strong> (시공 기관총)<br />(+ v1.1 인포그래픽: <strong>첼시스의 비운</strong> 병기)</td>
- <td data-label="방어구">머리(투구), 다리</td>
- <td data-label="비고">자울리의 파멸(적응형=보호막 · 폭발 탄약+백열 최고 인기) · 미드하(고위력=저지 불가 · 충전 점발사격)</td>
+ <th scope="row">3넴 · 골고로스</th>
+ <td><strong>자울리의 파멸</strong> (태양 핸드 캐논)<br /><strong>미드하의 결단</strong> (전기 융합 소총)<br /><strong>퀼림의 종착지</strong> (시공 기관총)<br />(+ v1.1 인포그래픽: <strong>첼시스의 비운</strong> 병기)</td>
+ <td>머리(투구), 다리</td>
+ <td>자울리의 파멸(적응형=보호막 · 폭발 탄약+백열 최고 인기) · 미드하(고위력=저지 불가 · 충전 점발사격)</td>
  </tr>
  <tr>
- <th>4넴 · 오릭스의 딸들</th>
- <td data-label="무기"><strong>머레인의 공격</strong> (물리 파동 소총)<br /><strong>야스민의 불복종</strong> (물리 저격총)<br /><strong>자울리의 파멸</strong> (태양 핸드 캐논)<br />(+ v1.1 인포그래픽: <strong>첼시스의 비운</strong> 병기)</td>
- <td data-label="방어구">팔, 가슴</td>
- <td data-label="비고">1차·2차 클리어 빠르며 주무기·저격 집중 파밍 구간</td>
+ <th scope="row">4넴 · 오릭스의 딸들</th>
+ <td><strong>머레인의 공격</strong> (물리 파동 소총)<br /><strong>야스민의 불복종</strong> (물리 저격총)<br /><strong>자울리의 파멸</strong> (태양 핸드 캐논)<br />(+ v1.1 인포그래픽: <strong>첼시스의 비운</strong> 병기)</td>
+ <td>팔, 가슴</td>
+ <td>1차·2차 클리어 빠르며 주무기·저격 집중 파밍 구간</td>
  </tr>
  <tr>
- <th>5넴 · 오릭스</th>
- <td data-label="무기"><strong>이전 전 구간 전설 무기 중 랜덤 1종</strong><br />+ <strong>악의의 손길</strong> (경이 물리 정찰 소총)</td>
- <td data-label="방어구">머리(투구), 팔 (+전체 부위)</td>
- <td data-label="비고">문양 퍼즐 3개 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가 생성 + 상점 첫 구매 확정 심안</td>
+ <th scope="row">5넴 · 오릭스</th>
+ <td><strong>이전 전 구간 전설 무기 중 랜덤 1종</strong><br />+ <strong>악의의 손길</strong> (경이 물리 정찰 소총)</td>
+ <td>머리(투구), 팔 (+전체 부위)</td>
+ <td>문양 퍼즐 3개 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가 생성 + 상점 첫 구매 확정 심안</td>
  </tr>
  </tbody>
  </table>
  </div>
 
- <div class="sub-card" style="margin-top: 16px;">
+ <div class="sub-card">
  <h3>기원 속성 · 방어구 세트 보너스 · 추천 레이드 보상 규칙 (9.7.0)</h3>
  <ul class="bullet-list">
  <li><strong>기원 속성 — 범람:</strong> 아군 근처에서 재장전하면 기본 탄창 용량 이상으로 초과 장전됩니다(활 시위 속도 · 검 충전 속도 향상).</li>
@@ -1362,10 +1365,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 19 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1409,7 +1412,10 @@
  </section>
 
  <!-- 14. 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1430,14 +1436,17 @@
           <li><strong>영문 LFG 인포그래픽 (Brother Rafiki · u/Terminalfury · u/Taux — Imgur 원본):</strong> <a href="https://imgur.com/a/FbkoE0f" target="_blank" rel="noopener noreferrer">https://imgur.com/a/FbkoE0f</a> · <a href="https://imgur.com/a/NZ5I8a0" target="_blank" rel="noopener noreferrer">https://imgur.com/a/NZ5I8a0</a> · <a href="https://imgur.com/a/T88FhlJ" target="_blank" rel="noopener noreferrer">https://imgur.com/a/T88FhlJ</a></li>
           <li><strong>Bungie 공식 매니페스트 (무기·방어구·개조 부품·속성·업적·도전 정식 한국어 표기 대조):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>

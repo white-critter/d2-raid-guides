@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>악몽의 뿌리 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="빛/어둠 노드 연결과 네임드별 핵심 기믹·전멸 조건, 한국어 지도·GIF·영상, 조건부 최종성 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_root_of_nightmares_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -51,12 +52,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악몽의 뿌리 테라포밍된 목격자 피라미드 기함">
- <img src="./images/hero_ron.jpg" alt="데스티니 가디언즈 악몽의 뿌리 레이드 전경 키 아트" class="zoomable-img" width="1920" height="1080" />
+ <img src="./images/hero_ron.jpg" alt="데스티니 가디언즈 악몽의 뿌리 레이드 전경 키 아트" class="zoomable-img" width="1920" height="1080" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -161,36 +162,36 @@
  <caption id="ron-terms-caption">공용 버프 · 전멸기 · 노드 규칙 정리</caption>
  <thead>
  <tr>
- <th>기믹 / 버프</th>
- <th>획득 / 발동 조건</th>
- <th>효과 및 핵심 주의점</th>
+ <th scope="col">기믹 / 버프</th>
+ <th scope="col">획득 / 발동 조건</th>
+ <th scope="col">효과 및 핵심 주의점</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>빛의 들판 / 어둠의 유동</th>
- <td data-label="획득">빛(하얀) 또는 어둠(주황) 모체 노드(버프를 주는 오라 노드 · 공팟 콜아웃) 오라 안에서 사격</td>
- <td data-label="효과"><strong>20초</strong> 지속. 다음 미완성 노드로 가는 실선이 보입니다. 그 노드를 쏴 연결하거나(2넴) 무적 향기 몹을 타격할 수 있습니다. 같은 모체 노드에서 버프를 3회 획득(사격)하면 오라가 다음 연결 노드로 전진합니다.</td>
+ <th scope="row">빛의 들판 / 어둠의 유동</th>
+ <td>빛(하얀) 또는 어둠(주황) 모체 노드(버프를 주는 오라 노드 · 공팟 콜아웃) 오라 안에서 사격</td>
+ <td><strong>20초</strong> 지속. 다음 미완성 노드로 가는 실선이 보입니다. 그 노드를 쏴 연결하거나(2넴) 무적 향기 몹을 타격할 수 있습니다. 같은 모체 노드에서 버프를 3회 획득(사격)하면 오라가 다음 연결 노드로 전진합니다.</td>
  </tr>
  <tr>
- <th>노드 분열 (사고 원인)</th>
- <td data-label="발생">버프를 가진 팀원이 있는 상태에서 모체 노드를 재사격</td>
- <td data-label="결과"><em>"광휘의 노드가 분열되었습니다"</em>(어둠 쪽은 <em>"어둠의 노드가 분열되었습니다"</em>) 문구가 뜨고 버프 구체가 몇 초간 사라져 연결이 끊깁니다. 모체 노드는 <strong>러너가 다음 노드를 연결해 버프를 쓴 직후</strong>에만 다시 쏩니다.</td>
+ <th scope="row">노드 분열 (사고 원인)</th>
+ <td>버프를 가진 팀원이 있는 상태에서 모체 노드를 재사격</td>
+ <td><em>"광휘의 노드가 분열되었습니다"</em>(어둠 쪽은 <em>"어둠의 노드가 분열되었습니다"</em>) 문구가 뜨고 버프 구체가 몇 초간 사라져 연결이 끊깁니다. 모체 노드는 <strong>러너가 다음 노드를 연결해 버프를 쓴 직후</strong>에만 다시 쏩니다.</td>
  </tr>
  <tr>
- <th>빛의 피난처 / 어둠의 피난처</th>
- <td data-label="생성">빛 버프로 이미 연결된 어둠 노드(모체 오라 제외) 사격 → 어둠의 피난처<br />어둠 버프로 이미 연결된 빛 노드(모체 오라 제외) 사격 → 빛의 피난처</td>
- <td data-label="효과">피난처에 들어가면 약 15초 보호 버프가 붙고, 다시 밟으면 갱신됩니다. 4넴은 <strong>네자렉 어깨 파괴 파동 색</strong>(노랑=어둠, 푸른 흰색=빛)과 같은 피난처를 밟아야 삽니다. 4넴 피난처는 이미 연결된 반대 속성 노드 중 모체 오라가 없는 노드(보통 반대편 1번 노드)를 쏴야 생깁니다. 오라가 떠 있는 모체 노드를 쏘면 그 구역 버프만 받습니다.</td>
+ <th scope="row">빛의 피난처 / 어둠의 피난처</th>
+ <td>빛 버프로 이미 연결된 어둠 노드(모체 오라 제외) 사격 → 어둠의 피난처<br />어둠 버프로 이미 연결된 빛 노드(모체 오라 제외) 사격 → 빛의 피난처</td>
+ <td>피난처에 들어가면 약 15초 보호 버프가 붙고, 다시 밟으면 갱신됩니다. 4넴은 <strong>네자렉 어깨 파괴 파동 색</strong>(노랑=어둠, 푸른 흰색=빛)과 같은 피난처를 밟아야 삽니다. 4넴 피난처는 이미 연결된 반대 속성 노드 중 모체 오라가 없는 노드(보통 반대편 1번 노드)를 쏴야 생깁니다. 오라가 떠 있는 모체 노드를 쏘면 그 구역 버프만 받습니다.</td>
  </tr>
  <tr>
- <th>행성 통찰 / 행성 친화 / 행성 변화</th>
- <td data-label="발생">3넴 지상파 부관(거상) 처치</td>
- <td data-label="효과">거상 막타를 친 수호자가 행성 통찰로 자기 구역 행성의 빛/어둠을 식별합니다. 행성 아래에서 상호작용(행성 조율)하면 행성 친화(행성 소지 상태 · 사망해도 유지)가 붙습니다. 행성 변화 타이머가 끝나기 전에 목적지에서 상호작용(행성 정렬)해 넣습니다.</td>
+ <th scope="row">행성 통찰 / 행성 친화 / 행성 변화</th>
+ <td>3넴 지상파 부관(거상) 처치</td>
+ <td>거상 막타를 친 수호자가 행성 통찰로 자기 구역 행성의 빛/어둠을 식별합니다. 행성 아래에서 상호작용(행성 조율)하면 행성 친화(행성 소지 상태 · 사망해도 유지)가 붙습니다. 행성 변화 타이머가 끝나기 전에 목적지에서 상호작용(행성 정렬)해 넣습니다.</td>
  </tr>
  <tr>
- <th>전멸 타이머</th>
- <td data-label="발생">1넴 광범위한 공포 · 2넴 축출 임박(Imminent Expulsion)</td>
- <td data-label="효과">1넴은 약 30초에서 시작하고 박해자를 잡을 때마다 약 30초 연장됩니다. 2넴은 층마다 약 2분이며 연장 수단이 없습니다. 0초가 되면 전멸합니다.</td>
+ <th scope="row">전멸 타이머</th>
+ <td>1넴 광범위한 공포 · 2넴 축출 임박(Imminent Expulsion)</td>
+ <td>1넴은 약 30초에서 시작하고 박해자를 잡을 때마다 약 30초 연장됩니다. 2넴은 층마다 약 2분이며 연장 수단이 없습니다. 0초가 되면 전멸합니다.</td>
  </tr>
  </tbody>
  </table>
@@ -356,7 +357,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>광범위한 공포 0초 도달:</strong> 타이머(약 30초) 안에 그 구역 노드를 다 잇거나 박해자를 잡아 연장하지 못하면 전멸합니다. 구역을 완성하면 <em>"증오가 멈춥니다"</em> 문구와 함께 타이머가 잠시 멈춥니다.</li>
  <li><strong>노드 분열 사고:</strong> 러너가 버프를 들고 가는 중에 다른 사람이 모체 노드를 쏘면 노드가 사라져 시간을 크게 잃습니다.</li>
@@ -521,7 +522,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>축출 임박 약 2분 초과:</strong> 한 층 노드 12개(빛 1~6 + 어둠 1~6)를 약 2분 안에 다 못 이으면 벽이 밀려와 전원 낙사합니다. 박해자처럼 타이머를 늘릴 수단은 없습니다.</li>
  <li><strong>단독 모체 사격으로 노드 분열:</strong> 잡몹조가 버프를 받으려고 러너가 뛰는 도중 모체 노드를 혼자 쏘면 러너 진행이 끊겨 2분 초과로 이어집니다.</li>
@@ -749,7 +750,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>행성 충돌 전멸:</strong> 정렬을 제한 시간 안에 못 끝내거나(1차 정렬 기회는 총 3회 — Steam 한국어 가이드), 2차에서 중앙 3행성과 다른 색 행성을 넣으면 행성이 충돌해 전멸합니다.</li>
  <li><strong>거상 막타 스틸:</strong> 중앙 잡몹조나 다른 사람이 지상파 부관 거상 막타를 치면 발판 담당이 행성 색을 못 봅니다.</li>
@@ -908,7 +909,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>피난처 색 오판:</strong> 어깨 파동 색과 반대되는 피난처를 밟으면 전멸 파동(압도적인 에너지 · Overwhelming Energy)에 전멸합니다.</li>
  <li><strong>모체 노드 사격:</strong> 오라가 떠 있는 모체 노드를 쏘면 피난처가 아니라 버프만 받습니다. 이미 연결된 다른 노드(보통 1번)를 쏩니다.</li>
@@ -966,7 +967,7 @@
 
  <div class="sub-card">
  <h3>확정 빨간 테두리 (심안 공명 상자) — 시작 3씨앗 &amp; 3개 숨은 방 퍼즐 (단일 런 필수)</h3>
- <p style="margin-bottom: 10px;">
+ <p>
  레이드 시작 지점 광장에서 계단과 통로를 지나면 정면 왼쪽 거대 식물 덩어리에 빛/어둠 구체(씨앗) 3개가 박혀 있습니다(왼쪽부터 1·2·3번 방 순서). 아래 3개 방에 들어가 시작 3씨앗과 <strong>정확히 같은 속성(빛=하양 / 어둠=주황)의 노드만</strong> 반대쪽 빈 노드로 연결합니다.
  성공하면 "당신의 행동이 뿌리를 내립니다…"(Your actions take root…), 3방을 모두 마치면 "대단한 수확이 기다립니다…"(A great harvest awaits…) 문구가 뜹니다. 네자렉 처치 후 낫이 떨어진 자리 왼쪽에 확정 상자가 생깁니다.
  </p>
@@ -1142,42 +1143,42 @@
  <caption id="ron-loot-caption">악몽의 뿌리 네임드별 드랍 무기 및 방어구 (한국어 공식 무기명 · 인포그래픽과 대조 완료)</caption>
  <thead>
  <tr>
- <th>네임드</th>
- <th>드랍 무기 (전부 심안 공명 패턴 5개로 제작 가능)</th>
- <th>드랍 방어구 (워록 증오 · 헌터 두려움 · 타이탄 괴로움)</th>
- <th>추천 속성 / 파밍 포인트</th>
+ <th scope="col">네임드</th>
+ <th scope="col">드랍 무기 (전부 심안 공명 패턴 5개로 제작 가능)</th>
+ <th scope="col">드랍 방어구 (워록 증오 · 헌터 두려움 · 타이탄 괴로움)</th>
+ <th scope="col">추천 속성 / 파밍 포인트</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>1넴 · 대재앙</th>
- <td data-label="드랍 무기"><strong>브라이어의 경멸</strong> (태양 선형 융합 소총)<br /><strong>코락시스의 괴로움</strong> (초월 중화기 유탄 발사기)<br /><strong>네사의 봉헌</strong> (공허 정밀 납탄 산탄총)</td>
- <td data-label="드랍 방어구">머리(투구), 팔, 가슴</td>
- <td data-label="비고">브라이어의 경멸(<em>탄약 되감기/재구성 + 집중된 분노·포위</em>) · 네사의 봉헌(<em>재구성 + 초인과적 친화</em>)</td>
+ <th scope="row">1넴 · 대재앙</th>
+ <td><strong>브라이어의 경멸</strong> (태양 선형 융합 소총)<br /><strong>코락시스의 괴로움</strong> (초월 중화기 유탄 발사기)<br /><strong>네사의 봉헌</strong> (공허 정밀 납탄 산탄총)</td>
+ <td>머리(투구), 팔, 가슴</td>
+ <td>브라이어의 경멸(<em>탄약 되감기/재구성 + 집중된 분노·포위</em>) · 네사의 봉헌(<em>재구성 + 초인과적 친화</em>)</td>
  </tr>
  <tr>
- <th>2넴 · 분열</th>
- <td data-label="드랍 무기"><strong>마이켈의 숭배</strong> (초월 속사 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>네사의 봉헌</strong> (공허 산탄총)</td>
- <td data-label="드랍 방어구">팔, 가슴, 다리</td>
- <td data-label="비고">아카시아의 실의(<em>탄약 되감기/재구성 + 백열</em>) 더블 스페셜·태양 빌드 최상위권</td>
+ <th scope="row">2넴 · 분열</th>
+ <td><strong>마이켈의 숭배</strong> (초월 속사 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>네사의 봉헌</strong> (공허 산탄총)</td>
+ <td>팔, 가슴, 다리</td>
+ <td>아카시아의 실의(<em>탄약 되감기/재구성 + 백열</em>) 더블 스페셜·태양 빌드 최상위권</td>
  </tr>
  <tr>
- <th>3넴 · 대우주</th>
- <td data-label="드랍 무기"><strong>마이켈의 숭배</strong> (초월 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>루퍼스의 분노</strong> (초월 속사 자동 소총)</td>
- <td data-label="드랍 방어구">가슴, 다리, 직업 아이템</td>
- <td data-label="비고"><strong>루퍼스의 분노</strong>(<em>재구성/폭파 전문가·탄약 되감기 + 초인과적 친화·대상 조준·부화</em>) 1순위 인기 무기</td>
+ <th scope="row">3넴 · 대우주</th>
+ <td><strong>마이켈의 숭배</strong> (초월 보조 무기)<br /><strong>코락시스의 괴로움</strong> (초월 유탄)<br /><strong>아카시아의 실의</strong> (태양 추적 소총)<br /><strong>루퍼스의 분노</strong> (초월 속사 자동 소총)</td>
+ <td>가슴, 다리, 직업 아이템</td>
+ <td><strong>루퍼스의 분노</strong>(<em>재구성/폭파 전문가·탄약 되감기 + 초인과적 친화·대상 조준·부화</em>) 1순위 인기 무기</td>
  </tr>
  <tr>
- <th>4넴 · 네자렉</th>
- <td data-label="드랍 무기"><strong>이전 전투의 모든 전설 무기 6종 중 랜덤</strong><br />+ <strong>조건부 최종성 (시공 경이 산탄총)</strong></td>
- <td data-label="드랍 방어구">머리(투구), 다리, 직업 아이템</td>
- <td data-label="비고">3방 퍼즐 성공 시 네자렉 옆에 <strong>확정 빨간 테두리 상자</strong> 추가 스폰</td>
+ <th scope="row">4넴 · 네자렉</th>
+ <td><strong>이전 전투의 모든 전설 무기 6종 중 랜덤</strong><br />+ <strong>조건부 최종성 (시공 경이 산탄총)</strong></td>
+ <td>머리(투구), 다리, 직업 아이템</td>
+ <td>3방 퍼즐 성공 시 네자렉 옆에 <strong>확정 빨간 테두리 상자</strong> 추가 스폰</td>
  </tr>
  </tbody>
  </table>
  </div>
 
- <div class="sub-card" style="margin-top: 16px;">
+ <div class="sub-card">
  <h3>기원 속성 · 강화 제작 · 방어구 세트 보너스 · 확정 빨테 2중 획득</h3>
  <ul class="bullet-list">
  <li><strong>주간 최대 2개 확정 심안 공명(빨간 테두리):</strong> 3방 퍼즐 보너스 상자(주 1회 1개)와 별개로, 막넴 네자렉 최종 전리품 상자에서 <strong>정복의 전리품 20개</strong>(2023년 인포그래픽 기준 · 9.7.0 이후 가격은 다시 확인하지 못함)로 주 1회 심안 공명 무기를 구매할 수 있습니다. (패턴을 모두 모은 뒤에는 심안 상자에서 5단계 방어구가 나올 수 있습니다.)</li>
@@ -1204,10 +1205,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 18 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1250,7 +1251,10 @@
  </section>
 
  <!-- 12. 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1277,14 +1281,17 @@
           <li><strong>YouTube · 시루s (숨겨진 노드 퍼즐 3곳 위치 영상):</strong> <a href="https://www.youtube.com/watch?v=TjfqQOSwo4E" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=TjfqQOSwo4E</a></li>
           <li><strong>Bungie 공식 매니페스트 (무기·속성·업적·도전·칭호 한국어 정식 명칭 대조):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>

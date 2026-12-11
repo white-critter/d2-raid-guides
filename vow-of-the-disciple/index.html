@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>신봉자의 서약 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="문양 26종 한국어 정식 명칭표와 네임드별 핵심 기믹·전멸 조건, 한국어 지도·영상, 문양 방 9곳, 공동의 의무 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_vow-of-the-disciple_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -52,12 +53,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="신봉자의 서약 키 아트 — 사바툰의 왕좌 세계 늪에 가라앉은 피라미드 앞의 화력팀">
- <img src="./images/hero_votd.jpg" alt="데스티니 가디언즈 신봉자의 서약 레이드 키 아트 (가라앉은 피라미드와 화력팀 6명)" class="zoomable-img" width="1920" height="1080" />
+ <img src="./images/hero_votd.jpg" alt="데스티니 가디언즈 신봉자의 서약 레이드 키 아트 (가라앉은 피라미드와 화력팀 6명)" class="zoomable-img" width="1920" height="1080" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -191,26 +192,26 @@
  <caption id="votd-glyph-caption">문양 26종 — 한국어 정식 명칭 · 생김새 한 줄 (그림은 위 문양표 참고)</caption>
  <thead>
  <tr>
- <th>분류</th>
- <th>정식 명칭</th>
- <th>생김새로 기억하기 · 쓰이는 곳</th>
+ <th scope="col">분류</th>
+ <th scope="col">정식 명칭</th>
+ <th scope="col">생김새로 기억하기 · 쓰이는 곳</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>방 문양 (9)</th>
- <td data-label="명칭">증여 · 진입 · 교감 · 숭배 · 중단 · 기억 · 살생 · 애도 · 흡입</td>
- <td data-label="생김새"><strong>증여</strong> 아래로 뻗은 붉은 두 손 · <strong>진입</strong> 흰 A자 기둥 아래 빨간 반원 · <strong>교감</strong> 부채꼴 빛줄기와 삼각형 · <strong>숭배</strong> 두 팔 벌린 주황색 사람 · <strong>중단</strong> 빨간 사각형 · <strong>기억</strong> 사람 머리(뇌) · <strong>살생</strong> 금 간 판에 빨간 원과 흰 쐐기 · <strong>애도</strong> 가슴에 검은 원이 뚫린 흰 사람 · <strong>흡입</strong> 깔때기를 머리에 인 사람. 1넴의 방 9곳 이름이자 문양 방 퍼즐 문양입니다.</td>
+ <th scope="row">방 문양 (9)</th>
+ <td>증여 · 진입 · 교감 · 숭배 · 중단 · 기억 · 살생 · 애도 · 흡입</td>
+ <td><strong>증여</strong> 아래로 뻗은 붉은 두 손 · <strong>진입</strong> 흰 A자 기둥 아래 빨간 반원 · <strong>교감</strong> 부채꼴 빛줄기와 삼각형 · <strong>숭배</strong> 두 팔 벌린 주황색 사람 · <strong>중단</strong> 빨간 사각형 · <strong>기억</strong> 사람 머리(뇌) · <strong>살생</strong> 금 간 판에 빨간 원과 흰 쐐기 · <strong>애도</strong> 가슴에 검은 원이 뚫린 흰 사람 · <strong>흡입</strong> 깔때기를 머리에 인 사람. 1넴의 방 9곳 이름이자 문양 방 퍼즐 문양입니다.</td>
  </tr>
  <tr>
- <th>오벨리스크 문양 (13)</th>
- <td data-label="명칭">사바툰 · 수호자 · 승천 차원 · 함대 · 검은 심장 · 목격자 · 지구 · 벌레 · 군체 · 탑 · 경멸자 · 검은 정원 · 사랑</td>
- <td data-label="생김새"><strong>사바툰</strong> 청록 W자 날개 · <strong>수호자</strong> 빛 날개를 단 파란 사람 · <strong>승천 차원</strong> 위아래 대칭 청록 배 · <strong>함대</strong> 주황 원 안 검은 삼각형 여러 개 · <strong>검은 심장</strong> 청록 원 안 검은 덩어리 · <strong>목격자</strong> 검은 로브 인물 · <strong>지구</strong> 파란 행성 · <strong>벌레</strong> 주황 바탕의 흰 뱀 · <strong>군체</strong> 초록 눈 세 개 · <strong>탑</strong> 흰 원 앞 십자형 건물 · <strong>경멸자</strong> 마름모 안 주황 문장 · <strong>검은 정원</strong> 청록·빨강 가로 띠 · <strong>사랑</strong> 분홍 꽃. 오벨리스크·토템·문 위에 정답으로 뜨는 문양입니다(방 문양·구역 문양도 섞여 나옵니다).</td>
+ <th scope="row">오벨리스크 문양 (13)</th>
+ <td>사바툰 · 수호자 · 승천 차원 · 함대 · 검은 심장 · 목격자 · 지구 · 벌레 · 군체 · 탑 · 경멸자 · 검은 정원 · 사랑</td>
+ <td><strong>사바툰</strong> 청록 W자 날개 · <strong>수호자</strong> 빛 날개를 단 파란 사람 · <strong>승천 차원</strong> 위아래 대칭 청록 배 · <strong>함대</strong> 주황 원 안 검은 삼각형 여러 개 · <strong>검은 심장</strong> 청록 원 안 검은 덩어리 · <strong>목격자</strong> 검은 로브 인물 · <strong>지구</strong> 파란 행성 · <strong>벌레</strong> 주황 바탕의 흰 뱀 · <strong>군체</strong> 초록 눈 세 개 · <strong>탑</strong> 흰 원 앞 십자형 건물 · <strong>경멸자</strong> 마름모 안 주황 문장 · <strong>검은 정원</strong> 청록·빨강 가로 띠 · <strong>사랑</strong> 분홍 꽃. 오벨리스크·토템·문 위에 정답으로 뜨는 문양입니다(방 문양·구역 문양도 섞여 나옵니다).</td>
  </tr>
  <tr>
- <th>구역 판독 문양 (4)</th>
- <td data-label="명칭">피라미드 · 여행자 · 어둠 · 빛</td>
- <td data-label="생김새"><strong>피라미드</strong> 검은 삼각형 · <strong>여행자</strong> 흰 원 · <strong>어둠</strong> 검은 소용돌이 · <strong>빛</strong> 흰 방사형. 1넴에서 <em>피라미드/여행자</em>는 맵 좌우 구역, <em>어둠/빛</em>은 방 안의 좌우를 가리키고, 4넴 딜 구역의 네 모서리 기둥도 이 네 문양으로 고정입니다.</td>
+ <th scope="row">구역 판독 문양 (4)</th>
+ <td>피라미드 · 여행자 · 어둠 · 빛</td>
+ <td><strong>피라미드</strong> 검은 삼각형 · <strong>여행자</strong> 흰 원 · <strong>어둠</strong> 검은 소용돌이 · <strong>빛</strong> 흰 방사형. 1넴에서 <em>피라미드/여행자</em>는 맵 좌우 구역, <em>어둠/빛</em>은 방 안의 좌우를 가리키고, 4넴 딜 구역의 네 모서리 기둥도 이 네 문양으로 고정입니다.</td>
  </tr>
  </tbody>
  </table>
@@ -221,46 +222,46 @@
  <caption id="votd-terms-caption">공용 기믹 · 버프/디버프 · 공팟 콜아웃 정리</caption>
  <thead>
  <tr>
- <th>기믹 / 용어</th>
- <th>발생 · 획득</th>
- <th>효과 및 핵심 주의점</th>
+ <th scope="col">기믹 / 용어</th>
+ <th scope="col">발생 · 획득</th>
+ <th scope="col">효과 및 핵심 주의점</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>오벨리스크 · 공물 반납</th>
- <td data-label="발생">1넴 3개, 2넴 층마다 1개. 삼각기둥 3면에 문양 9개</td>
- <td data-label="효과">정답 문양을 <strong>짧은 시간 안에 전부</strong> 쏩니다(쏜 문양은 잠깐 점등됐다가 꺼짐). 성공하면 <em>"오벨리스크가 당신의 공물을 수락합니다"</em>, 틀리거나 늦으면 <em>"…거부합니다"</em>가 뜨고 문양이 섞이며 전멸 게이지가 찹니다. 오벨리스크의 노란 게이지가 가득 차면 전멸입니다.</td>
+ <th scope="row">오벨리스크 · 공물 반납</th>
+ <td>1넴 3개, 2넴 층마다 1개. 삼각기둥 3면에 문양 9개</td>
+ <td>정답 문양을 <strong>짧은 시간 안에 전부</strong> 쏩니다(쏜 문양은 잠깐 점등됐다가 꺼짐). 성공하면 <em>"오벨리스크가 당신의 공물을 수락합니다"</em>, 틀리거나 늦으면 <em>"…거부합니다"</em>가 뜨고 문양이 섞이며 전멸 게이지가 찹니다. 오벨리스크의 노란 게이지가 가득 차면 전멸입니다.</td>
  </tr>
  <tr>
- <th>토템 (문양 기둥)</th>
- <td data-label="발생">문양 3칸이 세로로 붙은 사각 기둥. 전 구간에 등장</td>
- <td data-label="효과">정답의 단서나 겹치는 문양을 보여 줍니다. 공팟 콜아웃은 "토템"·"기둥". 4넴에서는 기둥에 방출 위력을 반납합니다.</td>
+ <th scope="row">토템 (문양 기둥)</th>
+ <td>문양 3칸이 세로로 붙은 사각 기둥. 전 구간에 등장</td>
+ <td>정답의 단서나 겹치는 문양을 보여 줍니다. 공팟 콜아웃은 "토템"·"기둥". 4넴에서는 기둥에 방출 위력을 반납합니다.</td>
  </tr>
  <tr>
- <th>어둠 단편 (공팟 콜아웃 "쐐기")</th>
- <td data-label="발생">주황빛이 도는 작은 피라미드 조각. 전 구간</td>
- <td data-label="효과">쏘면 문이 열리고 닫히거나 발판이 바뀝니다. 1넴 시작, 2넴 문양 방 문, 점프맵 발판, 숨겨진 상자·문양 방 스위치가 전부 이것입니다. 4넴에서 룰크가 머리 위에 만드는 큰 것은 깨서 흡수 위력을 얻습니다.</td>
+ <th scope="row">어둠 단편 (공팟 콜아웃 "쐐기")</th>
+ <td>주황빛이 도는 작은 피라미드 조각. 전 구간</td>
+ <td>쏘면 문이 열리고 닫히거나 발판이 바뀝니다. 1넴 시작, 2넴 문양 방 문, 점프맵 발판, 숨겨진 상자·문양 방 스위치가 전부 이것입니다. 4넴에서 룰크가 머리 위에 만드는 큰 것은 깨서 흡수 위력을 얻습니다.</td>
  </tr>
  <tr>
- <th>만연한 어둠</th>
- <td data-label="발생">늪 정차 중 · 2넴 문양 방 안 · 3넴 2번째 방부터 상시 · 4넴</td>
- <td data-label="효과">중첩될수록 화면이 어두워지고 <strong>10중첩이면 즉사</strong>합니다. 원인을 벗어나면 서서히 줄고, 3넴은 방패 유물의 막기로만 지울 수 있습니다. 시작 문구 <em>"심연 속에서 익사합니다…"</em>, 중단 문구 <em>"심연에서 일어납니다."</em></td>
+ <th scope="row">만연한 어둠</th>
+ <td>늪 정차 중 · 2넴 문양 방 안 · 3넴 2번째 방부터 상시 · 4넴</td>
+ <td>중첩될수록 화면이 어두워지고 <strong>10중첩이면 즉사</strong>합니다. 원인을 벗어나면 서서히 줄고, 3넴은 방패 유물의 막기로만 지울 수 있습니다. 시작 문구 <em>"심연 속에서 익사합니다…"</em>, 중단 문구 <em>"심연에서 일어납니다."</em></td>
  </tr>
  <tr>
- <th>문자파수꾼</th>
- <td data-label="발생">1·3·4넴. 경멸자 족장 또는 굴복자 방패병 정예</td>
- <td data-label="효과">잡으면 그 자리에 문양이 드러납니다. 3·4넴에서 경멸자 쪽 문양은 유물·버프가 없는 사람만, 굴복자 쪽(공명의 문자파수꾼)은 유물·버프가 있는 사람만 봅니다. 양쪽이 불러 준 문양 중 <strong>겹치는 것</strong>이 정답입니다. 공팟 콜아웃 "파수꾼"·"족장".</td>
+ <th scope="row">문자파수꾼</th>
+ <td>1·3·4넴. 경멸자 족장 또는 굴복자 방패병 정예</td>
+ <td>잡으면 그 자리에 문양이 드러납니다. 3·4넴에서 경멸자 쪽 문양은 유물·버프가 없는 사람만, 굴복자 쪽(공명의 문자파수꾼)은 유물·버프가 있는 사람만 봅니다. 양쪽이 불러 준 문양 중 <strong>겹치는 것</strong>이 정답입니다. 공팟 콜아웃 "파수꾼"·"족장".</td>
  </tr>
  <tr>
- <th>약해진 지지자</th>
- <td data-label="발생">1넴·2넴. 경멸자 잠복자 정예 2기</td>
- <td data-label="효과">플레이어 대신 오벨리스크를 공격해 전멸 게이지를 빠르게 채웁니다. 방어조·잡몹조의 1순위 처치 대상입니다(1넴 업적 내가 신호할게를 노릴 때만 일부러 늦게 잡습니다).</td>
+ <th scope="row">약해진 지지자</th>
+ <td>1넴·2넴. 경멸자 잠복자 정예 2기</td>
+ <td>플레이어 대신 오벨리스크를 공격해 전멸 게이지를 빠르게 채웁니다. 방어조·잡몹조의 1순위 처치 대상입니다(1넴 업적 내가 신호할게를 노릴 때만 일부러 늦게 잡습니다).</td>
  </tr>
  <tr>
- <th>흡수 위력 / 방출 위력</th>
- <td data-label="발생">4넴. 어둠 단편(또는 딜 구역의 월도)을 마지막으로 깬 사람</td>
- <td data-label="효과">흡수 위력(약 45초)은 중앙 발판에서 다른 두 명에게 넘길 수 있고, 룰크의 광선에 맞으면 방출 위력으로 바뀌어 정답 기둥에 반납할 수 있습니다. 타이머가 다 되면 그 사람은 사망합니다. 한국어 표기는 나무위키 기준입니다.</td>
+ <th scope="row">흡수 위력 / 방출 위력</th>
+ <td>4넴. 어둠 단편(또는 딜 구역의 월도)을 마지막으로 깬 사람</td>
+ <td>흡수 위력(약 45초)은 중앙 발판에서 다른 두 명에게 넘길 수 있고, 룰크의 광선에 맞으면 방출 위력으로 바뀌어 정답 기둥에 반납할 수 있습니다. 타이머가 다 되면 그 사람은 사망합니다. 한국어 표기는 나무위키 기준입니다.</td>
  </tr>
  </tbody>
  </table>
@@ -517,7 +518,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>오벨리스크 게이지 가득 참:</strong> 세 오벨리스크 중 하나라도 노란 게이지가 다 차면 전원 사망합니다.</li>
  <li>원인은 지지자 방치, 문자파수꾼 처치 지연, 공물 거부(오답·시간 초과)입니다.</li>
@@ -728,7 +729,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>관리자 도착 (신성한 비물질화):</strong> 9문양을 지우기 전에 관리자가 오벨리스크에 닿으면 전멸합니다. 문양조가 늦어질수록 보스조가 더 오래 버텨야 합니다.</li>
  <li><strong>오벨리스크 게이지:</strong> 보스를 아무리 잘 막아도 오벨리스크의 주황 게이지가 다 차면 전멸입니다. 지지자 방치와 공물 거부가 원인입니다.</li>
@@ -1057,7 +1058,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>종결의 공명 0초:</strong> 유물을 집는 순간부터 도는 전멸 타이머입니다.</li>
  <li>모래시계 처치와 쐐기 반납으로만 회복됩니다. 문양 오답은 15초를 깎습니다.</li>
@@ -1254,7 +1255,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>흡수 위력 끊김:</strong> 버프를 가진 사람이 전부 죽거나 시간을 넘기면 룰크가 큰 쐐기를 다시 만들고 문양도 처음부터 다시 봐야 합니다.</li>
  <li>되풀이하면 쐐기가 무적이 되어 만연한 어둠으로 전멸합니다.</li>
@@ -1332,7 +1333,7 @@
 
  <div class="sub-card">
  <h3>확정 빨간 테두리 (심안 공명 상자) — 기준 기둥 3문양 &amp; 문양 방 9곳 (단일 런 필수)</h3>
- <p style="margin-bottom: 10px;">
+ <p>
  늪을 지나 피라미드에 들어선 첫 방(풀밭) 가운데로 달리면 문양 3개가 뜬 기준 기둥이 솟습니다. 이 세 문양과 같은 이름의 문양 방을 찾아 들어가, 벽의 판을 쏴 문양을 켭니다. 모든 문양 방은 근처의 어둠 단편(쐐기)을 쏴야 문이 열립니다. 잘못 켠 문양은 다시 쏘면 꺼집니다(Shacknews). 세 번째 정답을 켜면 문양이 잠기며 신봉자가 공물을 받아들였다는 문구(영문 <em>"The Disciple recognizes your offering…"</em>)가 뜨고, 룰크 처치 후 월도 옆에 보너스 상자가 생깁니다. <strong>한 번에 끝까지 깨는 런</strong>이어야 하며, 이미 퍼즐을 푼 팀에 중간 합류해도 상자를 받습니다.
  </p>
  <figure class="diagram-figure">
@@ -1398,21 +1399,21 @@
  <caption id="votd-rooms-caption">문양 방 9곳 — 진행 순서대로 (나무위키 · Shacknews · Destinypedia 교차 확인)</caption>
  <thead>
  <tr>
- <th>문양</th>
- <th>구간</th>
- <th>찾는 법</th>
+ <th scope="col">문양</th>
+ <th scope="col">구간</th>
+ <th scope="col">찾는 법</th>
  </tr>
  </thead>
  <tbody>
- <tr><th>① 피라미드</th><td data-label="구간">늪 → 낙하 직후</td><td data-label="찾는 법">낙하해 착지하면 뒤돌아봅니다. 1넴 가는 길 반대편에 문이 있고 옆의 쐐기를 쏩니다.</td></tr>
- <tr><th>② 증여</th><td data-label="구간">1넴 직전</td><td data-label="찾는 법">문양 벽 방 다음, 얼어붙은 형체 액자가 있는 방. 오른쪽으로 돌아 1넴으로 나가지 말고 맞은편 문 위의 쐐기를 쏩니다.</td></tr>
- <tr><th>③ 어둠</th><td data-label="구간">1넴 경기장 (시작 전)</td><td data-label="찾는 법">입구 기준 왼쪽의 스핑크스 같은 석상. 발 사이(머리 아래)의 쐐기를 쏘면 석상 옆 문이 열립니다.</td></tr>
- <tr><th>④ 여행자</th><td data-label="구간">1넴 → 2넴 사이</td><td data-label="찾는 법">붉은(보랏빛) 정육면체가 놓인 방. 턱 위로 올라가 반대편 잠긴 문 위의 쐐기를 쏩니다.</td></tr>
- <tr><th>⑤ 숭배</th><td data-label="구간">2넴 발악 층(4층)</td><td data-label="찾는 법">관리자를 잡은 뒤 딜 발판 왼쪽 벽의 쐐기를 쏘고, 뒤돌아 열린 문으로 들어갑니다.</td></tr>
- <tr><th>⑥ 빛</th><td data-label="구간">점프맵 1번 방</td><td data-label="찾는 법">발판을 바꾸는 첫 쐐기가 있는 방. 그 반대편 석상 머리 위의 쐐기를 쏘면 석상 오른쪽 문이 열립니다.</td></tr>
- <tr><th>⑦ 중단</th><td data-label="구간">점프맵 · 2번 상자 방 아래</td><td data-label="찾는 법">2번 숨겨진 상자 옆 구멍으로 내려간 방. 들어가자마자 오른쪽 기둥의 먼 오른편 뒤쪽에 쐐기가 있습니다.</td></tr>
- <tr><th>⑧ 수호자</th><td data-label="구간">3넴 클리어 후 계단</td><td data-label="찾는 법">왼쪽 계단을 다 올라 왼쪽 기둥 너머 플랫폼 끝에서 오른쪽 먼 공중의 쐐기를 쏩니다. 문은 왼쪽 계단을 내려가는 방향의 회색 기둥 뒤편 — 계단 옆 기둥 턱을 밟고 올라가 들어갑니다.</td></tr>
- <tr><th>⑨ 살생</th><td data-label="구간">4넴 직전 수직 통로 꼭대기</td><td data-label="찾는 법">맨 위층에서 보스 방을 등지고 정반대편 공중의 쐐기를 쏩니다. 보스 방을 볼 때 오른쪽(쐐기를 쏜 자리에서는 왼쪽) 문이 열립니다.</td></tr>
+ <tr><th scope="row">① 피라미드</th><td>늪 → 낙하 직후</td><td>낙하해 착지하면 뒤돌아봅니다. 1넴 가는 길 반대편에 문이 있고 옆의 쐐기를 쏩니다.</td></tr>
+ <tr><th scope="row">② 증여</th><td>1넴 직전</td><td>문양 벽 방 다음, 얼어붙은 형체 액자가 있는 방. 오른쪽으로 돌아 1넴으로 나가지 말고 맞은편 문 위의 쐐기를 쏩니다.</td></tr>
+ <tr><th scope="row">③ 어둠</th><td>1넴 경기장 (시작 전)</td><td>입구 기준 왼쪽의 스핑크스 같은 석상. 발 사이(머리 아래)의 쐐기를 쏘면 석상 옆 문이 열립니다.</td></tr>
+ <tr><th scope="row">④ 여행자</th><td>1넴 → 2넴 사이</td><td>붉은(보랏빛) 정육면체가 놓인 방. 턱 위로 올라가 반대편 잠긴 문 위의 쐐기를 쏩니다.</td></tr>
+ <tr><th scope="row">⑤ 숭배</th><td>2넴 발악 층(4층)</td><td>관리자를 잡은 뒤 딜 발판 왼쪽 벽의 쐐기를 쏘고, 뒤돌아 열린 문으로 들어갑니다.</td></tr>
+ <tr><th scope="row">⑥ 빛</th><td>점프맵 1번 방</td><td>발판을 바꾸는 첫 쐐기가 있는 방. 그 반대편 석상 머리 위의 쐐기를 쏘면 석상 오른쪽 문이 열립니다.</td></tr>
+ <tr><th scope="row">⑦ 중단</th><td>점프맵 · 2번 상자 방 아래</td><td>2번 숨겨진 상자 옆 구멍으로 내려간 방. 들어가자마자 오른쪽 기둥의 먼 오른편 뒤쪽에 쐐기가 있습니다.</td></tr>
+ <tr><th scope="row">⑧ 수호자</th><td>3넴 클리어 후 계단</td><td>왼쪽 계단을 다 올라 왼쪽 기둥 너머 플랫폼 끝에서 오른쪽 먼 공중의 쐐기를 쏩니다. 문은 왼쪽 계단을 내려가는 방향의 회색 기둥 뒤편 — 계단 옆 기둥 턱을 밟고 올라가 들어갑니다.</td></tr>
+ <tr><th scope="row">⑨ 살생</th><td>4넴 직전 수직 통로 꼭대기</td><td>맨 위층에서 보스 방을 등지고 정반대편 공중의 쐐기를 쏩니다. 보스 방을 볼 때 오른쪽(쐐기를 쏜 자리에서는 왼쪽) 문이 열립니다.</td></tr>
  </tbody>
  </table>
  </div>
@@ -1483,7 +1484,7 @@
  </article>
  </div>
 
- <div class="sub-card" style="margin-top: 16px;">
+ <div class="sub-card">
  <h3>전투 업적 4종 (칭호 진행)</h3>
  <ul class="bullet-list">
  <li><strong>1넴 · 내가 신호할게:</strong> 약해진 지지자를 오벨리스크를 공격하기 시작한 뒤에만 처치합니다.</li>
@@ -1558,42 +1559,42 @@
  <caption id="votd-loot-caption">신봉자의 서약 네임드별 드랍 무기 및 방어구 (한국어 공식 무기명 · Blueberries.gg 2026-06 표 및 인포그래픽과 대조 완료)</caption>
  <thead>
  <tr>
- <th>네임드</th>
- <th>드랍 무기</th>
- <th>드랍 방어구 (공명하는 분노)</th>
- <th>비고</th>
+ <th scope="col">네임드</th>
+ <th scope="col">드랍 무기</th>
+ <th scope="col">드랍 방어구 (공명하는 분노)</th>
+ <th scope="col">비고</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>1넴 · 취득물</th>
- <td data-label="드랍 무기"><strong>굴복</strong> (물리 기관단총)<br /><strong>구제</strong> (시공 융합 소총)<br /><strong>격변</strong> (태양 선형 융합 소총)</td>
- <td data-label="드랍 방어구">머리(투구), 가슴, 다리</td>
- <td data-label="비고">격변은 중화기 선형 융합 소총 — 나무위키가 이 레이드 무기 속성으로 <em>미끼와 스위치</em>·<em>교묘한 속임수</em>를 소개</td>
+ <th scope="row">1넴 · 취득물</th>
+ <td><strong>굴복</strong> (물리 기관단총)<br /><strong>구제</strong> (시공 융합 소총)<br /><strong>격변</strong> (태양 선형 융합 소총)</td>
+ <td>머리(투구), 가슴, 다리</td>
+ <td>격변은 중화기 선형 융합 소총 — 나무위키가 이 레이드 무기 속성으로 <em>미끼와 스위치</em>·<em>교묘한 속임수</em>를 소개</td>
  </tr>
  <tr>
- <th>2넴 · 관리자</th>
- <td data-label="드랍 무기"><strong>굴복</strong> (물리 기관단총)<br /><strong>은밀</strong> (전기 파동 소총)<br /><strong>격변</strong> (태양 선형 융합 소총)<br /><strong>관용</strong> (전기 유탄 발사기)</td>
- <td data-label="드랍 방어구">머리(투구), 팔, 직업 아이템</td>
- <td data-label="비고"><strong>관용</strong>은 파동 프레임 특수 유탄 발사기 — 잡몹 정리용 인기 무기</td>
+ <th scope="row">2넴 · 관리자</th>
+ <td><strong>굴복</strong> (물리 기관단총)<br /><strong>은밀</strong> (전기 파동 소총)<br /><strong>격변</strong> (태양 선형 융합 소총)<br /><strong>관용</strong> (전기 유탄 발사기)</td>
+ <td>머리(투구), 팔, 직업 아이템</td>
+ <td><strong>관용</strong>은 파동 프레임 특수 유탄 발사기 — 잡몹 정리용 인기 무기</td>
  </tr>
  <tr>
- <th>3넴 · 전시</th>
- <td data-label="드랍 무기"><strong>굴복</strong> (물리 기관단총)<br /><strong>구제</strong> (시공 융합 소총)</td>
- <td data-label="드랍 방어구">가슴, 다리</td>
- <td data-label="비고">무기 2종 · 방어구 2부위로 후보가 가장 좁음</td>
+ <th scope="row">3넴 · 전시</th>
+ <td><strong>굴복</strong> (물리 기관단총)<br /><strong>구제</strong> (시공 융합 소총)</td>
+ <td>가슴, 다리</td>
+ <td>무기 2종 · 방어구 2부위로 후보가 가장 좁음</td>
  </tr>
  <tr>
- <th>4넴 · 룰크</th>
- <td data-label="드랍 무기"><strong>은밀</strong> (전기 파동 소총)<br /><strong>루브라이의 몰락</strong> (태양 월도)<br /><strong>관용</strong> (전기 유탄 발사기)<br />+ <strong>공동의 의무</strong> (공허 경이 파동 소총) · 촉매제</td>
- <td data-label="드랍 방어구">머리(투구), 팔, 직업 아이템</td>
- <td data-label="비고">루브라이의 몰락은 룰크 전용 드랍 · 문양 방 퍼즐 성공 시 <strong>확정 빨간 테두리 상자</strong> 추가</td>
+ <th scope="row">4넴 · 룰크</th>
+ <td><strong>은밀</strong> (전기 파동 소총)<br /><strong>루브라이의 몰락</strong> (태양 월도)<br /><strong>관용</strong> (전기 유탄 발사기)<br />+ <strong>공동의 의무</strong> (공허 경이 파동 소총) · 촉매제</td>
+ <td>머리(투구), 팔, 직업 아이템</td>
+ <td>루브라이의 몰락은 룰크 전용 드랍 · 문양 방 퍼즐 성공 시 <strong>확정 빨간 테두리 상자</strong> 추가</td>
  </tr>
  </tbody>
  </table>
  </div>
 
- <div class="sub-card" style="margin-top: 16px;">
+ <div class="sub-card">
  <h3>기원 속성 · 강화 제작 · 방어구 세트 보너스 · 확정 빨테</h3>
  <ul class="bullet-list">
  <li><strong>주간 확정 심안 공명(빨간 테두리) 2개:</strong> ① <a href="#sec-chests">문양 방 퍼즐</a> 보너스 상자(주 1회). ② 룰크 처치 후 남는 <em>루브라이의 몰락</em>(레이드 상점)에서 <strong>정복의 전리품</strong>으로 구매 — 그 주 첫 구매 무기는 심안 공명 확정입니다. 가격은 나무위키 본문에 20개로 적혀 있습니다(같은 문서의 다른 문단은 25개로 적어 불일치 — Blueberries.gg는 마스터의 숙련자 무기가 25개라고 설명). 패턴을 모두 모은 뒤에는 심안 상자에서 5단계 방어구가 나올 수 있습니다(Blueberries.gg).</li>
@@ -1622,10 +1623,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 18 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1668,7 +1669,10 @@
  </section>
 
  <!-- 13. 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1696,14 +1700,17 @@
           <li><strong>YouTube · 시루s (숨겨진 문양방 9개 위치 영상):</strong> <a href="https://www.youtube.com/watch?v=WxVIgz19AD8" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=WxVIgz19AD8</a></li>
           <li><strong>Bungie 공식 매니페스트 (무기·방어구·속성·업적·도전·활동 한국어 정식 명칭 대조):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>

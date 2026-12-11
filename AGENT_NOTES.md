@@ -657,3 +657,25 @@
   - 테스트 브라우저는 같은 `?v=` 주소의 CSS를 캐시함 → 자산 버전을 올린 뒤 CSS를 또 고치면 옛 CSS로 검사됨. CSS를 고친 뒤에는 CDP `Network.clearBrowserCache`로 캐시를 비우고 검사.
   - 숨은 스위처 패널의 그림을 스크립트로 바로 누르면 창의 버전 탭은 페이지에서 고른 탭(첫 탭)을 표시함 — 사용자는 숨은 그림을 누를 수 없어 실제 문제 아님. 스크린샷은 페이지 탭을 먼저 눌러 보이게 한 뒤 열기.
   - 쓴 스크립트: `.playwright-mcp/lb_fit_test.js`(전수 검사, 머리말이 그림보다 넓은 단독 그림·좁은 그림 카드 목록 포함), `lb_tall_shots.js`(긴 그림 스크린샷).
+
+---
+
+## 12. UI/UX 디자인 전수 검수 및 개선 (2026-12-11, `?v=20261211a`)
+
+허브 및 10개 공략 전 페이지를 FHD 가로(1920×1080)·중간 폭(1366×1080)·FHD 세로(1080×1920)·듀얼 모니터 절반 폭(960×1080)에서 점검하고 16개 개선 사항을 반영함.
+
+- **Critical 버그 3건 해결**:
+  - 상단 바 `.topbar-tabs`에 `position: relative; scroll-padding-inline: 28px;` 추가 및 `guide.js` `setActiveLink()`를 `getBoundingClientRect()` 기준 계산으로 바꿔, 좌측 브랜드 폭(`~170px`)만큼 어긋나며 활성 탭이 우측 페이드 마스크에 잘리던 현상 제거.
+  - 크로타의 최후·영겁의 사막·왕의 몰락·구원의 경계 `#sec-prep`의 `.meta-grid > .sub-card` 안에 중첩돼 세로 1~2글자 기둥을 만들던 4개 요약 표를 `.meta-grid` 바깥 전체 폭(`#prep-table-caption`)으로 이동.
+  - `.data-table thead th` 무조건 `white-space: nowrap`을 첫 열(`:first-child`)에만 한정해 `1080×1920` 드랍표 가로 잘림을 해소하고, `initTableScrollHints()` + `.table-wrapper.can-scroll-left/right` 인셋 그림자로 스크롤 가능 힌트 추가.
+- **실사용 UX 개선 5건**:
+  - `1920×1080`(`@media (min-width: 1440px) and (max-height: 1150px)`)에서 전투 구간 주 지도 높이 상한을 `52dvb`로 조정하고 카드/섹션 여백을 다듬어 핵심 카드와 주 지도가 첫 화면에 함께 들어오도록 개선(글자 크기는 동일하게 유지).
+  - `@media (max-width: 1024px)` 추가 및 `<=1280px` 패널 정렬(`align-items: start`) 보완으로 듀얼 모니터 절반 스냅(`960×1080`)에서도 카드·영상·체크리스트·촉매제 패널이 1열로 여유 있게 배치되도록 개선.
+  - `1440px+` 역할 탭 + 전멸 박스 병렬 배치를 `align-items: start`로 바꿔 우측 전멸 박스 하단 빈 붉은 여백과 탭 전환 시 높이 흔들림 제거.
+  - 카드형 확대 이미지(`.chest-card-media`, `.chest-card-media-pair`, `.red-border-media`, `.catalyst-media`) 우측 하단에 `"확대"` 배지(`::after`)를 추가하고, 라이트박스 헤더 우측 `.lightbox-actions`에 `"이미지 클릭: 확대·맞춤"` 힌트를 고정 배치(SVG 시 숨김).
+  - 핵심만 보기(`focus-mode`) `.section-expand-btn`을 첫 숨김 상세 블록 바로 앞에 삽입해 펼친 뒤 스크롤 없이 제자리에서 접을 수 있게 하고, 숨김 구성(역할별 설명 · 에픽 변경점 · 풀이 표)에 맞춰 버튼 문구 동적 생성.
+- **접근성(WCAG 2.2) & 구조 정리 8건**:
+  - 루트 `font-size` 미지정 상태에서 `guide.css`와 허브 `index.html` 모든 `font-size`를 `rem`(및 `rem + vw` `clamp()`)으로 전환하고 `<meta name="text-scale" content="scale" />` 추가(기본 16px 환경 렌더링 크기는 0.0px 단위 동일 유지).
+  - `"목표"`·`"조 분배"`·`"전멸"` 배지를 `guide.js`(`initKeyCardLabels()`, `initOverview()`)에서 DOM `<span>`으로 삽입(CSS `::before`는 JS 실행 전 폴백으로 유지)하고 `.key-steps > li::before`에 `/ ""` 대체 텍스트 억제 추가.
+  - 허브(`index.html`)와 10개 공략의 `<header>`/`<main tabindex="-1">`/`<footer>` 최상위 랜드마크 분리(`.footer-shell`), 섹션 직계 `.danger-box` 헤딩 `<h4>` → `<h3>` 정상화, `#main-progress-bar-wrap` `aria-labelledby="main-progress-label"` 연결, 전체 `<th>` `scope="col"`/`"row"` 부여 및 레거시 `data-label` 제거, `setActiveLink` `aria-current="location"` 추가, 인라인 링크 `padding-block: 3px`로 클릭 높이 `>=24px` 확보, 히어로 첫 이미지 `fetchpriority="high"` 적용.
+  - 허브 `index.html`에 `출시 순 / 쉬운 순 / 어려운 순` 정렬 토글 추가 및 10개 `.raid-thumb` 크기 속성·`loading="lazy"` 부여, 전 페이지 잔여 인라인 `style="margin…"` 제거(`guide.css` 공통 규칙으로 통합).

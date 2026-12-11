@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>유리 금고 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="문 열기부터 아테온까지 네임드별 핵심 기믹·전멸 조건, 한국어 지도와 영상, 숨겨진 상자 4곳, 벡스 신화배격자 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_vog_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -53,12 +54,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="유리 금고 레이드 키 아트">
- <img src="./images/hero_vog.jpg" alt="데스티니 가디언즈 유리 금고 레이드" class="zoomable-img" width="1600" height="900" />
+ <img src="./images/hero_vog.jpg" alt="데스티니 가디언즈 유리 금고 레이드" class="zoomable-img" width="1600" height="900" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -131,30 +132,30 @@
  <caption id="class-setup-caption">직업별 공팟 표준 세팅 및 핵심 경이 방어구</caption>
  <thead>
  <tr>
- <th>직업</th>
- <th>추천 하위직업 &amp; 궁극기</th>
- <th>핵심 경이 방어구</th>
- <th>공팟 핵심 역할</th>
+ <th scope="col">직업</th>
+ <th scope="col">추천 하위직업 &amp; 궁극기</th>
+ <th scope="col">핵심 경이 방어구</th>
+ <th scope="col">공팟 핵심 역할</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>워록</th>
- <td data-label="하위직업">태양 <strong>빛의 샘 (공팟 콜 "빛샘")</strong> (0~4넴) / 프리즘·공허·태양 (5넴)</td>
- <td data-label="경이 방어구">달빛의 장화 (아군 화력 지원), 스타파이어 프로토콜 / 진리의 지성 (5넴 수류탄 폭딜), 불사조 프로토콜 (1·2넴)</td>
- <td data-label="핵심 역할">3넴/5넴 딜 자리 <strong>빛의 샘 설치</strong>, 5넴 시간의 복수 중 융합 수류탄 연속 투척 딜</td>
+ <th scope="row">워록</th>
+ <td>태양 <strong>빛의 샘 (공팟 콜 "빛샘")</strong> (0~4넴) / 프리즘·공허·태양 (5넴)</td>
+ <td>달빛의 장화 (아군 화력 지원), 스타파이어 프로토콜 / 진리의 지성 (5넴 수류탄 폭딜), 불사조 프로토콜 (1·2넴)</td>
+ <td>3넴/5넴 딜 자리 <strong>빛의 샘 설치</strong>, 5넴 시간의 복수 중 융합 수류탄 연속 투척 딜</td>
  </tr>
  <tr>
- <th>타이탄</th>
- <td data-label="하위직업">전기 <strong>천둥충돌 ("천충")</strong> / 공허 <strong>새벽의 수호물·황혼의 병기</strong></td>
- <td data-label="경이 방어구">유성의 흉갑, 위험한 추진력 (로켓 덤핑), 합성 근육 (잡몹·와이번 컷)</td>
- <td data-label="핵심 역할">3·5넴 <strong>유성의 흉갑 천둥충돌</strong> 극딜, 0·1·4넴 집결 방벽·과부하 차단 및 와이번 처리</td>
+ <th scope="row">타이탄</th>
+ <td>전기 <strong>천둥충돌 ("천충")</strong> / 공허 <strong>새벽의 수호물·황혼의 병기</strong></td>
+ <td>유성의 흉갑, 위험한 추진력 (로켓 덤핑), 합성 근육 (잡몹·와이번 컷)</td>
+ <td>3·5넴 <strong>유성의 흉갑 천둥충돌</strong> 극딜, 0·1·4넴 집결 방벽·과부하 차단 및 와이번 처리</td>
  </tr>
  <tr>
- <th>헌터</th>
- <td data-label="하위직업">태양 <strong>황금 총: 명사수</strong> / 공허 <strong>그림자사격: 함정 ("닻")</strong></td>
- <td data-label="경이 방어구">천공의 쏙독새 (3·5넴 황금 총), 오르페우스 보호 장구 (1·4넴 닻), 별 포식자의 비늘</td>
- <td data-label="핵심 역할">5넴 전송 전/후 <strong>천공의 쏙독새 황금 총</strong> 폭딜(시간의 복수 동안 2~3회 사용), 1·4넴 닻으로 보주·생존 지원, 고르곤 미궁 투명화</td>
+ <th scope="row">헌터</th>
+ <td>태양 <strong>황금 총: 명사수</strong> / 공허 <strong>그림자사격: 함정 ("닻")</strong></td>
+ <td>천공의 쏙독새 (3·5넴 황금 총), 오르페우스 보호 장구 (1·4넴 닻), 별 포식자의 비늘</td>
+ <td>5넴 전송 전/후 <strong>천공의 쏙독새 황금 총</strong> 폭딜(시간의 복수 동안 2~3회 사용), 1·4넴 닻으로 보주·생존 지원, 고르곤 미궁 투명화</td>
  </tr>
  </tbody>
  </table>
@@ -176,66 +177,66 @@
  <caption id="terms-caption">인게임 정식 명칭 vs 한국 공팟 국룰 콜아웃</caption>
  <thead>
  <tr>
- <th>구분</th>
- <th>인게임 정식 명칭 (영문)</th>
- <th>한국 공팟 국룰 콜아웃</th>
- <th>설명 및 주의사항</th>
+ <th scope="col">구분</th>
+ <th scope="col">인게임 정식 명칭 (영문)</th>
+ <th scope="col">한국 공팟 국룰 콜아웃</th>
+ <th scope="col">설명 및 주의사항</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>성물</th>
- <td data-label="인게임 명칭">성물 (통칭 아이기스)</td>
- <td data-label="국룰 콜아웃"><strong>방패 / 방패수 / 렐릭</strong></td>
- <td data-label="설명">3·4·5넴 핵심 도구. 막기(가드)로 정화 보호막, 궁극기 키로 에너지탄 발사(보호막 파괴). 바닥에 떨어뜨리면 <strong>10초</strong> 안에 다시 주워야 하고, 못 주우면 전멸합니다.</td>
+ <th scope="row">성물</th>
+ <td>성물 (통칭 아이기스)</td>
+ <td><strong>방패 / 방패수 / 렐릭</strong></td>
+ <td>3·4·5넴 핵심 도구. 막기(가드)로 정화 보호막, 궁극기 키로 에너지탄 발사(보호막 파괴). 바닥에 떨어뜨리면 <strong>10초</strong> 안에 다시 주워야 하고, 못 주우면 전멸합니다.</td>
  </tr>
  <tr>
- <th>디버프</th>
- <td data-label="인게임 명칭">부정 대상 (Marked for Negation)</td>
- <td data-label="국룰 콜아웃"><strong>부정 / 독 / 웅덩이 밟음</strong></td>
- <td data-label="설명">1~3넴에서 광신자가 죽은 자리의 빛나는 웅덩이를 밟거나 오라클 순서를 틀리면 걸립니다. 기사단원의 부정의 의식(Ritual of Negation)이 끝날 때까지 남아 있으면 사망합니다. 중앙 정화 우물에서 해제합니다. 우물은 한 번 쓰면 잠시 사라지므로 여럿이 걸렸으면 동시에 밟습니다.</td>
+ <th scope="row">디버프</th>
+ <td>부정 대상 (Marked for Negation)</td>
+ <td><strong>부정 / 독 / 웅덩이 밟음</strong></td>
+ <td>1~3넴에서 광신자가 죽은 자리의 빛나는 웅덩이를 밟거나 오라클 순서를 틀리면 걸립니다. 기사단원의 부정의 의식(Ritual of Negation)이 끝날 때까지 남아 있으면 사망합니다. 중앙 정화 우물에서 해제합니다. 우물은 한 번 쓰면 잠시 사라지므로 여럿이 걸렸으면 동시에 밟습니다.</td>
  </tr>
  <tr>
- <th>시공간 디버프</th>
- <td data-label="인게임 명칭">공허의 표식 (Marked by the Void)</td>
- <td data-label="국룰 콜아웃"><strong>시야 가림 / 정화 요청</strong></td>
- <td data-label="설명">5넴에서 과거·미래로 전송된 3명과, 딜 페이즈 중 전원에게 걸려 화면이 점점 까매집니다. 방패수의 성물 가드(정화 보호막) 안에 들어가 정화합니다.</td>
+ <th scope="row">시공간 디버프</th>
+ <td>공허의 표식 (Marked by the Void)</td>
+ <td><strong>시야 가림 / 정화 요청</strong></td>
+ <td>5넴에서 과거·미래로 전송된 3명과, 딜 페이즈 중 전원에게 걸려 화면이 점점 까매집니다. 방패수의 성물 가드(정화 보호막) 안에 들어가 정화합니다.</td>
  </tr>
  <tr>
- <th>포털 좌/우</th>
- <td data-label="인게임 명칭">과거 / 미래</td>
- <td data-label="국룰 콜아웃"><strong>화성(좌·과거·사막·주황) / 금성(우·미래·초원·초록)</strong></td>
- <td data-label="설명">입구 기준 왼쪽=화성(붉은 사막), 오른쪽=금성(초록 초원). 한국 공팟은 "사막/초원"으로도 부릅니다. 5넴 전송 시 맵 색깔을 보고 즉시 브리핑합니다.</td>
+ <th scope="row">포털 좌/우</th>
+ <td>과거 / 미래</td>
+ <td><strong>화성(좌·과거·사막·주황) / 금성(우·미래·초원·초록)</strong></td>
+ <td>입구 기준 왼쪽=화성(붉은 사막), 오른쪽=금성(초록 초원). 한국 공팟은 "사막/초원"으로도 부릅니다. 5넴 전송 시 맵 색깔을 보고 즉시 브리핑합니다.</td>
  </tr>
  <tr>
- <th>오라클 위치 (2~3넴)</th>
- <td data-label="인게임 명칭">오라클 7위치</td>
- <td data-label="국룰 콜아웃"><strong>왼1·왼2·왼3 / 중앙(중) / 오1·오2·오3</strong> (또는 1~7)</td>
- <td data-label="설명">D2에서는 미리 보여 준 순서대로 부숴야 합니다. (D1처럼 아무 순서로 부수면 전원 부정 대상)</td>
+ <th scope="row">오라클 위치 (2~3넴)</th>
+ <td>오라클 7위치</td>
+ <td><strong>왼1·왼2·왼3 / 중앙(중) / 오1·오2·오3</strong> (또는 1~7)</td>
+ <td>D2에서는 미리 보여 준 순서대로 부숴야 합니다. (D1처럼 아무 순서로 부수면 전원 부정 대상)</td>
  </tr>
  <tr>
- <th>오라클 위치 (5넴)</th>
- <td data-label="인게임 명칭">아테온 오라클 6위치</td>
- <td data-label="국룰 콜아웃"><strong>뒤왼(1)·뒤중(2)·뒤오(3) / 앞왼(4)·앞중(5)·앞오(6)</strong></td>
- <td data-label="설명">외부 인원이 소환 순서를 읽고, 내부 인원이 순서대로 파괴합니다. 한국어 지도 기준 1·2·3 = 아테온 쪽(뒤), 4·5·6 = 입구 쪽(앞). 번호로 부를지 앞/뒤로 부를지 미리 합의합니다.</td>
+ <th scope="row">오라클 위치 (5넴)</th>
+ <td>아테온 오라클 6위치</td>
+ <td><strong>뒤왼(1)·뒤중(2)·뒤오(3) / 앞왼(4)·앞중(5)·앞오(6)</strong></td>
+ <td>외부 인원이 소환 순서를 읽고, 내부 인원이 순서대로 파괴합니다. 한국어 지도 기준 1·2·3 = 아테온 쪽(뒤), 4·5·6 = 입구 쪽(앞). 번호로 부를지 앞/뒤로 부를지 미리 합의합니다.</td>
  </tr>
  <tr>
- <th>억류 기믹</th>
- <td data-label="인게임 명칭">억류 임박 → 억류</td>
- <td data-label="국룰 콜아웃"><strong>억류 / 버블 / 감옥</strong></td>
- <td data-label="설명">3넴은 보호막이 깨질 때 무작위 1명. 5넴 아테온은 시간의 복수가 15초 남았을 때 1명에게 억류 임박(5초)이 뜹니다. 0초에 주변 아군까지 함께 가두므로 <strong>혼자 빠져야</strong> 합니다. 갇힌 사람은 스스로 못 깨고 밖에서 쏴 줘야 합니다.</td>
+ <th scope="row">억류 기믹</th>
+ <td>억류 임박 → 억류</td>
+ <td><strong>억류 / 버블 / 감옥</strong></td>
+ <td>3넴은 보호막이 깨질 때 무작위 1명. 5넴 아테온은 시간의 복수가 15초 남았을 때 1명에게 억류 임박(5초)이 뜹니다. 0초에 주변 아군까지 함께 가두므로 <strong>혼자 빠져야</strong> 합니다. 갇힌 사람은 스스로 못 깨고 밖에서 쏴 줘야 합니다.</td>
  </tr>
  <tr>
- <th>포털 디버프</th>
- <td data-label="인게임 명칭">순간이동 불안정화</td>
- <td data-label="국룰 콜아웃"><strong>텔포 디버프 / 포털 쿨</strong></td>
- <td data-label="설명">4넴에서 성물을 들고 포털을 통과하면 <strong>45초간</strong> 포털을 다시 통과할 수 없습니다. 그래서 성물을 다른 사람에게 넘기는 릴레이가 필요합니다.</td>
+ <th scope="row">포털 디버프</th>
+ <td>순간이동 불안정화</td>
+ <td><strong>텔포 디버프 / 포털 쿨</strong></td>
+ <td>4넴에서 성물을 들고 포털을 통과하면 <strong>45초간</strong> 포털을 다시 통과할 수 없습니다. 그래서 성물을 다른 사람에게 넘기는 릴레이가 필요합니다.</td>
  </tr>
  <tr>
- <th>특수 적</th>
- <td data-label="인게임 명칭">근위병 / 희생의 와이번</td>
- <td data-label="국룰 콜아웃"><strong>방패 미노 / 면역 미노 / 와이번</strong></td>
- <td data-label="설명">4넴 포털 안의 근위병(미노타우르)은 면역 보호막을 두르고 있고 성물(방패)로만 벗길 수 있습니다. 와이번은 융합체에 희생하면 즉시 전멸입니다.</td>
+ <th scope="row">특수 적</th>
+ <td>근위병 / 희생의 와이번</td>
+ <td><strong>방패 미노 / 면역 미노 / 와이번</strong></td>
+ <td>4넴 포털 안의 근위병(미노타우르)은 면역 보호막을 두르고 있고 성물(방패)로만 벗길 수 있습니다. 와이번은 융합체에 희생하면 즉시 전멸입니다.</td>
  </tr>
  </tbody>
  </table>
@@ -365,7 +366,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 없음 (시간 지연):</strong> 전멸기는 없지만 적이 발판을 빼앗을 때마다 첨탑 게이지가 역행합니다. 적 점령을 오래 방치하면 문이 열리지 않습니다.</li>
  <li><strong>자주 하는 실수:</strong> 6명이 한꺼번에 몹을 잡으러 멀리 갔다가 빈 발판에 근위병(미노타우르)이 올라와 발판을 빼앗깁니다. 빼앗긴 발판은 근위병을 먼저 잡아야 다시 점령할 수 있습니다.</li>
@@ -511,7 +512,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 (융합체 희생):</strong> 희생의 와이번(및 과부하 미노타우르)이 융합체에서 희생을 끝내면 그 즉시 전멸합니다. 고블린·광신자 같은 일반 벡스는 모든 융합체를 합쳐 희생이 총 4번 누적되면 전멸합니다.</li>
  <li><strong>정화 미실시 즉사:</strong> 기사단원이 부정의 의식을 발동할 때 부정 대상 디버프가 남아 있는 플레이어는 즉시 사망합니다.</li>
@@ -658,7 +659,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>순서 오류 / 시간 초과:</strong> 잘못된 순서로 부수거나 제한 시간 안에 모두 못 부수면 전원에게 부정 대상이 걸립니다. 6명이 함께 중앙 정화 우물을 밟아 지우지 못하면 기사단원의 부정의 의식에 전멸합니다.</li>
  <li><strong>자주 하는 실수:</strong> 왼1/오1과 중앙(계단 바로 아래)은 시야가 가려 놓치기 쉽습니다. 전담 인원을 배정하고 채팅에도 번호를 적어 둡니다.</li>
@@ -811,7 +812,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>오라클 순서 실패 / 시간 초과:</strong> 3개의 오라클을 순서대로 못 부수면 전원에게 부정 대상이 걸립니다. D2에서는 성물로 지울 수 없어 중앙 정화 우물을 함께 밟아야 합니다. 못 지우면 부정의 의식에 전멸합니다.</li>
  <li><strong>방패 소멸:</strong> 방패수가 죽거나 방패를 놓친 뒤 아무도 10초 안에 성물을 줍지 않으면 전멸합니다.</li>
@@ -1076,7 +1077,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>융합체 희생 전멸:</strong> 화성 내부, 금성 내부, 또는 마지막 중앙 융합체에 와이번이나 근위병이 희생하면 즉시 전멸합니다.</li>
  <li><strong>자주 하는 실수:</strong> 1) 순간이동 불안정화(45초)를 모르고 혼자 양쪽을 다 막으려다 포털에 못 들어가 전멸. 2) 외부에서 과부하 미노나 다시 나온 문지기를 놓쳐 포털이 닫혀 방패수가 못 들어가는 사고. 3) 방패를 내려놓고 콜을 안 해 10초 타이머로 전멸.</li>
@@ -1252,7 +1253,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>억류 임박 단체 억류 (공팟 최다 전멸 원인):</strong> 시간의 복수가 15초 남았을 때(딜 시작 15초 뒤) 무작위 1명에게 억류 임박(5초 디버프)이 걸립니다. 카운트 0초에 반경 내 모든 아군을 거품에 가둡니다. 디버프가 뜬 사람은 즉시 뒤나 옆으로 혼자 뛰어내립니다.</li>
  <li><strong>오라클 순서 실패 / 시간 초과:</strong> 내부에서 오라클 순서를 틀리거나 제한 시간 안에 못 부수면 전멸합니다. 내부 3명이 모두 죽어도 전멸입니다.</li>
@@ -1461,42 +1462,42 @@
  <caption id="loot-table-caption">유리 금고 네임드별 드랍 무기 및 방어구 (한국판 정식 명칭)</caption>
  <thead>
  <tr>
- <th>네임드</th>
- <th>드랍 무기 (전부 심안 가능)</th>
- <th>드랍 방어구</th>
- <th>마스터 도전 보상 (잃어버린 시간 = 숙련자) / 비고</th>
+ <th scope="col">네임드</th>
+ <th scope="col">드랍 무기 (전부 심안 가능)</th>
+ <th scope="col">드랍 방어구</th>
+ <th scope="col">마스터 도전 보상 (잃어버린 시간 = 숙련자) / 비고</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>1넴 · 융합체</th>
- <td data-label="드랍 무기"><strong>융합의 환영</strong> (태양 정찰 소총), <strong>확정 판결</strong> (전기 산탄총), <strong>시정 조치</strong> (공허 기관총)</td>
- <td data-label="드랍 방어구">팔 방어구, 직업 아이템</td>
- <td data-label="비고">마스터 도전 완료 시 <strong>융합의 환영 (잃어버린 시간)</strong></td>
+ <th scope="row">1넴 · 융합체</th>
+ <td><strong>융합의 환영</strong> (태양 정찰 소총), <strong>확정 판결</strong> (전기 산탄총), <strong>시정 조치</strong> (공허 기관총)</td>
+ <td>팔 방어구, 직업 아이템</td>
+ <td>마스터 도전 완료 시 <strong>융합의 환영 (잃어버린 시간)</strong></td>
  </tr>
  <tr>
- <th>2넴 · 오라클</th>
- <td data-label="드랍 무기"><strong>융합의 환영</strong> (태양 정찰 소총), <strong>확정 판결</strong> (전기 산탄총), <strong>프레디스의 복수</strong> (물리 저격총)</td>
- <td data-label="드랍 방어구">팔 방어구, 다리 방어구</td>
- <td data-label="비고">마스터 도전 완료 시 <strong>프레디스의 복수 (잃어버린 시간)</strong></td>
+ <th scope="row">2넴 · 오라클</th>
+ <td><strong>융합의 환영</strong> (태양 정찰 소총), <strong>확정 판결</strong> (전기 산탄총), <strong>프레디스의 복수</strong> (물리 저격총)</td>
+ <td>팔 방어구, 다리 방어구</td>
+ <td>마스터 도전 완료 시 <strong>프레디스의 복수 (잃어버린 시간)</strong></td>
  </tr>
  <tr>
- <th>3넴 · 기사단원</th>
- <td data-label="드랍 무기"><strong>운명인도자</strong> (물리 핸드 캐논), <strong>융합의 환영</strong> (태양 정찰 소총), <strong>시정 조치</strong> (공허 기관총)</td>
- <td data-label="드랍 방어구">팔 방어구, 가슴 방어구</td>
- <td data-label="비고">마스터 도전 완료 시 <strong>운명인도자 (잃어버린 시간)</strong>· 파밍 최고 인기</td>
+ <th scope="row">3넴 · 기사단원</th>
+ <td><strong>운명인도자</strong> (물리 핸드 캐논), <strong>융합의 환영</strong> (태양 정찰 소총), <strong>시정 조치</strong> (공허 기관총)</td>
+ <td>팔 방어구, 가슴 방어구</td>
+ <td>마스터 도전 완료 시 <strong>운명인도자 (잃어버린 시간)</strong>· 파밍 최고 인기</td>
  </tr>
  <tr>
- <th>4넴 · 문지기</th>
- <td data-label="드랍 무기"><strong>운명인도자</strong> (물리 핸드 캐논), <strong>확정 판결</strong> (전기 산탄총), <strong>헤젠의 복수</strong> (태양 로켓 발사기)</td>
- <td data-label="드랍 방어구">헬멧, 다리 방어구</td>
- <td data-label="비고">마스터 도전 완료 시 <strong>헤젠의 복수 (잃어버린 시간)</strong></td>
+ <th scope="row">4넴 · 문지기</th>
+ <td><strong>운명인도자</strong> (물리 핸드 캐논), <strong>확정 판결</strong> (전기 산탄총), <strong>헤젠의 복수</strong> (태양 로켓 발사기)</td>
+ <td>헬멧, 다리 방어구</td>
+ <td>마스터 도전 완료 시 <strong>헤젠의 복수 (잃어버린 시간)</strong></td>
  </tr>
  <tr>
- <th>5넴 · 아테온</th>
- <td data-label="드랍 무기"><strong>프레디스의 복수</strong> (물리 저격총), <strong>시정 조치</strong> (공허 기관총), <strong>헤젠의 복수</strong> (태양 로켓 발사기) + <strong>벡스 신화배격자 (경이 · 확률 드랍)</strong></td>
- <td data-label="드랍 방어구">헬멧, 가슴 방어구</td>
- <td data-label="비고">마스터 도전 완료 시 <strong>시정 조치 (잃어버린 시간)</strong> / 마스터 도전 5개를 모두 완료(업적 <em>유리 거장</em>)하면 <strong>확정 판결 (잃어버린 시간)</strong> 해금</td>
+ <th scope="row">5넴 · 아테온</th>
+ <td><strong>프레디스의 복수</strong> (물리 저격총), <strong>시정 조치</strong> (공허 기관총), <strong>헤젠의 복수</strong> (태양 로켓 발사기) + <strong>벡스 신화배격자 (경이 · 확률 드랍)</strong></td>
+ <td>헬멧, 가슴 방어구</td>
+ <td>마스터 도전 완료 시 <strong>시정 조치 (잃어버린 시간)</strong> / 마스터 도전 5개를 모두 완료(업적 <em>유리 거장</em>)하면 <strong>확정 판결 (잃어버린 시간)</strong> 해금</td>
  </tr>
  </tbody>
  </table>
@@ -1518,10 +1519,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 22 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1568,7 +1569,10 @@
  </section>
 
  <!-- 14. 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1593,14 +1597,17 @@
           <li><strong>YouTube · 비겜홀리 (유리금고 전 페이즈 간단 공략 · 한국어, 설명란 타임라인 사용):</strong> <a href="https://www.youtube.com/watch?v=yinDn36bZHw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=yinDn36bZHw</a></li>
           <li><strong>YouTube · Micz (Vault of Glass Raid Guide (Monument of Triumph 2026) · 영어, 설명란 챕터 사용):</strong> <a href="https://www.youtube.com/watch?v=n7zHYQfrZVg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=n7zHYQfrZVg</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>

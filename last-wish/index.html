@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>마지막 소원 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="칼리부터 여왕의 길까지 네임드별 핵심 기믹·전멸 조건, 문양·금고 해독, 리븐 정공/글리칭, 소원의 벽, 천의 목소리 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_last_wish_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -53,12 +54,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 소원 · 3넴 탑의 수호자 모르게스 키 아트">
- <img src="./images/hero_lw.jpg" alt="데스티니 가디언즈 마지막 소원 레이드 모르게스 키 아트" class="zoomable-img" width="1600" height="900" />
+ <img src="./images/hero_lw.jpg" alt="데스티니 가디언즈 마지막 소원 레이드 모르게스 키 아트" class="zoomable-img" width="1600" height="900" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -131,30 +132,30 @@
  <caption id="class-setup-caption">직업별 공팟 표준 세팅 및 핵심 경이 방어구</caption>
  <thead>
  <tr>
- <th>직업</th>
- <th>추천 하위직업 &amp; 궁극기</th>
- <th>핵심 경이 방어구</th>
- <th>공팟 핵심 역할</th>
+ <th scope="col">직업</th>
+ <th scope="col">추천 하위직업 &amp; 궁극기</th>
+ <th scope="col">핵심 경이 방어구</th>
+ <th scope="col">공팟 핵심 역할</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>워록</th>
- <td data-label="하위직업">태양 <strong>빛의 샘</strong>· 6넴은 전기 <strong>폭풍몰입</strong>도 좋음</td>
- <td data-label="경이 방어구">불사조 프로토콜, 태양수호자, 폭풍의 왕관 (6넴)</td>
- <td data-label="핵심 역할">1·2·3·5넴 <strong>빛의 샘</strong> 설치, 모르게스 등 뒤 · 리븐 딜 구간 생존 보장</td>
+ <th scope="row">워록</th>
+ <td>태양 <strong>빛의 샘</strong>· 6넴은 전기 <strong>폭풍몰입</strong>도 좋음</td>
+ <td>불사조 프로토콜, 태양수호자, 폭풍의 왕관 (6넴)</td>
+ <td>1·2·3·5넴 <strong>빛의 샘</strong> 설치, 모르게스 등 뒤 · 리븐 딜 구간 생존 보장</td>
  </tr>
  <tr>
- <th>타이탄</th>
- <td data-label="하위직업">전기 <strong>천둥충돌</strong> / 태양 <strong>태양의 망치</strong> / 공허 <strong>황혼의 병기</strong></td>
- <td data-label="경이 방어구">유성의 흉갑, 합성 근육, 사나운 사자 (2번 상자)</td>
- <td data-label="핵심 역할">1넴 칼리 · 3넴 모르게스 순간 폭딜, 4넴 금고 <em>리븐의 힘</em> 컷</td>
+ <th scope="row">타이탄</th>
+ <td>전기 <strong>천둥충돌</strong> / 태양 <strong>태양의 망치</strong> / 공허 <strong>황혼의 병기</strong></td>
+ <td>유성의 흉갑, 합성 근육, 사나운 사자 (2번 상자)</td>
+ <td>1넴 칼리 · 3넴 모르게스 순간 폭딜, 4넴 금고 <em>리븐의 힘</em> 컷</td>
  </tr>
  <tr>
- <th>헌터</th>
- <td data-label="하위직업">공허 <strong>그림자사격 (닻)</strong> / 태양 <strong>황금 총</strong></td>
- <td data-label="경이 방어구">오르페우스 보호 장구 (2·6넴), 천공의 쏙독새 (1·5넴)</td>
- <td data-label="핵심 역할">2넴 슈로 치 · 6넴 여왕의 길 <strong>닻으로 잡몹 묶기</strong>, 리븐 마무리 한 방</td>
+ <th scope="row">헌터</th>
+ <td>공허 <strong>그림자사격 (닻)</strong> / 태양 <strong>황금 총</strong></td>
+ <td>오르페우스 보호 장구 (2·6넴), 천공의 쏙독새 (1·5넴)</td>
+ <td>2넴 슈로 치 · 6넴 여왕의 길 <strong>닻으로 잡몹 묶기</strong>, 리븐 마무리 한 방</td>
  </tr>
  </tbody>
  </table>
@@ -200,41 +201,41 @@
  <caption id="symbols-table-caption">16개 문양(심볼) 한국 공팟 국룰 콜아웃 vs 영문 LFG 호칭 (4×4 정렬표 기준)</caption>
  <thead>
  <tr>
- <th>분류</th>
- <th>1행 (상단)</th>
- <th>2행</th>
- <th>3행</th>
- <th>4행 (하단)</th>
+ <th scope="col">분류</th>
+ <th scope="col">1행 (상단)</th>
+ <th scope="col">2행</th>
+ <th scope="col">3행</th>
+ <th scope="col">4행 (하단)</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>물고기</th>
- <td data-label="1행"><strong>수초 물고기 / 좌측 물고기</strong><br /><code>Fish Left / Reeds</code></td>
- <td data-label="2행"><strong>동그라미 / 태극 / 쌍물고기</strong><br /><code>Circle Fish / 69 Fish</code></td>
- <td data-label="3행"><strong>위(점프) 물고기 / 솟는 물고기</strong><br /><code>Fish Up / Jump</code></td>
- <td data-label="4행"><strong>휘어진(아래) 물고기 / 무지개</strong><br /><code>Down Fish / Curl</code></td>
+ <th scope="row">물고기</th>
+ <td><strong>수초 물고기 / 좌측 물고기</strong><br /><code>Fish Left / Reeds</code></td>
+ <td><strong>동그라미 / 태극 / 쌍물고기</strong><br /><code>Circle Fish / 69 Fish</code></td>
+ <td><strong>위(점프) 물고기 / 솟는 물고기</strong><br /><code>Fish Up / Jump</code></td>
+ <td><strong>휘어진(아래) 물고기 / 무지개</strong><br /><code>Down Fish / Curl</code></td>
  </tr>
  <tr>
- <th>뱀</th>
- <td data-label="1행"><strong>8자 뱀 / 눈사람 뱀</strong><br /><code>8 Snake / Double Head</code></td>
- <td data-label="2행"><strong>S자 뱀 / 뒤집힌 쌍두 뱀</strong><br /><code>S Snake</code></td>
- <td data-label="3행"><strong>U자 뱀 / 구름(하트) 뱀</strong><br /><code>U Snake / Bowl / Cloud</code></td>
- <td data-label="4행"><strong>무한대(∞) 뱀 / 꼬리 무는 뱀</strong><br /><code>Infinity / Ouroboros</code></td>
+ <th scope="row">뱀</th>
+ <td><strong>8자 뱀 / 눈사람 뱀</strong><br /><code>8 Snake / Double Head</code></td>
+ <td><strong>S자 뱀 / 뒤집힌 쌍두 뱀</strong><br /><code>S Snake</code></td>
+ <td><strong>U자 뱀 / 구름(하트) 뱀</strong><br /><code>U Snake / Bowl / Cloud</code></td>
+ <td><strong>무한대(∞) 뱀 / 꼬리 무는 뱀</strong><br /><code>Infinity / Ouroboros</code></td>
  </tr>
  <tr>
- <th>새</th>
- <td data-label="1행"><strong>가지 위 새 / 앉아있는 새</strong><br /><code>Branch Bird</code></td>
- <td data-label="2행"><strong>아래로 날개(하강) / 우는 새</strong><br /><code>Divebomb / Wing Down</code></td>
- <td data-label="3행"><strong>위로 날개 / 나는 새</strong><br /><code>Flying / Big Wing</code></td>
- <td data-label="4행"><strong>서있는 새 / 구멍 없는 새</strong><br /><code>Standing / Boring Bird</code></td>
+ <th scope="row">새</th>
+ <td><strong>가지 위 새 / 앉아있는 새</strong><br /><code>Branch Bird</code></td>
+ <td><strong>아래로 날개(하강) / 우는 새</strong><br /><code>Divebomb / Wing Down</code></td>
+ <td><strong>위로 날개 / 나는 새</strong><br /><code>Flying / Big Wing</code></td>
+ <td><strong>서있는 새 / 구멍 없는 새</strong><br /><code>Standing / Boring Bird</code></td>
  </tr>
  <tr>
- <th>용</th>
- <td data-label="1행"><strong>목에 창(오른쪽 창) 꽂힌 용</strong><br /><code>Spear Neck / Right</code></td>
- <td data-label="2행"><strong>왼쪽(위) 불 뿜는 용</strong><br /><code>Fire Left</code></td>
- <td data-label="3행"><strong>오른쪽(앉아) 불 뿜는 용</strong><br /><code>Fire Right</code></td>
- <td data-label="4행"><strong>왼쪽에 창 든 용</strong><br /><code>Spear Left / Held</code></td>
+ <th scope="row">용</th>
+ <td><strong>목에 창(오른쪽 창) 꽂힌 용</strong><br /><code>Spear Neck / Right</code></td>
+ <td><strong>왼쪽(위) 불 뿜는 용</strong><br /><code>Fire Left</code></td>
+ <td><strong>오른쪽(앉아) 불 뿜는 용</strong><br /><code>Fire Right</code></td>
+ <td><strong>왼쪽에 창 든 용</strong><br /><code>Spear Left / Held</code></td>
  </tr>
  </tbody>
  </table>
@@ -245,54 +246,54 @@
  <caption id="terms-caption">인게임 한국어 명칭 vs 공팟 콜아웃</caption>
  <thead>
  <tr>
- <th>구분</th>
- <th>인게임 한국어 명칭 (영문)</th>
- <th>공팟 콜아웃</th>
- <th>효과 및 핵심 주의사항</th>
+ <th scope="col">구분</th>
+ <th scope="col">인게임 한국어 명칭 (영문)</th>
+ <th scope="col">공팟 콜아웃</th>
+ <th scope="col">효과 및 핵심 주의사항</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>유물(들고 다니는 구슬)</th>
- <td data-label="공식 명칭">굴복자 정수</td>
- <td data-label="국룰"><strong>정수 / 구슬</strong></td>
- <td data-label="설명">굴복자 대장 리븐의 눈을 잡으면 떨어집니다. 들고 있으면 4초마다 디버프가 쌓여 <strong>10스택 즉사</strong>. 수류탄 키=정화(구속 해제·금고 발판·리븐 문양), 궁극기 키=슈로 치·모르게스 전멸기 저지. 한 번 쓰면 한동안 다시 들 수 없습니다.</td>
+ <th scope="row">유물(들고 다니는 구슬)</th>
+ <td>굴복자 정수</td>
+ <td><strong>정수 / 구슬</strong></td>
+ <td>굴복자 대장 리븐의 눈을 잡으면 떨어집니다. 들고 있으면 4초마다 디버프가 쌓여 <strong>10스택 즉사</strong>. 수류탄 키=정화(구속 해제·금고 발판·리븐 문양), 궁극기 키=슈로 치·모르게스 전멸기 저지. 한 번 쓰면 한동안 다시 들 수 없습니다.</td>
  </tr>
  <tr>
- <th>3·6넴 구슬</th>
- <td data-label="공식 명칭">굴복자의 힘</td>
- <td data-label="국룰"><strong>힘 / 구슬</strong></td>
- <td data-label="설명">3넴 모르게스에서 1인 최대 2개(<strong>3개째 즉사</strong>). 6넴 심장 내부에서는 전부 먹으면 바깥 주자 타이머가 초기화됩니다.</td>
+ <th scope="row">3·6넴 구슬</th>
+ <td>굴복자의 힘</td>
+ <td><strong>힘 / 구슬</strong></td>
+ <td>3넴 모르게스에서 1인 최대 2개(<strong>3개째 즉사</strong>). 6넴 심장 내부에서는 전부 먹으면 바깥 주자 타이머가 초기화됩니다.</td>
  </tr>
  <tr>
- <th>4넴 좌/우</th>
- <td data-label="공식 명칭">반그늘 / 금환영</td>
- <td data-label="국룰"><strong>왼반오금</strong> (왼쪽=반그늘 · 오른쪽=금환영)</td>
- <td data-label="설명">금고에서 정수를 들면 굴복자 정수 반그늘 또는 금환영 중 하나가 붙습니다. 같은 속성으로 풀리는 발판에만 정화합니다.</td>
+ <th scope="row">4넴 좌/우</th>
+ <td>반그늘 / 금환영</td>
+ <td><strong>왼반오금</strong> (왼쪽=반그늘 · 오른쪽=금환영)</td>
+ <td>금고에서 정수를 들면 굴복자 정수 반그늘 또는 금환영 중 하나가 붙습니다. 같은 속성으로 풀리는 발판에만 정화합니다.</td>
  </tr>
  <tr>
- <th>4넴 전멸 요소</th>
- <td data-label="공식 명칭">리븐의 힘 / 금고 경비 장치</td>
- <td data-label="국룰"><strong>기사 / 타이머</strong></td>
- <td data-label="설명">리븐의 힘은 발판에 검을 꽂아 전멸기를 쓰는 굴복자 기사, 금고 경비 장치는 화면 왼쪽에 뜨는 전멸 타이머입니다.</td>
+ <th scope="row">4넴 전멸 요소</th>
+ <td>리븐의 힘 / 금고 경비 장치</td>
+ <td><strong>기사 / 타이머</strong></td>
+ <td>리븐의 힘은 발판에 검을 꽂아 전멸기를 쓰는 굴복자 기사, 금고 경비 장치는 화면 왼쪽에 뜨는 전멸 타이머입니다.</td>
  </tr>
  <tr>
- <th>6넴 주자</th>
- <td data-label="공식 명칭">운명이 선택한 자</td>
- <td data-label="국룰"><strong>심장 주자 / 남은 초 콜</strong></td>
- <td data-label="설명">이 버프를 받은 사람만 리븐의 심장을 들 수 있습니다. 타이머(약 15초 남짓)가 0이 되면 주자와 바로 옆에 있던 사람까지 심장 안으로 빨려 들어갑니다. "3, 2, 1"에 본대는 주자에게서 떨어집니다.</td>
+ <th scope="row">6넴 주자</th>
+ <td>운명이 선택한 자</td>
+ <td><strong>심장 주자 / 남은 초 콜</strong></td>
+ <td>이 버프를 받은 사람만 리븐의 심장을 들 수 있습니다. 타이머(약 15초 남짓)가 0이 되면 주자와 바로 옆에 있던 사람까지 심장 안으로 빨려 들어갑니다. "3, 2, 1"에 본대는 주자에게서 떨어집니다.</td>
  </tr>
  <tr>
- <th>6넴 필드 디버프</th>
- <td data-label="공식 명칭">다가오는 어둠</td>
- <td data-label="국룰"><strong>어둠 스택</strong></td>
- <td data-label="설명">심장 주자 주변 돔 밖에 있으면 쌓이고 <strong>10스택 즉사</strong>. 돔 안으로 들어오면 초기화됩니다. (한국어 표기는 나무위키 기준)</td>
+ <th scope="row">6넴 필드 디버프</th>
+ <td>다가오는 어둠</td>
+ <td><strong>어둠 스택</strong></td>
+ <td>심장 주자 주변 돔 밖에 있으면 쌓이고 <strong>10스택 즉사</strong>. 돔 안으로 들어오면 초기화됩니다. (한국어 표기는 나무위키 기준)</td>
  </tr>
  <tr>
- <th>보상 열쇠</th>
- <td data-label="공식 명칭">에테르 열쇠 / 빛나는 열쇠</td>
- <td data-label="국룰"><strong>막보 열쇠 / 우주선 열쇠</strong></td>
- <td data-label="설명">에테르 열쇠는 리븐 처치 보상이며 여왕의 길 뒤 보상 방 상자를 엽니다(소지 한도 5개). 빛나는 열쇠는 2번 소원으로 생기는 우주선 상자용입니다.</td>
+ <th scope="row">보상 열쇠</th>
+ <td>에테르 열쇠 / 빛나는 열쇠</td>
+ <td><strong>막보 열쇠 / 우주선 열쇠</strong></td>
+ <td>에테르 열쇠는 리븐 처치 보상이며 여왕의 길 뒤 보상 방 상자를 엽니다(소지 한도 5개). 빛나는 열쇠는 2번 소원으로 생기는 우주선 상자용입니다.</td>
  </tr>
  </tbody>
  </table>
@@ -337,71 +338,71 @@
  <caption id="wish-table-caption">소원의 벽 1~14번 소원 전체 효과 (공팟·솔로 필수 소원은 굵게 강조)</caption>
  <thead>
  <tr>
- <th>번호</th>
- <th>효과</th>
- <th>주요 활용처 &amp; 주의사항</th>
+ <th scope="col">번호</th>
+ <th scope="col">효과</th>
+ <th scope="col">주요 활용처 &amp; 주의사항</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th><strong>1번 소원</strong></th>
- <td data-label="효과"><strong>에테르 열쇠 1개 지급</strong></td>
- <td data-label="활용"><strong>계정당 1회만 적용.</strong> 여왕의 길 끝 보상 방에서 상자를 1개 더 열 수 있어 천의 목소리·촉매제 추첨 기회가 한 번 늘어납니다.</td>
+ <th scope="row"><strong>1번 소원</strong></th>
+ <td><strong>에테르 열쇠 1개 지급</strong></td>
+ <td><strong>계정당 1회만 적용.</strong> 여왕의 길 끝 보상 방에서 상자를 1개 더 열 수 있어 천의 목소리·촉매제 추첨 기회가 한 번 늘어납니다.</td>
  </tr>
  <tr>
- <th>2번 소원</th>
- <td data-label="효과">빛나는 열쇠 상자 생성 (3~4넴 사이)</td>
- <td data-label="활용">모르게스 전투 직후~금고 사이 길에 상자가 추가됩니다. 모르게스 클리어 시 확률로 얻는 빛나는 열쇠로 열면 우주선 족제비 TAC-717을 얻습니다.</td>
+ <th scope="row">2번 소원</th>
+ <td>빛나는 열쇠 상자 생성 (3~4넴 사이)</td>
+ <td>모르게스 전투 직후~금고 사이 길에 상자가 추가됩니다. 모르게스 클리어 시 확률로 얻는 빛나는 열쇠로 열면 우주선 족제비 TAC-717을 얻습니다.</td>
  </tr>
  <tr>
- <th>3번 소원</th>
- <td data-label="효과">문양 파워 수 지급</td>
- <td data-label="활용">화력팀 전원에게 전용 문양(엠블럼)을 줍니다.</td>
+ <th scope="row">3번 소원</th>
+ <td>문양 파워 수 지급</td>
+ <td>화력팀 전원에게 전용 문양(엠블럼)을 줍니다.</td>
  </tr>
  <tr>
- <th><strong>4번 소원</strong></th>
- <td data-label="효과"><strong>체크포인트를 2넴 슈로 치 앞으로 이동</strong></td>
- <td data-label="활용">솔로 1번 상자 파밍 및 경이 촉매제 처치 수 채우기 명소(전투 시작 직후 잡몹이 수십 마리 나옵니다).</td>
+ <th scope="row"><strong>4번 소원</strong></th>
+ <td><strong>체크포인트를 2넴 슈로 치 앞으로 이동</strong></td>
+ <td>솔로 1번 상자 파밍 및 경이 촉매제 처치 수 채우기 명소(전투 시작 직후 잡몹이 수십 마리 나옵니다).</td>
  </tr>
  <tr>
- <th><strong>5번 소원</strong></th>
- <td data-label="효과"><strong>체크포인트를 3넴 모르게스 앞으로 이동</strong></td>
- <td data-label="활용">솔로 2번 상자 파밍(역주행) 및 모르게스 도전 트라이용.</td>
+ <th scope="row"><strong>5번 소원</strong></th>
+ <td><strong>체크포인트를 3넴 모르게스 앞으로 이동</strong></td>
+ <td>솔로 2번 상자 파밍(역주행) 및 모르게스 도전 트라이용.</td>
  </tr>
  <tr>
- <th>6번 소원</th>
- <td data-label="효과">체크포인트를 4넴 금고 앞으로 이동</td>
- <td data-label="활용">금고 구간부터 시작할 때 사용.</td>
+ <th scope="row">6번 소원</th>
+ <td>체크포인트를 4넴 금고 앞으로 이동</td>
+ <td>금고 구간부터 시작할 때 사용.</td>
  </tr>
  <tr>
- <th><strong>7번 소원</strong></th>
- <td data-label="효과"><strong>체크포인트를 5넴 리븐 앞으로 이동</strong></td>
- <td data-label="활용">리븐 글리칭 + 여왕의 길만 빠르게 돌 때 쓰는 공팟 최빈출 코드. (에테르 열쇠 파밍용)</td>
+ <th scope="row"><strong>7번 소원</strong></th>
+ <td><strong>체크포인트를 5넴 리븐 앞으로 이동</strong></td>
+ <td>리븐 글리칭 + 여왕의 길만 빠르게 돌 때 쓰는 공팟 최빈출 코드. (에테르 열쇠 파밍용)</td>
  </tr>
  <tr>
- <th>8번 소원</th>
- <td data-label="효과">노래 미래를 위한 희망 재생</td>
- <td data-label="활용">BGM 이스터에그.</td>
+ <th scope="row">8번 소원</th>
+ <td>노래 미래를 위한 희망 재생</td>
+ <td>BGM 이스터에그.</td>
  </tr>
  <tr>
- <th>9번 / 10번</th>
- <td data-label="효과">안전장치(9번) / 방랑자(10번) 대사 추가</td>
- <td data-label="활용">레이드 진행 중 NPC가 계속 말을 겁니다.</td>
+ <th scope="row">9번 / 10번</th>
+ <td>안전장치(9번) / 방랑자(10번) 대사 추가</td>
+ <td>레이드 진행 중 NPC가 계속 말을 겁니다.</td>
  </tr>
  <tr>
- <th>11번 / 12번</th>
- <td data-label="효과">정밀 처치 시 색종이 효과(11번) / 머리에 무작위 가면(12번)</td>
- <td data-label="활용">연출 이스터에그. 12번은 가면에 따라 머리 피격 판정이 달라진다는 설명이 있습니다(나무위키).</td>
+ <th scope="row">11번 / 12번</th>
+ <td>정밀 처치 시 색종이 효과(11번) / 머리에 무작위 가면(12번)</td>
+ <td>연출 이스터에그. 12번은 가면에 따라 머리 피격 판정이 달라진다는 설명이 있습니다(나무위키).</td>
  </tr>
  <tr>
- <th><strong>13번 소원</strong></th>
- <td data-label="효과"><strong>페트라의 경주 (무결점 모드)</strong></td>
- <td data-label="활용"><strong>소원을 빈 뒤 1명이라도 죽으면 전원 궤도로 돌아갑니다.</strong> 칭호 리븐의 파멸 업적 페트라의 경주에 필요합니다.</td>
+ <th scope="row"><strong>13번 소원</strong></th>
+ <td><strong>페트라의 경주 (무결점 모드)</strong></td>
+ <td><strong>소원을 빈 뒤 1명이라도 죽으면 전원 궤도로 돌아갑니다.</strong> 칭호 리븐의 파멸 업적 페트라의 경주에 필요합니다.</td>
  </tr>
  <tr>
- <th><strong>14번 소원</strong></th>
- <td data-label="효과"><strong>부패한 알 5개 추가</strong></td>
- <td data-label="활용">레이드 곳곳에 생긴 알 5개를 경이 활 소원 종결자로만 깰 수 있습니다. 꿈의 도시 칭호 저주 종결자의 부패한 알 업적용.</td>
+ <th scope="row"><strong>14번 소원</strong></th>
+ <td><strong>부패한 알 5개 추가</strong></td>
+ <td>레이드 곳곳에 생긴 알 5개를 경이 활 소원 종결자로만 깰 수 있습니다. 꿈의 도시 칭호 저주 종결자의 부패한 알 업적용.</td>
  </tr>
  </tbody>
  </table>
@@ -647,7 +648,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>피난처 문 부족 / 2인 진입:</strong> 기사를 6마리 다 못 잡으면 문이 모자랍니다. 한 문에 2명이 들어가면 문이 닫히지 않아 전멸기(존재의 무기)에 죽습니다.</li>
  <li><strong>자주 하는 실수:</strong> 발판 3조각 중 굴복자 폭탄이 있는 조각을 밟아 즉사.</li>
@@ -784,7 +785,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>4분 시간 초과 / 영창 완료:</strong> 구간별 제한 시간(슈로 치의 노래) 4분이 끝나거나, 딜 구간에서 한 칸을 못 깎고 영창도 못 끊으면 전멸합니다.</li>
  <li><strong>자주 하는 실수:</strong> 그림 퍼즐에서 이미 밟았던 발판에 또 올라가 입력이 안 되는 사고(자리 스왑 콜 필수).</li>
@@ -908,7 +909,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>3개째 즉사 &amp; 모르게스의 힘 100%:</strong> 혼자 3개째 구슬을 먹으면 즉사하고, 속박된 팀원을 제때 정화하지 못하면 그 사람이 죽습니다. 진행이 늦어져 모르게스의 힘이 100%가 되면 전멸입니다.</li>
  <li><strong>자주 하는 실수:</strong> 이미 힘이 2인 상태에서 지나가다 구슬에 닿아 즉사.</li>
@@ -1077,7 +1078,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>리븐의 힘 검 꽂기 / 시간 초과:</strong> 기사가 발판에 검을 꽂은 채 처치되지 않거나, 화면 왼쪽 금고 경비 장치 타이머가 끝나면 전멸합니다.</li>
  <li><strong>자주 하는 실수:</strong> 해독 때 왼쪽/오른쪽을 반대로 불러 반그늘·금환영을 뒤바꾸는 사고(왼=반그늘, 오=금환영 재확인).</li>
@@ -1307,7 +1308,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>틀린 눈 / 눈 미파괴 / 눈 미확인:</strong> 빛나지 않았던 눈을 1개라도 쏘거나, 전멸기 전에 정답 눈을 다 못 깨거나, 리븐이 눈을 보여 주기 전에 떠나 버리면 전멸합니다. 글리칭에서는 시간 안에 10%까지 못 깎으면 전멸합니다.</li>
  <li><strong>자주 하는 실수:</strong> 글리칭에서 그림자가 없는데도 수정방에 남아 있거나 <em>아군에게 합류</em>가 늦어 나무방 도착 전에 리븐이 와 버리는 사고.</li>
@@ -1453,7 +1454,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>바깥 인원 소진 / 어둠 10스택:</strong> 주자 교체 순간 본대가 주자 옆에 붙어 있어 2~3명이 한꺼번에 심장 안으로 끌려가면 바깥에 심장을 들 사람이 금방 바닥납니다.</li>
  <li>돔 밖에 오래 있으면 다가오는 어둠 10스택으로 죽습니다.</li>
@@ -1680,66 +1681,66 @@
  <caption id="loot-table-caption">마지막 소원 전체 무기 8종(+경이 1종) 및 방어구 한국어 명칭 (전 전투 공통 풀)</caption>
  <thead>
  <tr>
- <th>분류 / 드랍처</th>
- <th>무기 · 방어구 한국어 명칭 (영문)</th>
- <th>슬롯 · 속성 · 프레임</th>
- <th>추천 특성 / 파밍 팁</th>
+ <th scope="col">분류 / 드랍처</th>
+ <th scope="col">무기 · 방어구 한국어 명칭 (영문)</th>
+ <th scope="col">슬롯 · 속성 · 프레임</th>
+ <th scope="col">추천 특성 / 파밍 팁</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>중화기 로켓 (공통)</th>
- <td data-label="무기명"><strong>최고의 포식자</strong></td>
- <td data-label="정보">태양 · 적응형 로켓 발사기</td>
- <td data-label="팁"><strong>재구성 + 미끼와 스위치</strong>· 제작 1순위로 꼽히는 로켓</td>
+ <th scope="row">중화기 로켓 (공통)</th>
+ <td><strong>최고의 포식자</strong></td>
+ <td>태양 · 적응형 로켓 발사기</td>
+ <td><strong>재구성 + 미끼와 스위치</strong>· 제작 1순위로 꼽히는 로켓</td>
  </tr>
  <tr>
- <th>특수 저격 (공통)</th>
- <td data-label="무기명"><strong>패권</strong></td>
- <td data-label="정보">물리 · 속사 프레임 저격총</td>
- <td data-label="팁"><strong>탄약 되감기 + 물리 진동</strong> (또는 정밀한 환불)</td>
+ <th scope="row">특수 저격 (공통)</th>
+ <td><strong>패권</strong></td>
+ <td>물리 · 속사 프레임 저격총</td>
+ <td><strong>탄약 되감기 + 물리 진동</strong> (또는 정밀한 환불)</td>
  </tr>
  <tr>
- <th>주무기 핸드 캐논 (공통)</th>
- <td data-label="무기명"><strong>야수들의 나라</strong></td>
- <td data-label="정보">전기 · 적응형 핸드 캐논</td>
- <td data-label="팁"><strong>잠자리 + 볼트샷</strong>· 3넴 지정 무기</td>
+ <th scope="row">주무기 핸드 캐논 (공통)</th>
+ <td><strong>야수들의 나라</strong></td>
+ <td>전기 · 적응형 핸드 캐논</td>
+ <td><strong>잠자리 + 볼트샷</strong>· 3넴 지정 무기</td>
  </tr>
  <tr>
- <th>주무기 활 (공통)</th>
- <td data-label="무기명"><strong>천국의 독재자</strong></td>
- <td data-label="정보">태양 · 경량 전투 활</td>
- <td data-label="팁"><strong>잠자리 + 백열</strong>· 4넴 지정 무기</td>
+ <th scope="row">주무기 활 (공통)</th>
+ <td><strong>천국의 독재자</strong></td>
+ <td>태양 · 경량 전투 활</td>
+ <td><strong>잠자리 + 백열</strong>· 4넴 지정 무기</td>
  </tr>
  <tr>
- <th>특수 융합 (공통)</th>
- <td data-label="무기명"><strong>테키언 부대</strong></td>
- <td data-label="정보">전기 · 적응형 융합 소총</td>
- <td data-label="팁"><strong>재구성 또는 탄약 되감기 + 연발 사격 통제</strong></td>
+ <th scope="row">특수 융합 (공통)</th>
+ <td><strong>테키언 부대</strong></td>
+ <td>전기 · 적응형 융합 소총</td>
+ <td><strong>재구성 또는 탄약 되감기 + 연발 사격 통제</strong></td>
  </tr>
  <tr>
- <th>주무기 파동 (공통)</th>
- <td data-label="무기명"><strong>수다쟁이 뼈</strong></td>
- <td data-label="정보">물리 · 경량 파동 소총</td>
- <td data-label="팁"><strong>신속 발사 + 물리 진동</strong>· 5넴 지정 무기</td>
+ <th scope="row">주무기 파동 (공통)</th>
+ <td><strong>수다쟁이 뼈</strong></td>
+ <td>물리 · 경량 파동 소총</td>
+ <td><strong>신속 발사 + 물리 진동</strong>· 5넴 지정 무기</td>
  </tr>
  <tr>
- <th>주무기 정찰/자동 (공통)</th>
- <td data-label="무기명"><strong>변신</strong>· <strong>태고의 결속</strong></td>
- <td data-label="정보">물리 고위력 정찰 소총 · 공허 고위력 자동 소총</td>
- <td data-label="팁"><em>변신</em>(탄약 되감기 / 물리 진동 · 2넴 지정) · <em>태고의 결속</em>(격퇴 버팀대 / 불안정 탄약 · 1넴 지정)</td>
+ <th scope="row">주무기 정찰/자동 (공통)</th>
+ <td><strong>변신</strong>· <strong>태고의 결속</strong></td>
+ <td>물리 고위력 정찰 소총 · 공허 고위력 자동 소총</td>
+ <td><em>변신</em>(탄약 되감기 / 물리 진동 · 2넴 지정) · <em>태고의 결속</em>(격퇴 버팀대 / 불안정 탄약 · 1넴 지정)</td>
  </tr>
  <tr>
- <th>방어구 (공통)</th>
- <td data-label="방어구"><strong>위대한 사냥</strong> 세트 5부위</td>
- <td data-label="정보">헬멧 · 건틀릿 · 가슴 · 다리 · 직업 아이템</td>
- <td data-label="팁">세트 효과(업적의 기념비 추가): <strong>2부위 굴복자 방어</strong> — 수류탄 결정타 시 받는 피해가 잠시 감소 / <strong>4부위 굴복자 무장</strong> — 수류탄 결정타 시 중화기 탄약 진척도 추가</td>
+ <th scope="row">방어구 (공통)</th>
+ <td><strong>위대한 사냥</strong> 세트 5부위</td>
+ <td>헬멧 · 건틀릿 · 가슴 · 다리 · 직업 아이템</td>
+ <td>세트 효과(업적의 기념비 추가): <strong>2부위 굴복자 방어</strong> — 수류탄 결정타 시 받는 피해가 잠시 감소 / <strong>4부위 굴복자 무장</strong> — 수류탄 결정타 시 중화기 탄약 진척도 추가</td>
  </tr>
  <tr>
- <th>최종 보상 상자 (6넴 뒤)</th>
- <td data-label="경이 무기"><strong>천의 목소리</strong>· <strong>천의 목소리 촉매제</strong></td>
- <td data-label="정보">태양 중화기 경이 융합 소총</td>
- <td data-label="팁">에테르 열쇠로 여는 최종 상자 전용 확률 드랍 (촉매제는 만신전 모르게스에서도 드랍)</td>
+ <th scope="row">최종 보상 상자 (6넴 뒤)</th>
+ <td><strong>천의 목소리</strong>· <strong>천의 목소리 촉매제</strong></td>
+ <td>태양 중화기 경이 융합 소총</td>
+ <td>에테르 열쇠로 여는 최종 상자 전용 확률 드랍 (촉매제는 만신전 모르게스에서도 드랍)</td>
  </tr>
  </tbody>
  </table>
@@ -1762,10 +1763,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 19 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1809,7 +1810,10 @@
  </section>
 
  <!-- 14. 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1832,14 +1836,17 @@
           <li><strong>Steam 커뮤니티 가이드 (Destiny 2 | Last Wish - All 14 Wishes · 1~14번 소원 코드 스크린샷):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2524100290" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2524100290</a></li>
           <li><strong>Imgur (Queen's Walk 구간별 상세 경로 지도 v0.1.2b):</strong> <a href="https://imgur.com/gallery/v4GPhzV" target="_blank" rel="noopener noreferrer">https://imgur.com/gallery/v4GPhzV</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>

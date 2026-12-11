@@ -18,11 +18,13 @@
   document.addEventListener("DOMContentLoaded", () => {
     initImageBoxes();
     initOverview();
+    initKeyCardLabels();
     initFocusMode();
     initVideoFacades();
     initImageSwitchers();
     initLightbox();
     initTabs();
+    initTableScrollHints();
     initChecklist();
     initNavigation();
   });
@@ -96,7 +98,10 @@
       if (wipe) {
         const wipeEl = document.createElement("span");
         wipeEl.className = "overview-wipe";
-        wipeEl.textContent = wipe.textContent.trim();
+        const wipeLabel = document.createElement("span");
+        wipeLabel.className = "overview-wipe-label";
+        wipeLabel.textContent = "전멸";
+        wipeEl.append(wipeLabel, wipe.textContent.trim());
         link.append(wipeEl);
       }
 
@@ -126,6 +131,26 @@
   }
 
   /**
+   * A-2. 핵심 카드 "목표" · "조 분배" 라벨 DOM 삽입 (스크린 리더 접근성, CSS 폴백 대체)
+   */
+  function initKeyCardLabels() {
+    document.querySelectorAll(".key-goal").forEach((el) => {
+      if (el.querySelector(":scope > .key-goal-label")) return;
+      const label = document.createElement("span");
+      label.className = "key-goal-label";
+      label.textContent = "목표";
+      el.prepend(label);
+    });
+    document.querySelectorAll(".key-roles").forEach((el) => {
+      if (el.querySelector(":scope > .key-roles-label")) return;
+      const label = document.createElement("span");
+      label.className = "key-roles-label";
+      label.textContent = "조 분배";
+      el.prepend(label);
+    });
+  }
+
+  /**
    * B. 핵심만 보기 모드
    * 네임드 섹션에서 핵심 카드·지도·영상·전멸기만 남기고 상세 설명을 접는다.
    * 선택은 모든 레이드 페이지가 공유한다 (localStorage: d2_guide_focus_mode).
@@ -152,7 +177,21 @@
         const btn = sec.querySelector(":scope > .section-expand-btn");
         if (!btn) return;
         const expanded = sec.classList.contains("is-expanded");
-        btn.textContent = expanded ? "상세 공략 접기" : "상세 공략 펼치기 (역할별 설명)";
+        if (expanded) {
+          btn.textContent = "상세 공략 접기";
+        } else {
+          const hasTabs = Boolean(sec.querySelector(":scope > .tabs-container"));
+          const hasEpic = Array.from(sec.querySelectorAll(":scope > .sub-card > h3")).some((h) =>
+            h.textContent.includes("에픽")
+          );
+          const hasTable = Boolean(sec.querySelector(":scope > .table-wrapper"));
+          const parts = [];
+          if (hasTabs) parts.push("역할별 설명");
+          if (hasEpic) parts.push("에픽 변경점");
+          if (hasTable) parts.push("풀이 표");
+          if (parts.length === 0) parts.push("상세 안내");
+          btn.textContent = `상세 공략 펼치기 (${parts.join(" · ")})`;
+        }
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");
       });
     }
@@ -204,14 +243,24 @@
     if (topbarControls) topbarControls.prepend(makeToggle());
 
     encounters.forEach((sec) => {
+      const firstDetail = Array.from(sec.children).find(
+        (el) =>
+          !el.matches(
+            ".section-header, .key-card, .diagram-figure, .video-figure, .video-grid, .danger-box, .section-expand-btn"
+          )
+      );
+      if (!firstDetail) return;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "section-expand-btn";
       btn.addEventListener("click", () => {
+        const before = btn.getBoundingClientRect().top;
         sec.classList.toggle("is-expanded");
         syncExpandButtons();
+        const after = btn.getBoundingClientRect().top;
+        window.scrollBy({ top: after - before, behavior: "instant" });
       });
-      sec.append(btn);
+      firstDetail.before(btn);
     });
 
     apply(readStored());
@@ -310,6 +359,7 @@
     const header = dialog ? dialog.querySelector(".lightbox-header") : null;
     const stage = document.getElementById("lightbox-stage");
     const captionEl = document.getElementById("lightbox-caption");
+    const zoomHintEl = document.getElementById("lightbox-zoom-hint");
     const closeBtn = document.getElementById("lightbox-close");
 
     if (!dialog || !stage || !captionEl) return;
@@ -530,7 +580,8 @@
     function headerMinWidth() {
       const cs = getComputedStyle(header);
       const tabs = header.querySelector(".lightbox-switcher");
-      const closeW = closeBtn ? closeBtn.getBoundingClientRect().width : 0;
+      const actions = header.querySelector(".lightbox-actions");
+      const closeW = actions ? actions.getBoundingClientRect().width : closeBtn ? closeBtn.getBoundingClientRect().width : 0;
       const tabsW = tabs ? tabs.scrollWidth + (parseFloat(cs.columnGap) || 0) : 0;
       return (
         parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
@@ -629,6 +680,7 @@
       const zoomType = trigger.getAttribute("data-zoom-type");
       const caption = trigger.getAttribute("data-caption") || "확대 보기";
       captionEl.textContent = caption;
+      if (zoomHintEl) zoomHintEl.hidden = zoomType !== "img";
       shownTrigger = trigger;
       stage.innerHTML = "";
       stage.classList.remove("is-zoomed", "is-panning");
@@ -731,7 +783,10 @@
         return btn;
       });
 
-      if (closeBtn && closeBtn.parentElement === header) {
+      const actions = header.querySelector(".lightbox-actions");
+      if (actions && actions.parentElement === header) {
+        header.insertBefore(wrapper, actions);
+      } else if (closeBtn && closeBtn.parentElement === header) {
         header.insertBefore(wrapper, closeBtn);
       } else {
         header.appendChild(wrapper);
@@ -858,6 +913,27 @@
   }
 
   /**
+   * 2-2. 표 가로 스크롤 힌트 (.table-wrapper)
+   */
+  function initTableScrollHints() {
+    document.querySelectorAll(".table-wrapper").forEach((wrapper) => {
+      const sync = () => {
+        const sl = wrapper.scrollLeft;
+        const cw = wrapper.clientWidth;
+        const sw = wrapper.scrollWidth;
+        wrapper.classList.toggle("can-scroll-left", sl > 2);
+        wrapper.classList.toggle("can-scroll-right", sl + cw < sw - 2);
+      };
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(sync).observe(wrapper);
+      }
+      window.addEventListener("resize", sync);
+      wrapper.addEventListener("scroll", sync, { passive: true });
+      sync();
+    });
+  }
+
+  /**
    * 3. 레이드 진행도 체크리스트 (body[data-storage-key])
    */
   function initChecklist() {
@@ -945,12 +1021,12 @@
     const topbarNav = document.querySelector(".topbar-nav, .mobile-nav");
     const topbarTabs = document.querySelector(".topbar-tabs, .mobile-scroll-tabs");
     const navLinks = Array.from(document.querySelectorAll(".sidebar-nav a, .topbar-tabs a, .mobile-scroll-tabs a"));
-    const sections = Array.from(document.querySelectorAll("main > section[id], main > footer[id]"));
+    const sections = Array.from(document.querySelectorAll("main > section[id], footer[id]"));
 
     if (topbarNav && "ResizeObserver" in window) {
       const syncScrollPadding = () => {
         const height = topbarNav.offsetHeight;
-        document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 14}px` : "";
+        document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 6}px` : "";
       };
       new ResizeObserver(syncScrollPadding).observe(topbarNav);
       syncScrollPadding();
@@ -992,11 +1068,16 @@
         const isActive = link.getAttribute("href") === href;
         link.classList.toggle("active", isActive);
         if (isActive) {
+          link.setAttribute("aria-current", "location");
           const scroller = link.closest(".topbar-tabs, .mobile-scroll-tabs, .sidebar");
           if (scroller && scroller.offsetParent !== null) {
             if (scroller.classList.contains("topbar-tabs") || scroller.classList.contains("mobile-scroll-tabs")) {
+              const scrollerRect = scroller.getBoundingClientRect();
+              const linkRect = link.getBoundingClientRect();
+              const targetLeft =
+                scroller.scrollLeft + (linkRect.left - scrollerRect.left) - (scrollerRect.width - linkRect.width) / 2;
               scroller.scrollTo({
-                left: link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2,
+                left: Math.max(0, targetLeft),
                 behavior: "smooth",
               });
             } else {
@@ -1006,6 +1087,8 @@
               }
             }
           }
+        } else {
+          link.removeAttribute("aria-current");
         }
       });
     }

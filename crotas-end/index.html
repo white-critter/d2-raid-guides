@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>크로타의 최후 실시간 공팟 공략 가이드 — 데스티니 가디언즈</title>
   <meta name="description" content="빛의 성배 돌리기·광휘 사용과 네임드별 핵심 기믹·전멸 조건, 한국어 지도와 영상, 숨겨진 상자 2개, 석상 퍼즐, 괴사의 균열 촉매제." />
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261209k" />
-  <script src="../assets/guide.js?v=20261209k" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261211a" />
+  <script src="../assets/guide.js?v=20261211a" defer></script>
 </head>
 <body data-storage-key="d2_crotas_end_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
  <!-- 전 해상도 상단 1줄 고정 내비게이션 바 -->
- <header class="topbar-nav" aria-label="빠른 네임드 이동">
+ <header class="topbar-nav">
  <div class="topbar-inner">
  <div class="topbar-brand">
  <a href="../" class="hub-back-link">← 목록</a>
@@ -52,12 +53,12 @@
  </div>
  </header>
 
- <main id="main-content" class="main-content">
+ <main id="main-content" class="main-content" tabindex="-1">
  <!-- 히어로 배너 -->
  <section class="hero-card">
  <div class="hero-media">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="크로타의 최후 키 아트 — 대영혼 앞에서 크로타와 맞서는 화력팀 (Blueberries.gg 수록 번지 공식 아트)">
- <img src="./images/hero_ce.jpg" alt="데스티니 가디언즈 크로타의 최후 레이드 키 아트 (대영혼 앞의 크로타와 화력팀)" class="zoomable-img" width="1920" height="1080" />
+ <img src="./images/hero_ce.jpg" alt="데스티니 가디언즈 크로타의 최후 레이드 키 아트 (대영혼 앞의 크로타와 화력팀)" class="zoomable-img" width="1920" height="1080" fetchpriority="high" />
  </button>
  <span class="zoom-hint">클릭하여 확대</span>
  </div>
@@ -128,21 +129,23 @@
  <br />• <strong>폭력의 방출:</strong> 강력한 전투원을 무기로 처치하면 힘의 보주 생성.</li>
  <li><strong>마스터 주의점:</strong> 방어막 적 증가 + 용사 추가. 완료 시 경이 우주선 <strong>전쟁의 애가</strong>, 마스터 도전 전부 완료 시 경이 참새 <strong>크로타의 추방</strong>.</li>
  </ul>
- <div class="table-wrapper" style="margin-top: 10px;">
+ 
+ </article>
+ </div>
+
+ <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="prep-table-caption">
  <table class="data-table">
- <caption>구간별 용사 (나무위키 · Shacknews · 시루s 요약 지도 대조)</caption>
+ <caption id="prep-table-caption">구간별 용사 (나무위키 · Shacknews · 시루s 요약 지도 대조)</caption>
  <thead>
- <tr><th>구간</th><th>일반</th><th>마스터 추가</th></tr>
+ <tr><th scope="col">구간</th><th scope="col">일반</th><th scope="col">마스터 추가</th></tr>
  </thead>
  <tbody>
- <tr><th>1넴 심연</th><td data-label="일반"><strong>저지 불가</strong> 오우거 (마지막 다리 건설 중)</td><td data-label="마스터">용사는 마지막 발판 구간에만 등장 · 잡몹 강화</td></tr>
- <tr><th>2넴 교각</th><td data-label="일반"><strong>보호막</strong> 기사</td><td data-label="마스터">마지막 틈 오우거 2기가 <strong>저지 불가</strong>로 변경</td></tr>
- <tr><th>3넴 이르 유트</th><td data-label="일반">없음</td><td data-label="마스터">수포의 기사에 전기 보호막 · 중앙에서 <strong>보호막</strong> 기사가 계속 보충</td></tr>
- <tr><th>4넴 크로타</th><td data-label="일반">없음</td><td data-label="마스터">탑 2층 기사에 전기 보호막 · 중앙 오우거 2기가 <strong>저지 불가</strong></td></tr>
+ <tr><th scope="row">1넴 심연</th><td><strong>저지 불가</strong> 오우거 (마지막 다리 건설 중)</td><td>용사는 마지막 발판 구간에만 등장 · 잡몹 강화</td></tr>
+ <tr><th scope="row">2넴 교각</th><td><strong>보호막</strong> 기사</td><td>마지막 틈 오우거 2기가 <strong>저지 불가</strong>로 변경</td></tr>
+ <tr><th scope="row">3넴 이르 유트</th><td>없음</td><td>수포의 기사에 전기 보호막 · 중앙에서 <strong>보호막</strong> 기사가 계속 보충</td></tr>
+ <tr><th scope="row">4넴 크로타</th><td>없음</td><td>탑 2층 기사에 전기 보호막 · 중앙 오우거 2기가 <strong>저지 불가</strong></td></tr>
  </tbody>
  </table>
- </div>
- </article>
  </div>
  </section>
 
@@ -163,7 +166,7 @@
  <figcaption>레이드 구조 &amp; 드랍 요약 (시루s) · 숨겨진 상자는 1넴과 이동 구간, 조각상 퍼즐은 입구에서 시작해 2넴(2곳)·3넴에서 진행 (클릭 시 확대)</figcaption>
  </figure>
 
- <div class="sub-card" style="margin-bottom: 14px;">
+ <div class="sub-card">
  <h3>성배 한 바퀴 (전 구간 공통)</h3>
  <ol class="step-list">
  <li><strong>성배를 든다:</strong> 화면 왼쪽에 빛의 성배 게이지가 생기고 시간이 지나면 찹니다. 나와 주변 팀원이 적을 잡으면 더 빨리 찹니다.</li>
@@ -221,66 +224,66 @@
  <caption id="ce-terms-caption">핵심 버프/디버프 용어 및 공팟 콜아웃 (매니페스트 · 나무위키 대조)</caption>
  <thead>
  <tr>
- <th>표기 / 용어</th>
- <th>등장 구간</th>
- <th>역할 및 처리 방법 (공팟 콜아웃)</th>
+ <th scope="col">표기 / 용어</th>
+ <th scope="col">등장 구간</th>
+ <th scope="col">역할 및 처리 방법 (공팟 콜아웃)</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>빛의 성배<br /></th>
- <td data-label="등장">전 구간</td>
- <td data-label="역할">들고 있으면 충전되는 핵심 오브젝트. 가득 차면 다른 사람이 가져가야 함. 콜: "성배 가져가세요", "N번 받아요".</td>
+ <th scope="row">빛의 성배<br /></th>
+ <td>전 구간</td>
+ <td>들고 있으면 충전되는 핵심 오브젝트. 가득 차면 다른 사람이 가져가야 함. 콜: "성배 가져가세요", "N번 받아요".</td>
  </tr>
  <tr>
- <th>광휘<br /></th>
- <td data-label="등장">전 구간</td>
- <td data-label="역할">가득 찬 성배를 넘긴 사람이 얻는 버프. 램프·발판·장막·검·소거·대영혼에 1회 쓰면 사라짐. 죽으면 사라짐.</td>
+ <th scope="row">광휘<br /></th>
+ <td>전 구간</td>
+ <td>가득 찬 성배를 넘긴 사람이 얻는 버프. 램프·발판·장막·검·소거·대영혼에 1회 쓰면 사라짐. 죽으면 사라짐.</td>
  </tr>
  <tr>
- <th>휩싸는 빛<br /></th>
- <td data-label="등장">전 구간</td>
- <td data-label="역할">성배가 가득 찼을 때 붙는 10초 즉사 카운트. 그 안에 성배를 넘기거나 제단에 반납.</td>
+ <th scope="row">휩싸는 빛<br /></th>
+ <td>전 구간</td>
+ <td>성배가 가득 찼을 때 붙는 10초 즉사 카운트. 그 안에 성배를 넘기거나 제단에 반납.</td>
  </tr>
  <tr>
- <th>박탈된 빛<br /></th>
- <td data-label="등장">전 구간</td>
- <td data-label="역할">광휘를 쓴 뒤 45초 동안 성배를 잡을 수 없는 디버프. 성배 순서를 짤 때 이 시간을 계산.</td>
+ <th scope="row">박탈된 빛<br /></th>
+ <td>전 구간</td>
+ <td>광휘를 쓴 뒤 45초 동안 성배를 잡을 수 없는 디버프. 성배 순서를 짤 때 이 시간을 계산.</td>
  </tr>
  <tr>
- <th>제단<br /></th>
- <td data-label="등장">전 구간</td>
- <td data-label="역할">성배를 내려놓고 다시 집을 수 있는 곳. 매니페스트에 없는 이름이라 나무위키·시루s 지도 표기를 따름.</td>
+ <th scope="row">제단<br /></th>
+ <td>전 구간</td>
+ <td>성배를 내려놓고 다시 집을 수 있는 곳. 매니페스트에 없는 이름이라 나무위키·시루s 지도 표기를 따름.</td>
  </tr>
  <tr>
- <th>휩싸는 어둠 &amp; 어둠의 무게<br /></th>
- <td data-label="등장">1넴 심연</td>
- <td data-label="역할">휩싸는 어둠 = 60초 전멸 타이머(램프 점등·제단 반납으로 초기화). 어둠의 무게 = 최대 10중첩, 10이면 질주·이중 점프 불가.</td>
+ <th scope="row">휩싸는 어둠 &amp; 어둠의 무게<br /></th>
+ <td>1넴 심연</td>
+ <td>휩싸는 어둠 = 60초 전멸 타이머(램프 점등·제단 반납으로 초기화). 어둠의 무게 = 최대 10중첩, 10이면 질주·이중 점프 불가.</td>
  </tr>
  <tr>
- <th>검을 든 자 &amp; 문지기<br /></th>
- <td data-label="등장">2넴 교각 · 4넴 크로타</td>
- <td data-label="역할">검을 든 자를 잡으면 검이 떨어지고 광휘가 있는 사람만 주울 수 있음. 문지기(푸른 기사)는 그 검으로만 피해를 받음.</td>
+ <th scope="row">검을 든 자 &amp; 문지기<br /></th>
+ <td>2넴 교각 · 4넴 크로타</td>
+ <td>검을 든 자를 잡으면 검이 떨어지고 광휘가 있는 사람만 주울 수 있음. 문지기(푸른 기사)는 그 검으로만 피해를 받음.</td>
  </tr>
  <tr>
- <th>박멸자 토템<br /></th>
- <td data-label="등장">2넴 교각</td>
- <td data-label="역할">중앙 다리 발판을 누가 밟는 동안 좌·우 토템이 켜짐. 토템 아래에 각 1명이 서 있지 않으면 전멸.</td>
+ <th scope="row">박멸자 토템<br /></th>
+ <td>2넴 교각</td>
+ <td>중앙 다리 발판을 누가 밟는 동안 좌·우 토템이 켜짐. 토템 아래에 각 1명이 서 있지 않으면 전멸.</td>
  </tr>
  <tr>
- <th>방어막 노래꾼 &amp; 어둠의 예식<br /></th>
- <td data-label="등장">3넴 이르 유트</td>
- <td data-label="역할">장막 안에 숨은 마법사. 첫 마리를 잡는 순간(또는 너무 오래 끌면) 45초 어둠의 예식이 시작되고, 전부 잡아야 보스에게 피해가 들어감.</td>
+ <th scope="row">방어막 노래꾼 &amp; 어둠의 예식<br /></th>
+ <td>3넴 이르 유트</td>
+ <td>장막 안에 숨은 마법사. 첫 마리를 잡는 순간(또는 너무 오래 끌면) 45초 어둠의 예식이 시작되고, 전부 잡아야 보스에게 피해가 들어감.</td>
  </tr>
  <tr>
- <th>소거<br /></th>
- <td data-label="등장">3넴 · 4넴</td>
- <td data-label="역할">딜 페이즈 중 광휘 보유자가 보스에게 다가가 상호작용해 넣는 추가 피해.</td>
+ <th scope="row">소거<br /></th>
+ <td>3넴 · 4넴</td>
+ <td>딜 페이즈 중 광휘 보유자가 보스에게 다가가 상호작용해 넣는 추가 피해.</td>
  </tr>
  <tr>
- <th>크로타의 존재감 &amp; 대영혼<br /></th>
- <td data-label="등장">4넴 크로타</td>
- <td data-label="역할">존재감 = 바닥의 빛 기둥 안에서만 성배를 주고받을 수 있음. 대영혼 = 딜 페이즈 제한 시간이자 전멸기, 광휘 보유자만 쏴서 깰 수 있음.</td>
+ <th scope="row">크로타의 존재감 &amp; 대영혼<br /></th>
+ <td>4넴 크로타</td>
+ <td>존재감 = 바닥의 빛 기둥 안에서만 성배를 주고받을 수 있음. 대영혼 = 딜 페이즈 제한 시간이자 전멸기, 광휘 보유자만 쏴서 깰 수 있음.</td>
  </tr>
  </tbody>
  </table>
@@ -381,7 +384,7 @@
  </ul>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>전멸기 없음 (든 사람만 사망):</strong> 가득 찬 성배를 10초 안에 다른 사람에게 넘기지 못하면 성배를 든 사람만 죽습니다.</li>
  <li><strong>나갔다 오면 석상 불빛이 바뀜:</strong> 0넴에서 적은 석상 좌/우 기록은 그 판에서만 맞습니다. 레이드를 나가지 말고 한 번에 끝까지 진행합니다.</li>
@@ -569,7 +572,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>성배 주인이 떨어지면:</strong> 성배를 든 사람이나 광휘 보유자가 구멍·진자로 죽으면 타이머 안에 복구하기 어렵습니다. 성배 주인은 맨 앞이 아니라 무리 가운데에서 이동합니다.</li>
  <li><strong>램프 옆에서 오래 서 있기 금지:</strong> 어둠의 무게를 지우려고 켜진 램프 옆에 계속 서 있다가 폭발에 휩쓸리는 사고가 흔합니다.</li>
@@ -775,7 +778,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>토템 공백:</strong> 토템 담당이 죽거나 자리를 뜨면 중앙 담당이 바로 발판에서 내려야 전멸을 막을 수 있습니다. "토템 비었어요"를 먼저 외칩니다.</li>
  <li><strong>맨몸으로 다리 오르기 금지:</strong> 검도 성배도 없으면 다리 위에서 억압·감속 뒤 즉사합니다(나무위키 표기: 자격없는 자의 파멸). 광휘만으로는 건널 수 없습니다.</li>
@@ -1052,7 +1055,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>혼자 먼저 잡기 금지:</strong> 노래꾼 한 마리를 일찍 잡으면 나머지를 잡는 동안 딜 시간이 그대로 사라집니다.</li>
  <li><strong>페이즈가 갈수록 빡빡:</strong> 노래꾼이 4, 5마리로 늘면 광휘도 그만큼 필요합니다. 준비가 늦으면 어둠의 예식이 먼저 시작됩니다.</li>
@@ -1267,7 +1270,7 @@
  </div>
 
  <div class="danger-box">
- <h4>전멸기 및 자주 하는 실수</h4>
+ <h3>전멸기 및 자주 하는 실수</h3>
  <ul>
  <li><strong>대영혼 담당 사망:</strong> 광휘는 죽으면 사라집니다. 대영혼 담당이 죽었으면 딜 시작 전에 광휘를 하나 더 만들어야 합니다. 그래서 광휘 4개를 권장합니다.</li>
  <li><strong>대영혼을 너무 일찍 깨기:</strong> 깨는 순간 딜 페이즈가 끝납니다. 딜 중에 실수로 쏘지 않도록 담당 외에는 대영혼 쪽을 조준하지 않습니다.</li>
@@ -1317,7 +1320,7 @@
  </figure>
  </div>
 
- <figure class="diagram-figure" style="margin-top: 16px;">
+ <figure class="diagram-figure">
  <div class="diagram-grid">
  <figure class="diagram-sub-item">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 — 심연의 어둠 속에서 불빛이 켜진 문의 모습. 왼쪽 HUD에 휩싸는 어둠 타이머와 어둠의 무게 x10 (영문 클라이언트 · TheGamePost)">
@@ -1340,7 +1343,7 @@
  </div>
  </figure>
 
- <div class="sub-card" style="margin-top: 14px;">
+ <div class="sub-card">
  <h3>석상 퍼즐 순서 (Shacknews · Destinypedia · 나무위키 일치)</h3>
  <ol class="step-list">
  <li><strong>입구에서 기준 3쌍 확인:</strong> 지옥문으로 내려가기 전, ① 왼쪽 절벽 위 → ② 오른쪽 발코니 → ③ 구멍 안쪽 오른쪽 아래 순서로 각 쌍의 불 켜진 석상이 왼쪽인지 오른쪽인지 적습니다. (사진은 <a href="#sec-0">0넴</a>)</li>
@@ -1351,7 +1354,7 @@
  </ol>
  </div>
 
- <figure class="diagram-figure" style="margin-top: 14px;">
+ <figure class="diagram-figure">
  <div class="diagram-grid">
  <figure class="diagram-sub-item">
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="석상 ① 사용처 — 2넴 출발지. 계단에서 다리 발판을 바라본 화면, LEFT STATUE(왼쪽 방) / RIGHT STATUE(오른쪽 방) (Shacknews)">
@@ -1375,7 +1378,7 @@
  </figure>
 
  <div class="danger-box">
- <h4>석상 퍼즐 주의사항</h4>
+ <h3>석상 퍼즐 주의사항</h3>
  <ul>
  <li><strong>한 번에 끝까지:</strong> 레이드를 나갔다 들어오면 기준 석상이 초기화됩니다. 한 판 안에서 끝냅니다.</li>
  <li><strong>틀리면 끝:</strong> 한 쌍이라도 틀린 석상을 활성화하면 그 판에서는 상자가 나오지 않습니다. 누가 누를지 한 명으로 정합니다.</li>
@@ -1429,7 +1432,7 @@
  </article>
 </div>
 
- <div class="sub-card" style="margin-top: 14px;">
+ <div class="sub-card">
  <h3>전투 업적 및 칭호 관련 업적 (매니페스트 공식명)</h3>
  <ul class="bullet-list">
  <li><strong>1넴 · 깃털처럼 가볍게:</strong> 어떤 플레이어도 어둠의 무게 10중첩에 도달하지 않고 심연 전투 완료.</li>
@@ -1523,42 +1526,42 @@
  <caption id="ce-loot-caption">크로타의 최후 네임드별 드랍 무기 및 방어구 (Blueberries.gg 2026-07 표 · 매니페스트 정식명)</caption>
  <thead>
  <tr>
- <th>네임드</th>
- <th>드랍 무기</th>
- <th>드랍 방어구</th>
- <th>비고 / 프레임 · 용사 대응</th>
+ <th scope="col">네임드</th>
+ <th scope="col">드랍 무기</th>
+ <th scope="col">드랍 방어구</th>
+ <th scope="col">비고 / 프레임 · 용사 대응</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <th>1넴 · 심연</th>
- <td data-label="무기"><strong>이르 유트의 노래</strong> (전기 기관총)<br /><strong>이르 유트의 송곳니</strong> (초월 정찰 소총)<br /><strong>심연 대항</strong> (태양 자동 소총)</td>
- <td data-label="방어구">가슴, 팔, 머리(투구)</td>
- <td data-label="비고">이르 유트의 노래(적응형 = 보호막) · 송곳니(속사 = 과부하) · 심연 대항(고위력 = 저지 불가)</td>
+ <th scope="row">1넴 · 심연</th>
+ <td><strong>이르 유트의 노래</strong> (전기 기관총)<br /><strong>이르 유트의 송곳니</strong> (초월 정찰 소총)<br /><strong>심연 대항</strong> (태양 자동 소총)</td>
+ <td>가슴, 팔, 머리(투구)</td>
+ <td>이르 유트의 노래(적응형 = 보호막) · 송곳니(속사 = 과부하) · 심연 대항(고위력 = 저지 불가)</td>
  </tr>
  <tr>
- <th>2넴 · 교각</th>
- <td data-label="무기"><strong>검 파괴자</strong> (초월 산탄총)<br /><strong>이르 유트의 송곳니</strong> (초월 정찰 소총)<br /><strong>대영혼 칙령</strong> (전기 파동 소총)</td>
- <td data-label="방어구">가슴, 팔, 다리</td>
- <td data-label="비고">검 파괴자(경량 = 과부하) · 대영혼 칙령(속사 = 과부하)</td>
+ <th scope="row">2넴 · 교각</th>
+ <td><strong>검 파괴자</strong> (초월 산탄총)<br /><strong>이르 유트의 송곳니</strong> (초월 정찰 소총)<br /><strong>대영혼 칙령</strong> (전기 파동 소총)</td>
+ <td>가슴, 팔, 다리</td>
+ <td>검 파괴자(경량 = 과부하) · 대영혼 칙령(속사 = 과부하)</td>
  </tr>
  <tr>
- <th>3넴 · 이르 유트</th>
- <td data-label="무기"><strong>크로타의 말</strong> (공허 핸드 캐논)<br /><strong>이르 유트의 노래</strong> (전기 기관총)<br /><strong>대영혼 칙령</strong> (전기 파동 소총)</td>
- <td data-label="방어구">가슴, 직업 아이템, 다리</td>
- <td data-label="비고">크로타의 말(정밀 = 보호막 · 속성 '검의 논리')</td>
+ <th scope="row">3넴 · 이르 유트</th>
+ <td><strong>크로타의 말</strong> (공허 핸드 캐논)<br /><strong>이르 유트의 노래</strong> (전기 기관총)<br /><strong>대영혼 칙령</strong> (전기 파동 소총)</td>
+ <td>가슴, 직업 아이템, 다리</td>
+ <td>크로타의 말(정밀 = 보호막 · 속성 '검의 논리')</td>
  </tr>
  <tr>
- <th>4넴 · 크로타</th>
- <td data-label="무기"><strong>크로타의 말</strong> (공허 핸드 캐논)<br /><strong>심연 대항</strong> (태양 자동 소총)<br /><strong>검 파괴자</strong> (초월 산탄총)<br />+ 퀘스트 <strong>바닥없는 구덩이</strong> (괴사의 균열)</td>
- <td data-label="방어구">머리(투구), 직업 아이템, 다리</td>
- <td data-label="비고">석상 퍼즐 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가 · 마지막 상자에서 전리품으로 주간 심안 구매</td>
+ <th scope="row">4넴 · 크로타</th>
+ <td><strong>크로타의 말</strong> (공허 핸드 캐논)<br /><strong>심연 대항</strong> (태양 자동 소총)<br /><strong>검 파괴자</strong> (초월 산탄총)<br />+ 퀘스트 <strong>바닥없는 구덩이</strong> (괴사의 균열)</td>
+ <td>머리(투구), 직업 아이템, 다리</td>
+ <td>석상 퍼즐 완료 시 <strong>확정 빨간 테두리 상자</strong> 추가 · 마지막 상자에서 전리품으로 주간 심안 구매</td>
  </tr>
  </tbody>
  </table>
  </div>
 
- <div class="sub-card" style="margin-top: 16px;">
+ <div class="sub-card">
  <h3>기원 속성 · 방어구 세트 보너스 · 추천 레이드 보상 규칙 (9.7.0)</h3>
  <ul class="bullet-list">
  <li><strong>기원 속성 — 저주받은 노예:</strong> 근접 공격으로 대상을 처치한 후, 이 무기로 결정타를 가하면 잠시 동안 대상이 폭발합니다.</li>
@@ -1589,10 +1592,10 @@
 
  <div class="checklist-progress-bar">
  <div class="progress-header">
- <span>총 완료 항목</span>
+ <span id="main-progress-label">총 완료 항목</span>
  <strong id="main-progress-text">0 / 16 (0%)</strong>
  </div>
- <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="main-progress-bar-wrap">
+ <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
  <div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
  </div>
  </div>
@@ -1633,7 +1636,10 @@
  </section>
 
  <!-- 13. 참고 가이드 및 원본 출처 -->
- <footer id="sec-sources" class="card section-block footer-sources">
+ </main>
+
+  <footer id="sec-sources" class="footer-shell">
+    <div class="card section-block footer-sources">
         <div class="section-header">
           <span class="section-num">출처</span>
           <div>
@@ -1656,14 +1662,17 @@
           <li><strong>Sportskeeda (1넴 · 2넴 · 3넴 인게임 스크린샷):</strong> <a href="https://www.sportskeeda.com/mmo/destiny-2-crota-s-end-first-encounter-guide-abyss" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/destiny-2-crota-s-end-first-encounter-guide-abyss</a> · <a href="https://www.sportskeeda.com/mmo/destiny-2-crota-s-end-second-encounter-guide-the-bridge" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/destiny-2-crota-s-end-second-encounter-guide-the-bridge</a> · <a href="https://www.sportskeeda.com/mmo/destiny-2-crota-s-end-third-encounter-guide-ir-yut-deathsinger-boss" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/destiny-2-crota-s-end-third-encounter-guide-ir-yut-deathsinger-boss</a></li>
           <li><strong>PC Gamer (업적의 기념비 신규 촉매제 26종 목록 — 괴사의 균열 미포함 확인):</strong> <a href="https://www.pcgamer.com/games/fps/destiny-2-new-catalysts-monument-of-triumph/" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/games/fps/destiny-2-new-catalysts-monument-of-triumph/</a></li>
         </ul>
-      </footer>
-    </main>
+      </div>
+  </footer>
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-header">
-      <h3 id="lightbox-caption">이미지 확대 보기</h3>
-      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기">닫기 (ESC)</button>
+      <h2 id="lightbox-caption">이미지 확대 보기</h2>
+      <div class="lightbox-actions">
+        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+      </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>
