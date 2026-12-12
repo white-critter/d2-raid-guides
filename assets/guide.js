@@ -529,6 +529,7 @@
     const LB_MAX_W_RATIO = 0.94;
     const LB_MAX_H_RATIO = 0.9;
     const LB_HEAD_MIN_W = 560;
+    const LB_SIDE_W = 380; // 설명 카드를 그림 옆에 둘 때의 폭 (guide.css dialog#lightbox.is-side와 같은 값)
     let versions = [];
     let shownTrigger = null;
     let lbLayout = null;
@@ -581,7 +582,13 @@
       const cs = getComputedStyle(header);
       const tabs = header.querySelector(".lightbox-switcher");
       const actions = header.querySelector(".lightbox-actions");
-      const closeW = actions ? actions.getBoundingClientRect().width : closeBtn ? closeBtn.getBoundingClientRect().width : 0;
+      // 쌓기 배치(is-stacked)에서는 actions가 머리말 전체 폭으로 늘어나므로, 상자 폭이 아니라 내용 폭을 잼
+      let closeW = closeBtn ? closeBtn.getBoundingClientRect().width : 0;
+      if (actions) {
+        const items = Array.from(actions.children).filter((el) => !el.hidden);
+        const itemGap = parseFloat(getComputedStyle(actions).columnGap) || 0;
+        closeW = items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) + itemGap * Math.max(0, items.length - 1);
+      }
       const tabsW = tabs ? tabs.scrollWidth + (parseFloat(cs.columnGap) || 0) : 0;
       return (
         parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
@@ -589,8 +596,18 @@
       );
     }
 
+    // 버전 탭이 없는 머리말은 캡션과 닫기 버튼이 한 줄에 나란히 놓임. 좁은 머리말에서 캡션이 3줄 이상으로
+    // 잘게 꺾이면(세로로 긴 그림 + 긴 캡션) 버튼 줄을 위로 올리고 캡션이 아래에서 전체 폭을 쓰게 함
+    function stackHeadIfCramped() {
+      header.classList.remove("is-stacked");
+      if (header.querySelector(".lightbox-switcher")) return;
+      const lineH = parseFloat(getComputedStyle(captionEl).lineHeight) || 24;
+      if (captionEl.getBoundingClientRect().height > lineH * 2 + 1) header.classList.add("is-stacked");
+    }
+
     function layoutLightbox() {
       if (!dialog.open || !header || versions.length === 0) return;
+      dialog.classList.remove("is-side");
       const scs = getComputedStyle(stage);
       const chromeX = Math.ceil(
         parseFloat(scs.borderLeftWidth) + parseFloat(scs.borderRightWidth) +
@@ -622,6 +639,7 @@
       // 머리말 카드를 폭 w로 놓고 그때의 높이를 잼
       const measureHead = (w) => {
         dialog.style.setProperty("--lb-w", `${w}px`);
+        stackHeadIfCramped();
         return reserveCaption();
       };
 
@@ -644,6 +662,47 @@
         if (cardW < width && cardW >= Math.ceil(headerMinWidth())) {
           if (measureHead(cardW) <= headH + 0.5) width = cardW;
           else measureHead(width);
+        }
+      }
+
+      // 세로로 긴 단독 그림(가로 화면): 위에 머리말을 두면 머리말 높이만큼 그림이 작아짐(긴 캡션이면 더)
+      // → 그림이 10% 이상 커질 때 설명 카드를 그림 오른쪽에 두고 그림은 화면 높이를 다 씀. 버전 묶음은 탭 위치를 지켜야 해서 제외.
+      if (known && versions.length === 1 && !header.querySelector(".lightbox-switcher")) {
+        const v = versions[0];
+        const sideS = Math.max(0, Math.min((maxW - LB_SIDE_W - gap - chromeX) / v.w, (maxH - chromeY) / v.h, MAX_FIT_UPSCALE));
+        const sideW = Math.ceil(v.w * sideS - 1e-6);
+        const sideH = Math.ceil(v.h * sideS - 1e-6);
+        if (v.h > v.w * 1.2 && sideH >= v.fitH * 1.1 && sideH >= LB_SIDE_W) {
+          v.fitW = sideW;
+          v.fitH = sideH;
+          dialog.classList.add("is-side");
+          header.classList.add("is-stacked");
+          const total = sideW + chromeX + gap + LB_SIDE_W;
+          const sideTop = Math.max(0, Math.floor((window.innerHeight - (sideH + chromeY)) / 2));
+          dialog.style.setProperty("--lb-w", `${total}px`);
+          dialog.style.setProperty("--lb-top", `${sideTop}px`);
+          lbLayout = { width: total, chromeX, chromeY, known, fallbackH: 0 };
+          sizeStage();
+          return;
+        }
+      }
+
+      // 단독 그림인데 아직 머리말이 그림 카드보다 넓으면(좁은 창 + 세로로 긴 그림 + 긴 캡션), 캡션 줄이 늘더라도
+      // 그림이 8% 넘게 작아지지 않는 한 머리말을 그림 폭에 맞춤 — 두 카드 가장자리가 어긋나 보이지 않게
+      if (known && versions.length === 1 && versions[0].fitW + chromeX < width) {
+        const before = { width, fitH: versions[0].fitH };
+        const minW = Math.ceil(headerMinWidth());
+        for (let pass = 0; pass < 6; pass += 1) {
+          const nextW = Math.max(minW, versions[0].fitW + chromeX);
+          if (nextW === width) break;
+          width = nextW;
+          headH = measureHead(width);
+          fitAll(headH);
+        }
+        if (versions[0].fitW + chromeX !== width || versions[0].fitH < before.fitH * 0.92) {
+          width = before.width;
+          headH = measureHead(width);
+          fitAll(headH);
         }
       }
 
@@ -675,6 +734,18 @@
     window.addEventListener("resize", () => {
       if (dialog.open) layoutLightbox();
     });
+
+    // 웹 글꼴이 늦게 뜨면 캡션 줄바꿈이 달라져 머리말 높이가 바뀜 → 열려 있으면 다시 맞춤
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (dialog.open) layoutLightbox();
+      });
+      if (document.fonts.addEventListener) {
+        document.fonts.addEventListener("loadingdone", () => {
+          if (dialog.open) layoutLightbox();
+        });
+      }
+    }
 
     function renderTriggerToStage(trigger) {
       const zoomType = trigger.getAttribute("data-zoom-type");
@@ -826,6 +897,8 @@
       stage.style.removeProperty("--lb-stage-w");
       stage.style.removeProperty("--lb-stage-h");
       captionEl.style.minBlockSize = "";
+      if (header) header.classList.remove("is-stacked");
+      dialog.classList.remove("is-side");
       clearLightboxSwitcher();
     });
 

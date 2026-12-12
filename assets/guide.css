@@ -1770,8 +1770,44 @@
     align-self: start;
   }
 
+  /* 버전 탭이 없고 캡션이 3줄 이상으로 꺾이는 좁은 머리말(guide.js stackHeadIfCramped):
+     1행 = 확대 안내(왼쪽) + 닫기(오른쪽), 2행 = 캡션 전체 폭 */
+  .lightbox-header.is-stacked .lightbox-actions {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-content: space-between;
+  }
+
+  .lightbox-header.is-stacked .lightbox-close-btn {
+    margin-inline-start: auto;
+  }
+
+  .lightbox-header.is-stacked :is(h2, h3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* 세로로 긴 단독 그림(guide.js layoutLightbox): 설명 카드를 그림 오른쪽에 둠. 380px = guide.js LB_SIDE_W */
+  dialog#lightbox.is-side[open] {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  dialog#lightbox.is-side .lightbox-header {
+    inline-size: 380px;
+  }
+
+  dialog#lightbox.is-side .lightbox-stage {
+    flex: none;
+    align-self: flex-start;
+    margin-block-start: 0;
+  }
+
   .lightbox-header :is(h2, h3) {
     margin: 0;
+    text-wrap: pretty;
     min-inline-size: 0;
     font-size: 1.09375rem;
     line-height: 1.45;
