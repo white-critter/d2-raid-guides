@@ -619,12 +619,14 @@
     font-size: 1.0625rem;
     line-height: 1.5;
     color: var(--danger-ink);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
   }
 
   .overview-wipe-label,
   .overview-wipe:not(:has(> .overview-wipe-label))::before {
-    display: inline-block;
-    margin-inline-end: 8px;
+    flex: none;
     padding: 2px 7px;
     border-radius: 4px;
     background: var(--danger-soft);
@@ -866,6 +868,14 @@
     gap: 10px;
     font-size: 1.125rem;
     color: var(--ink-secondary);
+  }
+
+  /* 섹션 바로 밑에 카드 없이 놓인 목록도 다른 구간의 카드와 같은 모양으로 */
+  .section-block > :is(.bullet-list, .step-list) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 20px 22px 20px 42px;
   }
 
   .bullet-list strong {
@@ -1282,8 +1292,7 @@
   }
 
   .sub-card .video-figure {
-    inline-size: 100%;
-    max-inline-size: none;
+    inline-size: min(100%, 760px);
     background: var(--bg-rail);
   }
 
@@ -1311,6 +1320,7 @@
     display: block;
     inline-size: 100%;
     aspect-ratio: 16 / 9;
+    min-block-size: 0;
     padding: 0;
     border: 0;
     border-radius: var(--radius-sm);
@@ -1319,7 +1329,10 @@
     cursor: pointer;
   }
 
+  /* 4:3 썸네일(480×360)이 세로 flex 안에서 칸을 4:3으로 늘리지 않게 칸에 겹쳐 놓는다 */
   .video-facade img {
+    position: absolute;
+    inset: 0;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
@@ -1571,6 +1584,17 @@
 
   .data-table thead th:first-child {
     white-space: nowrap;
+  }
+
+  /* 넓은 화면: 짧은 머리글이 두 줄로 꺾이지 않게 (좁은 화면에서는 표가 넘치므로 제외) */
+  @media (min-width: 1440px) {
+    .data-table thead th:not(:last-child) {
+      white-space: nowrap;
+    }
+  }
+
+  .data-table tbody td:not(:last-child) {
+    text-wrap: balance;
   }
 
   .data-table tbody th,
