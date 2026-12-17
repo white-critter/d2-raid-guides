@@ -69,7 +69,7 @@
     const out = { ...DEFAULTS };
     for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in out) out[k] = v;
     if (!["w", "p", "m"].includes(out.t)) out.t = "w";
-    if (!CALLS[out.c]) out.c = DEFAULTS.c;
+    if (!Object.hasOwn(CALLS, out.c)) out.c = DEFAULTS.c;
     return out;
   };
   const toUrl = (s) => {
@@ -305,7 +305,7 @@
       (own ? own.box : "") +
       versions +
       `<dl class="wp-src">${fact("획득처", (v.src ? esc(v.src) : NO_SOURCE) + (v.old ? " <em>(출시 당시 안내)</em>" : ""))}${
-        v.s ? fact("출시", esc(v.s)) : ""}${v.cr ? fact("제작", "가능") : ""}${v.ad ? fact("상위 버전", esc(v.ad)) : ""}</dl>` +
+        v.s ? fact("출시", esc(v.s)) : ""}${v.cr ? fact("제작", "가능") : ""}${(own ? own.up : v.ad) ? fact("상위 버전", esc(own ? own.up : v.ad)) : ""}</dl>` +
       (D.frames[v.f].d ? `<p class="wp-frame"><strong>${esc(D.frames[v.f].n)}</strong> ${esc(D.frames[v.f].d)}</p>` : "") +
       `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽", own && own.a)}${perkColumn(v, "b", "4번 퍽", own && own.b)}</div>` +
       `<div class="wp-more">${combos(v)}<div class="wp-stack">${parts(v)}${originBox(v)}</div>${statBox(v)}</div>`
@@ -339,22 +339,36 @@
   const X = window.D2Judge;
   const SAVE = "d2_my_weapons_v1";
   const LEVELS = [["loose", "느슨하게"], ["normal", "보통"], ["strict", "빡빡하게"]];
-  const JUNK_QUERY = "tag:junk";
+  const JUNK_QUERY = "is:weapon tag:junk";
   const RULE_ROWS = [["top", "S·A등급 무기"], ["mid", "B·C등급 무기"], ["low", "D등급 이하"], ["none", "등급 자료가 없는 옛 무기"]];
-  let V = null; // 넣은 파일: { rows, file, at, manual, level, pvp, keepToo, demo }
+  let V = null; // 넣은 파일: { rows, file, at, manual, level, pvp, keepToo, demo, sent(태그 파일로 내보낸 무기 → 태그) }
   let mine = null; // 판정 결과
   let shown = []; // 지금 목록에 보이는 무기 Id
   let lastAt = 0; // 목록에서 마지막으로 보던 자리 (판정을 바꿔 목록에서 빠져도 이어서 넘기려고)
   let notice = "";
 
+  const dropSaved = () => {
+    V = mine = null;
+    notice = "저장해 둔 무기 목록을 읽지 못해 지웠습니다. DIM에서 파일을 다시 받아 넣어 주세요.";
+    localStorage.removeItem(SAVE);
+  };
   try {
-    const saved = JSON.parse(localStorage.getItem(SAVE));
-    if (saved && Array.isArray(saved.rows) && saved.rows.length) V = { manual: {}, level: "normal", ...saved };
-  } catch { /* 저장된 것이 깨졌으면 처음부터 */ }
+    const text = localStorage.getItem(SAVE);
+    if (text) {
+      let saved = null;
+      try {
+        saved = JSON.parse(text);
+      } catch { /* 아래에서 지운다 */ }
+      if (saved && X.sound(saved.rows)) {
+        V = { ...saved, manual: saved.manual || {}, sent: saved.sent || {}, level: Object.hasOwn(X.TABLE, saved.level) ? saved.level : "normal" };
+      } else dropSaved();
+    }
+  } catch { /* 저장소를 못 쓰는 브라우저 */ }
 
   const saveVault = () => {
     if (!V || V.demo) return;
     try {
+      localStorage.removeItem(SAVE); // 저장에 실패했을 때 예전 목록이 남아 있지 않게
       localStorage.setItem(SAVE, JSON.stringify(V));
     } catch {
       notice = "이 브라우저에 저장하지 못했습니다. 지금은 볼 수 있지만 새로 고치면 사라집니다.";
@@ -397,9 +411,7 @@
 
   const openVault = (rows, info) => {
     const old = V && !V.demo ? V : {};
-    V = { level: "normal", pvp: false, keepToo: false, ...old, manual: {}, demo: false, ...info, rows };
-    // 새 파일에도 있는 무기는 전에 직접 정한 판정을 이어 간다
-    if (old.manual && !V.demo) for (const r of rows) if (old.manual[r.id]) V.manual[r.id] = old.manual[r.id];
+    V = { level: "normal", pvp: false, keepToo: false, ...old, manual: old.rows && !info.demo ? X.carryOver(old, rows) : {}, sent: {}, demo: false, ...info, rows };
     mine = null;
     notice = "";
     saveVault();
@@ -410,7 +422,7 @@
     if (!file) return;
     try {
       if (file.size > 3e7) throw new X.FileError("파일이 너무 큽니다. DIM에서 받은 destiny-weapon.csv인지 확인해 주세요.");
-      openVault(X.readDim(await file.text()), { file: file.name, at: new Date().toISOString() });
+      openVault(X.readDim(X.decode(await file.arrayBuffer())), { file: file.name, at: new Date().toISOString() });
     } catch (e) {
       notice = e instanceof X.FileError ? e.message : "파일을 읽지 못했습니다. DIM에서 무기 파일을 다시 받아 넣어 주세요.";
       if (!(e instanceof X.FileError)) console.error(e);
@@ -420,9 +432,14 @@
     $("vault-file").value = "";
   };
 
-  const changeList = () => X.changes(mine, V.manual, V.keepToo);
+  const changeList = () => X.changes(mine, V.manual, V.keepToo, V.sent);
+  // DIM 에는 쓰레기로 돼 있는데 판정은 남김·보류이고, 아직 직접 정하지 않은 무기
+  const strays = () => mine.filter((x) => x.call && x.call !== "junk" && x.row.tag === "junk" && !V.manual[x.row.id]);
   const download = () => {
-    const url = URL.createObjectURL(new Blob([X.toCsv(changeList())], { type: "text/csv" }));
+    const list = changeList();
+    const url = URL.createObjectURL(new Blob([X.toCsv(list)], { type: "text/csv" }));
+    for (const { x, tag } of list) V.sent[x.row.id] = tag;
+    saveVault();
     const a = Object.assign(document.createElement("a"), { href: url, download: "dim-판정-태그.csv" });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
@@ -432,7 +449,10 @@
     else if (what === "demo") openVault(X.readDim(X.demoCsv(D)), { demo: true, file: "예시" });
     else if (what === "home") go({ m: "" }, true);
     else if (what === "save") download();
-    else if (what === "pvp") {
+    else if (what === "unjunk") {
+      setVault({ manual: { ...V.manual, ...Object.fromEntries(strays().map((x) => [x.row.id, x.call])) } });
+      document.querySelector('[data-vault="save"]')?.focus();
+    } else if (what === "pvp") {
       setVault({ pvp: !V.pvp });
       document.querySelector('[data-vault="pvp"]')?.focus();
     } else if (what === "clear") {
@@ -447,8 +467,9 @@
   const vaultKey = (ev, on) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
     const call = { 1: "keep", 2: "hold", 3: "junk" }[ev.key];
-    if (call && S.m) setCall(S.m, call);
-    else if (step && (!$("dex-detail").contains(on) || on.matches("[data-call]")) && shown.length) {
+    if (call && S.m) {
+      if (!ev.repeat) setCall(S.m, call); // 길게 눌러도 켜졌다 꺼졌다 하지 않게
+    } else if (step && (!$("dex-detail").contains(on) || on.matches("[data-call]")) && shown.length) {
       ev.preventDefault();
       const at = shown.indexOf(S.m);
       const next = at >= 0 ? at + step : !S.m ? 0 : step > 0 ? lastAt : lastAt - 1;
@@ -465,10 +486,10 @@
     `<table class="rule"><thead><tr><th scope="col">무기</th><th scope="col">추천 퍽 두 칸 다</th><th scope="col">한 칸만</th><th scope="col">없음</th></tr></thead><tbody>${RULE_ROWS.map(
       ([k, n]) => `<tr><th scope="row">${n}</th>${X.TABLE[level][k].map((c) => `<td>${callTag(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const ruleNotes = () =>
-    `<ul class="vnotes"><li><strong>추천 퍽</strong>은 이지스 시트가 고른 PvE 퍽과, DIM 커뮤니티에서 추천 글이 둘 이상 있는 조합입니다.</li>
+    `<ul class="vnotes"><li><strong>추천 퍽</strong>은 이지스 시트가 고른 PvE 퍽과, DIM 커뮤니티에서 PvE 추천 글이 둘 이상 있는 조합입니다. PvP 조합은 ‘PvP 조합도 챙기기’를 켜야 봅니다.</li>
       <li>같은 무기가 여러 개면 좋은 퍽이 겹치는 쪽은 <strong>갈기</strong>로 보냅니다. 서로 다른 좋은 조합이면 둘 다 남깁니다.</li>
-      <li>DIM에서 즐겨찾기·유지 태그를 단 무기는 <strong>남김</strong>, 로드아웃에 있거나 장착 중이거나 직접 제작했거나 ${X.KILLS.toLocaleString("ko")}번 넘게 처치한 무기는 갈기 대신 <strong>보류</strong>로 둡니다.</li>
-      <li>총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
+      <li>DIM에서 즐겨찾기·유지 태그를 단 무기는 <strong>남김</strong>, 로드아웃에 있거나 장착 중이거나 제작·강화했거나 ${X.KILLS.toLocaleString("ko")}번 넘게 처치한 무기는 갈기 대신 <strong>보류</strong>로 둡니다.</li>
+      <li>추천 자료가 부족한 버전은 <strong>보류</strong>로 둡니다. 총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
 
   const drawVaultBar = () => {
     if (!V || !mine) return void ($("filters").innerHTML = "");
@@ -501,7 +522,7 @@
       (mates.length > 1
         ? `<section><h3>같은 무기 ${mates.length}개</h3><ul class="mates">${mates
             .map((y) => `<li><a href="#t=m&m=${y.row.id}" data-m="${y.row.id}"${y === x ? ' aria-current="true"' : ""}>${callTag(callOf(y))}<span>${rolls(y)}</span><small>${
-              y === x ? "지금 보는 것" : esc([y.row.tier && `장비 단계 ${y.row.tier}`, y.mark].filter(Boolean).join(", "))}</small></a></li>`)
+              y === x ? "지금 보는 것" : esc([y.up, y.row.tier && `장비 단계 ${y.row.tier}`, y.mark].filter(Boolean).join(", "))}</small></a></li>`)
             .join("")}</ul></section>`
         : "")
     );
@@ -515,6 +536,8 @@
     const exo = mine.filter((x) => x.kind === "exotic").length;
     const rest = mine.length - judged.length - exo;
     const list = changeList();
+    const stray = strays().length;
+    const pvpOnly = judged.filter((x) => x.pvpOnly && callOf(x) === "junk").length;
     const msg = notice;
     notice = "";
     const when = V.at ? new Date(V.at).toLocaleDateString("ko", { month: "long", day: "numeric" }) : "";
@@ -524,6 +547,7 @@
       ${V.demo ? '<p class="vdemo"><span>예시 무기함입니다. 실제 내 무기가 아닙니다.</span><button type="button" class="vbtn" data-vault="pick">내 파일 넣기</button><button type="button" class="link-btn" data-vault="clear">파일 받는 법</button></p>' : ""}
       <h2>전설 무기 ${judged.length}개 가운데 ${junk}개는 갈아도 됩니다</h2>
       ${skip ? `<p class="vsub">${skip}는 판정하지 않았습니다.</p>` : ""}
+      ${pvpOnly ? `<p class="vsub">갈기 가운데 ${pvpOnly}개는 PvP에서 추천받는 조합입니다. PvP를 한다면 위의 <strong>PvP 조합도 챙기기</strong>를 켜세요.</p>` : ""}
       <ol class="vsteps">
         <li><h3>갈기 목록을 훑어봅니다</h3>
           <p>왼쪽에서 무기를 누르면 이유와 추천 퍽이 나옵니다. 아까우면 <strong>남김</strong>이나 <strong>보류</strong>로 바꾸세요. 바꾼 판정은 저장됩니다.</p>
@@ -533,7 +557,8 @@
             ? "<p>내 파일을 넣으면 여기에서 DIM에 넣을 태그 파일을 받을 수 있습니다.</p>"
             : `<p class="vrow"><button type="button" class="vbtn" data-vault="save"${list.length ? "" : " disabled"}>태그 파일 받기 (${list.length}개)</button>
               <label><input type="checkbox" id="keep-too"${V.keepToo ? " checked" : ""} /> 남김도 ‘유지’ 태그로 옮기기</label></p>`}
-          <p>DIM <strong>설정 → 스프레드시트 → CSV 가져오기</strong>에 이 파일을 넣고 확인을 누르면, 갈기 무기에 ‘쓰레기’ 태그가 붙습니다. 이미 태그가 있는 무기와 메모는 그대로 둡니다.</p></li>
+          <p>DIM <strong>설정 → 스프레드시트 → CSV 가져오기</strong>에 이 파일을 넣고 확인을 누르면, 갈기 무기에 ‘쓰레기’ 태그가 붙습니다. 이미 태그가 있던 무기는 직접 바꾼 것만 고치고, 메모는 그대로 둡니다.</p>
+          ${stray ? `<p class="vrow"><span>DIM에 이미 쓰레기로 돼 있는 무기 중 ${stray}개는 남기거나 보류할 만합니다. 그대로 두면 아래 검색에 함께 나옵니다.</span><button type="button" class="link-btn" data-vault="unjunk">${stray}개 쓰레기 태그 떼기</button></p>` : ""}</li>
         <li><h3>DIM에서 모아 게임에서 분해합니다</h3>
           <p>DIM 검색창에 ${copyBox("dim-junk", JUNK_QUERY)} 를 넣으면 갈 무기만 남습니다. 캐릭터로 옮긴 뒤 분해는 게임에서 직접 합니다.</p></li>
       </ol>
@@ -567,7 +592,7 @@
               const type = x.w ? x.w.t : "도감에 없음";
               const title = type === group ? "" : `<li class="dex-group">${esc((group = type))}</li>`;
               return `${title}<li><a class="dex-item" href="#t=m&m=${x.row.id}" data-m="${x.row.id}">${img(x.v ? x.v.ic : "", 48) || '<span class="no-img"></span>'}<strong>${esc(
-                x.w ? x.w.n : x.row.n)}</strong><small>${x.a ? rolls(x) : "퍽 정보 없음"}</small><span class="item-why">${grade(x.grade)}<span>${V.manual[x.row.id] ? "직접 정함" : x.mark}</span></span></a></li>`;
+                x.w ? x.w.n + (x.up ? ` (${x.up})` : "") : x.row.n)}</strong><small>${x.a ? rolls(x) : "퍽 정보 없음"}</small><span class="item-why">${grade(x.grade)}<span>${V.manual[x.row.id] ? "직접 정함" : x.mark}</span></span></a></li>`;
             })
             .join("")
         : `<li><div class="dex-empty">${S.q ? `‘${esc(S.q)}’에 맞는 무기가 ${CALLS[S.c]} 목록에 없습니다.<button type="button" class="link-btn" data-clear-q>검색 지우기</button>` : `${CALLS[S.c]} 무기가 없습니다.`}</div></li>`;
@@ -594,7 +619,12 @@
       listSig = detailSig = null;
       needJudgeData().then(
         () => {
-          rejudge();
+          try {
+            rejudge();
+          } catch (e) {
+            console.error(e);
+            dropSaved();
+          }
           render();
         },
         () => {
@@ -611,7 +641,7 @@
     $("dex-detail").innerHTML = !x
       ? summaryHtml()
       : x.v
-        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, x.vi, { box: mineBox(x), a: x.a, b: x.b })}</div>`
+        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, x.vi, { box: mineBox(x), a: x.a, b: x.b, up: x.up })}</div>`
         : `<div class="wp"><h2>${esc(x.row.n)}</h2>${mineBox(x)}<p>도감 자료에 없는 무기입니다. 너무 오래됐거나 이번 자료 이후에 나온 무기일 수 있습니다.</p></div>`;
     if (fresh) $("dex-detail").scrollTop = 0;
     if (x) document.title = `${x.w ? x.w.n : x.row.n} | 내 무기 판정 | 데스티니 가디언즈`;

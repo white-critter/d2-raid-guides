@@ -1,0 +1,529 @@
+/* 방어구 세트 추천 (armor/) 전용 스타일.
+   색·글꼴·상단 바는 guide.css, 거르기 단추·등급·효과 목록은 weapons.css 를 그대로 쓴다. */
+@layer layout {
+  .arm {
+    --bar-h: 58px;
+    --filters-h: 100px;
+  }
+
+  .arm .topbar-inner {
+    max-inline-size: 1720px;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .arm main {
+    display: grid;
+    gap: 44px;
+    max-inline-size: 1720px;
+    margin-inline: auto;
+    padding: 22px clamp(14px, 1.5vw, 24px) 60px;
+  }
+
+  .arm main > section {
+    min-inline-size: 0;
+  }
+}
+
+@layer components {
+  .arm h1.topbar-title {
+    margin: 0;
+  }
+
+  .arm-nav {
+    display: flex;
+    gap: 4px 18px;
+  }
+
+  .arm-nav a {
+    color: var(--ink-secondary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .arm-nav a:hover {
+    color: var(--ink-primary);
+  }
+
+  .arm-class {
+    flex-wrap: nowrap;
+    margin-inline-start: auto;
+  }
+
+  .arm h2 {
+    margin: 0;
+    font-size: 1.71875rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .arm-lead {
+    margin: 6px 0 0;
+    color: var(--ink-secondary);
+  }
+
+  .arm-lead b {
+    color: var(--accent-nav);
+  }
+
+  /* ── 추천: 다섯 칸에 무엇을 입는지 그대로 보여 준다 ─────── */
+  .rec-group {
+    margin-block-start: 22px;
+  }
+
+  .rec-group > h3 {
+    margin: 0 0 10px;
+    font-size: 1.28125rem;
+    font-weight: 700;
+    color: var(--accent-goal);
+  }
+
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .rec {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 8px 26px;
+    padding: 18px 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+  }
+
+  .rec > * {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .rec h4 {
+    grid-column: 1 / -1;
+    font-size: 1.34375rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .loadout {
+    display: flex;
+    gap: 14px;
+    margin-block: 2px 4px;
+  }
+
+  .wear {
+    --c: var(--accent-nav);
+    min-inline-size: 0;
+  }
+
+  .wear + .wear {
+    --c: #9cc4f5;
+  }
+
+  .wear.wear-exo {
+    --c: var(--accent-goal);
+  }
+
+  .wear-row {
+    display: flex;
+    gap: 4px;
+    padding-block-end: 6px;
+    border-block-end: 3px solid var(--c);
+  }
+
+  .wear-row > * {
+    inline-size: 66px;
+    block-size: 66px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+  }
+
+  .wear-exo .wear-row > span {
+    border: 2px dashed var(--accent-goal-border);
+    background: var(--accent-goal-soft);
+  }
+
+  .wear p {
+    max-inline-size: calc(var(--n) * 70px);
+    margin: 6px 0 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .wear p a {
+    color: var(--c);
+  }
+
+  .wear-n {
+    display: block;
+    color: var(--ink-secondary);
+  }
+
+  .wear-exo p {
+    text-align: center;
+    color: var(--accent-goal);
+  }
+
+  .rec-why {
+    color: var(--ink-primary);
+    line-height: 1.6;
+  }
+
+  .rec-tip {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .rec-by {
+    align-self: end;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .rec > .rec-alt {
+    grid-column: 2;
+    grid-row: 2 / -1;
+    padding-inline-start: 22px;
+    border-inline-start: 1px solid var(--border-subtle);
+  }
+
+  .rec-alt h5 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .rec-alt ul {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rec-alt li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .rec-alt li > span:last-child {
+    flex-basis: 100%;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink-secondary);
+  }
+
+  .arm-type {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 30px;
+    margin-block-start: 18px;
+    padding: 14px 20px;
+    border-inline-start: 3px solid var(--accent-goal);
+    background: var(--bg-rail);
+  }
+
+  .arm-type h3 {
+    margin: 0;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .arm-type p {
+    grid-column: 1;
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--ink-secondary);
+  }
+
+  .arm-type dl {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 6px 26px;
+    margin: 0;
+  }
+
+  .arm-type dt {
+    font-weight: 700;
+  }
+
+  .arm-type dd {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  /* ── 세트 표 ────────────────────────────────────────────── */
+  .arm-filters {
+    position: sticky;
+    inset-block-start: var(--bar-h);
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 20px;
+    margin-block-start: 8px;
+    padding-block: 10px;
+    border-block-end: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+  }
+
+  .arm-search input {
+    inline-size: 100%;
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .arm-search input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .arm-search input:focus-visible {
+    outline: 2px solid var(--accent-nav);
+    outline-offset: 1px;
+  }
+
+  #chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+
+  #status {
+    margin: 0;
+    padding-block-start: 3px;
+    font-size: 1rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .sets {
+    inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .sets tr {
+    scroll-margin-block-start: var(--filters-h); /* 상단 바 몫은 guide.css 의 scroll-padding 이 맡는다 */
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .sets tr:target {
+    background: var(--accent-nav-soft);
+    box-shadow: inset 4px 0 0 var(--accent-nav);
+  }
+
+  .sets :is(th, td) {
+    padding: 16px 18px 14px;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .sets tbody th {
+    padding-inline-start: 14px;
+    font-weight: 400;
+  }
+
+  /* 칸마다 ‘2세트’라고 적혀 있어 머리글은 읽어 주기용으로만 둔다. 열 너비는 이 줄이 정한다 */
+  .sets thead th {
+    padding-block: 0;
+    line-height: 0;
+  }
+
+  .sets thead th:first-child {
+    inline-size: 310px;
+  }
+
+  .sets th > span {
+    display: block;
+  }
+
+  .set-name {
+    font-size: 1.28125rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .set-src {
+    margin-block: 2px 8px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .set-kind {
+    margin-inline-end: 7px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .sets th > .set-look {
+    display: flex;
+    gap: 3px;
+  }
+
+  .set-look img {
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+  }
+
+  .bonus-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 9px;
+    margin-block-end: 4px;
+  }
+
+  .bonus-n {
+    font-weight: 700;
+    color: var(--accent-nav);
+  }
+
+  .bonus-head strong {
+    font-size: 1.15625rem;
+    font-weight: 700;
+  }
+
+  .bonus-tags {
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .bonus-say {
+    margin: 6px 0 0;
+    font-size: 1.03125rem;
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  .sets td.is-off {
+    opacity: 0.42;
+  }
+
+  .sets td.is-off:is(:hover, :focus-within) {
+    opacity: 1;
+  }
+
+  .arm-empty {
+    padding: 34px 14px;
+    color: var(--ink-secondary);
+  }
+
+  /* ── 보는 법 ────────────────────────────────────────────── */
+  .arm-help-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 44px;
+    margin-block-start: 8px;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .arm-help h3 {
+    margin: 14px 0 6px;
+    font-size: 1.15625rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .arm-help :is(p, ul, ol) {
+    margin: 0;
+  }
+
+  .arm-help :is(ul, ol) {
+    padding-inline-start: 1.3em;
+  }
+
+  .arm-help li + li {
+    margin-block-start: 5px;
+  }
+
+  .arm-help strong {
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 1300px) {
+    .arm .topbar-inner {
+      gap: 12px;
+    }
+
+    .arm-nav {
+      gap: 4px 13px;
+    }
+
+    .rec-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arm-filters {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    #chips {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .sets thead th:first-child {
+      inline-size: 240px;
+    }
+
+    .sets :is(th, td) {
+      padding-inline: 12px;
+    }
+
+    .set-look img {
+      inline-size: 38px;
+      block-size: 38px;
+    }
+
+    .arm-type {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arm-type dl {
+      grid-column: 1;
+      grid-row: auto;
+      justify-content: start;
+      margin-block-start: 8px;
+    }
+
+    .arm-help-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@layer modes {
+  .sets tr[hidden],
+  .arm-empty[hidden] {
+    display: none;
+  }
+}

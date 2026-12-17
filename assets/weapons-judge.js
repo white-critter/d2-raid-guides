@@ -51,6 +51,15 @@
 
   class FileError extends Error {}
 
+  /** 파일 → 글자. 엑셀에서 한글(CP949)로 다시 저장한 파일은 메모가 깨진 채 DIM 으로 되돌아가므로 받지 않는다 */
+  const decode = (buffer) => {
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+    } catch {
+      throw new FileError("글자가 깨진 파일입니다. 엑셀에서 다시 저장한 파일은 쓸 수 없습니다. DIM에서 받은 파일을 그대로 넣어 주세요.");
+    }
+  };
+
   /** DIM CSV 글자 → 판정에 필요한 값만 담은 줄 [{id,h,n,r,tier,tag,note,cr,kills,load,eq,mw,pw,perks}] */
   const readDim = (text) => {
     const [head, ...body] = parseCsv(text);
@@ -84,6 +93,11 @@
     return rows;
   };
 
+  /** 저장해 둔 줄이 지금 코드가 아는 모양인지 */
+  const sound = (rows) =>
+    Array.isArray(rows) && rows.length > 0 &&
+    rows.every((r) => r && /^\d+$/.test(r.id) && /^\d+$/.test(r.h) && typeof r.tag === "string" && typeof r.note === "string" && Array.isArray(r.perks));
+
   /* ── 퍽 이름 → 3번 칸·4번 칸 ─────────────────────────────── */
   const plain = (s) => s.toLowerCase().replace(/^enhanced |\s*enhanced$|\s*강화$|^강화된? /g, "").replace(/[\s:'’.,\-]/g, "");
   /** DIM 은 소켓 차례대로 적고 지금 끼운 것 뒤에 * 를 붙인다. 같은 퍽이 두 칸에 다 나오는 무기는 이 차례와 * 로 가른다. */
@@ -97,6 +111,7 @@
       .filter((x) => x.ids);
     const fit = (part, pool) => part.map((x) => x.ids.find((id) => pool.includes(id)));
     let best = null;
+    const tidy = (list) => [...new Set(list.filter((x) => x !== undefined))];
     for (let cut = 0; cut <= seq.length; cut++) {
       const a = fit(seq.slice(0, cut), v.a);
       const b = fit(seq.slice(cut), v.b);
@@ -104,8 +119,9 @@
       const stars = [seq.slice(0, cut), seq.slice(cut)].filter((p) => p.filter((x) => x.star).length === 1).length;
       const score = ok * 10 + stars * 3 + (a.length && b.length ? 1 : 0);
       if (!best || score > best.score) best = { score, a, b };
+      // 어느 칸인지 끝내 가를 수 없는 퍽은 양쪽에 다 넣는다. 좋은 퍽을 못 보고 지나치는 것보다 낫다
+      else if (score === best.score) best = { score, a: [...best.a, ...a], b: [...best.b, ...b] };
     }
-    const tidy = (list) => [...new Set(list.filter((x) => x !== undefined))];
     return best ? { a: tidy(best.a), b: tidy(best.b) } : { a: [], b: [] };
   };
 
@@ -121,7 +137,7 @@
 
   const look = (row, byHash, D, J) => {
     const hit = byHash.get(J.h[row.h] || row.h);
-    if (!hit) return { row, kind: /^(legendary)$/i.test(row.r) ? "unknown" : "other" };
+    if (!hit) return { row, kind: { legendary: "unknown", exotic: "exotic" }[row.r.toLowerCase()] || "other" };
     const [w, vi] = hit;
     if (w.x) return { row, w, kind: "exotic" };
     const v = w.v[vi];
@@ -131,8 +147,10 @@
     const rb = b.filter((id) => rec && (rec.b || []).includes(id));
     const pve = pairVotes(J, v, "e", a, b);
     const pvp = pairVotes(J, v, "v", a, b);
-    const full = (ra.length && rb.length) || pve.length ? 2 : ra.length || rb.length ? 1 : 0;
-    return { row, w, v, vi, rec, a, b, ra, rb, pve, pvp, level: full, grade: rec ? rec.g : "", kind: a.length && b.length ? "ok" : "unread" };
+    const level = (ra.length && rb.length) || pve.length ? 2 : ra.length || rb.length ? 1 : 0;
+    // 이 버전에서 나올 수 있는 퍽 가운데 추천 조합이 하나라도 있는지. 없으면 어떤 퍽이 나와도 판정할 근거가 없다
+    const known = Boolean(rec && ["a", "b"].every((k) => (rec[k] || []).some((id) => v[k].includes(id)))) || pairVotes(J, v, "e", v.a, v.b).length > 0;
+    return { row, w, v, vi, rec, a, b, ra, rb, pve, pvp, level, known, up: J.u[row.h] || "", grade: rec ? rec.g : "", kind: a.length && b.length ? "ok" : "unread" };
   };
 
   /* ── 전체 판정 ───────────────────────────────────────────── */
@@ -155,15 +173,18 @@
         ...(opt.pvp ? x.pvp.map((p) => `v${p[0]}-${p[1]}`) : [])]);
     };
     items.forEach((x) => x.kind === "ok" && worth(x));
-    const rank = (x) => [x.worth.size, x.row.tier, x.v.ad ? 1 : 0, x.row.mw, x.row.cr, x.row.load, x.row.kills, x.row.pw];
+    const rank = (x) => [x.worth.size, x.row.tier, x.up ? 1 : 0, x.row.mw, x.row.cr, x.row.load, x.row.kills, x.row.pw];
     const ahead = (x, y) => {
       const p = rank(x);
       const q = rank(y);
       for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return p[i] > q[i];
       return BigInt(x.row.id) > BigInt(y.row.id);
     };
+    // DIM 에서 이미 갈기로 한 무기(쓰레기·주입)는 남는다고 볼 수 없으니 비교 상대로 치지 않는다
+    const leaving = (y) => manual[y.row.id] === "junk" || (!manual[y.row.id] && (y.row.tag === "junk" || y.row.tag === "infuse"));
+    const ORDER = { junk: 0, hold: 1, keep: 2 };
     const covers = (y, x) =>
-      y !== x && manual[y.row.id] !== "junk" && y.row.tier >= x.row.tier && (y.v.ad ? 1 : 0) >= (x.v.ad ? 1 : 0) && [...x.worth].every((k) => y.worth.has(k)) && ahead(y, x);
+      y !== x && !leaving(y) && ORDER[y.call] >= ORDER[x.call] && y.row.tier >= x.row.tier && Boolean(y.up) >= Boolean(x.up) && [...x.worth].every((k) => y.worth.has(k)) && ahead(y, x);
 
     const table = TABLE[opt.level] || TABLE.normal;
     for (const x of items) {
@@ -180,13 +201,26 @@
       x.why += `. ${label}`;
       x.mark = ["추천 없음", "한 칸만", "추천 조합"][x.level];
 
-      if (opt.pvp && x.pvp.length && call === "junk") {
+      if (!x.known && table[g][0] !== "junk") {
         call = "hold";
-        x.why = `PvP 추천 조합: ${name(D, x.pvp[0][0])} + ${name(D, x.pvp[0][1])}`;
-        x.mark = "PvP 조합";
+        x.why = `이 버전은 추천 자료가 부족해 판정하지 못함. ${label}`;
+        x.mark = "자료 부족";
       }
-      const better = x.worth.size ? x.mates.filter((y) => covers(y, x)).sort((p, q) => (ahead(p, q) ? -1 : 1))[0] : null;
-      if (better && call !== "junk") {
+      if (x.pvp.length && call === "junk") {
+        const pair = `${name(D, x.pvp[0][0])} + ${name(D, x.pvp[0][1])}`;
+        if (opt.pvp) Object.assign(x, { why: `PvP 추천 조합: ${pair}`, mark: "PvP 조합" });
+        else Object.assign(x, { why: `${x.why}. 다만 PvP에서는 추천 조합임: ${pair}`, pvpOnly: true });
+        call = opt.pvp ? "hold" : call;
+      }
+      x.call = call;
+    }
+    // 중복과 보호는 모든 무기의 첫 판정이 나온 뒤에 본다
+    const first = new Map(items.map((x) => [x, x.kind === "ok" && x.worth.size && x.call !== "junk" ? x.mates.filter((y) => covers(y, x)).sort((p, q) => (ahead(p, q) ? -1 : 1))[0] : null]));
+    for (const x of items) {
+      if (x.kind !== "ok") continue;
+      let { call } = x;
+      const better = first.get(x);
+      if (better) {
         call = "junk";
         x.better = better;
         x.mark = "중복";
@@ -198,7 +232,7 @@
         tag === "favorite" || tag === "keep" ? ["keep", `DIM에서 ${TAG_KO[tag]} 태그를 달아 둠`, TAG_KO[tag]]
         : load ? ["hold", `로드아웃 ${load}개에서 쓰는 중`, "로드아웃"]
         : eq ? ["hold", "지금 장착 중", "장착 중"]
-        : cr ? ["hold", "직접 제작한 무기", "제작"]
+        : cr ? ["hold", "제작하거나 강화한 무기", "제작·강화"]
         : kills >= KILLS ? ["hold", `${kills.toLocaleString("ko")}번 처치한 무기`, "많이 씀"]
         : tag === "archive" || tag === "infuse" ? ["hold", `DIM에서 ${TAG_KO[tag]} 태그를 달아 둠`, TAG_KO[tag]]
         : null;
@@ -208,26 +242,40 @@
         x.mark = guard[2];
       }
       x.call = call;
+      if (tag === "junk" && call !== "junk" && !manual[x.row.id]) x.mark = "DIM 쓰레기";
     }
     return items;
   };
 
   /* ── DIM 에 되돌릴 파일 ──────────────────────────────────── */
-  /** 자동 판정은 태그가 없는 무기에만, 직접 정한 판정은 태그가 있어도 옮긴다. keepToo 가 꺼져 있으면 갈기만 옮긴다.
+  /** 자동 판정은 태그가 없는 무기에만, 직접 정한 판정은 태그가 있어도 옮긴다. keepToo 가 꺼져 있으면 갈기만 옮긴다 */
+  const finalTag = (x, mine, keepToo) => {
+    const call = mine || x.call;
+    const was = x.row.tag;
+    if (was && !mine) return was;
+    if (call === "junk") return "junk";
+    if (call === "keep" && (keepToo || was === "junk")) return was === "favorite" ? was : "keep";
+    return was === "junk" ? "" : was;
+  };
+  /** 파일에 있던 태그와 달라진 무기. sent(전에 태그 파일로 내보낸 무기 → 태그)에 있으면 판정을 되돌렸어도 넣어, DIM 에 붙은 것을 바로잡는다.
       메모는 파일에 있던 그대로 되돌려 넣는다 (DIM 이 태그와 메모를 함께 덮어쓰기 때문). */
-  const changes = (items, manual, keepToo) =>
+  const changes = (items, manual, keepToo, sent = {}) =>
     items
       .filter((x) => x.call)
-      .map((x) => {
-        const mine = manual[x.row.id];
-        const call = mine || x.call;
-        const was = x.row.tag;
-        if (was && !mine) return null;
-        if (call === "junk") return was === "junk" ? null : { x, tag: "junk" };
-        if (call === "keep" && (keepToo || was === "junk")) return was === "keep" || was === "favorite" ? null : { x, tag: "keep" };
-        return was === "junk" ? { x, tag: "" } : null; // 쓰레기 태그를 뗀다
-      })
-      .filter(Boolean);
+      .map((x) => ({ x, tag: finalTag(x, manual[x.row.id], keepToo) }))
+      .filter(({ x, tag }) => tag !== x.row.tag || x.row.id in sent);
+  /** 새 파일을 넣을 때 이어 갈 직접 판정. 그사이 DIM 에서 태그를 다르게 바꾼 무기는 DIM 쪽이 최신이므로 버린다 */
+  const carryOver = (old, rows) => {
+    const AGREE = { junk: ["junk"], keep: ["keep", "favorite"], hold: ["", "archive", "infuse"] };
+    const before = new Map(old.rows.map((r) => [r.id, r.tag]));
+    const out = {};
+    for (const { id, tag } of rows) {
+      const call = (old.manual || {})[id];
+      const touched = tag !== before.get(id) && tag !== (old.sent || {})[id];
+      if (AGREE[call] && (!touched || AGREE[call].includes(tag))) out[id] = call;
+    }
+    return out;
+  };
   const toCsv = (list) =>
     ["Name,Hash,Id,Tag,Notes", ...list.map(({ x, tag }) => [x.row.n, x.row.h, `"${x.row.id}"`, tag, x.row.note].map(csvCell).join(","))].join("\r\n") + "\r\n";
 
@@ -256,7 +304,7 @@
     return lines.map((l) => l.map((c) => csvCell(String(c))).join(",")).join("\r\n");
   };
 
-  const api = { readDim, judge, changes, toCsv, demoCsv, parseCsv, splitPerks, FileError, TABLE, TAG_KO, KILLS };
+  const api = { readDim, decode, sound, judge, changes, carryOver, toCsv, demoCsv, parseCsv, splitPerks, FileError, TABLE, TAG_KO, KILLS };
   if (typeof module !== "undefined") module.exports = api;
   else window.D2Judge = api;
 })();

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <meta name="color-scheme" content="dark" />
+  <title>방어구 세트 추천 | 데스티니 가디언즈</title>
+  <meta name="description" content="데스티니 가디언즈 방어구 세트 56종의 세트 보너스 수치·등급·획득처와, 생존·보스 딜·탄약·능력 빌드별 추천 조합을 한국어로 정리했습니다." />
+  <meta name="theme-color" content="#0a0c10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:title" content="방어구 세트 추천" />
+  <meta property="og:description" content="상황별 추천 조합과 방어구 세트 56종의 정확한 수치·등급·획득처." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/armor/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.bungie.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261217c" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261217c" />
+  <link rel="stylesheet" href="../assets/armor.css?v=20261217c" />
+  <script src="./data.js?v=20261217c" defer></script>
+  <script src="../assets/armor.js?v=20261217c" defer></script>
+</head>
+<body class="arm">
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <header class="topbar-nav">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <h1 class="topbar-title">방어구 세트 추천</h1>
+      </div>
+      <nav class="arm-nav" aria-label="이 페이지">
+        <a href="#pick">추천 조합</a>
+        <a href="#all">세트 전체</a>
+        <a href="#help">보는 법·출처</a>
+        <a href="../weapons/">무기·퍽 도감</a>
+      </nav>
+      <div class="fgroup arm-class" role="group" aria-label="그림으로 볼 직업" id="classes"></div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section id="pick" aria-labelledby="pick-title">
+      <h2 id="pick-title">상황별 추천 조합</h2>
+      <p class="arm-lead">같은 세트를 <b>2개</b> 입으면 첫 번째 효과, <b>4개</b> 입으면 두 번째 효과까지 켜집니다. 남는 한 칸은 경이 방어구 자리입니다. 부위는 그림과 달라도 됩니다.</p>
+      <div id="recs"></div>
+      <div class="arm-type">
+        <h3>능력치는 이 네 유형으로</h3>
+        <p>세트를 정했으면 방어구 유형을 봅니다. 이지스 시트는 거의 모든 세트에 무기 능력치가 붙는 유형을 권합니다.</p>
+        <dl>
+          <div><dt>발전소</dt><dd>무기 + 궁극기</dd></div>
+          <div><dt>사수</dt><dd>무기 + 수류탄</dd></div>
+          <div><dt>전문가</dt><dd>직업 + 무기</dd></div>
+          <div><dt>척후병</dt><dd>근접 공격 + 무기</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="all" aria-labelledby="all-title">
+      <h2 id="all-title">세트 전체</h2>
+      <div class="arm-filters" id="filters">
+        <div class="arm-search" role="search">
+          <label class="visually-hidden" for="q">세트·효과·획득처 검색</label>
+          <input id="q" type="search" placeholder="세트·효과·획득처 (예: 유로파, 투명, ㅇㅌㅇ)" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        </div>
+        <div id="chips"></div>
+        <p id="status" role="status"></p>
+      </div>
+      <table class="sets">
+        <caption class="visually-hidden">방어구 세트별 2세트·4세트 효과</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">세트와 획득처</span></th><th scope="col"><span class="visually-hidden">2세트 효과</span></th><th scope="col"><span class="visually-hidden">4세트 효과</span></th></tr></thead>
+        <tbody id="sets"></tbody>
+      </table>
+      <p class="arm-empty" id="empty" hidden>조건에 맞는 세트가 없습니다. <button type="button" class="link-btn" data-reset>거르기·검색 모두 지우기</button></p>
+    </section>
+
+    <section id="help" class="arm-help" aria-labelledby="help-title">
+      <h2 id="help-title">보는 법·출처</h2>
+      <div class="arm-help-cols">
+        <div>
+          <h3>고르는 순서</h3>
+          <ol>
+            <li>위 추천에서 지금 하는 일에 맞는 조합을 고릅니다.</li>
+            <li>2세트를 이미 하나 쓰고 있으면, 세트 전체에서 <strong>2세트 효과만</strong>을 눌러 나머지 두 칸을 고릅니다.</li>
+            <li>세트 이름 아래의 획득처에서 모읍니다.</li>
+          </ol>
+          <h3>목적지 세트 모으기</h3>
+          <p>목적지에서 나오는 세트는 레이드 없이 모을 수 있습니다. 가장 높은 5단계 방어구는 두 가지 방법으로 얻습니다.</p>
+          <ul>
+            <li><strong>왜곡:</strong> 한 시간마다 목적지 한 곳이 왜곡됩니다. 그곳에서 영웅 공개 이벤트와 이어지는 왜곡 침투를 끝냅니다.</li>
+            <li><strong>마스터 잊혀진 구역:</strong> 매일 목적지마다 한 곳이 열립니다. 전투력이 높으면 이쪽이 빠릅니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>표시 뜻</h3>
+          <dl class="dex-legend">
+            <div><dt><span class="grade" data-g="S">S</span> ~ <span class="grade" data-g="F">F</span></dt><dd>이지스 시트의 PvE 등급입니다. PvP용 효과는 PvE 기준이라 낮게 나옵니다.</dd></div>
+            <div><dt>기준 피해</dt><dd>전투력 차이가 없을 때 잰 값입니다. 세트끼리 비교할 때만 쓰세요.</dd></div>
+            <div><dt>강력한 전투원</dt><dd>체력 막대가 노란 적 이상입니다.</dd></div>
+          </dl>
+          <h3>알아 둘 점</h3>
+          <ul>
+            <li>겉모습과 이름이 같아도 옛 방어구에는 세트 보너스가 없습니다. 방어구 설명에 세트 보너스가 보이는지 확인하세요.</li>
+            <li>경이 방어구는 세트에 들어가지 않지만, 켜진 효과를 끄지도 않습니다.</li>
+            <li>가면 축제의 가면과 수호자 대회의 직업 아이템에는 ‘세트 보너스’ 부품을 끼울 수 있습니다. 고른 세트로 바뀌고 필요한 개수가 1개 줄며, 축제가 끝나면 사라집니다.</li>
+            <li>수치는 게임이 공개하지 않아 커뮤니티가 잰 값입니다. 못 잰 값은 ‘수치 미확인’으로 적었습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>자료 출처</h3>
+          <ul>
+            <li><a href="https://www.bungie.net/7/en/Destiny" target="_blank" rel="noopener noreferrer">번지 공식 매니페스트</a>: 이름·효과 문구·그림 (버전 <span data-ver></span>)</li>
+            <li><a href="https://help.bungie.net/hc/en-us/articles/50100493304468--13-Monument-of-Triumph-FAQ" target="_blank" rel="noopener noreferrer">번지 도움말, 업적의 기념비 FAQ</a>: 세트 보너스 규칙</li>
+            <li><a href="https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/" target="_blank" rel="noopener noreferrer">Aegis의 Endgame Analysis 시트</a>: 등급·수치·역할별 우선순위 (<span data-sheet></span> 갱신분)</li>
+            <li><a href="https://gamerant.com/destiny-2-best-armor-set-bonuses-to-use/" target="_blank" rel="noopener noreferrer">GameRant, 추천 세트 조합</a>과 <a href="https://gamerant.com/destiny-2-armor-set-bonuses/" target="_blank" rel="noopener noreferrer">세트 56종 획득처</a></li>
+            <li><a href="https://gamingpromax.com/destiny-2-best-armor-set-bonuses/" target="_blank" rel="noopener noreferrer">GamingProMax, PvE·PvP 추천 세트</a></li>
+            <li><a href="https://epiccarry.com/blogs/destiny-2-monument-of-triumph-build-crafting-guide/" target="_blank" rel="noopener noreferrer">Epiccarry, 빌드 안내</a>: 잔혹한 일렉트럼 추천 근거</li>
+            <li><a href="https://games.gg/destiny-2/guides/destiny-2-how-to-get-seventh-seraph-armor/" target="_blank" rel="noopener noreferrer">GAMES.GG, 일곱 번째 세라프 얻는 법</a>: 목적지 세트 모으는 법</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="arm-empty">추천 조합과 세트 목록은 스크립트로 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

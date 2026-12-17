@@ -763,6 +763,8 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
 
 # 내 무기 판정에만 쓰는 자료: 같은 무기의 다른 해시 → 도감 해시, DIM 추천 조합 전체 [3번, 4번, 추천 수, …]
 judge = {"h": {h: v["hs"][0] for g in groups.values() for v in g["v"] for h in v["hs"][1:]},
+         # 상위판(숙련자 등) 아이템 → 붙는 이름. 일반판과 퍽이 같으면 한 버전으로 합쳐 두어서 아이템마다 따로 적는다
+         "u": {h: m.group(1) for g in groups.values() for v in g["v"] for h in v["hs"] if (m := VARIANT_KO.search(ko_name(h)))},
          "c": {v["hs"][0]: v["pairs"] for g in groups.values() for v in g["v"] if v.get("pairs")}}
 with open(JUDGE_OUT, "w", encoding="utf-8", newline="\n") as fh:
     fh.write("/* tools/build_weapons.py 가 만든 파일. 직접 고치지 않는다. */\n")

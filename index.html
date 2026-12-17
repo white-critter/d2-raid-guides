@@ -171,17 +171,29 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
-        gap: 14px 28px;
+        row-gap: 14px;
         padding: 18px 28px;
         background: var(--bg-surface);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius);
       }
 
+      .dex-strip > :nth-child(n + 3) {
+        align-self: stretch;
+        align-content: center;
+        margin: 0;
+        padding-block-start: 14px;
+        border-block-start: 1px solid var(--border-subtle);
+      }
+
       .dex-strip h2 {
         font-size: 1.40625rem;
         font-weight: 800;
         line-height: 1.3;
+      }
+
+      .dex-strip > :nth-child(odd) {
+        padding-inline-end: 28px;
       }
 
       .dex-strip p {
@@ -579,6 +591,11 @@
           </form>
           <p class="dex-links"><a href="./weapons/">무기 도감 열기</a><a href="./weapons/#t=p">퍽 도감 열기</a><a href="./weapons/#t=m">내 무기 남길지 갈지 정리하기</a></p>
         </div>
+        <div>
+          <h2>방어구 세트 추천</h2>
+          <p>생존·보스 딜·탄약·능력 등 상황별로 무엇을 2개, 4개 입을지 알려 줍니다. 세트 56종의 정확한 수치와 구할 곳도 있습니다.</p>
+        </div>
+        <p class="dex-links"><a href="./armor/">상황별 추천 조합 보기</a><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a><a href="./armor/#all">세트 전체 보기</a></p>
       </section>
 
       <div class="section-head">
