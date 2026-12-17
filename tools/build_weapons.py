@@ -748,7 +748,9 @@ if bad_types:
     sys.exit(f"모르는 무기군: {bad_types}")
 weapons.sort(key=lambda w: (TYPE_ORDER.index(w["t"]), w["n"]))
 
-sheet_date = max(r[1] for r in SHEETS["Status"] if r[0] in WEAPON_TABS + ["Perks", "Origin Traits"])
+# 시트는 탭(무기군)마다 갱신일이 달라 가장 오래된 날과 최근 날을 함께 적는다
+sheet_days = sorted(r[1] for r in SHEETS["Status"] if r[0] in WEAPON_TABS + ["Perks", "Origin Traits", "Exotic Weapons"])
+sheet_date = f"{sheet_days[0]}~{sheet_days[-1]}"
 element_icon = {d["enumValue"]: (d["displayProperties"].get("icon") or "").rsplit("/", 1)[-1]
                 for d in DEF["ko", "DamageType"].values()}
 data = {

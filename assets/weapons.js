@@ -16,7 +16,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const img = (path, size, lazy = true) =>
     path ? `<img src="${ICON}${esc(path)}" alt="" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ""} decoding="async" />` : "";
-  const grade = (g, cls = "") => (g ? `<span class="grade ${cls}" data-g="${esc(g)}" title="PvE 등급">${esc(g)}</span>` : "");
+  const grade = (g, cls = "") => (g ? `<span class="grade ${cls}" data-g="${esc(g)}" title="엔드게임 PvE 등급">${esc(g)}</span>` : "");
   const gradeRank = (g) => (g ? GRADES.indexOf(g) : 9);
 
   /* ── 검색용 글자 ─────────────────────────────────────────── */
@@ -262,7 +262,7 @@
   const head = (w, v, g, extra) =>
     `<header class="wp-head">${img(v.ic, 84, false)}<div><h2>${esc(w.n)}</h2><p class="wp-sub"><span class="el">${img(
       D.eli[v.el], 18, false)}${esc(D.el[v.el])}</span><span>${esc(w.t)}</span>${w.am ? `<span>${esc(D.am[w.am])} 탄약</span>` : ""}<span>${extra}</span></p></div>${
-      g ? `<div class="wp-grade">${grade(g, "grade-lg")}<br />PvE 등급</div>` : ""}</header>`;
+      g ? `<div class="wp-grade">${grade(g, "grade-lg")}<br />PvE 등급<small>${w.x ? "경이" : "같은 무기군"}끼리 비교</small></div>` : ""}</header>`;
   const fact = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const NO_SOURCE = "<em>공식 안내 없음</em>";
 
@@ -666,7 +666,7 @@
     $("vault").hidden = S.t !== "m" || Boolean(V);
     if (S.t === "m") renderVault();
     else if (S.t === "w") {
-      $("status").textContent = `무기 ${ws.length}종`;
+      $("status").textContent = `무기 ${ws.length}종${S.s === "g" && !S.ty && !S.q && ws.length ? ". 등급은 같은 무기군끼리만 비교하세요" : ""}`;
       drawList(ws, empty("무기가", "퍽", S.q ? ps.length : 0, "p"));
       const hit = byHash.get(S.w);
       const sig = hit ? S.w : "help";

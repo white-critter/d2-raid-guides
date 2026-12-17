@@ -377,6 +377,12 @@
     line-height: 1.5;
   }
 
+  .wp-grade small {
+    display: block;
+    font-size: inherit;
+    white-space: nowrap;
+  }
+
   .wp-src {
     display: flex;
     flex-wrap: wrap;
