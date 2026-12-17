@@ -818,6 +818,588 @@
     color: var(--ink-muted);
   }
 
+  /* ── 프레임 설명 · 부품 효과 · 공식 설명 ─────────────────── */
+  .wp-frame {
+    font-size: 1.03125rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    white-space: pre-line;
+  }
+
+  .wp-frame strong {
+    color: var(--ink-primary);
+    margin-inline-end: 6px;
+  }
+
+  .parts dd > span {
+    display: block;
+  }
+
+  .parts small {
+    display: block;
+    margin-block-end: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .official {
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.96875rem;
+  }
+
+  .official > summary {
+    padding: 2px 0;
+    inline-size: fit-content;
+    font-size: inherit;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+
+  .official > summary:hover {
+    background: none;
+    color: var(--accent-nav);
+  }
+
+  .exo-trait .official > p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  /* ── 내 무기 판정 ───────────────────────────────────────── */
+  [data-verdict="junk"] { --c: var(--danger); --c-ink: var(--danger-ink); }
+  [data-verdict="hold"] { --c: var(--accent-goal); --c-ink: var(--accent-goal); }
+  [data-verdict="keep"] { --c: var(--accent-nav); --c-ink: var(--accent-nav); }
+
+  .call {
+    flex: none;
+    padding: 1px 9px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    color: var(--c-ink);
+    font-size: 0.96875rem;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .call-tab {
+    padding: 3px 16px;
+    font-size: 1.0625rem;
+  }
+
+  .call-tab b {
+    font-variant-numeric: tabular-nums;
+    color: var(--c-ink);
+  }
+
+  .call-tab[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--c) 18%, transparent);
+    border-color: var(--c);
+    color: var(--c-ink);
+  }
+
+  .fchip-go {
+    margin-inline-start: auto;
+    border-color: var(--accent-nav-border);
+    color: var(--accent-nav);
+  }
+
+  .vault {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 26px 44px;
+    align-content: start;
+    grid-column: 1 / -1;
+    overflow-y: auto;
+    padding: 18px 6px 30px;
+  }
+
+  .vault[hidden] {
+    display: none;
+  }
+
+  .vault-rule {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 10px;
+  }
+
+  #vault-rule {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 16px 44px;
+    align-items: start;
+  }
+
+  .vault h2,
+  .vsum h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .vault h2:focus {
+    outline: none;
+  }
+
+  .vault h3,
+  .vsum h3 {
+    font-size: 1.1875rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .vault-lead {
+    margin-block: 6px 16px;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .vault-msg {
+    margin-block-end: 14px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--danger-soft);
+    color: var(--danger-ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .vault-drop {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 14px;
+    min-block-size: 230px;
+    padding: 26px 20px;
+    border-radius: var(--radius);
+    border: 2px dashed var(--accent-nav-border);
+    background: var(--bg-surface);
+    text-align: center;
+  }
+
+  .vault-drop strong {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .is-drag :is(.vault-drop, .dex-detail) {
+    border-color: var(--accent-nav);
+    background: var(--accent-nav-soft);
+  }
+
+  .vbtn {
+    padding: 8px 20px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent-nav);
+    color: #0a0c10;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .vbtn:hover {
+    background: color-mix(in srgb, var(--accent-nav) 86%, white);
+  }
+
+  .vbtn:disabled {
+    background: var(--bg-elevated);
+    color: var(--ink-muted);
+    cursor: default;
+  }
+
+  .vsub {
+    margin-block-start: 8px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .vsteps {
+    counter-reset: v;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-block-start: 10px;
+    padding: 0;
+  }
+
+  .vsteps > li {
+    counter-increment: v;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: start;
+  }
+
+  .vsteps > li::before {
+    content: counter(v);
+    grid-row: 1 / span 5;
+    display: grid;
+    place-items: center;
+    block-size: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-nav-border);
+    color: var(--accent-nav);
+    font-weight: 700;
+  }
+
+  .vsteps > li > * {
+    grid-column: 2;
+  }
+
+  .vsteps p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .vsteps strong {
+    color: var(--ink-primary);
+  }
+
+  .dim-mock {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: 6px 18px;
+    margin-block-start: 4px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: #11141b;
+    font-size: 0.96875rem;
+    color: var(--ink-secondary);
+  }
+
+  .dim-mock b {
+    grid-column: 1 / -1;
+    font-size: 1.0625rem;
+    color: var(--ink-primary);
+  }
+
+  .dim-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dim-btns i {
+    padding: 3px 12px;
+    border-radius: 3px;
+    background: #2b303b;
+    font-style: normal;
+  }
+
+  .dim-btns .on {
+    outline: 2px solid var(--accent-goal);
+    outline-offset: 2px;
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .rule {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 1.03125rem;
+  }
+
+  .rule :is(th, td) {
+    padding: 7px 10px;
+    border-block-end: 1px solid var(--border-subtle);
+    text-align: start;
+    background: none;
+  }
+
+  .rule thead th {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .vnotes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-inline-start: 1.1em;
+    font-size: 1.03125rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .vsum {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 26px 30px;
+    max-inline-size: 62rem;
+  }
+
+  .vsum :is(.vsub, .vsteps, .vault-msg) {
+    margin-block: 0;
+  }
+
+  .vsum section .rule {
+    margin-block: 4px 14px;
+  }
+
+  .vsum .vsteps {
+    gap: 18px;
+  }
+
+  .vdemo,
+  .vrow,
+  .vfile,
+  .vkeys,
+  .mine-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+  }
+
+  .vdemo {
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-goal-soft);
+    color: var(--accent-goal);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .vrow label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .vrow input {
+    inline-size: 18px;
+    block-size: 18px;
+    accent-color: var(--accent-nav);
+  }
+
+  .vfile {
+    font-size: 1rem;
+    color: var(--ink-muted);
+  }
+
+  .dex kbd {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.6em;
+    padding: 0 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    font: 600 0.875rem/1.5 var(--font-mono);
+  }
+
+  .copy {
+    position: relative;
+    margin-inline-start: 6px;
+  }
+
+  .copy-btn {
+    min-block-size: 24px;
+    padding: 1px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent-nav);
+  }
+
+  .copy-tip {
+    position: absolute;
+    inset: auto auto calc(100% + 6px) 0;
+    z-index: 2;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background: var(--ink-primary);
+    color: var(--bg-canvas);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .copy-tip:empty {
+    opacity: 0;
+    padding: 0;
+  }
+
+  /* 목록 */
+  .dex-group {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding: 4px 6px;
+    background: var(--bg-canvas);
+    font-size: 0.96875rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .dex-item > .no-img {
+    grid-row: 1 / 3;
+    block-size: 48px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+  }
+
+  .dex-item > .item-why {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    font-size: 0.90625rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .item-why .grade {
+    font-size: 1rem;
+  }
+
+  /* 상세: 판정 띠 */
+  .verdict {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 20px;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--c) 13%, var(--bg-surface));
+  }
+
+  .verdict-call {
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--c-ink);
+  }
+
+  .verdict-why {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .verdict-why p + p {
+    color: var(--ink-secondary);
+    font-size: 1rem;
+  }
+
+  .verdict-set {
+    display: flex;
+    gap: 6px;
+  }
+
+  .verdict-set button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--ink-secondary);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .verdict-set button:hover {
+    border-color: var(--c);
+    color: var(--c-ink);
+  }
+
+  .verdict-set button[aria-pressed="true"] {
+    border-color: var(--c);
+    background: var(--c);
+    color: #0a0c10;
+  }
+
+  .verdict-set button[aria-pressed="true"] kbd {
+    border-color: rgba(10, 12, 16, 0.4);
+    background: transparent;
+    color: inherit;
+  }
+
+  .mine-info {
+    font-size: 1rem;
+    color: var(--ink-secondary);
+  }
+
+  .mine-info code {
+    margin-inline-start: 6px;
+  }
+
+  .mates {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .mates a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px 6px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .mates a:hover {
+    background: var(--bg-elevated);
+    text-decoration: none;
+  }
+
+  .mates a[aria-current] {
+    border-color: var(--accent-nav);
+  }
+
+  .mates small {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .mark-own {
+    background: var(--ink-primary);
+    color: var(--bg-canvas);
+  }
+
+  .perk.is-own {
+    box-shadow: inset 3px 0 0 var(--ink-primary);
+    background: var(--bg-elevated);
+  }
+
   /* ── 빈 결과 · 도움말 ───────────────────────────────────── */
   .dex-empty {
     padding: 28px 20px;
@@ -882,6 +1464,15 @@
     display: none;
   }
 
+  /* 내 무기: 파일이 없으면 안내만, 있으면 목록·상세 */
+  .dex[data-view="m"][data-vault="off"] :is(.dex-list-wrap, .dex-detail, .dex-filters) {
+    display: none;
+  }
+
+  .dex[data-view="m"][data-vault="off"] {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
   /* FHD 세로(1080px): 목록은 좁게, 상세는 그대로 두 칸 */
   @media (max-width: 1280px) {
     .dex-main {
@@ -894,6 +1485,19 @@
 
     .perk > .perk-body {
       padding-inline-start: 14px;
+    }
+
+    .vault,
+    #vault-rule {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .verdict {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .verdict-set {
+      grid-column: 1 / -1;
     }
   }
 

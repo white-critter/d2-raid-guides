@@ -15,12 +15,12 @@
 - **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `garden-of-salvation/`, `last-wish/`) 아래에는 다음 2가지만 둡니다.
   - `index.html`: 전체 공략 본문 (생략·축약 금지, `../assets/guide.css`, `../assets/guide.js` 연결 및 `<body data-storage-key="d2_<raid-slug>_checklist_v1">` 지정)
   - `images/`: 로컬 저장된 모든 공략 맵·스크린샷·드랍 테이블 이미지
-- **무기·퍽 도감 ([weapons/](weapons/)):** 레이드가 아닌 첫 확장 페이지입니다. `index.html`(뼈대·보는 법·출처), `data.js`(생성물, **손으로 고치지 않음**), `assets/weapons.css`·`assets/weapons.js`(화면). 레이드 폴더 규칙(`images/`, 핵심 카드 등)은 적용하지 않습니다. 설계·출처·고칠 때 주의점은 [AGENT_NOTES.md](AGENT_NOTES.md) 18절.
+- **무기·퍽 도감 ([weapons/](weapons/)):** 레이드가 아닌 첫 확장 페이지입니다. `index.html`(뼈대·보는 법·출처), `data.js`(생성물, **손으로 고치지 않음**), `judge-data.js`(생성물, 내 무기 판정용 조합), `assets/weapons.css`·`assets/weapons.js`(화면), `assets/weapons-judge.js`(내 무기 판정 계산). 레이드 폴더 규칙(`images/`, 핵심 카드 등)은 적용하지 않습니다. 설계·출처·고칠 때 주의점은 [AGENT_NOTES.md](AGENT_NOTES.md) 18절.
 - **기준 템플릿:** HTML 구조, CSS 클래스(`.topbar-nav`, `.key-card`, `.video-figure`, `.diagram-figure`, `.diagram-grid`, `.chest-card-media`, `.tabs-container`, `.danger-box` 등)는 [vog/](vog/) 및 [vow-of-the-disciple/](vow-of-the-disciple/)을 표준 레퍼런스로 삼아 일관성을 유지합니다.
 - **도구 ([tools/](tools/)):**
   - `python tools/build_glossary.py` → 번지 공식 매니페스트(영문·한국어, API 키 불필요)를 받아 `tools/manifest/glossary.json` 생성 (`.gitignore` 대상, 게임 업데이트 후 폴더를 지우고 재실행)
   - `python tools/ko_lookup.py "Queenbreaker"` → 영문↔한국어 정식 명칭 조회 (`-x` 완전 일치, `-d` 설명문 검색, `-n60` 결과 수)
-  - `python -I tools/build_weapons.py` → 번지 매니페스트·이지스 시트·DIM 추천 목록·`tools/weapons/*.txt`(한국어 퍽 수치)로 `weapons/data.js` 생성 (`--refresh`로 새로 받기, 게임 패치나 시트 갱신 뒤 실행). 퍽 설명은 `tools/weapons/perk_details_ko.txt`·`origin_details_ko.txt`를 고치고 다시 생성
+  - `python -I tools/build_weapons.py` → 번지 매니페스트·이지스 시트·DIM 추천 목록·`tools/weapons/*.txt`(한국어 퍽 수치)로 `weapons/data.js`·`weapons/judge-data.js` 생성 (`--refresh`로 새로 받기, 게임 패치나 시트 갱신 뒤 실행). 퍽 설명은 `tools/weapons/perk_details_ko.txt`·`origin_details_ko.txt`·`exotic_details_ko_*.txt`를 고치고 다시 생성
   - `python tools/check_pages.py` → 전 페이지 무결성 검사(`<img>` `width`/`height` 누락·실제 크기 불일치 포함), `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가하거나 바꿨으면 반드시 실행 — `guide.js`가 이 속성으로 불러오기 전 자리를 잡으므로 틀리면 그림 크기가 어긋남)
 
 ### 1-1. 핵심 기믹 카드 (`.key-card`) — 네임드 섹션 필수

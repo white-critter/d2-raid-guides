@@ -13,6 +13,7 @@
 """
 import collections
 import csv
+import glob
 import io
 import json
 import os
@@ -27,6 +28,7 @@ ROOT = os.path.dirname(HERE)
 CACHE = os.path.join(HERE, "manifest", "weapons")
 DETAILS = os.path.join(HERE, "weapons")
 OUT = os.path.join(ROOT, "weapons", "data.js")
+JUDGE_OUT = os.path.join(ROOT, "weapons", "judge-data.js")
 BUNGIE = "https://www.bungie.net"
 DIM_LIST = "https://raw.githubusercontent.com/48klocs/dim-wish-list-sources/master/voltron.txt"
 WATERMARK = ("https://raw.githubusercontent.com/DestinyItemManager/d2-additional-info/"
@@ -160,6 +162,23 @@ def read_details(name):
     return out
 
 
+def read_exotic():
+    """tools/weapons/exotic_details_ko_*.txt → {(무기, 속성): [줄]} (영문 소문자, 촉매제는 속성 이름이 '촉매제')"""
+    out, weapon, trait = {}, "", ""
+    for path in sorted(glob.glob(os.path.join(DETAILS, "exotic_details_ko*.txt"))):
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if line.startswith("## "):
+                weapon = line[3:].split("|")[0].strip().lower()
+            elif line.startswith("# "):
+                trait = line[2:].split("|")[0].strip().lower()
+                out[weapon, trait] = []
+            elif line.startswith("- "):
+                out[weapon, trait].append(line[2:].strip())
+    return out
+
+
+EXO_DETAIL = read_exotic()
 DETAIL = {"p": read_details("perk_details_ko.txt"), "o": read_details("origin_details_ko.txt")}
 PERK_TIER = {r[1].strip().lower(): r[10].strip() for r in SHEETS["Perks"]}
 ORIGIN_TIER = {r[1].strip().lower(): r[9].strip() for r in SHEETS["Origin Traits"]}
@@ -434,6 +453,27 @@ def parts_ko(cell):
     return out
 
 
+def part_effects():
+    """추천 부품(총열·탄창)의 능력치 변화. 강화판이 섞여 있으면 값이 작은 기본판을 쓴다"""
+    names = {n for g in groups.values() for v in g["v"] for k in ("br", "mg") for n in (v.get("rec") or {}).get(k, [])}
+    out = {}
+    for h, i in EN.items():
+        n = ko_name(h) if h in KO else ""
+        if n not in names or not category(h):
+            continue
+        st = [(STAT_KO.get(str(s["statTypeHash"]), ""), s["value"]) for s in i.get("investmentStats") or [] if s["value"]]
+        st = [(k, v) for k, v in st if k and k not in ("탄약 수용량", "충전 시간")]
+        size = sum(abs(v) for _, v in st)
+        if n in out and out[n][0] <= size:
+            continue
+        first = clean(KO[h]["displayProperties"].get("description")).split("\n")[0].rstrip(".")
+        text = ", ".join(f"{k} {v:+d}" for k, v in st)
+        if category(h) != "barrels" and first and (not st or "탄창" not in first[:8]):
+            text = f"{text}. {first}" if text else first
+        out[n] = (size, text)
+    return {n: t for n, (_, t) in sorted(out.items()) if t}
+
+
 def source_ko(cell):
     out = []
     for x in [s.strip() for s in cell.split(",")]:
@@ -449,6 +489,7 @@ TAB_TYPE = {"Autos": "자동 소총", "Bows": "전투 활", "HCs": "핸드 캐�
             "Shotguns": "산탄총", "Snipers": "저격총", "Rocket Sidearms": "보조 무기", "Traces": "추적 소총",
             "HGLs": "유탄 발사기", "LFRs": "선형 융합 소총", "LMGs": "기관총", "Rockets": "로켓 발사기", "Swords": "검"}
 matched = 0
+sheet_rows = []
 for tab in WEAPON_TABS:
     for row in SHEETS[tab]:
         title = split_cell(row[1])
@@ -483,6 +524,7 @@ for tab in WEAPON_TABS:
                "b": [p for p in p4 if p in best["c4"]], "br": parts_ko(row[-9]), "mg": parts_ko(row[-8]),
                "mw": [MW_KO[x.lower()] for x in split_cell(row[-7]) if x.lower() in MW_KO],
                "src": source_ko(row[src_col]), "tab": tab}
+        sheet_rows.append((cands, best, season, set(origins), p3, p4, rec))
         for x in split_cell(row[-7]):
             if x.lower() not in MW_KO:
                 notes[f"걸작 번역 없음: {x}"] += 1
@@ -496,6 +538,14 @@ for tab in WEAPON_TABS:
             # 제작 무기는 매니페스트에 "빈 기원 소켓"만 있어 시트의 기원 속성으로 채운다
             best["o"] = origins
         matched += 1
+
+# 시트 한 줄이 두 버전을 함께 평가한 경우(예: 아다만타이트): 시즌·기원 속성이 맞는데 비어 있는 버전에도 붙인다
+for cands, best, season, origins, p3, p4, rec in sheet_rows:
+    for v in (v for g in cands for v in g["v"]):
+        a, b = [p for p in p3 if p in v["c3"]], [p for p in p4 if p in v["c4"]]
+        if "rec" not in v and v["s"] == season and origins & set(v["o"]) and a and b and 2 * len(a + b) >= len(p3 + p4):
+            v["rec"] = {**rec, "a": a, "b": b}
+            matched += 1
 
 # ── DIM 추천 목록 ────────────────────────────────────────────────────────
 LINE = re.compile(r"^dimwishlist:item=(\d+)&perks=([\d,]+)(?:#notes:(.*))?")
@@ -534,6 +584,7 @@ for g in groups.values():
                 for (a, b), s in rank:
                     one[a] |= s
                     one[b] |= s
+                v.setdefault("pairs", {})[mode] = [x for (a, b), s in rank for x in (a, b, len(s))]
                 v["dim"][mode] = {"c": [[a, b, len(s)] for (a, b), s in rank[:6]],
                                   "p": {p: len(s) for p, s in sorted(one.items())}}
 
@@ -551,6 +602,13 @@ for h, r in DEF["en", "Record"].items():
         n = CAT_ALIAS.get(n, n)
         how = clean((DEF["ko", "Record"][h].get("stateInfo") or {}).get("obscuredDescription")).replace("\n", " ")
         catalyst[n] = tidy_source(how)
+# 게임 기록에 획득처가 없는 촉매제. 확인한 글: gamerant·kyberscorner·gamingpromax·grindout(2026-06 업적의 기념비), thegamepost(얼음 파쇄기)
+catalyst.update({
+    "One Thousand Voices": "마지막 소원 레이드 최종 상자, 만신전 모르게스 (무작위)",
+    "Turncoat": "업적의 기념비 보상 패스 90등급",
+    "Fafnir": "자료가 갈림: 선봉대·시련의 장·갬빗에서 무작위, 또는 무기로 약 700회 처치",
+    "Ice Breaker": "베스퍼의 주인 던전 비밀 상자 (얼음 파쇄기로 시공 수정 4개를 부숴 번호를 모으는 퍼즐)",
+})
 STAT_KO = {h: s["displayProperties"].get("name", "") for h, s in DEF["ko", "Stat"].items()}
 catalyst_fx = {}
 for h, i in EN.items():
@@ -582,8 +640,11 @@ for h, i in EN.items():
         if category(q) in ("intrinsics", "frames", "origins"):
             row = [ko_name(q), clean(KO[str(q)]["displayProperties"].get("description")), icon(q)]
             pid = PERK_ID.get(("p", en_name(q).lower()))
+            lines = EXO_DETAIL.get((n.lower(), en_name(q).strip().lower()))
             if category(q) == "frames" and pid is not None:
                 row.append(pid)
+            elif lines:
+                row += [None, lines]
             if row[0] and row[1] and row[:2] not in [t[:2] for t in traits]:
                 traits.append(row)
     e = {"en": n, "n": ko_name(h), "t": KO[h]["itemTypeDisplayName"], "el": i.get("defaultDamageType"),
@@ -677,6 +738,8 @@ for e in exotics.values():
             row[k] = e[k]
     if e["cx"]:
         row["cx"] = {"p": e["cx"][0], "s": e["cx"][1]}
+        if EXO_DETAIL.get((e["en"].lower(), "촉매제")):
+            row["cx"]["x"] = EXO_DETAIL[e["en"].lower(), "촉매제"]
     if e["rnd"]:
         row["rnd"] = 1
     weapons.append(row)
@@ -691,12 +754,19 @@ element_icon = {d["enumValue"]: (d["displayProperties"].get("icon") or "").rspli
 data = {
     "ver": manifest["version"], "sheet": sheet_date, "eli": {k: element_icon[k] for k in DAMAGE}, "types": TYPE_ORDER, "el": DAMAGE, "am": AMMO,
     "st": [[STAT_KO[s], 1 if s in NUMERIC else 0] for s in STAT_ORDER],
-    "frames": FRAMES, "perks": perks_out, "weapons": weapons,
+    "parts": part_effects(), "frames": FRAMES, "perks": perks_out, "weapons": weapons,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
     fh.write("/* tools/build_weapons.py 가 만든 파일. 직접 고치지 않는다. */\n")
     fh.write("window.D2_WEAPONS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+# 내 무기 판정에만 쓰는 자료: 같은 무기의 다른 해시 → 도감 해시, DIM 추천 조합 전체 [3번, 4번, 추천 수, …]
+judge = {"h": {h: v["hs"][0] for g in groups.values() for v in g["v"] for h in v["hs"][1:]},
+         "c": {v["hs"][0]: v["pairs"] for g in groups.values() for v in g["v"] if v.get("pairs")}}
+with open(JUDGE_OUT, "w", encoding="utf-8", newline="\n") as fh:
+    fh.write("/* tools/build_weapons.py 가 만든 파일. 직접 고치지 않는다. */\n")
+    fh.write("window.D2_JUDGE=" + json.dumps(judge, separators=(",", ":")) + ";\n")
 
 leg = [w for w in weapons if not w.get("x")]
 print(f"전설 {len(leg)}종 (버전 {sum(len(w['v']) for w in leg)}) · 경이 {len(weapons) - len(leg)}종 · "
@@ -704,7 +774,8 @@ print(f"전설 {len(leg)}종 (버전 {sum(len(w['v']) for w in leg)}) · 경이 
 print(f"시트 등급이 붙은 버전 {matched} · DIM 추천이 있는 버전 {sum('dim' in v for w in leg for v in w['v'])}")
 print(f"획득처 있는 전설 버전 {sum('src' in v for w in leg for v in w['v'])} · 촉매제 획득처 "
       f"{sum('cs' in w for w in weapons)} · 촉매제 효과 {sum('cx' in w for w in weapons)}")
-print(f"{OUT} {os.path.getsize(OUT):,} 바이트")
+print(f"{OUT} {os.path.getsize(OUT):,} 바이트 · 판정용 {os.path.getsize(JUDGE_OUT):,} 바이트 · "
+      f"경이 상세 {sum(len(t) > 4 for w in weapons for t in w.get('tr', []))}칸")
 if unused:
     print("쓰이지 않은 상세 설명:", unused)
 for k, c in notes.most_common():

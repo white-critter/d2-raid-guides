@@ -6,7 +6,7 @@
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>무기·퍽 도감 | 데스티니 가디언즈</title>
-  <meta name="description" content="데스티니 가디언즈 무기의 추천 퍽·등급·획득처와 퍽 상세 수치를 한국어로 검색하는 도감. 경이 무기와 촉매제 획득처 포함." />
+  <meta name="description" content="데스티니 가디언즈 무기의 추천 퍽·등급·획득처와 퍽 상세 수치를 한국어로 검색하는 도감. 경이 무기와 촉매제 획득처, DIM 파일로 내 무기를 남길지 갈지 정리하는 판정 포함." />
   <meta name="theme-color" content="#0a0c10" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
@@ -20,10 +20,11 @@
   <link rel="preconnect" href="https://www.bungie.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261217a" />
-  <link rel="stylesheet" href="../assets/weapons.css?v=20261217a" />
-  <script src="./data.js?v=20261217a" defer></script>
-  <script src="../assets/weapons.js?v=20261217a" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261217b" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261217b" />
+  <script src="./data.js?v=20261217b" defer></script>
+  <script src="../assets/weapons-judge.js?v=20261217b" defer></script>
+  <script src="../assets/weapons.js?v=20261217b" defer></script>
 </head>
 <body class="dex">
   <a href="#dex-detail" class="skip-link">본문으로 바로가기</a>
@@ -34,9 +35,10 @@
         <a href="../" class="hub-back-link">← 목록</a>
         <h1 class="topbar-title">무기·퍽 도감</h1>
       </div>
-      <nav class="dex-views" aria-label="도감 종류">
+      <nav class="dex-views" aria-label="화면">
         <a href="#t=w" data-view="w" aria-current="page">무기 <b id="count-w"></b></a>
         <a href="#t=p" data-view="p">퍽 <b id="count-p"></b></a>
+        <a href="#t=m" data-view="m">내 무기 판정</a>
       </nav>
       <div class="dex-search" role="search">
         <label class="visually-hidden" for="q">무기 또는 퍽 이름 검색</label>
@@ -55,6 +57,31 @@
     </div>
     <article class="dex-detail" id="dex-detail" tabindex="-1" aria-live="off"></article>
     <div class="dex-perks" id="perks" hidden></div>
+    <section class="vault" id="vault" hidden>
+      <div class="vault-in">
+        <h2 id="vault-title" tabindex="-1">내 무기, 남길지 갈지 정리하기</h2>
+        <p class="vault-lead">DIM에서 받은 무기 파일 하나만 넣으면, 가진 전설 무기를 퍽까지 보고 남김·보류·갈기로 나눠 줍니다.</p>
+        <p class="vault-msg" id="vault-msg" role="alert" hidden></p>
+        <div class="vault-drop">
+          <strong>destiny-weapon.csv 파일을 여기에 놓으세요</strong>
+          <input type="file" id="vault-file" class="visually-hidden" accept=".csv,text/csv" tabindex="-1" aria-label="DIM 무기 파일" />
+          <button type="button" class="vbtn" data-vault="pick">파일 고르기</button>
+          <button type="button" class="link-btn" data-vault="demo">파일 없이 예시로 먼저 보기</button>
+        </div>
+        <p class="vsub">파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다. 번지 로그인도 필요 없습니다.</p>
+      </div>
+      <div class="vault-how">
+        <h3>파일 받는 법</h3>
+        <ol class="vsteps">
+          <li><p><a href="https://app.destinyitemmanager.com/" target="_blank" rel="noopener noreferrer">DIM(Destiny Item Manager)</a>을 열고 번지 계정으로 로그인합니다. 언어는 한국어나 영어여야 합니다.</p></li>
+          <li><p>위쪽 톱니바퀴를 눌러 <strong>설정</strong>으로 갑니다.</p></li>
+          <li><p><strong>스프레드시트</strong> 칸까지 내려가 <strong>무기</strong>를 누르면 파일이 내려받아집니다.</p>
+            <div class="dim-mock" aria-hidden="true"><b>스프레드시트</b><span>소지품 스프레드시트</span><span class="dim-btns"><i class="on">무기</i><i>방어구</i><i>고스트</i></span></div></li>
+          <li><p>받은 <strong>destiny-weapon.csv</strong>를 이 화면에 끌어다 놓습니다.</p></li>
+        </ol>
+      </div>
+      <div class="vault-rule"><h3>이렇게 판정합니다</h3><div id="vault-rule"></div></div>
+    </section>
   </main>
 
   <noscript><p class="dex-noscript">이 도감은 검색과 목록을 스크립트로 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
@@ -65,6 +92,7 @@
       <ul>
         <li><strong>무기</strong>를 고르면 3번·4번 칸에 나올 수 있는 퍽이 전부 나오고, 추천 퍽은 맨 위에 수치까지 펼쳐져 있습니다.</li>
         <li><strong>퍽</strong> 탭에서는 모든 퍽의 수치를 용도별로 훑어보고, 그 퍽이 붙는 무기로 바로 넘어갈 수 있습니다.</li>
+        <li><strong>내 무기 판정</strong> 탭은 DIM에서 받은 무기 파일을 읽어 남길 것과 갈 것을 나눠 줍니다. 사용법은 그 화면에 있습니다.</li>
         <li>검색창은 무기와 퍽을 함께 찾습니다. 띄어쓰기는 무시하고, 초성만 쳐도 됩니다.</li>
       </ul>
       <h2>표시 뜻</h2>

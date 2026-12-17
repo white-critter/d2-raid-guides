@@ -60,13 +60,16 @@
   });
   const perkByEn = new Map(D.perks.map((p) => [p.en, p]));
 
+  const CALLS = { junk: "갈기", hold: "보류", keep: "남김" };
+
   /* ── 상태 ↔ 주소 ─────────────────────────────────────────── */
-  const DEFAULTS = { t: "w", q: "", ty: "", el: "", am: "", g: "", k: "", s: "g", w: "", p: "", tag: "", pk: "", ps: "g" };
+  const DEFAULTS = { t: "w", q: "", ty: "", el: "", am: "", g: "", k: "", s: "g", w: "", p: "", tag: "", pk: "", ps: "g", c: "junk", m: "" };
   let S = { ...DEFAULTS };
   const readHash = () => {
     const out = { ...DEFAULTS };
     for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in out) out[k] = v;
-    if (out.t !== "p") out.t = "w";
+    if (!["w", "p", "m"].includes(out.t)) out.t = "w";
+    if (!CALLS[out.c]) out.c = DEFAULTS.c;
     return out;
   };
   const toUrl = (s) => {
@@ -98,6 +101,7 @@
         `<button type="button" class="fchip" data-f="${name}" data-v="${esc(v)}" aria-pressed="${S[name] === v}">${icon ? img(icon, 16, false) : ""}${esc(text)}</button>`)
       .join("")}</div>`;
   const drawFilters = () => {
+    if (S.t === "m") return drawVaultBar();
     const all = ["", "전체"];
     const gr = [all, ...GRADES.map((g) => [g, g])];
     const p = perkByEn.get(S.p);
@@ -187,7 +191,7 @@
   };
 
   /* ── 무기 상세 ───────────────────────────────────────────── */
-  const perkColumn = (v, side, title) => {
+  const perkColumn = (v, side, title, own = []) => {
     const rec = (v.rec && v.rec[side]) || [];
     const votes = (m, id) => (v.dim && v.dim[m] && v.dim[m].p[id]) || 0;
     const rows = v[side].map((id) => ({
@@ -196,20 +200,22 @@
       e: votes("e", id),
       v: votes("v", id),
       off: (v.x || []).includes(id) ? 1 : 0,
+      own: own.includes(id) ? 1 : 0,
     }));
-    rows.sort((a, b) => a.off - b.off || a.at - b.at || b.e - a.e || b.v - a.v || gradeRank(a.p.g) - gradeRank(b.p.g));
+    rows.sort((a, b) => b.own - a.own || a.off - b.off || a.at - b.at || b.e - a.e || b.v - a.v || gradeRank(a.p.g) - gradeRank(b.p.g));
     const top = Math.max(...rows.map((r) => r.e));
     return `<section><h3>${title}<small>${rows.length}종</small></h3>${rows
       .map((r) => {
         const pick = r.at < 99;
         // 추천 퍽은 펼쳐 둔다. 시트에 없는 무기는 커뮤니티 추천이 가장 많은 퍽을 펼친다.
-        const open = pick || (!rec.length && top > 0 && r.e === top);
+        const open = r.own || pick || (!rec.length && top > 0 && r.e === top);
         const marks =
+          (r.own ? '<span class="mark mark-own">내 퍽</span>' : "") +
           (pick ? '<span class="mark mark-pick">추천</span>' : "") +
           (r.e ? `<span class="mark mark-pve">PvE ${r.e}</span>` : "") +
           (r.v ? `<span class="mark mark-pvp">PvP ${r.v}</span>` : "") +
           (r.off ? '<span class="mark mark-off">지금은 안 나옴</span>' : "");
-        return `<details class="perk${pick ? " is-pick" : ""}"${open ? " open" : ""}><summary>${img(r.p.ic, 34)}<span class="perk-name">${esc(
+        return `<details class="perk${r.own ? " is-own" : pick ? " is-pick" : ""}"${open ? " open" : ""}><summary>${img(r.p.ic, 34)}<span class="perk-name">${esc(
           r.p.n)}${grade(r.p.g)}</span><span class="perk-marks">${marks}</span><span class="perk-peek">${esc(
           r.p.x[0])}</span></summary><div class="perk-body">${effects(r.p)}<p class="perk-foot">${r.p.t.map(esc).join(", ")} ${perkUse(r.p)}</p></div></details>`;
       })
@@ -231,7 +237,7 @@
     const rows = [["총열", r.br], ["탄창", r.mg], ["걸작", r.mw]].filter((x) => x[1] && x[1].length);
     return rows.length
       ? `<section><h3>추천 부품</h3><dl class="parts">${rows
-          .map(([k, a]) => `<div><dt>${k}</dt><dd>${a.map(esc).join(", ")}</dd></div>`)
+          .map(([k, a]) => `<div><dt>${k}</dt><dd>${a.map((n) => `<span>${esc(n)}${k !== "걸작" && D.parts[n] ? `<small>${esc(D.parts[n])}</small>` : ""}</span>`).join("")}</dd></div>`)
           .join("")}</dl></section>`
       : "";
   };
@@ -260,6 +266,8 @@
   const fact = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const NO_SOURCE = "<em>공식 안내 없음</em>";
 
+  const told = (d, lines) =>
+    lines && lines.length ? `${effects({ x: lines })}<details class="official"><summary>게임 내 설명</summary><p>${esc(d)}</p></details>` : `<p>${esc(d)}</p>`;
   const exoticHtml = (w, v) => {
     const c = w.cx || { p: [], s: [] };
     return (
@@ -267,35 +275,39 @@
       `<dl class="wp-src">${fact("획득처", w.src ? esc(w.src) : NO_SOURCE)}${v.s ? fact("출시", esc(v.s)) : ""}${
         w.rnd ? fact("속성", "일부 칸은 여러 후보 중 하나") : ""}</dl>` +
       `<section><h3>속성</h3>${w.tr
-        .map(([n, d, ic, pid]) =>
-          `<div class="exo-trait${ic ? "" : " no-icon"}">${img(ic, 44)}<strong>${esc(n)}</strong><p>${esc(d)}</p>${pid === undefined || pid === null ? "" : effects(D.perks[pid])}</div>`)
+        .map(([n, d, ic, pid, lines]) =>
+          `<div class="exo-trait${ic ? "" : " no-icon"}">${img(ic, 44)}<strong>${esc(n)}</strong>${told(d, lines || (pid >= 0 && pid !== null ? [...D.perks[pid].x] : null))}</div>`)
         .join("")}</section>` +
       (w.cs || w.cx
         ? `<section><h3>촉매제</h3><dl class="wp-src">${fact("촉매제 획득처", w.cs ? esc(w.cs) : NO_SOURCE)}${
-            c.s.length ? fact("능력치", c.s.map(esc).join(", ")) : ""}</dl>${c.p
-            .map(([n, d]) => `<div class="exo-trait no-icon"><strong>${esc(n || "촉매제 효과")}</strong><p>${esc(d)}</p></div>`)
-            .join("")}</section>`
+            c.s.length ? fact("능력치", c.s.map(esc).join(", ")) : ""}</dl>${
+            c.x
+              ? `<div class="exo-trait no-icon"><strong>${c.p.map(([n]) => esc(n)).filter(Boolean).join(", ") || "촉매제 효과"}</strong>${told(c.p.map(([n, d]) => (c.p.length > 1 ? `${n}: ${d}` : d)).join("\n") || "설명 없음", c.x)}</div>`
+              : c.p.map(([n, d]) => `<div class="exo-trait no-icon"><strong>${esc(n || "촉매제 효과")}</strong><p>${esc(d)}</p></div>`).join("")
+          }</section>`
         : "") +
       `<div class="wp-more">${statBox(v)}</div>`
     );
   };
-  const legendaryHtml = (w, v, vi) => {
+  const legendaryHtml = (w, v, vi, own) => {
     const label = (x) => {
       const same = w.v.filter((y) => y.s === x.s).length > 1;
       return [x.s || "시즌 미확인", same && D.el[x.el], x.ad, x.rec && x.rec.g].filter(Boolean).join(" ");
     };
     const versions =
-      w.v.length > 1
+      w.v.length > 1 && !own
         ? `<div class="wp-versions" role="group" aria-label="출시 버전"><span aria-hidden="true">버전</span>${w.v
             .map((x, i) => `<button type="button" class="fchip" data-ver="${x.h}" aria-pressed="${i === vi}">${esc(label(x))}</button>`)
             .join("")}</div>`
         : "";
     return (
       head(w, v, v.rec && v.rec.g, esc(D.frames[v.f].n)) +
+      (own ? own.box : "") +
       versions +
       `<dl class="wp-src">${fact("획득처", (v.src ? esc(v.src) : NO_SOURCE) + (v.old ? " <em>(출시 당시 안내)</em>" : ""))}${
         v.s ? fact("출시", esc(v.s)) : ""}${v.cr ? fact("제작", "가능") : ""}${v.ad ? fact("상위 버전", esc(v.ad)) : ""}</dl>` +
-      `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽")}${perkColumn(v, "b", "4번 퍽")}</div>` +
+      (D.frames[v.f].d ? `<p class="wp-frame"><strong>${esc(D.frames[v.f].n)}</strong> ${esc(D.frames[v.f].d)}</p>` : "") +
+      `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽", own && own.a)}${perkColumn(v, "b", "4번 퍽", own && own.b)}</div>` +
       `<div class="wp-more">${combos(v)}<div class="wp-stack">${parts(v)}${originBox(v)}</div>${statBox(v)}</div>`
     );
   };
@@ -321,6 +333,290 @@
     `<div class="dex-empty">조건에 맞는 ${what} 없습니다.${
       n ? `<button type="button" class="link-btn" data-view-go="${view}">‘${esc(S.q)}’ ${other} ${n}개 보기</button>` : ""}<button type="button" class="link-btn" data-reset>거르기·검색 모두 지우기</button></div>`;
 
+  /* ── 내 무기 판정 ─────────────────────────────────────────
+     계산은 weapons-judge.js, 여기는 화면과 저장만 맡는다.
+     파일은 이 브라우저 안에서만 읽는다. 어디로도 보내지 않는다. */
+  const X = window.D2Judge;
+  const SAVE = "d2_my_weapons_v1";
+  const LEVELS = [["loose", "느슨하게"], ["normal", "보통"], ["strict", "빡빡하게"]];
+  const JUNK_QUERY = "tag:junk";
+  const RULE_ROWS = [["top", "S·A등급 무기"], ["mid", "B·C등급 무기"], ["low", "D등급 이하"], ["none", "등급 자료가 없는 옛 무기"]];
+  let V = null; // 넣은 파일: { rows, file, at, manual, level, pvp, keepToo, demo }
+  let mine = null; // 판정 결과
+  let shown = []; // 지금 목록에 보이는 무기 Id
+  let lastAt = 0; // 목록에서 마지막으로 보던 자리 (판정을 바꿔 목록에서 빠져도 이어서 넘기려고)
+  let notice = "";
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE));
+    if (saved && Array.isArray(saved.rows) && saved.rows.length) V = { manual: {}, level: "normal", ...saved };
+  } catch { /* 저장된 것이 깨졌으면 처음부터 */ }
+
+  const saveVault = () => {
+    if (!V || V.demo) return;
+    try {
+      localStorage.setItem(SAVE, JSON.stringify(V));
+    } catch {
+      notice = "이 브라우저에 저장하지 못했습니다. 지금은 볼 수 있지만 새로 고치면 사라집니다.";
+    }
+  };
+  // DIM 추천 조합 전체(170KB)는 판정할 때만 받는다
+  let judgeData = null;
+  const needJudgeData = () =>
+    (judgeData ||= new Promise((done, fail) => {
+      const el = document.createElement("script");
+      el.src = document.querySelector('script[src*="data.js"]').src.replace("data.js", "judge-data.js");
+      el.onload = done;
+      el.onerror = () => {
+        judgeData = null;
+        el.remove();
+        fail();
+      };
+      document.head.append(el);
+    }));
+  const rejudge = () => {
+    mine = X.judge(V.rows, byHash, D, window.D2_JUDGE, V);
+    detailSig = null;
+  };
+  const setVault = (patch) => {
+    Object.assign(V, patch);
+    rejudge();
+    saveVault();
+    render();
+  };
+  const callOf = (x) => V.manual[x.row.id] || x.call;
+  const setCall = (id, call) => {
+    const top = $("dex-detail").scrollTop;
+    const byButton = $("dex-detail").contains(document.activeElement);
+    if (V.manual[id] === call) delete V.manual[id];
+    else V.manual[id] = call;
+    setVault({});
+    $("dex-detail").scrollTop = top;
+    if (byButton) document.querySelector(`[data-call="${call}"]`)?.focus({ preventScroll: true });
+  };
+
+  const openVault = (rows, info) => {
+    const old = V && !V.demo ? V : {};
+    V = { level: "normal", pvp: false, keepToo: false, ...old, manual: {}, demo: false, ...info, rows };
+    // 새 파일에도 있는 무기는 전에 직접 정한 판정을 이어 간다
+    if (old.manual && !V.demo) for (const r of rows) if (old.manual[r.id]) V.manual[r.id] = old.manual[r.id];
+    mine = null;
+    notice = "";
+    saveVault();
+    go({ ...DEFAULTS, t: "m" }, true);
+  };
+  const readFiles = async (files) => {
+    const file = [...files].find((f) => /\.csv$/i.test(f.name)) || files[0];
+    if (!file) return;
+    try {
+      if (file.size > 3e7) throw new X.FileError("파일이 너무 큽니다. DIM에서 받은 destiny-weapon.csv인지 확인해 주세요.");
+      openVault(X.readDim(await file.text()), { file: file.name, at: new Date().toISOString() });
+    } catch (e) {
+      notice = e instanceof X.FileError ? e.message : "파일을 읽지 못했습니다. DIM에서 무기 파일을 다시 받아 넣어 주세요.";
+      if (!(e instanceof X.FileError)) console.error(e);
+      detailSig = null;
+      go({ ...DEFAULTS, t: "m" });
+    }
+    $("vault-file").value = "";
+  };
+
+  const changeList = () => X.changes(mine, V.manual, V.keepToo);
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([X.toCsv(changeList())], { type: "text/csv" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "dim-판정-태그.csv" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  };
+  const vaultAction = (what) => {
+    if (what === "pick") $("vault-file").click();
+    else if (what === "demo") openVault(X.readDim(X.demoCsv(D)), { demo: true, file: "예시" });
+    else if (what === "home") go({ m: "" }, true);
+    else if (what === "save") download();
+    else if (what === "pvp") {
+      setVault({ pvp: !V.pvp });
+      document.querySelector('[data-vault="pvp"]')?.focus();
+    } else if (what === "clear") {
+      if (!V.demo && !confirm("넣은 무기 목록과 직접 바꾼 판정을 이 브라우저에서 지울까요? DIM과 게임에는 영향이 없습니다.")) return;
+      if (!V.demo) localStorage.removeItem(SAVE);
+      V = mine = null;
+      notice = "";
+      go({ ...DEFAULTS, t: "m" });
+      $("vault-title").focus();
+    }
+  };
+  const vaultKey = (ev, on) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
+    const call = { 1: "keep", 2: "hold", 3: "junk" }[ev.key];
+    if (call && S.m) setCall(S.m, call);
+    else if (step && (!$("dex-detail").contains(on) || on.matches("[data-call]")) && shown.length) {
+      ev.preventDefault();
+      const at = shown.indexOf(S.m);
+      const next = at >= 0 ? at + step : !S.m ? 0 : step > 0 ? lastAt : lastAt - 1;
+      go({ m: shown[Math.max(0, Math.min(shown.length - 1, next))] });
+      const item = document.querySelector('.dex-item[aria-current="true"]');
+      item?.focus({ preventScroll: true });
+      item?.scrollIntoView({ block: "nearest" });
+    }
+  };
+
+  const callTag = (call, text = CALLS[call]) => `<span class="call" data-verdict="${call}">${text}</span>`;
+  const rolls = (x) => [x.a, x.b].map((l) => l.map((id) => esc(D.perks[id].n)).join("·") || "?").join(" + ");
+  const ruleHtml = (level) =>
+    `<table class="rule"><thead><tr><th scope="col">무기</th><th scope="col">추천 퍽 두 칸 다</th><th scope="col">한 칸만</th><th scope="col">없음</th></tr></thead><tbody>${RULE_ROWS.map(
+      ([k, n]) => `<tr><th scope="row">${n}</th>${X.TABLE[level][k].map((c) => `<td>${callTag(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const ruleNotes = () =>
+    `<ul class="vnotes"><li><strong>추천 퍽</strong>은 이지스 시트가 고른 PvE 퍽과, DIM 커뮤니티에서 추천 글이 둘 이상 있는 조합입니다.</li>
+      <li>같은 무기가 여러 개면 좋은 퍽이 겹치는 쪽은 <strong>갈기</strong>로 보냅니다. 서로 다른 좋은 조합이면 둘 다 남깁니다.</li>
+      <li>DIM에서 즐겨찾기·유지 태그를 단 무기는 <strong>남김</strong>, 로드아웃에 있거나 장착 중이거나 직접 제작했거나 ${X.KILLS.toLocaleString("ko")}번 넘게 처치한 무기는 갈기 대신 <strong>보류</strong>로 둡니다.</li>
+      <li>총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
+
+  const drawVaultBar = () => {
+    if (!V || !mine) return void ($("filters").innerHTML = "");
+    const n = (c) => mine.filter((x) => x.call && callOf(x) === c).length;
+    $("filters").innerHTML =
+      `<div class="fgroup calls" role="group" aria-label="판정">${Object.entries(CALLS)
+        .map(([c, t]) => `<button type="button" class="fchip call-tab" data-c="${c}" data-verdict="${c}" aria-pressed="${S.c === c}">${t} <b>${n(c)}</b></button>`)
+        .join("")}</div>` +
+      `<div class="fgroup" role="group" aria-label="판정 기준"><span class="fgroup-label" aria-hidden="true">기준</span>${LEVELS.map(
+        ([k, t]) => `<button type="button" class="fchip" data-level="${k}" aria-pressed="${V.level === k}">${t}</button>`).join("")}</div>` +
+      `<button type="button" class="fchip" data-vault="pvp" aria-pressed="${Boolean(V.pvp)}">PvP 조합도 챙기기</button>` +
+      `<button type="button" class="fchip fchip-go" data-vault="home" aria-pressed="${!S.m}">사용법·DIM에 옮기기</button>`;
+  };
+
+  const mineBox = (x) => {
+    const { row } = x;
+    const call = callOf(x);
+    const hand = V.manual[row.id];
+    const info = [row.tier && `장비 단계 ${row.tier}`, row.mw && `걸작 ${row.mw}`, row.kills && `${row.kills.toLocaleString("ko")}번 처치`, row.cr && "제작", `DIM 태그 ${X.TAG_KO[row.tag] || "없음"}`].filter(Boolean);
+    const mates = (x.mates || []).slice().sort((p, q) => (q === x) - (p === x));
+    return (
+      `<section class="verdict" data-verdict="${call}"><p class="verdict-call">${CALLS[call]}</p><div class="verdict-why"><p>${esc(
+        hand ? (hand === x.call ? "직접 확인함" : `직접 바꿈 (자동 판정은 ${CALLS[x.call]})`) : x.why)}</p>${hand ? `<p>${esc(x.why)}</p>` : ""}${
+        row.tag === "junk" && x.call !== "junk" && !hand ? "<p>DIM에는 쓰레기로 표시돼 있습니다. 떼려면 남김이나 보류를 누르세요.</p>" : ""}</div>` +
+      `<div class="verdict-set" role="group" aria-label="판정 바꾸기">${["keep", "hold", "junk"]
+        .map((c, i) => `<button type="button" data-call="${c}" data-verdict="${c}" aria-pressed="${call === c}" aria-keyshortcuts="${i + 1}">${CALLS[c]}<kbd>${i + 1}</kbd></button>`)
+        .join("")}</div></section>` +
+      `<p class="mine-info"><span>${info.map(esc).join(", ")}</span>${row.note ? `<span>메모: ${esc(row.note.slice(0, 120))}</span>` : ""}${
+        V.demo ? "" : `<span>DIM에서 찾기 ${copyBox("dim-id", `id:${row.id}`)}</span>`}${x.v ? `<a href="#w=${x.v.h}" data-w="${x.v.h}">도감에서 보기</a>` : ""}</p>` +
+      (mates.length > 1
+        ? `<section><h3>같은 무기 ${mates.length}개</h3><ul class="mates">${mates
+            .map((y) => `<li><a href="#t=m&m=${y.row.id}" data-m="${y.row.id}"${y === x ? ' aria-current="true"' : ""}>${callTag(callOf(y))}<span>${rolls(y)}</span><small>${
+              y === x ? "지금 보는 것" : esc([y.row.tier && `장비 단계 ${y.row.tier}`, y.mark].filter(Boolean).join(", "))}</small></a></li>`)
+            .join("")}</ul></section>`
+        : "")
+    );
+  };
+  const copyBox = (id, text) =>
+    `<code id="${id}">${esc(text)}</code><span class="copy"><button type="button" class="copy-btn" command="--copy" commandfor="${id}">복사</button><span class="copy-tip" role="status"></span></span>`;
+
+  const summaryHtml = () => {
+    const judged = mine.filter((x) => x.call);
+    const junk = judged.filter((x) => callOf(x) === "junk").length;
+    const exo = mine.filter((x) => x.kind === "exotic").length;
+    const rest = mine.length - judged.length - exo;
+    const list = changeList();
+    const msg = notice;
+    notice = "";
+    const when = V.at ? new Date(V.at).toLocaleDateString("ko", { month: "long", day: "numeric" }) : "";
+    const skip = [exo && `경이 무기 ${exo}개`, rest && `희귀 이하 ${rest}개`].filter(Boolean).join(", ");
+    return `<div class="vsum">
+      ${msg ? `<p class="vault-msg" role="alert">${esc(msg)}</p>` : ""}
+      ${V.demo ? '<p class="vdemo"><span>예시 무기함입니다. 실제 내 무기가 아닙니다.</span><button type="button" class="vbtn" data-vault="pick">내 파일 넣기</button><button type="button" class="link-btn" data-vault="clear">파일 받는 법</button></p>' : ""}
+      <h2>전설 무기 ${judged.length}개 가운데 ${junk}개는 갈아도 됩니다</h2>
+      ${skip ? `<p class="vsub">${skip}는 판정하지 않았습니다.</p>` : ""}
+      <ol class="vsteps">
+        <li><h3>갈기 목록을 훑어봅니다</h3>
+          <p>왼쪽에서 무기를 누르면 이유와 추천 퍽이 나옵니다. 아까우면 <strong>남김</strong>이나 <strong>보류</strong>로 바꾸세요. 바꾼 판정은 저장됩니다.</p>
+          <p class="vkeys"><span><kbd>↑</kbd> <kbd>↓</kbd> 다음 무기</span><span><kbd>1</kbd> 남김</span><span><kbd>2</kbd> 보류</span><span><kbd>3</kbd> 갈기</span></p></li>
+        <li><h3>DIM에 태그로 옮깁니다</h3>
+          ${V.demo
+            ? "<p>내 파일을 넣으면 여기에서 DIM에 넣을 태그 파일을 받을 수 있습니다.</p>"
+            : `<p class="vrow"><button type="button" class="vbtn" data-vault="save"${list.length ? "" : " disabled"}>태그 파일 받기 (${list.length}개)</button>
+              <label><input type="checkbox" id="keep-too"${V.keepToo ? " checked" : ""} /> 남김도 ‘유지’ 태그로 옮기기</label></p>`}
+          <p>DIM <strong>설정 → 스프레드시트 → CSV 가져오기</strong>에 이 파일을 넣고 확인을 누르면, 갈기 무기에 ‘쓰레기’ 태그가 붙습니다. 이미 태그가 있는 무기와 메모는 그대로 둡니다.</p></li>
+        <li><h3>DIM에서 모아 게임에서 분해합니다</h3>
+          <p>DIM 검색창에 ${copyBox("dim-junk", JUNK_QUERY)} 를 넣으면 갈 무기만 남습니다. 캐릭터로 옮긴 뒤 분해는 게임에서 직접 합니다.</p></li>
+      </ol>
+      <section><h3>판정 기준: ${LEVELS.find(([k]) => k === V.level)[1]}</h3>${ruleHtml(V.level)}${ruleNotes()}</section>
+      ${V.demo ? "" : `<p class="vfile"><span>${esc(V.file || "")}${when ? `, ${when}에 넣음` : ""}</span><button type="button" class="link-btn" data-vault="pick">새 파일 넣기</button><button type="button" class="link-btn" data-vault="clear">목록 지우기</button></p>
+      <p class="vsub">무기가 바뀌었거나 DIM에서 태그·메모를 고쳤으면 파일을 새로 받아 넣으세요. 예전 파일로 옮기면 그 무기들의 태그와 메모가 예전 것으로 돌아갑니다.</p>`}
+    </div>`;
+  };
+
+  const typeAt = (x) => (x.w ? D.types.indexOf(x.w.t) : 99);
+  const inQuery = (x, key, cho) =>
+    !key || (cho ? Boolean(x.w) && x.w.cho.includes(key)
+      : (x.w ? [x.w.key, x.w.enKey, norm(x.w.t)] : [norm(x.row.n)]).concat([...(x.a || []), ...(x.b || [])].map((id) => D.perks[id].key)).some((s) => s.includes(key)));
+  const drawVaultList = () => {
+    const key = norm(S.q);
+    const cho = /^[ㄱ-ㅎ]+$/.test(key);
+    const list = mine
+      .filter((x) => x.call && callOf(x) === S.c && inQuery(x, key, cho))
+      .sort((p, q) => typeAt(p) - typeAt(q) || ko.compare(p.w ? p.w.n : p.row.n, q.w ? q.w.n : q.row.n) || q.level - p.level);
+    shown = list.map((x) => x.row.id);
+    $("status").textContent = `${CALLS[S.c]} ${list.length}개${S.q ? ` (‘${S.q}’ 검색)` : ""}`;
+    const sig = `m${S.c}|${list.map((x) => x.row.id + x.mark + (V.manual[x.row.id] ? "!" : "")).join()}|${list.length ? "" : S.q}`;
+    if (sig !== listSig) {
+      const same = listSig && listSig.startsWith(`m${S.c}|`);
+      const top = $("list").scrollTop;
+      listSig = sig;
+      let group = null;
+      $("list").innerHTML = list.length
+        ? list
+            .map((x) => {
+              const type = x.w ? x.w.t : "도감에 없음";
+              const title = type === group ? "" : `<li class="dex-group">${esc((group = type))}</li>`;
+              return `${title}<li><a class="dex-item" href="#t=m&m=${x.row.id}" data-m="${x.row.id}">${img(x.v ? x.v.ic : "", 48) || '<span class="no-img"></span>'}<strong>${esc(
+                x.w ? x.w.n : x.row.n)}</strong><small>${x.a ? rolls(x) : "퍽 정보 없음"}</small><span class="item-why">${grade(x.grade)}<span>${V.manual[x.row.id] ? "직접 정함" : x.mark}</span></span></a></li>`;
+            })
+            .join("")
+        : `<li><div class="dex-empty">${S.q ? `‘${esc(S.q)}’에 맞는 무기가 ${CALLS[S.c]} 목록에 없습니다.<button type="button" class="link-btn" data-clear-q>검색 지우기</button>` : `${CALLS[S.c]} 무기가 없습니다.`}</div></li>`;
+      $("list").scrollTop = same ? top : 0;
+    }
+    const at = shown.indexOf(S.m);
+    if (at >= 0) lastAt = at;
+    for (const a of $("list").querySelectorAll(".dex-item")) {
+      if (a.dataset.m === S.m) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    }
+  };
+
+  const renderVault = () => {
+    document.title = "내 무기 판정 | 데스티니 가디언즈";
+    body.dataset.vault = V ? "on" : "off";
+    $("vault-msg").textContent = V ? "" : notice;
+    $("vault-msg").hidden = Boolean(V) || !notice;
+    if (!V) return;
+    if (!mine) {
+      $("status").textContent = "판정하는 중입니다.";
+      $("list").innerHTML = "";
+      $("dex-detail").innerHTML = "";
+      listSig = detailSig = null;
+      needJudgeData().then(
+        () => {
+          rejudge();
+          render();
+        },
+        () => {
+          $("status").textContent = "추천 조합 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고침해 주세요.";
+        });
+      return;
+    }
+    drawVaultList();
+    const x = S.m && mine.find((y) => y.row.id === S.m && y.call);
+    const sig = `m${x ? S.m : ""}`;
+    if (sig === detailSig) return;
+    const fresh = detailSig !== null;
+    detailSig = sig;
+    $("dex-detail").innerHTML = !x
+      ? summaryHtml()
+      : x.v
+        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, x.vi, { box: mineBox(x), a: x.a, b: x.b })}</div>`
+        : `<div class="wp"><h2>${esc(x.row.n)}</h2>${mineBox(x)}<p>도감 자료에 없는 무기입니다. 너무 오래됐거나 이번 자료 이후에 나온 무기일 수 있습니다.</p></div>`;
+    if (fresh) $("dex-detail").scrollTop = 0;
+    if (x) document.title = `${x.w ? x.w.n : x.row.n} | 내 무기 판정 | 데스티니 가디언즈`;
+  };
+
   /* ── 그리기 ──────────────────────────────────────────────── */
   let detailSig = null;
   let perksSig = null;
@@ -337,7 +633,9 @@
     $("count-p").textContent = ps.length;
     drawFilters();
     $("perks").hidden = S.t !== "p";
-    if (S.t === "w") {
+    $("vault").hidden = S.t !== "m" || Boolean(V);
+    if (S.t === "m") renderVault();
+    else if (S.t === "w") {
       $("status").textContent = `무기 ${ws.length}종`;
       drawList(ws, empty("무기가", "퍽", S.q ? ps.length : 0, "p"));
       const hit = byHash.get(S.w);
@@ -367,11 +665,18 @@
   /* ── 조작 ────────────────────────────────────────────────── */
   document.addEventListener("click", (ev) => {
     if (ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-    const t = ev.target.closest("a[data-w],[data-f],[data-ver],[data-perk],a[data-view],[data-view-go],[data-help],[data-clear-perk],[data-reset]");
+    const t = ev.target.closest("a[data-w],a[data-m],[data-c],[data-call],[data-level],[data-vault],[data-f],[data-ver],[data-perk],a[data-view],[data-view-go],[data-help],[data-clear-perk],[data-clear-q],[data-reset]");
     if (!t) return;
     const d = t.dataset;
     if (t.tagName === "A") ev.preventDefault();
-    if (d.w) go({ w: d.w }, true);
+    if (d.w) go({ t: "w", w: d.w }, true);
+    else if (d.m) go({ m: d.m }, true);
+    else if (d.c) go({ c: d.c, m: "" }, true);
+    else if (d.call) setCall(S.m, d.call);
+    else if (d.level) {
+      setVault({ level: d.level });
+      document.querySelector(`[data-level="${d.level}"]`)?.focus();
+    } else if (d.vault) vaultAction(d.vault);
     else if (d.f) {
       // 켜진 칸을 다시 누르면 꺼진다. 줄을 새로 그리므로 초점을 되돌려 준다.
       const key = `[data-f="${d.f}"][data-v="${CSS.escape(d.v)}"]`;
@@ -383,26 +688,78 @@
     } else if (d.perk) go({ ...DEFAULTS, p: D.perks[d.perk].en, w: S.w }, true);
     else if ("help" in d) go({ t: "w", w: "" }, true);
     else if ("clearPerk" in d) go({ p: "" }, true);
+    else if ("clearQ" in d) go({ q: "" });
     else if ("reset" in d) go({ ...DEFAULTS, t: S.t, w: S.w }, true);
     else if (d.viewGo) go({ ...DEFAULTS, t: d.viewGo, q: S.q, w: S.w }, true);
     else if (d.view !== S.t) go({ t: d.view, g: "" }, true);
   });
   $("q").addEventListener("input", () => go({ q: $("q").value }));
   $("q").addEventListener("keydown", (ev) => {
-    if (ev.key !== "Enter" || ev.isComposing || S.t !== "w") return;
+    if (ev.key !== "Enter" || ev.isComposing || S.t === "p") return;
     const first = document.querySelector(".dex-item");
-    if (first) go({ w: first.dataset.w }, true);
+    if (first) go(S.t === "m" ? { m: first.dataset.m } : { w: first.dataset.w }, true);
   });
   document.addEventListener("keydown", (ev) => {
-    if (ev.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    const on = document.activeElement;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || (on.matches("input, textarea") && on.type !== "checkbox")) return;
+    if (ev.key === "/") {
       ev.preventDefault();
       $("q").focus();
-    }
+    } else if (S.t === "m" && mine) vaultKey(ev, on);
   });
   addEventListener("popstate", () => {
     S = readHash();
     render();
   });
+
+  /* ── 내 무기: 파일 넣기 · 복사 ───────────────────────────── */
+  $("vault-file").addEventListener("change", (ev) => readFiles(ev.target.files));
+  document.addEventListener("change", (ev) => {
+    if (ev.target.id !== "keep-too") return;
+    setVault({ keepToo: ev.target.checked });
+    $("keep-too")?.focus();
+  });
+  // 파일은 도감 어느 화면에 놓아도 받는다
+  const hasFile = (ev) => ev.dataTransfer && [...ev.dataTransfer.types].includes("Files");
+  let dragTimer = 0;
+  document.addEventListener("dragover", (ev) => {
+    if (!hasFile(ev)) return;
+    ev.preventDefault();
+    body.classList.add("is-drag");
+    clearTimeout(dragTimer);
+    dragTimer = setTimeout(() => body.classList.remove("is-drag"), 200);
+  });
+  document.addEventListener("drop", (ev) => {
+    if (!hasFile(ev)) return;
+    ev.preventDefault();
+    body.classList.remove("is-drag");
+    readFiles(ev.dataTransfer.files);
+  });
+
+  const tipTimers = new WeakMap();
+  const copyText = async (button, target) => {
+    const tip = button.nextElementSibling;
+    let text = "복사했습니다";
+    try {
+      await navigator.clipboard.writeText(target.innerText.trim());
+    } catch {
+      text = "복사하지 못했습니다. 글자를 직접 선택해 주세요";
+    }
+    clearTimeout(tipTimers.get(button));
+    tip.textContent = "";
+    requestAnimationFrame(() => (tip.textContent = text));
+    tipTimers.set(button, setTimeout(() => (tip.textContent = ""), 2500));
+  };
+  if ("CommandEvent" in window) {
+    document.addEventListener("command", (ev) => ev.command === "--copy" && copyText(ev.source, ev.target), true);
+  } else {
+    document.addEventListener("click", (ev) => {
+      const button = ev.target.closest('button[command="--copy"]');
+      const target = button && $(button.getAttribute("commandfor"));
+      if (target) copyText(button, target);
+    });
+  }
+  $("vault-rule").innerHTML = ruleHtml("normal") + ruleNotes();
 
   // 첫 화면 검색창(?q=)에서 넘어오면 맨 앞 무기를 열고, 무기가 없으면 퍽 도감에서 찾는다
   const asked = new URLSearchParams(location.search).get("q");
