@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <meta name="color-scheme" content="dark" />
+  <title>빌드 목록 | 데스티니 가디언즈</title>
+  <meta name="description" content="데스티니 가디언즈 타이탄·헌터·워록 빌드를 상·조각·경이·무기·개조 부품·유물까지 한 화면에 정리했습니다. 가진 경이 이름으로 찾고 DIM으로 바로 열 수 있습니다." />
+  <meta name="theme-color" content="#0a0c10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:title" content="빌드 목록" />
+  <meta property="og:description" content="직업별 빌드를 상·조각·경이·무기·개조 부품까지 한 화면에. DIM으로 바로 열기." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/builds/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.bungie.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261217d" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261217d" />
+  <link rel="stylesheet" href="../assets/builds.css?v=20261217d" />
+  <script src="./data.js?v=20261217d" defer></script>
+  <script src="../assets/builds.js?v=20261217d" defer></script>
+</head>
+<body class="dex bld">
+  <a href="#detail" class="skip-link">본문으로 바로가기</a>
+
+  <header class="topbar-nav">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <h1 class="topbar-title">빌드 목록</h1>
+      </div>
+      <div class="fgroup bld-class" role="group" aria-label="직업" id="classes"></div>
+      <div class="dex-search" role="search">
+        <label class="visually-hidden" for="q">빌드·경이·무기 이름 검색</label>
+        <input id="q" type="search" placeholder="가진 경이나 빌드 이름 (예: 유아론, 전광탄, ㅅㄴㅂ)" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      </div>
+      <button type="button" class="hub-back-link bld-help" data-help>보는 법·출처</button>
+      <a href="../weapons/" class="hub-back-link">무기·퍽</a>
+      <a href="../armor/" class="hub-back-link">방어구 세트</a>
+    </div>
+  </header>
+
+  <div class="dex-filters" id="filters"></div>
+
+  <main id="main-content" class="dex-main">
+    <div class="dex-list-wrap">
+      <p class="dex-count" id="status" role="status"></p>
+      <ul class="dex-list" id="list"></ul>
+    </div>
+    <article class="dex-detail" id="detail" tabindex="-1"></article>
+  </main>
+
+  <div id="tip" class="bld-tip" popover="auto"></div>
+  <noscript><p class="dex-noscript">빌드 목록은 스크립트로 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <template id="help-template">
+    <div class="dex-help">
+      <h2>쓰는 법</h2>
+      <ul>
+        <li>왼쪽에서 빌드를 고르면 오른쪽에 장비와 하위직업 구성이 모두 나옵니다.</li>
+        <li>검색창에 <strong>가지고 있는 경이 이름</strong>을 넣으면 그 경이를 쓰는 빌드만 남습니다. 초성만 쳐도 됩니다.</li>
+        <li>아이콘이나 이름을 누르면 게임 설명이 나옵니다. 무기와 세트 이름은 도감으로 이어집니다.</li>
+        <li><strong>DIM으로 열기</strong>를 누르면 이 빌드가 DIM 로드아웃 화면으로 열립니다. DIM에 로그인돼 있어야 하고, 저장하기 전에는 내 캐릭터가 바뀌지 않습니다. 없는 장비는 빈 칸으로 나오니 가진 것으로 바꿔 쓰세요.</li>
+      </ul>
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>여기 빌드는 유저들이 올린 글의 구성을 그대로 옮긴 것입니다. 정답이 아니라 시작점으로 보세요.</li>
+        <li>글에 없는 칸은 지어내지 않고 비워 두었습니다.</li>
+        <li>능력치는 글쓴이가 맞춘 값입니다. 똑같이 맞추지 않아도 돌아갑니다.</li>
+        <li>유물 특성은 글에 나온 만큼만 적었습니다. 7개가 안 되면 나머지 칸은 마음대로 끼우면 됩니다.</li>
+        <li>추천 수는 글이 갤러리에서 받은 수입니다. 성능 순위가 아닙니다.</li>
+      </ul>
+      <h2>자료 출처</h2>
+      <ul>
+        <li><a href="https://gall.dcinside.com/mgallery/board/view/?id=destiny&amp;no=2870880" target="_blank" rel="noopener noreferrer">데스티니 갤러리 빌드모음집</a> (Mordekaiser 님 정리, 2026-12-03 갱신분): 모든 빌드의 원문입니다. 빌드마다 아래쪽에 원문 링크와 작성자가 있습니다.</li>
+        <li><a href="https://www.bungie.net/7/en/Destiny" target="_blank" rel="noopener noreferrer">번지 공식 매니페스트</a>: 이름·설명·그림 (버전 <span data-ver></span>)</li>
+        <li><a href="https://github.com/DestinyItemManager/DIM" target="_blank" rel="noopener noreferrer">DIM 공개 소스</a>: ‘DIM으로 열기’ 주소 형식</li>
+      </ul>
+      <p>원문 글은 모두 2026년 6월 업적의 기념비 업데이트 뒤에 올라온 것입니다. 이름은 그림 속 아이콘을 공식 아이콘과 맞춰 확인했습니다.</p>
+      <p class="dex-legal">데스티니 가디언즈의 이름과 그림은 Bungie, Inc.의 것입니다. 이 사이트는 팬이 만든 비공식 자료입니다.</p>
+    </div>
+  </template>
+</body>
+</html>
