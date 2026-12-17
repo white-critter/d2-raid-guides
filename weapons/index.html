@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <meta name="color-scheme" content="dark" />
+  <title>무기·퍽 도감 | 데스티니 가디언즈</title>
+  <meta name="description" content="데스티니 가디언즈 무기의 추천 퍽·등급·획득처와 퍽 상세 수치를 한국어로 검색하는 도감. 경이 무기와 촉매제 획득처 포함." />
+  <meta name="theme-color" content="#0a0c10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
+  <meta property="og:title" content="무기·퍽 도감" />
+  <meta property="og:description" content="무기 추천 퍽·등급·획득처와 퍽 상세 수치를 한국어로 검색합니다." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/weapons/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.bungie.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261217a" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261217a" />
+  <script src="./data.js?v=20261217a" defer></script>
+  <script src="../assets/weapons.js?v=20261217a" defer></script>
+</head>
+<body class="dex">
+  <a href="#dex-detail" class="skip-link">본문으로 바로가기</a>
+
+  <header class="topbar-nav">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <a href="../" class="hub-back-link">← 목록</a>
+        <h1 class="topbar-title">무기·퍽 도감</h1>
+      </div>
+      <nav class="dex-views" aria-label="도감 종류">
+        <a href="#t=w" data-view="w" aria-current="page">무기 <b id="count-w"></b></a>
+        <a href="#t=p" data-view="p">퍽 <b id="count-p"></b></a>
+      </nav>
+      <div class="dex-search" role="search">
+        <label class="visually-hidden" for="q">무기 또는 퍽 이름 검색</label>
+        <input id="q" type="search" placeholder="무기·퍽 이름 (초성 검색 가능: ㅂㅂㅇㄴㅊ)" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      </div>
+      <a href="#help" class="hub-back-link" data-help>보는 법·출처</a>
+    </div>
+  </header>
+
+  <div class="dex-filters" id="filters"></div>
+
+  <main id="main-content" class="dex-main">
+    <div class="dex-list-wrap">
+      <p class="dex-count" id="status" role="status"></p>
+      <ul class="dex-list" id="list"></ul>
+    </div>
+    <article class="dex-detail" id="dex-detail" tabindex="-1" aria-live="off"></article>
+    <div class="dex-perks" id="perks" hidden></div>
+  </main>
+
+  <noscript><p class="dex-noscript">이 도감은 검색과 목록을 스크립트로 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <template id="help-template">
+    <div class="dex-help">
+      <h2>보는 법</h2>
+      <ul>
+        <li><strong>무기</strong>를 고르면 3번·4번 칸에 나올 수 있는 퍽이 전부 나오고, 추천 퍽은 맨 위에 수치까지 펼쳐져 있습니다.</li>
+        <li><strong>퍽</strong> 탭에서는 모든 퍽의 수치를 용도별로 훑어보고, 그 퍽이 붙는 무기로 바로 넘어갈 수 있습니다.</li>
+        <li>검색창은 무기와 퍽을 함께 찾습니다. 띄어쓰기는 무시하고, 초성만 쳐도 됩니다.</li>
+      </ul>
+      <h2>표시 뜻</h2>
+      <dl class="dex-legend">
+        <div><dt><span class="grade" data-g="S">S</span> ~ <span class="grade" data-g="F">F</span></dt><dd>PvE 등급입니다. 이지스 시트 제작자의 평가이고, 표시가 없으면 시트에 없는 무기·퍽입니다.</dd></div>
+        <div><dt><span class="mark mark-pick">추천</span></dt><dd>이지스 시트가 그 무기에 고른 PvE 퍽입니다.</dd></div>
+        <div><dt><span class="mark mark-pve">PvE 3</span> <span class="mark mark-pvp">PvP 2</span></dt><dd>DIM 커뮤니티 추천 목록에서 그 퍽을 꼽은 추천 글 수입니다. 많을수록 여러 사람이 골랐다는 뜻입니다.</dd></div>
+        <div><dt><span class="perk-plus">강화</span></dt><dd>강화 속성일 때의 값입니다. 적힌 항목만 바뀌고 나머지는 기본 효과와 같습니다.</dd></div>
+      </dl>
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>수치는 게임이 공개하지 않아 커뮤니티가 잰 값입니다. 자료끼리 다르면 둘 다 적었고, 못 잰 값은 ‘수치 미확인’으로 적었습니다.</li>
+        <li>‘출시 당시’라고 적힌 획득처는 지금도 얻을 수 있는지 확인하지 못한 무기입니다.</li>
+        <li>기본 능력치는 총열·탄창·걸작을 뺀 값입니다.</li>
+      </ul>
+      <h2>자료 출처</h2>
+      <ul>
+        <li><a href="https://www.bungie.net/7/en/Destiny" target="_blank" rel="noopener noreferrer">번지 공식 매니페스트</a>: 이름·설명·퍽 목록·능력치·획득처·아이콘 (<span data-ver-text></span>)</li>
+        <li><a href="https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/" target="_blank" rel="noopener noreferrer">Aegis의 Endgame Analysis 시트</a>: PvE 등급·추천 퍽 (<span data-sheet-text></span> 갱신분)</li>
+        <li><a href="https://github.com/Database-Clarity/Live-Clarity-Database" target="_blank" rel="noopener noreferrer">Clarity</a>: 퍽 상세 수치. 한국어 설명은 이 자료와 시트를 대조해 새로 쓴 것입니다.</li>
+        <li><a href="https://github.com/48klocs/dim-wish-list-sources" target="_blank" rel="noopener noreferrer">DIM 커뮤니티 추천 목록</a>: PvE·PvP 퍽 조합</li>
+      </ul>
+    </div>
+  </template>
+</body>
+</html>
