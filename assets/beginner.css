@@ -1,0 +1,96 @@
+/* 뉴비 가이드(beginner/) 전용 — 나머지 모양은 모두 guide.css를 그대로 쓴다. */
+
+/* 그림이 위에 붙는 카드: 직업 3종, 첫 던전·레이드 */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-end: 18px;
+}
+
+.pick-card {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.pick-card > img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.pick-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 18px;
+}
+
+.pick-body h3 {
+  font-size: 1.28125rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.pick-body p {
+  font-size: 1.125rem;
+  color: var(--ink-secondary);
+}
+
+.pick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-block-start: auto;
+}
+
+/* 표 안에서 무료·유료를 한눈에 구분 */
+.tag-free,
+.tag-paid {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-free {
+  color: var(--accent-nav);
+}
+
+.tag-paid {
+  color: var(--accent-goal);
+}
+
+/* 단계별로 이어지는 다른 페이지 링크 */
+.go-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.go-links a {
+  padding: 9px 16px;
+  border: 1px solid var(--accent-nav);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent-nav);
+  text-decoration: none;
+}
+
+.go-links a:hover {
+  background: var(--accent-nav-soft);
+}
+
+.section-block > .go-links:not(:last-child) {
+  margin-block-end: 18px;
+}
