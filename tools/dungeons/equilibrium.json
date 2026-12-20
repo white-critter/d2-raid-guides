@@ -183,7 +183,7 @@
     ["보호막과 딜", [
      "<strong>바닥 함정:</strong> 한 번에 보호막 33%가 깎입니다. 함정 옆 문 위 퓨즈를 쏘면 열리고, 시간이 지나면 닫힙니다.",
      "<strong>추가 타격:</strong> 튀어나온 하로우를 그림자 힘으로 치면 한 대에 8.5%가 더 깎입니다. 한 사람당 두 대까지입니다.",
-     "<strong>발전기:</strong> 같은 색 패널 3개를 터트리면 켜집니다. 보호막도 25% 깎지만 딜 시간을 늘릴 때 쓰는 편이 이득입니다.",
+     "<strong>발전기:</strong> 한 묶음인 패널 3개를 터트리면 그 옆 발전기가 켜집니다. 켜진 발전기로 하로우의 돌진을 끌어들이면 보호막 25%가 깎이지만, 딜 시간을 늘릴 때 쓰는 편이 이득입니다.",
      "<strong>마지막 15%:</strong> 하로우가 격벽을 부수고 도킹 베이로 달아납니다. 따라 건너가 마저 잡습니다."
     ]],
     ["솔로 팁", [
@@ -331,7 +331,7 @@
     "<strong>세 번째 성물:</strong> 제국 모함의 퓨즈 3개 방에 있는 굴복자 구체.",
     "<strong>네 번째 성물:</strong> 말파스 콘템투스 큰 공동 위쪽의 굴복자 구체.",
     "<strong>굴복자 구체:</strong> 실천의 칼날로 깨고 웅덩이로 들어갑니다. 안에서 그림자 마스터를 만들어 대장의 보호막을 벗깁니다.",
-    "<strong>마무리:</strong> 성물 4개를 모두 놓으면 사원 안쪽에 차원문이 열립니다. 세레의 그림자를 잡고 실천의 불꽃과 교감합니다."
+    "<strong>마무리:</strong> 성물 4개를 모두 놓으면 사원 안쪽에 굴복자 구체가 생깁니다. 실천의 칼날로 깨고 웅덩이로 들어가 세레의 그림자를 잡은 뒤 실천의 불꽃과 교감합니다."
    ], "media": [
     {"grid": [
      {"img": "quest_orb.webp", "alt": "수풀 사이에 떠 있는 굴복자 구체 앞에서 실천의 칼날을 든 수호자", "cap": "퀘스트 구체 · 실천의 칼날로 쳐야 깨짐"},
@@ -362,6 +362,14 @@
      {"id": "2Yv4SbDrrX8", "start": 184, "cap": "2넴 전투 도전", "by": "애들레이", "year": 2025},
      {"id": "2Yv4SbDrrX8", "start": 327, "cap": "3넴 전투 도전", "by": "애들레이", "year": 2025}
     ]}
+   ]},
+   {"h": "침입자의 인형 1개 (업적 '구석구석')", "items": [
+    "<strong>위치:</strong> 2넴 하로우 방. <strong>집결 깃발을 꽂는 자리 바로 앞</strong>에 서 있습니다.",
+    "<strong>언제:</strong> 전투를 시작하기 전에 줍습니다.",
+    "<strong>업적:</strong> 던전마다 하나씩 있는 인형을 모두 모으면 끝납니다."
+   ], "media": [
+    {"grid": [{"img": "effigy.webp", "alt": "붉은 방 가운데 집결 깃발 자리 앞에 서 있는 인형", "cap": "하로우 방 집결 깃발 자리 앞의 인형 (360GameTV 영상, 밝기 올림)"}]},
+    {"videos": [{"id": "-zyWRMkzeIs", "start": 250, "cap": "던전 인형 위치 모음 (평형 부분 · 영어)", "by": "360GameTV", "year": 2026}]}
    ]}
   ],
   "media": [
@@ -406,6 +414,7 @@
  },
  "doubt": [
   "<strong>1넴 견습생 수:</strong> 나무위키는 7마리, 영문 공략 두 곳은 6마리라고 적었습니다. 남은 견습생이 없을 때까지 잡으면 됩니다.",
+  "<strong>정글의 그림자 에너지:</strong> 나무위키는 8개를 모두 모아야 입문자가 된다고, Destinypedia는 9곳 가운데 7곳을 지나면 된다고 적었습니다. 본문은 나무위키를 따랐습니다.",
   "<strong>드랍표:</strong> 표는 2026년 5월에 고친 Blueberries 쪽을 따랐습니다. Kyber 그림은 1넴에 씁쓸한 결말, 3넴에 가슴 방어구를 더 적었습니다. PC Gamer는 2넴에 고위 폭군을 더 적었습니다.",
   "<strong>숨겨진 상자 횟수:</strong> 주마다 한 번이라는 글과 횟수 제한이 없어 보인다는 글이 갈립니다.",
   "<strong>큰 공동 패널 버프:</strong> 나무위키는 입문자로, 영문 공략 두 곳은 견습생으로 적었습니다. 다른 구간의 규칙과 맞는 견습생을 기준으로 준비하면 안전합니다.",
@@ -426,6 +435,8 @@
   ["Sportskeeda · 숨겨진 상자 위치", "https://www.sportskeeda.com/mmo/all-secret-chest-locations-destiny-2-equilibrium-dungeon"],
   ["Blueberries.gg · 평형 드랍표", "https://www.blueberries.gg/weapons/equilibrium-loot-table/"],
   ["Kyber's Corner · 드랍 그림과 조율 설명", "https://kyberscorner.com/destiny-2-equilibrium-dungeon/"],
-  ["PC Gamer · 평형 드랍표", "https://www.pcgamer.com/games/fps/destiny-2-equilibrium-loot-table"]
+  ["PC Gamer · 평형 드랍표", "https://www.pcgamer.com/games/fps/destiny-2-equilibrium-loot-table"],
+  ["Destinypedia · 평형 문서 (구간 설명)", "https://www.destinypedia.com/Equilibrium"],
+  ["360GameTV · 던전 인형 위치 영상 (영문)", "https://www.youtube.com/watch?v=-zyWRMkzeIs"]
  ]
 }

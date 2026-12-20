@@ -486,10 +486,10 @@
     `<table class="rule"><thead><tr><th scope="col">무기</th><th scope="col">추천 퍽 두 칸 다</th><th scope="col">한 칸만</th><th scope="col">없음</th></tr></thead><tbody>${RULE_ROWS.map(
       ([k, n]) => `<tr><th scope="row">${n}</th>${X.TABLE[level][k].map((c) => `<td>${callTag(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const ruleNotes = () =>
-    `<ul class="vnotes"><li><strong>추천 퍽</strong>은 이지스 시트가 고른 PvE 퍽과, DIM 커뮤니티에서 PvE 추천 글이 둘 이상 있는 조합입니다. PvP 조합은 ‘PvP 조합도 챙기기’를 켜야 봅니다.</li>
+    `<ul class="vnotes"><li><strong>추천 퍽</strong>은 이지스 시트가 고른 PvE 퍽과, DIM 커뮤니티에서 PvE 추천 글이 둘 이상 있는 조합입니다. ‘PvP 조합도 챙기기’를 켜면 PvP 추천 조합인 무기를 갈기 대신 보류로 둡니다.</li>
       <li>같은 무기가 여러 개면 좋은 퍽이 겹치는 쪽은 <strong>갈기</strong>로 보냅니다. 서로 다른 좋은 조합이면 둘 다 남깁니다.</li>
-      <li>DIM에서 즐겨찾기·유지 태그를 단 무기는 <strong>남김</strong>, 로드아웃에 있거나 장착 중이거나 제작·강화했거나 ${X.KILLS.toLocaleString("ko")}번 넘게 처치한 무기는 갈기 대신 <strong>보류</strong>로 둡니다.</li>
-      <li>추천 자료가 부족한 버전은 <strong>보류</strong>로 둡니다. 총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
+      <li>DIM에서 즐겨찾기·유지 태그를 단 무기는 <strong>남김</strong>, 로드아웃에 있거나 장착 중이거나 제작·강화했거나 ${X.KILLS.toLocaleString("ko")}번 이상 처치했거나 보관·주입 태그를 단 무기는 갈기 대신 <strong>보류</strong>로 둡니다.</li>
+      <li>추천 자료가 부족한 버전은 <strong>보류</strong>로 둡니다. 다만 위 표에서 세 칸이 모두 갈기인 무기는 그대로 갈기입니다. 총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
 
   const drawVaultBar = () => {
     if (!V || !mine) return void ($("filters").innerHTML = "");

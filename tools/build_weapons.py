@@ -608,11 +608,11 @@ for h, r in DEF["en", "Record"].items():
         n = CAT_ALIAS.get(n, n)
         how = clean((DEF["ko", "Record"][h].get("stateInfo") or {}).get("obscuredDescription")).replace("\n", " ")
         catalyst[n] = tidy_source(how)
-# 게임 기록에 획득처가 없는 촉매제. 확인한 글: gamerant·kyberscorner·gamingpromax·grindout(2026-06 업적의 기념비), thegamepost(얼음 파쇄기)
+# 게임 기록에 획득처가 없는 촉매제. 확인한 글: gamerant·kyberscorner·gamingpromax·grindout(2026-06 업적의 기념비), thegamepost(얼음 파쇄기), shacknews 149829(파프니르)
 catalyst.update({
     "One Thousand Voices": "마지막 소원 레이드 최종 상자, 만신전 모르게스 (무작위)",
     "Turncoat": "업적의 기념비 보상 패스 90등급",
-    "Fafnir": "자료가 갈림: 선봉대·시련의 장·갬빗에서 무작위, 또는 무기로 약 700회 처치",
+    "Fafnir": "쥴의 이상한 장비 품목에서 이상한 동전 71개로 구매 (게임 안 표기는 선봉대 작전·갬빗·시련의 장). 이 무기로 700회 처치하면 완성",
     "Ice Breaker": "베스퍼의 주인 던전 비밀 상자 (얼음 파쇄기로 시공 수정 4개를 부숴 번호를 모으는 퍼즐)",
     "Lorentz Driver": "밴시-44의 퀘스트 \"7.2.2 수정\"",
     "Vexcalibur": "경이 임무 //노드.오버라이드.아발론// 높은 난이도 (자료에 따라 전설 또는 전문가) 완료, 모두 3종",

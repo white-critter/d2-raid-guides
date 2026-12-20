@@ -6,7 +6,7 @@
  "champs": "마스터 용사: 보호막·과부하",
  "hero": {"img": "hero.webp", "alt": "동굴 호수 위에 매달린 거대한 붉은 구체", "cap": "2넴 전투장 위에 매달린 거대한 구체. 3넴은 이 안에 있음"},
  "intro": "빌헬름-7의 사라진 화력팀을 따라 발사 기지 지하로 내려가는 던전입니다. <strong>엔그램을 줍고, 30초 안에 하얀 수정에 반납한다.</strong> 입구부터 3넴까지 이 규칙 하나로 이어집니다. 중간에 즉사 함정이 가득한 시설과 참새 구간이 있습니다.",
- "stats": [["권장 인원", "1~3명"], ["전투 구간", "네임드 3곳 + 참새 구간"], ["숨겨진 상자", "2개 (주 1회)"], ["수집품", "메시지 12개"]],
+ "stats": [["권장 인원", "1~3명"], ["전투 구간", "네임드 3곳 + 이동 3곳"], ["숨겨진 상자", "2개 (주 1회)"], ["수집품", "메시지 12개"]],
  "prep": {
   "lead": "기믹은 쉽습니다. 처음이라면 함정 시설과 지뢰 구간의 길만 미리 봐 두면 됩니다.",
   "cards": [
@@ -381,6 +381,14 @@
      {"id": "wZLKvnvaBhI", "start": 90, "cap": "촉매제 2번 상자", "by": "비겜홀리", "year": 2021},
      {"id": "wZLKvnvaBhI", "start": 127, "cap": "촉매제 3번 상자", "by": "비겜홀리", "year": 2021}
     ]}
+   ]},
+   {"h": "침입자의 인형 1개 (업적 '구석구석')", "items": [
+    "<strong>위치:</strong> 지뢰 D를 해체한 뒤 뒤로 돌아 <strong>큰 해골의 입</strong> 쪽으로 갑니다. 이빨처럼 선 바위 앞 얕은 물가에 서 있습니다.",
+    "<strong>같이 챙기기:</strong> 2번 상자가 같은 해골의 오른쪽 눈에 있습니다.",
+    "<strong>업적:</strong> 던전마다 하나씩 있는 인형을 모두 모으면 끝납니다."
+   ], "media": [
+    {"grid": [{"img": "effigy.webp", "alt": "이빨 모양 바위 앞 물가에 서 있는 해골 모양 인형", "cap": "해골 입 안, 이빨 모양 바위 앞의 인형 (360GameTV 영상, 밝기 올림)"}]},
+    {"videos": [{"id": "-zyWRMkzeIs", "start": 67, "cap": "던전 인형 위치 모음 (탐욕의 손아귀 부분 · 영어)", "by": "360GameTV", "year": 2026}]}
    ]}
   ],
   "media": [
@@ -405,7 +413,7 @@
   "exotic": {
    "name": "걀라르호른",
    "media": {"img": "gjallarhorn.webp", "alt": "늑대 머리 장식이 달린 흰색과 금색의 로켓 발사기", "cap": "걀라르호른"},
-   "how": "퀘스트 '그리하여 늑대가 비행하리라'를 끝내면 받습니다. 발사 기지의 쇼 한에게서 시작하고, 던전은 한 번만 깨면 됩니다.",
+   "how": "퀘스트 '그리하여 늑대가 비행하리라'를 끝내면 받습니다. 쥴의 보물 무더기에서 쥴에게 퀘스트를 받아 발사 기지의 쇼 한을 찾아가면 시작하고, 던전은 한 번만 깨면 됩니다.",
    "items": [
     "<strong>1단계:</strong> 던전을 한 번 끝내고 쇼 한에게 돌아갑니다.",
     "<strong>2단계:</strong> 발사 기지의 강력한 몰락자를 잡아 늑대무리 탄약을 모읍니다. 잊혀진 구역 '엑소더스 정원 2A'를 반복하면 쉽습니다.",
@@ -452,6 +460,7 @@
   ["Blueberries.gg · 드랍표 (2026년 7월 갱신)", "https://www.blueberries.gg/weapons/grasp-of-avarice-loot/"],
   ["Grindout · 던전 가이드 (2026년 갱신)", "https://grindout.com/destiny-2/guides/grasp-of-avarice"],
   ["Yardbarker · 탐욕의 손아귀 2026 가이드", "https://www.yardbarker.com/video_games/articles/destiny_2_grasp_of_avarice_2026_dungeon_guide/s1_17456_43915044"],
-  ["Destinypedia · 탐욕의 손아귀 문서와 사진", "https://www.destinypedia.com/Grasp_of_Avarice"]
+  ["Destinypedia · 탐욕의 손아귀 문서와 사진", "https://www.destinypedia.com/Grasp_of_Avarice"],
+  ["360GameTV · 던전 인형 위치 영상 (영문)", "https://www.youtube.com/watch?v=-zyWRMkzeIs"]
  ]
 }
