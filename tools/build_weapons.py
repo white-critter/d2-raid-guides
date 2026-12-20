@@ -309,11 +309,17 @@ def tidy_source(s):
     return re.sub(r"에서 (획득할 수 있습니다|찾았습니다|찾을 수 있습니다|획득합니다|획득)$", "", s)
 
 
+# 게임 수집품 문구 자체가 틀린 것: 천국의 독재자(2018)는 "구원의 정원"으로 적혀 있지만 마지막 소원 무기
+SOURCE_WRONG = {2721249463: "마지막 소원 레이드"}
+
+
 def source_of(item):
     c = DEF["ko", "Collectible"].get(str(item.get("collectibleHash"))) or {}
     s = clean(c.get("sourceString")).replace("\n", " ")
     if "재습득할 수 없습니다" in s:
         return ""
+    if item.get("hash") in SOURCE_WRONG:
+        return SOURCE_WRONG[item["hash"]]
     return tidy_source(s)
 
 
@@ -608,7 +614,42 @@ catalyst.update({
     "Turncoat": "업적의 기념비 보상 패스 90등급",
     "Fafnir": "자료가 갈림: 선봉대·시련의 장·갬빗에서 무작위, 또는 무기로 약 700회 처치",
     "Ice Breaker": "베스퍼의 주인 던전 비밀 상자 (얼음 파쇄기로 시공 수정 4개를 부숴 번호를 모으는 퍼즐)",
+    "Lorentz Driver": "밴시-44의 퀘스트 \"7.2.2 수정\"",
+    "Vexcalibur": "경이 임무 //노드.오버라이드.아발론// 높은 난이도 (자료에 따라 전설 또는 전문가) 완료, 모두 3종",
+    "Whirling Ovation": "영겁의 사막 레이드 (시뮬런트 송신기에서 촉매제를 조율한 뒤 다음 전투 완료)",
 })
+# 게임 기록에는 "레이드 또는 던전", "드레드노트"처럼 넓게만 적힌 것. 이 사이트의 해당 공략 페이지에서 확인한 내용과 같게 쓴다
+catalyst.update({
+    "Collective Obligation": "신봉자의 서약 레이드 룰크 (확률 드랍)",
+    "Conditional Finality": "악몽의 뿌리 레이드 네자렉 (확률 드랍)",
+    "Divinity": "구원의 정원 레이드 신성한 정신, 만신전 축성의 정신",
+    "Eyes of Tomorrow": "딥스톤 무덤 레이드 타닉스 (확률 드랍)",
+    "Euphony": "구원의 경계 레이드 목격자 (확률 드랍)",
+    "Touch of Malice": "왕의 몰락 레이드 안 숨겨진 발판 3곳 퍼즐",
+    "Vex Mythoclast": "유리 금고 레이드 안 오라클 단상 5개 퍼즐",
+    "Necrochasm": "크로타의 최후 레이드 (대영혼의 정수 35개)",
+    "Wish-Ender": "조각난 왕관 던전 둘 인카루 (확률 드랍)",
+    "Xenophage": "이단의 구덩이 던전 줄마크 (확률 드랍)",
+    "Heartshadow": "이중성 던전 안 숨은 악몽 3마리 퍼즐",
+    "Hierarchy of Needs": "감시자의 첨탑 던전 마스터 난이도 완료",
+    "Gjallarhorn": "탐욕의 손아귀 던전 안 촉매제 상자 3개 (한 번에 열기)",
+    "Finality's Auger": "찢어낸 교리 던전 퀘스트 \"침잠하는 미궁\"",
+    "Heirloom": "평형 던전 (퀘스트 \"사잇길\"을 끝내고 사원 화로에서 촉매제를 조율)",
+    # 게임 기록은 "레이드 또는 던전", gamingpromax·grindout(2026-06)은 일반 활동 무작위라 둘 다 적음
+    "Tarrabah": "자료가 갈림: 선봉대·시련의 장·갬빗에서 무작위, 또는 레이드·던전",
+    "The Lament": "자료가 갈림: 선봉대·시련의 장·갬빗에서 무작위, 또는 레이드·던전",
+})
+# 게임 수집품 문구가 비었거나 너무 넓은 경이 획득처
+EXO_SOURCE = {
+    "Divinity": "구원의 정원 레이드 (경이 퀘스트 \"신성한 파편\")",
+    "Wish-Ender": "조각난 왕관 던전 (퀘스트 \"사냥꾼의 유품\")",
+    "Xenophage": "이단의 구덩이 던전 (경이 퀘스트 \"여정\")",
+    "Necrochasm": "크로타의 최후 레이드 (퀘스트 \"바닥없는 구덩이\")",
+    "Gjallarhorn": "퀘스트 \"그리하여 늑대가 비행하리라\" (탐욕의 손아귀 던전)",
+    "Heartshadow": "이중성 던전", "Ice Breaker": "베스퍼의 주인 던전",
+    "Finality's Auger": "찢어낸 교리 던전", "Heirloom": "평형 던전",
+    "Cull's Shadow": "경이 임무 \"봉헌\"", "Wolfsbane": "경이 임무 \"태양 반사 장치\"",
+}
 STAT_KO = {h: s["displayProperties"].get("name", "") for h, s in DEF["ko", "Stat"].items()}
 catalyst_fx = {}
 for h, i in EN.items():
@@ -648,7 +689,7 @@ for h, i in EN.items():
             if row[0] and row[1] and row[:2] not in [t[:2] for t in traits]:
                 traits.append(row)
     e = {"en": n, "n": ko_name(h), "t": KO[h]["itemTypeDisplayName"], "el": i.get("defaultDamageType"),
-         "am": i["equippingBlock"].get("ammoType"), "ic": icon(h), "src": source_of(i), "tr": traits,
+         "am": i["equippingBlock"].get("ammoType"), "ic": icon(h), "src": EXO_SOURCE.get(n) or source_of(i), "tr": traits,
          "g": EXO_TIER.get(n.lower(), ""), "cs": catalyst.get(n, ""), "cx": catalyst_fx.get(n), "h": h,
          "s": season_of(i), "index": i.get("index", 0), "st": base_stats(i, intrinsic(i)),
          "rnd": sum(1 for s in (i.get("sockets") or {}).get("socketEntries", []) if s.get("randomizedPlugSetHash"))}

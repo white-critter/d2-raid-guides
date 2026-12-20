@@ -107,6 +107,15 @@ def fix_dims(path, folder):
     return count
 
 
+def deep_link_targets():
+    """방어구 세트·무기 도감으로 가는 깊은 링크가 쓸 수 있는 고유 번호 (자료 파일에서 읽음)"""
+    targets = {}
+    for kind, name in (("armor", "armor/data.js"), ("weapons", "weapons/data.js")):
+        with open(os.path.join(ROOT, *name.split("/")), encoding="utf-8") as fh:
+            targets[kind] = set(re.findall(r'"h":\s*"?(\d+)', fh.read()))
+    return targets
+
+
 def main():
     do_fix = "--fix-dims" in sys.argv
     failed = False
@@ -115,6 +124,7 @@ def main():
     except ImportError:
         Image = None
         print("(Pillow가 없어 width/height 실제 크기 대조는 건너뜀 — pip install pillow)")
+    targets = deep_link_targets()
     dungeons = os.path.join(ROOT, "dungeons")
     slugs = sorted(os.listdir(ROOT))
     if os.path.isdir(dungeons):
@@ -132,6 +142,9 @@ def main():
         problems = list(audit.errors)
         if audit.stack:
             problems.append(f"닫히지 않은 태그: {audit.stack}")
+        for kind, key in re.findall(r'href="[^"]*(armor|weapons)/#(?:s|w=)(\d+)', text):
+            if key not in targets[kind]:
+                problems.append(f"{kind}/ 에 없는 대상으로 가는 링크: {key}")
 
         local = sorted({s[len('./images/'):] for s in audit.imgs if s.startswith("./images/")})
         on_disk = sorted(os.listdir(os.path.join(folder, "images")))

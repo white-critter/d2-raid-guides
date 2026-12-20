@@ -487,7 +487,7 @@ class Page:
             i = ARMOR["sets"].index(s)
             for b in s["b"]:
                 arm.append(f'<strong>{b["n"]}세트 {esc(b["p"])}:</strong> {esc(" · ".join(b.get("x") or [b["d"]]))}')
-            arm.append(f'<a href="../../armor/#s{i}">방어구 세트 \'{esc(s["n"])}\' 자세히 보기</a>')
+            arm.append(f'<a href="../../armor/#s{s["h"]}">방어구 세트 \'{esc(s["n"])}\' 자세히 보기</a>')
         if not sets:
             bad(self.slug, "armor/data.js 에서 세트를 못 찾음")
         rule = [
