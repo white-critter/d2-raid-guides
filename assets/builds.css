@@ -612,19 +612,7 @@
   }
 
   @media (max-width: 1300px) {
-    /* FHD 세로: 직업 단추 옆에 자리가 없어 검색창을 둘째 줄로 내린다 */
-    .bld .topbar-inner {
-      block-size: auto;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding-block: 8px;
-    }
-
-    .bld .dex-search {
-      order: 9;
-      flex-basis: 100%;
-    }
-
+    /* FHD 세로: 검색창을 둘째 줄로 내리는 상단 바 배치는 weapons.css 의 공통 규칙이 맡는다 */
     .bld .dex-main {
       grid-template-columns: minmax(270px, 29%) minmax(0, 1fr);
     }
@@ -666,11 +654,3 @@
   }
 }
 
-/* guide.css 가 좁은 화면에서 상단 바를 54px로 고정하는 규칙이 modes 층에 있어 같은 층에서 푼다 */
-@layer modes {
-  @media (max-width: 1300px) {
-    .bld .topbar-nav {
-      block-size: auto;
-    }
-  }
-}

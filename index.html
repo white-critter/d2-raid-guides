@@ -110,14 +110,20 @@
         outline-offset: 2px;
       }
 
+      /* 머리말: 넓은 화면에서는 제목과 소개를 한 줄에 나란히 둬 목록이 첫 화면에 들어오게 한다 */
       .hero {
         background: var(--bg-surface);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius);
-        padding: 24px 28px;
+        padding: 20px 28px;
         display: flex;
-        flex-direction: column;
-        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 56px;
+      }
+
+      .hero-title {
+        flex: none;
       }
 
       .tag {
@@ -132,15 +138,161 @@
       }
 
       h1 {
-        margin: 8px 0 6px;
+        margin: 8px 0 0;
         font-size: clamp(1.875rem, 1.15rem + 1vw, 2.25rem);
         font-weight: 800;
+        line-height: 1.3;
         letter-spacing: -0.02em;
       }
 
       .lead {
+        max-inline-size: 47em;
         color: var(--ink-secondary);
         font-size: 1.15625rem;
+      }
+
+      /* 도감·추천·가이드: 카드 네 장. 카드마다 제목, 한두 줄 소개, 바로 가는 줄 세 개 */
+      .tool-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .tool-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px 20px 18px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius);
+      }
+
+      .tool-card h2 {
+        font-size: 1.40625rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      .tool-card h2 a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .tool-card h2 a:hover {
+        color: var(--accent-nav);
+      }
+
+      .tool-card > p {
+        font-size: 1.0625rem;
+        line-height: 1.56;
+        color: var(--ink-secondary);
+      }
+
+      .tool-card form {
+        display: flex;
+        gap: 6px;
+        margin-block-start: auto;
+      }
+
+      .tool-card input {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        padding: 7px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(244, 246, 249, 0.19);
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        font: inherit;
+        font-size: 1.0625rem;
+      }
+
+      .tool-card input::placeholder {
+        color: var(--ink-muted);
+      }
+
+      .tool-card input:focus-visible {
+        outline: 2px solid var(--accent-nav);
+        outline-offset: 2px;
+      }
+
+      .tool-card button {
+        flex: none;
+        padding: 7px 18px;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: var(--accent-nav);
+        color: #0a0c10;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .tool-card button:hover {
+        background: var(--ink-primary);
+      }
+
+      .tool-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        margin-block-start: auto;
+        list-style: none;
+      }
+
+      .tool-card form + .tool-links {
+        margin-block-start: 0;
+      }
+
+      /* 기본은 한 줄에 하나. 검색창이 있는 카드만 짧은 두 개를 나란히 둬 카드 높이를 맞춘다 */
+      .tool-links li {
+        grid-column: 1 / -1;
+      }
+
+      .tool-links-pair li:nth-child(-n + 2) {
+        grid-column: auto;
+      }
+
+      .tool-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 12px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: var(--bg-canvas);
+        color: var(--accent-nav);
+        font-size: 1.03125rem;
+        font-weight: 700;
+        line-height: 1.45;
+        text-decoration: none;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .tool-links a::after {
+        content: "\2192" / "";
+        flex: none;
+        color: var(--ink-muted);
+        transition: color 0.14s ease, translate 0.14s ease;
+      }
+
+      .tool-links a:hover {
+        border-color: rgba(110, 211, 192, 0.44);
+        background: var(--accent-nav-soft);
+      }
+
+      .tool-links a:hover::after {
+        color: var(--accent-nav);
+        translate: 2px 0;
+      }
+
+      /* 공략 페이지 보는 법: 목록 아래로 내려 첫 화면을 목록에 양보한다 */
+      .howto {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-block-start: 8px;
       }
 
       .tips {
@@ -151,7 +303,7 @@
       }
 
       .tips li {
-        background: var(--bg-canvas);
+        background: var(--bg-surface);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-sm);
         padding: 13px 15px;
@@ -164,102 +316,6 @@
         color: var(--accent-nav);
         font-size: 1.0625rem;
         margin-block-end: 4px;
-      }
-
-      /* 무기·퍽 도감: 이름을 치면 바로 그 무기로 간다 */
-      .dex-strip {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        row-gap: 14px;
-        padding: 18px 28px;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius);
-      }
-
-      .dex-strip > :nth-child(n + 3) {
-        align-self: stretch;
-        align-content: center;
-        margin: 0;
-        padding-block-start: 14px;
-        border-block-start: 1px solid var(--border-subtle);
-      }
-
-      .dex-strip h2 {
-        font-size: 1.40625rem;
-        font-weight: 800;
-        line-height: 1.3;
-      }
-
-      .dex-strip > :nth-child(odd) {
-        padding-inline-end: 28px;
-      }
-
-      .dex-strip p {
-        font-size: 1.0625rem;
-        color: var(--ink-secondary);
-      }
-
-      .dex-strip form {
-        display: flex;
-        gap: 8px;
-      }
-
-      .dex-strip input {
-        flex: 1 1 auto;
-        min-inline-size: 0;
-        padding: 9px 14px;
-        border-radius: var(--radius-sm);
-        border: 1px solid rgba(244, 246, 249, 0.19);
-        background: var(--bg-canvas);
-        color: var(--ink-primary);
-        font: inherit;
-        font-size: 1.0625rem;
-      }
-
-      .dex-strip input::placeholder {
-        color: var(--ink-muted);
-      }
-
-      .dex-strip input:focus-visible {
-        outline: 2px solid var(--accent-nav);
-        outline-offset: 2px;
-      }
-
-      .dex-strip button {
-        flex: none;
-        padding: 9px 20px;
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: var(--accent-nav);
-        color: #0a0c10;
-        font-size: 1.0625rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .dex-strip button:hover {
-        background: var(--ink-primary);
-      }
-
-      .dex-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px 18px;
-        margin-block-start: 8px;
-        font-size: 1.03125rem;
-        font-weight: 700;
-      }
-
-      .dex-links a {
-        color: var(--accent-nav);
-        text-decoration: none;
-      }
-
-      .dex-links a:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
       }
 
       .section-head {
@@ -545,17 +601,35 @@
 
     @layer modes {
       @media (max-width: 1280px) {
+        .container {
+          max-inline-size: 1040px;
+        }
+
+        .hero {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .tool-grid,
         .tips {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .grid {
           grid-template-columns: 1fr;
-          max-inline-size: 1020px;
+        }
+      }
+
+      /* 창을 반으로 붙여 쓸 때(좁고 낮은 창): 소개 문장을 접어 목록을 끌어올린다 */
+      @media (max-width: 1280px) and (max-height: 1300px) {
+        .tool-card > p {
+          display: none;
         }
       }
 
       @media (max-width: 720px) {
+        .tool-grid,
+        .tips,
         .raid-card {
           grid-template-columns: 1fr;
         }
@@ -582,48 +656,56 @@
   <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
   <div class="container">
     <header class="hero">
-      <div>
+      <div class="hero-title">
         <span class="tag">데스티니 가디언즈</span>
         <h1>레이드·던전 공략 모음</h1>
-        <p class="lead">레이드나 던전을 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
       </div>
-      <ul class="tips">
-        <li><strong>핵심만 보기</strong>상단 버튼을 켜면 핵심 카드·지도·전멸기만 남습니다.</li>
-        <li><strong>한눈에 보는 전체 공략</strong>페이지 상단 요약에서 줄을 누르면 해당 네임드로 바로 이동합니다.</li>
-        <li><strong>지도·영상</strong>이미지를 누르면 확대(한 번 더 누르면 원본 크기), 영상은 해당 구간부터 재생됩니다.</li>
-        <li><strong>진행도 체크</strong>상자·도전 체크 기록은 이 브라우저에 자동 저장됩니다.</li>
-      </ul>
+      <p class="lead">레이드나 던전을 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
     </header>
 
     <main id="main-content" tabindex="-1" class="hub-main">
-      <section class="dex-strip" aria-labelledby="dex-title">
-        <div>
-          <h2 id="dex-title">무기·퍽 도감</h2>
-          <p>무기 이름으로 추천 퍽·등급·획득처를, 퍽 이름으로 정확한 수치를 찾습니다. DIM 파일을 넣으면 내 무기를 남길지 갈지도 나눠 줍니다.</p>
-        </div>
-        <div>
-          <form action="./weapons/" role="search">
+      <section class="tool-grid" aria-label="도감·추천·가이드">
+        <article class="tool-card">
+          <h2 id="dex-title"><a href="./weapons/">무기·퍽 도감</a></h2>
+          <p>무기 이름으로 추천 퍽·등급·획득처를, 퍽 이름으로 정확한 수치를 찾습니다.</p>
+          <form action="./weapons/" role="search" aria-labelledby="dex-title">
             <label class="visually-hidden" for="dex-q">무기 또는 퍽 이름</label>
             <input id="dex-q" name="q" type="search" placeholder="무기·퍽 이름" autocomplete="off" enterkeyhint="search" />
             <button type="submit">찾기</button>
           </form>
-          <p class="dex-links"><a href="./weapons/">무기 도감 열기</a><a href="./weapons/#t=p">퍽 도감 열기</a><a href="./weapons/#t=m">내 무기 남길지 갈지 정리하기</a></p>
-        </div>
-        <div>
-          <h2>방어구 세트 추천</h2>
-          <p>생존·보스 딜·탄약·능력 등 상황별로 무엇을 2개, 4개 입을지 알려 줍니다. 세트 56종의 정확한 수치와 구할 곳도 있습니다.</p>
-        </div>
-        <p class="dex-links"><a href="./armor/">상황별 추천 조합 보기</a><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a><a href="./armor/#all">세트 전체 보기</a></p>
-        <div>
-          <h2>빌드 목록</h2>
-          <p>직업별 빌드를 상·조각·경이·무기·개조 부품·유물까지 한 화면에 모았습니다. 가진 경이 이름으로 찾고, DIM으로 바로 열 수 있습니다.</p>
-        </div>
-        <p class="dex-links"><a href="./builds/#c=0">타이탄 빌드</a><a href="./builds/#c=1">헌터 빌드</a><a href="./builds/#c=2">워록 빌드</a></p>
-        <div>
-          <h2>뉴비 가이드</h2>
-          <p>무엇부터 할지, 무엇이 무료인지, 전투력은 어떻게 올리는지. 처음 시작하거나 오래 쉬었다 돌아왔다면 여기부터 보세요.</p>
-        </div>
-        <p class="dex-links"><a href="./beginner/">시작 순서 보기</a><a href="./beginner/#sec-free">무료로 되는 것</a><a href="./beginner/#sec-first">첫 던전·첫 레이드</a></p>
+          <ul class="tool-links tool-links-pair">
+            <li><a href="./weapons/">무기 도감</a></li>
+            <li><a href="./weapons/#t=p">퍽 도감</a></li>
+            <li><a href="./weapons/#t=m">내 무기 남길지 갈지 정리</a></li>
+          </ul>
+        </article>
+        <article class="tool-card">
+          <h2><a href="./armor/">방어구 세트 추천</a></h2>
+          <p>상황별로 무엇을 2개·4개 입을지와 세트 56종의 수치·구할 곳을 알려 줍니다.</p>
+          <ul class="tool-links">
+            <li><a href="./armor/">상황별 추천 조합</a></li>
+            <li><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a></li>
+            <li><a href="./armor/#all">세트 전체 보기</a></li>
+          </ul>
+        </article>
+        <article class="tool-card">
+          <h2><a href="./builds/">빌드 목록</a></h2>
+          <p>직업별 빌드를 한 화면에 모았습니다. 가진 경이 이름으로 찾고 DIM으로 바로 엽니다.</p>
+          <ul class="tool-links">
+            <li><a href="./builds/#c=0">타이탄 빌드</a></li>
+            <li><a href="./builds/#c=1">헌터 빌드</a></li>
+            <li><a href="./builds/#c=2">워록 빌드</a></li>
+          </ul>
+        </article>
+        <article class="tool-card">
+          <h2><a href="./beginner/">뉴비 가이드</a></h2>
+          <p>무엇부터 할지, 무엇이 무료인지, 전투력은 어떻게 올리는지 차례로 알려 줍니다.</p>
+          <ul class="tool-links">
+            <li><a href="./beginner/">시작 순서</a></li>
+            <li><a href="./beginner/#sec-free">무료로 되는 것</a></li>
+            <li><a href="./beginner/#sec-first">첫 던전·첫 레이드</a></li>
+          </ul>
+        </article>
       </section>
 
       <div class="section-head">
@@ -931,6 +1013,16 @@
       </section>
       </div>
       </div>
+
+      <section class="howto" aria-labelledby="howto-title">
+        <h2 class="section-title" id="howto-title">공략 페이지 보는 법</h2>
+        <ul class="tips">
+          <li><strong>핵심만 보기</strong>상단 버튼을 켜면 핵심 카드·지도·전멸기만 남습니다.</li>
+          <li><strong>한눈에 보는 전체 공략</strong>페이지 상단 요약에서 줄을 누르면 해당 네임드로 바로 이동합니다.</li>
+          <li><strong>지도·영상</strong>이미지를 누르면 확대(한 번 더 누르면 원본 크기), 영상은 해당 구간부터 재생됩니다.</li>
+          <li><strong>진행도 체크</strong>상자·도전 체크 기록은 이 브라우저에 자동 저장됩니다.</li>
+        </ul>
+      </section>
     </main>
 
     <footer>

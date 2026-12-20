@@ -101,6 +101,14 @@
     min-inline-size: 200px;
   }
 
+  /* 다른 페이지로 가는 단추 묶음. 좁은 창에서 하나씩 떨어져 내려가지 않게 한 덩어리로 둔다 */
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
   .dex-search input {
     inline-size: 100%;
     padding: 7px 14px;
@@ -1479,10 +1487,52 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 
+  /* 상단 바(무기 도감·빌드 목록 공통): 1300px 아래는 검색창을 둘째 줄로 내리고,
+     더 좁으면 이동 단추도 둘째 줄 검색창 옆으로 보낸다. 어느 폭에서도 가로로 넘치지 않는다 */
+  @media (max-width: 1300px) {
+    .dex .topbar-nav {
+      block-size: auto;
+    }
+
+    .dex .topbar-inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "brand views links"
+        "search search search";
+      gap: 8px 12px;
+      block-size: auto;
+      padding-block: 8px;
+    }
+
+    .dex .topbar-brand { grid-area: brand; }
+    .dex :is(.dex-views, .bld-class) { grid-area: views; }
+    .dex .dex-search { grid-area: search; }
+    .dex .topbar-links { grid-area: links; }
+  }
+
+  @media (max-width: 1040px) {
+    .dex .topbar-inner {
+      grid-template-areas:
+        "brand views views"
+        "search search links";
+    }
+
+    /* 상세 칸이 좁아 퍽 두 줄이 서로 밀어내므로 3번·4번 퍽을 위아래로 쌓는다 */
+    .wp-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   /* FHD 세로(1080px): 목록은 좁게, 상세는 그대로 두 칸 */
   @media (max-width: 1280px) {
     .dex-main {
       grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    /* 좁은 목록에서는 둘째 줄(종류·프레임)을 말줄임 대신 다음 줄로 넘긴다 */
+    .dex-item :is(strong, small) {
+      white-space: normal; /* 목록 칸이 좁아 이름·무기군이 말줄임되던 것을 줄바꿈으로 */
     }
 
     .wp {
@@ -1519,20 +1569,6 @@
       display: block;
       block-size: auto;
       overflow: visible;
-    }
-
-    .dex .topbar-nav {
-      block-size: auto;
-    }
-
-    .dex .topbar-inner {
-      flex-wrap: wrap;
-      padding-block: 8px;
-    }
-
-    .dex-search {
-      order: 9;
-      flex-basis: 100%;
     }
 
     .dex-main,

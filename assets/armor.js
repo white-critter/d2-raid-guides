@@ -172,6 +172,29 @@
 
   // 붙어 있는 거르기 줄 높이만큼 이동 위치를 내린다
   new ResizeObserver(() => document.body.style.setProperty("--filters-h", `${$("filters").offsetHeight}px`)).observe($("filters"));
+  // 상단 바는 좁은 창에서 두 줄이 된다. 거르기 줄이 그 바로 밑에 붙도록 실제 높이를 넣는다
+  const bar = document.querySelector(".topbar-nav");
+  let barH = 0;
+  let aligned = false;
+  // 주소에 이동할 곳(#all, #s번호)이 붙어 열리면 브라우저가 바 높이를 재기 전 값으로 먼저 이동한다.
+  // 바가 두 줄이고 그 자리가 바·거르기 줄에 가려져 있을 때만 한 번 다시 맞춘다.
+  // 처음 이동이 부드럽게 굴러가는 중일 수 있어, 불러온 직후와 첫 스크롤이 멈춘 때 두 번 본다
+  const align = () => {
+    if (aligned || !barH || document.readyState !== "complete") return;
+    const el = barH > 60 && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return void (aligned = true);
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > barH + 11 + parseFloat(getComputedStyle(el).scrollMarginTop)) return;
+    aligned = true;
+    el.scrollIntoView({ behavior: "instant" });
+  };
+  new ResizeObserver(() => {
+    barH = bar.offsetHeight;
+    document.documentElement.style.setProperty("--bar-h", `${barH}px`);
+    align();
+  }).observe(bar);
+  addEventListener("load", () => setTimeout(align, 50));
+  addEventListener("scrollend", () => (align(), (aligned = true)), { once: true });
   document.querySelector("[data-ver]").textContent = D.ver;
   document.querySelector("[data-sheet]").textContent = D.sheet;
   drawClass();

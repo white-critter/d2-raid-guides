@@ -1,8 +1,12 @@
 /* 방어구 세트 추천 (armor/) 전용 스타일.
    색·글꼴·상단 바는 guide.css, 거르기 단추·등급·효과 목록은 weapons.css 를 그대로 쓴다. */
 @layer layout {
+  /* 상단 바 높이. 좁은 창에서는 두 줄이 되므로 armor.js 가 실제 높이로 바꿔 넣는다 */
+  :root {
+    --bar-h: 56px;
+  }
+
   .arm {
-    --bar-h: 58px;
     --filters-h: 100px;
   }
 
@@ -324,7 +328,7 @@
   }
 
   .sets tr {
-    scroll-margin-block-start: var(--filters-h); /* 상단 바 몫은 guide.css 의 scroll-padding 이 맡는다 */
+    scroll-margin-block-start: var(--filters-h); /* 상단 바 몫은 아래 modes 층의 scroll-padding 이 맡는다 */
     border-block-end: 1px solid var(--border-subtle);
   }
 
@@ -525,5 +529,35 @@
   .sets tr[hidden],
   .arm-empty[hidden] {
     display: none;
+  }
+
+  /* 목차로 이동할 때 상단 바(한 줄이든 두 줄이든)에 가리지 않게 */
+  html {
+    scroll-padding-top: calc(var(--bar-h) + 12px);
+  }
+
+  /* 창을 반으로 붙여 쓸 때: 직업 단추가 화면 밖으로 밀리지 않게 목차를 둘째 줄로 내린다 */
+  @media (max-width: 1000px) {
+    /* 두 줄 바의 대략 높이. armor.js 가 재기 전에 주소로 바로 이동할 때 쓰인다 */
+    :root {
+      --bar-h: calc(22px + 4.1rem);
+    }
+
+    .arm .topbar-nav {
+      block-size: auto;
+    }
+
+    .arm .topbar-inner {
+      flex-wrap: wrap;
+      block-size: auto;
+      gap: 6px 12px;
+      padding-block: 8px;
+    }
+
+    .arm-nav {
+      order: 9;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
   }
 }

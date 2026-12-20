@@ -8,7 +8,7 @@
 
 ## 1. 저장소 구조 및 UI/코드 컨벤션
 
-- **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. 던전 카드는 `build_dungeons.py`가 "던전 카드 시작/끝" 주석 사이를 채우므로 손으로 고치지 않습니다. 레이드/던전 전환 상태는 주소(`#dungeons`)에 남습니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
+- **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. 첫 화면은 머리말 한 줄 → 도구 카드 4장(`.tool-grid`: 도감·방어구·빌드·뉴비) → 레이드/던전 카드 순서이고, "공략 페이지 보는 법"은 목록 아래에 둡니다(1920×1080에서 레이드 카드 두 줄이 첫 화면에 보여야 함). 던전 카드는 `build_dungeons.py`가 "던전 카드 시작/끝" 주석 사이를 채우므로 손으로 고치지 않습니다. 레이드/던전 전환 상태는 주소(`#dungeons`)에 남습니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
 - **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
   - `assets/guide.css`: 오비탈 클린 시트 다크 테마 (`#0A0C10` 카본 블랙 배경, `#12161E` 서피스, `#6ED3C0` 민트 틸, `#F0A854` 시그널 앰버, `#F25C66` 전멸 레드, `Pretendard Variable` + `Barlow Condensed` + `IBM Plex Mono`), **FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한(모바일 대응 제외)**, 전 해상도 상단 1줄 고정 내비게이션 바(`.topbar-nav`)
   - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 `.topbar-tabs` 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 이미지 라이트박스(`<dialog closedby="any">` + Safari 폴백 · 머리말 카드(탭·캡션·닫기)는 열 때 모든 버전 기준으로 폭·위치를 정해 버전을 바꿔도 버튼이 안 움직이고, 그 아래 그림 카드는 보이는 버전에 꼭 맞춰 빈 여백이 없음 · 버전 탭 없는 머리말은 캡션이 3줄 이상 꺾이면 캡션을 닫기 버튼 아래 전체 폭으로 내리고, 세로로 긴 단독 그림은 설명 카드를 그림 오른쪽에 둠 · 카드 바깥 빈 곳을 누르면 닫힘 · 작은 이미지도 최대 원본 3배까지 키움 · 이미지 클릭 시 누른 지점 기준 확대(맞춤의 2배, 최대 원본 4배) · 끌어서 이동 · 키보드 Tab→Enter·방향키), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 지연 로딩 이미지 자리 미리 잡기(`width`·`height` 속성 → `--w`·`--ar`), 상단 1줄 바 스크롤 스파이(섹션 위치 기준 · 목차로 이동한 항목은 직접 스크롤하기 전까지 유지) · 가로 휠 스크롤 · 오버플로 페이드 감지
@@ -28,6 +28,7 @@
   - `python -I tools/build_armor.py` → 번지 매니페스트·이지스 시트(Set Bonuses)·`tools/armor/`로 `armor/data.js` 생성 (`--refresh`로 새로 받기). 세트 수치·획득처는 `set_details_ko.txt`, 추천 조합은 `recommend_ko.json`을 고치고 다시 생성
   - `python -I tools/build_builds.py` → `tools/builds/{titan,hunter,warlock}.json`(사람이 정리한 빌드)과 `posts.json`(원문 글 정보)을 번지 매니페스트·`weapons/data.js`와 대조해 `builds/data.js` 생성. 이름이 틀리거나 그 무기에 안 나오는 퍽, 다른 직업의 상, 칸 수를 넘는 조각이 있으면 비슷한 이름을 알려 주고 멈춤. `--check 파일…`은 검사만. `build_weapons.py`를 다시 돌렸으면 이것도 다시 돌리기
   - `python -I tools/build_dungeons.py` → `tools/dungeons/<slug>.json`(사람이 정리한 공략)으로 `dungeons/<slug>/index.html`과 허브 던전 카드 생성. 무기·방어구 세트·업적은 `weapons/data.js`·`armor/data.js`·`tools/dungeons/triumphs.json`(매니페스트)에서 자동으로 채움. 없는 이름, 빠진 그림, 쓰지 않는 그림, 긴 핵심 카드 문장, 남은 영문을 알려 줌. `<slug>` 하나만, `--thumbs` 썸네일 받기, `--embed` 영상 확인, `--triumphs` 업적 다시 읽기. `build_weapons.py`·`build_armor.py`를 다시 돌렸으면 이것도 다시 돌리기
+  - `tools/ui_audit.js` + `tools/ui_audit.html` → 화면 검수 도구. 미리보기 서버에서 `/tools/ui_audit.html`을 열고 콘솔에서 `await uiAudit('/vog/', 960, 1080)` — 지정한 크기로 띄워 가로 넘침·작은 글자·낮은 대비·잘린 글·화면 밖 요소를 셈 (쓰는 법은 [AGENT_NOTES.md](AGENT_NOTES.md) 25-4절)
   - `python tools/check_pages.py` → 전 페이지(레이드·던전) 무결성 검사(`<img>` `width`/`height` 누락·실제 크기 불일치 포함), `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가하거나 바꿨으면 반드시 실행 — `guide.js`가 이 속성으로 불러오기 전 자리를 잡으므로 틀리면 그림 크기가 어긋남)
 
 ### 1-1. 핵심 기믹 카드 (`.key-card`) — 네임드 섹션 필수
