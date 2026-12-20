@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/dungeons/vespers-host.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>베스퍼의 주인 던전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="베스퍼의 주인 던전 공략. 베스퍼 기지 깨우기·일체화된 라네익스·타락한 조종자의 한국어 패널 지도, 원자핵 보관함 순서, 비밀 상자 2개, 악당의 네트워크 메시지 위치, 상자 코드, 얼음 파쇄기 촉매제와 드랍표." />
+<meta name="theme-color" content="#0a0c10" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="베스퍼의 주인 공략 — 데스티니 가디언즈 던전" />
+<meta property="og:description" content="베스퍼의 주인 던전 공략. 베스퍼 기지 깨우기·일체화된 라네익스·타락한 조종자의 한국어 패널 지도, 원자핵 보관함 순서, 비밀 상자 2개, 악당의 네트워크 메시지 위치, 상자 코드, 얼음 파쇄기 촉매제와 드랍표." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/dungeons/vespers-host/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/dungeons/vespers-host/images/hero.webp" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261218a" />
+<script src="../../assets/guide.js?v=20261218a" defer></script>
+</head>
+<body data-storage-key="d2_dungeon_vespers_host_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#dungeons" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">베스퍼의 주인</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-1">1넴 기지 깨우기</a>
+<a href="#sec-infil">침투</a>
+<a href="#sec-2">2넴 라네익스</a>
+<a href="#sec-light">번개 구간</a>
+<a href="#sec-3">3넴 조종자</a>
+<a href="#sec-chests">상자/퀘스트</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/18</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="베스퍼 기지와 이상 현상 · 마지막 보스와 저 앞에서 싸움">
+<img src="./images/hero.webp" alt="부서진 우주 기지 사이에서 주황빛을 내뿜는 원형 이상 현상" class="zoomable-img" fetchpriority="high" width="1999" height="1125" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">마스터 용사: 과부하 · 보호막</span>
+</div>
+<h1>베스퍼의 주인 던전 공략</h1>
+<p class="hero-desc">유로파 궤도의 버려진 브레이테크 기지에서 몰락자를 몰아내는 던전입니다. 처음부터 끝까지 <strong>스캐너, 조작자, 억압자</strong> 버프 세 가지만 돌려 씁니다. 버프마다 1분 제한이 있어서 제때 보관장치에 넣는 습관이 가장 중요합니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">권장 인원</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">전투 구간</span>
+<strong>네임드 3곳 + 이동 2곳</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">비밀 상자</span>
+<strong>2개 (퀘스트로 열림)</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 무기</span>
+<strong>얼음 파쇄기</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>사전 준비 &amp; 추천 세팅</h2>
+<p class="section-lead">처음 가기 전에 거미에게 퀘스트부터 받습니다. 안 받으면 마지막 보스 뒤의 메시지를 놓칩니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>들어가는 법</h3>
+<ul class="bullet-list">
+<li><strong>필요한 것:</strong> 최후의 형체 던전 열쇠.</li>
+<li><strong>퀘스트:</strong> 최후의 도시에 있는 거미에게 '악당의 네트워크'를 받습니다.</li>
+<li><strong>시작 위치:</strong> 유로파 지도 오른쪽 위 노드.</li>
+<li><strong>난이도:</strong> 일반과 마스터. 마스터는 과부하와 보호막 용사가 섞입니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>추천 무기</h3>
+<ul class="bullet-list">
+<li><strong>잡몹:</strong> 길을 막은 적을 다 잡아야 문이 열립니다. 범위 무기가 편합니다.</li>
+<li><strong>패널 쏘기:</strong> 멀리 있는 숫자판을 맞힐 핸드 캐논이나 정찰 소총.</li>
+<li><strong>라네익스:</strong> 여러 마리로 쪼개집니다. 범위 피해 중화기와 궁극기를 아껴 둡니다.</li>
+<li><strong>타락한 조종자:</strong> 멀리 떠 있습니다. 로켓·유탄·저격총처럼 거리가 나오는 무기.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>생존 준비</h3>
+<ul class="bullet-list">
+<li><strong>전기 저항:</strong> 몰락자와 번개가 많습니다. 가슴 방어구에 전기 저항을 답니다.</li>
+<li><strong>점프:</strong> 원자핵을 들면 일반 점프만 됩니다. 좁은 길에서는 동료에게 넘깁니다.</li>
+<li><strong>빌드 찾기:</strong> <a href="../../builds/">빌드 목록</a>에서 직업별 솔로·던전용 빌드를 볼 수 있습니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>공용 기믹: 바이러스 버프 3가지와 원자핵</h2>
+<p class="section-lead">버프는 1분이 지나면 죽습니다. 보관장치에 넣었다 꺼내면 다시 1분입니다.</p>
+</div>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="스캐너 · 맞는 패널에 다가가면 소리가 나고 레이더 표시가 하얗게 바뀜 (영상 화면: 고미베어)">
+<img src="./images/scan_panel.webp" alt="하얗게 빛나는 패널과 왼쪽 위 레이더를 가리키는 빨간 화살표" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>스캐너 · 맞는 패널에 다가가면 소리가 나고 레이더 표시가 하얗게 바뀜 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="억압자 · 수류탄 키로 분신을 놓고 총으로 쏘면 터짐">
+<img src="./images/decoy.webp" alt="바닥에 놓인 푸른 홀로그램 분신" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>억압자 · 수류탄 키로 분신을 놓고 총으로 쏘면 터짐 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="원자핵을 든 모습 · 화면 위 방사선 숫자가 10이 되면 사망 (영상 화면: 고미베어)">
+<img src="./images/nuke_carry.webp" alt="붉게 빛나는 원자핵을 들고 통로를 달리는 수호자" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>원자핵을 든 모습 · 화면 위 방사선 숫자가 10이 되면 사망 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="AlhKoF5n0nI" data-yt-start="76" data-caption="버프 세 가지 설명부터 보는 공략 (비겜홀리)">
+<img src="./images/yt_AlhKoF5n0nI.jpg" alt="버프 세 가지 설명부터 보는 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:16부터</span>
+</button>
+<figcaption>버프 세 가지 설명부터 보는 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=AlhKoF5n0nI&amp;t=76s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="uiOAg-09_ws" data-yt-start="23" data-caption="기본 기믹을 차근차근 설명 (인간나그네)">
+<img src="./images/yt_uiOAg-09_ws.jpg" alt="기본 기믹을 차근차근 설명 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:23부터</span>
+</button>
+<figcaption>기본 기믹을 차근차근 설명 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=uiOAg-09_ws&amp;t=23s" target="_blank" rel="noopener">YouTube에서 열기</a> (인간나그네)</figcaption>
+</figure>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">베스퍼의 주인 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">바이러스 스캐너</th>
+<td>레이더에 육각형 표시가 뜸. 하나씩 가까이 감</td>
+<td>맞으면 <strong>하얗게</strong> 바뀌고, 틀리면 <strong>사라짐</strong></td>
+</tr>
+<tr>
+<th scope="row">바이러스 조작자</th>
+<td>스캐너가 알려 준 패널을 사격</td>
+<td>맞히면 남은 시간이 늘어남. 틀린 패널을 쏘면 즉사</td>
+</tr>
+<tr>
+<th scope="row">바이러스 억압자</th>
+<td>수류탄 키로 분신을 놓고 쏴서 터뜨림</td>
+<td>보스를 쪼개거나 꼭두각시의 보호막을 없앰. 벽 너머도 닿음</td>
+</tr>
+<tr>
+<th scope="row">보관장치</th>
+<td>버프를 넣어 두는 흰 기계. 하나에 버프 하나</td>
+<td>꺼내면 1분으로 초기화. <strong>문을 막은 빛의 막</strong>을 지나면 버프가 사라지니 그 전에 넣기</td>
+</tr>
+<tr>
+<th scope="row">원자핵</th>
+<td>들고 있으면 방사선이 쌓임. 무기를 바꾸면 내려놓음</td>
+<td>내려놓으면 방사선이 줄어듦. 1분 동안 아무도 안 들면 없어짐</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1넴</span>
+<div>
+<h2>가동: 베스퍼 기지 깨우기</h2>
+<p class="section-lead">보스가 없는 전투입니다. 방 세 곳에서 원자핵을 하나씩 가져와 가운데 보관함에 넣습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">방 3곳에서 원자핵을 꺼내 <mark>가운데 보관함 3개</mark>에 넣기</p>
+<p class="key-roles">스캐너 1명 · 조작자 1명 · 잡몹과 운반 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">스캐너 줍기</span>
+<span class="key-step-desc">가운데 구체를 만지면 시작. 매개체를 잡으면 나옴</span>
+</li>
+<li>
+<span class="key-step-title">방으로 이동</span>
+<span class="key-step-desc">길의 적을 다 잡아야 빛의 막이 열림</span>
+</li>
+<li>
+<span class="key-step-title">패널 4개 사격</span>
+<span class="key-step-desc">6개 중 2개가 가짜. 가짜 번호만 불러도 충분</span>
+</li>
+<li>
+<span class="key-step-title">원자핵 운반</span>
+<span class="key-step-desc">버프를 넣고 출발. 방사선이 쌓이면 교대</span>
+</li>
+<li>
+<span class="key-step-title">브리그 처치</span>
+<span class="key-step-desc">브리그를 잡아야 보관함이 열림</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>버프가 0초가 되거나 <mark>틀린 패널</mark>을 쏘면 그 사람만 사망</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>가운데에 원자핵을 내려놓으면 굴러서 떨어질 수 있음</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"폐 1번 3번 가짜" · "핵 교대" · "버프 넣었음"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방별 패널 번호 · 아래쪽이 들어가는 문, 가까운 것부터 시계 방향으로 1~6, 노란 네모가 보관장치 (고미베어)">
+<img src="./images/map_rooms.webp" alt="심장 폐 뇌 방의 패널 번호 1부터 6까지 표시한 지도" class="zoomable-img" width="922" height="405" />
+</button>
+<figcaption>방별 패널 번호 · 아래쪽이 들어가는 문, 가까운 것부터 시계 방향으로 1~6, 노란 네모가 보관장치 (고미베어) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="심장 방 출입문 · 문 양옆의 빛나는 기계가 보관장치">
+<img src="./images/act_door.webp" alt="파란 방 안쪽의 문과 양옆의 버프 보관장치 두 대" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>심장 방 출입문 · 문 양옆의 빛나는 기계가 보관장치 (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="204" data-caption="1넴 방별 패널 위치까지 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="1넴 방별 패널 위치까지 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:24부터</span>
+</button>
+<figcaption>1넴 방별 패널 위치까지 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=204s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="AlhKoF5n0nI" data-yt-start="163" data-caption="1넴 짧은 공략 (비겜홀리)">
+<img src="./images/yt_AlhKoF5n0nI.jpg" alt="1넴 짧은 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:43부터</span>
+</button>
+<figcaption>1넴 짧은 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=AlhKoF5n0nI&amp;t=163s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UW1UqUNum8g" data-yt-start="307" data-caption="1넴 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_UW1UqUNum8g.jpg" alt="1넴 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:07부터</span>
+</button>
+<figcaption>1넴 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UW1UqUNum8g&amp;t=307s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-1-2" aria-selected="false" tabindex="-1">입구 패널</button>
+<button type="button" role="tab" id="tab-1-3" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>방 위치:</strong> 시작 지점에서 앞 왼쪽이 뇌, 왼쪽이 폐, 오른쪽이 심장입니다. 문 옆 그림을 봅니다. 순서는 자유입니다.</li>
+<li><strong>조작자:</strong> 스캐너는 가운데에서, 조작자는 방으로 가는 길에서 나옵니다.</li>
+<li><strong>번호 부르기:</strong> 가짜 2개를 찾는 순간 나머지 4개가 정답입니다. 다 확인할 필요가 없습니다.</li>
+<li><strong>다음 방:</strong> 넣어 둔 버프는 다른 방의 보관장치에서 꺼낼 수 있습니다.</li>
+<li><strong>마지막 핵:</strong> 세 번째에는 훨씬 큰 브리그가 나옵니다. 중화기를 남겨 둡니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>시작하자마자:</strong> 컨테이너 방에 패널 5개가 있습니다. 1개만 가짜이고 4개를 쏘면 문이 열립니다.</li>
+<li><strong>버프:</strong> 여기서 쓴 버프는 다음 문에서 저절로 사라집니다. 넣지 않아도 됩니다.</li>
+<li><strong>문 통과:</strong> 기압을 맞추는 문은 안에 사람이 남아 있으면 안 열립니다. 셋이 같이 들어갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>미리 넣기:</strong> 방에 도착하면 스캐너를 먼저 넣어 1분을 새로 받고 시작합니다.</li>
+<li><strong>핵 내려놓기:</strong> 방사선이 6~7이면 내려놓고 길의 적을 잡습니다. 1분 안에만 다시 들면 됩니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>길의 적을 남김:</strong> 한 마리라도 남으면 막이 안 열려 그 사이 스캐너 시간이 끝납니다. 뒤쪽까지 훑습니다.</li>
+<li><strong>핵 들고 점프:</strong> 왼쪽 두 방의 돌아오는 길에는 빈틈이 있습니다. 핵을 떨어뜨리면 패널부터 다시 합니다.</li>
+<li><strong>버프 들고 막 통과:</strong> 버프가 사라지면 매개체가 다시 나올 때까지 기다려야 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-infil" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">이동</span>
+<div>
+<h2>침투: 원자핵 5개를 번호 순서대로</h2>
+<p class="section-lead">무적인 라네익스가 돌아다니는 미로입니다. 문을 여닫으며 1번부터 5번 보관함을 차례로 채웁니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">대장이 떨어뜨린 원자핵을 <mark>1~5번 순서대로</mark> 넣기</p>
+<p class="key-roles">운반 1명 · 문 여닫기 1명 · 앞길 정리 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">예비 전력 모으기</span>
+<span class="key-step-desc">콘솔에서 전원을 차단하면 1칸. 최대 4칸</span>
+</li>
+<li>
+<span class="key-step-title">대장 처치</span>
+<span class="key-step-desc">잡으면 원자핵을 떨어뜨림</span>
+</li>
+<li>
+<span class="key-step-title">1~3번 채우기</span>
+<span class="key-step-desc">넣을 때마다 그 방에 다음 대장이 나옴</span>
+</li>
+<li>
+<span class="key-step-title">4~5번 채우기</span>
+<span class="key-step-desc">3번을 넣으면 뒤쪽 구역이 열림</span>
+</li>
+<li>
+<span class="key-step-title">구멍으로 낙하</span>
+<span class="key-step-desc">보스 폭격이 멈추면 왼쪽 구멍으로</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>라네익스의 <mark>통합</mark>에 걸리면 5초 안에 벽 뒤로. 못 끊으면 즉사</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>문을 연 전력은 닫으면 돌려받음. 지나온 문은 꼭 닫기</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"통합, 숨어" · "문 닫아" · "다음 2번"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">침투 구간 지도</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="침투 구간 지도 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-1-v1" aria-selected="true" tabindex="0">한국어 전체</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-1-v2" aria-selected="false" tabindex="-1">길 안내 1~3번</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-1-v3" aria-selected="false" tabindex="-1">길 안내 4~5번</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="침투 전체 지도 · 오른쪽 아래가 시작, 주황 번호가 보관함, 파란 네모가 여닫는 문, 왼쪽 끝 초록 사람이 출구 (고미베어)">
+<img src="./images/map_infil.webp" alt="시작 지점부터 출구까지 보관함 1번부터 5번을 표시한 미로 지도" class="zoomable-img" loading="lazy" width="2321" height="778" />
+</button>
+<figcaption>침투 전체 지도 · 오른쪽 아래가 시작, 주황 번호가 보관함, 파란 네모가 여닫는 문, 왼쪽 끝 초록 사람이 출구 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1~3번 이동 경로 · 빨간 번호가 대장, 초록 세모가 보관함, 노란 선이 길 (MyKidsAreOCD · 영문)">
+<img src="./images/map_infil_en1.webp" alt="1번부터 3번까지 대장 위치와 이동 경로를 그린 지도" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>1~3번 이동 경로 · 빨간 번호가 대장, 초록 세모가 보관함, 노란 선이 길 (MyKidsAreOCD · 영문) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="4~5번 이동 경로 · 왼쪽 아래 네모가 탈출 구멍, 아래쪽 가운데가 첫 비밀 상자 문 (MyKidsAreOCD · 영문)">
+<img src="./images/map_infil_en2.webp" alt="4번과 5번 보관함 이동 경로와 탈출 구멍을 그린 지도" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>4~5번 이동 경로 · 왼쪽 아래 네모가 탈출 구멍, 아래쪽 가운데가 첫 비밀 상자 문 (MyKidsAreOCD · 영문) (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="몰락자 콘솔 · 전원을 차단하면 왼쪽 아래에 예비 전력이 쌓임 (영상 화면: 고미베어)">
+<img src="./images/power.webp" alt="몰락자 콘솔 앞에서 전원을 차단하는 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>몰락자 콘솔 · 전원을 차단하면 왼쪽 아래에 예비 전력이 쌓임 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 보관함 · 파란 숫자판 아래 흰 통에 원자핵을 넣음">
+<img src="./images/bucket1.webp" alt="파란 숫자 1이 켜진 원자핵 보관함" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>1번 보관함 · 파란 숫자판 아래 흰 통에 원자핵을 넣음 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="667" data-caption="지도를 보며 따라가는 침투 구간 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="지도를 보며 따라가는 침투 구간 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">11:07부터</span>
+</button>
+<figcaption>지도를 보며 따라가는 침투 구간 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=667s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="AlhKoF5n0nI" data-yt-start="281" data-caption="침투 구간 짧은 공략 (비겜홀리)">
+<img src="./images/yt_AlhKoF5n0nI.jpg" alt="침투 구간 짧은 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:41부터</span>
+</button>
+<figcaption>침투 구간 짧은 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=AlhKoF5n0nI&amp;t=281s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UW1UqUNum8g" data-yt-start="882" data-caption="침투 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_UW1UqUNum8g.jpg" alt="침투 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">14:42부터</span>
+</button>
+<figcaption>침투 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UW1UqUNum8g&amp;t=882s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="이동 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-infil-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-infil-2" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-infil-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>전력은 같이 씀:</strong> 예비 전력은 팀이 나눠 씁니다. 전력 한 칸으로 문 하나를 열고, 닫으면 한 칸이 돌아옵니다.</li>
+<li><strong>핵은 돌려 들기:</strong> 문마다 다른 사람이 들면 방사선이 10까지 갈 일이 없습니다.</li>
+<li><strong>출구:</strong> 5번을 넣으면 큰 문이 열리고 보스가 폭탄을 쏟아냅니다. 뒤에서 기다렸다가 잠깐 멈출 때 뛰어듭니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-infil-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>전력 먼저:</strong> 핵을 들기 전에 콘솔을 돌며 전력을 채워 둡니다.</li>
+<li><strong>문 앞에 내려놓기:</strong> 핵을 문 앞에 두고 문을 연 다음 다시 듭니다.</li>
+<li><strong>한 걸음 뒤:</strong> 보스가 지나갈 때까지 벽 뒤에서 기다리는 편이 안전합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>문을 열어 둠:</strong> 전력이 돌아오지 않아 다음 문을 못 엽니다.</li>
+<li><strong>번호를 안 보고 이동:</strong> 보관함은 1번부터 차례로 채웁니다. 다음 번호 자리를 지도에서 먼저 확인합니다.</li>
+<li><strong>서비터 폭탄:</strong> 보스가 던지는 작은 서비터가 터집니다. 복도에서 마주치면 쏘지 말고 벽 뒤로 피합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2넴</span>
+<div>
+<h2>일체화된 라네익스</h2>
+<p class="section-lead">서비터 열 마리가 뭉친 보스입니다. 시작 깃발 앞에 0부터 9까지 숫자 패널이 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">표식 달린 서비터의 <mark>숫자 4개</mark>를 찾아 패널을 쏘고 딜</p>
+<p class="key-roles">억압자 1명 · 조작자 1명 · 잡몹 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">기계 사제 처치</span>
+<span class="key-step-desc">은신한 약탈자까지 잡아야 나옴</span>
+</li>
+<li>
+<span class="key-step-title">위층에서 억압</span>
+<span class="key-step-desc">섕크를 다 잡으면 억압자. 분신을 보스 옆에서 폭발</span>
+</li>
+<li>
+<span class="key-step-title">숫자 2개 기억</span>
+<span class="key-step-desc">주황 표식이 있는 서비터 둘의 이름 끝 숫자</span>
+</li>
+<li>
+<span class="key-step-title">한 번 더 반복</span>
+<span class="key-step-desc">숫자 4개가 되면 조작자로 패널 4개 사격</span>
+</li>
+<li>
+<span class="key-step-title">쪼개고 딜</span>
+<span class="key-step-desc">가운데 억압 섕크를 잡아 보스를 쪼갬</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>버프가 0초가 되거나 <mark>틀린 숫자 패널</mark>을 쏘면 그 사람만 사망</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>억압으로 쪼갠 동안만 피해가 들어감. 범위 피해로 한꺼번에</dd></div>
+<div class="key-fact"><dt>용사</dt><dd>마스터: 과부하 2명</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"3번, 8번" · "억압 터뜨림" · "패널 끝, 가운데로"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="숫자 패널 위치 · 아래 깃발이 시작 지점, 위쪽 얼굴이 보스, 노란 네모가 보관장치 (고미베어)">
+<img src="./images/map_raneiks.webp" alt="숫자 패널 0부터 9까지의 위치를 표시한 지도" class="zoomable-img" loading="lazy" width="661" height="562" />
+</button>
+<figcaption>숫자 패널 위치 · 아래 깃발이 시작 지점, 위쪽 얼굴이 보스, 노란 네모가 보관장치 (고미베어) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="숫자 읽기 · 주황 표식이 켜진 서비터를 조준하면 이름이 보임. 여기서는 라네익스-8 (영상 화면: 고미베어)">
+<img src="./images/raneiks_num.webp" alt="흩어진 서비터 중 주황 표식이 켜진 라네익스-8" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>숫자 읽기 · 주황 표식이 켜진 서비터를 조준하면 이름이 보임. 여기서는 라네익스-8 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="딜 페이즈 · 쪼개진 서비터 둘을 같이 맞히는 장면 (영상 화면: 고미베어)">
+<img src="./images/raneiks_dps.webp" alt="가운데에서 쪼개진 서비터들에게 피해를 주는 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>딜 페이즈 · 쪼개진 서비터 둘을 같이 맞히는 장면 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="948" data-caption="2넴 일체화된 라네익스 공략 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="2넴 일체화된 라네익스 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">15:48부터</span>
+</button>
+<figcaption>2넴 일체화된 라네익스 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=948s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="AlhKoF5n0nI" data-yt-start="330" data-caption="2넴 짧은 공략 (비겜홀리)">
+<img src="./images/yt_AlhKoF5n0nI.jpg" alt="2넴 짧은 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:30부터</span>
+</button>
+<figcaption>2넴 짧은 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=AlhKoF5n0nI&amp;t=330s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UW1UqUNum8g" data-yt-start="1229" data-caption="2넴 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_UW1UqUNum8g.jpg" alt="2넴 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">20:29부터</span>
+</button>
+<figcaption>2넴 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UW1UqUNum8g&amp;t=1229s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-2-2" aria-selected="false" tabindex="-1">딜 페이즈</button>
+<button type="button" role="tab" id="tab-2-3" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>조작자 보관:</strong> 첫 잡몹에서 조작자 섕크가 나옵니다. 버프를 보관장치에 넣어 두고 숫자 4개를 다 찾은 뒤 꺼냅니다.</li>
+<li><strong>위층:</strong> 사제를 잡으면 모두 위층으로 끌려갑니다. 자폭 섕크부터 없애고 벽을 사이에 둡니다.</li>
+<li><strong>벽 뒤에서 억압:</strong> 분신의 폭발은 벽을 넘어 닿습니다. 보스 앞까지 나갈 필요가 없습니다.</li>
+<li><strong>패널 순서:</strong> 아무 순서로 쏴도 됩니다. 보관장치 쪽 패널을 마지막에 쏘면 바로 넣을 수 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>억압자 먼저:</strong> 패널을 다 쏘면 가운데에 억압 섕크가 나옵니다. 한 명은 미리 가 있습니다.</li>
+<li><strong>맞힐 대상:</strong> 이때도 표식 달린 서비터가 둘 있습니다. 그 둘이 한 화면에 겹치는 자리에서 쏩니다.</li>
+<li><strong>마무리:</strong> 체력이 거의 없으면 남은 서비터를 하나씩 잡습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>적어 두기:</strong> 첫 두 숫자는 화면 캡처나 메모로 남깁니다.</li>
+<li><strong>분신 빨리 터뜨리기:</strong> 총을 쏘는 채로 분신을 놓으면 바로 터집니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>가운데 아래로 내려감:</strong> 잡몹 단계에서 가운데 낮은 곳에 서면 보스가 던지는 서비터에 크게 맞습니다.</li>
+<li><strong>숫자 헷갈림:</strong> 0부터 9까지라 10번은 없습니다. 표식 없는 서비터의 숫자를 부르지 않습니다.</li>
+<li><strong>버프 들고 내려가기:</strong> 위층에서 내려올 때 빛의 막을 지나면 억압자는 사라집니다. 정상이니 다시 얻습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-light" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">이동</span>
+<div>
+<h2>가속: 번개 떨어지는 기지 바깥</h2>
+<p class="section-lead">라네익스를 잡은 자리에서 길을 따라 나가면 우주로 떨어집니다. 전투보다 낙사와 번개가 위험합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">번개를 피해 기지 바깥을 건너 <mark>마지막 구멍</mark>으로 떨어지기</p>
+<p class="key-roles">한 명씩 건너고 먼저 간 사람이 자리 알려 주기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">잔해 건너기</span>
+<span class="key-step-desc">노란 번개가 꽂히는 쪽이 가는 길</span>
+</li>
+<li>
+<span class="key-step-title">중간 방 정리</span>
+<span class="key-step-desc">서비터와 잡몹을 잡고 숨 돌리기</span>
+</li>
+<li>
+<span class="key-step-title">함정 통로</span>
+<span class="key-step-desc">붉은 지뢰 선을 하나씩 쏴서 없애기</span>
+</li>
+<li>
+<span class="key-step-title">기계 사제 처치</span>
+<span class="key-step-desc">잡으면 막힌 길이 열림</span>
+</li>
+<li>
+<span class="key-step-title">구멍으로 낙하</span>
+<span class="key-step-desc">보스에게 다가가면 바닥 뒤쪽이 열림</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>번개는 즉사. 보스에게 다가간 뒤 <mark>전멸 파동</mark>이 오기 전에 구멍으로</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>번개가 꽂힌 바닥은 한동안 계속 아픔. 멈추지 않기</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"번개 온다" · "구멍 열렸다, 내려가"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="노란 번개 · 꽂히는 순간 맞으면 즉사, 꽂힌 자리는 잠시 피해가 남음">
+<img src="./images/lightning.webp" alt="어두운 잔해 위로 떨어지는 노란 번개" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>노란 번개 · 꽂히는 순간 맞으면 즉사, 꽂힌 자리는 잠시 피해가 남음 (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="1181" data-caption="번개 구간 지나가는 길 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="번개 구간 지나가는 길 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">19:41부터</span>
+</button>
+<figcaption>번개 구간 지나가는 길 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=1181s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UW1UqUNum8g" data-yt-start="2205" data-caption="번개 구간 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_UW1UqUNum8g.jpg" alt="번개 구간 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">36:45부터</span>
+</button>
+<figcaption>번개 구간 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UW1UqUNum8g&amp;t=2205s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="이동 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-light-1" aria-selected="true" tabindex="0">진행 순서</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-light-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>길 찾기:</strong> 막히면 번개가 떨어지는 쪽을 봅니다. 번개가 가는 길을 따라 떨어집니다.</li>
+<li><strong>마지막 구멍:</strong> 보스가 사라지고 큰 소리가 나면 뒤돌아 올라온 쪽 바닥의 구멍으로 뛰어듭니다.</li>
+<li><strong>비밀:</strong> 이 구간에 숨겨진 메시지 두 개, 숫자 패널 두 개, 두 번째 비밀 상자가 있습니다. <a href="#sec-chests">상자/퀘스트</a>에 정리했습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>구멍을 놓침:</strong> 파동에 죽어도 3넴 시작 지점에서 다시 살아납니다. 무결점이라면 구멍을 꼭 봐 둡니다.</li>
+<li><strong>지뢰 통로에서 달리기:</strong> 붉은 선에 걸리면 지뢰가 터집니다. 먼저 쏴서 길을 냅니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3넴</span>
+<div>
+<h2>타락한 조종자</h2>
+<p class="section-lead">지금까지 쓴 버프 세 가지가 모두 나옵니다. 위층에서 시작해 아래층 방 두 곳을 돌고 바깥에서 딜합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">아래층 방 2곳에서 <mark>진짜 꼭두각시</mark>의 핵으로 보호막을 깨고 딜</p>
+<p class="key-roles">억압자 1명 · 스캐너 1명 · 조작자 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">기둥 번호 찾기</span>
+<span class="key-step-desc">억압으로 꼭두각시를 잡으며 스캐너로 기둥 4개 확인</span>
+</li>
+<li>
+<span class="key-step-title">같은 번호 패널 4개</span>
+<span class="key-step-desc">조작자로 쏘면 조종자가 아래로 도망</span>
+</li>
+<li>
+<span class="key-step-title">경고등 쪽 낙하</span>
+<span class="key-step-desc">보스 방에서 패널 4개를 모두 사격</span>
+</li>
+<li>
+<span class="key-step-title">진짜 잡고 벙커로</span>
+<span class="key-step-desc">4마리 중 하얗게 바뀐 하나만. 핵을 벙커에 넣기</span>
+</li>
+<li>
+<span class="key-step-title">반대 방 뒤 딜</span>
+<span class="key-step-desc">한 번 더 하고 순간이동, 승강기로 바깥</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd><mark>섹터 제거</mark> 44초가 끝나거나 가짜 꼭두각시를 잡으면 전멸</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>바깥에서 딜. 첫 전멸기는 왼쪽 벙커에 핵을 넣어 버티고 계속</dd></div>
+<div class="key-fact"><dt>용사</dt><dd>마스터: 서비터가 계속 나와 꼭두각시를 무적으로 만듦</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"기둥 3번" · "왼쪽 아래가 진짜" · "벙커 다 들어옴"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">타락한 조종자 지도</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="타락한 조종자 지도 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-2-v1" aria-selected="true" tabindex="0">위층 패널</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-2-v2" aria-selected="false" tabindex="-1">아래층 방</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위층 · 네모 안 파란 번호가 기둥 4개, 바깥 색 숫자가 같은 번호 패널, 노란 네모가 보관장치 (고미베어)">
+<img src="./images/map_pup_up.webp" alt="기둥 4개와 같은 번호의 패널 16개 위치를 표시한 지도" class="zoomable-img" loading="lazy" width="634" height="551" />
+</button>
+<figcaption>위층 · 네모 안 파란 번호가 기둥 4개, 바깥 색 숫자가 같은 번호 패널, 노란 네모가 보관장치 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래층 · 파란색이 왼쪽 방, 주황색이 오른쪽 방, 가운데 네모가 떨어지는 곳이자 나중에 순간이동하는 곳 (고미베어)">
+<img src="./images/map_pup_down.webp" alt="파란 방과 빨간 방, 가운데 방을 잇는 아래층 지도" class="zoomable-img" loading="lazy" width="933" height="933" />
+</button>
+<figcaption>아래층 · 파란색이 왼쪽 방, 주황색이 오른쪽 방, 가운데 네모가 떨어지는 곳이자 나중에 순간이동하는 곳 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위층 기둥 · 스캐너로 하얗게 바뀌는 기둥의 파란 숫자를 부름">
+<img src="./images/pillar.webp" alt="흰 기둥 안쪽에 켜진 파란 숫자 1" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>위층 기둥 · 스캐너로 하얗게 바뀌는 기둥의 파란 숫자를 부름 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="꼭두각시 · 보랏빛 막 안에 있으면 방사선이 쌓임. 억압으로 막을 없앰 (영상 화면: 고미베어)">
+<img src="./images/clone.webp" alt="보랏빛 방사선 보호막을 두른 꼭두각시" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>꼭두각시 · 보랏빛 막 안에 있으면 방사선이 쌓임. 억압으로 막을 없앰 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="딜 자리 · 왼쪽 안테나 위와 오른쪽 저장 탱크 위에는 번개가 안 떨어짐 (영상 화면: 고미베어)">
+<img src="./images/pup_safe.webp" alt="이상 현상 앞에 선 조종자를 멀리서 쏘는 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>딜 자리 · 왼쪽 안테나 위와 오른쪽 저장 탱크 위에는 번개가 안 떨어짐 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽 벙커 안 · 전멸기가 오기 전에 이 통에 핵을 넣으면 문이 닫힘 (영상 화면: 고미베어)">
+<img src="./images/pup_bunker.webp" alt="왼쪽 벙커 안에서 보관함에 원자핵을 넣으려는 수호자" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>왼쪽 벙커 안 · 전멸기가 오기 전에 이 통에 핵을 넣으면 문이 닫힘 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="1303" data-caption="3넴 타락한 조종자 공략 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="3넴 타락한 조종자 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">21:43부터</span>
+</button>
+<figcaption>3넴 타락한 조종자 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=1303s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="AlhKoF5n0nI" data-yt-start="444" data-caption="3넴 짧은 공략 (비겜홀리)">
+<img src="./images/yt_AlhKoF5n0nI.jpg" alt="3넴 짧은 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:24부터</span>
+</button>
+<figcaption>3넴 짧은 공략 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=AlhKoF5n0nI&amp;t=444s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UW1UqUNum8g" data-yt-start="2545" data-caption="3넴 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_UW1UqUNum8g.jpg" alt="3넴 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">42:25부터</span>
+</button>
+<figcaption>3넴 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UW1UqUNum8g&amp;t=2545s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-3-1" aria-selected="true" tabindex="0">위층</button>
+<button type="button" role="tab" id="tab-3-2" aria-selected="false" tabindex="-1">아래층 방</button>
+<button type="button" role="tab" id="tab-3-3" aria-selected="false" tabindex="-1">딜 페이즈</button>
+<button type="button" role="tab" id="tab-3-4" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>억압자:</strong> 왼쪽이나 오른쪽에서 매개체가 나옵니다. 꼭두각시 둘이 가까울 때 한꺼번에 막을 없앱니다.</li>
+<li><strong>나오는 순서:</strong> 첫 꼭두각시 둘을 잡으면 스캐너, 다음 둘을 잡으면 조작자가 나옵니다.</li>
+<li><strong>조작자:</strong> 스캐너가 부른 번호의 빨간 패널 4개를 쏩니다. 다른 번호는 쏘지 않습니다.</li>
+<li><strong>내려가기 전:</strong> 버프를 모두 보관장치에 넣습니다. 아래층 보관장치에서 바로 꺼낼 수 있습니다.</li>
+<li><strong>경고등:</strong> 붉은 등이 켜진 쪽 구멍으로 내려가야 보스 방이 가깝습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>다 모인 뒤 시작:</strong> 패널 4개를 모두 쏘면 방이 잠깁니다. 늦은 사람은 못 들어옵니다.</li>
+<li><strong>스캐너:</strong> 꼭두각시 넷에게 다가가 하얗게 바뀌는 하나를 부릅니다. 보스를 바라본 방향으로 말합니다.</li>
+<li><strong>벙커:</strong> 핵을 주우면 벙커 문이 열립니다. 셋이 다 들어온 걸 보고 넣습니다. 바깥은 불바다가 됩니다.</li>
+<li><strong>버프 넣기:</strong> 첫 방에서는 벙커에 들어가기 전에 버프를 넣습니다. 둘째 방이 끝나면 넣지 않아도 됩니다.</li>
+<li><strong>방 난이도:</strong> 파란 방이 쉽습니다. 빨간 방은 보스에게 맞기 쉬우니 엄폐하며 쏩니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>올라가기:</strong> 가운데 주황 빛기둥으로 위층에 돌아가 뒤쪽 승강기에 모두 타면 솟아오릅니다.</li>
+<li><strong>번개:</strong> 안전한 자리가 아니면 계속 움직입니다.</li>
+<li><strong>핵 챙기기:</strong> 도중에 빛나는 꼭두각시가 나옵니다. 잡아서 핵을 들고 왼쪽 벙커로 갑니다.</li>
+<li><strong>첫 전멸기:</strong> 보스가 신호탄을 쏘고 알림이 뜨면 벙커에 핵을 넣습니다. 문이 다시 열리면 계단에서 이어서 딜합니다.</li>
+<li><strong>두 번째 전멸기:</strong> 올라온 구멍으로 뛰어내려 처음부터 다시 합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-4" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>꼭두각시는 막만:</strong> 아래층 통로에서 따라오는 꼭두각시는 계속 나옵니다. 막만 없애고 지나갑니다.</li>
+<li><strong>가까운 패널 마지막:</strong> 보관장치 옆 패널을 마지막에 쏘고 바로 스캐너로 바꿉니다.</li>
+<li><strong>벙커 계단:</strong> 첫 전멸기를 넘긴 뒤에는 벙커 계단에서 안팎을 오가며 쏩니다. 번개와 근접 꼭두각시는 여기에도 옵니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>가짜를 잡음:</strong> 스캐너가 부르기 전에는 꼭두각시를 쏘지 않습니다.</li>
+<li><strong>벙커에 한 명 빠짐:</strong> 핵을 넣으면 문이 바로 닫힙니다. 인원을 세고 넣습니다.</li>
+<li><strong>핵 없이 전멸기:</strong> 보스만 쏘다 빛나는 꼭두각시를 놓칩니다. 한 명은 꼭두각시를 맡습니다.</li>
+<li><strong>버프를 들고 낙하:</strong> 빛의 막에서 버프가 사라지면 아래층에서 매개체를 다시 찾아야 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>비밀 상자 2개 &amp; 악당의 네트워크</h2>
+<p class="section-lead">비밀 상자는 퀘스트 '악당의 네트워크'를 진행해 <strong>열쇠를 얻어야</strong> 열립니다. 첫 상자는 1레벨, 두 번째는 2레벨입니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1번 상자: 침투 구간 4번 보관함 다음</h3>
+<p>4번에 핵을 넣고 앞으로 가면 잔해가 쌓인 방이 나옵니다. <strong>잔해를 넘어 왼쪽 문</strong> 안에 있습니다. 예비 전력 한 칸이 필요합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 상자 · 흰 화살표가 가리키는 푸른 문 안">
+<img src="./images/chest1.webp" alt="주황빛 방 왼쪽의 푸른 문을 가리키는 흰 화살표" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2번 상자: 번개 구간 끝 함정 통로</h3>
+<p>기계 사제가 있는 방 바로 앞, <strong>지뢰가 깔린 통로 안의 잠긴 방</strong>입니다. 장비 코드와 촉매제 번호도 모두 이 방에서 넣습니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 · 빨간 화살표가 가리키는 왼쪽 문 안">
+<img src="./images/chest2.webp" alt="어두운 통로의 왼쪽 문을 가리키는 빨간 화살표" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="sub-card">
+<h3>악당의 네트워크: 숨겨진 메시지 6개</h3>
+<ul class="bullet-list">
+<li><strong>시작:</strong> 마지막 보스를 잡고 나가지 말고, 보상 상자 왼쪽 기둥의 메시지를 들은 뒤 거미에게 갑니다.</li>
+<li><strong>주의:</strong> 같이 가는 사람끼리 퀘스트 단계를 맞춥니다. 남의 다음 단계를 먼저 하면 내 단계가 막히는 버그가 있었습니다.</li>
+<li><strong>메시지 1:</strong> 1넴을 끝내고 심장 방. 깜빡이는 발판을 차례로 밟습니다.</li>
+<li><strong>메시지 2:</strong> 침투 1번 보관함 방의 단말기. 화면에서 깜빡이는 세모와 같은 자리의 발판 8개를 밟습니다. 핵을 다 넣고 하면 적이 없습니다.</li>
+<li><strong>메시지 3:</strong> 번개 구간 중간 작은 방의 단말기. 같은 방법으로 발판 10개입니다.</li>
+<li><strong>메시지 4~6:</strong> 1번 상자를 연 뒤 심장 방, 번개 구간 시작, 기계 사제 다음 바깥에서 합니다. 숫자 패널 9개 중 스캐너에 <strong>사라지는 4개</strong>를 조작자로 쏩니다. 전투 때와 반대입니다.</li>
+<li><strong>마무리:</strong> 2번 상자를 열고 거미에게 다녀온 뒤, 아래 파란 숫자 패널 4개를 쏘고 2번 상자 방에서 <strong>4-2</strong>를 넣습니다. 직업 방어구가 나옵니다.</li>
+</ul>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">메시지 2·3 발판 지도</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="메시지 2·3 발판 지도 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-3-v1" aria-selected="true" tabindex="0">메시지 2</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-3-v2" aria-selected="false" tabindex="-1">메시지 3</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="메시지 2 · 왼쪽 위 단말기 화면의 세모가 지도의 같은 번호 발판 (고미베어)">
+<img src="./images/msg2_map.webp" alt="단말기 화면의 세모와 침투 구간 발판 8개를 선으로 이은 지도" class="zoomable-img" loading="lazy" width="1556" height="1350" />
+</button>
+<figcaption>메시지 2 · 왼쪽 위 단말기 화면의 세모가 지도의 같은 번호 발판 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="메시지 3 · 아래 &#x27;처음&#x27;에서 왼쪽 &#x27;진행 방향&#x27;으로, 오른쪽 사진이 단말기 화면 (고미베어)">
+<img src="./images/msg3_map.webp" alt="번개 구간 발판 10개와 단말기 화면을 같은 번호로 표시한 지도" class="zoomable-img" loading="lazy" width="1000" height="577" />
+</button>
+<figcaption>메시지 3 · 아래 '처음'에서 왼쪽 '진행 방향'으로, 오른쪽 사진이 단말기 화면 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">메시지 4·5·6 숫자 패널 지도</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="메시지 4·5·6 숫자 패널 지도 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-4-v1" aria-selected="true" tabindex="0">메시지 4</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-4-v2" aria-selected="false" tabindex="-1">메시지 5</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-vespers-host-4-v3" aria-selected="false" tabindex="-1">메시지 6</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="메시지 4 · 심장 방, 아래가 문. 6번은 없음 (고미베어)">
+<img src="./images/msg4_map.webp" alt="심장 방 숫자 패널 9개 위치 지도" class="zoomable-img" loading="lazy" width="637" height="639" />
+</button>
+<figcaption>메시지 4 · 심장 방, 아래가 문. 6번은 없음 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="메시지 5 · 번개 구간 시작, 주황 네모가 버프 보관장치 (고미베어)">
+<img src="./images/msg5_map.webp" alt="번개 구간 시작의 숫자 패널 9개 위치 지도" class="zoomable-img" loading="lazy" width="966" height="830" />
+</button>
+<figcaption>메시지 5 · 번개 구간 시작, 주황 네모가 버프 보관장치 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-vespers-host-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="메시지 6 · 기계 사제 다음 바깥, 주황 네모가 버프 보관장치 (고미베어)">
+<img src="./images/msg6_map.webp" alt="기계 사제 다음 구간의 숫자 패널 9개 위치 지도" class="zoomable-img" loading="lazy" width="631" height="853" />
+</button>
+<figcaption>메시지 6 · 기계 사제 다음 바깥, 주황 네모가 버프 보관장치 (고미베어) (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 패널 1 · 침투를 끝낸 뒤 노란 복도의 끊긴 곳, 지나온 문 위">
+<img src="./images/blue1.webp" alt="어두운 문틀 위에 켜진 파란 숫자 패널" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>파란 패널 1 · 침투를 끝낸 뒤 노란 복도의 끊긴 곳, 지나온 문 위 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 패널 2 · 2넴 앞 갈림길에서 오른쪽 대신 왼쪽, 막다른 복도 벽">
+<img src="./images/blue2.webp" alt="푸른 조명 복도 벽에 붙은 숫자 4 패널" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>파란 패널 2 · 2넴 앞 갈림길에서 오른쪽 대신 왼쪽, 막다른 복도 벽 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 패널 3 · 2넴 뒤 첫 브리그가 있는 곳을 지나 철제 통로 뒤쪽 위">
+<img src="./images/blue3.webp" alt="철골 기둥 사이에 켜진 파란 숫자 1 패널" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>파란 패널 3 · 2넴 뒤 첫 브리그가 있는 곳을 지나 철제 통로 뒤쪽 위 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 패널 4 · 번개 구간 끝 방에 올라와 바깥쪽으로 뒤돌아본 벽 위">
+<img src="./images/blue4.webp" alt="기지 바깥 구멍 위 벽에 켜진 파란 숫자 2 패널" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>파란 패널 4 · 번개 구간 끝 방에 올라와 바깥쪽으로 뒤돌아본 벽 위 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="u1mFoyKkId4" data-yt-start="94" data-caption="메시지 6개 순서대로 (비겜홀리)">
+<img src="./images/yt_u1mFoyKkId4.jpg" alt="메시지 6개 순서대로 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:34부터</span>
+</button>
+<figcaption>메시지 6개 순서대로 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=u1mFoyKkId4&amp;t=94s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="1846" data-caption="메시지 1부터 지도와 함께 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="메시지 1부터 지도와 함께 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">30:46부터</span>
+</button>
+<figcaption>메시지 1부터 지도와 함께 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=1846s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="2461" data-caption="파란 숫자 패널 4곳 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="파란 숫자 패널 4곳 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">41:01부터</span>
+</button>
+<figcaption>파란 숫자 패널 4곳 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=2461s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="sub-card">
+<h3>장비 코드: 원하는 부위와 무기 고르기</h3>
+<ul class="bullet-list">
+<li><strong>쓰는 법:</strong> 파란 숫자 패널 4개를 쏘고 2번 상자 방에서 조작자로 숫자를 넣습니다. 캐릭터마다 주 1회입니다.</li>
+<li><strong>방어구:</strong> 투구 <code>124</code> · 팔 <code>231</code> · 가슴 <code>412</code> · 다리 <code>132</code> · 직업 아이템 <code>42</code></li>
+<li><strong>무기:</strong> VS 광속 배턴 <code>1421</code> · VS 초전기 추진체 <code>4341</code> · VS 중력 구속 <code>3213</code> · VS 냉각 억제제 <code>2142</code></li>
+<li><strong>세 자리 열기 (접속 오버라이드):</strong> 악당의 네트워크를 끝낸 뒤 계산 퍼즐 3개. 패널은 하나에 한 번씩, 4개만 쏩니다.</li>
+<li><strong>계산 1:</strong> 심장 방. 빨간 숫자 4개를 <strong>더해</strong> 파란 숫자를 만듭니다.</li>
+<li><strong>계산 2:</strong> 2넴 직전 방. 숫자 4개를 <strong>곱해</strong> 만듭니다.</li>
+<li><strong>계산 3:</strong> 번개 구간 중간 방. 4개를 더한 값 두 개를 곱해 만듭니다.</li>
+<li><strong>네 자리 열기 (관리자 접속):</strong> 기계 사제 방을 나가자마자 왼쪽, 바깥벽을 따라가면 기둥 4개가 있는 방이 나옵니다. 정답은 늘 같으니 아래 표대로 합니다.</li>
+</ul>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="관리자 접속 정답 13단계 · 들어온 문에서 본 방향, 위가 먼 쪽 기둥이고 아래가 가까운 쪽 기둥 (고미베어)">
+<img src="./images/director.webp" alt="기둥을 켜고 쏘는 순서 13단계를 적은 표" class="zoomable-img" loading="lazy" width="667" height="829" />
+</button>
+<figcaption>관리자 접속 정답 13단계 · 들어온 문에서 본 방향, 위가 먼 쪽 기둥이고 아래가 가까운 쪽 기둥 (고미베어) (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="2598" data-caption="계산 퍼즐 3개 푸는 법 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="계산 퍼즐 3개 푸는 법 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">43:18부터</span>
+</button>
+<figcaption>계산 퍼즐 3개 푸는 법 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=2598s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="2817" data-caption="관리자 접속 퍼즐 전 과정 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="관리자 접속 퍼즐 전 과정 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">46:57부터</span>
+</button>
+<figcaption>관리자 접속 퍼즐 전 과정 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=2817s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="sub-card">
+<h3>얼음 파쇄기 촉매제: 시공 수정 4개</h3>
+<ul class="bullet-list">
+<li><strong>준비:</strong> 얼음 파쇄기를 얻고 관리자 접속까지 끝낸 다음 합니다. 순서를 건너뛰면 진행이 막힐 수 있습니다.</li>
+<li><strong>방법:</strong> 수정은 <strong>얼음 파쇄기로만</strong> 부숩니다. 부수면 숫자가 하나씩 켜집니다. 숫자는 할 때마다 바뀝니다.</li>
+<li><strong>수정 1:</strong> 1넴 다음 계단 위 방, 들어온 문 쪽 오른쪽 위 구석. 숫자는 천장 유리에 뜹니다.</li>
+<li><strong>수정 2:</strong> 침투 3번 보관함 다음 방, 들어가서 오른쪽 상자 뒤.</li>
+<li><strong>수정 3:</strong> 2넴 뒤 바깥으로 떨어진 다음 뒤돌아 먼 곳.</li>
+<li><strong>수정 4:</strong> 함정 통로 안, 2번 상자 방 앞에서 뒤돌아본 벽.</li>
+<li><strong>마무리:</strong> 가는 길의 파란 숫자 패널 4개도 쏩니다. 2번 상자 방에서 찾은 순서대로 네 자리를 넣고 상자를 엽니다. 한 판 안에 끝내야 합니다.</li>
+<li><strong>착각 주의:</strong> 파란 숫자 패널의 숫자는 촉매제 번호가 아닙니다.</li>
+</ul>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수정 1 · 배관 끝 구석 (영상 화면: 비겜홀리)">
+<img src="./images/crystal1.webp" alt="천장 배관 끝에 붙은 푸른 시공 수정" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>수정 1 · 배관 끝 구석 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수정 2 · 상자 더미 뒤 구석 (영상 화면: 비겜홀리)">
+<img src="./images/crystal2.webp" alt="상자 더미 옆 어두운 구석의 시공 수정" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>수정 2 · 상자 더미 뒤 구석 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수정 3 · 조준점 위 멀리 보이는 푸른 덩어리 (영상 화면: 비겜홀리)">
+<img src="./images/crystal3.webp" alt="어두운 잔해 너머 멀리 보이는 시공 수정" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>수정 3 · 조준점 위 멀리 보이는 푸른 덩어리 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수정 4 · 함정 통로의 유리관이 이어진 벽. 수정을 부수면 이렇게 숫자가 켜짐 (영상 화면: 비겜홀리)">
+<img src="./images/crystal4.webp" alt="유리관이 이어진 벽 위에 켜진 파란 숫자 4" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>수정 4 · 함정 통로의 유리관이 이어진 벽. 수정을 부수면 이렇게 숫자가 켜짐 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 상자 방 입력판 · 위쪽 파란 숫자가 넣은 번호 (영상 화면: 고미베어)">
+<img src="./images/code_panel.webp" alt="벽의 파란 숫자판 네 칸에 3 2 3 1이 켜진 코드 입력 방" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>2번 상자 방 입력판 · 위쪽 파란 숫자가 넣은 번호 (영상 화면: 고미베어) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="vUuHtlJVEbs" data-yt-start="134" data-caption="촉매제 수정 위치부터 (비겜홀리)">
+<img src="./images/yt_vUuHtlJVEbs.jpg" alt="촉매제 수정 위치부터 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:14부터</span>
+</button>
+<figcaption>촉매제 수정 위치부터 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=vUuHtlJVEbs&amp;t=134s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="3097" data-caption="수정 4개와 번호 입력 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="수정 4개와 번호 입력 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">51:37부터</span>
+</button>
+<figcaption>수정 4개와 번호 입력 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=3097s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="2179" data-caption="1번 상자 가는 길 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="1번 상자 가는 길 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">36:19부터</span>
+</button>
+<figcaption>1번 상자 가는 길 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=2179s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="tbKeUiRqp50" data-yt-start="2417" data-caption="2번 상자 가는 길 (고미베어)">
+<img src="./images/yt_tbKeUiRqp50.jpg" alt="2번 상자 가는 길 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">40:17부터</span>
+</button>
+<figcaption>2번 상자 가는 길 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=tbKeUiRqp50&amp;t=2417s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="u1mFoyKkId4" data-yt-start="456" data-caption="1번 상자 위치 (비겜홀리)">
+<img src="./images/yt_u1mFoyKkId4.jpg" alt="1번 상자 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:36부터</span>
+</button>
+<figcaption>1번 상자 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=u1mFoyKkId4&amp;t=456s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>칭호 '해방자' &amp; 주요 업적</h2>
+<p class="section-lead">칭호 '해방자'에 필요한 업적입니다. 아래 카드는 따로 준비가 필요한 것만 골랐습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">퍼즐</span>
+<h3>접속 오버라이드</h3>
+</div>
+<p><strong>조건:</strong> 베스퍼 기지의 더 많은 비밀을 잠금 해제하고, 2레벨 브레이테크 저장 모듈에서 방어구 집중 능력을 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 계산 퍼즐은 한 명이 숫자 조합을 미리 정해 부르면 빠릅니다. 다음 단계로 가기 전에 업적 화면에서 보상을 받아 둡니다.</p>
+<p><strong>보상:</strong> &#x27;부소장 레벨 접속 토큰&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">퍼즐</span>
+<h3>관리자 접속</h3>
+</div>
+<p><strong>조건:</strong> 브레이 박사의 마지막 잠금을 해제하고, 2레벨 브레이테크 저장 모듈에 대한 전체 접속 권한을 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 정답이 정해져 있습니다. 한 명은 기둥을 켜고 한 명은 쏘고 한 명은 순서를 읽습니다.</p>
+<p><strong>보상:</strong> &#x27;브레이테크 저장 모듈: 전체 접근 권한&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">무기 제한</span>
+<h3>엘시 스페셜</h3>
+</div>
+<p><strong>조건:</strong> 파동 소총과 저격총만을 사용하여 "베스퍼의 주인" 던전을 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 들어가기 전에 무기 세 칸을 모두 파동 소총과 저격총으로 맞추고 끝날 때까지 바꾸지 않습니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">마스터</span>
+<h3>기장</h3>
+</div>
+<p><strong>조건:</strong> "베스퍼의 주인" 던전을 마스터 난이도로 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 과부하와 보호막을 막을 무기나 능력을 챙깁니다. 마지막 보스는 서비터를 먼저 없애야 꼭두각시가 맞습니다.</p>
+<p><strong>보상:</strong> &#x27;얼음 파쇄기&#x27; 획득 확률 증가 · 차량 &#x27;VS 기술자의 썰매&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">무결점</span>
+<h3>무결점 네트워크</h3>
+</div>
+<p><strong>조건:</strong> "베스퍼의 주인" 던전의 모든 전투를 한 번의 활동 내에 죽지 않고 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 버프 시간과 번개가 가장 위험합니다. 보스에게 다가간 뒤 구멍으로 내려가는 순간도 미리 맞춥니다.</p>
+<p><strong>보상:</strong> &#x27;얼음 파쇄기&#x27; 획득 확률 증가</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">솔로 무결점</span>
+<h3>완벽한 고독</h3>
+</div>
+<p><strong>조건:</strong> "베스퍼의 주인" 던전의 모든 전투를 한 번의 활동 내에 죽지 않고 혼자서 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 버프를 늘 보관장치에 넣고 다닙니다. 3넴 아래층은 파란 방 구조를 먼저 외워 둡니다.</p>
+<p><strong>보상:</strong> &#x27;얼음 파쇄기&#x27; 획득 확률 증가 · 문양 &#x27;기지의 구원자&#x27;</p>
+</article>
+</div>
+<div class="sub-card">
+<h3>그 밖의 업적 13개 (게임 안 조건 문구)</h3>
+<ul class="bullet-list">
+<li><strong>궤도 토너먼트:</strong> &quot;베스퍼의 주인&quot; 던전을 콘테스트 모드로 완료하세요. (보상: 문양 &#x27;저녁형&#x27;)</li>
+<li><strong>진정한 통합:</strong> 클랜원만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>함께 불타며:</strong> 태양 하위직업만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>깊은 공간:</strong> 공허 하위직업만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>조각난 얼음:</strong> 경이 저격총 얼음 파쇄기를 획득하세요.</li>
+<li><strong>무조건 승리:</strong> 초월 하위직업만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>베스퍼의 용사:</strong> &quot;베스퍼의 주인&quot; 던전을 완료하세요. (보상: 문양 &#x27;변칙적&#x27;)</li>
+<li><strong>빙하의 길:</strong> 시공 하위직업만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>매장된 비밀:</strong> 베스퍼 기지 접속을 잠금 해제하고, 과거의 미스터리를 밝혀보세요. (보상: &#x27;얼음 파쇄기&#x27; 획득 확률 증가)</li>
+<li><strong>공동의 에너지:</strong> 전기 하위직업만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>홀로 어둠 속에서:</strong> &quot;베스퍼의 주인&quot; 던전의 모든 전투를 한 번의 활동 내에 혼자서 완료하세요. (보상: &#x27;얼음 파쇄기&#x27; 획득 확률 증가)</li>
+<li><strong>일심동체:</strong> 같은 직업만으로 구성된 전체 화력팀으로 &quot;베스퍼의 주인&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>얼음 파쇄기:</strong> 얼음 파쇄기로 대상을 처치하고 &quot;베스퍼의 주인&quot;에서 퍼즐을 푸세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 저격총 '얼음 파쇄기' · 촉매제 &amp; 드랍 테이블</h2>
+<p class="section-lead">얼음 파쇄기는 마지막 보스 타락한 조종자에게서만 나옵니다. 직업 아이템은 악당의 네트워크를 끝내야 나옵니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="얼음 파쇄기">
+<img src="./images/ice_breaker.webp" alt="붉은색과 회색의 경이 저격총 얼음 파쇄기" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>얼음 파쇄기 (태양 경이 저격총)</h3>
+<p>타락한 조종자 처치 시 확률로 나옵니다. 던전 업적을 깰수록 확률이 올라갑니다.</p>
+<ul class="bullet-list">
+<li><strong>촉매제:</strong> 던전 안 시공 수정 4개를 부숴 번호를 모으면 2번 비밀 상자에서 나옵니다. 푸는 법은 <a href="#sec-chests">상자/퀘스트 구간</a>에 있습니다.</li>
+<li><strong>획득 확률을 올리는 업적 5개:</strong> 무결점 네트워크 · 완벽한 고독 · 매장된 비밀 · 기장 · 홀로 어둠 속에서</li>
+<li><strong>가방 없음:</strong> 결정타를 기록하거나 다른 무기나 능력으로 보조하면 일정 확률로 얼음 파쇄기 탄약이 생성됩니다. 강력한 전투원을 처치하면 여러 발의 탄약이 생성됩니다.</li>
+<li><strong>얼음 파쇄기:</strong> 해당 무기로 대상을 처치하면 대상이 폭발합니다. 정밀 결정타를 기록하거나 빙결된 대상을 산산조각내면 대신 점화가 발동합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1111334348">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="네임드별 드랍표 (고미베어, 2024년 제작본)">
+<img src="./images/loot_table.webp" alt="베스퍼의 주인 네임드별 무기와 방어구 드랍표" class="zoomable-img" loading="lazy" width="1556" height="789" />
+</button>
+<figcaption>네임드별 드랍표 (고미베어, 2024년 제작본) (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-caption">
+<table class="data-table">
+<caption id="loot-caption">베스퍼의 주인 구간별 드랍 (무기 이름을 누르면 도감에서 추천 속성을 봅니다)</caption>
+<thead>
+<tr>
+<th scope="col">구간</th>
+<th scope="col">무기</th>
+<th scope="col">방어구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1넴 · 기지 깨우기</th>
+<td><a href="../../weapons/#w=2452936817">VS 냉각 억제제</a> (시공 유탄 발사기 · S등급)<br /><a href="../../weapons/#w=3102162710">VS 중력 구속</a> (공허 융합 소총 · C등급)<br /><a href="../../weapons/#w=2452936816">VS 광속 배턴</a> (공허 유탄 발사기 · S등급)</td>
+<td>가슴 · 팔 · 다리</td>
+</tr>
+<tr>
+<th scope="row">2넴 · 일체화된 라네익스</th>
+<td><a href="../../weapons/#w=2452936817">VS 냉각 억제제</a> (시공 유탄 발사기 · S등급)<br /><a href="../../weapons/#w=3102162710">VS 중력 구속</a> (공허 융합 소총 · C등급)<br /><a href="../../weapons/#w=2460368549">VS 초전기 추진체</a> (전기 자동 소총 · A등급)</td>
+<td>투구 · 팔 · 다리</td>
+</tr>
+<tr>
+<th scope="row">3넴 · 타락한 조종자</th>
+<td><a href="../../weapons/#w=1111334348">얼음 파쇄기</a> (태양 경이 저격총 · D등급)<br /><a href="../../weapons/#w=3102162710">VS 중력 구속</a> (공허 융합 소총 · C등급)<br /><a href="../../weapons/#w=2460368549">VS 초전기 추진체</a> (전기 자동 소총 · A등급)<br /><a href="../../weapons/#w=2452936816">VS 광속 배턴</a> (공허 유탄 발사기 · S등급)</td>
+<td>가슴 · 다리 · 직업 아이템</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>추천 속성 (무기 도감 기준)</h3>
+<ul class="bullet-list">
+<li><strong>VS 냉각 억제제:</strong> 직렬 지점 / 선망의 무기고 + 전체 돌진 / 폭발적인 빛</li>
+<li><strong>VS 중력 구속:</strong> 황금 탄약 / 폭파 전문가 + 위축의 시선 / 연발 사격 통제</li>
+<li><strong>VS 광속 배턴:</strong> 격퇴 버팀대 / 폭파 전문가 + 불안정 탄약 / 연쇄 반응</li>
+<li><strong>VS 초전기 추진체:</strong> 소모 보주 + 충격 피드백 / 기어 변환</li>
+</ul>
+</article>
+<article class="sub-card">
+<h3>방어구 세트 효과</h3>
+<ul class="bullet-list">
+<li><strong>2세트 증강된 무장:</strong> 방향감각을 잃은 전투원에게 일반 탄약 무기 피해 +15%</li>
+<li><strong>4세트 증강된 폭발물:</strong> 수류탄이 폭발한 뒤 혼란 파동을 한 번 더 (반경 미확인)</li>
+<li><a href="../../armor/#s34">방어구 세트 '우주 유영' 자세히 보기</a></li>
+</ul>
+</article>
+</div>
+
+<div class="sub-card">
+<h3>보상 단계와 파밍 규칙 (업데이트 9.7.0)</h3>
+<ul class="bullet-list">
+<li><strong>추천 던전 (매주 2개):</strong> 일반·마스터 모두 5단계 무기·방어구가 나오고 반복 파밍할 수 있습니다. 항해도 도전과 숨겨진 상자도 5단계지만 주 1회입니다.</li>
+<li><strong>추천이 아닌 주:</strong> 일반은 3단계, 마스터는 5단계 무기·방어구입니다. 어느 던전이든 매주 들어갈 수 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>베스퍼의 주인 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 18 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (5)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 가동: 베스퍼 기지 깨우기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-infil" /><span>이동 · 침투: 원자핵 5개를 번호 순서대로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 일체화된 라네익스</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-light" /><span>이동 · 가속: 번개 떨어지는 기지 바깥</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 타락한 조종자</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>숨겨진 상자 &amp; 수집 (5)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자: 침투 구간 4번 보관함 다음</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자: 번개 구간 끝 함정 통로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-1" /><span>악당의 네트워크: 숨겨진 메시지 6개</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-2" /><span>장비 코드: 원하는 부위와 무기 고르기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-3" /><span>얼음 파쇄기 촉매제: 시공 수정 4개</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (6)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4146803854" /><span>접속 오버라이드</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-694978627" /><span>관리자 접속</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3070822204" /><span>엘시 스페셜</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4009562" /><span>기장</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1141690897" /><span>무결점 네트워크</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1553599507" /><span>완벽한 고독</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;얼음 파쇄기&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="catalyst" /><span>&#x27;얼음 파쇄기&#x27; 촉매제 획득</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li><strong>1넴 방 지도의 주황 원:</strong> 지도를 만든 고미베어의 설명이 없습니다. 원자핵이 나오는 자리로 보입니다.</li>
+<li><strong>퀘스트 단계 버그:</strong> 2024년 영상에서 경고한 내용입니다. 지금 고쳐졌는지는 확인하지 못했습니다.</li>
+<li><strong>2넴 딜 대상:</strong> 표식 달린 서비터 둘만 피해를 온전히 받는다는 설명은 고미베어 영상에만 있습니다. Shacknews는 딜 시간을 약 25초로 적었지만 공식 수치는 없습니다.</li>
+<li><strong>장비 코드 횟수:</strong> 고미베어와 Blueberries.gg는 캐릭터마다 주 1회, Kyber's Corner는 한 판에 1회라고 적어 서로 다릅니다.</li>
+<li><strong>경이 확률 업적:</strong> 몇 %씩 오르는지는 공식 수치가 없습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>고미베어 · 던전 종합 공략 영상:</strong> <a href="https://www.youtube.com/watch?v=tbKeUiRqp50" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=tbKeUiRqp50</a></li>
+<li><strong>고미베어 · 한국어 지도와 표 모음:</strong> <a href="https://imgur.com/a/NFEQOmo" target="_blank" rel="noopener noreferrer">https://imgur.com/a/NFEQOmo</a></li>
+<li><strong>비겜홀리 · 던전 공략 영상:</strong> <a href="https://www.youtube.com/watch?v=AlhKoF5n0nI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=AlhKoF5n0nI</a></li>
+<li><strong>비겜홀리 · 악당의 네트워크와 비밀 상자 영상:</strong> <a href="https://www.youtube.com/watch?v=u1mFoyKkId4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=u1mFoyKkId4</a></li>
+<li><strong>비겜홀리 · 얼음 파쇄기 촉매제 영상:</strong> <a href="https://www.youtube.com/watch?v=vUuHtlJVEbs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=vUuHtlJVEbs</a></li>
+<li><strong>인간나그네 · 던전 공략 영상:</strong> <a href="https://www.youtube.com/watch?v=uiOAg-09_ws" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=uiOAg-09_ws</a></li>
+<li><strong>헤이든 · 솔로 무결점 영상 (업적의 기념비):</strong> <a href="https://www.youtube.com/watch?v=UW1UqUNum8g" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=UW1UqUNum8g</a></li>
+<li><strong>The Game Post · 던전 가이드와 침투 지도:</strong> <a href="https://thegamepost.com/destiny-2-vespers-host-dungeon-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-vespers-host-dungeon-guide/</a></li>
+<li><strong>The Game Post · 악당의 네트워크와 비밀 상자 사진:</strong> <a href="https://thegamepost.com/?p=23768" target="_blank" rel="noopener noreferrer">https://thegamepost.com/?p=23768</a></li>
+<li><strong>The Game Post · 얼음 파쇄기 촉매제:</strong> <a href="https://thegamepost.com/destiny-2-how-to-get-ice-breaker-exotic-catalyst/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-how-to-get-ice-breaker-exotic-catalyst/</a></li>
+<li><strong>Shacknews · 던전 가이드:</strong> <a href="https://www.shacknews.com/article/141768/destiny-2-vespers-host-guide" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/141768/destiny-2-vespers-host-guide</a></li>
+<li><strong>Sportskeeda · 타락한 조종자 가이드:</strong> <a href="https://www.sportskeeda.com/mmo/destiny-2-vesper-s-host-boss-encounter-guide-the-corrupted-puppeteer" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/destiny-2-vesper-s-host-boss-encounter-guide-the-corrupted-puppeteer</a></li>
+<li><strong>GamesRadar+ · 던전 가이드:</strong> <a href="https://gamesradar.com/games/destiny/destiny-2-vespers-host-guide" target="_blank" rel="noopener noreferrer">https://gamesradar.com/games/destiny/destiny-2-vespers-host-guide</a></li>
+<li><strong>Grindout · 던전 가이드 (2026년 갱신):</strong> <a href="https://grindout.com/destiny-2/guides/vespers-host" target="_blank" rel="noopener noreferrer">https://grindout.com/destiny-2/guides/vespers-host</a></li>
+<li><strong>Blueberries.gg · 드랍표:</strong> <a href="https://www.blueberries.gg/weapons/vespers-host-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/vespers-host-loot-table/</a></li>
+<li><strong>Blueberries.gg · 악당의 네트워크와 방어구 코드:</strong> <a href="https://www.blueberries.gg/leveling/rogue-network-quest/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/leveling/rogue-network-quest/</a></li>
+<li><strong>Blueberries.gg · 얼음 파쇄기와 촉매제:</strong> <a href="https://www.blueberries.gg/weapons/ice-breaker-exotic/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/ice-breaker-exotic/</a></li>
+<li><strong>Kyber&#x27;s Corner · 무기 코드:</strong> <a href="https://kyberscorner.com/destiny-2-vespers-host-dungeon/" target="_blank" rel="noopener noreferrer">https://kyberscorner.com/destiny-2-vespers-host-dungeon/</a></li>
+<li><strong>Destinypedia · 얼음 파쇄기 사진:</strong> <a href="https://www.destinypedia.com/Vesper&#x27;s_Host" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Vesper&#x27;s_Host</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (추천 던전 · 보상 단계):</strong> <a href="https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (무기·방어구·업적·칭호 한국어 이름):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

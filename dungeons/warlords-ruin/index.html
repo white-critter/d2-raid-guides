@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/dungeons/warlords-ruin.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>전쟁군주의 폐허 던전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="전쟁군주의 폐허 던전 공략. 라틸·통곡하는 슬픔의 근원·헤픈드의 복수 지도와 토템 정화 순서, 감옥 톱니 퍼즐, 숨겨진 상자 후보 위치, 헤픈드의 뼈 10개, 숨겨진 혈통 촉매제 퍼즐과 드랍표." />
+<meta name="theme-color" content="#0a0c10" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="전쟁군주의 폐허 공략 — 데스티니 가디언즈 던전" />
+<meta property="og:description" content="전쟁군주의 폐허 던전 공략. 라틸·통곡하는 슬픔의 근원·헤픈드의 복수 지도와 토템 정화 순서, 감옥 톱니 퍼즐, 숨겨진 상자 후보 위치, 헤픈드의 뼈 10개, 숨겨진 혈통 촉매제 퍼즐과 드랍표." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/dungeons/warlords-ruin/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/dungeons/warlords-ruin/images/hero.webp" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261218a" />
+<script src="../../assets/guide.js?v=20261218a" defer></script>
+</head>
+<body data-storage-key="d2_dungeon_warlords_ruin_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#dungeons" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">전쟁군주의 폐허</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-1">1넴 라틸</a>
+<a href="#sec-jail">감옥 퍼즐</a>
+<a href="#sec-2">2넴 슬픔의 근원</a>
+<a href="#sec-3">3넴 헤픈드의 복수</a>
+<a href="#sec-chests">상자/뼈</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/16</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전쟁군주의 폐허 전경 · 저 꼭대기가 마지막 보스">
+<img src="./images/hero.webp" alt="눈 덮인 산 위에 초록빛이 새어 나오는 암흑기 성" class="zoomable-img" fetchpriority="high" width="1600" height="900" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">마스터 용사: 저지 불가 · 과부하</span>
+</div>
+<h1>전쟁군주의 폐허 던전 공략</h1>
+<p class="hero-desc">유럽 데드 존 산속의 암흑기 성에서 경멸자와 굴복자를 몰아내는 던전입니다. 세 보스 모두 <strong>소원 토템을 정화해 딜 시간을 여는</strong> 같은 규칙을 씁니다. 규칙 하나만 알면 끝까지 통해서 첫 던전으로도 좋습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">권장 인원</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">전투 구간</span>
+<strong>네임드 3곳 + 감옥 퍼즐</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">숨겨진 상자</span>
+<strong>2개 (주 1회)</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 무기</span>
+<strong>숨겨진 혈통</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>사전 준비 &amp; 추천 세팅</h2>
+<p class="section-lead">토템 원 안에서 버티는 시간이 깁니다. 회복과 잡몹 정리가 되는 빌드면 충분합니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>들어가는 법</h3>
+<ul class="bullet-list">
+<li><strong>필요한 것:</strong> 빛의 추락 던전 열쇠 (심해의 유령과 묶음). 컬렉션 묶음에도 들어 있습니다.</li>
+<li><strong>시작 위치:</strong> 목적지 화면의 레이드·던전 노드에서 고릅니다.</li>
+<li><strong>난이도:</strong> 일반과 마스터. 마스터는 2넴의 미노타우르가 저지 불가 방패병으로 바뀝니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>추천 무기</h3>
+<ul class="bullet-list">
+<li><strong>잡몹:</strong> 좁은 원 안으로 몰려드는 적을 쓸어 줄 범위 무기.</li>
+<li><strong>눈 부수기:</strong> 공중에 뜬 작은 눈을 바로 맞힐 자동 소총·기관단총·핸드 캐논.</li>
+<li><strong>라틸·슬픔의 근원:</strong> 가까이 붙어도 되는 큰 표적이라 로켓·검·유탄이 모두 잘 맞습니다.</li>
+<li><strong>헤픈드의 복수:</strong> 멀리 떠 있습니다. 로켓·저격총처럼 거리가 나오는 무기를 씁니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>생존 준비</h3>
+<ul class="bullet-list">
+<li><strong>낙사:</strong> 절벽 점프가 많고 2넴 보스 공격은 멀리 밀쳐 냅니다. 이동기를 하나 남겨 둡니다.</li>
+<li><strong>근접 공격:</strong> 3넴은 저주를 근접 공격으로 넘겨야 하니 근접 능력을 아껴 둡니다.</li>
+<li><strong>빌드 찾기:</strong> <a href="../../builds/">빌드 목록</a>에서 직업별 솔로·던전용 빌드를 볼 수 있습니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>공용 기믹: 소원 토템과 네이임의 소원 권능</h2>
+<p class="section-lead">토템 원 안에 서서 파랗게 바꾸고, 타이머가 0이 되면 딜. 세 보스가 모두 이 순서입니다.</p>
+</div>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="정화 전 · 흰 원 안에 합쳐서 7초 서 있기. 화면 위에 임박한 소원 남은 시간이 보임 (영상 화면: 헤이든)">
+<img src="./images/totem_circle.webp" alt="눈밭 위 흰 원 안에 선 수호자와 바깥의 경멸자" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>정화 전 · 흰 원 안에 합쳐서 7초 서 있기. 화면 위에 임박한 소원 남은 시간이 보임 (영상 화면: 헤이든) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="정화 뒤 · 원이 사라지고 토템에서 빛이 올라옴 (영상 화면: 헤이든)">
+<img src="./images/totem_done.webp" alt="보랏빛 빛기둥이 오르는 정화된 토템 2개" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>정화 뒤 · 원이 사라지고 토템에서 빛이 올라옴 (영상 화면: 헤이든) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="CoqwO4a6XHU" data-yt-start="0" data-caption="보스 3명을 5분에 정리한 기본 공략 (고미베어)">
+<img src="./images/yt_CoqwO4a6XHU.jpg" alt="보스 3명을 5분에 정리한 기본 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>보스 3명을 5분에 정리한 기본 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=CoqwO4a6XHU" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="YP8V_y51mD4" data-yt-start="0" data-caption="네임드별로 천천히 보는 가이드 (롱탐의 Game Hub)">
+<img src="./images/yt_YP8V_y51mD4.jpg" alt="네임드별로 천천히 보는 가이드 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>네임드별로 천천히 보는 가이드 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=YP8V_y51mD4" target="_blank" rel="noopener">YouTube에서 열기</a> (롱탐의 Game Hub)</figcaption>
+</figure>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">전쟁군주의 폐허 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">소원 토템</th>
+<td>라틸과 부서진 기사가 바닥에 소환. 원 안에 <strong>합쳐서 7초</strong> 서 있으면 파랗게 바뀜</td>
+<td>밀려나도 시간은 이어짐. 많이 바꿀수록 딜 시간이나 태양 구체가 늘어남</td>
+</tr>
+<tr>
+<th scope="row">임박한 소원</th>
+<td>첫 토템과 함께 30초가 흐름</td>
+<td>0이 되기 전까지 바꾼 토템만 인정</td>
+</tr>
+<tr>
+<th scope="row">네이임의 소원 권능</th>
+<td>임박한 소원이 끝나면 받는 버프</td>
+<td>이 버프가 있을 때만 보스에게 피해가 들어감</td>
+</tr>
+<tr>
+<th scope="row">어둠그림자 눈</th>
+<td>보스나 철창 둘레에 떠서 쏘는 작은 눈</td>
+<td>1넴은 철창 열기, 2·3넴은 기사 부르기, 3넴 꼭대기는 딜 시간 늘리기</td>
+</tr>
+<tr>
+<th scope="row">부서진 기사</th>
+<td>2·3넴에서 눈을 다 깨면 양쪽에 1명씩 나옴</td>
+<td>토템을 <strong>하나 깐 뒤에 처치</strong>하면 그 자리에 하나 더 생김. 기절시키거나 너무 빨리 잡으면 하나를 놓침</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1넴</span>
+<div>
+<h2>피크룰의 첫 번째 부서진 기사 라틸</h2>
+<p class="section-lead">산길을 올라 다리를 건너고 성문을 지나면 계단 위에 서 있습니다. 다가가면 시작합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">철창을 빠져나와 <mark>토템 2개</mark>를 정화하고 딜</p>
+<p class="key-roles">전원이 같은 일 · 철창에서는 서로의 눈을 쏴 주기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">잡몹 처치</span>
+<span class="key-step-desc">첫 토템이 나오고 임박한 소원 30초 시작</span>
+</li>
+<li>
+<span class="key-step-title">철창 탈출</span>
+<span class="key-step-desc">둘레의 어둠그림자 눈 3개를 부수면 문이 열림</span>
+</li>
+<li>
+<span class="key-step-title">토템 2개 정화</span>
+<span class="key-step-desc">원 안에 합쳐서 7초. 둘째 토템은 탈출 뒤에 나옴</span>
+</li>
+<li>
+<span class="key-step-title">0초부터 딜</span>
+<span class="key-step-desc">정화한 수만큼 딜 시간이 길어짐</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>철창이 천장 가시까지 올라가면 사망. 제한 시간 전멸은 없음</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>토템 1개면 약 7초, 2개면 약 14초. 하나도 못 바꾸면 딜 없음</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 · 가운데 · 오른쪽 철창, "토템 여기"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="라틸 전투장 지도 · 위쪽 노란 표시가 보스, 흰 원 3개가 철창 (pryanie · 영문)">
+<img src="./images/map_rathil.webp" alt="라틸 전투장의 철창 3개와 보스 위치를 표시한 지도" class="zoomable-img" width="2400" height="1350" />
+</button>
+<figcaption>라틸 전투장 지도 · 위쪽 노란 표시가 보스, 흰 원 3개가 철창 (pryanie · 영문) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="성문을 나서면 계단 위에 라틸이 서 있음">
+<img src="./images/rathil_gate.webp" alt="성문 안에서 바라본 계단 위의 라틸과 수호자 세 명" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>성문을 나서면 계단 위에 라틸이 서 있음 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="철창 안 · 창살 밖 위쪽에 떠 있는 밝은 점이 어둠그림자 눈 (영상 화면: 헤이든)">
+<img src="./images/cage.webp" alt="철창 안에서 올려다본 하늘과 떠 있는 어둠그림자 눈" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>철창 안 · 창살 밖 위쪽에 떠 있는 밝은 점이 어둠그림자 눈 (영상 화면: 헤이든) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="pIv4x5HrLJk" data-yt-start="37" data-caption="1넴 라틸 공략 (비겜홀리)">
+<img src="./images/yt_pIv4x5HrLJk.jpg" alt="1넴 라틸 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:37부터</span>
+</button>
+<figcaption>1넴 라틸 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk&amp;t=37s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="CoqwO4a6XHU" data-yt-start="25" data-caption="1넴 라틸 짧은 공략 (고미베어)">
+<img src="./images/yt_CoqwO4a6XHU.jpg" alt="1넴 라틸 짧은 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:25부터</span>
+</button>
+<figcaption>1넴 라틸 짧은 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=CoqwO4a6XHU&amp;t=25s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Lfeh2Y-8O_0" data-yt-start="124" data-caption="1넴 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_Lfeh2Y-8O_0.jpg" alt="1넴 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:04부터</span>
+</button>
+<figcaption>1넴 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=Lfeh2Y-8O_0&amp;t=124s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-1-2" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>눈 찾기:</strong> 철창 위아래에도 뜹니다. 안 보이면 동료 철창 둘레부터 쏴 줍니다. 서로 쏴 주는 게 더 쉽습니다.</li>
+<li><strong>토템 나누기:</strong> 내려오면 가까운 토템부터 들어갑니다. 원이 겹쳐 있으면 사이에 서서 둘을 한꺼번에 바꿉니다.</li>
+<li><strong>딜 준비:</strong> 타이머가 0이 되기 전에 궁극기와 중화기를 들고 라틸 가까이 갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>잡몹 남기기:</strong> 철창에 끌려가기 전에 토템 자리 둘레를 비워 두면 돌아와서 편합니다.</li>
+<li><strong>낮은 체력:</strong> 라틸은 체력이 낮은 편이라 폭딜이 좋으면 한 번에 끝납니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>철창 가시:</strong> 눈을 못 찾고 시간을 끌면 천장 가시에 찔립니다. 위·아래·뒤를 한 바퀴 돌아봅니다.</li>
+<li><strong>토템 무시:</strong> 토템을 하나도 안 바꾸면 그 판은 딜이 없습니다. 잡몹보다 원이 먼저입니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-jail" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">이동</span>
+<div>
+<h2>투옥: 톱니 6개 맞추고 지하 빠져나가기</h2>
+<p class="section-lead">라틸을 잡으면 감방으로 끌려갑니다. 3명이면 한 칸씩 갇히고, 혼자면 모든 칸을 오갈 수 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">톱니 6개를 <mark>표식 수만큼</mark> 돌리고 레버 쏘기</p>
+<p class="key-roles">각자 보이는 표식을 말하고, 보이는 톱니 2개씩 담당</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">표식 세기</span>
+<span class="key-step-desc">해골 옆에 긁힌 줄. 두 칸에 나뉘고 합치면 6</span>
+</li>
+<li>
+<span class="key-step-title">방향 정하기</span>
+<span class="key-step-desc">흰 줄 수만큼 시계, 주황 줄 수만큼 반시계</span>
+</li>
+<li>
+<span class="key-step-title">톱니 쏘기</span>
+<span class="key-step-desc">한 번 돌고, 두 번 멈추고, 세 번 반대로 돎</span>
+</li>
+<li>
+<span class="key-step-title">레버 쏘기</span>
+<span class="key-step-desc">맞으면 문이 열리고, 틀리면 처음부터</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>퍼즐에는 제한 시간이 없음. 나간 뒤 벽 가시 함정은 즉사</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>라틸 보상 상자도 감방 밖에 있으니 나가서 챙기기</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"흰 줄 4, 주황 2" · "시계 네 개 완료"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="감옥 지도 · 육각형이 톱니, 마름모가 레버, 빛줄기는 쏠 수 있는 방향 (pryanie · 영문)">
+<img src="./images/map_jail.webp" alt="감방 배치와 톱니 6개, 레버 위치를 표시한 감옥 지도" class="zoomable-img" loading="lazy" width="2400" height="1350" />
+</button>
+<figcaption>감옥 지도 · 육각형이 톱니, 마름모가 레버, 빛줄기는 쏠 수 있는 방향 (pryanie · 영문) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="해골 옆 흰 줄 · 줄 수만큼 시계 방향">
+<img src="./images/jail_marks.webp" alt="감방 해골 옆 돌에 긁힌 흰색 표식" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>해골 옆 흰 줄 · 줄 수만큼 시계 방향 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레버 · 조준점 바로 위 흰색으로 빛나는 손잡이">
+<img src="./images/jail_lever.webp" alt="철창 너머 벽에 빛나는 감방 레버" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>레버 · 조준점 바로 위 흰색으로 빛나는 손잡이 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="pIv4x5HrLJk" data-yt-start="112" data-caption="감옥 나가는 방법 (퍼즐 풀이) (비겜홀리)">
+<img src="./images/yt_pIv4x5HrLJk.jpg" alt="감옥 나가는 방법 (퍼즐 풀이) 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:52부터</span>
+</button>
+<figcaption>감옥 나가는 방법 (퍼즐 풀이) · 2023년 영상 · <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk&amp;t=112s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="pIv4x5HrLJk" data-yt-start="180" data-caption="감방마다 톱니가 보이는 위치 (비겜홀리)">
+<img src="./images/yt_pIv4x5HrLJk.jpg" alt="감방마다 톱니가 보이는 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:00부터</span>
+</button>
+<figcaption>감방마다 톱니가 보이는 위치 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk&amp;t=180s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="이동 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-jail-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-jail-2" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-jail-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>어느 톱니든 상관없음:</strong> 방향별 개수만 맞으면 됩니다. 시계 4, 반시계 2면 아무 톱니나 네 개를 시계로 돌립니다.</li>
+<li><strong>헷갈리면:</strong> 레버를 쏘면 톱니가 모두 멈춥니다. 그때 새로 맞춥니다.</li>
+<li><strong>지하 길:</strong> 바닥 구멍으로 내려갔다가 천장 틈으로 올라가는 길이 번갈아 나옵니다.</li>
+<li><strong>바깥:</strong> 다시 눈밭이 나오면 돌 발판을 빠르게 건넙니다. 밟으면 무너지는 발판이 섞여 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-jail-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>칸 옮기기:</strong> 옆 칸으로 걸어가거나 천장 구멍으로 건너가면 표식 두 곳과 톱니 6개를 모두 볼 수 있습니다.</li>
+<li><strong>성벽 앞:</strong> 지하를 나온 뒤 키마이라가 하늘에서 폭격합니다. 문 앞 괴인을 잡으면 사라집니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>가시 함정:</strong> 지하 벽의 가시는 닿으면 즉사입니다. 양쪽 벽에 구멍이 보이면 발판을 피해 지나갑니다.</li>
+<li><strong>무너지는 발판:</strong> 바깥 절벽에서 멈춰 서면 떨어집니다. 다음 발판을 보고 바로 뜁니다.</li>
+<li><strong>함정 상자:</strong> 길에 보이는 상자는 대부분 가짜입니다. <a href="#sec-chests">구별법</a>을 먼저 봅니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2넴</span>
+<div>
+<h2>통곡하는 슬픔의 근원</h2>
+<p class="section-lead">성벽 안 마당을 차지한 굴복자 오우거입니다. 가운데 구체를 쏘면 시작합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">태양 구체로 <mark>화로 4개</mark>를 켜고 화로 원 안에서 딜</p>
+<p class="key-roles">왼쪽 끝 1명 · 오른쪽 끝 1명 · 가운데 1명 (지원과 잡몹)</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">눈 6개 파괴</span>
+<span class="key-step-desc">미노타우르부터 잡고 보스 위에 뜬 눈을 사격</span>
+</li>
+<li>
+<span class="key-step-title">토템 4개 정화</span>
+<span class="key-step-desc">성벽 양 끝 기사가 하나씩 깐 뒤에 처치</span>
+</li>
+<li>
+<span class="key-step-title">횃불에서 녹이기</span>
+<span class="key-step-desc">눈보라 동안 깃발 달린 횃불 옆에 들르기</span>
+</li>
+<li>
+<span class="key-step-title">구체 4개 넣기</span>
+<span class="key-step-desc">정화한 수만큼 성벽 가운데에 생김. 15초 안에</span>
+</li>
+<li>
+<span class="key-step-title">화로 돌며 딜</span>
+<span class="key-step-desc">한 화로에 15초. 다 같이 다음 화로로</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>따가운 추위가 <mark>10중첩</mark>이면 얼어 죽음</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>네 화로를 차례로 쓰면 최대 60초. 원 밖에서는 피해 없음</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>보스 공격에 크게 밀려남. 공중에서 맞으면 낙사</dd></div>
+<div class="key-fact"><dt>용사</dt><dd>마스터: 미노타우르 대신 저지 불가 방패병 2명</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 1·2, 오른쪽 1·2, "마지막 넣는다"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="슬픔의 근원 지도 · 위쪽이 보스, 회색 화살표 4개가 화로, 주황색 5곳이 추위를 녹이는 횃불, 빨간색 2곳이 기사 (pryanie · 영문)">
+<img src="./images/map_locus.webp" alt="슬픔의 근원 전투장의 화로 4개와 횃불 5곳을 표시한 지도" class="zoomable-img" loading="lazy" width="2400" height="1350" />
+</button>
+<figcaption>슬픔의 근원 지도 · 위쪽이 보스, 회색 화살표 4개가 화로, 주황색 5곳이 추위를 녹이는 횃불, 빨간색 2곳이 기사 (pryanie · 영문) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="화로 4곳 · 보스 쪽에서 성벽을 본 방향이라 지도와 좌우가 반대 (영상 화면: 비겜홀리)">
+<img src="./images/braziers.webp" alt="보스 쪽에서 바라본 마당에 화로 4곳을 흰 점으로 표시한 화면" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>화로 4곳 · 보스 쪽에서 성벽을 본 방향이라 지도와 좌우가 반대 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="가운데 통로에서 본 보스 · 앞쪽 눈밭이 화로가 있는 마당">
+<img src="./images/locus_arena.webp" alt="성문 안에서 바라본 마당과 거대한 슬픔의 근원" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>가운데 통로에서 본 보스 · 앞쪽 눈밭이 화로가 있는 마당 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="pIv4x5HrLJk" data-yt-start="248" data-caption="2넴 슬픔의 근원 공략 (비겜홀리)">
+<img src="./images/yt_pIv4x5HrLJk.jpg" alt="2넴 슬픔의 근원 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:08부터</span>
+</button>
+<figcaption>2넴 슬픔의 근원 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk&amp;t=248s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="CoqwO4a6XHU" data-yt-start="111" data-caption="2넴 짧은 공략 (고미베어)">
+<img src="./images/yt_CoqwO4a6XHU.jpg" alt="2넴 짧은 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:51부터</span>
+</button>
+<figcaption>2넴 짧은 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=CoqwO4a6XHU&amp;t=111s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="_wmRUpuRXjY" data-yt-start="830" data-caption="2넴 솔로 무결점 플레이 (파이너스)">
+<img src="./images/yt__wmRUpuRXjY.jpg" alt="2넴 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:50부터</span>
+</button>
+<figcaption>2넴 솔로 무결점 플레이 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=_wmRUpuRXjY&amp;t=830s" target="_blank" rel="noopener">YouTube에서 열기</a> (파이너스)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-2-2" aria-selected="false" tabindex="-1">딜 페이즈</button>
+<button type="button" role="tab" id="tab-2-3" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>시작 자리:</strong> 한 명씩 성벽 양 끝으로 가서 그쪽 눈과 잡몹을 맡습니다.</li>
+<li><strong>기사 처치:</strong> 기사가 토템을 깔 때까지 체력만 깎다가, 깐 뒤에 바로 잡습니다.</li>
+<li><strong>모자라면 나눠서:</strong> 구체가 2~3개뿐이면 그만큼만 켜 두고 한 바퀴 더 합니다. 켜 둔 화로도 추위를 녹여 줍니다.</li>
+<li><strong>마지막 구체:</strong> 네 번째를 넣는 순간 딜이 시작되니 전원이 그 화로에 모인 뒤 넣습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>같이 움직이기:</strong> 누구든 원에 들어가면 그 화로의 15초가 흐릅니다. 다른 화로를 미리 밟지 않습니다.</li>
+<li><strong>순서:</strong> 앞쪽 화로 하나에서 시작해 옆 화로로 돌아가며 씁니다.</li>
+<li><strong>보스가 다가옴:</strong> 딜 중에는 보스가 걸어와 발을 구릅니다. 멀리 있는 화로로 옮기며 거리를 둡니다.</li>
+<li><strong>추위:</strong> 딜 중에도 눈보라가 붑니다. 켜진 화로 안에 있으면 괜찮습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>미노타우르 먼저:</strong> 시작과 딜 직후에만 나옵니다. 잡아 두면 마당에 내려갈 때 훨씬 편합니다.</li>
+<li><strong>먼 화로부터:</strong> 보스에서 먼 화로에서 쏘다가 가까워지면 다음으로 옮깁니다.</li>
+<li><strong>한쪽씩:</strong> 시간이 모자라면 한쪽 기사만 잡고 토템 2개씩 두 바퀴로 나눕니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>추위 방치:</strong> 토템만 보다가 10중첩에 걸립니다. 6~7중첩이면 횃불로 갑니다.</li>
+<li><strong>화로 겹쳐 쓰기:</strong> 두 명이 다른 화로에 서면 두 화로가 동시에 꺼집니다. 딜 시간이 절반이 됩니다.</li>
+<li><strong>밀려나기:</strong> 성벽 위에서 뛰는 순간 전기 공격을 맞으면 그대로 떨어집니다. 점프는 벽을 등지고 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3넴</span>
+<div>
+<h2>어둠그림자 키마이라, 헤픈드의 복수</h2>
+<p class="section-lead">산꼭대기 떠 있는 성터에서 세 층을 돌아 올라가며 싸웁니다. 작은 구체를 쏘면 시작합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">세 층에서 체력을 깎아 올라가 <mark>꼭대기 발판 3곳</mark>에서 딜</p>
+<p class="key-roles">왼쪽 1명 · 오른쪽 1명 · 가운데 1명 (잡몹과 오염 구체)</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">눈 6개 파괴</span>
+<span class="key-step-desc">보스 둘레의 눈을 다 깨면 양쪽에 기사 등장</span>
+</li>
+<li>
+<span class="key-step-title">토템 4개 정화</span>
+<span class="key-step-desc">기사가 하나 깐 뒤 처치하면 하나 더</span>
+</li>
+<li>
+<span class="key-step-title">저주 넘기기</span>
+<span class="key-step-desc">0초 직전에 마법흡수자를 근접 공격으로 때리기</span>
+</li>
+<li>
+<span class="key-step-title">딜하고 다음 층</span>
+<span class="key-step-desc">체력 눈금까지 깎으면 위층 길이 열림</span>
+</li>
+<li>
+<span class="key-step-title">꼭대기 3곳 딜</span>
+<span class="key-step-desc">눈을 부수며 버티면 한 발판에서 더 오래 딜</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd><mark>복수자의 마법 오염</mark>이 0초가 될 때 들고 있으면 사망</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>토템 하나에 5초, 최대 20초. 꼭대기 발판 3곳이 가장 큰 딜</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>보스가 던진 구체가 바닥을 오염시킴. 구체를 쏘면 사라짐</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"저주 넘김" · "눈 처리" · "다음 발판"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="헤픈드의 복수 지도 · 오른쪽 1층에서 화살표를 따라 반시계로 2층, 3층, 작은 발판 3곳 순서 (pryanie · 영문)">
+<img src="./images/map_hefnd.webp" alt="헤픈드의 복수 전투장 1층부터 3층과 탑 꼭대기를 표시한 지도" class="zoomable-img" loading="lazy" width="2400" height="1350" />
+</button>
+<figcaption>헤픈드의 복수 지도 · 오른쪽 1층에서 화살표를 따라 반시계로 2층, 3층, 작은 발판 3곳 순서 (pryanie · 영문) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="저주 표시 · 빨간 주먹 표시의 숫자가 0이 되기 직전에 넘김 (영상 화면: 비겜홀리)">
+<img src="./images/curse_hud.webp" alt="왼쪽 아래 버프 칸의 복수자의 마법 오염 10초와 임박한 소원 18초" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>저주 표시 · 빨간 주먹 표시의 숫자가 0이 되기 직전에 넘김 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="꼭대기 딜 · 보스 둘레의 밝은 눈을 부수면 같은 발판에서 더 오래 딜 (영상 화면: 비겜홀리)">
+<img src="./images/peak.webp" alt="꼭대기 발판에서 보스를 조준한 화면과 둘레의 밝은 눈들" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>꼭대기 딜 · 보스 둘레의 밝은 눈을 부수면 같은 발판에서 더 오래 딜 (영상 화면: 비겜홀리) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="헤픈드의 복수 · 성터 가운데에 떠서 층을 옮겨 다님">
+<img src="./images/hefnd.webp" alt="떠 있는 성터 사이에서 빛나는 키마이라 헤픈드의 복수" class="zoomable-img" loading="lazy" width="1000" height="562" />
+</button>
+<figcaption>헤픈드의 복수 · 성터 가운데에 떠서 층을 옮겨 다님 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="pIv4x5HrLJk" data-yt-start="368" data-caption="3넴 헤픈드의 복수 공략 (비겜홀리)">
+<img src="./images/yt_pIv4x5HrLJk.jpg" alt="3넴 헤픈드의 복수 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:08부터</span>
+</button>
+<figcaption>3넴 헤픈드의 복수 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk&amp;t=368s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NMbzuCbfhmU" data-yt-start="0" data-caption="3넴만 8분으로 풀어 준 쉬운 공략 (더엔)">
+<img src="./images/yt_NMbzuCbfhmU.jpg" alt="3넴만 8분으로 풀어 준 쉬운 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>3넴만 8분으로 풀어 준 쉬운 공략 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=NMbzuCbfhmU" target="_blank" rel="noopener">YouTube에서 열기</a> (더엔)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Lfeh2Y-8O_0" data-yt-start="2038" data-caption="3넴 솔로 무결점 플레이 (헤이든)">
+<img src="./images/yt_Lfeh2Y-8O_0.jpg" alt="3넴 솔로 무결점 플레이 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">33:58부터</span>
+</button>
+<figcaption>3넴 솔로 무결점 플레이 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=Lfeh2Y-8O_0&amp;t=2038s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-3-2" aria-selected="false" tabindex="-1">저주 넘기기</button>
+<button type="button" role="tab" id="tab-3-3" aria-selected="false" tabindex="-1">딜 페이즈</button>
+<button type="button" role="tab" id="tab-3-4" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>1~3층은 같은 일:</strong> 눈, 기사, 토템, 딜을 층마다 되풀이합니다.</li>
+<li><strong>눈금 확인:</strong> 체력 바의 눈금까지 못 깎으면 같은 층을 한 번 더 합니다. 깎은 체력은 그대로입니다.</li>
+<li><strong>딜은 끝까지:</strong> 눈금을 넘겨도 면역이 될 때까지 계속 쏩니다. 넘친 피해도 들어갑니다.</li>
+<li><strong>처음으로:</strong> 꼭대기 발판 3곳을 다 쓰면 1층으로 돌아가 다시 올라옵니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>누구에게:</strong> 사람 수만큼 나오는 부패한 마법흡수자. 총은 안 통하고 근접 공격만 됩니다.</li>
+<li><strong>언제:</strong> 숫자가 1~2초 남았을 때 한 대 칩니다. 되받아칠 틈이 없어서 저주가 흡수자에게서 끝납니다.</li>
+<li><strong>되돌려받기:</strong> 일찍 넘겼다면 거리를 벌립니다. 한 대 맞으면 저주가 돌아옵니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>층 딜:</strong> 보스가 떠 있으니 로켓·저격총·직선 융합 소총이 무난합니다.</li>
+<li><strong>꼭대기 발판:</strong> 전원이 같은 발판으로 갑니다. 보스 둘레에 눈이 다 차면 면역이 되어 다음 발판으로 넘어갑니다.</li>
+<li><strong>마지막 칸:</strong> 체력이 마지막 칸에 닿으면 탑 위로 옮겨집니다. 시간 제한이 없으니 엄폐하며 끝냅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-4" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>한쪽만 해도 됨:</strong> 토템 2개로도 10초 딜이 열립니다. 무리해서 양쪽을 다 잡지 않습니다.</li>
+<li><strong>저주가 먼저:</strong> 토템 원 안에서 흡수자를 기다렸다가 치면 둘을 한 번에 해결합니다.</li>
+<li><strong>마지막 딜:</strong> 탑 위가 위험하면 다리 건너 1층으로 물러나 멀리서 쏴도 됩니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>저주를 너무 일찍 넘김:</strong> 흡수자가 바로 되받아칩니다. 끝나기 직전까지 기다립니다.</li>
+<li><strong>다른 발판으로 갈라짐:</strong> 꼭대기에서 한 명이 먼저 건너가면 그 발판의 시간을 날립니다.</li>
+<li><strong>탑 위 충격파:</strong> 마지막 딜에서 눈이 다 차면 크게 밀쳐 냅니다. 가장자리에 서지 않습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>숨겨진 상자 2개 &amp; 헤픈드의 뼈 10개</h2>
+<p class="section-lead">진짜 상자는 2개뿐이고 나머지는 자폭 스크리브가 튀어나오는 함정입니다. 상자 둘레에 <strong>푸른 연기가 새어 나오면 함정</strong>입니다. 상자는 캐릭터마다 주 1회 열 수 있습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1번 상자: 후보 6곳 중 하나</h3>
+<p>입구 산길부터 3넴 앞까지 여섯 곳에 상자가 놓이고, 그중 <strong>연기가 없는 하나</strong>만 진짜입니다. 할 때마다 자리가 바뀌니 보이는 대로 확인합니다. 후보 자리는 아래 사진 순서를 봅니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="함정 상자 · 둘레에 푸른 연기가 새어 나옴. 열면 폭발">
+<img src="./images/chest_trap.webp" alt="눈밭에 놓인 푸른 연기가 새는 함정 상자" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2번 상자: 2넴 바로 다음 방</h3>
+<p>슬픔의 근원을 잡고 안쪽으로 들어가면 <strong>상자가 줄지어 있는 방</strong>이 나옵니다. 한 명이 다가가고 나머지는 떨어져서, 연기가 없는 하나를 골라 엽니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2넴 다음 방 · 계단 위 상자들 중 연기 없는 것 하나">
+<img src="./images/chest2_room.webp" alt="기둥 사이 계단 위로 상자가 여러 개 놓인 방" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="sub-card">
+<h3>헤픈드의 뼈 10개 (업적 '속삭임에 귀 기울여 보아라')</h3>
+<ul class="bullet-list">
+<li><strong>문 레벨:</strong> 퀘스트 '산 그림자 아래에서'를 진행할수록 1·2·3레벨 문을 열 수 있습니다. 3레벨을 여는 동료가 있으면 한 번에 다 주울 수 있습니다.</li>
+<li><strong>1번:</strong> 마지막 보스 보상 상자 왼쪽. 문이 없습니다.</li>
+<li><strong>2번 (1레벨):</strong> 첫 다리를 건너 반쯤 열린 성문 아래로 들어가 직진.</li>
+<li><strong>3번 (1레벨):</strong> 감옥 다음 지하, 천장 틈으로 올라간 가시 함정 통로의 오른쪽.</li>
+<li><strong>4번 (2레벨):</strong> 3번을 지나 복도 끝 왼쪽, 오른쪽 벽 틈으로 나가 첫 오른쪽 길에서 다시 왼쪽.</li>
+<li><strong>5번 (3레벨):</strong> 원통이 깔린 방에서 천장 틈으로 올라가 왼쪽. 바닥 구멍을 건너뛴 복도 끝.</li>
+<li><strong>6번 (2레벨):</strong> 부서진 다리 끝 성벽에서 오른쪽 절벽을 따라가면 나오는 하수구 안.</li>
+<li><strong>7번 (2레벨):</strong> 2넴 다음 상자 방을 지나 바깥으로 나가기 직전 왼쪽 벽 틈, 계단 위.</li>
+<li><strong>8번 (1레벨):</strong> 바깥 절벽길에서 큰 구체 동굴로 꺾지 말고 직진, 왼쪽 문.</li>
+<li><strong>9번 (3레벨):</strong> 큰 구체 동굴을 내려가다 끝나기 직전 오른쪽 아래 틈.</li>
+<li><strong>10번 (3레벨):</strong> 가운데 구체가 뜬 다음 절벽, 들어온 곳 맞은편 문.</li>
+</ul>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="blYY0_eQLoU" data-yt-start="8" data-caption="헤픈드의 뼈 10개 모든 위치 (비겜홀리)">
+<img src="./images/yt_blYY0_eQLoU.jpg" alt="헤픈드의 뼈 10개 모든 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:08부터</span>
+</button>
+<figcaption>헤픈드의 뼈 10개 모든 위치 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=blYY0_eQLoU&amp;t=8s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+
+<div class="sub-card">
+<h3>숨겨진 혈통 촉매제: 횃불 퍼즐 3곳과 비밀 보스</h3>
+<ul class="bullet-list">
+<li><strong>준비:</strong> 숨겨진 혈통을 얻고 퀘스트 '산 그림자 아래에서'를 끝낸 뒤, 총을 들고 들어갑니다. 조건을 채운 사람이 한 명만 있으면 나머지는 총만 가지고 있어도 함께 얻습니다.</li>
+<li><strong>규칙:</strong> 작은 구체를 쏘면 횃불 몇 개에 불이 붙습니다. 켜진 횃불과 <strong>같은 번호의 토템만</strong> 30초 안에 정화합니다. 틀리면 구체를 다시 쏩니다.</li>
+<li><strong>1번 퍼즐:</strong> 감옥. 막힌 통로 창살 너머에 구체가 있고, 토템은 감방 네 칸에 나옵니다.</li>
+<li><strong>2번 퍼즐:</strong> 지하를 나온 다리. 길을 가지 말고 뒤돌아 둥근 탑 왼쪽 위를 봅니다. 횃불과 토템이 5개씩입니다.</li>
+<li><strong>3번 퍼즐:</strong> 큰 구체 동굴을 나온 절벽. 왼쪽 아래 통로에 구체, 맞은편에 횃불 4개가 있습니다.</li>
+<li><strong>비밀 보스:</strong> 3넴 앞 나선 계단 아래에서 빛나는 구슬과 상호작용하고 차원문으로 들어갑니다. 해골 좌우 횃불 6개와 같은 자리의 토템을 정화하면 어둠그림자의 샘 테레시아에게 피해가 들어갑니다.</li>
+<li><strong>완성:</strong> 촉매제를 얻은 뒤 숨겨진 혈통으로 700명을 처치합니다.</li>
+</ul>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">촉매제 퍼즐 위치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="촉매제 퍼즐 위치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-warlords-ruin-1-v1" aria-selected="true" tabindex="0">1번 감옥</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-warlords-ruin-1-v2" aria-selected="false" tabindex="-1">2번 다리</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-warlords-ruin-1-v3" aria-selected="false" tabindex="-1">3번 절벽</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-warlords-ruin-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="1번 퍼즐 약도 · 위쪽 칸이 구체와 횃불, 나머지 번호가 토템이 있는 감방 (Shacknews)">
+<img src="./images/catalyst_1.webp" alt="감옥 퍼즐의 횃불과 토템 번호 약도" class="zoomable-img" loading="lazy" width="1600" height="901" />
+</button>
+<figcaption>1번 퍼즐 약도 · 위쪽 칸이 구체와 횃불, 나머지 번호가 토템이 있는 감방 (Shacknews) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-warlords-ruin-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="2번 퍼즐 약도 · 큰 원이 둥근 탑, 탑에 붙은 작은 숫자가 횃불, 동그라미 안 숫자가 토템 (Shacknews)">
+<img src="./images/catalyst_2.webp" alt="다리 퍼즐의 횃불과 토템 번호 약도" class="zoomable-img" loading="lazy" width="1600" height="899" />
+</button>
+<figcaption>2번 퍼즐 약도 · 큰 원이 둥근 탑, 탑에 붙은 작은 숫자가 횃불, 동그라미 안 숫자가 토템 (Shacknews) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-warlords-ruin-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3번 퍼즐 · 숫자 1~4가 토템, 가운데 검은 구체 뒤가 횃불, 왼쪽 아래가 시작 구체 (Shacknews)">
+<img src="./images/catalyst_3.webp" alt="절벽 퍼즐의 토템 4곳과 횃불 방향을 표시한 사진" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>3번 퍼즐 · 숫자 1~4가 토템, 가운데 검은 구체 뒤가 횃불, 왼쪽 아래가 시작 구체 (Shacknews) (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="3넴 앞 나선 계단 아래 · 빛 구슬을 만지면 차원문이 열림">
+<img src="./images/thressia_portal.webp" alt="나선 계단 아래 눈밭에 떠 있는 빛 구슬" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>3넴 앞 나선 계단 아래 · 빛 구슬을 만지면 차원문이 열림 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="비밀 보스 테레시아 · 해골 좌우 횃불 자리와 토템 자리가 같음">
+<img src="./images/thressia.webp" alt="아함카라 해골 양옆에 횃불이 켜진 비밀 보스 방" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>비밀 보스 테레시아 · 해골 좌우 횃불 자리와 토템 자리가 같음 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="MLPdEA-LUMk" data-yt-start="92" data-caption="촉매제 퍼즐 3곳 순서대로 (비겜홀리)">
+<img src="./images/yt_MLPdEA-LUMk.jpg" alt="촉매제 퍼즐 3곳 순서대로 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:32부터</span>
+</button>
+<figcaption>촉매제 퍼즐 3곳 순서대로 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=MLPdEA-LUMk&amp;t=92s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="후보 1 · 첫 밧줄 다리 전, 건너뛰지 말고 왼쪽 공터">
+<img src="./images/chest1_a.webp" alt="첫 다리 전 산길에서 왼쪽으로 들어간 눈 덮인 공터" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>후보 1 · 첫 밧줄 다리 전, 건너뛰지 말고 왼쪽 공터 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="후보 2 · 감옥 다음 지하, 계단을 내려가 오른쪽 돌무더기 너머">
+<img src="./images/chest1_b.webp" alt="감옥 다음 지하의 밝은 통로 입구" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>후보 2 · 감옥 다음 지하, 계단을 내려가 오른쪽 돌무더기 너머 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="후보 3 · 같은 지하의 긴 복도, 원통이 깔린 방 앞 오른쪽 방">
+<img src="./images/chest1_c.webp" alt="지하의 긴 복도 끝 아치문" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>후보 3 · 같은 지하의 긴 복도, 원통이 깔린 방 앞 오른쪽 방 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="후보 4 · 지하를 나와 다리 끝 계단 위, 큰 문 안쪽">
+<img src="./images/chest1_d.webp" alt="부서진 다리 끝 성벽 계단과 문" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>후보 4 · 지하를 나와 다리 끝 계단 위, 큰 문 안쪽 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="후보 5 · 2넴 다음 절벽길 끝, 왼쪽 문 맞은편 눈밭">
+<img src="./images/chest1_e.webp" alt="눈 덮인 절벽길 끝의 횃불 켜진 문" class="zoomable-img" loading="lazy" width="1600" height="789" />
+</button>
+<figcaption>후보 5 · 2넴 다음 절벽길 끝, 왼쪽 문 맞은편 눈밭 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="후보 6 · 큰 구체 동굴을 나와 왼쪽 아래로 보이는 문 안">
+<img src="./images/chest1_f.webp" alt="큰 구체 동굴을 나온 절벽 아래쪽 문" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>후보 6 · 큰 구체 동굴을 나와 왼쪽 아래로 보이는 문 안 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="pIv4x5HrLJk" data-yt-start="215" data-caption="진짜 상자 구별법 (비겜홀리)">
+<img src="./images/yt_pIv4x5HrLJk.jpg" alt="진짜 상자 구별법 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:35부터</span>
+</button>
+<figcaption>진짜 상자 구별법 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk&amp;t=215s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8FguIlUEp-c" data-yt-start="0" data-caption="숨겨진 상자 후보 위치 모음 (영어) (Spazmattic)">
+<img src="./images/yt_8FguIlUEp-c.jpg" alt="숨겨진 상자 후보 위치 모음 (영어) 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>숨겨진 상자 후보 위치 모음 (영어) · 2023년 영상 · <a href="https://www.youtube.com/watch?v=8FguIlUEp-c" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>칭호 '분노 운반자' &amp; 주요 업적</h2>
+<p class="section-lead">칭호 '분노 운반자'에 필요한 업적입니다. 아래 카드는 따로 준비가 필요한 것만 골랐습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">수집</span>
+<h3>속삭임에 귀 기울여 보아라, 오 나의 복수자여.</h3>
+</div>
+<p><strong>조건:</strong> "전쟁군주의 폐허" 던전 곳곳에 흩어져 있는 아함카라의 뼈를 찾고 그에 얽힌 이야기를 들어보세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 3레벨 문을 여는 동료와 함께 가면 한 판에 10개를 다 주울 수 있습니다.</p>
+<p><strong>보상:</strong> &#x27;숨겨진 혈통&#x27; 획득 확률 증가</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">협동</span>
+<h3>전쟁군주의 탈옥</h3>
+</div>
+<p><strong>조건:</strong> "전쟁군주의 폐허"에서 다른 수호자를 케이지에서 해방시켜 주면서 라틸 전투를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 자기 철창의 눈 말고 동료 철창의 눈 3개를 부숴 줍니다. 쏠 상대를 미리 정합니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">무기 제한</span>
+<h3>암흑기 강철로 베어 버려라, 오 나의 복수자여</h3>
+</div>
+<p><strong>조건:</strong> 화력팀과 검, 활, 또는 월도만을 사용하여 "전쟁군주의 폐허" 던전을 완료하세요. 다른 무기로 결정타를 가하면 해당 도전에 실패합니다.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 눈은 활로, 보스는 검으로 잡습니다. 결정타만 조건이니 다른 무기로 마지막 한 발을 쏘지 않게 조심합니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">마스터</span>
+<h3>견뎌 내라, 오 나의 복수자여</h3>
+</div>
+<p><strong>조건:</strong> "전쟁군주의 폐허" 던전을 마스터 난이도로 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 저지 불가와 과부하를 막을 무기나 능력을 챙깁니다. 2넴 시작 직후 저지 불가 방패병부터 잡습니다.</p>
+<p><strong>보상:</strong> &#x27;숨겨진 혈통&#x27; 획득 확률 증가 · 고스트 의체 &#x27;지라의 의체&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">무결점</span>
+<h3>그대의 피가 아닌 그들의 피를 원한다, 오 나의 복수자여</h3>
+</div>
+<p><strong>조건:</strong> "전쟁군주의 폐허" 던전의 모든 전투를 죽지 않고 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 이동 구간의 가시 함정과 낙사가 더 위험합니다. 한 명이 먼저 지나가며 자리를 알려 줍니다.</p>
+<p><strong>보상:</strong> &#x27;숨겨진 혈통&#x27; 획득 확률 증가</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">솔로 무결점</span>
+<h3>네이임의 화신이 되어라, 오 나의 복수자여</h3>
+</div>
+<p><strong>조건:</strong> "전쟁군주의 폐허" 던전의 모든 전투를 활동에서 나가거나 죽지 않고 혼자서 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 2넴이 가장 오래 걸립니다. 추위와 밀려나기만 조심하면 솔로 입문으로 좋은 던전입니다.</p>
+<p><strong>보상:</strong> &#x27;숨겨진 혈통&#x27; 획득 확률 증가 · 문양 &#x27;누더기 예복&#x27;</p>
+</article>
+</div>
+<div class="sub-card">
+<h3>그 밖의 업적 11개 (게임 안 조건 문구)</h3>
+<ul class="bullet-list">
+<li><strong>국왕을 처벌하라, 오 나의 복수자여:</strong> &quot;전쟁군주의 폐허&quot; 던전을 완료하세요. (보상: 문양 &#x27;조각난 요새&#x27;)</li>
+<li><strong>전쟁군주의 폐허:</strong> 폐허가 된 암흑기 성에서 숨겨진 이야기와 남아있는 원한을 밝혀내세요.</li>
+<li><strong>우리의 운명은 함께 엮여 있다, 오 나의 복수자여:</strong> 초월 하위직업만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>비탄의 냉기를 전하라, 오 나의 복수자여:</strong> 시공 하위직업만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>그대의 무리에게 승리를, 오 나의 복수자여:</strong> 클랜원만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>천둥 같은 나의 포효를 전하라, 오 나의 복수자여:</strong> 전기 하위직업만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>그녀는 홀로 이겨냈다, 오 나의 복수자여:</strong> &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 한 번의 활동 내에 혼자서 완료하세요. (보상: &#x27;숨겨진 혈통&#x27; 획득 확률 증가)</li>
+<li><strong>이 장난감을 탐하라, 오 나의 복수자여:</strong> &quot;전쟁군주의 폐허&quot; 던전에서 숨겨진 혈통 경이 무기를 획득하세요.</li>
+<li><strong>그대가 개척한 심연에서 만찬을 즐겨라, 오 나의 복수자여:</strong> 공허 하위직업만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>분노가 밝게 타오르는구나, 오 나의 복수자여:</strong> 태양 하위직업만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+<li><strong>너의 실력을 보여 줘라, 오 나의 복수자여:</strong> 같은 직업만으로 구성된 전체 화력팀으로 &quot;전쟁군주의 폐허&quot; 던전의 모든 전투를 완료하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 보조 무기 '숨겨진 혈통' · 촉매제 &amp; 드랍 테이블</h2>
+<p class="section-lead">숨겨진 상자는 이미 얻은 적 있는 장비에서 나옵니다. 숨겨진 혈통은 마지막 보스 헤픈드의 복수에게서만 나옵니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="숨겨진 혈통">
+<img src="./images/buried_bloodline.webp" alt="눈 덮인 숲에서 숨겨진 혈통을 겨눈 헌터" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>숨겨진 혈통 (공허 경이 보조 무기)</h3>
+<p>헤픈드의 복수 처치 시 확률로 나옵니다. 던전 업적을 깰수록 확률이 올라갑니다.</p>
+<ul class="bullet-list">
+<li><strong>촉매제:</strong> 던전 안 횃불 퍼즐 3곳을 풀고 비밀 보스를 잡으면 나옵니다. 푸는 법은 <a href="#sec-chests">상자/뼈 구간</a>에 있습니다.</li>
+<li><strong>획득 확률을 올리는 업적 5개:</strong> 네이임의 화신이 되어라, 오 나의 복수자여 · 속삭임에 귀 기울여 보아라, 오 나의 복수자여. · 그녀는 홀로 이겨냈다, 오 나의 복수자여 · 견뎌 내라, 오 나의 복수자여 · 그대의 피가 아닌 그들의 피를 원한다, 오 나의 복수자여</li>
+<li><strong>굶주린 싸움:</strong> 유도 화살 두 발이 발사됩니다. 적중된 화살은 대상의 체력을 흡수합니다.</li>
+<li><strong>맹렬한 부활:</strong> 해당 무기로 결정타를 여러 번 기록하면 사용자에게 섭취 능력이 부여됩니다.</li>
+<li><strong>촉매제 효과 분열맥 계보:</strong> 섭취가 활성화되어 있는 동안, 해당 무기로 적중 시 약화 효과를 부여합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=3886719505">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구간별 드랍 그림 (Blueberries.gg, 2023년 제작본 · 영문)">
+<img src="./images/loot_table.webp" alt="전쟁군주의 폐허 구간별 드랍 인포그래픽" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>구간별 드랍 그림 (Blueberries.gg, 2023년 제작본 · 영문) (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-caption">
+<table class="data-table">
+<caption id="loot-caption">전쟁군주의 폐허 구간별 드랍 (무기 이름을 누르면 도감에서 추천 속성을 봅니다)</caption>
+<thead>
+<tr>
+<th scope="col">구간</th>
+<th scope="col">무기</th>
+<th scope="col">방어구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1넴 · 라틸</th>
+<td><a href="../../weapons/#w=1054567917">복수의 속삭임</a> (초월 전투 활 · A등급)<br /><a href="../../weapons/#w=2554513694">빚진 친절</a> (전기 보조 무기 · S등급)<br /><a href="../../weapons/#w=2525261820">용 숭배자의 낫</a> (초월 검 · B등급)</td>
+<td>투구 · 팔 · 다리</td>
+</tr>
+<tr>
+<th scope="row">2넴 · 슬픔의 근원</th>
+<td><a href="../../weapons/#w=1054567917">복수의 속삭임</a> (초월 전투 활 · A등급)<br /><a href="../../weapons/#w=2554513694">빚진 친절</a> (전기 보조 무기 · S등급)<br /><a href="../../weapons/#w=4119503981">네이임의 창</a> (초월 저격총 · B등급)</td>
+<td>팔 · 가슴 · 직업 아이템</td>
+</tr>
+<tr>
+<th scope="row">3넴 · 헤픈드의 복수</th>
+<td><a href="../../weapons/#w=3886719505">숨겨진 혈통</a> (공허 경이 보조 무기 · D등급)<br /><a href="../../weapons/#w=4119503981">네이임의 창</a> (초월 저격총 · B등급)<br /><a href="../../weapons/#w=2554513694">빚진 친절</a> (전기 보조 무기 · S등급)<br /><a href="../../weapons/#w=2525261820">용 숭배자의 낫</a> (초월 검 · B등급)</td>
+<td>모든 부위</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>추천 속성 (무기 도감 기준)</h3>
+<ul class="bullet-list">
+<li><strong>복수의 속삭임:</strong> 촌열 / 베기 + 메가네우라 / 부화</li>
+<li><strong>빚진 친절:</strong> 공중 트리거 / 분석 + 볼트샷 / 연쇄 반응</li>
+<li><strong>용 숭배자의 낫:</strong> 베기 / 열정의 칼날 + 포위 / 소모 보주</li>
+<li><strong>네이임의 창:</strong> 행운의 한방 / 분석 + 직렬 지점 / 원소 연마</li>
+</ul>
+</article>
+<article class="sub-card">
+<h3>방어구 세트 효과</h3>
+<ul class="bullet-list">
+<li><strong>2세트 계획 추진:</strong> 근접 공격이나 검 적중 → 조작성·재장전 속도 증가 (수치 미확인), 최대 5중첩 · 1중첩당 8초, 하나씩 사라짐</li>
+<li><strong>4세트 치유 계획:</strong> 중첩이 있을 때 직업 능력 사용 → 8초 동안 치유 오라, 2초마다 생명력 10~50 회복</li>
+<li><a href="../../armor/#s29">방어구 세트 '암흑기' 자세히 보기</a></li>
+</ul>
+</article>
+</div>
+
+<div class="sub-card">
+<h3>보상 단계와 파밍 규칙 (업데이트 9.7.0)</h3>
+<ul class="bullet-list">
+<li><strong>추천 던전 (매주 2개):</strong> 일반·마스터 모두 5단계 무기·방어구가 나오고 반복 파밍할 수 있습니다. 항해도 도전과 숨겨진 상자도 5단계지만 주 1회입니다.</li>
+<li><strong>추천이 아닌 주:</strong> 일반은 3단계, 마스터는 5단계 무기·방어구입니다. 어느 던전이든 매주 들어갈 수 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>전쟁군주의 폐허 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 16 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 피크룰의 첫 번째 부서진 기사 라틸</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-jail" /><span>이동 · 투옥: 톱니 6개 맞추고 지하 빠져나가기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 통곡하는 슬픔의 근원</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 어둠그림자 키마이라, 헤픈드의 복수</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>숨겨진 상자 &amp; 수집 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자: 후보 6곳 중 하나</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자: 2넴 바로 다음 방</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-1" /><span>헤픈드의 뼈 10개 (업적 &#x27;속삭임에 귀 기울여 보아라&#x27;)</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-2" /><span>숨겨진 혈통 촉매제: 횃불 퍼즐 3곳과 비밀 보스</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (6)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2438176321" /><span>속삭임에 귀 기울여 보아라, 오 나의 복수자여.</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-23667519" /><span>전쟁군주의 탈옥</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4191407745" /><span>암흑기 강철로 베어 버려라, 오 나의 복수자여</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4288088327" /><span>견뎌 내라, 오 나의 복수자여</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-982579018" /><span>그대의 피가 아닌 그들의 피를 원한다, 오 나의 복수자여</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-238037026" /><span>네이임의 화신이 되어라, 오 나의 복수자여</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;숨겨진 혈통&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="catalyst" /><span>&#x27;숨겨진 혈통&#x27; 촉매제 획득</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li><strong>톱니가 처음 도는 방향:</strong> 비겜홀리 영상은 오른쪽, Tracker Network 글은 왼쪽이라고 적어 서로 다릅니다. 쏜 뒤 실제로 도는 방향을 눈으로 확인합니다.</li>
+<li><strong>마지막 딜 시간 제한:</strong> 한 한국어 영상은 시간 안에 못 잡으면 처음부터라고 하지만, 나무위키·Shacknews·지도 제작자는 모두 제한이 없다고 적어 그쪽을 따랐습니다.</li>
+<li><strong>라틸 딜 시간:</strong> 토템 1개 약 7초, 2개 약 14초는 나무위키 수치입니다. 공식 수치는 없습니다.</li>
+<li><strong>경이 확률 업적:</strong> 몇 %씩 오르는지는 공식 수치가 없습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>pryanie · 전투장 지도 4장 (Steam 가이드):</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3109014603" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=3109014603</a></li>
+<li><strong>비겜홀리 · 던전 공략과 상자 구별법 영상:</strong> <a href="https://www.youtube.com/watch?v=pIv4x5HrLJk" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=pIv4x5HrLJk</a></li>
+<li><strong>비겜홀리 · 헤픈드의 뼈 위치 영상:</strong> <a href="https://www.youtube.com/watch?v=blYY0_eQLoU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=blYY0_eQLoU</a></li>
+<li><strong>고미베어 · 던전 기본 공략 영상:</strong> <a href="https://www.youtube.com/watch?v=CoqwO4a6XHU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CoqwO4a6XHU</a></li>
+<li><strong>더엔 · 쉬운 공략 1편 (1·2넴) 영상:</strong> <a href="https://www.youtube.com/watch?v=n2qh33Gvo4s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=n2qh33Gvo4s</a></li>
+<li><strong>더엔 · 쉬운 공략 2편 (3넴) 영상:</strong> <a href="https://www.youtube.com/watch?v=NMbzuCbfhmU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=NMbzuCbfhmU</a></li>
+<li><strong>파이너스 · 솔로 무결점 영상:</strong> <a href="https://www.youtube.com/watch?v=_wmRUpuRXjY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=_wmRUpuRXjY</a></li>
+<li><strong>헤이든 · 솔로 무결점 영상 (업적의 기념비):</strong> <a href="https://www.youtube.com/watch?v=Lfeh2Y-8O_0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Lfeh2Y-8O_0</a></li>
+<li><strong>나무위키 · 데스티니 가디언즈 던전 (기믹 · 한국어 화면 문구):</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/던전" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/던전</a></li>
+<li><strong>비겜홀리 · 숨겨진 혈통과 촉매제 얻는 법 영상:</strong> <a href="https://www.youtube.com/watch?v=MLPdEA-LUMk" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=MLPdEA-LUMk</a></li>
+<li><strong>Spazmattic · 상자 위치 모음 영상:</strong> <a href="https://www.youtube.com/watch?v=8FguIlUEp-c" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=8FguIlUEp-c</a></li>
+<li><strong>Shacknews · 던전 가이드:</strong> <a href="https://www.shacknews.com/article/138052/destiny-2-warlords-ruin-guide" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/138052/destiny-2-warlords-ruin-guide</a></li>
+<li><strong>Shacknews · 숨겨진 혈통 촉매제 퍼즐과 약도:</strong> <a href="https://www.shacknews.com/article/140057/buried-bloodline-catalyst-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/140057/buried-bloodline-catalyst-destiny-2</a></li>
+<li><strong>Shacknews · 산 그림자 아래에서 퀘스트:</strong> <a href="https://www.shacknews.com/article/139852/in-the-shadow-of-the-mountain-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/139852/in-the-shadow-of-the-mountain-destiny-2</a></li>
+<li><strong>Tracker Network · 던전 가이드와 상자 위치:</strong> <a href="https://tracker.gg/destiny-2/articles/guide-warlords-ruin" target="_blank" rel="noopener noreferrer">https://tracker.gg/destiny-2/articles/guide-warlords-ruin</a></li>
+<li><strong>Sportskeeda · 숨겨진 상자 위치와 사진:</strong> <a href="https://www.sportskeeda.com/mmo/all-destiny-2-warlord-s-ruin-secret-chest-locations" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/all-destiny-2-warlord-s-ruin-secret-chest-locations</a></li>
+<li><strong>Sportskeeda · 헤픈드의 뼈 위치:</strong> <a href="https://www.sportskeeda.com/mmo/all-bones-hefnd-collectible-locations-destiny-2-warlord-s-ruin-dungeon" target="_blank" rel="noopener noreferrer">https://www.sportskeeda.com/mmo/all-bones-hefnd-collectible-locations-destiny-2-warlord-s-ruin-dungeon</a></li>
+<li><strong>Blueberries.gg · 드랍표:</strong> <a href="https://www.blueberries.gg/weapons/warlords-ruin-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/warlords-ruin-loot-table/</a></li>
+<li><strong>Destinypedia · 보스와 장비 사진:</strong> <a href="https://www.destinypedia.com/Warlord&#x27;s_Ruin" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Warlord&#x27;s_Ruin</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (추천 던전 · 보상 단계):</strong> <a href="https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (무기·방어구·업적·칭호 한국어 이름):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

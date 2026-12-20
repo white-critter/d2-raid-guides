@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/dungeons/shattered-throne.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>조각난 왕관 던전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="조각난 왕관 던전 공략. 에레보스 문양 7개 지도, 보르게스와 둘 인카루 중첩 버프 정리, 숨겨진 상자 6개 사진과 소원 종결자 퀘스트, 드랍표." />
+<meta name="theme-color" content="#0a0c10" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="조각난 왕관 공략 — 데스티니 가디언즈 던전" />
+<meta property="og:description" content="조각난 왕관 던전 공략. 에레보스 문양 7개 지도, 보르게스와 둘 인카루 중첩 버프 정리, 숨겨진 상자 6개 사진과 소원 종결자 퀘스트, 드랍표." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/dungeons/shattered-throne/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/dungeons/shattered-throne/images/hero.webp" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261218a" />
+<script src="../../assets/guide.js?v=20261218a" defer></script>
+</head>
+<body data-storage-key="d2_dungeon_shattered_throne_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#dungeons" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">조각난 왕관</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-1">1넴 에레보스</a>
+<a href="#sec-descent">강하</a>
+<a href="#sec-2">2넴 보르게스</a>
+<a href="#sec-spire">첨탑 오르기</a>
+<a href="#sec-3">3넴 둘 인카루</a>
+<a href="#sec-chests">상자/수집품</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/23</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 구간 에레보스 전경">
+<img src="./images/hero.webp" alt="조각난 왕관 첫 구간 에레보스의 푸른 폐허 전경" class="zoomable-img" fetchpriority="high" width="1634" height="920" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">용사 없음 · 난이도는 일반 하나</span>
+</div>
+<h1>조각난 왕관 던전 공략</h1>
+<p class="hero-desc">꿈의 도시 너머 마라 소프의 왕좌에서 싸우는 던전입니다. 보스 두 명 모두 <strong>잡몹을 잡아 구체를 모은 뒤 45초 안에 쓰는</strong> 방식입니다. 기믹은 쉽지만 어둡고 낙사가 많습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">권장 인원</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">전투 구간</span>
+<strong>네임드 3곳 + 이동 2곳</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">숨겨진 상자</span>
+<strong>6개 (주 1회)</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 무기</span>
+<strong>소원 종결자 (퀘스트)</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>사전 준비 &amp; 추천 세팅</h2>
+<p class="section-lead">보스 체력이 낮은 편이라 딜보다 이동과 생존을 먼저 챙깁니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>들어가는 법</h3>
+<ul class="bullet-list">
+<li><strong>필요한 것:</strong> 포세이큰 팩. 컬렉션 묶음에도 들어 있습니다.</li>
+<li><strong>난이도:</strong> 일반 하나뿐이고 용사가 없습니다.</li>
+<li><strong>레이드 배너 없음:</strong> 이 던전에서는 레이드 배너를 쓸 수 없습니다. 탄약과 궁극기는 잡몹으로 채웁니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>추천 무기</h3>
+<ul class="bullet-list">
+<li><strong>멀리 쏘는 총:</strong> 저격하는 홉고블린과 들보 위 오우거를 먼저 잡을 총이 하나 필요합니다.</li>
+<li><strong>잡몹:</strong> 굴복자 노예와 사이온이 떼로 나옵니다. 범위로 쓸어 주는 무기가 편합니다.</li>
+<li><strong>보스:</strong> 딜 시간이 짧습니다. 로켓·유탄·직선 융합처럼 한 번에 크게 넣는 무기가 잘 맞습니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>생존 준비</h3>
+<ul class="bullet-list">
+<li><strong>회복:</strong> 그림자 노예 통로에서는 체력이 저절로 차지 않습니다. 처치하면 회복되는 무기나 능력을 챙깁니다.</li>
+<li><strong>밝기:</strong> 화면이 매우 어둡습니다. 게임 밝기를 올려 두면 발판이 잘 보입니다.</li>
+<li><strong>빌드 찾기:</strong> <a href="../../builds/">빌드 목록</a>에서 직업별 솔로·던전용 빌드를 볼 수 있습니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>공용 기믹: 구체 버프와 위험한 길</h2>
+<p class="section-lead">보스마다 이름은 다르지만 흐름은 같습니다. 잡몹 처치 → 구체 획득 → 시간 안에 사용.</p>
+</div>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="0" data-caption="처음부터 끝까지 길과 상자를 같이 보는 공략 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="처음부터 끝까지 길과 상자를 같이 보는 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>처음부터 끝까지 길과 상자를 같이 보는 공략 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Sb7v59K9i-s" data-yt-start="0" data-caption="구간별 기믹을 말로 설명하는 공략 (스플릿튜브)">
+<img src="./images/yt_Sb7v59K9i-s.jpg" alt="구간별 기믹을 말로 설명하는 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>구간별 기믹을 말로 설명하는 공략 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Sb7v59K9i-s" target="_blank" rel="noopener">YouTube에서 열기</a> (스플릿튜브)</figcaption>
+</figure>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">조각난 왕관 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">탄원자의 표식</th>
+<td>보르게스 방의 마법사가 떨어뜨린 보라 구체</td>
+<td><strong>45초</strong>. 새 구체를 먹으면 다시 45초. 시간이 끝나면 즉사</td>
+</tr>
+<tr>
+<th scope="row">탄원자의 짐</th>
+<td>표식이 4번 쌓이면 바뀜</td>
+<td>인장 하나를 꺼서 쓰면 보스 보호막이 풀림. 이것도 45초</td>
+</tr>
+<tr>
+<th scope="row">생각의 한계</th>
+<td>둘 인카루 방의 기사 3명이 떨어뜨린 구체</td>
+<td>3번까지 쌓이고 쌓일수록 피해가 커짐. <strong>45초가 다시 차지 않고</strong>, 끝나면 즉사</td>
+</tr>
+<tr>
+<th scope="row">그림자 노예 통로</th>
+<td>장막을 지나면 걸리는 속도 감소</td>
+<td>달리기·2단 점프·자연 회복이 막힘. 밖으로 나가면 풀림</td>
+</tr>
+<tr>
+<th scope="row">충격파 벽</th>
+<td>절벽길 벽에서 주기적으로 터짐</td>
+<td>맞으면 옆으로 날아가 낙사. 벽이 움푹 들어간 곳에서 기다렸다가 한 칸씩 이동</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1넴</span>
+<div>
+<h2>에레보스: 문양 7곳 찾기</h2>
+<p class="section-lead">문을 열고 들어가면 바로 시작합니다. 문양 순서는 매번 다르지만 건물 위치는 그대로입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">문에 뜬 <mark>문양과 같은 건물</mark>로 가서 미로의 창조자를 7번 처치</p>
+<p class="key-roles">나누지 않고 함께 이동 · 1명은 홉고블린 저격 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">입구 정리</span>
+<span class="key-step-desc">가운데 앞 건물에서 첫 창조자 처치</span>
+</li>
+<li>
+<span class="key-step-title">문양 확인</span>
+<span class="key-step-desc">건물 안쪽에 다음에 갈 문양이 표시됨</span>
+</li>
+<li>
+<span class="key-step-title">그 건물로 이동</span>
+<span class="key-step-desc">창조자를 잡으면 다음 문양이 뜸</span>
+</li>
+<li>
+<span class="key-step-title">가운데로 복귀</span>
+<span class="key-step-desc">마지막은 항상 내려오는 새</span>
+</li>
+<li>
+<span class="key-step-title">바닥 구멍으로 낙하</span>
+<span class="key-step-desc">가운데 원판이 열리면 아래로</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>제한 시간 전멸은 없음. 저격과 낙사로 가장 많이 죽음</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>방패병이 다리에서 밀쳐 냄. 부활 제한 구역</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>내려오는 새 · 쌍두 뱀 · 용 · 물고기 둘</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">에레보스 지도</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="에레보스 지도 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-shattered-throne-1-v1" aria-selected="true" tabindex="0">문양 배치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-shattered-throne-1-v2" aria-selected="false" tabindex="-1">자세한 지도</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-shattered-throne-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래쪽이 입구 · 가운데 앞 내려오는 새, 바로 뒤 쌍두 뱀, 왼쪽 용과 물고기 둘, 맨 위 무한대 뱀, 오른쪽 앉은 새와 물고기 하나 (PC Gamer)">
+<img src="./images/map_symbols.webp" alt="에레보스 건물 7곳의 문양 배치도" class="zoomable-img" width="1590" height="1012" />
+</button>
+<figcaption>아래쪽이 입구 · 가운데 앞 내려오는 새, 바로 뒤 쌍두 뱀, 왼쪽 용과 물고기 둘, 맨 위 무한대 뱀, 오른쪽 앉은 새와 물고기 하나 (PC Gamer) (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-shattered-throne-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="길과 적 위치까지 나온 지도 · 흰 십자가 상자, 파란 동그라미가 성물 구슬, 파란 화살표가 놓을 석상 (pryanie, tenrouken)">
+<img src="./images/map_erebus.webp" alt="에레보스의 길과 적, 수집품 위치를 그린 영문 지도" class="zoomable-img" loading="lazy" width="1975" height="1440" />
+</button>
+<figcaption>길과 적 위치까지 나온 지도 · 흰 십자가 상자, 파란 동그라미가 성물 구슬, 파란 화살표가 놓을 석상 (pryanie, tenrouken) (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이렇게 뜬 문양이 다음 목적지 · 그림은 용">
+<img src="./images/symbol_dragon.webp" alt="어두운 건물 안에 빛나는 용 문양" class="zoomable-img" loading="lazy" width="986" height="555" />
+</button>
+<figcaption>이렇게 뜬 문양이 다음 목적지 · 그림은 용 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="42" data-caption="1넴 에레보스 도는 법 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="1넴 에레보스 도는 법 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:42부터</span>
+</button>
+<figcaption>1넴 에레보스 도는 법 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc&amp;t=42s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NRaemBlmlHY" data-yt-start="127" data-caption="1넴 솔로 무결점 진행 (지도 표시 포함) (헤이든)">
+<img src="./images/yt_NRaemBlmlHY.jpg" alt="1넴 솔로 무결점 진행 (지도 표시 포함) 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:07부터</span>
+</button>
+<figcaption>1넴 솔로 무결점 진행 (지도 표시 포함) · 2026년 영상 · <a href="https://www.youtube.com/watch?v=NRaemBlmlHY&amp;t=127s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-1-2" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>시작과 끝:</strong> 가운데 앞 건물에서 시작해 나머지 6곳을 돌고 다시 여기로 옵니다.</li>
+<li><strong>길 찾기:</strong> 지도를 옆에 켜 두는 게 가장 빠릅니다. 지도 아래쪽이 들어온 방향입니다.</li>
+<li><strong>막히면:</strong> 창조자가 안 보이면 문양이 맞는 건물인지 다시 확인합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>저격 먼저:</strong> 건너편 홉고블린부터 잡고 다리를 건넙니다. 쏘면 유도 탄이 돌아오니 바로 숨습니다.</li>
+<li><strong>시종의 눈:</strong> 잡몹을 계속 불러내는 작은 눈이 보이면 먼저 부숩니다.</li>
+<li><strong>서두르지 않기:</strong> 시간 제한이 없습니다. 다리 앞에서 체력을 채우고 움직입니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>다리 위 방패병:</strong> 밀쳐 내기를 맞으면 그대로 떨어집니다. 멀리서 잡거나 옆으로 비켜섭니다.</li>
+<li><strong>홉고블린 반격:</strong> 맞히면 추적하는 불덩이를 뿌립니다. 한 번에 잡지 못하면 엄폐합니다.</li>
+<li><strong>비슷한 문양:</strong> 새 두 종류, 물고기 두 종류, 뱀 두 종류가 있습니다. 개수와 방향까지 말합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-descent" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">이동</span>
+<div>
+<h2>강하: 저격 다리 · 들보 방 · 노예 통로</h2>
+<p class="section-lead">에레보스 바닥 구멍으로 떨어진 뒤 보르게스 방까지 가는 길입니다. 이 던전에서 가장 많이 떨어지는 구간입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">들보 방 <mark>오우거를 멀리서 먼저</mark> 잡고, 노예 통로를 걸어서 통과</p>
+<p class="key-roles">앞장 1명 · 나머지는 오우거와 저격 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">아스테리온 처치</span>
+<span class="key-step-desc">이름 있는 대장. 잡으면 문이 열림</span>
+</li>
+<li>
+<span class="key-step-title">저격 다리 건너기</span>
+<span class="key-step-desc">양쪽 홉고블린을 잡고 끝에서 왼쪽</span>
+</li>
+<li>
+<span class="key-step-title">들보 방 통과</span>
+<span class="key-step-desc">오우거를 잡고 검은 구체를 피해 건너기</span>
+</li>
+<li>
+<span class="key-step-title">노예 통로 통과</span>
+<span class="key-step-desc">느려진 채로 끝까지 걸어가 뛰어내리기</span>
+</li>
+<li>
+<span class="key-step-title">충격파 벽 지나기</span>
+<span class="key-step-desc">벽이 터진 직후에 다음 홈까지</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>제한 시간 전멸은 없음. 오우거가 밀치거나 충격파를 맞아 낙사</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>노예 통로에서는 체력이 저절로 차지 않음</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"오우거 왼쪽" · "구체 온다" · "지금 건너"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="강하 지도 · 오른쪽 아래에서 시작해 저격 다리, 오른쪽 위 들보 방, 가운데 노예 통로, 왼쪽 보르게스 방 순서 (pryanie, tenrouken)">
+<img src="./images/map_descent.webp" alt="강하 구간 전체를 그린 영문 지도" class="zoomable-img" loading="lazy" width="1975" height="1440" />
+</button>
+<figcaption>강하 지도 · 오른쪽 아래에서 시작해 저격 다리, 오른쪽 위 들보 방, 가운데 노예 통로, 왼쪽 보르게스 방 순서 (pryanie, tenrouken) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들보 방 · 가까이 가면 기둥에 오우거가 나와 밀쳐 냄">
+<img src="./images/rafter_ogre.webp" alt="들보가 얽힌 방 건너편 기둥 위에 선 굴복자 오우거" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>들보 방 · 가까이 가면 기둥에 오우거가 나와 밀쳐 냄 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="노예 통로 · 왼쪽 빨간 표시가 속도 감소">
+<img src="./images/thrallway.webp" alt="계단 위에서 달려오는 그림자 노예 무리" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>노예 통로 · 왼쪽 빨간 표시가 속도 감소 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NRaemBlmlHY" data-yt-start="460" data-caption="강하 전체 길 (헤이든)">
+<img src="./images/yt_NRaemBlmlHY.jpg" alt="강하 전체 길 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:40부터</span>
+</button>
+<figcaption>강하 전체 길 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=NRaemBlmlHY&amp;t=460s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="333" data-caption="노예 통로 다음 길 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="노예 통로 다음 길 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:33부터</span>
+</button>
+<figcaption>노예 통로 다음 길 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc&amp;t=333s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="이동 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-descent-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-descent-2" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-descent-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>들보 방:</strong> 입구에 서서 보이는 오우거를 다 잡고, 조금 나아가 새로 나온 오우거를 또 잡습니다.</li>
+<li><strong>검은 구체:</strong> 기둥 둘레를 도는 구체에 닿으면 죽습니다. 구체가 지나간 바로 뒤에 건넙니다.</li>
+<li><strong>노예 통로:</strong> 노예는 끝없이 나옵니다. 앞을 막는 것만 잡고 계속 걷습니다.</li>
+<li><strong>충격파 벽:</strong> 왼쪽 벽에서 터집니다. 안쪽에 돌아가는 길도 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-descent-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>통로 입장 전:</strong> 체력과 궁극기를 채우고 들어갑니다. 처치 회복이 있으면 한결 쉽습니다.</li>
+<li><strong>쉬는 자리:</strong> 통로 안 높은 단 위에는 노예가 잘 올라오지 못합니다.</li>
+<li><strong>점프 아끼기:</strong> 들보에서는 한 번에 건너지 말고 기둥마다 멈춥니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>오우거 빔:</strong> 피해보다 밀려나는 힘이 무섭습니다. 들보 위에서 맞서지 않습니다.</li>
+<li><strong>들보 틈:</strong> 들보가 만나는 곳에 빈틈이 있습니다. 발밑을 보고 걷습니다.</li>
+<li><strong>통로에서 점프:</strong> 2단 점프가 막혀 있어 난간 밖으로 뛰면 그대로 죽습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2넴</span>
+<div>
+<h2>끝없는 갈망 보르게스</h2>
+<p class="section-lead">보호막을 두른 거대 굴복자 오우거입니다. 방에 들어가면 바로 시작합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">마법사 4명의 구체를 <mark>45초 안에 이어 먹고</mark> 인장을 꺼서 딜</p>
+<p class="key-roles">마법사 담당 1~2명 · 나머지는 잡몹과 보스 시선</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">잡몹 정리</span>
+<span class="key-step-desc">마법사 곁의 밴달과 고블린부터</span>
+</li>
+<li>
+<span class="key-step-title">마법사 4명 깎기</span>
+<span class="key-step-desc">입구·왼쪽·안쪽·오른쪽 모두 빈사로</span>
+</li>
+<li>
+<span class="key-step-title">차례로 처치</span>
+<span class="key-step-desc">보라 구체를 먹어 표식 4번 쌓기</span>
+</li>
+<li>
+<span class="key-step-title">인장 끄기</span>
+<span class="key-step-desc">안쪽 둘레 인장 4개 가운데 하나</span>
+</li>
+<li>
+<span class="key-step-title">바로 딜</span>
+<span class="key-step-desc">약 30초 뒤 보호막이 다시 생김</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>탄원자의 표식이나 짐을 든 채 <mark>45초가 지나면 즉사</mark></dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>인장을 끈 직후 약 30초. 한 번 쓴 인장은 다시 못 씀</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>보스가 쏘는 추적 구체는 총으로 떨어뜨림</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"하나 먹음" · "짐 생김" · "끈다"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래가 입구 · 빨간 마름모 4곳이 마법사, 회색 화살표 4곳이 인장 (pryanie, tenrouken)">
+<img src="./images/map_vorgeth.webp" alt="보르게스 방과 슈어 아이도 석상 방을 그린 영문 지도" class="zoomable-img" loading="lazy" width="1975" height="1440" />
+</button>
+<figcaption>아래가 입구 · 빨간 마름모 4곳이 마법사, 회색 화살표 4곳이 인장 (pryanie, tenrouken) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마법사가 남긴 보라 구체 · 오래 두면 사라짐">
+<img src="./images/petitioner_mark.webp" alt="계단 옆 공중에 뜬 보라색 구체" class="zoomable-img" loading="lazy" width="1600" height="800" />
+</button>
+<figcaption>마법사가 남긴 보라 구체 · 오래 두면 사라짐 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="인장 · 표식 4번이면 빛나고 끄기가 뜸">
+<img src="./images/vorgeth_sigil.webp" alt="둥근 받침 모양 인장을 바라보는 화면" class="zoomable-img" loading="lazy" width="1600" height="820" />
+</button>
+<figcaption>인장 · 표식 4번이면 빛나고 끄기가 뜸 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="449" data-caption="2넴 보르게스 공략 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="2넴 보르게스 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:29부터</span>
+</button>
+<figcaption>2넴 보르게스 공략 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc&amp;t=449s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UR0XbgOglzg" data-yt-start="883" data-caption="2넴 보르게스 솔로 무결점 (헤이든)">
+<img src="./images/yt_UR0XbgOglzg.jpg" alt="2넴 보르게스 솔로 무결점 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">14:43부터</span>
+</button>
+<figcaption>2넴 보르게스 솔로 무결점 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UR0XbgOglzg&amp;t=883s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-2-2" aria-selected="false" tabindex="-1">딜 페이즈</button>
+<button type="button" role="tab" id="tab-2-3" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>버프는 함께:</strong> 한 명이 구체를 먹으면 팀 전원에게 표식이 걸립니다.</li>
+<li><strong>끄기 전 준비:</strong> 4번 쌓인 뒤에도 45초가 있습니다. 중화기를 장전하고 모인 다음 끕니다.</li>
+<li><strong>남았으면:</strong> 잡몹과 마법사가 다시 나옵니다. 처음부터 같은 순서로 반복합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>자리:</strong> 보스가 가까이 오면 발을 굴러 밀쳐 냅니다. 중간 거리에서 쏩니다.</li>
+<li><strong>추적 구체:</strong> 보스가 보내는 검은 구체는 유도됩니다. 쏴서 없애거나 기둥 뒤로 피합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-2-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>한 바퀴 동선:</strong> 왼쪽에서 시작해 시계 방향으로 깎고, 같은 순서로 다시 돌며 잡습니다.</li>
+<li><strong>깎기 먼저:</strong> 첫 구체를 먹는 순간 시간이 흐릅니다. 네 명 모두 깎기 전에는 잡지 않습니다.</li>
+<li><strong>기둥 이용:</strong> 보스 시선은 기둥 하나로 막힙니다. 바깥 통로로 돕니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>구체 늦게 먹기:</strong> 다음 마법사까지 멀면 시간이 모자랍니다. 잡은 자리에서 바로 먹고 움직입니다.</li>
+<li><strong>실수로 끄기:</strong> 쓴 인장은 사라집니다. 전원이 준비되기 전에는 인장 근처에 가지 않습니다.</li>
+<li><strong>죽으면 초기화:</strong> 죽은 사람의 표식은 사라집니다. 살아 있는 사람이 이어 갑니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-spire" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">이동</span>
+<div>
+<h2>첨탑 오르기: 리프트와 두 번째 노예 계단</h2>
+<p class="section-lead">슈어 아이도 석상을 지나 첨탑 꼭대기까지 올라갑니다. 앞 구간보다 짧고 쉽습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">빛기둥 <mark>리프트를 이어 타고</mark> 첨탑 꼭대기로 오르기</p>
+<p class="key-roles">함께 이동 · 내리는 곳 잡몹부터 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">석상 지나기</span>
+<span class="key-step-desc">슈어 아이도 방을 지나 아래로</span>
+</li>
+<li>
+<span class="key-step-title">첫 리프트</span>
+<span class="key-step-desc">마법사 4명을 잡고 가운데 빛기둥으로</span>
+</li>
+<li>
+<span class="key-step-title">노예 계단</span>
+<span class="key-step-desc">노예가 끝없이 나옴. 멈추지 말고 통과</span>
+</li>
+<li>
+<span class="key-step-title">충격파 난간길</span>
+<span class="key-step-desc">좁은 길을 한 칸씩 이동</span>
+</li>
+<li>
+<span class="key-step-title">마지막 리프트</span>
+<span class="key-step-desc">타고 오르면 둘 인카루 방 앞</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>제한 시간 전멸은 없음. 좁은 난간길 충격파로 낙사</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>첫 리프트와 마지막 리프트 앞에 숨겨진 상자</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리프트 · 빛기둥 가운데로 들어가면 떠오름">
+<img src="./images/spire_lift.webp" alt="첨탑 안쪽에서 위로 솟는 빛기둥 리프트" class="zoomable-img" loading="lazy" width="1600" height="800" />
+</button>
+<figcaption>리프트 · 빛기둥 가운데로 들어가면 떠오름 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NRaemBlmlHY" data-yt-start="1140" data-caption="보르게스 다음부터 첨탑 길 (헤이든)">
+<img src="./images/yt_NRaemBlmlHY.jpg" alt="보르게스 다음부터 첨탑 길 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">19:00부터</span>
+</button>
+<figcaption>보르게스 다음부터 첨탑 길 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=NRaemBlmlHY&amp;t=1140s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="603" data-caption="첫 리프트부터 마지막 리프트까지 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="첫 리프트부터 마지막 리프트까지 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:03부터</span>
+</button>
+<figcaption>첫 리프트부터 마지막 리프트까지 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc&amp;t=603s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="이동 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-spire-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-spire-2" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-spire-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>리프트 방:</strong> 올라가기 전에 주변 마법사를 다 잡아야 공중에서 맞지 않습니다.</li>
+<li><strong>노예 계단:</strong> 강하 구간과 달리 느려지지 않습니다. 달려서 지나갈 수 있습니다.</li>
+<li><strong>난간길:</strong> 충격파가 터진 직후 다음 홈까지 움직입니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-spire-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>지름길:</strong> 노예 계단 위에서 끊긴 왼쪽 통로로 건너뛰면 마지막 리프트 앞입니다. 6번 상자도 여기 있습니다.</li>
+<li><strong>자신 없으면:</strong> 지름길은 거리가 멉니다. 이동기가 없으면 원래 길로 갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>리프트 위 잡몹:</strong> 내리는 자리에서 바로 공격받습니다. 올라가기 전에 체력을 채웁니다.</li>
+<li><strong>난간길 돌진:</strong> 중간에 방패병이나 노예가 길을 막습니다. 멀리서 먼저 잡습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3넴</span>
+<div>
+<h2>영원의 부활자 둘 인카루</h2>
+<p class="section-lead">방 안쪽에 뜬 마법사와 기사 3명을 함께 상대합니다. 기사를 공격하면 시작합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">기사 3명을 한꺼번에 잡아 <mark>생각의 한계 3중첩</mark>으로 딜</p>
+<p class="key-roles">기사마다 1명씩 · 1명은 사이온 정리도</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">사이온 정리</span>
+<span class="key-step-desc">양옆에서 나와 둘로 늘어남</span>
+</li>
+<li>
+<span class="key-step-title">기사 3명 깎기</span>
+<span class="key-step-desc">모두 빈사로 맞추기</span>
+</li>
+<li>
+<span class="key-step-title">한꺼번에 처치</span>
+<span class="key-step-desc">구체 3개를 떨군 뒤 이어서 먹기</span>
+</li>
+<li>
+<span class="key-step-title">둘 인카루 딜</span>
+<span class="key-step-desc">45초 안에 전부 쏟아붓기</span>
+</li>
+<li>
+<span class="key-step-title">못 잡으면 해제</span>
+<span class="key-step-desc">가운데 빛나는 단상에 올라가기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>생각의 한계가 걸린 채 <mark>45초가 끝나면 즉사</mark>. 시간은 다시 차지 않음</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>버프가 있어야 피해가 들어감. 3중첩이면 크게 늘어남</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>수정이 생기면 기사가 무적. 수정부터 파괴</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>"빈사" · "먹는다" · "수정 뒤쪽" · "해제"</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위쪽이 보스 · 빨간 마름모 3곳이 기사, 가운데 화살표가 버프를 푸는 단상 (pryanie, tenrouken)">
+<img src="./images/map_dul.webp" alt="둘 인카루 방을 위에서 본 영문 지도" class="zoomable-img" loading="lazy" width="1975" height="1440" />
+</button>
+<figcaption>위쪽이 보스 · 빨간 마름모 3곳이 기사, 가운데 화살표가 버프를 푸는 단상 (pryanie, tenrouken) (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들어가면 보이는 모습 · 가운데 둥근 곳이 단상">
+<img src="./images/dul_room.webp" alt="창을 등지고 떠 있는 둘 인카루와 가운데 단상" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>들어가면 보이는 모습 · 가운데 둥근 곳이 단상 (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기사를 무적으로 만드는 수정 · 보이면 바로 파괴">
+<img src="./images/dul_crystal.webp" alt="벽 쪽에 솟은 커다란 어둠 수정" class="zoomable-img" loading="lazy" width="986" height="555" />
+</button>
+<figcaption>기사를 무적으로 만드는 수정 · 보이면 바로 파괴 (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="819" data-caption="3넴 둘 인카루 공략 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="3넴 둘 인카루 공략 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:39부터</span>
+</button>
+<figcaption>3넴 둘 인카루 공략 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc&amp;t=819s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="UR0XbgOglzg" data-yt-start="1249" data-caption="3넴 둘 인카루 솔로 무결점 (헤이든)">
+<img src="./images/yt_UR0XbgOglzg.jpg" alt="3넴 둘 인카루 솔로 무결점 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">20:49부터</span>
+</button>
+<figcaption>3넴 둘 인카루 솔로 무결점 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=UR0XbgOglzg&amp;t=1249s" target="_blank" rel="noopener">YouTube에서 열기</a> (헤이든)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-3-2" aria-selected="false" tabindex="-1">딜 페이즈</button>
+<button type="button" role="tab" id="tab-3-3" aria-selected="false" tabindex="-1">솔로 팁</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>기사 특징:</strong> 체력이 낮아지면 투구를 벗고 달려듭니다. 가까이 붙으면 매우 아픕니다.</li>
+<li><strong>구체 먹기:</strong> 첫 구체를 먹는 순간 45초가 시작됩니다. 3개가 다 떨어진 다음에 먹습니다.</li>
+<li><strong>수정:</strong> 시간을 끌면 방 둘레에 수정이 생깁니다. 깨면 사이온이 다시 쏟아집니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>자리:</strong> 가운데 단상 근처에서 쏩니다. 시간이 모자라면 바로 올라가 풉니다.</li>
+<li><strong>해제 기준:</strong> 5초 남았을 때 못 잡겠으면 단상으로 갑니다. 다시 기사부터 시작하면 됩니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-3-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>안전한 자리:</strong> 양옆 발코니는 기사가 잘 올라오지 않아 깎기 좋습니다.</li>
+<li><strong>광역기 아끼기:</strong> 세 기사가 모였을 때 궁극기나 수류탄으로 한 번에 끝냅니다.</li>
+<li><strong>사이온 먼저:</strong> 늘어난 사이온이 가장 위협적입니다. 수류탄으로 바로 지웁니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li><strong>시간 초과:</strong> 보스 체력만 보다가 죽는 일이 가장 많습니다. 한 명은 남은 시간을 말합니다.</li>
+<li><strong>따로 잡기:</strong> 기사를 하나씩 잡으면 먼저 잡은 기사가 부활합니다. 꼭 맞춰서 잡습니다.</li>
+<li><strong>단상에 일찍 오르기:</strong> 버프가 풀려 딜 기회가 사라집니다. 구체를 먹은 뒤에는 단상을 비켜 갑니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>숨겨진 상자 6개 &amp; 수집품</h2>
+<p class="section-lead">상자 6개 모두 던전 무기나 방어구가 나오고 주 1회 열 수 있습니다. 예전 글에는 2개로 적혀 있지만 업적의 기념비부터 6개로 늘었습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1번 상자: 에레보스 용 탑 아래</h3>
+<p>지도 왼쪽 용 문양 건물입니다. 안으로 들어가지 말고 <strong>난간 밖 바위를 타고</strong> 탑 아래로 내려갑니다. 쓰러진 석상 앞에 있습니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탑 바깥 바위를 타고 내려가는 길 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest1_way.webp" alt="용 탑 옆으로 내려가는 바위 턱" class="zoomable-img" loading="lazy" width="1400" height="778" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탑 아래 쓰러진 석상 앞 상자 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest1.webp" alt="동굴 안 쓰러진 석상 앞의 상자" class="zoomable-img" loading="lazy" width="1400" height="722" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2번 상자: 저격 다리로 가기 전 절벽</h3>
+<p>아스테리온을 잡고 문이 열려도 들어가지 않습니다. <strong>뒤로 돌아 오른쪽 절벽</strong>의 바위를 타고 올라가면 옆문이 있습니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="오른쪽 절벽에 붙어 바위를 타고 이동 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest2_way.webp" alt="절벽에 붙은 바위를 따라 오르는 길" class="zoomable-img" loading="lazy" width="1400" height="750" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="옆문 안 방 끝에 있는 상자 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest2.webp" alt="어두운 방 끝 기둥 아래 놓인 상자" class="zoomable-img" loading="lazy" width="1344" height="756" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>3번 상자: 노예 통로 입구 바깥</h3>
+<p>들보 방을 건넌 뒤 느려지는 통로로 들어가기 전입니다. <strong>입구를 보고 오른쪽</strong> 바깥 절벽길을 끝까지 따라갑니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이 입구로 들어가지 말고 오른쪽 바깥으로 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest3_way.webp" alt="찢어진 장막이 쳐진 노예 통로 입구" class="zoomable-img" loading="lazy" width="1400" height="750" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="절벽길 끝의 상자 (360GameTV 영상)">
+<img src="./images/chest3.webp" alt="화살표가 가리키는 열린 상자" class="zoomable-img" loading="lazy" width="1400" height="809" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>4번 상자: 노예 통로 안 난간 아래</h3>
+<p>통로 첫 방에서 <strong>맞은편 난간 가운데</strong>로 떨어집니다. 속도 감소가 풀리는 순간 점프해 아래 들보에 내려앉고 뒤로 돕니다. 상자 뒤 차원문으로 돌아옵니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이 난간 가운데에서 아래로 (TheGamer)">
+<img src="./images/chest4_rail.webp" alt="안개 낀 방의 낮은 난간과 멀리 보이는 빛" class="zoomable-img" loading="lazy" width="1400" height="700" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들보 안쪽 상자와 돌아가는 차원문 (TheGamer)">
+<img src="./images/chest4.webp" alt="둥근 받침 위 상자와 그 뒤의 빛나는 차원문" class="zoomable-img" loading="lazy" width="1400" height="700" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>5번 상자: 첫 리프트 오른쪽 승천 발판</h3>
+<p>보르게스 다음 마법사 4명이 있는 리프트 방입니다. <strong>여왕의 풀 물약</strong>을 마시고 오른쪽 기둥을 보면 발판이 나타납니다. 물약은 페트라 벤지가 팝니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="물약을 마셔야 보이는 기둥 둘레 발판 (TheGamer)">
+<img src="./images/chest5_platform.webp" alt="기둥 둘레에 나타난 빛나는 승천 발판" class="zoomable-img" loading="lazy" width="1400" height="700" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발판 끝의 상자 (TheGamer)">
+<img src="./images/chest5.webp" alt="바위 구석에 놓인 상자" class="zoomable-img" loading="lazy" width="1400" height="700" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>6번 상자: 마지막 리프트 앞 왼쪽 통로</h3>
+<p>두 번째 노예 계단을 끝까지 올라 <strong>끊긴 왼쪽 통로</strong>로 건너뜁니다. 거리가 멀어 이동기가 있어야 편합니다. 마지막 리프트로 가는 지름길이기도 합니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="무너진 곳 너머 왼쪽 통로 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest6_way.webp" alt="무너진 바위 너머로 보이는 반대편 통로" class="zoomable-img" loading="lazy" width="1400" height="852" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="건너가면 보이는 상자 (360GameTV 영상, 밝기 올림)">
+<img src="./images/chest6.webp" alt="리프트 빛 근처 통로 끝의 상자" class="zoomable-img" loading="lazy" width="1344" height="756" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="sub-card">
+<h3>소원 종결자 퀘스트 '사냥꾼의 유품'</h3>
+<ul class="bullet-list">
+<li><strong>받기:</strong> 탑의 경이 무기 단말기나 퀘스트 보관소에서 받습니다. 그다음 꿈의 도시의 페트라 벤지에게 각성자 유품을 받습니다.</li>
+<li><strong>첫째 · 퀘림:</strong> 에레보스 용 탑 지붕 뒤쪽에서 성물 구슬을 줍습니다. 가운데 건물 지붕의 <strong>구슬 없는 석상</strong>에 놓고 미노타우르 2마리를 잡습니다.</li>
+<li><strong>둘째 · 에리빅스 (구슬 1):</strong> 들보 방 입구 오른쪽 첫 기둥 뒤의 구슬을 오른쪽 벽 석상에 놓습니다.</li>
+<li><strong>둘째 · 에리빅스 (구슬 2):</strong> 노예 통로에 들어가자마자 오른쪽에서 줍습니다. 통로 끝에서 뛰어내린 뒤 오른쪽 석상에 놓으면 건너편 큰 문이 열립니다. 안에서 대장을 잡습니다.</li>
+<li><strong>셋째 · 사보스:</strong> 보르게스전에서 인장을 한 번 끄면 안쪽 오른쪽에 투명한 미노타우르가 나옵니다. 잡으면 출구 계단에 구슬이 생기고, 입구에서 봤을 때 왼쪽 석상에 놓으면 오우거가 나옵니다.</li>
+<li><strong>순서 주의:</strong> 셋째는 <strong>보르게스를 잡기 전에</strong> 끝내야 합니다. 첫 딜에서 보스를 죽이지 않게 조절합니다.</li>
+<li><strong>받는 곳:</strong> 보르게스 다음 방의 슈어 아이도 석상에 유품을 바치면 활이 나옵니다.</li>
+</ul>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫째 구슬 · 용 탑 지붕에서 가운데 건물로 나르는 중 (Shacknews)">
+<img src="./images/relic1.webp" alt="석상 위에 올라서서 구슬을 든 수호자" class="zoomable-img" loading="lazy" width="986" height="555" />
+</button>
+<figcaption>첫째 구슬 · 용 탑 지붕에서 가운데 건물로 나르는 중 (Shacknews) (클릭 시 확대)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="둘째 구슬 · 들보 방 입구 오른쪽 기둥 뒤 (Shacknews)">
+<img src="./images/relic2.webp" alt="들보 방 입구에서 본 방 안 모습" class="zoomable-img" loading="lazy" width="986" height="555" />
+</button>
+<figcaption>둘째 구슬 · 들보 방 입구 오른쪽 기둥 뒤 (Shacknews) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="cDxvnfqasvs" data-yt-start="0" data-caption="소원 종결자 얻는 법 (롱탐)">
+<img src="./images/yt_cDxvnfqasvs.jpg" alt="소원 종결자 얻는 법 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>소원 종결자 얻는 법 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=cDxvnfqasvs" target="_blank" rel="noopener">YouTube에서 열기</a> (롱탐)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="JvQ6GwZnztw" data-yt-start="54" data-caption="2026년 기준 퀘스트 순서와 촉매제 (영어) (Verno)">
+<img src="./images/yt_JvQ6GwZnztw.jpg" alt="2026년 기준 퀘스트 순서와 촉매제 (영어) 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:54부터</span>
+</button>
+<figcaption>2026년 기준 퀘스트 순서와 촉매제 (영어) · 2026년 영상 · <a href="https://www.youtube.com/watch?v=JvQ6GwZnztw&amp;t=54s" target="_blank" rel="noopener">YouTube에서 열기</a> (Verno)</figcaption>
+</figure>
+</div>
+
+<div class="sub-card">
+<h3>부패한 알 9개 (업적 '상한 오믈렛')</h3>
+<ul class="bullet-list">
+<li><strong>깨는 법:</strong> 소원 종결자로 쏴야만 깨집니다. 업적은 꿈의 도시 전체의 알을 모아야 끝납니다.</li>
+<li><strong>1번 · 2번:</strong> 에레보스. 가운데 건물 왼쪽 앞 바위와, 쌍두 뱀 건물 위쪽 바위.</li>
+<li><strong>3번:</strong> 강하 첫 부분. 아스테리온 쪽 계단을 오르기 전에 본 왼쪽 먼 절벽.</li>
+<li><strong>4번 · 5번:</strong> 노예 통로 다음. 첫 충격파 벽 위쪽과, 보르게스 방에 들어가기 전 오른쪽 먼 바위.</li>
+<li><strong>6번 · 7번:</strong> 슈어 아이도 석상 옆과, 그 방을 나와 오른쪽 모퉁이 너머.</li>
+<li><strong>8번 · 9번:</strong> 첫 리프트를 타고 내린 곳의 천장과, 마지막 리프트 전 바깥 난간.</li>
+</ul>
+</div>
+
+<div class="sub-card">
+<h3>아함카라의 뼈 4개 (업적 '도굴꾼')</h3>
+<ul class="bullet-list">
+<li><strong>준비:</strong> 여왕의 풀 물약을 마셔야 올라갈 발판이 보입니다.</li>
+<li><strong>1번:</strong> 에레보스 오른쪽 위, 앉은 새 건물 지붕.</li>
+<li><strong>2번:</strong> 아스테리온 문 앞에서 2번 상자 반대편 바위 발판.</li>
+<li><strong>3번:</strong> 들보 방 안쪽 벽을 따라 이어진 발판 끝.</li>
+<li><strong>4번:</strong> 노예 통로를 나온 뒤 협곡에 뜬 발판 건너편.</li>
+</ul>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ppXavZktzKY" data-yt-start="0" data-caption="부패한 알 9개 위치 (비겜홀리)">
+<img src="./images/yt_ppXavZktzKY.jpg" alt="부패한 알 9개 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>부패한 알 9개 위치 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=ppXavZktzKY" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="4SAUE3pyB0o" data-yt-start="0" data-caption="아함카라의 뼈 4개 위치 (비겜홀리)">
+<img src="./images/yt_4SAUE3pyB0o.jpg" alt="아함카라의 뼈 4개 위치 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>아함카라의 뼈 4개 위치 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=4SAUE3pyB0o" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+</div>
+
+<div class="sub-card">
+<h3>침입자의 인형 1개 (업적 '구석구석')</h3>
+<ul class="bullet-list">
+<li><strong>위치:</strong> 저격 다리를 지나 들보 방으로 들어가기 직전, 입구 바닥 가운데에 서 있습니다.</li>
+<li><strong>업적:</strong> 던전마다 하나씩 있는 인형을 모두 모으면 끝납니다.</li>
+</ul>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들보 방 앞 바닥의 인형 (360GameTV 영상, 밝기 올림)">
+<img src="./images/effigy.webp" alt="들보 방 앞 바닥에 서 있는 해골 모양 인형" class="zoomable-img" loading="lazy" width="1400" height="779" />
+</button>
+<figcaption>들보 방 앞 바닥의 인형 (360GameTV 영상, 밝기 올림) (클릭 시 확대)</figcaption>
+</figure>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="-zyWRMkzeIs" data-yt-start="0" data-caption="던전 인형 위치 모음 (조각난 왕관이 첫 번째 · 영어) (360GameTV)">
+<img src="./images/yt_-zyWRMkzeIs.jpg" alt="던전 인형 위치 모음 (조각난 왕관이 첫 번째 · 영어) 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>던전 인형 위치 모음 (조각난 왕관이 첫 번째 · 영어) · 2026년 영상 · <a href="https://www.youtube.com/watch?v=-zyWRMkzeIs" target="_blank" rel="noopener">YouTube에서 열기</a> (360GameTV)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Nooyd2yM7_w" data-yt-start="0" data-caption="숨겨진 상자 6개 위치 (영어) (360GameTV)">
+<img src="./images/yt_Nooyd2yM7_w.jpg" alt="숨겨진 상자 6개 위치 (영어) 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>숨겨진 상자 6개 위치 (영어) · 2026년 영상 · <a href="https://www.youtube.com/watch?v=Nooyd2yM7_w" target="_blank" rel="noopener">YouTube에서 열기</a> (360GameTV)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8yWmJHeDmnc" data-yt-start="50" data-caption="상자 5개 위치를 공략 중에 설명 (김마일)">
+<img src="./images/yt_8yWmJHeDmnc.jpg" alt="상자 5개 위치를 공략 중에 설명 영상 썸네일" loading="lazy" width="1280" height="720" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:50부터</span>
+</button>
+<figcaption>상자 5개 위치를 공략 중에 설명 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc&amp;t=50s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">이 던전만의 칭호는 없습니다. 아래 카드는 따로 준비가 필요한 것만 골랐습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">2넴 · 보르게스</span>
+<h3>고난과 역경</h3>
+</div>
+<p><strong>조건:</strong> 인장을 둘 이상 꺼뜨리지 않고 "조각난 왕관" 던전에서 기원의 수호자에게 승리하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 인장을 한 번만 끄고 잡으면 됩니다. 중화기와 궁극기를 모두 채운 뒤 첫 딜에 쏟습니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">3넴 · 둘 인카루</span>
+<h3>부활 차단</h3>
+</div>
+<p><strong>조건:</strong> 복제를 통해 부활할 수 없도록 영원의 부활자인 둘 인카루를 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 기사 3명을 한꺼번에 잡고 첫 딜에서 끝냅니다. 로켓이나 유탄을 아껴 둡니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">3넴 · 둘 인카루</span>
+<h3>나를 경배하지 마라</h3>
+</div>
+<p><strong>조건:</strong> "조각난 왕관" 던전에서 소원 종결자 경이 무기를 장착하고 둘 인카루를 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 활을 들고 있기만 하면 됩니다. 딜은 중화기로 해도 됩니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">경이 퀘스트</span>
+<h3>활솜씨</h3>
+</div>
+<p><strong>조건:</strong> 첫 번째 '여왕의 분노'인 슈어 아이도에게 실력을 입증하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 사냥꾼의 유품 퀘스트를 끝내면 같이 완료됩니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">솔로</span>
+<h3>외로운 싸움</h3>
+</div>
+<p><strong>조건:</strong> "조각난 왕관" 던전을 한 번의 활동 내에 혼자서 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 처음부터 끝까지 나가지 않으면 죽어도 됩니다. 추천 던전으로 뜬 주에 하면 보상도 좋습니다.</p>
+<p><strong>보상:</strong> 문양 &#x27;영원한 부활자&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">솔로 무결점</span>
+<h3>두 번 다시는</h3>
+</div>
+<p><strong>조건:</strong> "조각난 왕관" 던전을 한 번의 활동 내에 죽지 않고 혼자서 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 들보 방과 충격파 벽에서 가장 많이 떨어집니다. 이동 구간을 천천히 가는 게 핵심입니다.</p>
+</article>
+</div>
+<div class="sub-card">
+<h3>그 밖의 업적 11개 (게임 안 조건 문구)</h3>
+<ul class="bullet-list">
+<li><strong>이제 다시는:</strong> &quot;조각난 왕관&quot; 던전을 완료하세요.</li>
+<li><strong>완벽한 빙결:</strong> 시공 하위직업만으로 구성된 전체 화력팀으로 모든 전투를 완료하세요.</li>
+<li><strong>저주 걸기:</strong> 화력팀과 함께 &quot;조각난 왕관&quot; 던전을 한 번의 활동 내에 죽지 않고 완료하세요.</li>
+<li><strong>나에게 오라:</strong> 미정제 몽상의 여명 장비 풀세트를 착용하고 &quot;조각난 왕관&quot; 던전을 완료하세요.</li>
+<li><strong>통일 전선:</strong> 같은 수호자 직업만으로 구성된 화력팀으로 모든 전투를 완료하세요.</li>
+<li><strong>정전기 힘:</strong> 전기 하위직업만으로 구성된 전체 화력팀으로 모든 전투를 완료하세요.</li>
+<li><strong>끝없는 심연:</strong> 공허 하위직업만으로 구성된 전체 화력팀으로 모든 전투를 완료하세요.</li>
+<li><strong>숨겨진 죽음:</strong> 마라 소프가 통치하는 왕국으로 가세요.</li>
+<li><strong>힘을 모아 한 번 더:</strong> 클랜원만으로 구성된 전체 화력팀으로 모든 전투를 완료하세요.</li>
+<li><strong>그슬린 손아귀:</strong> 태양 하위직업만으로 구성된 전체 화력팀으로 모든 전투를 완료하세요.</li>
+<li><strong>운명의 실:</strong> 초월 하위직업만으로 구성된 전체 화력팀으로 모든 전투를 완료하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 전투 활 '소원 종결자' · 촉매제 &amp; 드랍 테이블</h2>
+<p class="section-lead">구간마다 정해진 무기가 없습니다. 어느 구간이든 아래 무기 4종과 방어구 모든 부위 가운데 하나가 나옵니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="소원 종결자">
+<img src="./images/wish_ender.webp" alt="경이 활 소원 종결자" class="zoomable-img" loading="lazy" width="1400" height="788" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>소원 종결자 (물리 경이 전투 활)</h3>
+<p>퀘스트 '사냥꾼의 유품'으로 얻습니다. 던전 안에서 숨은 적 3명을 잡고 슈어 아이도 석상에서 받습니다.</p>
+<ul class="bullet-list">
+<li><strong>순서:</strong> 위쪽 <a href="#sec-chests">상자/수집품</a>에 단계별로 정리했습니다.</li>
+<li><strong>촉매제:</strong> 활을 얻은 뒤 <strong>둘 인카루</strong>를 잡으면 낮은 확률로 나옵니다. 활로 500명을 처치하면 완성됩니다.</li>
+<li><strong>여왕의 분노:</strong> 조준하여 활을 완전히 당기면 벽 뒤의 전투원이 강조 표시되며 보호막을 관통합니다. [보호막 관통] 보호막 용사를 상대할 때 강합니다.</li>
+<li><strong>브로드헤드:</strong> 적중할 때와 관통하여 빠져나갈 때 표적에게 피해를 입히는 관통 화살촉입니다. 화살 하나가 여러 표적을 관통할 수 있습니다.</li>
+<li><strong>촉매제 효과 모두를 위한 하나:</strong> 서로 다른 대상 세 명에게 공격을 적중시키면 적정 지속 시간 동안 공격력이 증가합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=814876684">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="드랍 그림 (Blueberries.gg, 2026년 제작본 · 영문)">
+<img src="./images/loot_table.webp" alt="조각난 왕관 드랍 무기와 방어구 인포그래픽" class="zoomable-img" loading="lazy" width="2200" height="1238" />
+</button>
+<figcaption>드랍 그림 (Blueberries.gg, 2026년 제작본 · 영문) (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-caption">
+<table class="data-table">
+<caption id="loot-caption">조각난 왕관 구간별 드랍 (무기 이름을 누르면 도감에서 추천 속성을 봅니다)</caption>
+<thead>
+<tr>
+<th scope="col">구간</th>
+<th scope="col">무기</th>
+<th scope="col">방어구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1넴 · 에레보스</th>
+<td><a href="../../weapons/#w=3245446311">여우자리</a> (시공 핸드 캐논 · A등급)<br /><a href="../../weapons/#w=1750388538">청벌의 노래</a> (전기 자동 소총 · A등급)<br /><a href="../../weapons/#w=2993995118">프랙테티스트</a> (시공 산탄총 · B등급)<br /><a href="../../weapons/#w=2966714447">큰개자리</a> (태양 유탄 발사기 · A등급)</td>
+<td>모든 부위</td>
+</tr>
+<tr>
+<th scope="row">2넴 · 보르게스</th>
+<td><a href="../../weapons/#w=3245446311">여우자리</a> (시공 핸드 캐논 · A등급)<br /><a href="../../weapons/#w=1750388538">청벌의 노래</a> (전기 자동 소총 · A등급)<br /><a href="../../weapons/#w=2993995118">프랙테티스트</a> (시공 산탄총 · B등급)<br /><a href="../../weapons/#w=2966714447">큰개자리</a> (태양 유탄 발사기 · A등급)</td>
+<td>모든 부위</td>
+</tr>
+<tr>
+<th scope="row">3넴 · 둘 인카루</th>
+<td><a href="../../weapons/#w=3245446311">여우자리</a> (시공 핸드 캐논 · A등급)<br /><a href="../../weapons/#w=1750388538">청벌의 노래</a> (전기 자동 소총 · A등급)<br /><a href="../../weapons/#w=2993995118">프랙테티스트</a> (시공 산탄총 · B등급)<br /><a href="../../weapons/#w=2966714447">큰개자리</a> (태양 유탄 발사기 · A등급)</td>
+<td>모든 부위</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>추천 속성 (무기 도감 기준)</h3>
+<ul class="bullet-list">
+<li><strong>여우자리:</strong> 묘비 / 사격 전리품 + 결정체 시체꽃 / 폭발 탄약</li>
+<li><strong>청벌의 노래:</strong> 치료제 / 충격 피드백 + 볼트샷 / 소모 보주</li>
+<li><strong>프랙테티스트:</strong> 원투 펀치 / 황금 탄약 + 트렌치 배럴</li>
+<li><strong>큰개자리:</strong> 재구성 / 광란 + 전체 돌진 / 미끼와 스위치</li>
+</ul>
+</article>
+<article class="sub-card">
+<h3>방어구 세트 효과</h3>
+<ul class="bullet-list">
+<li><strong>2세트 여왕의 풀 돌격:</strong> 필살기를 쓰는 동안 과보호막 약 200 · 필살기가 끝나면 반경 7m 감속 폭발</li>
+<li><strong>4세트 힘의 진실:</strong> 피해를 주거나 처치하면 중첩 → 피해 저항 최대 15% (필살기는 훨씬 많이 쌓임) · 최대 중첩에서 수류탄·근접 공격 재충전 +50%, 직업 능력 +35%</li>
+<li><a href="../../armor/#s52">방어구 세트 '테키언의 예복' 자세히 보기</a></li>
+</ul>
+</article>
+</div>
+
+<div class="sub-card">
+<h3>보상 단계와 파밍 규칙 (업데이트 9.7.0)</h3>
+<ul class="bullet-list">
+<li><strong>추천 던전 (매주 2개):</strong> 일반·마스터 모두 5단계 무기·방어구가 나오고 반복 파밍할 수 있습니다. 항해도 도전과 숨겨진 상자도 5단계지만 주 1회입니다.</li>
+<li><strong>추천이 아닌 주:</strong> 일반은 3단계, 마스터는 5단계 무기·방어구입니다. 어느 던전이든 매주 들어갈 수 있습니다.</li>
+<li><strong>난이도는 하나:</strong> 이 던전에는 마스터가 없습니다. 5단계 장비를 노리면 추천 던전으로 뜨는 주에 갑니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>조각난 왕관 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 23 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (5)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-1" /><span>1넴 · 에레보스: 문양 7곳 찾기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-descent" /><span>이동 · 강하: 저격 다리 · 들보 방 · 노예 통로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 끝없는 갈망 보르게스</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-spire" /><span>이동 · 첨탑 오르기: 리프트와 두 번째 노예 계단</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 영원의 부활자 둘 인카루</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>숨겨진 상자 &amp; 수집 (10)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1번 상자: 에레보스 용 탑 아래</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2번 상자: 저격 다리로 가기 전 절벽</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3번 상자: 노예 통로 입구 바깥</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4번 상자: 노예 통로 안 난간 아래</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>5번 상자: 첫 리프트 오른쪽 승천 발판</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>6번 상자: 마지막 리프트 앞 왼쪽 통로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-1" /><span>소원 종결자 퀘스트 &#x27;사냥꾼의 유품&#x27;</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-2" /><span>부패한 알 9개 (업적 &#x27;상한 오믈렛&#x27;)</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-3" /><span>아함카라의 뼈 4개 (업적 &#x27;도굴꾼&#x27;)</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-4" /><span>침입자의 인형 1개 (업적 &#x27;구석구석&#x27;)</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (6)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2436465535" /><span>고난과 역경</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4180867423" /><span>부활 차단</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3918836030" /><span>나를 경배하지 마라</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3484341438" /><span>활솜씨</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3899996566" /><span>외로운 싸움</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3205009787" /><span>두 번 다시는</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;소원 종결자&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="catalyst" /><span>&#x27;소원 종결자&#x27; 촉매제 획득</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li><strong>마스터 난이도:</strong> Blueberries 드랍 글의 공통 보상표에는 마스터가 적혀 있지만, 게임 데이터와 다른 공략에는 일반 하나뿐이라 일반 기준으로 썼습니다.</li>
+<li><strong>인장 4개를 다 쓰면:</strong> 전투가 실패한다는 설명은 TheGamer 한 곳에만 있어 본문에는 다시 못 쓴다는 것만 적었습니다.</li>
+<li><strong>소원 종결자 퀘스트 받는 곳:</strong> 자료마다 경이 무기 단말기, 퀘스트 보관소, 페트라 벤지로 다릅니다. 한 곳에 없으면 나머지를 확인해 주세요.</li>
+<li><strong>소원 종결자 촉매제 확률:</strong> 공식 수치가 없습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 데스티니 가디언즈 던전 (기믹 · 한국어 화면 문구):</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/던전" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/던전</a></li>
+<li><strong>김마일 · 조각난 왕관 공략 영상:</strong> <a href="https://www.youtube.com/watch?v=8yWmJHeDmnc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=8yWmJHeDmnc</a></li>
+<li><strong>헤이든 · 솔로 무결점 영상 (프리즘 헌터):</strong> <a href="https://www.youtube.com/watch?v=NRaemBlmlHY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=NRaemBlmlHY</a></li>
+<li><strong>헤이든 · 솔로 무결점 영상 (전기 타이탄):</strong> <a href="https://www.youtube.com/watch?v=UR0XbgOglzg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=UR0XbgOglzg</a></li>
+<li><strong>스플릿튜브 · 조각난 왕관 공략 영상:</strong> <a href="https://www.youtube.com/watch?v=Sb7v59K9i-s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Sb7v59K9i-s</a></li>
+<li><strong>롱탐 · 소원 종결자 획득 영상:</strong> <a href="https://www.youtube.com/watch?v=cDxvnfqasvs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=cDxvnfqasvs</a></li>
+<li><strong>비겜홀리 · 부패한 알 위치 영상:</strong> <a href="https://www.youtube.com/watch?v=ppXavZktzKY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=ppXavZktzKY</a></li>
+<li><strong>비겜홀리 · 아함카라의 뼈 위치 영상:</strong> <a href="https://www.youtube.com/watch?v=4SAUE3pyB0o" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=4SAUE3pyB0o</a></li>
+<li><strong>360GameTV · 숨겨진 상자 6개 영상 (영문):</strong> <a href="https://www.youtube.com/watch?v=Nooyd2yM7_w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Nooyd2yM7_w</a></li>
+<li><strong>360GameTV · 던전 인형 위치 영상 (영문):</strong> <a href="https://www.youtube.com/watch?v=-zyWRMkzeIs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=-zyWRMkzeIs</a></li>
+<li><strong>Verno · 소원 종결자와 촉매제 영상 (영문):</strong> <a href="https://www.youtube.com/watch?v=JvQ6GwZnztw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JvQ6GwZnztw</a></li>
+<li><strong>pryanie, tenrouken · Steam 지도 가이드:</strong> <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3260723092" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=3260723092</a></li>
+<li><strong>PC Gamer · 에레보스 문양 지도:</strong> <a href="https://www.pcgamer.com/destiny-2-shattered-throne-map" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/destiny-2-shattered-throne-map</a></li>
+<li><strong>TheGamer · 던전 가이드와 상자 사진:</strong> <a href="https://www.thegamer.com/destiny-2-shattered-throne-dungeon-complete-guide/" target="_blank" rel="noopener noreferrer">https://www.thegamer.com/destiny-2-shattered-throne-dungeon-complete-guide/</a></li>
+<li><strong>Shacknews · 던전 가이드와 전투 사진:</strong> <a href="https://www.shacknews.com/article/107607" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/107607</a></li>
+<li><strong>Shacknews · 소원 종결자 퀘스트:</strong> <a href="https://www.shacknews.com/article/107708" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/107708</a></li>
+<li><strong>Shacknews · 소원 종결자 촉매제 (2026년):</strong> <a href="https://www.shacknews.com/article/149708" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/149708</a></li>
+<li><strong>Vaexil · 조각난 왕관 가이드 (2026년):</strong> <a href="https://destiny2.vaexil.tv/guides/dungeons/the-shattered-throne" target="_blank" rel="noopener noreferrer">https://destiny2.vaexil.tv/guides/dungeons/the-shattered-throne</a></li>
+<li><strong>LoneWarden · 구간별 사진 가이드:</strong> <a href="https://lonewardengaming.com/d2-home-page/destinydungeons/shattered-throne-guide/" target="_blank" rel="noopener noreferrer">https://lonewardengaming.com/d2-home-page/destinydungeons/shattered-throne-guide/</a></li>
+<li><strong>Blueberries.gg · 드랍표 (2026년):</strong> <a href="https://www.blueberries.gg/weapons/shattered-throne-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/shattered-throne-loot-table/</a></li>
+<li><strong>데스티니피디아 · 던전 정보와 전경 사진:</strong> <a href="https://www.destinypedia.com/The_Shattered_Throne" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/The_Shattered_Throne</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (추천 던전 · 보상 단계):</strong> <a href="https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (무기·방어구·업적·칭호 한국어 이름):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

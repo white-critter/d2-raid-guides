@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
-  <title>데스티니 가디언즈 레이드 공략 모음</title>
-  <meta name="description" content="레이드 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <title>데스티니 가디언즈 레이드·던전 공략 모음</title>
+  <meta name="description" content="레이드·던전 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta name="theme-color" content="#0a0c10" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="데스티니 가디언즈 레이드 공략 모음" />
-  <meta property="og:title" content="데스티니 가디언즈 레이드 공략 모음" />
-  <meta property="og:description" content="레이드 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <meta property="og:site_name" content="데스티니 가디언즈 레이드·던전 공략 모음" />
+  <meta property="og:title" content="데스티니 가디언즈 레이드·던전 공략 모음" />
+  <meta property="og:description" content="레이드·던전 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/vog/images/hero_vog.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
@@ -317,6 +317,24 @@
         color: var(--accent-nav);
       }
 
+      /* 레이드 / 던전 전환: 정렬 단추보다 한 단계 크게 */
+      .kind-group .sort-btn {
+        padding: 7px 20px;
+        font-size: 1.15625rem;
+        font-weight: 800;
+      }
+
+      .kind-group small {
+        margin-inline-start: 6px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        opacity: 0.8;
+      }
+
+      .section-head {
+        scroll-margin-block-start: 16px;
+      }
+
       .grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -561,13 +579,13 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">레이드 목록으로 바로가기</a>
+  <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
   <div class="container">
     <header class="hero">
       <div>
         <span class="tag">데스티니 가디언즈</span>
-        <h1>레이드 공략 모음</h1>
-        <p class="lead">레이드 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
+        <h1>레이드·던전 공략 모음</h1>
+        <p class="lead">레이드나 던전을 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
       </div>
       <ul class="tips">
         <li><strong>핵심만 보기</strong>상단 버튼을 켜면 핵심 카드·지도·전멸기만 남습니다.</li>
@@ -605,8 +623,12 @@
 
       <div class="section-head">
         <div class="section-head-left">
-          <h2 class="section-title" id="grid-sort-title">공략 보기 (D2 출시 순)</h2>
-          <div class="sort-group" role="group" aria-label="레이드 정렬 기준">
+          <div class="sort-group kind-group" role="group" aria-label="공략 종류">
+            <button type="button" class="sort-btn" data-kind="raids" aria-pressed="true">레이드</button>
+            <button type="button" class="sort-btn" data-kind="dungeons" aria-pressed="false">던전</button>
+          </div>
+          <h2 class="visually-hidden" id="grid-sort-title">레이드 공략 (출시 순)</h2>
+          <div class="sort-group" role="group" aria-label="정렬 기준">
             <button type="button" class="sort-btn" data-sort="release" aria-pressed="true">출시 순</button>
             <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">쉬운 순</button>
             <button type="button" class="sort-btn" data-sort="desc" aria-pressed="false">어려운 순</button>
@@ -615,10 +637,13 @@
         <p class="diff-legend"><span class="diff-legend-label">난이도</span>
           <span class="diff" aria-hidden="true"><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
           <span class="diff-legend-text">1~10단계, 높을수록 어려움</span>
-          <span class="diff-legend-note">일반 모드 · 처음 가는 팀 체감 기준</span>
+          <span class="diff-legend-note">일반 모드로 처음 가는 팀 기준</span>
         </p>
       </div>
 
+      <!-- 두 목록은 한 상자에 둔다. 가린 쪽이 간격을 차지하지 않게 -->
+      <div>
+      <div id="raids" class="list-panel">
       <section class="grid" aria-label="레이드 목록">
         <a href="./last-wish/" class="raid-card active">
           <div class="raid-media">
@@ -750,6 +775,157 @@
           </div>
         </a>
       </section>
+      </div>
+
+      <div id="dungeons" class="list-panel">
+      <section class="grid" aria-label="던전 목록">
+        <!-- 던전 카드 시작: tools/build_dungeons.py 가 채움 -->
+        <a href="./dungeons/shattered-throne/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/shattered-throne/images/hero.webp" alt="조각난 왕관 첫 구간 에레보스의 푸른 폐허 전경" class="raid-thumb" width="1634" height="920" loading="lazy" />
+            <span class="diff" data-score="1"><span class="visually-hidden">난이도 10단계 중 1단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">1<small>/10</small></span><span class="diff-word">쉬움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>조각난 왕관</h2>
+            <p>잡몹을 잡아 구체를 모으고, 버프가 끝나기 전에 딜하는 던전입니다. 구간 지도 5장, 숨겨진 상자 6개, 소원 종결자 퀘스트 순서.</p>
+            <ul class="chip-row"><li>3네임드</li><li>포세이큰</li><li class="exotic">경이: 소원 종결자</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/pit-of-heresy/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/pit-of-heresy/images/hero.webp" alt="대검을 든 줄마크와 무릎 꿇은 군체 기사" class="raid-thumb" width="1920" height="1080" loading="lazy" />
+            <span class="diff" data-score="2"><span class="visually-hidden">난이도 10단계 중 2단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">2<small>/10</small></span><span class="diff-word">쉬움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>이단의 구덩이</h2>
+            <p>군체 검으로 기사·마법사·비명자를 각각 다르게 잡고, 공허 구체를 나르는 던전입니다. 한국어 지도 2장, 숨겨진 상자 2개, 제노파지 퀘스트 순서.</p>
+            <ul class="chip-row"><li>3네임드</li><li>섀도우킵</li><li class="exotic">경이: 제노파지</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/prophecy/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/prophecy/images/hero.webp" alt="보라색 하늘에 떠 있는 다이아몬드 구조물과 붉은 리본 길" class="raid-thumb" width="1600" height="900" loading="lazy" />
+            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>예언</h2>
+            <p>빛에 서면 빛, 그림자에 서면 어둠. 티끌을 모아 같은 색 발판을 정화하는 기믹 하나로 끝까지 갑니다. 황무지 지도 1장, 숨겨진 상자 2개, 단지 12개.</p>
+            <ul class="chip-row"><li>3네임드</li><li>무료</li><li>경이 없음</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/grasp-of-avarice/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/grasp-of-avarice/images/hero.webp" alt="동굴 호수 위에 매달린 거대한 붉은 구체" class="raid-thumb" width="1920" height="1080" loading="lazy" />
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>탐욕의 손아귀</h2>
+            <p>엔그램을 주워 30초 안에 수정에 반납하면 보스가 약해집니다. 함정 길 사진 10장, 지뢰 단추 9개, 숨겨진 상자 2개, 메시지 12개, 걀라르호른 촉매제 상자 3개.</p>
+            <ul class="chip-row"><li>3네임드</li><li>30주년</li><li class="exotic">경이: 걀라르호른</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/duality/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/duality/images/hero.webp" alt="붉은 악몽 세계로 바뀐 리바이어던 복도를 달리는 수호자들" class="raid-thumb" width="1280" height="720" loading="lazy" />
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>이중성</h2>
+            <p>종을 쳐 일반 세계와 악몽 세계를 오가며 깃발을 옮기는 기믹 하나로 끝까지 갑니다. 한국어 전투 지도 3장, 숨겨진 상자 2개, 억압된 기억 12개.</p>
+            <ul class="chip-row"><li>3네임드</li><li>마녀 여왕</li><li class="exotic">경이: 심장음영</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/spire-of-the-watcher/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/spire-of-the-watcher/images/hero.webp" alt="화성 협곡 너머로 보이는 감시자의 첨탑" class="raid-thumb" width="1280" height="720" loading="lazy" />
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>감시자의 첨탑</h2>
+            <p>전기공 버프로 노드를 순서대로 쏘는 기믹 하나로 끝까지 갑니다. 한국어 노드 지도 3장, 숨겨진 상자 2개, 사악한 메시지 6개.</p>
+            <ul class="chip-row"><li>3네임드</li><li>마녀 여왕</li><li class="exotic">경이: 욕구의 위계</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/ghosts-of-the-deep/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/ghosts-of-the-deep/images/hero.webp" alt="타이탄의 메탄 바다 밑에서 빛나는 난파선을 바라보는 수호자 세 명" class="raid-thumb" width="1600" height="900" loading="lazy" />
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>심해의 유령</h2>
+            <p>군체 문양을 외워 같은 문양에 빛의 흔적을 넣는 기믹 하나로 끝까지 갑니다. 한국어 지도 3장, 숨겨진 상자 2개, 어둠의 기억 12개.</p>
+            <ul class="chip-row"><li>3네임드</li><li>빛의 추락</li><li class="exotic">경이: 항해사</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/warlords-ruin/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/warlords-ruin/images/hero.webp" alt="눈 덮인 산 위에 초록빛이 새어 나오는 암흑기 성" class="raid-thumb" width="1600" height="900" loading="lazy" />
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>전쟁군주의 폐허</h2>
+            <p>소원 토템을 정화해 딜 시간을 여는 기믹 하나로 세 보스를 모두 잡습니다. 전투장 지도 4장, 숨겨진 상자 2개(후보 6곳 사진), 헤픈드의 뼈 10개, 촉매제 퍼즐 3곳.</p>
+            <ul class="chip-row"><li>3네임드</li><li>빛의 추락</li><li class="exotic">경이: 숨겨진 혈통</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/vespers-host/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/vespers-host/images/hero.webp" alt="부서진 우주 기지 사이에서 주황빛을 내뿜는 원형 이상 현상" class="raid-thumb" width="1999" height="1125" loading="lazy" />
+            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>베스퍼의 주인</h2>
+            <p>스캐너로 찾고 조작으로 쏘고 억압으로 터뜨리는 버프 세 가지를 돌려 씁니다. 한국어 지도 10장, 비밀 상자 2개, 숨겨진 메시지 6개, 장비 코드 9개, 촉매제 수정 4곳.</p>
+            <ul class="chip-row"><li>3네임드</li><li>최후의 형체</li><li class="exotic">경이: 얼음 파쇄기</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/sundered-doctrine/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/sundered-doctrine/images/hero.webp" alt="안개 낀 룰크의 피라미드 내부를 바라보는 수호자 세 명" class="raid-thumb" width="1600" height="900" loading="lazy" />
+            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>찢어낸 교리</h2>
+            <p>문양 세 개로 문장을 맞추는 기믹 하나로 끝까지 갑니다. 한국어 렌즈·문양 지도, 정답 문장 11개, 숨겨진 상자 2개, 실험실 벌레 9마리.</p>
+            <ul class="chip-row"><li>3네임드</li><li>최후의 형체</li><li class="exotic">경이: 최종성 관통</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a href="./dungeons/equilibrium/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/equilibrium/images/hero.webp" alt="파란 칼날을 세워 든 수호자와 뒤에서 빨간 칼날을 겨눈 사람" class="raid-thumb" width="1600" height="900" loading="lazy" />
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
+          </div>
+          <div class="raid-body">
+            <h2>평형</h2>
+            <p>그림자 웅덩이를 모아 버프를 키우고 그림자 힘으로 치는 기믹 하나로 끝까지 갑니다. 한국어 전투장 지도 2장, 숨겨진 상자 2개, 홀로크론 3개, 사잇길 퀘스트 순서.</p>
+            <ul class="chip-row"><li>3네임드</li><li>저항자</li><li class="exotic">경이: 가보</li></ul>
+            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <!-- 던전 카드 끝 -->
+      </section>
+      </div>
+      </div>
     </main>
 
     <footer>
@@ -759,41 +935,71 @@
 
   <script>
     (function () {
-      const grid = document.querySelector(".grid");
+      const head = document.querySelector(".section-head");
       const title = document.getElementById("grid-sort-title");
-      const buttons = Array.from(document.querySelectorAll(".sort-btn[data-sort]"));
-      if (!grid || buttons.length === 0) return;
-
-      const cards = Array.from(grid.querySelectorAll(".raid-card"));
-      cards.forEach((card, idx) => {
-        card.dataset.releaseOrder = String(idx);
-        const diff = card.querySelector(".diff[data-score]");
-        card.dataset.diffScore = diff ? diff.getAttribute("data-score") : "0";
+      const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
+      const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
+      const names = { raids: "레이드", dungeons: "던전" };
+      const orders = { release: "출시 순", asc: "쉬운 순", desc: "어려운 순" };
+      const panels = Object.keys(names).map((id) => {
+        const el = document.getElementById(id);
+        const grid = el.querySelector(".grid");
+        const cards = Array.from(grid.querySelectorAll(".raid-card"), (card, i) => ({
+          card,
+          i,
+          score: Number(card.querySelector(".diff[data-score]")?.dataset.score || 0),
+        }));
+        return { id, el, grid, cards };
       });
+      let kind = "raids";
+      let sort = "release";
 
-      const titles = {
-        release: "공략 보기 (D2 출시 순)",
-        asc: "공략 보기 (난이도 낮은 순)",
-        desc: "공략 보기 (난이도 높은 순)",
-      };
+      const press = (btns, key, value) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[key] === value)));
+      const label = () => { title.textContent = `${names[kind]} 공략 (${orders[sort]})`; };
 
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const mode = btn.getAttribute("data-sort") || "release";
-          const sorted = cards.slice().sort((a, b) => {
-            const oa = Number(a.dataset.releaseOrder);
-            const ob = Number(b.dataset.releaseOrder);
-            if (mode === "release") return oa - ob;
-            const da = Number(a.dataset.diffScore);
-            const db = Number(b.dataset.diffScore);
-            if (da !== db) return mode === "asc" ? da - db : db - da;
-            return oa - ob;
-          });
-          grid.append(...sorted);
-          buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-          if (title && titles[mode]) title.textContent = titles[mode];
+      // 가려 둔 목록도 브라우저 찾기(Ctrl+F)에 걸리도록 until-found 로 숨긴다
+      function show(next) {
+        kind = next;
+        for (const p of panels) {
+          if (p.id === kind) p.el.removeAttribute("hidden");
+          else p.el.setAttribute("hidden", "until-found");
+        }
+        press(kindBtns, "kind", kind);
+        label();
+      }
+
+      function order(next) {
+        sort = next;
+        for (const p of panels) {
+          const list = p.cards.slice().sort((a, b) =>
+            (sort === "release" ? 0 : sort === "asc" ? a.score - b.score : b.score - a.score) || a.i - b.i);
+          p.grid.append(...list.map((x) => x.card));
+        }
+        press(sortBtns, "sort", sort);
+        label();
+      }
+
+      kindBtns.forEach((b) => {
+        const count = document.createElement("small");
+        count.textContent = panels.find((p) => p.id === b.dataset.kind).cards.length;
+        b.append(count);
+        b.addEventListener("click", () => {
+          show(b.dataset.kind);
+          history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}`);
         });
       });
+      sortBtns.forEach((b) => b.addEventListener("click", () => order(b.dataset.sort)));
+      panels.forEach((p) => p.el.addEventListener("beforematch", () => show(p.id)));
+
+      function fromHash() {
+        const id = location.hash.slice(1);
+        if (!names[id]) return false;
+        show(id);
+        requestAnimationFrame(() => head.scrollIntoView());
+        return true;
+      }
+      if (!fromHash()) show("raids");
+      window.addEventListener("hashchange", fromHash);
     })();
   </script>
 </body>
