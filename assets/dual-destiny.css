@@ -1,0 +1,113 @@
+.dual-clock:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 26rem) auto;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--bg-rail);
+  font-size: 1rem;
+}
+
+.dual-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(224px, 20vw, 276px);
+  aspect-ratio: 1;
+}
+
+.dual-face::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+[data-dual-clock="9"] .dual-face::before {
+  mask: conic-gradient(transparent 60deg, black 60deg 300deg, transparent 300deg);
+}
+
+.dual-center, .dual-panel {
+  display: grid;
+  gap: .6rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.dual-panel h3, .dual-panel p {
+  margin: 0;
+}
+
+.dual-panel h3 {
+  color: var(--ink-primary);
+  font-size: 1.15rem;
+}
+
+.dual-center b {
+  font: 600 1.1rem var(--font-mono);
+  color: var(--accent-nav);
+}
+
+.dual-clock button {
+  cursor: pointer;
+  font: inherit;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: .4rem .75rem;
+}
+
+.dual-clock .dual-hour {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  inline-size: 42px;
+  block-size: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font: 600 1.1rem var(--font-mono);
+}
+
+.dual-clock button[aria-pressed="true"] {
+  background: var(--accent-nav);
+  color: var(--on-accent);
+}
+
+.dual-clock button.dual-hit {
+  background: var(--accent-goal);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px var(--accent-goal-soft);
+}
+
+.dual-clock button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.dual-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.dual-answer {
+  color: var(--accent-goal);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding-block: .25rem;
+}
+
+.dual-error {
+  color: var(--danger-ink);
+  font-size: 1rem;
+}
+
+@media (max-width: 880px) {
+  .dual-clock:not([hidden]) { grid-template-columns: repeat(2, auto); }
+  .dual-panel { grid-column: 1 / -1; grid-row: 2; }
+}

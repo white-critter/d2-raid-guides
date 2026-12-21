@@ -45,7 +45,7 @@ ORDER = [
 if MISSION:
     ORDER = [
         "whisper", "zero-hour", "presage", "vox-obscura", "seraph-shield", "avalon",
-        "starcrossed", "encore", "kells-fall", "derealize", "heliostat", "oblation",
+        "starcrossed", "dual-destiny", "encore", "kells-fall", "derealize", "heliostat", "oblation",
     ]
 # 허브 카드: 난이도 1~10 (던전끼리 비교, 3명 일반 모드), 필요한 팩
 HUB = {
@@ -139,7 +139,7 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk)$", "", visible)
+        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+)$", "", visible)
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):
         if not OK_LATIN.match(word):
             LATIN.setdefault(slug, {}).setdefault(word, f"{where}: {s[:70]}")
@@ -164,6 +164,7 @@ class Page:
         self.sw = 0
         self.tab = 0
         self.first_img = True
+        self.has_clock = False
 
     def r(self, s, where=""):
         return rich(self.slug, s, where)
@@ -240,6 +241,12 @@ class Page:
                 out.append(f'<figure class="diagram-figure">\n<div class="diagram-grid">\n{cells}\n</div>\n</figure>')
             elif "switch" in m:
                 out.append(self.switcher(m))
+            elif "clock" in m:
+                if m["clock"] not in (9, 12):
+                    bad(self.slug, "시계 단편 개수는 9개 또는 12개")
+                    continue
+                self.has_clock = True
+                out.append(f'<div id="clock-{m["clock"]}" class="diagram-figure dual-clock" data-dual-clock="{m["clock"]}" hidden></div>')
             elif "img" in m:
                 out.append(f'<figure class="diagram-figure">\n{self.img(m, self.eager())}\n{self.cap(m)}\n</figure>')
             else:
@@ -474,9 +481,14 @@ class Page:
             title = f"경이 {hit[0]['t'] if hit else '무기'} '{ex['name']}' · 촉매제 &amp; 드랍 테이블" if ex.get("catalyst", True) else f"경이 '{ex['name']}' &amp; 드랍 테이블"
         else:
             title = "드랍 테이블 &amp; 추천 속성"
-        if MISSION:
+        if L.get("class_items"):
+            title = "경이 직업 방어구 3종"
+        elif MISSION:
             title = f"경이 무기 ‘{esc(ex['name'])}’ 획득과 강화"
         out.append(self.head("드랍", title, L["lead"], "드랍"))
+        if L.get("class_items"):
+            out.append(self.switcher({"switch": "직업별 보상", "items": L["class_items"]}))
+            out.append(self.ul(L["items"], "경이"))
         if ex:
             link = f'../../weapons/#w={hit[1]["h"]}' if hit else "../../weapons/"
             out.append(
@@ -534,6 +546,10 @@ class Page:
             elif ex.get("catalyst", True):
                 own.append(("catalyst", f"'{ex['name']}' 촉매제 획득"))
             groups.append(("경이 무기", own))
+        elif d["loot"].get("class_items"):
+            groups.append(("경이 직업 방어구", [
+                (f"class-{x['hash']}", x["tab"] + " 획득") for x in d["loot"]["class_items"]
+            ]))
         n = sum(len(g[1]) for g in groups)
         self.total = n
         fs = "\n\n".join(
@@ -553,14 +569,17 @@ class Page:
         )
 
     def sources(self):
-        rows = [
-            f'<li><strong>{esc(a)}:</strong> <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(u)}</a></li>'
-            for a, u in self.d["sources"]
-            + [
+        if self.d["loot"].get("class_items"):
+            official = [["번지 공식 매니페스트 (임무·업적·경이 직업 방어구 이름과 이미지)", "https://www.bungie.net/Platform/Destiny2/Manifest/"]]
+        else:
+            official = [
                 ["번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상)", "https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0"]
                 if MISSION else ["번지 공식 9.7.0 업데이트 노트 (추천 던전 · 보상 단계)", "https://www.bungie.net/7/ko/news/article/destiny_update_9_7_0"],
                 ["번지 공식 매니페스트 (임무·무기 이름과 이미지)" if MISSION else "번지 공식 매니페스트 (무기·방어구·업적·칭호 한국어 이름)", "https://www.bungie.net/Platform/Destiny2/Manifest/"],
             ]
+        rows = [
+            f'<li><strong>{esc(a)}:</strong> <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(u)}</a></li>'
+            for a, u in self.d["sources"] + official
         ]
         doubt = self.d.get("doubt") or []
         extra = ""
@@ -578,10 +597,12 @@ class Page:
         hero = self.img(d["hero"], True).replace(' width="', ' fetchpriority="high" width="', 1)
         body = [self.prep(), self.terms()] + [self.section(s) for s in d["sections"]]
         body += [self.chests(), self.triumphs(), self.loot(), self.checklist()]
-        tabs = [("sec-prep", "준비"), ("sec-terms", "공용 기믹")] + [(s["id"], s["tab"]) for s in d["sections"]]
+        tabs = [("sec-prep", "준비"), ("sec-terms", d["terms"].get("tab", "공용 기믹"))] + [(s["id"], s["tab"]) for s in d["sections"]]
         tabs += [("sec-chests", d["chests"].get("tab", "상자/수집품")), ("sec-challenges", "업적")]
         loot_label = "경이/드랍" if d["loot"].get("exotic") else "드랍"
-        tabs += [("sec-loot", "경이/강화" if MISSION else loot_label), ("sec-checklist", "체크리스트")]
+        if MISSION:
+            loot_label = "경이 방어구" if d["loot"].get("class_items") else "경이/강화"
+        tabs += [("sec-loot", loot_label), ("sec-checklist", "체크리스트")]
         nav = "\n".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in tabs)
         stats = "\n".join(f'<div class="stat-pill">\n<span class="stat-label">{esc(a)}</span>\n<strong>{self.r(b, "통계")}</strong>\n</div>' for a, b in d["stats"])
         if len(d["stats"]) != 4:
@@ -589,6 +610,9 @@ class Page:
         badges = '<span class="badge badge-gold">업데이트 9.7.0 \'업적의 기념비\' 기준</span>\n' + f'<span class="badge badge-cyan">{self.r(d["champs"], "용사")}</span>'
         desc = esc(plain(d["blurb"]))
         key = f"d2_{GROUP[:-1]}_" + slug.replace("-", "_") + "_checklist_v1"
+        extra_assets = ""
+        if self.has_clock:
+            extra_assets = f'\n<link rel="stylesheet" href="../../assets/dual-destiny.css?v={VER}" />\n<script src="../../assets/dual-destiny.js?v={VER}" defer></script>'
         text = f"""<!DOCTYPE html>
 <!-- tools/build_dungeons.py 가 tools/{GROUP}/{slug}.json 으로 만든 파일. 직접 고치지 않는다. -->
 <html lang="ko" data-theme="orbit">
@@ -614,7 +638,7 @@ class Page:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
 <link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
-<script src="../../assets/guide.js?v={VER}" defer></script>
+<script src="../../assets/guide.js?v={VER}" defer></script>{extra_assets}
 </head>
 <body data-storage-key="{key}">
 <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -694,7 +718,9 @@ def hub_cards():
         bars = "".join('<i class="on"></i>' if i < score else "<i></i>" for i in range(10))
         ex = d["loot"].get("exotic")
         if MISSION:
-            chips = [f'<li class="exotic">{esc(ex["name"])}</li>', f'<li>{esc(d["focus"])}</li>', f'<li>최고급 작전 · {len(d["sections"])}구간</li>']
+            reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]
+            location = d.get("destination", "최고급 작전")
+            chips = [f'<li class="exotic">{esc(reward)}</li>', f'<li>{esc(d["focus"])}</li>', f'<li>{esc(location)} · {len(d["sections"])}구간</li>']
         else:
             chips = [f"<li>{len([s for s in d['sections'] if s['num'].endswith('넴')])}네임드</li>", f"<li>{pack}</li>"]
             chips.append(f'<li class="exotic">경이: {esc(ex["name"])}</li>' if ex else "<li>경이 없음</li>")
