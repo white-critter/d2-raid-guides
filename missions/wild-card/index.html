@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/wild-card.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>와일드카드 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="와일드카드 · 사냥법 획득 공략. 케이드와 까마귀의 야영지를 세우고, 절벽 지름길과 동굴의 에테르 통을 찾아 사냥법을 받습니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="와일드카드 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="와일드카드 · 사냥법 획득 공략. 케이드와 까마귀의 야영지를 세우고, 절벽 지름길과 동굴의 에테르 통을 찾아 사냥법을 받습니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/wild-card/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/wild-card/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_wild_card_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">와일드카드</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">야영지</a>
+<a href="#sec-step-2">잠복 지점</a>
+<a href="#sec-step-3">에테르 반납</a>
+<a href="#sec-chests">조사 지점</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="사냥법으로 황금 총 사격을 준비하는 수호자 · 번지">
+<img src="./images/hero.jpg" alt="사냥법으로 황금 총 사격을 준비하는 수호자" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최후의 형체 · 경이 임무</span>
+</div>
+<h1>와일드카드 경이 임무 공략</h1>
+<p class="hero-desc">케이드와 까마귀의 야영지를 세우고, 절벽 지름길과 동굴의 에테르 통을 찾아 사냥법을 받습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>창백한 심장</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>사냥법</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘와일드카드’ 퀘스트를 추적하세요. 목표 보상은 경이 저격총 ‘사냥법’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>최후의 형체 캠페인 이후 고스트의 <a href="../hope/#sec-step-1">필연적 영웅</a>을 진행합니다. 여왕들 제1부를 마치고 미카-10과 대화한 뒤 잃어버린 도시에서 케이드-6에게 받습니다.</li>
+<li>착륙으로 이동해 바로 오른쪽 통로와 붉은 계단을 따라 잃어버린 도시 쪽으로 올라가세요. 지붕의 포털 옆 임무 깃발을 사용합니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>날아다니는 섕크를 먼 거리에서 쏠 정밀 무기와 스크립을 멀리서 처리할 광역 무기를 준비하세요.</li>
+<li>야영지 복귀 때마다 대화가 끝나야 다음 조사·명상 표식이 보입니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">와일드카드 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">조사 지점</th>
+<td>발밑의 상호작용 표시</td>
+<td>사람 모양 덤불과 물웅덩이 확인</td>
+</tr>
+<tr>
+<th scope="row">명상</th>
+<td>야영지 대화 후</td>
+<td>천막에서 상호작용해 시간 보내기</td>
+</tr>
+<tr>
+<th scope="row">지름길</th>
+<td>두 번째 명상 뒤</td>
+<td>첫 조사 지점 절벽 아래에서 사용</td>
+</tr>
+<tr>
+<th scope="row">암흑 에테르</th>
+<td>마지막 동굴에서 스크립이 떨어뜨림</td>
+<td>중앙 통에 10개씩 반납</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>흔적 조사와 야영지 · 전쟁 야수</h2>
+<p class="section-lead">처음 만나는 동굴 입구를 기억해 두세요. 조사와 사냥, 지름길 이용 때 세 번 방문합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>흔적 세 곳</mark>을 조사하고 야영지를 세운 뒤 전쟁 야수를 추격합니다.</p>
+<p class="key-roles">조사 1명 · 나머지는 스크립과 포탑 제거</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">흔적 조사</span>
+<span class="key-step-desc">다리 건너 덤불 → 폭포 → 다리 아래</span>
+</li>
+<li>
+<span class="key-step-title">야영지 설치</span>
+<span class="key-step-desc">천막과 모닥불, 수집기 설치</span>
+</li>
+<li>
+<span class="key-step-title">에테르 수집</span>
+<span class="key-step-desc">스크립과 전쟁 야수가 있는 곳 훑기</span>
+</li>
+<li>
+<span class="key-step-title">신호 추적</span>
+<span class="key-step-desc">덤불 앞 흔적 → 동굴 기갑단 시신</span>
+</li>
+<li>
+<span class="key-step-title">야수 처치</span>
+<span class="key-step-desc">주황색 장벽 안으로 따라가기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>스크립이 발밑에서 터지면 연쇄 폭발에 휘말립니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>장벽을 통과해 호위 적을 줄이고 전쟁 야수를 공격합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“덤불 앞” · “폭포 아래” · “장벽 안”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">조사 지점 순서</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="조사 지점 순서 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-1-v1" aria-selected="true" tabindex="0">첫 덤불</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-1-v2" aria-selected="false" tabindex="-1">아치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-1-v3" aria-selected="false" tabindex="-1">물웅덩이</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다리 건너 동굴 앞의 사람 모양 덤불과 조사 지점 · The Escapist">
+<img src="./images/trail-1.jpg" alt="다리 건너 동굴 앞의 사람 모양 덤불과 조사 지점" class="zoomable-img" width="1920" height="1080" />
+</button>
+<figcaption>다리 건너 동굴 앞의 사람 모양 덤불과 조사 지점 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 조사 후 폭포를 향해 통과할 돌 아치 · The Escapist">
+<img src="./images/trail-2.jpg" alt="첫 조사 후 폭포를 향해 통과할 돌 아치" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>첫 조사 후 폭포를 향해 통과할 돌 아치 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다리 아래 폭포에서 조사할 물가 · The Escapist">
+<img src="./images/trail-3.jpg" alt="다리 아래 폭포에서 조사할 물가" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>다리 아래 폭포에서 조사할 물가 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="야영지를 설치한 뒤 다시 조사할 동굴 앞 덤불과 시체 · The Escapist">
+<img src="./images/trail-7.jpg" alt="야영지를 설치한 뒤 다시 조사할 동굴 앞 덤불과 시체" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>야영지를 설치한 뒤 다시 조사할 동굴 앞 덤불과 시체 · The Escapist (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">야영지와 사냥</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="야영지와 사냥 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-2-v1" aria-selected="true" tabindex="0">야영지</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-2-v2" aria-selected="false" tabindex="-1">전투 시작</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-2-v3" aria-selected="false" tabindex="-1">장벽</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="천막과 모닥불을 설치할 언덕 · The Escapist">
+<img src="./images/trail-4.jpg" alt="천막과 모닥불을 설치할 언덕" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>천막과 모닥불을 설치할 언덕 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="동굴 안에서 조사할 기갑단 시신 · The Escapist">
+<img src="./images/trail-5.jpg" alt="동굴 안에서 조사할 기갑단 시신" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>동굴 안에서 조사할 기갑단 시신 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전쟁 야수를 따라 들어갈 주황색 장벽 · The Escapist">
+<img src="./images/trail-6.jpg" alt="전쟁 야수를 따라 들어갈 주황색 장벽" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>전쟁 야수를 따라 들어갈 주황색 장벽 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NxQY9MX5Z2k" data-yt-start="0" data-caption="한국어 플레이 전반부 (ND_Destiny)">
+<img src="./images/yt_NxQY9MX5Z2k.jpg" alt="한국어 플레이 전반부 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>한국어 플레이 전반부 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=NxQY9MX5Z2k" target="_blank" rel="noopener">YouTube에서 열기</a> (ND_Destiny)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="73" data-caption="세 곳 조사와 야영지 설치 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="세 곳 조사와 야영지 설치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:13부터</span>
+</button>
+<figcaption>세 곳 조사와 야영지 설치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=73s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="299" data-caption="전쟁 야수 추격 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="전쟁 야수 추격 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:59부터</span>
+</button>
+<figcaption>전쟁 야수 추격 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=299s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>시작 지점 왼쪽 다리를 건너 동굴 왼쪽 사람 모양 덤불 앞을 조사합니다. 큰 돌 아치를 지나 폭포 앞 진흙을 조사하고, 뒤돌아 다리 아래 두 번째 물웅덩이를 찾습니다.</li>
+<li>표시된 야영지에 천막, 모닥불, 암흑 에테르 수집기를 전부 설치합니다. 되돌아가 다리 아래까지 적을 잡고 바닥에 떨어진 암흑 에테르를 주우세요.</li>
+<li>신호가 뜨면 동굴 앞 시체가 모인 덤불을 조사합니다. 안으로 들어가 포탑을 부수고 집결 깃발 자리 옆에 쓰러진 기갑단을 조사하면 큰 전쟁 야수가 나타납니다.</li>
+<li>체력을 한 칸씩 깎을 때마다 야수가 주황색 장벽 안으로 숨습니다. 안으로 걸어 들어가 주변 적을 정리하고 다시 야수를 공격하세요. 반대편에서도 반복합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 조사 표식을 따라가고 다른 사람은 시야가 트이는 다리 쪽에서 스크립을 먼저 잡습니다.</li>
+<li>혼자라면 장벽 안쪽의 마법사와 포탑부터 처리하고 야수의 돌진을 옆으로 피하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>첫 덤불을 조사하기 전 동굴 깊숙이 들어가면 다음 목표가 뜨지 않습니다.</li>
+<li>야영지로 돌아가라는 표식이 뜨기 전에 암흑 에테르를 전부 주웠는지 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>어둠그림자 여섯 곳과 절벽 지름길</h2>
+<p class="section-lead">야영지의 섕크를 정리하고 에테르가 샌 자국을 조사한 뒤 대화를 들으세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">어둠그림자를 지우고 <mark>절벽 아래 지름길</mark>로 이동합니다.</p>
+<p class="key-roles">지역 양쪽 분담 · 잠복 지점에서 섕크 집중</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">첫 명상</span>
+<span class="key-step-desc">야영지 대화가 끝나면 천막 사용</span>
+</li>
+<li>
+<span class="key-step-title">네 곳 정리</span>
+<span class="key-step-desc">양쪽 두 곳씩 마법사와 오우거 처치</span>
+</li>
+<li>
+<span class="key-step-title">두 곳 더 정리</span>
+<span class="key-step-desc">새로 나타난 예속자와 부하 처치</span>
+</li>
+<li>
+<span class="key-step-title">두 번째 명상</span>
+<span class="key-step-desc">까마귀 대화 → 천막 → 지름길</span>
+</li>
+<li>
+<span class="key-step-title">대형 섕크 공격</span>
+<span class="key-step-desc">면역이 뜰 때마다 작은 섕크부터</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>절벽 아래 작은 턱을 넘겨 뛰면 추락합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>작은 섕크를 정리하고 면역이 풀리는 순간 화력을 모읍니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“네 곳 끝” · “예속자 둘” · “아래 발판”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">어둠그림자와 증원</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="어둠그림자와 증원 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-3-v1" aria-selected="true" tabindex="0">첫 네 곳</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-3-v2" aria-selected="false" tabindex="-1">추가 두 곳</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="어둠그림자와 바로 밑의 굴복자 무리 · The Escapist">
+<img src="./images/stakeout-1.jpg" alt="어둠그림자와 바로 밑의 굴복자 무리" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>어둠그림자와 바로 밑의 굴복자 무리 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다시 나타난 어둠그림자 아래의 전투 위치 · The Escapist">
+<img src="./images/stakeout-2.jpg" alt="다시 나타난 어둠그림자 아래의 전투 위치" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>다시 나타난 어둠그림자 아래의 전투 위치 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">절벽 지름길과 잠복</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="절벽 지름길과 잠복 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-4-v1" aria-selected="true" tabindex="0">발밑</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-4-v2" aria-selected="false" tabindex="-1">안쪽</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-4-v3" aria-selected="false" tabindex="-1">잠복</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 조사 지점 절벽 아래로 내려다본 착지점 · The Escapist">
+<img src="./images/stakeout-3.jpg" alt="첫 조사 지점 절벽 아래로 내려다본 착지점" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>첫 조사 지점 절벽 아래로 내려다본 착지점 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="절벽 옆 작은 동굴로 이어지는 지름길 · Shacknews">
+<img src="./images/stakeout-4.jpg" alt="절벽 옆 작은 동굴로 이어지는 지름길" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>절벽 옆 작은 동굴로 이어지는 지름길 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잠복 지점에서 건너편 섕크를 공격하는 시야 · The Escapist">
+<img src="./images/stakeout-5.jpg" alt="잠복 지점에서 건너편 섕크를 공격하는 시야" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>잠복 지점에서 건너편 섕크를 공격하는 시야 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="454" data-caption="어둠그림자 정리 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="어둠그림자 정리 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:34부터</span>
+</button>
+<figcaption>어둠그림자 정리 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=454s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="579" data-caption="지름길 내려가는 위치 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="지름길 내려가는 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:39부터</span>
+</button>
+<figcaption>지름길 내려가는 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=579s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="604" data-caption="섕크 유인과 면역 해제 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="섕크 유인과 면역 해제 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:04부터</span>
+</button>
+<figcaption>섕크 유인과 면역 해제 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=604s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 명상 후 양쪽에 두 곳씩 나타난 어둠그림자 밑에서 강한 적을 처치합니다. 네 곳을 정리하면 새로 두 곳이 생깁니다. 각 지점의 예속자와 주변 적을 처치하세요.</li>
+<li>야영지에서 까마귀와 대화하고 다시 명상합니다. 처음 조사했던 동굴 앞 덤불 쪽으로 돌아가 절벽 바로 아래 작은 발판에 착지한 뒤 상호작용합니다.</li>
+<li>굴절에서 쓰러진 몰락자를 조사하고 잠복 위치에서 기다리세요. 작은 섕크를 잡아 대형 섕크를 유인하고 면역이 뜰 때마다 주변 섕크를 제거합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>둘 이상이면 먼저 양쪽을 나눠 잡고 예속자부터 합류합니다.</li>
+<li>혼자라면 한쪽 두 곳을 연달아 처리한 뒤 반대편으로 건너가세요. 잠복 지점에서는 사거리 긴 무기가 편합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>어둠그림자 아래 마법사나 오우거가 남아 있으면 계속 떠 있습니다.</li>
+<li>야영지에서 두 번째 명상을 마쳐야 지름길 이용 표식이 뜹니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>동굴 전투와 마지막 무전</h2>
+<p class="section-lead">지름길로 야영지에 돌아가 대화를 듣고 등 뒤 표식을 조사합니다. 동굴에서는 먼저 기둥에 붙은 통부터 찾으세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">보스가 숨으면 <mark>암흑 에테르 10개</mark>를 통에 넣습니다.</p>
+<p class="key-roles">스크립 처리 · 에테르 회수와 반납</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">보스 공격</span>
+<span class="key-step-desc">파랗게 빛나는 부위 조준</span>
+</li>
+<li>
+<span class="key-step-title">스크립 유인</span>
+<span class="key-step-desc">보스가 숨으면 굴복자부터 정리</span>
+</li>
+<li>
+<span class="key-step-title">통에 반납</span>
+<span class="key-step-desc">에테르 10개마다 보스 재등장</span>
+</li>
+<li>
+<span class="key-step-title">야영지 복귀</span>
+<span class="key-step-desc">모닥불에서 마지막 대화 듣기</span>
+</li>
+<li>
+<span class="key-step-title">탑 방문</span>
+<span class="key-step-desc">무전 교신 → 케이드-6에게 보상</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>반납 중 스크립이 접근하면 상호작용을 멈추고 먼저 거리를 벌리세요.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>암흑 에테르 반납 후 돌아오는 보스의 파란 약점을 집중 공격합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“보스 숨음” · “통에 반납” · “열 개”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">동굴에서 볼 것</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="동굴에서 볼 것 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-5-v1" aria-selected="true" tabindex="0">약점</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-5-v2" aria-selected="false" tabindex="-1">증원</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-wild-card-5-v3" aria-selected="false" tabindex="-1">반납</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="근접한 동굴 보스의 푸른 약점 · The Escapist">
+<img src="./images/canister-1.jpg" alt="근접한 동굴 보스의 푸른 약점" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>근접한 동굴 보스의 푸른 약점 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보스가 물러나면 기둥 주변에 나타나는 적 · The Escapist">
+<img src="./images/canister-2.jpg" alt="보스가 물러나면 기둥 주변에 나타나는 적" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>보스가 물러나면 기둥 주변에 나타나는 적 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-wild-card-5-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 기둥의 암흑 에테르 통 · The Escapist">
+<img src="./images/canister-3.jpg" alt="중앙 기둥의 암흑 에테르 통" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>중앙 기둥의 암흑 에테르 통 · The Escapist (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="H5_jIWkaieg" data-yt-start="0" data-caption="한국어 플레이 후반부 (ND_Destiny)">
+<img src="./images/yt_H5_jIWkaieg.jpg" alt="한국어 플레이 후반부 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>한국어 플레이 후반부 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=H5_jIWkaieg" target="_blank" rel="noopener">YouTube에서 열기</a> (ND_Destiny)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="763" data-caption="동굴 전투와 에테르 반납 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="동굴 전투와 에테르 반납 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">12:43부터</span>
+</button>
+<figcaption>동굴 전투와 에테르 반납 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=763s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="916" data-caption="탑의 무전 듣기 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="탑의 무전 듣기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">15:16부터</span>
+</button>
+<figcaption>탑의 무전 듣기 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=916s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>동굴 보스의 머리와 어깨에서 파란 부분을 공격합니다. 체력 한 칸이 줄면 보스가 빠지고 굴복자가 나옵니다. 적을 잡다 보면 스크립이 섞여 나옵니다.</li>
+<li>스크립을 멀리서 처치해 암흑 에테르를 줍고 기둥에 있는 통으로 가져갑니다. 반납 수가 10이 되면 보스가 돌아옵니다. 다음 후퇴에도 10개를 모아 반납하고 끝까지 처치합니다.</li>
+<li>야영지 모닥불 옆 대화를 들은 뒤 잃어버린 도시의 옛 탑으로 돌아오세요. 무전기에서 교신을 듣고 상자 옆의 케이드-6에게 말을 겁니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>반납자를 호위하는 사람은 통 쪽으로 달려드는 스크립부터 쏩니다.</li>
+<li>혼자라면 기둥을 엄폐물 삼아 한쪽씩 정리하고 폭발이 끝난 자리에서 에테르를 줍습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>소지한 에테르와 반납한 수를 구별하세요. 10개를 주워도 통에 넣어야 보스가 나옵니다.</li>
+<li>야영지 대화와 탑의 무전은 별도 단계입니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>조사 지점 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">임무 깃발과 지름길, 마지막 무전기는 서로 다른 장소에 있습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>시작 · 잃어버린 도시</h3>
+<p>케이드에게 받은 뒤 착륙 쪽에서 역으로 올라옵니다. 지붕에 도착하면 포털에 올라서기 전에 깃발을 찾으세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="케이드-6가 주는 와일드카드 퀘스트 · Shacknews">
+<img src="./images/find-1.jpg" alt="케이드-6가 주는 와일드카드 퀘스트" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="착륙 지점에서 임무 깃발로 올라가는 오른쪽 길 · The Escapist">
+<img src="./images/find-4.jpg" alt="착륙 지점에서 임무 깃발로 올라가는 오른쪽 길" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>중반 · 절벽 지름길</h3>
+<p>지도에서 위치를 맞춘 뒤 첫 조사 장소의 사람 모양 덤불 아래를 봅니다. 동굴 입구 바로 옆에서 아래로 내려갑니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="창백한 심장 지도에서 지름길이 있는 위치 · The Escapist">
+<img src="./images/find-2.jpg" alt="창백한 심장 지도에서 지름길이 있는 위치" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>마지막 · 무전 교신</h3>
+<p>탑 바깥쪽의 장비 상자 위 무전기에서 교신을 끝까지 듣고 케이드에게 가세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잃어버린 도시 탑의 무전기 · The Escapist">
+<img src="./images/find-3.jpg" alt="잃어버린 도시 탑의 무전기" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="_ZvXl06lJro" data-yt-start="0" data-caption="한국어 퀘스트 수령과 보상 확인 (롱탐의 Game Hub)">
+<img src="./images/yt__ZvXl06lJro.jpg" alt="한국어 퀘스트 수령과 보상 확인 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>한국어 퀘스트 수령과 보상 확인 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=_ZvXl06lJro" target="_blank" rel="noopener">YouTube에서 열기</a> (롱탐의 Game Hub)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Kv3NAtefDec" data-yt-start="60" data-caption="임무 깃발 진입 (Aztecross)">
+<img src="./images/yt_Kv3NAtefDec.jpg" alt="임무 깃발 진입 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:00부터</span>
+</button>
+<figcaption>임무 깃발 진입 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=Kv3NAtefDec&amp;t=60s" target="_blank" rel="noopener">YouTube에서 열기</a> (Aztecross)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>두 장의 카드</h3>
+</div>
+<p><strong>조건:</strong> "와일드카드" 퀘스트를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 임무 완료 뒤 무전과 케이드 대화까지 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>사냥법 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제의 무기로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 정밀 공격이 쉬운 적을 조준하고 특수 화기 탄약을 꾸준히 확보하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘사냥법’ 획득과 강화</h2>
+<p class="section-lead">사냥법은 탑에 돌아와 교신을 들은 뒤 받습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="사냥법 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="사냥법 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>사냥법 (태양 경이 저격총)</h3>
+<p>케이드-6와 대화해 사냥법을 받습니다.</p>
+<ul class="bullet-list">
+<li>힘의 보주를 줍거나 정밀 공격을 적중시켜 충전한 뒤 재장전을 길게 눌러 황금 총 사격을 준비합니다.</li>
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li><strong>케이드의 응징:</strong> 힘의 보주를 획득하거나 정밀 적중을 기록하여 이 무기의 궁극기 게이지를 충전합니다. 게이지가 가득 차면, [대체 무기 동작] : 황금 총을 발사합니다.</li>
+<li><strong>정밀 공격 전문가:</strong> 이 무기는 표적 획득, 조준 속도, 피격 반동 저항 지속 보너스를 획득합니다. 무기의 궁극기 모드가 활성화되면 보너스가 증가합니다.</li>
+<li><strong>촉매제 효과 행운의 한방:</strong> 정밀 결정타 이후 재장전하면, 정밀 타격 시 예비 탄창에서 탄약이 충전됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2905188646">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>와일드카드 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 흔적 조사와 야영지 · 전쟁 야수</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 어둠그림자 여섯 곳과 절벽 지름길</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 동굴 전투와 마지막 무전</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>조사 지점 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>시작 · 잃어버린 도시</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>중반 · 절벽 지름길</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>마지막 · 무전 교신</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3891840283" /><span>두 장의 카드</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3786958609" /><span>사냥법 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;사냥법&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 조사부터 보상 수령까지:</strong> <a href="https://www.shacknews.com/article/140106/still-hunt-wild-card-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/140106/still-hunt-wild-card-destiny-2</a></li>
+<li><strong>The Escapist · 조사 지점과 지름길 사진:</strong> <a href="https://www.escapistmagazine.com/destiny-2-how-to-complete-wild-card-and-get-still-hunt/" target="_blank" rel="noopener noreferrer">https://www.escapistmagazine.com/destiny-2-how-to-complete-wild-card-and-get-still-hunt/</a></li>
+<li><strong>Destinypedia · 경이 임무 목록과 보상:</strong> <a href="https://www.destinypedia.com/Exotic_Mission" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Exotic_Mission</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

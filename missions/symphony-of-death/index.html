@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/symphony-of-death.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>죽음의 교향곡 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="죽음의 교향곡 · 죽음전달자 획득 공략. 달에서 두개골의 능력과 저주받은 자의 합창을 이어 진행합니다. 뼈 세 종류를 모은 뒤 죽음노래를 끊고 죽음전달자를 받으세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="죽음의 교향곡 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="죽음의 교향곡 · 죽음전달자 획득 공략. 달에서 두개골의 능력과 저주받은 자의 합창을 이어 진행합니다. 뼈 세 종류를 모은 뒤 죽음노래를 끊고 죽음전달자를 받으세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/symphony-of-death/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/symphony-of-death/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_symphony_of_death_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">죽음의 교향곡</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">두개골의 능력</a>
+<a href="#sec-step-2">뼈 수집</a>
+<a href="#sec-step-3">죽음노래</a>
+<a href="#sec-chests">금고와 상자</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/9</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="달에서 군체의 힘을 조사하는 에리스 몬 · 번지">
+<img src="./images/hero.jpg" alt="달에서 군체의 힘을 조사하는 에리스 몬" class="zoomable-img" fetchpriority="high" width="717" height="297" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">섀도우킵 · 경이 퀘스트</span>
+</div>
+<h1>죽음의 교향곡 경이 퀘스트 공략</h1>
+<p class="hero-desc">달에서 두개골의 능력과 저주받은 자의 합창을 이어 진행합니다. 뼈 세 종류를 모은 뒤 죽음노래를 끊고 죽음전달자를 받으세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>달</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>죽음전달자</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘죽음의 교향곡’ 퀘스트를 추적하세요. 목표 보상은 경이 로켓 발사기 ‘죽음전달자’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>섀도우킵 캠페인을 끝내고 에리스 몬의 ‘사이 모타의 기억’을 확인하세요. 이미 죽음의 교향곡을 받았다면 바로 뼈의 마법진으로 가세요.</li>
+<li>‘달의 탐험가’ 현상금의 세 구역 상자를 열어 방화벽 데이터 파편을 받고 K1 계시 끝의 시스템 코어 금고를 엽니다.</li>
+<li>전기 능력으로 달의 악몽을 처치해 목걸이를 복원하세요. 에리스가 있는 쪽 차원문을 통과해 대화하고 옆의 상자를 여세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>전기 능력과 마법사 보호막을 빠르게 부술 무기를 챙기세요.</li>
+<li>진홍빛 요새에서는 승강기가 멈출 때마다 목표 마법사의 이름을 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">죽음의 교향곡 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">뼈의 마법진</th>
+<td>지옥문 아래 군체 지하 통로</td>
+<td>처음과 마지막 임무 모두 여기서 시작합니다.</td>
+</tr>
+<tr>
+<th scope="row">비명 기록</th>
+<td>기본 적과 정예, 보스 처치</td>
+<td>각 진행도가 다릅니다. 달에서 빠르게 오릅니다.</td>
+</tr>
+<tr>
+<th scope="row">아리아</th>
+<td>마법사가 노래를 시작할 때</td>
+<td>남은 시간이 끝나기 전에 노래하는 적을 공격하세요.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>두개골의 능력 · 의식 중단</h2>
+<p class="section-lead">달 표면에서 지옥문 한가운데로 뛰어들지 마세요. 궁수의 시위 동쪽의 초록빛 군체 입구로 들어가 지하에서 접근합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">뼈의 마법진 안으로 들어가 <mark>침묵의 두개골</mark>을 회수하세요.</p>
+<p class="key-roles">길 찾기 1 · 군체 처리와 목표 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">지하로 진입</span>
+<span class="key-step-desc">궁수의 시위 동쪽 큰 문에서 내려가기</span>
+</li>
+<li>
+<span class="key-step-title">임무 시작</span>
+<span class="key-step-desc">뼈의 마법진 안쪽 퀘스트 표시 조사</span>
+</li>
+<li>
+<span class="key-step-title">의식 중단</span>
+<span class="key-step-desc">빛나는 구체를 따라가 의식 중인 군체 처치</span>
+</li>
+<li>
+<span class="key-step-title">두개골 전달</span>
+<span class="key-step-desc">전투 후 목표물을 챙겨 에리스에게 복귀</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>지상에서 목표만 따라 절벽으로 가면 입구를 놓칩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“지하 입구” · “의식방” · “두개골 획득”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">뼈의 마법진 진입</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="뼈의 마법진 진입 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-1-v1" aria-selected="true" tabindex="0">군체 입구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-1-v2" aria-selected="false" tabindex="-1">지하 통로</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-1-v3" aria-selected="false" tabindex="-1">의식 장소</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="궁수의 시위 동쪽에 있는 지하 통로 입구입니다. · GosuNoob">
+<img src="./images/skull-1.webp" alt="궁수의 시위 동쪽에 있는 지하 통로 입구입니다." class="zoomable-img" width="1024" height="576" />
+</button>
+<figcaption>궁수의 시위 동쪽에 있는 지하 통로 입구입니다. · GosuNoob (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지하로 내려가 목표 표시를 따라갑니다. · 비겜홀리">
+<img src="./images/skull-2.webp" alt="지하로 내려가 목표 표시를 따라갑니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>지하로 내려가 목표 표시를 따라갑니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="군체 의식이 열리는 방 안으로 들어갑니다. · 비겜홀리">
+<img src="./images/skull-3.webp" alt="군체 의식이 열리는 방 안으로 들어갑니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>군체 의식이 열리는 방 안으로 들어갑니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wkAyc7Ft3og" data-yt-start="0" data-caption="사이 모타의 기억부터 뼈 수집까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_wkAyc7Ft3og.jpg" alt="사이 모타의 기억부터 뼈 수집까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>사이 모타의 기억부터 뼈 수집까지 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=wkAyc7Ft3og" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>궁수의 시위 동쪽 절벽의 녹색 군체 문으로 들어가 지하의 넓은 원형 공간까지 내려갑니다. 뼈의 마법진에서 두개골의 능력을 시작하고 떠 있는 작은 빛을 따라가세요.</li>
+<li>문 안쪽에서 군체의 의식을 끊습니다. 교전을 끝낸 뒤 두개골 획득과 에리스 몬에게 돌아가라는 안내를 확인하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>길을 아는 사람이 먼저 입구에 서 주면 지도상 높이 차이가 있어도 찾아가기 쉽습니다.</li>
+<li>혼자라면 방 입구에서 저격하는 적부터 처치하고 안쪽으로 이동하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>임무가 안 보이면 사이 모타의 기억 보상 상자까지 열었는지 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>뼈 세 종류와 술막타</h2>
+<p class="section-lead">뼈 수집이 활성화된 다음부터 해당 지역을 돌면 됩니다. 먼저 지옥문에서 공개 이벤트가 언제 열리는지 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">뼈 셋을 모은 뒤 <mark>고위 지휘자 술막타</mark>를 처치하세요.</p>
+<p class="key-roles">공개 이벤트 확인 · 빛의 닻 수색 · 공격전 합류</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">이벤트와 상자</span>
+<span class="key-step-desc">지옥문 공개 이벤트 및 K1 계시 완료</span>
+</li>
+<li>
+<span class="key-step-title">뼈 수집가 추적</span>
+<span class="key-step-desc">빛의 닻을 돌며 이름이 붙은 적 찾기</span>
+</li>
+<li>
+<span class="key-step-title">술막타 처치</span>
+<span class="key-step-desc">진홍빛 요새 승강기 정차 지점 확인</span>
+</li>
+<li>
+<span class="key-step-title">비명 채우기</span>
+<span class="key-step-desc">기본 적과 정예, 보스 세 항목 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>술막타를 지나치면 공격전을 다시 진행해야 할 수 있습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“수집가 발견” · “승강기 정지” · “술막타”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">뼈와 고위 지휘자</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="뼈와 고위 지휘자 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-2-v1" aria-selected="true" tabindex="0">구역 상자</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-2-v2" aria-selected="false" tabindex="-1">뼈 수집가</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-2-v3" aria-selected="false" tabindex="-1">술막타</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="K1 계시를 끝내고 보상 상자까지 엽니다. · 비겜홀리">
+<img src="./images/bones-1.webp" alt="K1 계시를 끝내고 보상 상자까지 엽니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>K1 계시를 끝내고 보상 상자까지 엽니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빛의 닻에서 이름이 붙은 적을 찾아 처치합니다. · 비겜홀리">
+<img src="./images/bones-2.webp" alt="빛의 닻에서 이름이 붙은 적을 찾아 처치합니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>빛의 닻에서 이름이 붙은 적을 찾아 처치합니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="진홍빛 요새 승강기가 멈춘 층에서 목표 마법사를 찾습니다. · 비겜홀리">
+<img src="./images/bones-3.webp" alt="진홍빛 요새 승강기가 멈춘 층에서 목표 마법사를 찾습니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>진홍빛 요새 승강기가 멈춘 층에서 목표 마법사를 찾습니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>지옥문에서 공개 이벤트를 완료하고 슬픔의 안식처의 K1 계시 보스 상자를 엽니다. 빛의 닻에서는 배회하는 뼈 수집가를 찾아 처치하세요.</li>
+<li>진홍빛 요새 공격전 마지막 승강기에서 두 번째로 멈추는 층을 살피세요. 다시 올라가기 전에 술막타를 찾아 공격하고 퀘스트 갱신을 확인합니다.</li>
+<li>슬픔의 안식처에서 슬픔의 제단을 진행하면 기본 전투원, 정예와 미니 보스, 보스를 한곳에서 잡기 좋습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 수집가를 발견하면 다른 사람이 가까이 올 때까지 기다립니다.</li>
+<li>혼자라면 수집가가 안 보일 때 다른 뼈부터 모으고 다시 빛의 닻으로 오세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>다른 두 뼈를 모았더라도 수집가는 등장할 때까지 시간이 걸릴 수 있습니다. 일반 군체를 잡는 것만으로는 완료되지 않습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>저주받은 자의 합창 · 이르 아이람</h2>
+<p class="section-lead">비명 세 항목을 모두 채우면 뼈의 마법진으로 돌아가 최종 임무를 시작하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">아리아가 끝나기 전에 <mark>노래하는 마법사</mark>부터 쓰러뜨리세요.</p>
+<p class="key-roles">마법사 집중 공격 · 나머지 적과 뒤쪽 안전 확보</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">노래 추적</span>
+<span class="key-step-desc">남은 시간이 뜨면 목표 마법사 위치 확인</span>
+</li>
+<li>
+<span class="key-step-title">아리아 끊기</span>
+<span class="key-step-desc">보호막을 깨고 마법사부터 집중 공격</span>
+</li>
+<li>
+<span class="key-step-title">이르 아이람 처치</span>
+<span class="key-step-desc">다음 방에서도 노래부터 끊기</span>
+</li>
+<li>
+<span class="key-step-title">두개골 반납</span>
+<span class="key-step-desc">에리스 몬에게 돌아가 죽음전달자 수령</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>아리아가 끝날 때까지 노래를 끊지 못하면 전멸합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>보호막을 깨면 마법사에 화력을 집중합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“노래 시작” · “마법사부터” · “끊겼어”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">죽음노래 추적</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="죽음노래 추적 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-3-v1" aria-selected="true" tabindex="0">첫 방</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-3-v2" aria-selected="false" tabindex="-1">마법사</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-symphony-of-death-3-v3" aria-selected="false" tabindex="-1">마지막 전투</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="통로를 지나 밝게 빛나는 목표 방향으로 이동합니다. · 바둑이">
+<img src="./images/song-1.webp" alt="통로를 지나 밝게 빛나는 목표 방향으로 이동합니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>통로를 지나 밝게 빛나는 목표 방향으로 이동합니다. · 바둑이 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마법사가 보이면 보호막부터 깨세요. · 바둑이">
+<img src="./images/song-2.webp" alt="마법사가 보이면 보호막부터 깨세요." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>마법사가 보이면 보호막부터 깨세요. · 바둑이 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-symphony-of-death-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전투 중 노래를 시작한 적을 먼저 찾습니다. · 바둑이">
+<img src="./images/song-3.webp" alt="전투 중 노래를 시작한 적을 먼저 찾습니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>전투 중 노래를 시작한 적을 먼저 찾습니다. · 바둑이 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="P_RLyRWVn-0" data-yt-start="0" data-caption="저주받은 자의 합창 시작부터 마지막 전투까지 (바둑이)">
+<img src="./images/yt_P_RLyRWVn-0.jpg" alt="저주받은 자의 합창 시작부터 마지막 전투까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>저주받은 자의 합창 시작부터 마지막 전투까지 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=P_RLyRWVn-0" target="_blank" rel="noopener">YouTube에서 열기</a> (바둑이)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>작은 빛이 인도하는 지하 통로를 따라갑니다. 노래가 시작되면 일반 적을 지나쳐도 되니 마법사부터 찾으세요.</li>
+<li>보호막을 깨고 노래가 멈추는지 확인하세요. 다음 마법사가 나타날 때마다 같은 방식으로 전진합니다. 마지막 방에서 이르 아이람을 쓰러뜨리고 노래하는 두개골을 에리스에게 가져갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>여럿이면 마법사 한 명씩 화력을 모으세요. 시간이 촉박하면 궁극기를 먼저 씁니다.</li>
+<li>혼자라면 다음 방에 들어가기 전 재장전하고 회복하세요. 노래가 시작되면 엄폐물에 오래 머물 수 없습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>방을 옮길 때 첫 번째로 보이는 적에게 중화기를 모두 쓰면 마지막 아리아를 끊기 어렵습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>금고와 상자 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">죽음의 교향곡을 받기 전에 들러야 하는 곳입니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>사이 모타의 기억 · 금고</h3>
+<p>K1 병참, K1 작업자 숙소, K1 교감 지구 상자로 달의 탐험가를 완료하세요. K1 계시 끝의 별도 문에 방화벽 데이터 파편을 사용합니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="K1 계시 안쪽 원형 문 · 비겜홀리">
+<img src="./images/find-1.webp" alt="K1 계시 안쪽 원형 문" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문 안의 시스템 코어 금고 · 비겜홀리">
+<img src="./images/find-2.webp" alt="문 안의 시스템 코어 금고" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>에리스 몬 옆 상자</h3>
+<p>전기 능력으로 악몽을 처치한 뒤 차원문 안의 에리스와 대화하세요. 바로 옆 상자를 열어 다음 퀘스트를 받습니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="에리스에게 가는 초록색 차원문 · 비겜홀리">
+<img src="./images/find-3.webp" alt="에리스에게 가는 초록색 차원문" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="에리스 옆의 보상 상자 · 비겜홀리">
+<img src="./images/find-4.webp" alt="에리스 옆의 보상 상자" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>죽음의 교향곡</h3>
+</div>
+<p><strong>조건:</strong> 죽음노래꾼을 급파하여 경이 로켓 발사기 죽음전달자를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 두개골을 얻은 다음 에리스에게 반납하는 단계까지 마치세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>죽음전달자 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 죽음전달자를 사용하여 전투원을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 적이 몰리는 곳의 머리 위에서 로켓을 터뜨려 여러 대상을 함께 처치하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘죽음전달자’ 획득과 강화</h2>
+<p class="section-lead">저주받은 자의 합창 후 에리스 몬에게서 죽음전달자를 받습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="죽음전달자 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="죽음전달자 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1051" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>죽음전달자 (공허 경이 로켓 발사기)</h3>
+<p>로켓을 적 머리 위로 쏜 뒤 발사 버튼을 놓아 공중에서 폭발시키세요. 떨어지는 공허 구체가 적을 추적합니다.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 공격전, 갬빗 및 시련의 장.</li>
+<li><strong>어둠의 구제:</strong> 원격으로 폭발시키는 투사체를 발사하여 전투원에게 공허 구체를 떨어뜨립니다.
+[사격]  : 발사 후에 버튼을 놓아 폭발시킵니다.</li>
+<li><strong>어둠의 강하:</strong> 공허 구체는 멀리 떨어질수록 폭발이 강해집니다.</li>
+<li><strong>촉매제 효과 중압:</strong> 어둠의 강하가 최대의 잠재력에 도달하는 속도가 증가합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2232171099">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>죽음의 교향곡 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 9 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 두개골의 능력 · 의식 중단</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 뼈 세 종류와 술막타</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 저주받은 자의 합창 · 이르 아이람</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>금고와 상자 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>사이 모타의 기억 · 금고</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>에리스 몬 옆 상자</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3391758361" /><span>죽음의 교향곡</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2254190310" /><span>죽음전달자 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;죽음전달자&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>GosuNoob · 뼈의 마법진 입구와 뼈 수집 순서:</strong> <a href="https://www.gosunoob.com/destiny-2/deathbringer-exotic-rocket-launcher-symphony-of-death/" target="_blank" rel="noopener noreferrer">https://www.gosunoob.com/destiny-2/deathbringer-exotic-rocket-launcher-symphony-of-death/</a></li>
+<li><strong>PC Gamer · 기억 퀘스트와 술막타:</strong> <a href="https://www.pcgamer.com/destiny-2-deathbringer-quest-steps-symphony-of-death-k1-revelation-bone-collector/" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/destiny-2-deathbringer-quest-steps-symphony-of-death-k1-revelation-bone-collector/</a></li>
+<li><strong>ProGameTalk · 노래와 적 처치 순서:</strong> <a href="https://progametalk.com/destiny-2/symphony-of-death-quest/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/symphony-of-death-quest/</a></li>
+<li><strong>Destinypedia · 죽음노래꾼과 임무 대사:</strong> <a href="https://www.destinypedia.com/Choir_of_the_Damned" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Choir_of_the_Damned</a></li>
+<li><strong>Destinypedia · 의식과 침묵의 두개골:</strong> <a href="https://www.destinypedia.com/Faculties_of_the_Skull" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Faculties_of_the_Skull</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

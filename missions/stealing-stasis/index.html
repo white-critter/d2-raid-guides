@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/stealing-stasis.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>시공 훔치기 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="시공 훔치기 · 구원의 손아귀 획득 공략. 방랑자의 의뢰를 받아 유로파에서 구원의 손아귀를 훔칩니다. 무기고의 장치 세 개를 해킹하고 봉쇄된 탈출로를 뚫으세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="시공 훔치기 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="시공 훔치기 · 구원의 손아귀 획득 공략. 방랑자의 의뢰를 받아 유로파에서 구원의 손아귀를 훔칩니다. 무기고의 장치 세 개를 해킹하고 봉쇄된 탈출로를 뚫으세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/stealing-stasis/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/stealing-stasis/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_stealing_stasis_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">시공 훔치기</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">거미의 부하</a>
+<a href="#sec-step-2">시공 훔치기</a>
+<a href="#sec-chests">탈출 경로</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/8</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="유로파의 몰락자 도시 내부 · 번지">
+<img src="./images/hero.jpg" alt="유로파의 몰락자 도시 내부" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">빛의 저편 · 경이 퀘스트</span>
+</div>
+<h1>시공 훔치기 경이 퀘스트 공략</h1>
+<p class="hero-desc">방랑자의 의뢰를 받아 유로파에서 구원의 손아귀를 훔칩니다. 무기고의 장치 세 개를 해킹하고 봉쇄된 탈출로를 뚫으세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>2구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>유로파</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>구원의 손아귀</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘시공 프로토타입’ 퀘스트를 추적하세요. 목표 보상은 경이 유탄 발사기 ‘구원의 손아귀’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>빛의 저편 캠페인 완료 후 탑 저장고의 방랑자에게 시공 프로토타입을 받으세요.</li>
+<li>유로파에서 몰락자 대장과 서비터를 각각 10기씩 처치합니다. 아스테리온 심연의 숨겨진 공허를 돌면 둘을 함께 만납니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>시공 능력을 준비하고 구원의 손아귀를 받을 중화기 한 칸을 비워 두세요.</li>
+<li>제국 사냥이 안 보이면 바릭스의 유로파 탈환, 제국의 몰락, 어둠의 여사제 퀘스트를 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">시공 훔치기 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">시공 처치</th>
+<td>시공 능력으로 처치하거나 영향을 받은 적 처치</td>
+<td>얼린 적을 무기로 마무리해도 됩니다.</td>
+</tr>
+<tr>
+<th scope="row">거미의 부하</th>
+<td>숨겨진 공허의 마지막 방</td>
+<td>보스 처치 후 상자 뒤쪽 통로로 갑니다.</td>
+</tr>
+<tr>
+<th scope="row">에테르 탱크</th>
+<td>몰락자 도시의 폭발물</td>
+<td>거리를 두고 쏘고 남은 수를 확인합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>제국 사냥과 숨겨진 공허</h2>
+<p class="section-lead">대장과 서비터 목표를 채운 다음 제국 사냥에서 의회 구성원을 처치하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">숨겨진 공허 끝에서 <mark>거미의 부하</mark>에게 정보를 받으세요.</p>
+<p class="key-roles">한 명이 시공으로 얼리기 · 나머지는 목표 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">제국 사냥 완료</span>
+<span class="key-step-desc">바릭스의 의회 구성원 사냥 진행</span>
+</li>
+<li>
+<span class="key-step-title">시공 처치</span>
+<span class="key-step-desc">얼어붙은 적을 마무리</span>
+</li>
+<li>
+<span class="key-step-title">부하와 대화</span>
+<span class="key-step-desc">숨겨진 공허 끝의 통로 확인</span>
+</li>
+<li>
+<span class="key-step-title">의뢰 보고</span>
+<span class="key-step-desc">탑에서 방랑자와 대화 후 유로파 복귀</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>목표 단계가 바뀌기 전에 구역을 끝내면 다시 돌아야 합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“시공 끝” · “상자 뒤” · “방랑자 복귀”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">숨겨진 공허</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="숨겨진 공허 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-stealing-stasis-1-v1" aria-selected="true" tabindex="0">얼음 틈</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-stealing-stasis-1-v2" aria-selected="false" tabindex="-1">거미의 부하</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-stealing-stasis-1-v3" aria-selected="false" tabindex="-1">임무 표시</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-stealing-stasis-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아스테리온 심연에서 얼음 아래 통로로 들어갑니다. · 비겜홀리">
+<img src="./images/contact-1.webp" alt="아스테리온 심연에서 얼음 아래 통로로 들어갑니다." class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>아스테리온 심연에서 얼음 아래 통로로 들어갑니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-stealing-stasis-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 방 뒤쪽에 서 있는 거미의 부하를 찾으세요. · 비겜홀리">
+<img src="./images/contact-2.webp" alt="마지막 방 뒤쪽에 서 있는 거미의 부하를 찾으세요." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>마지막 방 뒤쪽에 서 있는 거미의 부하를 찾으세요. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-stealing-stasis-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방랑자와 대화 후 카론의 건널목으로 돌아갑니다. · 비겜홀리">
+<img src="./images/contact-3.webp" alt="방랑자와 대화 후 카론의 건널목으로 돌아갑니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>방랑자와 대화 후 카론의 건널목으로 돌아갑니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="-UyanJNfSfI" data-yt-start="32" data-caption="대장과 서비터 찾기 (비겜홀리(vg홀리))">
+<img src="./images/yt_-UyanJNfSfI.jpg" alt="대장과 서비터 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:32부터</span>
+</button>
+<figcaption>대장과 서비터 찾기 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=-UyanJNfSfI&amp;t=32s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="-UyanJNfSfI" data-yt-start="77" data-caption="제국 사냥과 시공 처치 (비겜홀리(vg홀리))">
+<img src="./images/yt_-UyanJNfSfI.jpg" alt="제국 사냥과 시공 처치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:17부터</span>
+</button>
+<figcaption>제국 사냥과 시공 처치 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=-UyanJNfSfI&amp;t=77s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="-UyanJNfSfI" data-yt-start="181" data-caption="숨겨진 공허에서 부하 만나기 (비겜홀리(vg홀리))">
+<img src="./images/yt_-UyanJNfSfI.jpg" alt="숨겨진 공허에서 부하 만나기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:01부터</span>
+</button>
+<figcaption>숨겨진 공허에서 부하 만나기 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=-UyanJNfSfI&amp;t=181s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>카론의 건널목에서 바릭스의 제국 사냥을 진행해 의회 구성원을 쓰러뜨리세요. 다음 단계가 열리면 시공 능력으로 적을 얼리고 처치합니다.</li>
+<li>아스테리온 심연의 얼음 틈 아래로 가서 숨겨진 공허에 들어갑니다. 마지막 방을 정리하고 보상 상자 뒤의 통로에서 거미의 부하와 대화하세요.</li>
+<li>탑의 방랑자를 만나고 카론의 건널목으로 돌아가 ‘시공 훔치기’ 표시를 선택합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>화력팀이라면 각자의 퀘스트 단계가 바뀌었는지 확인하세요. 뒤처진 사람에게 시공 처치를 양보합니다.</li>
+<li>혼자라면 통로에 모인 몰락자를 수류탄으로 얼린 뒤 처치하면 편합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>마지막 상자만 열고 나가지 마세요. 거미의 부하와 대화한 뒤 방랑자에게 보고해야 임무가 열립니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>무기고 잠입과 봉쇄 돌파</h2>
+<p class="section-lead">탱크를 파괴하며 전진하고, 무기를 훔친 다음에는 왔던 길을 빠져나가세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">장치 세 개를 해킹하고 <mark>구원의 손아귀</mark>를 회수해 탈출하세요.</p>
+<p class="key-roles">장치 해킹 1 · 엄호 및 에테르 탱크 사격</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">탱크 파괴</span>
+<span class="key-step-desc">길 양옆의 에테르 탱크 20개 사격</span>
+</li>
+<li>
+<span class="key-step-title">장치 해킹</span>
+<span class="key-step-desc">방어막에 연결된 장치 세 곳 조사</span>
+</li>
+<li>
+<span class="key-step-title">무기 회수</span>
+<span class="key-step-desc">방어막이 꺼지면 무기를 집고 밖으로</span>
+</li>
+<li>
+<span class="key-step-title">봉쇄 해제</span>
+<span class="key-step-desc">경비병 → 발전기 → 지휘관 순서로 처치</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>탱크가 폭발할 때 가까이 서 있으면 함께 피해를 입습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>발전기를 파괴한 뒤 몰락자 지휘관에게 집중 사격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“탱크 남음” · “해킹 셋” · “발전기 열림”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">무기고와 탈출</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="무기고와 탈출 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-stealing-stasis-2-v1" aria-selected="true" tabindex="0">탱크</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-stealing-stasis-2-v2" aria-selected="false" tabindex="-1">무기고</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-stealing-stasis-2-v3" aria-selected="false" tabindex="-1">봉쇄 구역</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-stealing-stasis-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="좁은 통로의 높낮이를 확인하면서 탱크를 찾으세요. · ProGameTalk">
+<img src="./images/theft-1.png" alt="좁은 통로의 높낮이를 확인하면서 탱크를 찾으세요." class="zoomable-img" loading="lazy" width="624" height="351" />
+</button>
+<figcaption>좁은 통로의 높낮이를 확인하면서 탱크를 찾으세요. · ProGameTalk (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-stealing-stasis-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방어막을 내리고 중앙에 놓인 무기와 상호작용하세요. · ProGameTalk">
+<img src="./images/theft-2.png" alt="방어막을 내리고 중앙에 놓인 무기와 상호작용하세요." class="zoomable-img" loading="lazy" width="624" height="351" />
+</button>
+<figcaption>방어막을 내리고 중앙에 놓인 무기와 상호작용하세요. · ProGameTalk (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-stealing-stasis-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="밖으로 빠져나와 차단막 너머의 목표를 찾습니다. · 비겜홀리">
+<img src="./images/theft-3.webp" alt="밖으로 빠져나와 차단막 너머의 목표를 찾습니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>밖으로 빠져나와 차단막 너머의 목표를 찾습니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="13WpbFg13yQ" data-yt-start="0" data-caption="시공 훔치기 전체 경로와 무기 회수 (비겜홀리(vg홀리))">
+<img src="./images/yt_13WpbFg13yQ.jpg" alt="시공 훔치기 전체 경로와 무기 회수 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>시공 훔치기 전체 경로와 무기 회수 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=13WpbFg13yQ" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="-UyanJNfSfI" data-yt-start="289" data-caption="방랑자에게 보고하고 무기 확인 (비겜홀리(vg홀리))">
+<img src="./images/yt_-UyanJNfSfI.jpg" alt="방랑자에게 보고하고 무기 확인 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:49부터</span>
+</button>
+<figcaption>방랑자에게 보고하고 무기 확인 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=-UyanJNfSfI&amp;t=289s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>목표가 붙은 에테르 탱크를 길 양쪽에서 찾아 쏘세요. 남은 수가 있으면 위층 발판과 아래쪽 난간까지 확인하세요.</li>
+<li>무기고에서 방어막을 유지하는 세 장치를 찾아 각각 상호작용합니다. 방어막이 꺼지면 안쪽의 무기를 집으세요.</li>
+<li>도시 바깥까지 후퇴합니다. 경비병을 먼저 처치하고 보호막이 내려간 발전기의 폭발물을 쏘세요. 마지막 몰락자 지휘관을 잡고 교신이 끝나면 방랑자에게 보고하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 장치를 해킹하는 동안 나머지는 통로 쪽 적을 정리합니다.</li>
+<li>혼자일 때는 무기를 집기 전 출구를 확인하고 탈출 시 직선 통로에서 적을 얼리세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>구원의 손아귀를 얻어도 아직 봉쇄가 남습니다. 밖의 지휘관까지 잡고 임무 완료를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>탈출 경로 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">실내와 실외에서 막히는 지점을 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>실내 · 둥근 통로</h3>
+<p>무기고에서 나온 뒤 목표가 가리키는 붉은 통로를 따라 바깥으로 이동합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탈출 경로의 붉은 원형 통로 · 비겜홀리">
+<img src="./images/find-1.webp" alt="탈출 경로의 붉은 원형 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>실외 · 마지막 교전</h3>
+<p>출구에서 거리를 두고 지원 병력과 함께 적을 정리합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="밖에서 싸우는 지원 병력과 마지막 적 · 비겜홀리">
+<img src="./images/find-2.webp" alt="밖에서 싸우는 지원 병력과 마지막 적" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>시공 프로토타입</h3>
+</div>
+<p><strong>조건:</strong> "시공 프로토타입" 퀘스트를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 무기를 훔치고 탈출한 뒤 탑에서 방랑자와 대화하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>구원의 손아귀 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 구원의 손아귀로 전투원을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 시공 수정으로 적을 얼린 뒤 무기로 직접 마무리하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘구원의 손아귀’ 획득과 강화</h2>
+<p class="section-lead">임무 중 구원의 손아귀를 집은 뒤 방랑자에게 돌아갑니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 손아귀 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="구원의 손아귀 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>구원의 손아귀 (시공 경이 유탄 발사기)</h3>
+<p>충전 사격으로 시공 수정을 만들고 일반 사격으로 수정을 깨세요.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 공격전, 갬빗 및 시련의 장.</li>
+<li><strong>냉기포:</strong> [사격] : 버튼을 길게 눌러 충전하고, 버튼을 놓아 발사하세요.
+이 무기의 충전 투사체는 적중 시 시공 수정 패턴을 생성하고 주위의 대상을 빙결시킵니다.
+[비틀거리게 하기] 저지 불가 용사를 상대할 때 강합니다.</li>
+<li><strong>산산조각 탄약:</strong> 이 무기의 비충전 투사체는 시공 수정과 빙결된 대상에 추가 피해를 줍니다. 여러 시공 수정을 빠르게 파괴하면 예비 탄약을 사용해서 무기에 탄약이 재장전됩니다.</li>
+<li><strong>촉매제 효과 서리 도둑:</strong> 해당 무기로 시공 수정을 파괴하거나 빙결된 대상을 처치하면 서리 방어구를 획득합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=370712896">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>시공 훔치기 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 8 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 제국 사냥과 숨겨진 공허</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 무기고 잠입과 봉쇄 돌파</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>탈출 경로 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>실내 · 둥근 통로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>실외 · 마지막 교전</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2920141732" /><span>시공 프로토타입</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3381077691" /><span>구원의 손아귀 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;구원의 손아귀&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 시공 프로토타입 진행:</strong> <a href="https://www.shacknews.com/article/121478/salvations-grip-exotic-grenade-launcher-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/121478/salvations-grip-exotic-grenade-launcher-destiny-2</a></li>
+<li><strong>ProGameTalk · 에테르 탱크와 잠금장치:</strong> <a href="https://progametalk.com/destiny-2/stealing-stasis-mission/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/stealing-stasis-mission/</a></li>
+<li><strong>Destinypedia · 시공 프로토타입 단계:</strong> <a href="https://www.destinypedia.com/The_Stasis_Prototype" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/The_Stasis_Prototype</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

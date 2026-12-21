@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/reforging-the-past.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>과거 다시 빚기 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="과거 다시 빚기 · 한탄 획득 공략. 죽은 엑소 셋을 찾아 거대 엑소를 깨우고, 유리길에서 칼날을 되찾습니다. 과거 다시 빚기에서 한탄을 완성해 클로비스를 지키세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="과거 다시 빚기 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="과거 다시 빚기 · 한탄 획득 공략. 죽은 엑소 셋을 찾아 거대 엑소를 깨우고, 유리길에서 칼날을 되찾습니다. 과거 다시 빚기에서 한탄을 완성해 클로비스를 지키세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/reforging-the-past/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/reforging-the-past/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_reforging_the_past_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">과거 다시 빚기</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">거대 엑소</a>
+<a href="#sec-step-2">칼날 조각</a>
+<a href="#sec-step-3">과거 다시 빚기</a>
+<a href="#sec-chests">엑소 3곳</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="브레이 엑소과학의 기계 장치 · 번지">
+<img src="./images/hero.jpg" alt="브레이 엑소과학의 기계 장치" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">빛의 저편 · 경이 퀘스트</span>
+</div>
+<h1>과거 다시 빚기 경이 퀘스트 공략</h1>
+<p class="hero-desc">죽은 엑소 셋을 찾아 거대 엑소를 깨우고, 유리길에서 칼날을 되찾습니다. 과거 다시 빚기에서 한탄을 완성해 클로비스를 지키세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>유로파</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>한탄</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘잃어버린 한탄’ 퀘스트를 추적하세요. 목표 보상은 경이 검 ‘한탄’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>빛의 저편 캠페인을 끝내고 탑의 밴시-44에게 잃어버린 한탄을 받으세요.</li>
+<li>유로파의 죽은 엑소 가운데 세 명을 스캔합니다. 아래 <a href="#sec-chests">엑소 3곳</a>을 따라가면 됩니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>벡스를 잡을 검과 중화기 칸의 빈자리 하나를 준비하세요.</li>
+<li>엑소 도전이 잠겨 있다면 바릭스의 ‘옛 비밀, 새로운 도전’ 진행 상태를 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">과거 다시 빚기 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">죽은 엑소</th>
+<td>유로파 곳곳의 고정된 시신</td>
+<td>근처에서 조사하고 퀘스트 수가 오르는지 확인합니다.</td>
+</tr>
+<tr>
+<th scope="row">거대 엑소</th>
+<td>브레이 엑소과학 안쪽 창조 구역</td>
+<td>거대한 머리 앞에서 대화가 끝날 때까지 기다리세요.</td>
+</tr>
+<tr>
+<th scope="row">칼날 조각</th>
+<td>유리길 공격전 후반부</td>
+<td>보스방에 나타나는 벡스를 놓치지 마세요.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>거대 엑소와 벡스 시험</h2>
+<p class="section-lead">죽은 엑소 셋을 조사하면 카드모스 마루 서쪽 시설 안으로 갑니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">창조에서 <mark>거대 엑소</mark>를 만나고 검과 필살기 시험을 마치세요.</p>
+<p class="key-roles">경로 안내 1 · 각자 검 결정타와 필살기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">거대 엑소 찾기</span>
+<span class="key-step-desc">연구실에서 창조로 진입해 아래로</span>
+</li>
+<li>
+<span class="key-step-title">검 처치</span>
+<span class="key-step-desc">벡스 100기와 지정 유형 20기 확인</span>
+</li>
+<li>
+<span class="key-step-title">엑소 도전</span>
+<span class="key-step-desc">바릭스의 선행 퀘스트도 확인</span>
+</li>
+<li>
+<span class="key-step-title">필살기 사용</span>
+<span class="key-step-desc">체력이 적게 남은 벡스에게 직접 사용</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>검으로 쓰러뜨리는 목표와 필살기 목표는 순서가 다릅니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“창조 진입” · “검 처치” · “필살기 남음”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">창조로 가는 길</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="창조로 가는 길 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-1-v1" aria-selected="true" tabindex="0">시설 내부</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-1-v2" aria-selected="false" tabindex="-1">아래층</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-1-v3" aria-selected="false" tabindex="-1">거대 엑소</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="붉은 조명의 연구실 뒤편 통로로 갑니다. · 비겜홀리">
+<img src="./images/clovis-1.webp" alt="붉은 조명의 연구실 뒤편 통로로 갑니다." class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>붉은 조명의 연구실 뒤편 통로로 갑니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거대한 공간이 열리면 중간층 다리부터 찾아 내려갑니다. · GamesRadar+">
+<img src="./images/clovis-2.jpg" alt="거대한 공간이 열리면 중간층 다리부터 찾아 내려갑니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>거대한 공간이 열리면 중간층 다리부터 찾아 내려갑니다. · GamesRadar+ (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거대한 머리 앞쪽에 다가가 대화하세요. · 비겜홀리">
+<img src="./images/clovis-3.webp" alt="거대한 머리 앞쪽에 다가가 대화하세요." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>거대한 머리 앞쪽에 다가가 대화하세요. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Qx3gL2lEA8I" data-yt-start="93" data-caption="거대 엑소까지 가는 경로 (비겜홀리(vg홀리))">
+<img src="./images/yt_Qx3gL2lEA8I.jpg" alt="거대 엑소까지 가는 경로 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:33부터</span>
+</button>
+<figcaption>거대 엑소까지 가는 경로 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Qx3gL2lEA8I&amp;t=93s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Qx3gL2lEA8I" data-yt-start="192" data-caption="검 처치와 엑소 도전 (비겜홀리(vg홀리))">
+<img src="./images/yt_Qx3gL2lEA8I.jpg" alt="검 처치와 엑소 도전 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:12부터</span>
+</button>
+<figcaption>검 처치와 엑소 도전 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Qx3gL2lEA8I&amp;t=192s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Qx3gL2lEA8I" data-yt-start="250" data-caption="필살기와 유리길 (비겜홀리(vg홀리))">
+<img src="./images/yt_Qx3gL2lEA8I.jpg" alt="필살기와 유리길 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:10부터</span>
+</button>
+<figcaption>필살기와 유리길 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Qx3gL2lEA8I&amp;t=250s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>브레이 엑소과학의 큰 방 오른쪽 연구실에서 창조로 들어갑니다. 넓은 수직 공간에서 중간 다리와 아래층을 거쳐 거대 엑소 머리 앞까지 내려가세요.</li>
+<li>유로파의 파멸 잊혀진 구역에서 검으로 벡스를 처치합니다. 전체 100기와 미노타우르·히드라·사이클롭스 20기 목표를 모두 확인하세요.</li>
+<li>선행 퀘스트 단계가 뜨면 자발라와 바릭스의 표시를 먼저 처리합니다. 엑소 도전 완료 후 다시 벡스를 찾아 필살기 목표를 채우세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>각자 검으로 마지막 일격을 넣을 수 있게 적을 나눕니다. 필살기 단계에서는 상대가 약화시킨 적을 건드리지 마세요.</li>
+<li>혼자라면 파멸을 나온 뒤 다시 들어가 필요한 유형을 반복해서 잡으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>보스 한 마리로는 지정 유형 수가 안 오를 수 있습니다. 일반 미노타우르가 나오는 구간에서 진행도를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>유리길에서 벙커까지</h2>
+<p class="section-lead">검 시험 뒤 유리길로 갑니다. 칼날 조각을 얻으면 밴시-44부터 만나세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">유리길에서 조각을 얻고 <mark>벙커 E15 상자</mark>에서 설계도를 챙기세요.</p>
+<p class="key-roles">보스방 증원 확인 · 각자 구역 상자 열기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">유리길 후반</span>
+<span class="key-step-desc">보스방에 나타나는 벡스 처치</span>
+</li>
+<li>
+<span class="key-step-title">밴시 방문</span>
+<span class="key-step-desc">조각 획득 확인 후 탑으로 이동</span>
+</li>
+<li>
+<span class="key-step-title">벙커 공략</span>
+<span class="key-step-desc">이븐타이드 폐허에서 마지막 상자 열기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>상자를 열기 전에 빠른 이동을 하면 설계도를 놓칩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“조각 획득” · “밴시 먼저” · “벙커 상자”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">칼날 조각과 임무 위치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="칼날 조각과 임무 위치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-2-v1" aria-selected="true" tabindex="0">유리길</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-2-v2" aria-selected="false" tabindex="-1">벙커 상자</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-2-v3" aria-selected="false" tabindex="-1">임무 시작</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="최종 전투에서 차원문으로 나오는 벡스도 잡습니다. · 비겜홀리">
+<img src="./images/blade-1.webp" alt="최종 전투에서 차원문으로 나오는 벡스도 잡습니다." class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>최종 전투에서 차원문으로 나오는 벡스도 잡습니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벙커의 마지막 보상 상자를 엽니다. · Shacknews">
+<img src="./images/blade-2.jpg" alt="벙커의 마지막 보상 상자를 엽니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>벙커의 마지막 보상 상자를 엽니다. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이븐타이드 폐허에서 이어지는 임무를 추적하세요. · Shacknews">
+<img src="./images/blade-3.jpg" alt="이븐타이드 폐허에서 이어지는 임무를 추적하세요." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>이븐타이드 폐허에서 이어지는 임무를 추적하세요. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Qx3gL2lEA8I" data-yt-start="273" data-caption="유리길 칼날 조각 (비겜홀리(vg홀리))">
+<img src="./images/yt_Qx3gL2lEA8I.jpg" alt="유리길 칼날 조각 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:33부터</span>
+</button>
+<figcaption>유리길 칼날 조각 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Qx3gL2lEA8I&amp;t=273s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Qx3gL2lEA8I" data-yt-start="302" data-caption="벙커와 임무 시작 위치 (비겜홀리(vg홀리))">
+<img src="./images/yt_Qx3gL2lEA8I.jpg" alt="벙커와 임무 시작 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:02부터</span>
+</button>
+<figcaption>벙커와 임무 시작 위치 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Qx3gL2lEA8I&amp;t=302s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>유리길 마지막 방에서 차원문으로 나오는 벡스까지 정리하세요. 퀘스트가 밴시 방문으로 바뀌는지 확인합니다.</li>
+<li>밴시와 대화한 다음 유로파 이븐타이드 폐허의 벙커 E15에 들어갑니다. 갇힌 전투 로봇을 풀며 진행하고 마지막 보스를 잡으세요.</li>
+<li>보상 상자를 열고 밖으로 나가 이븐타이드 폐허의 과거 다시 빚기 깃발을 찾으세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>유리길에서는 양쪽 차원문에서 나오는 적을 나눠 잡으세요.</li>
+<li>혼자 벙커를 돌 때는 로봇을 풀어 적의 시선을 분산시키세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>엑소 시신을 조사할 때 벙커를 먼저 방문했더라도 설계도 단계에서 다시 상자를 열어야 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>과거 다시 빚기 · 한탄 완성</h2>
+<p class="section-lead">전차로 길을 열고 연구 시설 안에서 검을 완성합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">클로비스 앞의 <mark>검을 집어 장착</mark>하고 벡스를 막으세요.</p>
+<p class="key-roles">전차 운전 · 도보로 합류해 벡스 집중 공격</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">전차 탑승</span>
+<span class="key-step-desc">설원에서 표시된 벡스 무리 처치</span>
+</li>
+<li>
+<span class="key-step-title">시설 진입</span>
+<span class="key-step-desc">호출이 오면 전차에서 내려 안쪽으로</span>
+</li>
+<li>
+<span class="key-step-title">검 완성</span>
+<span class="key-step-desc">거대 엑소 앞에서 한탄을 집고 장착</span>
+</li>
+<li>
+<span class="key-step-title">방어 완료</span>
+<span class="key-step-desc">벡스 정리 후 클로비스와 밴시에게 보고</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>검을 얻기 전에 중화기 칸을 꽉 채우지 마세요.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>한탄 방어 → 약공격 연속 → 강공격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“하차” · “검 장착” · “클로비스 대화”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">한탄을 얻는 전투</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="한탄을 얻는 전투 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-3-v1" aria-selected="true" tabindex="0">설원</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-3-v2" aria-selected="false" tabindex="-1">검 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-reforging-the-past-3-v3" aria-selected="false" tabindex="-1">방어전</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전차에 타고 설원의 벡스 쪽으로 전진합니다. · 비겜홀리">
+<img src="./images/tank-1.webp" alt="전차에 타고 설원의 벡스 쪽으로 전진합니다." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>전차에 타고 설원의 벡스 쪽으로 전진합니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="클로비스 앞 중앙의 목표 표시를 찾으세요. · 비겜홀리">
+<img src="./images/tank-2.webp" alt="클로비스 앞 중앙의 목표 표시를 찾으세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>클로비스 앞 중앙의 목표 표시를 찾으세요. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-reforging-the-past-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거대 엑소 앞에서 한탄을 휘두르며 벡스를 막습니다. · 비겜홀리">
+<img src="./images/tank-3.webp" alt="거대 엑소 앞에서 한탄을 휘두르며 벡스를 막습니다." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>거대 엑소 앞에서 한탄을 휘두르며 벡스를 막습니다. · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="DPthEGnzn_k" data-yt-start="0" data-caption="과거 다시 빚기 전차부터 방어전까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_DPthEGnzn_k.jpg" alt="과거 다시 빚기 전차부터 방어전까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>과거 다시 빚기 전차부터 방어전까지 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=DPthEGnzn_k" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>전차를 타고 카드모스 마루 방향으로 가면서 목표 벡스를 파괴하세요. 클로비스의 지원 요청이 오면 브레이 엑소과학으로 들어갑니다.</li>
+<li>다시 창조의 아래층으로 내려가 붉은 방 안에 있는 적을 처치합니다. 목표가 바뀌면 클로비스 앞에 표시된 검을 집고 한탄을 장착하세요.</li>
+<li>방어로 검을 가동한 뒤 약공격을 이어 가고 강공격으로 마무리합니다. 마지막 벡스를 잡고 클로비스와 대화한 다음 탑의 밴시에게 돌아가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 전차로 앞을 열고 다른 사람은 뒤에 남은 적을 확인하세요.</li>
+<li>혼자라면 검을 휘두르기 전에 원거리 적부터 끊어 체력을 지키세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>최종 방에서 일반 검으로만 버티지 말고 새로 얻은 한탄 장착 여부를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>엑소 3곳 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">아홉 곳 중 이동이 짧은 세 곳입니다. 이미 스캔한 시신이라면 아래 영상에서 다른 곳을 고르세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>카드모스 마루 · 설원</h3>
+<p>눈 덮인 바위 위로 올라가 노란 몸체를 찾으세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="카드모스 마루 지도 위치 · 비겜홀리">
+<img src="./images/find-1.webp" alt="카드모스 마루 지도 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="설원에 누운 노란 엑소 · 비겜홀리">
+<img src="./images/find-2.webp" alt="설원에 누운 노란 엑소" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>카드모스 마루 · 파멸</h3>
+<p>마지막 보스방으로 들어가 왼쪽 벽 아래에 누운 흰 엑소를 조사하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파멸 보스방의 흰 엑소 · 비겜홀리">
+<img src="./images/find-3.webp" alt="파멸 보스방의 흰 엑소" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>이븐타이드 폐허 · 벙커 E15</h3>
+<p>감옥을 열며 넓은 방에 들어선 뒤 계단 아래의 어두운 공간을 보세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벙커 E15 안 계단 밑 시신 · 비겜홀리">
+<img src="./images/find-4.webp" alt="벙커 E15 안 계단 밑 시신" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Qx3gL2lEA8I" data-yt-start="25" data-caption="엑소 세 곳 빠르게 찾기 (비겜홀리(vg홀리))">
+<img src="./images/yt_Qx3gL2lEA8I.jpg" alt="엑소 세 곳 빠르게 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:25부터</span>
+</button>
+<figcaption>엑소 세 곳 빠르게 찾기 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Qx3gL2lEA8I&amp;t=25s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Ll4MmyDfY-Y" data-yt-start="0" data-caption="유로파의 죽은 엑소 아홉 곳 (막겜 Makkem)">
+<img src="./images/yt_Ll4MmyDfY-Y.jpg" alt="유로파의 죽은 엑소 아홉 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>유로파의 죽은 엑소 아홉 곳 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=Ll4MmyDfY-Y" target="_blank" rel="noopener">YouTube에서 열기</a> (막겜 Makkem)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>잃어버린 한탄</h3>
+</div>
+<p><strong>조건:</strong> "잃어버린 한탄" 경이 퀘스트를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 전차와 시설 방어가 끝난 뒤 마지막 보고까지 확인하세요.</p>
+<p><strong>보상:</strong> &#x27;유산의 통곡&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>한탄 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제의 무기로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 한탄을 직접 휘둘러 적을 마무리하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘한탄’ 획득과 강화</h2>
+<p class="section-lead">과거 다시 빚기에서 한탄을 완성하고 밴시-44에게 결과를 알리세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="한탄 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="한탄 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>한탄 (태양 경이 검)</h3>
+<p>방어 버튼을 누른 채 접근하고 검 에너지가 있을 때 연속 공격하세요.</p>
+<ul class="bullet-list">
+<li>한탄 촉매제는 선봉대·시련의 장·갬빗에서 얻었다는 보고와 레이드·던전 보상이라는 자료가 모두 있습니다.</li>
+<li><strong>밴시의 통곡:</strong> [막기]  : 버튼을 길게 눌러 날을 회전시키세요.
+• 공격력이 증가하고, 모든 공격에 [보호막 관통] 보호막 관통을 추가합니다.
+• 회전 공격으로 피해를 주면 중첩을 획득합니다.
+• 중첩이 추가되면 강한 공격의 공격력과 피해 저항이 증가합니다.</li>
+<li><strong>지칠 줄 모르는 칼날:</strong> 파워 검으로 처치하면 검 탄약이 충전됩니다.</li>
+<li><strong>촉매제 효과 불타는 야망:</strong> 지속 피해를 입히면 대상에 소각이 적용됩니다. 소각된 대상에게 피해를 입히면 소각 효과가 중첩됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=3487253372">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>과거 다시 빚기 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 거대 엑소와 벡스 시험</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 유리길에서 벙커까지</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 과거 다시 빚기 · 한탄 완성</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>엑소 3곳 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>카드모스 마루 · 설원</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>카드모스 마루 · 파멸</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>이븐타이드 폐허 · 벙커 E15</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1491879217" /><span>잃어버린 한탄</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1312984121" /><span>한탄 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;한탄&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>한탄 촉매제 획득처는 레이드·던전 표기와 선봉대·시련의 장·갬빗 획득 보고가 갈립니다. 특정 활동에서 확정 지급된다고 보기는 어렵습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 엑소 조사와 칼날 조각:</strong> <a href="https://www.shacknews.com/article/121657/the-lament-exotic-sword-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/121657/the-lament-exotic-sword-destiny-2</a></li>
+<li><strong>GamesRadar+ · 엑소 위치와 유리길:</strong> <a href="https://www.gamesradar.com/destiny-2-lament-blade-pieces-dead-exos/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/destiny-2-lament-blade-pieces-dead-exos/</a></li>
+<li><strong>ProGameTalk · 한탄 촉매제와 퀘스트:</strong> <a href="https://progametalk.com/destiny-2/how-to-get-the-lament/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/how-to-get-the-lament/</a></li>
+<li><strong>PC Gamer · 업적의 기념비 촉매제 획득처:</strong> <a href="https://www.pcgamer.com/games/fps/destiny-2-new-catalysts-monument-of-triumph/" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/games/fps/destiny-2-new-catalysts-monument-of-triumph/</a></li>
+<li><strong>Destiny 2 Wiki · 전차와 엑소 시설:</strong> <a href="https://www.destiny.wiki/wiki/Reforging_the_Past" target="_blank" rel="noopener noreferrer">https://www.destiny.wiki/wiki/Reforging_the_Past</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/what-remains.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>남은 것 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="남은 것 · 결정론적 혼돈 획득 공략. 암호 키를 만들고 검은 정원의 반사판으로 장벽을 걷어 관념 정신을 처치합니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="남은 것 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="남은 것 · 결정론적 혼돈 획득 공략. 암호 키를 만들고 검은 정원의 반사판으로 장벽을 걷어 관념 정신을 처치합니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/what-remains/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/what-remains/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_what_remains_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">남은 것</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">암호 키</a>
+<a href="#sec-step-2">광선 반사</a>
+<a href="#sec-step-3">관념 정신</a>
+<a href="#sec-chests">암호 키 재료</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/9</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="검은 정원의 벡스 관문 · 번지">
+<img src="./images/hero.jpg" alt="검은 정원의 벡스 관문" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">빛의 추락 · 경이 임무</span>
+</div>
+<h1>남은 것 경이 임무 공략</h1>
+<p class="hero-desc">암호 키를 만들고 검은 정원의 반사판으로 장벽을 걷어 관념 정신을 처치합니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>네오무나</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>결정론적 혼돈</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘끝나지 않은 일’ 퀘스트를 추적하세요. 목표 보상은 경이 기관총 ‘결정론적 혼돈’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>빛의 추락 캠페인을 완료하고 질주자의 관문에서 님부스에게 퀘스트를 받습니다. 영웅의 전당에서 로한을 기린 뒤 님부스에게 돌아가세요.</li>
+<li>퀘스트 11단계에는 ‘남아 있는 것’으로 표시됩니다. 활동 이름은 ‘남은 것’입니다. 암호 키를 받았다면 임무 표식을 추적해 2단계부터 보세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>고스트에 자원 탐지 개조 부품을 끼워 구름 응축물을 찾습니다.</li>
+<li>중화기 한 칸을 비워 두세요. 후반에는 임무에서 받는 경이 기관총으로 반사판을 쏩니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">남은 것 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">암호 큐비트</th>
+<td>네오무나 벡스 처치</td>
+<td>8개마다 구름 응축물에서 데이터 1회 추출</td>
+</tr>
+<tr>
+<th scope="row">융합체</th>
+<td>마야의 피난처</td>
+<td>방어 후 다시 상호작용해 패킷 회수</td>
+</tr>
+<tr>
+<th scope="row">반사판</th>
+<td>방패로 가려진 표적 근처</td>
+<td>초반은 두개골 광선, 후반은 기관총으로 조준</td>
+</tr>
+<tr>
+<th scope="row">어둠그림자</th>
+<td>검은 구체를 감싼 반투명 막</td>
+<td>안쪽으로 들어가 중심부 파괴</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>끝나지 않은 일 · 암호 키 만들기</h2>
+<p class="section-lead">리밍 항구에서 벡스를 잡고 자원을 모으면서 시작합니다. 마야의 피난처와 라디오존데도 이 지역과 이어집니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>데이터 다섯 번 추출</mark> 후 나침반과 씨앗을 모읍니다.</p>
+<p class="key-roles">각자 자원 채집 · 화력팀은 벡스 방어</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">큐비트 모으기</span>
+<span class="key-step-desc">8개씩 응축물 5곳에 사용</span>
+</li>
+<li>
+<span class="key-step-title">패킷 회수</span>
+<span class="key-step-desc">마야의 피난처 방어 → 라디오존데</span>
+</li>
+<li>
+<span class="key-step-title">나침반 획득</span>
+<span class="key-step-desc">리밍 항구 스릴라드롬 상자 열기</span>
+</li>
+<li>
+<span class="key-step-title">씨앗 가져오기</span>
+<span class="key-step-desc">아힘사 공원 → 티폰 임페라토르</span>
+</li>
+<li>
+<span class="key-step-title">암호 키 제작</span>
+<span class="key-step-desc">중화기 칸을 비우고 님부스와 대화</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>큐비트가 8개 미만이면 응축물을 채집해도 추출 횟수가 늘지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“여덟 개” · “융합체 다시” · “양쪽 선반”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">데이터 추출과 전달</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="데이터 추출과 전달 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-1-v1" aria-selected="true" tabindex="0">큐비트</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-1-v2" aria-selected="false" tabindex="-1">피난처</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-1-v3" aria-selected="false" tabindex="-1">라디오존데</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="네오무나에서 암호 큐비트와 추출 진행도를 확인하는 화면 · 비겜홀리">
+<img src="./images/cipher-1.webp" alt="네오무나에서 암호 큐비트와 추출 진행도를 확인하는 화면" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>네오무나에서 암호 큐비트와 추출 진행도를 확인하는 화면 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마야의 피난처에서 마지막 데이터 패킷을 찾는 장소 · 비겜홀리">
+<img src="./images/cipher-2.webp" alt="마야의 피난처에서 마지막 데이터 패킷을 찾는 장소" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>마야의 피난처에서 마지막 데이터 패킷을 찾는 장소 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="라디오존데 안쪽으로 이어지는 길 · 비겜홀리">
+<img src="./images/cipher-3.webp" alt="라디오존데 안쪽으로 이어지는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>라디오존데 안쪽으로 이어지는 길 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="gUpfJjslvUM" data-yt-start="146" data-caption="암호 큐비트부터 패킷 회수까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_gUpfJjslvUM.jpg" alt="암호 큐비트부터 패킷 회수까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:26부터</span>
+</button>
+<figcaption>암호 큐비트부터 패킷 회수까지 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=gUpfJjslvUM&amp;t=146s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="gUpfJjslvUM" data-yt-start="539" data-caption="나침반과 씨앗 위치 (비겜홀리(vg홀리))">
+<img src="./images/yt_gUpfJjslvUM.jpg" alt="나침반과 씨앗 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:59부터</span>
+</button>
+<figcaption>나침반과 씨앗 위치 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=gUpfJjslvUM&amp;t=539s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>암호 큐비트는 벡스를 처치해 얻습니다. 8개가 모일 때마다 구름 응축물을 채집해 총 5번 추출하세요. 한 번에 모으려면 40개입니다.</li>
+<li>리밍 항구 옆 바위 절벽을 따라 마야의 피난처에 도착하면 탁 트인 공터의 벡스 융합체를 조사합니다. 벡스 공격을 막고 다시 조사해 마지막 데이터 패킷을 회수하세요.</li>
+<li>리밍 항구 남쪽의 라디오존데로 가서 님부스와 오시리스를 만납니다. 리밍 항구 북쪽으로 돌아와 스릴라드롬을 끝내고 상자에서 벡스 나침반을 얻습니다.</li>
+<li>아힘사 공원에서 능력 위주로 적을 처치합니다. 진행도가 차면 칼루스의 우주선 티폰 임페라토르로 진입해 보물창고를 정리하고 양쪽의 표시된 물품을 조사합니다. 은빛 날개 씨앗을 얻으면 님부스에게 돌아가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>각자 추출 횟수를 확인하세요. 일찍 마친 사람은 자원 위치를 알려 주고 벡스를 유인하면 됩니다.</li>
+<li>혼자라면 리밍 항구를 한 바퀴씩 돌며 벡스와 자원을 번갈아 찾으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>마야의 피난처 전투 후 융합체에 한 번 더 다가가야 합니다.</li>
+<li>아힘사 공원 목표를 먼저 채워야 우주선 안에 조사 표식이 뜹니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>검은 정원 · 벡스 방패와 보안 장치</h2>
+<p class="section-lead">암호 키를 받은 다음 마야의 피난처 쪽 퀘스트 표식을 따라 임무를 시작합니다. 검은 정원에서는 아래로 내려가는 발판을 자주 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>두개골 광선을 반사</mark>해 좌우의 표적을 깹니다.</p>
+<p class="key-roles">두개골 1명 · 나머지는 미노타우르와 주변 적 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">방패 내리기</span>
+<span class="key-step-desc">표적 3개 파괴 → 절벽 아래 길</span>
+</li>
+<li>
+<span class="key-step-title">광선 확보</span>
+<span class="key-step-desc">터널 끝 빛나는 미노타우르 처치</span>
+</li>
+<li>
+<span class="key-step-title">반사판 조준</span>
+<span class="key-step-desc">가려진 표적 아래의 판에 광선 발사</span>
+</li>
+<li>
+<span class="key-step-title">양쪽 해제</span>
+<span class="key-step-desc">좌우 표적을 깨고 중앙 통과</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>광선을 다 쓰면 미노타우르를 다시 처치해야 합니다. 발판 낙사에 주의하세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“두개골” · “판 조준” · “양쪽 끝”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">첫 구역과 하강</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="첫 구역과 하강 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-2-v1" aria-selected="true" tabindex="0">관문</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-2-v2" aria-selected="false" tabindex="-1">발밑</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-2-v3" aria-selected="false" tabindex="-1">수직 통로</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 광장에서 보이는 관문과 벡스 · 비겜홀리">
+<img src="./images/beam-1.webp" alt="첫 광장에서 보이는 관문과 벡스" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>첫 광장에서 보이는 관문과 벡스 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벽을 따라 내려가는 아래쪽 발판 · 비겜홀리">
+<img src="./images/beam-2.webp" alt="벽을 따라 내려가는 아래쪽 발판" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>벽을 따라 내려가는 아래쪽 발판 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수직 통로를 내려가며 다음 착지점 찾기 · 비겜홀리">
+<img src="./images/beam-3.webp" alt="수직 통로를 내려가며 다음 착지점 찾기" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>수직 통로를 내려가며 다음 착지점 찾기 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">빛이 꺾이는 지점</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="빛이 꺾이는 지점 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-3-v1" aria-selected="true" tabindex="0">조준</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-3-v2" aria-selected="false" tabindex="-1">광선</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두개골을 들고 문 옆의 빛나는 판을 조준하는 위치 · 비겜홀리">
+<img src="./images/beam-4.webp" alt="두개골을 들고 문 옆의 빛나는 판을 조준하는 위치" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>두개골을 들고 문 옆의 빛나는 판을 조준하는 위치 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두개골을 들고 벡스 장치 앞에서 광선을 발사하는 모습 · 비겜홀리">
+<img src="./images/beam-5.webp" alt="두개골을 들고 벡스 장치 앞에서 광선을 발사하는 모습" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>두개골을 들고 벡스 장치 앞에서 광선을 발사하는 모습 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="gUpfJjslvUM" data-yt-start="771" data-caption="암호 키를 받은 뒤 임무 시작 (비겜홀리(vg홀리))">
+<img src="./images/yt_gUpfJjslvUM.jpg" alt="암호 키를 받은 뒤 임무 시작 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">12:51부터</span>
+</button>
+<figcaption>암호 키를 받은 뒤 임무 시작 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=gUpfJjslvUM&amp;t=771s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="AT54CkNNXPY" data-yt-start="0" data-caption="검은 정원 진입부터 관념 정신까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_AT54CkNNXPY.jpg" alt="검은 정원 진입부터 관념 정신까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>검은 정원 진입부터 관념 정신까지 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=AT54CkNNXPY" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>처음 막힌 광장에서는 벡스 방패를 유지하는 표적 세 개를 부숩니다. 열린 길 끝에서 아래를 보고 벽을 따라 이어진 턱을 밟아 큰 터널을 통과하세요.</li>
+<li>빛나는 미노타우르를 처치하고 떨어진 두개골을 집습니다. 투명 방패 뒤에 있는 큐브와 마주 보는 반사판에 광선을 쏘세요. 꺾인 빛이 표적에 닿도록 조준점을 조금씩 옮깁니다.</li>
+<li>첫 장벽을 통과해 벡스 장치를 조사하세요. 다음 방에서 좌우 장벽의 표적을 같은 방식으로 깨면 가운데 길이 열립니다. 굴복자와 벡스가 싸우는 곳을 정리하고 마지막 표적도 부숩니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>화력팀에서는 광선을 든 사람이 반사 각도를 잡는 동안 다른 사람이 근접 적을 막습니다.</li>
+<li>혼자라면 주변을 정리한 다음 두개골을 집으세요. 광선을 모두 써도 다음 미노타우르에게서 다시 얻을 수 있습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>정면에서 방패에 쏘면 표적에 닿지 않습니다. 큐브 옆이나 아래의 밝은 판을 찾으세요.</li>
+<li>낭떠러지 너머로 표식이 보이면 바로 뛰기 전에 발밑의 좁은 턱을 확인합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>어둠그림자와 관념 정신</h2>
+<p class="section-lead">앞의 포털이 닫히면 오른쪽 발판을 따라 우회합니다. 이후부터는 결정론적 혼돈이 두개골 역할을 맡습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>기관총으로 반사판</mark>을 쏴 도망친 관념 정신을 추격합니다.</p>
+<p class="key-roles">좌우 표적 분담 · 보스가 드러나면 집중 공격</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">어둠그림자 3개</span>
+<span class="key-step-desc">검은 막 안으로 진입해 중심 사격</span>
+</li>
+<li>
+<span class="key-step-title">기관총 장착</span>
+<span class="key-step-desc">포털 너머 님부스에게 무기 받기</span>
+</li>
+<li>
+<span class="key-step-title">장벽 해제</span>
+<span class="key-step-desc">반사판을 쏴 표적을 깨고 전진</span>
+</li>
+<li>
+<span class="key-step-title">보스 추격</span>
+<span class="key-step-desc">체력 한 칸마다 발판 이동과 반사 반복</span>
+</li>
+<li>
+<span class="key-step-title">코어 전달</span>
+<span class="key-step-desc">님부스 → 영웅의 전당</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>어둠그림자 안에서 오래 버티지 마세요. 보스 추격 중 발판 밖으로 밀릴 수 있습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>장벽을 내린 뒤 관념 정신의 중앙 약점을 공격합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“막 안쪽” · “기관총 장착” · “다음 장벽”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">어둠그림자와 기관총</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="어둠그림자와 기관총 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-4-v1" aria-selected="true" tabindex="0">중심부</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-4-v2" aria-selected="false" tabindex="-1">꽃밭</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-4-v3" aria-selected="false" tabindex="-1">반사판</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="어둠그림자 안에서 겨눌 검은 중심부 · 비겜홀리">
+<img src="./images/mind-1.webp" alt="어둠그림자 안에서 겨눌 검은 중심부" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>어둠그림자 안에서 겨눌 검은 중심부 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="포털을 통과해 님부스에게 올라가는 길 · 비겜홀리">
+<img src="./images/mind-2.webp" alt="포털을 통과해 님부스에게 올라가는 길" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>포털을 통과해 님부스에게 올라가는 길 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="결정론적 혼돈으로 반사판을 쏘는 위치 · 비겜홀리">
+<img src="./images/mind-3.webp" alt="결정론적 혼돈으로 반사판을 쏘는 위치" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>결정론적 혼돈으로 반사판을 쏘는 위치 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">보스 추격</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="보스 추격 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-5-v1" aria-selected="true" tabindex="0">공격</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-what-remains-5-v2" aria-selected="false" tabindex="-1">추격</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="관념 정신을 향해 기관총을 발사하는 자리 · 비겜홀리">
+<img src="./images/mind-4.webp" alt="관념 정신을 향해 기관총을 발사하는 자리" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>관념 정신을 향해 기관총을 발사하는 자리 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-what-remains-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="관념 정신이 물러난 뒤 따라가는 방향 · 비겜홀리">
+<img src="./images/mind-5.webp" alt="관념 정신이 물러난 뒤 따라가는 방향" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>관념 정신이 물러난 뒤 따라가는 방향 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="gUpfJjslvUM" data-yt-start="799" data-caption="메모리 코어 전달 (비겜홀리(vg홀리))">
+<img src="./images/yt_gUpfJjslvUM.jpg" alt="메모리 코어 전달 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:19부터</span>
+</button>
+<figcaption>메모리 코어 전달 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=gUpfJjslvUM&amp;t=799s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="gUpfJjslvUM" data-yt-start="907" data-caption="영웅의 전당에서 마무리 (비겜홀리(vg홀리))">
+<img src="./images/yt_gUpfJjslvUM.jpg" alt="영웅의 전당에서 마무리 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">15:07부터</span>
+</button>
+<figcaption>영웅의 전당에서 마무리 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=gUpfJjslvUM&amp;t=907s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>어둠그림자 세 곳은 막 안으로 뛰어들어 검은 중심부를 쏘고 빠져나옵니다. 포털을 통과해 붉은 꽃밭 위쪽의 님부스와 대화하고 결정론적 혼돈을 받으세요.</li>
+<li>기관총을 장착하고 중화기 탄약을 보충합니다. 앞서 두개골로 쏜 것처럼 밝은 판을 쏴서 탄을 튕겨 가려진 표적들을 제거하세요.</li>
+<li>관념 정신을 공격하면 체력 한 칸마다 뒤로 빠집니다. 첫 장벽의 표적을 부수고 다시 공격하세요. 다음 후퇴 시에는 발판을 넘어가 두 번째 장벽을 해제하고 마무리합니다.</li>
+<li>질주자의 관문에서 님부스에게 메모리 코어를 건네고 영웅의 전당에서 추모까지 마칩니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>둘이면 표적을 하나씩 맡아 열고 같이 이동하세요. 좁은 발판에서 서로 밀지 않게 간격을 둡니다.</li>
+<li>혼자라면 보스가 후퇴한 사이 잡몹을 정리하고 탄약을 채운 뒤 건너갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>어둠그림자 바깥에서는 중심부가 보호됩니다.</li>
+<li>무기를 받는 것은 중간 목표입니다. 관념 정신을 처치하고 영웅의 전당까지 가야 퀘스트가 끝납니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>암호 키 재료 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">데이터 추출까지 끝냈는데 키를 받지 못했다면 아래 두 구역의 완료 여부를 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>벡스 나침반 · 스릴라드롬</h3>
+<p>리밍 항구 북쪽 건물 안에서 위층으로 뛰어오르세요. 통풍구 덮개를 부수고 오락실을 지나 포털 너머 보스와 상자까지 진행합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="스릴라드롬에서 나침반을 회수하는 구간 · 비겜홀리">
+<img src="./images/find-1.webp" alt="스릴라드롬에서 나침반을 회수하는 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>은빛 날개 씨앗 · 티폰 임페라토르</h3>
+<p>금빛 보물이 쌓여 있는 원형 방이 목적지입니다. 적을 정리한 뒤 양옆 선반에 뜨는 표식을 따라 조사합니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="티폰 임페라토르 안쪽의 보물창고 · 비겜홀리">
+<img src="./images/find-2.webp" alt="티폰 임페라토르 안쪽의 보물창고" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보물이 쌓여 있는 선반의 모양 · GamesRadar+">
+<img src="./images/find-3.jpg" alt="보물이 쌓여 있는 선반의 모양" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="gUpfJjslvUM" data-yt-start="598" data-caption="티폰 임페라토르에서 씨앗 찾기 (비겜홀리(vg홀리))">
+<img src="./images/yt_gUpfJjslvUM.jpg" alt="티폰 임페라토르에서 씨앗 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:58부터</span>
+</button>
+<figcaption>티폰 임페라토르에서 씨앗 찾기 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=gUpfJjslvUM&amp;t=598s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>끝나지 않은 일</h3>
+</div>
+<p><strong>조건:</strong> 네오무나 질주자의 관문에서 님부스에게 "끝나지 않은 일" 퀘스트를 받아 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 로한의 추모 절차까지 마친 후 업적을 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>결정론적 혼돈 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제의 무기로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 장벽을 열고 보스 방에서 몰려드는 벡스를 기관총으로 처치하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘결정론적 혼돈’ 획득과 강화</h2>
+<p class="section-lead">검은 정원에서 받은 결정론적 혼돈으로 남은 임무를 진행합니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="결정론적 혼돈 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="결정론적 혼돈 무기 외형" class="zoomable-img" loading="lazy" width="1902" height="989" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>결정론적 혼돈 (공허 경이 기관총)</h3>
+<p>포털 너머에서 님부스의 대화를 듣고 결정론적 혼돈을 회수합니다.</p>
+<ul class="bullet-list">
+<li>반사판을 겨냥한 뒤 꺾이는 탄의 방향을 보며 조준점을 옮기세요.</li>
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li><strong>벡스 십진법:</strong> [보호막 관통] 보호막 용사를 상대할 때 강합니다. 방아쇠를 길게 당겨 발사되는 헤비메탈의 4번째 투사체는 타격 시 대상을 약화시킵니다. 벡스 십진법 투사체를 발사한 후 방아쇠를 놓으면 예비 탄약에서 일부가 자동으로 재장전됩니다.</li>
+<li><strong>헤비메탈:</strong> 방아쇠를 길게 당겨 발사되는 매 4번째 총알이 강한 투사체가 되어 타격 시 대상을 일촉즉발 상태로 만듭니다.</li>
+<li><strong>촉매제 효과 대상 조준:</strong> 무기가 대상에 오래 머물수록 대상에 주는 피해가 증가합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=449318888">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>남은 것 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 9 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 끝나지 않은 일 · 암호 키 만들기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 검은 정원 · 벡스 방패와 보안 장치</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 어둠그림자와 관념 정신</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>암호 키 재료 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>벡스 나침반 · 스릴라드롬</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>은빛 날개 씨앗 · 티폰 임페라토르</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1014798089" /><span>끝나지 않은 일</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-973174495" /><span>결정론적 혼돈 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;결정론적 혼돈&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>GamesRadar+ · 암호 큐비트와 데이터 추출:</strong> <a href="https://www.gamesradar.com/destiny-2-unfinished-business-lightfall-exotic-quest-deterministic-chaos/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/destiny-2-unfinished-business-lightfall-exotic-quest-deterministic-chaos/</a></li>
+<li><strong>Destinypedia · 검은 정원 목표 순서:</strong> <a href="https://www.destinypedia.com/What_Remains" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/What_Remains</a></li>
+<li><strong>ProGameTalk · 전기 두개골과 반사판 조준:</strong> <a href="https://progametalk.com/destiny-2/what-remains-mission/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/what-remains-mission/</a></li>
+<li><strong>Destinypedia · 경이 임무 목록과 보상:</strong> <a href="https://www.destinypedia.com/Exotic_Mission" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Exotic_Mission</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

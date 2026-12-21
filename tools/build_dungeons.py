@@ -44,8 +44,10 @@ ORDER = [
 ]
 if MISSION:
     ORDER = [
-        "whisper", "zero-hour", "presage", "vox-obscura", "seraph-shield", "avalon",
-        "starcrossed", "dual-destiny", "encore", "kells-fall", "derealize", "heliostat", "oblation",
+        "whisper", "the-corrupted", "zero-hour", "risk-reward", "symphony-of-death",
+        "stealing-stasis", "reforging-the-past", "presage", "parasitic-pilgrimage", "vox-obscura",
+        "seraph-shield", "what-remains", "avalon", "starcrossed", "wild-card", "hope", "dual-destiny",
+        "encore", "kells-fall", "derealize", "heliostat", "fire-and-ice", "oblation",
     ]
 # 허브 카드: 난이도 1~10 (던전끼리 비교, 3명 일반 모드), 필요한 팩
 HUB = {
@@ -58,7 +60,7 @@ EL = {1: "물리", 2: "전기", 3: "태양", 4: "공허", 6: "시공", 7: "초�
 OK_TAGS = {"strong", "em", "code", "br", "a", "mark"}
 # 화면에 그대로 나와도 되는 영문(약호·제작자·고유 표기). 그 밖의 영문이 보이면 알려 준다.
 OK_LATIN = re.compile(
-    r"^(DPS|DIM|HUD|PvE|PvP|GIF|EDZ|TM|CODA|VS|YouTube|Steam|Bungie|Blueberries|gg|Shacknews|TheGamer|Siru|VG|PC|Gamer|Kyber|Corner|"
+    r"^(DPS|DIM|HUD|PvE|PvP|GIF|EDZ|E15|TM|CODA|VS|YouTube|Steam|Bungie|Blueberries|gg|Shacknews|TheGamer|Siru|VG|PC|Gamer|Kyber|Corner|"
     r"[LRABCDSF]\d?|[A-Z]\d|km|m|s|x\d|vs|NPC|HP|AoE|HC|SG|SMG|IKELOS|MIDA)$"
 )
 
@@ -139,7 +141,7 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+)$", "", visible)
+        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob)$", "", visible)
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):
         if not OK_LATIN.match(word):
             LATIN.setdefault(slug, {}).setdefault(word, f"{where}: {s[:70]}")
@@ -569,8 +571,9 @@ class Page:
         )
 
     def sources(self):
-        if self.d["loot"].get("class_items"):
-            official = [["번지 공식 매니페스트 (임무·업적·경이 직업 방어구 이름과 이미지)", "https://www.bungie.net/Platform/Destiny2/Manifest/"]]
+        if MISSION and self.d.get("destination"):
+            reward = "경이 직업 방어구" if self.d["loot"].get("class_items") else "경이 무기"
+            official = [[f"번지 공식 매니페스트 (임무·업적·{reward} 이름과 이미지)", "https://www.bungie.net/Platform/Destiny2/Manifest/"]]
         else:
             official = [
                 ["번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상)", "https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0"]
@@ -594,6 +597,7 @@ class Page:
 
     def render(self):
         d, slug = self.d, self.slug
+        kind = "경이 퀘스트" if MISSION and d.get("quest_only") else KIND
         hero = self.img(d["hero"], True).replace(' width="', ' fetchpriority="high" width="', 1)
         body = [self.prep(), self.terms()] + [self.section(s) for s in d["sections"]]
         body += [self.chests(), self.triumphs(), self.loot(), self.checklist()]
@@ -621,12 +625,12 @@ class Page:
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="text-scale" content="scale" />
 <meta name="color-scheme" content="dark" />
-<title>{self.name} {KIND} 공략 — 데스티니 가디언즈</title>
+<title>{self.name} {kind} 공략 — 데스티니 가디언즈</title>
 <meta name="description" content="{desc}" />
 <meta name="theme-color" content="#0c1021" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
-<meta property="og:title" content="{self.name} 공략 — 데스티니 가디언즈 {KIND}" />
+<meta property="og:title" content="{self.name} 공략 — 데스티니 가디언즈 {kind}" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{SITE}{GROUP}/{slug}/" />
 <meta property="og:image" content="{SITE}{GROUP}/{slug}/images/{esc(d['hero']['img'])}" />
@@ -668,7 +672,7 @@ class Page:
 <div class="badge-row">
 {badges}
 </div>
-<h1>{self.name} {KIND} 공략</h1>
+<h1>{self.name} {kind} 공략</h1>
 <p class="hero-desc">{self.r(d["intro"], "소개")}</p>
 <div class="hero-stats">
 {stats}

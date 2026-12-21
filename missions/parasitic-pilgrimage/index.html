@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/parasitic-pilgrimage.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>기생충 순례 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="기생충 순례 · 기생충 획득 공략. 유충 인큐베이터 세 곳을 거쳐 3분 안에 벌레를 살리고, 기생충으로 마라 소프를 지킵니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="기생충 순례 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="기생충 순례 · 기생충 획득 공략. 유충 인큐베이터 세 곳을 거쳐 3분 안에 벌레를 살리고, 기생충으로 마라 소프를 지킵니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/parasitic-pilgrimage/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/parasitic-pilgrimage/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_parasitic_pilgrimage_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">기생충 순례</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">룬 찾기</a>
+<a href="#sec-step-2">벌레 운반</a>
+<a href="#sec-step-3">의식 방어</a>
+<a href="#sec-chests">인큐베이터 3곳</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왕좌 세계의 군체 건축물 · 번지">
+<img src="./images/hero.jpg" alt="왕좌 세계의 군체 건축물" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">마녀 여왕 · 경이 임무</span>
+</div>
+<h1>기생충 순례 경이 임무 공략</h1>
+<p class="hero-desc">유충 인큐베이터 세 곳을 거쳐 3분 안에 벌레를 살리고, 기생충으로 마라 소프를 지킵니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>왕좌 세계</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>기생충</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘여왕과 벌레로부터’ 퀘스트를 추적하세요. 목표 보상은 경이 유탄 발사기 ‘기생충’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>마녀 여왕 캠페인을 끝내고 아이코라에게 퀘스트를 받아 화성 거주지의 마라 소프를 찾아갑니다.</li>
+<li>마지막 단계에서 핀치를 다시 만나면 풍화성 수로에 기생충 순례 표식이 생깁니다. 이미 열었다면 2단계부터 보세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>마지막에 경이 유탄 발사기를 바로 장착할 수 있도록 중화기 한 칸을 비우고 다른 경이 무기를 해제하세요.</li>
+<li>운반 중에는 이동과 생존이 먼저입니다. 회복 수단과 의식의 원 안에서 쓸 광역 공격을 챙기세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">기생충 순례 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">비밀 문자 룬</th>
+<td>사원과 안뜰, 장막에서 수집</td>
+<td>퀘스트 표식을 따라가 주변 적을 처치</td>
+</tr>
+<tr>
+<th scope="row">유충 인큐베이터</th>
+<td>잊혀진 구역 끝의 숨은 방</td>
+<td>심안을 쓰고 안쪽에 벌레 놓기</td>
+</tr>
+<tr>
+<th scope="row">군체 에너지</th>
+<td>운반 중 빛기둥 16개</td>
+<td>벌레를 든 채 통과</td>
+</tr>
+<tr>
+<th scope="row">군체 빛</th>
+<td>운반 후 갇혀 있는 빛 3개</td>
+<td>조각을 부수고 적을 잡은 뒤 회수</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>여왕과 벌레로부터 · 룬과 인큐베이터</h2>
+<p class="section-lead">잊혀진 구역 세 곳은 퀘스트 순서대로 돕니다. 아래 인큐베이터 사진에서 상자 뒤로 이어지는 길을 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">룬을 따라가며 <mark>인큐베이터 세 곳</mark>에 벌레를 놓습니다.</p>
+<p class="key-roles">각자 퀘스트 확인 · 함께 구역 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">룬 충전</span>
+<span class="key-step-desc">악의 발생지 → 핀치 → 사원 → 경멸자</span>
+</li>
+<li>
+<span class="key-step-title">매장지</span>
+<span class="key-step-desc">인큐베이터 → 풍화성 수로 정찰 3회</span>
+</li>
+<li>
+<span class="key-step-title">변형</span>
+<span class="key-step-desc">여왕의 안뜰 룬 → 독기 인큐베이터</span>
+</li>
+<li>
+<span class="key-step-title">보관함 열기</span>
+<span class="key-step-desc">매혹의 장막에서 등불 3개 사격</span>
+</li>
+<li>
+<span class="key-step-title">추출</span>
+<span class="key-step-desc">진창 인큐베이터 → 핀치와 대화</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>구역 상자만 열고 나가면 벌레를 놓는 단계가 남습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“심안 켰어요” · “등불 셋”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">비밀 문자 룬과 보관함</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="비밀 문자 룬과 보관함 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-1-v1" aria-selected="true" tabindex="0">사원</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-1-v2" aria-selected="false" tabindex="-1">장막 입구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-1-v3" aria-selected="false" tabindex="-1">등불</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="교활함의 사원에 표시된 첫 비밀 문자 룬 · 비겜홀리">
+<img src="./images/runes-1.webp" alt="교활함의 사원에 표시된 첫 비밀 문자 룬" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>교활함의 사원에 표시된 첫 비밀 문자 룬 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="매혹의 장막에서 심안을 쓸 통로 · Shacknews">
+<img src="./images/runes-2.jpg" alt="매혹의 장막에서 심안을 쓸 통로" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>매혹의 장막에서 심안을 쓸 통로 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공중 발판에 놓인 등불을 조준하는 위치 · 비겜홀리">
+<img src="./images/runes-3.webp" alt="공중 발판에 놓인 등불을 조준하는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>공중 발판에 놓인 등불을 조준하는 위치 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ynxXPnd8lYY" data-yt-start="135" data-caption="교활함의 사원과 첫 룬 (비겜홀리(vg홀리))">
+<img src="./images/yt_ynxXPnd8lYY.jpg" alt="교활함의 사원과 첫 룬 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:15부터</span>
+</button>
+<figcaption>교활함의 사원과 첫 룬 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ynxXPnd8lYY&amp;t=135s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ynxXPnd8lYY" data-yt-start="475" data-caption="등불과 심안 보관함 (비겜홀리(vg홀리))">
+<img src="./images/yt_ynxXPnd8lYY.jpg" alt="등불과 심안 보관함 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:55부터</span>
+</button>
+<figcaption>등불과 심안 보관함 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ynxXPnd8lYY&amp;t=475s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>마라 소프와 대화하고 왕좌 세계 지도에서 악의 발생지 공격전을 완료합니다. 핀치를 만난 뒤 교활함의 사원에서 첫 비밀 문자 룬을 찾고 경멸자를 처치해 충전합니다.</li>
+<li>풍화성 수로의 매장지를 끝내고 심안으로 숨은 방을 찾아 벌레를 놓습니다. 밖으로 나와 같은 지역에서 정찰 세 번을 완료합니다.</li>
+<li>여왕의 안뜰에서 두 번째 룬을 얻고 독기의 변형에서 두 번째 인큐베이터를 찾습니다. 이후 매혹의 장막에서 세 번째 룬을 찾으세요.</li>
+<li>매혹의 장막에서 심안을 쓰면 벽 위에 발판이 드러납니다. 발판의 등불 세 개를 쏴서 불을 붙이고 아래쪽 심안 보관함을 엽니다. 진창의 추출까지 끝내고 핀치에게 돌아가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>화력팀원 모두 벌레를 놓았는지 확인한 뒤 다음 목적지로 이동합니다.</li>
+<li>혼자라면 정찰을 받을 때 경멸자가 있는 지역에서 처치와 수집을 먼저 골라 이동을 줄이세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>정찰 지역을 벗어나지 마세요. 풍화성 수로에서 진행해야 합니다.</li>
+<li>등불이 안 보이면 심안을 다시 켜고 발판을 따라 벽 위쪽까지 훑어보세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>기생충 순례 · 벌레 운반과 군체 빛</h2>
+<p class="section-lead">풍화성 수로의 깃발에서 시작합니다. 다리에서 벌레를 다시 집는 순간부터 시간이 줄어듭니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">벌레를 들고 <mark>3분 안에 에너지 16개</mark>를 모읍니다.</p>
+<p class="key-roles">운반 1명 · 나머지는 앞길 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">벌레 들기</span>
+<span class="key-step-desc">다리의 군체 에너지와 상호작용</span>
+</li>
+<li>
+<span class="key-step-title">다리 훑기</span>
+<span class="key-step-desc">양쪽 빛기둥을 다 밟아 장벽 해제</span>
+</li>
+<li>
+<span class="key-step-title">아래로 이동</span>
+<span class="key-step-desc">함정 사이로 남은 에너지 수집</span>
+</li>
+<li>
+<span class="key-step-title">군체 빛 회수</span>
+<span class="key-step-desc">심안으로 길을 열고 세 곳 해방</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>3분이 지나면 벌레가 폭발합니다. 무기를 꺼내면 벌레를 떨어뜨립니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“다리 끝” · “아래층” · “열여섯”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">시작과 운반 경로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="시작과 운반 경로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-2-v1" aria-selected="true" tabindex="0">시작 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-2-v2" aria-selected="false" tabindex="-1">다리</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-2-v3" aria-selected="false" tabindex="-1">아래층</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="풍화성 수로의 기생충 순례 퀘스트 위치 · Shacknews">
+<img src="./images/carry-1.jpg" alt="풍화성 수로의 기생충 순례 퀘스트 위치" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>풍화성 수로의 기생충 순례 퀘스트 위치 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벌레를 든 상태로 통과할 빛기둥 · 비겜홀리">
+<img src="./images/carry-2.webp" alt="벌레를 든 상태로 통과할 빛기둥" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>벌레를 든 상태로 통과할 빛기둥 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="난간 아래를 내려다보면 보이는 다음 군체 에너지 · 비겜홀리">
+<img src="./images/carry-3.webp" alt="난간 아래를 내려다보면 보이는 다음 군체 에너지" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>난간 아래를 내려다보면 보이는 다음 군체 에너지 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">군체 빛을 찾는 길</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="군체 빛을 찾는 길 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-3-v1" aria-selected="true" tabindex="0">장벽</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-3-v2" aria-selected="false" tabindex="-1">교전</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="장벽 너머로 보이는 군체 구조물 · Shacknews">
+<img src="./images/carry-4.jpg" alt="장벽 너머로 보이는 군체 구조물" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>장벽 너머로 보이는 군체 구조물 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="군체 빛을 회수하기 전 적이 모이는 통로 · 비겜홀리">
+<img src="./images/carry-5.webp" alt="군체 빛을 회수하기 전 적이 모이는 통로" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>군체 빛을 회수하기 전 적이 모이는 통로 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ynxXPnd8lYY" data-yt-start="634" data-caption="핀치와 마지막 임무 위치 (비겜홀리(vg홀리))">
+<img src="./images/yt_ynxXPnd8lYY.jpg" alt="핀치와 마지막 임무 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:34부터</span>
+</button>
+<figcaption>핀치와 마지막 임무 위치 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ynxXPnd8lYY&amp;t=634s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="1MXNJ3ugMiQ" data-yt-start="0" data-caption="다리부터 의식까지 실제 진행 (비겜홀리(vg홀리))">
+<img src="./images/yt_1MXNJ3ugMiQ.jpg" alt="다리부터 의식까지 실제 진행 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>다리부터 의식까지 실제 진행 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=1MXNJ3ugMiQ" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>다리 위에 벌레를 놓은 뒤 다시 들어 올립니다. 빛기둥에 몸을 겹칠 때마다 왼쪽 목표 수가 오릅니다. 장벽 앞에서 막히면 다리 뒤쪽과 양옆부터 확인하세요.</li>
+<li>문이 열리면 층을 내려가며 진자와 바닥 함정을 피합니다. 적을 쫓지 말고 남은 빛기둥을 밟아 16개를 채우세요.</li>
+<li>제한 시간이 사라지면 중앙 방으로 돌아가 심안을 켜고 드러난 조각을 쏩니다. 포털 너머의 군체 빛을 가둔 조각을 깨고 적을 처치한 뒤 빛을 회수합니다. 세 곳 모두 반복하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>호위는 먼저 내려가 원거리 적을 잡고 안 밟은 기둥 위치를 알려 줍니다.</li>
+<li>혼자라면 다리를 건너기 전에 경로를 눈에 익히고 운반 중에는 무기 전환을 피하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>벌레 없이 기둥을 지나쳤다면 떨어뜨린 자리로 돌아가 다시 집으세요.</li>
+<li>군체 빛은 조각만 깨고 지나치지 말고 직접 다가가 회수하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>벌레 의식과 마라 소프 방어</h2>
+<p class="section-lead">군체 빛을 모두 모은 뒤 새 표식으로 달립니다. 돌아오는 적은 길을 막는 만큼만 정리하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>의식의 원</mark>을 지키고 기생충으로 마라를 엄호합니다.</p>
+<p class="key-roles">원 안 방어 1명 이상 · 양옆 경멸자 처리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">지름길 열기</span>
+<span class="key-step-desc">잠긴 문 앞 심안 → 포털</span>
+</li>
+<li>
+<span class="key-step-title">의식 진행</span>
+<span class="key-step-desc">중앙에 벌레를 놓고 원 안에서 방어</span>
+</li>
+<li>
+<span class="key-step-title">벌레 전달</span>
+<span class="key-step-desc">완료 후 마라 앞에 놓고 대화 듣기</span>
+</li>
+<li>
+<span class="key-step-title">기생충 장착</span>
+<span class="key-step-desc">탄약을 채워 몰려오는 적 정리</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>모두 원을 떠나면 의식이 멈추고 근거리 폭발에는 자신도 피해를 받습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“원 안으로” · “벌레 전달” · “탄약 보충”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">벌레 의식과 전달</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="벌레 의식과 전달 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-4-v1" aria-selected="true" tabindex="0">의식</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-4-v2" aria-selected="false" tabindex="-1">전달</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-parasitic-pilgrimage-4-v3" aria-selected="false" tabindex="-1">방어</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="의식의 원 가운데 놓인 벌레와 진행 위치 · 비겜홀리">
+<img src="./images/ritual-1.webp" alt="의식의 원 가운데 놓인 벌레와 진행 위치" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>의식의 원 가운데 놓인 벌레와 진행 위치 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="의식이 끝나면 벌레를 놓을 마라 앞 제단 · Shacknews">
+<img src="./images/ritual-2.jpg" alt="의식이 끝나면 벌레를 놓을 마라 앞 제단" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>의식이 끝나면 벌레를 놓을 마라 앞 제단 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-parasitic-pilgrimage-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기생충을 장착한 뒤 경멸자가 오는 방향 · 비겜홀리">
+<img src="./images/ritual-3.webp" alt="기생충을 장착한 뒤 경멸자가 오는 방향" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>기생충을 장착한 뒤 경멸자가 오는 방향 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>벌레가 알려 주는 지름길을 따라가 막힌 문 옆 심안을 씁니다. 포털을 통과해 중앙에서 의식을 시작하세요.</li>
+<li>원 안에 남아 벌레 곁으로 오는 적을 처치합니다. 진행도가 다 차면 벌레를 다시 들고 위쪽의 마라 소프에게 가서 지정 위치에 놓습니다.</li>
+<li>대화를 듣고 기생충을 받아 장착합니다. 탄약이 솟는 자리를 이용해 경멸자가 몰려오는 길목을 향해 쏘세요. 마지막 대화와 임무 완료까지 기다립니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>둘 이상이면 한 명은 원 안에서 생존에 집중하고 나머지는 입구 쪽에서 적을 줄입니다.</li>
+<li>혼자라면 엄폐물 쪽 원 가장자리를 잡고 근접한 적은 일반 무기로 처리합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>기생충의 탄도는 곡선을 그립니다. 먼 곳은 조금 높게, 가까운 적은 거리를 벌리고 쏘세요.</li>
+<li>기생충을 손에 넣은 시점에도 방어 목표가 남습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>인큐베이터 3곳 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">보스와 상자 이후에 각 구역의 숨은 방이 이어집니다. 심안으로 새로 나타난 길을 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>매장지 · 풍화성 수로</h3>
+<p>상자 근처에서 심안을 켜고 높은 벽에 생긴 발판을 딛습니다. 작은 창을 넘어 안쪽 인큐베이터에 벌레를 놓으세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="매장지 마지막 방에서 켤 심안 · Shacknews">
+<img src="./images/find-1.jpg" alt="매장지 마지막 방에서 켤 심안" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벽 위쪽의 숨은 통로 · 비겜홀리">
+<img src="./images/find-2.webp" alt="벽 위쪽의 숨은 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>변형 · 독기</h3>
+<p>보상 상자 쪽의 심안을 쓰고 바위 뒤로 난 통로를 따라갑니다. 출구로 바로 뛰어내리지 마세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="변형 안쪽 바위 사이의 진입로 · Shacknews">
+<img src="./images/find-3.jpg" alt="변형 안쪽 바위 사이의 진입로" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="변형에서 심안으로 찾는 통로 · 비겜홀리">
+<img src="./images/find-4.webp" alt="변형에서 심안으로 찾는 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>추출 · 진창</h3>
+<p>상자 근처 군체 조각상 쪽에서 심안을 사용하세요. 조각상 뒤쪽 길 끝에 마지막 인큐베이터가 있습니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="추출의 군체 조각상과 심안 · Shacknews">
+<img src="./images/find-5.jpg" alt="추출의 군체 조각상과 심안" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="추출 마지막 방의 위치 · 비겜홀리">
+<img src="./images/find-6.webp" alt="추출 마지막 방의 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ynxXPnd8lYY" data-yt-start="170" data-caption="매장지 (비겜홀리(vg홀리))">
+<img src="./images/yt_ynxXPnd8lYY.jpg" alt="매장지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:50부터</span>
+</button>
+<figcaption>매장지 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ynxXPnd8lYY&amp;t=170s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ynxXPnd8lYY" data-yt-start="322" data-caption="변형 (비겜홀리(vg홀리))">
+<img src="./images/yt_ynxXPnd8lYY.jpg" alt="변형 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:22부터</span>
+</button>
+<figcaption>변형 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ynxXPnd8lYY&amp;t=322s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ynxXPnd8lYY" data-yt-start="509" data-caption="추출 (비겜홀리(vg홀리))">
+<img src="./images/yt_ynxXPnd8lYY.jpg" alt="추출 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:29부터</span>
+</button>
+<figcaption>추출 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ynxXPnd8lYY&amp;t=509s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>여왕과 벌레로부터</h3>
+</div>
+<p><strong>조건:</strong> 경이 퀘스트 "여왕과 벌레로부터"를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 마라를 지키고 퀘스트가 끝난 뒤 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>기생충 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제의 무기로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 기생충을 들고 적이 뭉친 지점을 노려 한 발로 여러 적을 잡으세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘기생충’ 획득과 강화</h2>
+<p class="section-lead">기생충은 마라 소프가 벌레를 무기에 담아 줍니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기생충 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="기생충 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>기생충 (태양 경이 유탄 발사기)</h3>
+<p>벌레를 전달한 뒤 제단에서 기생충을 받습니다.</p>
+<ul class="bullet-list">
+<li>다른 무기로 적을 처치해 벌레의 허기를 쌓아 두었다가 강한 적이 나타나면 한 발에 터뜨립니다.</li>
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li><strong>벌레의 허기:</strong> 이 무기는 적중 시 폭발하는 군체 벌레를 발사합니다. 폭발의 크기와 피해량은 이 무기를 발사하기 직전에 처치한 적의 수에 비례하여 증가합니다.</li>
+<li><strong>벌레 부산물:</strong> 자신의 벌레 투사체 폭발로 피해를 받으면 잠시 동안 무기가 강화됩니다.</li>
+<li><strong>촉매제 효과 선망의 무기고:</strong> 이 무기를 꺼내기 전에 다른 두 무기로 피해를 입히면 이 무기의 탄창이 재장전됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2812324400">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>기생충 순례 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 여왕과 벌레로부터 · 룬과 인큐베이터</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 기생충 순례 · 벌레 운반과 군체 빛</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 벌레 의식과 마라 소프 방어</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>인큐베이터 3곳 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>매장지 · 풍화성 수로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>변형 · 독기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>추출 · 진창</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-801645632" /><span>여왕과 벌레로부터</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3391166559" /><span>기생충 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;기생충&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 룬과 잊혀진 구역:</strong> <a href="https://www.shacknews.com/article/129056/of-queens-and-worms-quest-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/129056/of-queens-and-worms-quest-destiny-2</a></li>
+<li><strong>ProGameTalk · 벌레 운반과 의식 방어:</strong> <a href="https://progametalk.com/destiny-2/parasitic-pilgrimage-mission/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/parasitic-pilgrimage-mission/</a></li>
+<li><strong>Destinypedia · 경이 임무 목록과 보상:</strong> <a href="https://www.destinypedia.com/Exotic_Mission" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Exotic_Mission</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>
