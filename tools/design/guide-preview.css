@@ -1,0 +1,173 @@
+/* 공략 공통. 원본의 상단 한 줄 이동, 이미지 표시 크기, 조 분배와 전멸 조건을 유지한다. */
+.topbar-nav { background: color-mix(in srgb, var(--bg-rail) 96%, transparent); }
+.topbar-tabs a { background: none; border-radius: var(--radius-sm); }
+.topbar-tabs a.active, .img-switcher-tab[aria-selected=true] {
+  background: var(--accent-nav);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.hero-body h1, .section-header h2 { font-family: var(--title); letter-spacing: -.035em; }
+.section-header h2 { font-size: clamp(30px, 1.95vw, 38px); line-height: 1.3; }
+.section-num { background: var(--accent-nav); color: var(--on-accent); }
+.key-card { border-color: var(--border-subtle); }
+.key-goal { color: var(--ink-primary); }
+.key-steps > li::before { color: var(--accent-nav); }
+.key-step-desc { color: var(--ink-secondary); }
+.key-card mark, .overview-list mark { color: var(--accent-goal); background: none; }
+.key-fact-wipe dd { color: var(--danger-ink); }
+.diagram-figure { background: var(--bg-rail); }
+.img-switcher-tabs { border: 1px solid var(--border-subtle); }
+.overview-name { color: var(--accent-nav); font-weight: 700; }
+.overview-num { border: 1px solid var(--accent-nav-border); }
+:is(.mini-progress-pill:hover, .focus-toggle[aria-pressed=true], .skip-link) { color: var(--on-accent); }
+
+/* 궤도 — 첫 지도와 핵심 카드가 연달아 있는 구간에서만 좌우 분할. */
+[data-theme="orbit"] {
+  .hero-card, .key-card { background: linear-gradient(125deg, #202b4b, var(--bg-surface) 60%); }
+  .section-num, .overview-num { border-radius: 50px; }
+  .key-card-tag { background: none; padding: 0; font-size: 17px; }
+  .key-goal { margin-block: 8px 16px; }
+  .key-steps { gap: 4px; }
+  .key-steps > li::before {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 34px;
+    width: 34px;
+    background: var(--accent-nav-soft);
+    border: 1px solid var(--accent-nav-border);
+  }
+  @media (min-width: 1281px) {
+    .main-content { max-inline-size: 1820px; }
+    .encounter-section:has(> .key-card + .diagram-figure) {
+      display: grid;
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      gap: 0 20px;
+      align-items: start;
+      > * { grid-column: 1 / -1; min-width: 0; }
+      > .key-card {
+        grid-column: 1;
+        display: block;
+        padding: 22px 26px;
+        .key-steps { border: none; padding: 0; margin: 12px 0 18px; }
+      }
+      > .key-card + .diagram-figure { grid-column: 2; }
+      > .tabs-container:has(+ .danger-box) { grid-column: 1; }
+      > .tabs-container:not([hidden]) + .danger-box { grid-column: 2; }
+    }
+    .focus-mode .encounter-section:not(.is-expanded) > .tabs-container + .danger-box { grid-column: 1 / -1; }
+  }
+}
+
+/* 전술실 — 왼쪽부터 차례로 읽는 진행 순서와 그 아래 경고·콜. */
+[data-theme="ops"] {
+  .section-num { background: transparent; border: 1px solid var(--accent-nav); color: var(--accent-nav); }
+  .topbar-tabs a.active { background: var(--accent-nav-soft); color: var(--accent-nav); border-bottom: 2px solid; }
+  .hero-card, .key-card { border-top: 3px solid var(--accent-nav); }
+  .overview-list { gap: 1px; }
+  .overview-list a { border: none; }
+  .key-card {
+    display: block;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .key-card-tag { background: none; padding: 0 16px 0 0; margin-right: 12px; border-right: 1px solid var(--border-strong); }
+  .key-goal { display: inline; margin: 0; }
+  .key-roles { margin: 8px 0 16px; }
+  .key-steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid var(--border-subtle);
+    padding: 0;
+    margin: 0;
+    background: var(--bg-rail);
+  }
+  .key-steps > li { padding: 14px; border: 0; grid-template-columns: 30px 1fr; align-content: start; gap: 5px; }
+  .key-steps > li + li { border-left: 1px solid var(--border-subtle); }
+  .key-step-desc { grid-column: 1 / -1; }
+  .key-steps > li::before { grid-row: 1; }
+  .key-facts { margin-top: 12px; flex-flow: row wrap; }
+  .key-fact { flex: 1 1 280px; }
+  .key-fact-wipe { flex-grow: 2; }
+  .key-fact dt { min-inline-size: auto; }
+  @media (max-width: 1280px) {
+    .key-steps { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--border-subtle); }
+    .key-steps > li { border: 0; background: var(--bg-rail); }
+    .key-steps > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .key-fact-wipe { flex-basis: 100%; }
+  }
+}
+
+/* 설원 — 지도 바깥까지 밝은 명도와 충분한 대비를 유지한다. */
+[data-theme="snow"] {
+  .topbar-nav { background: white; box-shadow: 0 3px 10px #001f5109; }
+  .key-card { padding: 24px 28px; }
+  .key-card-tag { color: var(--accent-nav); background: none; font-size: 18px; padding: 0; }
+  .key-steps > li { padding: 10px 0; }
+  .key-card mark, .overview-list mark { background: linear-gradient(transparent 58%, #ffe6ae 0); }
+  .diagram-figure { background: white; }
+  .img-switcher-tabs { background: var(--bg-canvas); }
+  .overview-list a { border-color: transparent; }
+  .video-time, .video-play, :is(.chest-card-media, .chest-card-media-pair, .red-border-media, .catalyst-media) .zoom-trigger::after { color: white; }
+  .grade[data-g="S"] { --g: #884300; }
+  .grade[data-g="A"] { --g: #065f54; }
+  .grade[data-g="B"] { --g: #224c9c; }
+  .grade[data-g="C"] { --g: #394860; }
+  .vbtn:not(.vbtn-ghost), .mark-pick, .bd-act a.vbtn:not(.vbtn-ghost):hover { color: white; }
+  .dim-mock, .dim-btns i { background: var(--bg-elevated); }
+  .suit-set[data-i="1"], .wear + .wear:not(.wear-exo) { --c: #504294; }
+  [data-el="1"] { --el: #475366; }
+  [data-el="2"] { --el: #005f80; }
+  [data-el="3"] { --el: #9c3100; }
+  [data-el="4"] { --el: #733090; }
+  [data-el="6"] { --el: #3350a8; }
+  [data-el="7"] { --el: #106438; }
+  [data-el="9"] { --el: #903075; }
+}
+
+/* 극장 — 네임드 제목 뒤에 해당 활동의 키 아트를 쓴다. */
+[data-theme="cinema"] {
+  .section-num, .overview-num { background: none; color: var(--accent-nav); border: 1px solid var(--accent-nav-border); }
+  .section-header h2 { font-weight: 700; }
+  .topbar-tabs a.active { color: var(--accent-nav); background: transparent; border-bottom-color: currentColor; }
+  .encounter-section .section-header {
+    background: linear-gradient(90deg, #160f0eff, #160f0ee8 47%, #160f0e2e), var(--cover) center 37% / cover;
+    padding: 24px;
+    border-block: 1px solid var(--accent-nav-border);
+    border-radius: var(--radius);
+  }
+  .encounter-section .section-lead { max-width: 58%; color: var(--ink-secondary); }
+  .key-card { background: none; border-width: 0 0 1px; padding-inline: 0; }
+  .key-card-tag { background: none; padding: 0; letter-spacing: .12em; }
+  .key-steps > li::before { font-family: var(--serif); font-weight: 500; }
+  .key-fact:not(.key-fact-wipe) { border: none; background: var(--bg-surface); }
+  .diagram-figure { background: var(--bg-canvas); border: none; }
+  @media (max-width: 1280px) {
+    .encounter-section .section-lead { max-width: 85%; text-shadow: 0 1px 3px black; }
+  }
+}
+
+/* 프리즘 — 조 분배와 주의 사항을 색으로 구분하고 행동마다 한 칸을 쓴다. */
+[data-theme="prism"] {
+  .section-num, .topbar-tabs a, .key-card-tag, .overview-num { border-radius: 50px; }
+  .key-card { border: none; padding: 24px; background: var(--bg-rail); }
+  .key-roles-label { color: #96efdc; background: #254140; }
+  .key-steps { padding: 0; gap: 10px; border: none; }
+  .key-steps > li {
+    padding: 14px 18px;
+    background: var(--bg-elevated);
+    border: none;
+    border-radius: var(--radius-sm);
+  }
+  .key-steps > li::before { color: #fcb9e9; }
+  .key-steps > li:nth-child(2)::before { color: #8eebd6; }
+  .key-steps > li:nth-child(3)::before { color: #ffce97; }
+  .key-steps > li:nth-child(4)::before { color: #c5c1ff; }
+  .key-fact:not(.key-fact-wipe) { background: var(--bg-surface); border: none; }
+  .key-fact:not(.key-fact-wipe,.key-fact-dps) dt { color: #96efdc; }
+  .diagram-figure { padding: 18px; }
+  .img-switcher-tab { border-radius: var(--radius-sm); }
+}
