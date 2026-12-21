@@ -65,7 +65,7 @@
     section.innerHTML =
       '<div class="section-header"><span class="section-num">요약</span><div>' +
       "<h2>한눈에 보는 전체 공략</h2>" +
-      '<p class="section-lead">네임드별 핵심 한 줄과 전멸 조건만 모았습니다. 줄을 누르면 해당 공략으로 이동합니다.</p>' +
+      '<p class="section-lead">구간별 목표와 주의할 점을 모았습니다. 줄을 누르면 해당 공략으로 이동합니다.</p>' +
       "</div></div>";
 
     const list = document.createElement("ol");
@@ -100,7 +100,7 @@
         wipeEl.className = "overview-wipe";
         const wipeLabel = document.createElement("span");
         wipeLabel.className = "overview-wipe-label";
-        wipeLabel.textContent = "전멸";
+        wipeLabel.textContent = sec.querySelector(".key-fact-wipe dt")?.textContent || "전멸";
         wipeEl.append(wipeLabel, wipe.textContent.trim());
         link.append(wipeEl);
       }
@@ -221,7 +221,7 @@
       btn.type = "button";
       btn.className = "focus-toggle";
       btn.textContent = "핵심만 보기";
-      btn.title = "네임드별 핵심 카드·지도·전멸기만 남기고 상세 설명을 접습니다";
+      btn.title = "구간별 핵심 카드·지도·영상·주의 사항을 남기고 상세 설명을 접습니다";
       btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", () => {
         const next = !document.body.classList.contains("focus-mode");

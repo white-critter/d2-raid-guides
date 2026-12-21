@@ -1,11 +1,11 @@
-"""레이드·던전 페이지 정적 무결성 검사 (+ 선택: 이미지 width/height 채우기).
+"""레이드·던전·경이 임무 페이지 정적 무결성 검사 (+ 선택: 이미지 width/height 채우기).
 
 사용법:
   python tools/check_pages.py            # 검사만
   python tools/check_pages.py --fix-dims # <img>에 width/height 속성을 실제 크기로 채움 (Pillow 필요, 레이드만)
 
-레이드는 저장소 바로 아래 폴더, 던전은 dungeons/<slug>/ 를 본다. 던전 페이지는 build_dungeons.py 가 만들므로
-문제가 나오면 index.html 이 아니라 tools/dungeons/<slug>.json 을 고치고 다시 생성한다.
+레이드는 저장소 바로 아래 폴더, 던전과 경이 임무는 dungeons/<slug>/ 와 missions/<slug>/ 를 본다.
+생성 페이지는 tools/ 아래 같은 경로의 원본 JSON을 고친 뒤 build_dungeons.py 로 다시 만든다.
 
 검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드 섹션의 .key-card /
 .key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일,
@@ -97,6 +97,8 @@ def fix_dims(path, folder):
             return tag
         with Image.open(file_path) as im:
             width, height = im.size
+        if f' width="{width}"' in tag and f' height="{height}"' in tag:
+            return tag
         tag = re.sub(r'\s(?:width|height)="\d+"', "", tag)
         count += 1
         return re.sub(r"\s*/?>$", f' width="{width}" height="{height}" />', tag)
@@ -125,16 +127,17 @@ def main():
         Image = None
         print("(Pillow가 없어 width/height 실제 크기 대조는 건너뜀 — pip install pillow)")
     targets = deep_link_targets()
-    dungeons = os.path.join(ROOT, "dungeons")
     slugs = sorted(os.listdir(ROOT))
-    if os.path.isdir(dungeons):
-        slugs += ["dungeons/" + name for name in sorted(os.listdir(dungeons))]
+    for group in ("dungeons", "missions"):
+        folder = os.path.join(ROOT, group)
+        if os.path.isdir(folder):
+            slugs += [group + "/" + name for name in sorted(os.listdir(folder))]
     for slug in slugs:
         folder = os.path.join(ROOT, *slug.split("/"))
         page = os.path.join(folder, "index.html")
         if not os.path.isdir(os.path.join(folder, "images")) or not os.path.exists(page):
             continue
-        if do_fix and not slug.startswith("dungeons/"):
+        if do_fix and "/" not in slug:
             print(f"[{slug}] width/height 채움: {fix_dims(page, folder)}개")
         text = open(page, encoding="utf-8").read()
         audit = Audit()

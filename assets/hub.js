@@ -36,7 +36,7 @@ const head = document.querySelector(".section-head");
 const title = document.getElementById("grid-sort-title");
 const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
 const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
-const names = { raids: "레이드", dungeons: "던전" };
+const names = { raids: "레이드", dungeons: "던전", missions: "경이 임무" };
 const orders = { release: "출시 순", asc: "쉬운 순", desc: "어려운 순" };
 const panels = Object.keys(names).map((id) => {
   const el = document.getElementById(id);
@@ -76,21 +76,23 @@ function order(next) {
   label();
 }
 
+function selectKind(next) {
+  show(next);
+  history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}`);
+}
+
 kindBtns.forEach((b) => {
   const count = document.createElement("small");
   count.textContent = panels.find((p) => p.id === b.dataset.kind).cards.length;
   b.append(count);
-  b.addEventListener("click", () => {
-    show(b.dataset.kind);
-    history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}`);
-  });
+  b.addEventListener("click", () => selectKind(b.dataset.kind));
 });
 sortBtns.forEach((b) => b.addEventListener("click", () => order(b.dataset.sort)));
-panels.forEach((p) => p.el.addEventListener("beforematch", () => show(p.id)));
+panels.forEach((p) => p.el.addEventListener("beforematch", () => selectKind(p.id)));
 
 function fromHash() {
   const id = location.hash.slice(1);
-  if (!names[id]) return false;
+  if (!Object.hasOwn(names, id)) return false;
   show(id);
   requestAnimationFrame(() => head.scrollIntoView());
   return true;

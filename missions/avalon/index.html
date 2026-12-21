@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/avalon.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>//노드.오버라이드.아발론// 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="벽에 뜬 암호를 위에서 아래로 쏘고, 삭제 직전에는 중앙 구덩이로 대피합니다. 브라키온의 두 번째 방에서도 같은 암호를 씁니다. 경이 무기 ‘벡스칼리버’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="//노드.오버라이드.아발론// 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="벽에 뜬 암호를 위에서 아래로 쏘고, 삭제 직전에는 중앙 구덩이로 대피합니다. 브라키온의 두 번째 방에서도 같은 암호를 씁니다. 경이 무기 ‘벡스칼리버’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/avalon/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/avalon/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_avalon_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">//노드.오버라이드.아발론//</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">벡스 암호 입력</a>
+<a href="#sec-step-2">데이터 삭제기</a>
+<a href="#sec-step-3">브라키온</a>
+<a href="#sec-chests">이동 경로</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/9</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벡스 네트워크로 진입하는 수호자 · 번지">
+<img src="./images/hero.jpg" alt="벡스 네트워크로 진입하는 수호자" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>//노드.오버라이드.아발론// 경이 임무 공략</h1>
+<p class="hero-desc">벽에 뜬 암호를 위에서 아래로 쏘고, 삭제 직전에는 중앙 구덩이로 대피합니다. 브라키온의 두 번째 방에서도 같은 암호를 씁니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>도형 · 삭제</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>벡스칼리버</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘벡스칼리버’ 획득이 목표입니다. 한 발씩 끊어 쏠 수 있는 무기를 준비하세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → //노드.오버라이드.아발론// 선택.</li>
+<li>처음에는 길을 익히기 쉬운 난이도로 시작하세요. 용사와 부활 제한은 출발 전 조정 옵션에서 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>도형에 범위 피해가 닿지 않도록 정밀 사격 무기로 바꾸세요.</li>
+<li>와이번이 대피소를 공격합니다. 빙결이나 구속으로 움직임을 막을 수단을 챙기세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">//노드.오버라이드.아발론// 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">도형 암호</th>
+<td>벽 또는 유리 바닥 아래에 세로로 표시</td>
+<td>맨 위부터 모양을 읽습니다.</td>
+</tr>
+<tr>
+<th scope="row">데이터 조각</th>
+<td>머리 없는 벡스가 떨어뜨리는 보라색 조각</td>
+<td>중앙에 반납하면 대피소가 열립니다.</td>
+</tr>
+<tr>
+<th scope="row">삭제</th>
+<td>화면의 남은 시간 확인</td>
+<td>전원이 중앙 아래로 내려가야 생존합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>벡스 암호 입력</h2>
+<p class="section-lead">움직이는 벽 사이로 내려가 낮은 삼각형 틈을 통과합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">벽의 도형을 <mark>위에서 아래로</mark> 읽고 중앙에 같은 순서로 쏘세요.</p>
+<p class="key-roles">한 명이 읽고 한 명이 입력 · 한 명은 증원 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">정답 찾기</span>
+<span class="key-step-desc">기둥 옆과 발판 아래를 둘러보기</span>
+</li>
+<li>
+<span class="key-step-title">한 발씩 사격</span>
+<span class="key-step-desc">중앙 주변에 나타나는 같은 도형만 파괴</span>
+</li>
+<li>
+<span class="key-step-title">다음 줄 확인</span>
+<span class="key-step-desc">정답이 바뀌면 다시 읽고 다음 방도 반복</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>틀린 도형을 깨면 현재 암호를 다시 입력해야 합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>네모 · 마름모 · 삼각형</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">암호 위치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="암호 위치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-1-v1" aria-selected="true" tabindex="0">정답 줄</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-1-v2" aria-selected="false" tabindex="-1">입력</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-1-v3" aria-selected="false" tabindex="-1">입구</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발판 아래 벽에서 위부터 읽는 보라색 암호 · Shacknews">
+<img src="./images/code.jpg" alt="발판 아래 벽에서 위부터 읽는 보라색 암호" class="zoomable-img" width="2560" height="1440" />
+</button>
+<figcaption>발판 아래 벽에서 위부터 읽는 보라색 암호 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 기둥 주변에 생긴 사격 대상 · 비겜홀리">
+<img src="./images/input.webp" alt="중앙 기둥 주변에 생긴 사격 대상" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>중앙 기둥 주변에 생긴 사격 대상 · 비겜홀리 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="초반 구조물 안쪽으로 내려가는 좁은 틈 · Shacknews">
+<img src="./images/entry.jpg" alt="초반 구조물 안쪽으로 내려가는 좁은 틈" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>초반 구조물 안쪽으로 내려가는 좁은 틈 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="aNHX03srJ-A" data-yt-start="0" data-caption="한국어 플레이 화면과 진행 동선 (비겜홀리(vg홀리))">
+<img src="./images/yt_aNHX03srJ-A.jpg" alt="한국어 플레이 화면과 진행 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>한국어 플레이 화면과 진행 동선 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=aNHX03srJ-A" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="T87lrWTW4JE" data-yt-start="320" data-caption="도형 입력 두 방 (SaxPlaysGames)">
+<img src="./images/yt_T87lrWTW4JE.jpg" alt="도형 입력 두 방 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:20부터</span>
+</button>
+<figcaption>도형 입력 두 방 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=T87lrWTW4JE&amp;t=320s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>입구에서 아래쪽으로 이어지는 작은 틈을 찾습니다. 전투 구역에 들어가면 중앙과 떨어진 벽에 보라색으로 뜨는 암호를 찾으세요.</li>
+<li>맨 위부터 모양을 하나씩 맞춥니다. 도형이 사라지면 다음에 다시 나타날 때까지 대기하세요. 두 방을 거쳐 길을 막는 적을 정리합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>여러 명이 동시에 쏘지 마세요. 읽는 사람이 다음 모양을 불러 줍니다.</li>
+<li>혼자라면 첫 입력 전에 저격수부터 잡고 도형을 묶어서 기억하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>예시 콜을 정답으로 쓰지 마세요. 중앙의 도형 위치와 벽에 표시되는 입력 순서는 다릅니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>데이터 삭제기</h2>
+<p class="section-lead">임시 발판을 건너고 집결 후 구체에 올라타세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">데이터를 반납하고 <mark>삭제 전에 모두 구덩이로</mark> 들어가세요.</p>
+<p class="key-roles">두 명은 수집과 반납 · 한 명은 와이번 제어</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">조각 줍기</span>
+<span class="key-step-desc">머리 없는 적을 잡고 표시된 수량 확보</span>
+</li>
+<li>
+<span class="key-step-title">중앙에 반납</span>
+<span class="key-step-desc">구덩이가 열리면 아래로 들어가기</span>
+</li>
+<li>
+<span class="key-step-title">삭제 피하기</span>
+<span class="key-step-desc">와이번 공격을 버티고 복귀 후 반복</span>
+</li>
+<li>
+<span class="key-step-title">보스 사격</span>
+<span class="key-step-desc">두 차례 대피 후 공격, 남은 절반도 반복</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>삭제 순간 지상에 남은 사람은 사망합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>두 번 대피하고 복귀했을 때</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>수량 충족 · 중앙 열림 · 내려가</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">데이터</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="데이터 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-2-v1" aria-selected="true" tabindex="0">조각</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-2-v2" aria-selected="false" tabindex="-1">대피소</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바닥에 떨어진 보라색 데이터 조각 · Shacknews">
+<img src="./images/data.jpg" alt="바닥에 떨어진 보라색 데이터 조각" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>바닥에 떨어진 보라색 데이터 조각 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 아래에서 올려다본 대피소 입구 · Shacknews">
+<img src="./images/pit.jpg" alt="중앙 아래에서 올려다본 대피소 입구" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>중앙 아래에서 올려다본 대피소 입구 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="T87lrWTW4JE" data-yt-start="866" data-caption="수집부터 대피까지 (SaxPlaysGames)">
+<img src="./images/yt_T87lrWTW4JE.jpg" alt="수집부터 대피까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">14:26부터</span>
+</button>
+<figcaption>수집부터 대피까지 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=T87lrWTW4JE&amp;t=866s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 두 번은 8개와 10개, 후반은 10개와 12개가 기준입니다. 실제 요구 수량은 중앙 표시를 먼저 보세요.</li>
+<li>반납이 끝나면 아래로 내려가 전송될 때까지 버팁니다. 보스 면역이 사라졌을 때 공격하고 체력 절반에서 같은 과정을 반복하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>와이번 담당은 대피소로 뛰기 직전에 와이번을 묶어 주세요.</li>
+<li>혼자서는 수량을 채운 뒤 무리하게 조각을 더 주우러 가지 마세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>구덩이에 들어가도 위에서 쏘는 공격은 들어옵니다. 벽에 붙어 자리를 옮기세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>브라키온</h2>
+<p class="section-lead">보스가 사라지면 열린 차원문을 따라갑니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">두 번째 방에서 <mark>삼각 유리 아래 암호</mark>를 입력해 보호막을 벗기세요.</p>
+<p class="key-roles">암호 확인 한 명 · 중앙 입력 한 명 · 증원 처리 한 명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">첫 방</span>
+<span class="key-step-desc">순간이동한 위치를 쫓으며 정밀 공격</span>
+</li>
+<li>
+<span class="key-step-title">두 번째 방</span>
+<span class="key-step-desc">히드라를 잡고 뒤쪽 바닥 유리 확인</span>
+</li>
+<li>
+<span class="key-step-title">보호막 해제</span>
+<span class="key-step-desc">중앙에서 암호 입력 후 보스 사격</span>
+</li>
+<li>
+<span class="key-step-title">마지막 방</span>
+<span class="key-step-desc">돌진을 피하며 계속 이동하고 마무리</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>마지막 방에서 보스에게 밀리면 전장 밖으로 떨어집니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>암호 입력 직후와 마지막 방</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>바닥 암호 · 열림 · 돌진</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">두 번째 방</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="두 번째 방 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-3-v1" aria-selected="true" tabindex="0">바닥 암호</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-3-v2" aria-selected="false" tabindex="-1">히드라</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-avalon-3-v3" aria-selected="false" tabindex="-1">마지막 방</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="삼각형 유리 너머에 표시된 정답 · Shacknews">
+<img src="./images/glass.jpg" alt="삼각형 유리 너머에 표시된 정답" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>삼각형 유리 너머에 표시된 정답 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="암호가 나오기 전에 잡는 히드라 · Shacknews">
+<img src="./images/hydra.jpg" alt="암호가 나오기 전에 잡는 히드라" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>암호가 나오기 전에 잡는 히드라 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-avalon-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="가장자리가 열린 최종 전투 구역 · Shacknews">
+<img src="./images/arena.jpg" alt="가장자리가 열린 최종 전투 구역" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>가장자리가 열린 최종 전투 구역 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="T87lrWTW4JE" data-yt-start="1332" data-caption="세 방을 이동하며 브라키온 처치 (SaxPlaysGames)">
+<img src="./images/yt_T87lrWTW4JE.jpg" alt="세 방을 이동하며 브라키온 처치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">22:12부터</span>
+</button>
+<figcaption>세 방을 이동하며 브라키온 처치 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=T87lrWTW4JE&amp;t=1332s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>두 번째 방에서 히드라를 잡아 도형을 띄웁니다. 양쪽 뒤 모서리 삼각 창 아래를 내려다보세요.</li>
+<li>입력은 첫 구간과 같습니다. 보스가 면역으로 돌아가면 다시 히드라와 암호를 확인합니다. 마지막 차원문 너머에서는 거리를 유지하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>읽는 사람은 암호가 안 보이면 반대편 창을 확인합니다.</li>
+<li>혼자라면 적을 정리하고 나서 마지막 도형을 쏘면 공격할 시간을 벌 수 있습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>장벽에 중화기를 낭비하지 마세요. 마지막 구간은 뒤로만 걷다 떨어지기 쉬우니 옆으로 돕니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>이동 경로 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">다음 구간으로 넘어가기 전에 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>사라지는 발판</h3>
+<p>도형 구역에서 나와 삼각 통로를 지나면 잠시 나타나는 블록을 따라 아래로 건너세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래로 이어지는 임시 블록 · Shacknews">
+<img src="./images/blocks.jpg" alt="아래로 이어지는 임시 블록" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>보상 회수</h3>
+<p>마지막 전투 후 중앙으로 이동해 상호작용하세요. 보상 표시를 확인한 뒤 궤도로 복귀합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 전투 뒤 중앙에 모이는 빛 · 비겜홀리">
+<img src="./images/reward.webp" alt="마지막 전투 뒤 중앙에 모이는 빛" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="T87lrWTW4JE" data-yt-start="708" data-caption="암호 방에서 삭제 구역까지 (SaxPlaysGames)">
+<img src="./images/yt_T87lrWTW4JE.jpg" alt="암호 방에서 삭제 구역까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">11:48부터</span>
+</button>
+<figcaption>암호 방에서 삭제 구역까지 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=T87lrWTW4JE&amp;t=708s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="T87lrWTW4JE" data-yt-start="1173" data-caption="삭제 구역에서 브라키온까지 (SaxPlaysGames)">
+<img src="./images/yt_T87lrWTW4JE.jpg" alt="삭제 구역에서 브라키온까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">19:33부터</span>
+</button>
+<figcaption>삭제 구역에서 브라키온까지 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=T87lrWTW4JE&amp;t=1173s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">게임 내 업적에서 현재 추적 가능한 항목을 먼저 확인하세요. 지난 시즌 업적도 포함되어 있습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">솔로</span>
+<h3>홀로 호수에서</h3>
+</div>
+<p><strong>조건:</strong> 혼자서 //노드.오버라이드.아발론//을 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 데이터 반납이 끝나면 구덩이 안에서 위쪽 와이번을 견딜 생존 수단을 쓰세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">시간 단축</span>
+<h3>오버클록 시간제한</h3>
+</div>
+<p><strong>조건:</strong> 30분 내로 //노드.오버라이드.아발론//을 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 암호를 읽는 사람과 중앙 도형을 쏘는 사람을 미리 정합니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘벡스칼리버’ 획득과 강화</h2>
+<p class="section-lead">벡스칼리버 · 최고급 작전에서 ‘//노드.오버라이드.아발론//’ 완료 후 보상을 확인하세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벡스칼리버 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="벡스칼리버 무기 외형" class="zoomable-img" loading="lazy" width="1902" height="989" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>벡스칼리버 (공허 경이 월도)</h3>
+<p>첫 완료로 벡스칼리버를 얻고 추가 고유 속성과 촉매제는 마스터 이상 반복 완료를 목표로 하세요.</p>
+<ul class="bullet-list">
+<li>예전 시즌 장비도 노린다면 출발 전 ‘고전적인 수집가’ 조정 옵션과 해당 보상 이용 조건을 확인하세요.</li>
+<li><strong>M1R 분포 매트릭스:</strong> 분산 탄환을 발사합니다. 빠르게 소진되는 보호막이 장착되어 있습니다. 보호막으로 피해를 막으면 자신과 주변 아군에게 점진적으로 공허 보호막이 부여됩니다.</li>
+<li><strong>영속적인 구멍:</strong> 보호막으로 보호되는 동안 추가적인 근접 피해를 줍니다. 보호막이 활성화된 상태에서 대상을 근접 공격 결정타로 처치하면 초기화됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=3118061005">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>//노드.오버라이드.아발론// 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 9 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 벡스 암호 입력</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 데이터 삭제기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 브라키온</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>이동 경로 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>사라지는 발판</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>보상 회수</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1967189514" /><span>홀로 호수에서</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-154855905" /><span>오버클록 시간제한</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;벡스칼리버&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>추가 제작 옵션 확인</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>Shacknews · How to unlock Vexcalibur &amp; The Variable Exotic quest - Destiny 2:</strong> <a href="https://www.shacknews.com/article/134491/destiny-2-vexcalibur-the-variable" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/134491/destiny-2-vexcalibur-the-variable</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

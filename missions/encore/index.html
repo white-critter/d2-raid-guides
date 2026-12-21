@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/encore.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>앙코르 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="초록으로 길을 만들고 노랑으로 우회로를 냅니다. 파랑은 관문을 열 때 씁니다. 최종전에서는 보스 쪽 발판을 점령하세요. 경이 무기 ‘하나의 합창단’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="앙코르 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="초록으로 길을 만들고 노랑으로 우회로를 냅니다. 파랑은 관문을 열 때 씁니다. 최종전에서는 보스 쪽 발판을 점령하세요. 경이 무기 ‘하나의 합창단’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/encore/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/encore/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_encore_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">앙코르</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">연결과 분할</a>
+<a href="#sec-step-2">관문과 두 추격전</a>
+<a href="#sec-step-3">합창의 정신</a>
+<a href="#sec-chests">비밀 상자</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/15</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="네소스 깊숙한 곳의 벡스 정원 · 번지">
+<img src="./images/hero.jpg" alt="네소스 깊숙한 곳의 벡스 정원" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>앙코르 경이 임무 공략</h1>
+<p class="hero-desc">초록으로 길을 만들고 노랑으로 우회로를 냅니다. 파랑은 관문을 열 때 씁니다. 최종전에서는 보스 쪽 발판을 점령하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>모듈 운반</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>하나의 합창단</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘하나의 합창단’ 획득이 목표입니다. 한 번 쓴 모듈도 다시 뽑아 옮깁니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 앙코르 선택.</li>
+<li>처음에는 길을 익히기 쉬운 난이도로 시작하세요. 용사와 부활 제한은 출발 전 조정 옵션에서 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>박해자의 어깨와 가슴을 정확히 쏠 총을 준비하세요.</li>
+<li>모듈을 빼면 길이 사라지니 팀원이 건넜는지 먼저 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">앙코르 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">초록 · 연결</th>
+<td>구조물과 발판을 만듭니다.</td>
+<td>다음 받침대로 옮겨 재사용합니다.</td>
+</tr>
+<tr>
+<th scope="row">노랑 · 분할</th>
+<td>벽에 우회로를 엽니다.</td>
+<td>초록을 회수할 때 돌아갈 길입니다.</td>
+</tr>
+<tr>
+<th scope="row">파랑 · 접속</th>
+<td>원형 관문을 엽니다.</td>
+<td>삭제벽이 생기면 관문으로 우회합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>연결과 분할</h2>
+<p class="section-lead">큰 구체의 옆 구멍을 찾아 들어가 구조물 안쪽으로 내려가세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>노랑으로 우회로</mark>를 열고 초록을 회수해 융합체 세 곳을 켜세요.</p>
+<p class="key-roles">모듈 운반 · 융합체 조작 · 뒤쪽 엄호</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">초록 옮기기</span>
+<span class="key-step-desc">받침대마다 생기는 길을 따라 융합체 활성화</span>
+</li>
+<li>
+<span class="key-step-title">노랑 설치</span>
+<span class="key-step-desc">아래층 적을 잡고 벽에 우회로 만들기</span>
+</li>
+<li>
+<span class="key-step-title">초록 회수</span>
+<span class="key-step-desc">우회로로 돌아가 마지막 융합체 켜기</span>
+</li>
+<li>
+<span class="key-step-title">삭제벽 탈출</span>
+<span class="key-step-desc">안쪽 초록을 집고 출구로, 남은 초록도 회수</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>새 모듈을 집으면 삭제벽이 따라옵니다. 닿으면 즉사합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>노랑 열림 · 초록 회수 · 벽 온다</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">모듈 방</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="모듈 방 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-1-v1" aria-selected="true" tabindex="0">받침대</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-1-v2" aria-selected="false" tabindex="-1">진입로</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-1-v3" aria-selected="false" tabindex="-1">삭제벽</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기둥 뒤 벽의 마름모와 모듈 받침대 · Shacknews">
+<img src="./images/node.jpg" alt="기둥 뒤 벽의 마름모와 모듈 받침대" class="zoomable-img" width="2560" height="1440" />
+</button>
+<figcaption>기둥 뒤 벽의 마름모와 모듈 받침대 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="큰 구체 옆면의 둥근 구멍 · Shacknews">
+<img src="./images/entry.jpg" alt="큰 구체 옆면의 둥근 구멍" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>큰 구체 옆면의 둥근 구멍 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 번째 초록을 들고 빠져나오는 통로 · 고미베어">
+<img src="./images/wall.webp" alt="두 번째 초록을 들고 빠져나오는 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>두 번째 초록을 들고 빠져나오는 통로 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="0" data-caption="구체 안으로 들어가는 길 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="구체 안으로 들어가는 길 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>구체 안으로 들어가는 길 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="185" data-caption="연결 모듈과 분할 모듈 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="연결 모듈과 분할 모듈 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:05부터</span>
+</button>
+<figcaption>연결 모듈과 분할 모듈 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=185s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>방 바깥의 빈 받침대는 나중에 씁니다. 안쪽의 초록을 옮겨 벽에 표시된 융합체를 순서대로 작동하세요.</li>
+<li>아래층에서 노랑으로 벽을 열고 초록을 빼서 돌아갑니다. 세 곳을 켠 뒤 위층 중앙에 초록을 넣어 안쪽 문을 여세요.</li>
+<li>안에서 가져온 두 번째 초록으로 출구를 열고 첫 초록은 바깥 받침대로 가져가 다리를 만드세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 회수 전 팀원 위치를 확인하세요.</li>
+<li>혼자라면 안쪽 모듈을 집기 전에 되돌아갈 방향을 확인하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>초록을 두고 나오면 바깥 다리를 놓지 못합니다. 출구용과 다리용 두 개가 필요합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>관문과 두 추격전</h2>
+<p class="section-lead">파란 모듈로 관문을 열고 다른 쪽으로 넘어가 다음 모듈을 확보합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>파란 모듈</mark>로 두 적을 추격한 뒤 섬에서 함께 처치하세요.</p>
+<p class="key-roles">관문 담당 한 명 · 둘은 약점 사격</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">관문 연결</span>
+<span class="key-step-desc">파랑을 꽂고 건너편 모듈을 옮겨 길 열기</span>
+</li>
+<li>
+<span class="key-step-title">예속자 추격</span>
+<span class="key-step-desc">체력이 끊기면 떨어진 파랑으로 관문 열기</span>
+</li>
+<li>
+<span class="key-step-title">박해자 추격</span>
+<span class="key-step-desc">양쪽 어깨를 깨고 다음 관문으로 이동</span>
+</li>
+<li>
+<span class="key-step-title">섬에서 합류</span>
+<span class="key-step-desc">박해자의 가슴과 예속자를 차례로 공격</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>박해자에게 잡히거나 섬 밖으로 밀리지 않도록 거리를 두세요.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>박해자는 양쪽 어깨를 부순 뒤 가슴</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>파랑 나옴 · 관문 통과 · 어깨</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">관문</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="관문 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-2-v1" aria-selected="true" tabindex="0">접속</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-2-v2" aria-selected="false" tabindex="-1">모듈</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-2-v3" aria-selected="false" tabindex="-1">이동</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 모듈로 연결하는 원형 관문 · 고미베어">
+<img src="./images/portal.webp" alt="파란 모듈로 연결하는 원형 관문" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>파란 모듈로 연결하는 원형 관문 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바닥에 떨어진 파란 접속 모듈 · Shacknews">
+<img src="./images/access.jpg" alt="바닥에 떨어진 파란 접속 모듈" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>바닥에 떨어진 파란 접속 모듈 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 적을 잡은 뒤 정글 구조물로 올라가는 입구 · Shacknews">
+<img src="./images/jungle.jpg" alt="두 적을 잡은 뒤 정글 구조물로 올라가는 입구" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>두 적을 잡은 뒤 정글 구조물로 올라가는 입구 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="439" data-caption="접속 모듈 사용 순서 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="접속 모듈 사용 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:19부터</span>
+</button>
+<figcaption>접속 모듈 사용 순서 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=439s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="545" data-caption="두 적 추격과 동시 전투 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="두 적 추격과 동시 전투 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:05부터</span>
+</button>
+<figcaption>두 적 추격과 동시 전투 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=545s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>연구실 쪽 관문을 통과해 다음 모듈을 얻고 닫힌 길을 엽니다. 섬 위에 집결하면 예속자부터 공격하세요.</li>
+<li>두 적이 번갈아 나타납니다. 도망간 자리의 파랑을 다음 관문에 넣으세요. 섬으로 돌아오면 두 적을 모두 잡습니다.</li>
+<li>절벽 쪽 길로 올라가 히드라를 잡고 연구 시설로 들어갑니다. 최고급 작전에서는 대화를 기다리지 않아도 최종전 문이 열립니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 박해자의 시선을 끌고 나머지가 약점을 노리세요.</li>
+<li>혼자라면 원형 관문에서 나온 뒤 먼저 엄폐할 기둥을 찾으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>박해자의 어깨를 깨기 전에 가슴에 화력을 낭비하지 마세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>합창의 정신</h2>
+<p class="section-lead">중앙과 좌우 섬을 오가며 보호막에 약점을 만듭니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">중앙 융합체 → 보스 쪽 발판 점령 → <mark>보호막 위 약점</mark>을 쏘세요.</p>
+<p class="key-roles">초록 운반 · 파랑으로 복귀로 확보 · 사이클롭스 제거</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">중앙 가동</span>
+<span class="key-step-desc">초록을 넣고 생긴 융합체와 상호작용</span>
+</li>
+<li>
+<span class="key-step-title">섬 연결</span>
+<span class="key-step-desc">초록을 회수해 보스가 이동한 쪽에 설치</span>
+</li>
+<li>
+<span class="key-step-title">발판 점령</span>
+<span class="key-step-desc">원을 채우고 보호막의 마름모를 사격</span>
+</li>
+<li>
+<span class="key-step-title">관문 복귀</span>
+<span class="key-step-desc">삭제벽이 생기면 파랑으로 복귀해 중앙 재가동</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>섬 사이 삭제벽을 뛰어넘으려 하면 즉사합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>발판 점령 뒤 보호막 약점을 깨면 시작</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 연결 · 약점 · 파랑 복귀</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">최종전</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="최종전 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-3-v1" aria-selected="true" tabindex="0">점령</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-3-v2" aria-selected="false" tabindex="-1">보호막</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-encore-3-v3" aria-selected="false" tabindex="-1">복귀</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="원형 발판에서 보이는 보스의 마름모 약점 · Shacknews">
+<img src="./images/plate.jpg" alt="원형 발판에서 보이는 보스의 마름모 약점" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>원형 발판에서 보이는 보스의 마름모 약점 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="합창의 정신을 둘러싼 보호막 · 고미베어">
+<img src="./images/shield.webp" alt="합창의 정신을 둘러싼 보호막" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>합창의 정신을 둘러싼 보호막 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-encore-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="섬 사이 삭제벽과 복귀용 관문 받침대 · Shacknews">
+<img src="./images/return.jpg" alt="섬 사이 삭제벽과 복귀용 관문 받침대" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>섬 사이 삭제벽과 복귀용 관문 받침대 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="751" data-caption="섬 연결부터 중앙 마무리까지 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="섬 연결부터 중앙 마무리까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">12:31부터</span>
+</button>
+<figcaption>섬 연결부터 중앙 마무리까지 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=751s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>미노타우르를 잡아 초록을 얻습니다. 중앙 융합체를 조작하고 사이클롭스가 뜬 쪽을 연결하세요.</li>
+<li>발판을 끝까지 점령한 뒤 약점을 부숩니다. 보스가 다시 이동하면 중앙에서 반복하세요.</li>
+<li>후반에는 파란 모듈로 양쪽 관문을 열어 이동합니다. 보스가 중앙에 남으면 마지막 약점을 깨고 마무리하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>발판을 밟는 사람을 위해 다른 팀원이 사이클롭스를 먼저 제거하세요.</li>
+<li>혼자라면 복귀 관문을 확보하고 발판에 들어갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>발판을 채워도 약점을 부수기 전에는 면역입니다. 중앙으로 돌아왔을 때 융합체 조작을 잊지 마세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>센타우루스 해킹 · 비밀 상자 7개</h2>
+<p class="section-lead">출시 당시 추가된 순서입니다. 첫 방에서 관문을 연 뒤 전반 피스톤 근처에서 2·4·6번, 후반 연구실에서 3·5·7번을 확인하세요. 현재 모든 방의 개방 여부는 확인되지 않았습니다. 융합체가 비활성화돼 있으면 본 진행을 계속하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1 · 관문 방 열기</h3>
+<p>첫 모듈 전투 직전 보라색 복도에서 왼쪽으로 꺾어 중앙 융합체를 조작합니다. 작은 큐브가 밑에 달린 큰 큐브만 따라 쏘세요. 두 묶음을 끝내면 상자가 나옵니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 모듈 전투 직전 보라색 복도 왼쪽 · The Game Post">
+<img src="./images/side-room.webp" alt="첫 모듈 전투 직전 보라색 복도 왼쪽" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 번째 방에 나타난 큐브 배열 · 고미베어">
+<img src="./images/chest1.webp" alt="첫 번째 방에 나타난 큐브 배열" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2 · 빛줄기 추적</h3>
+<p>피스톤 옆 융합체에서 관문 방으로 돌아가 야외로 이어지는 관문을 탑니다. 융합체에서 뻗는 빛을 따라 제한 시간 안에 표적 다섯 개를 쏘세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="야외 융합체에서 뻗는 빛줄기 · The Game Post">
+<img src="./images/beam.webp" alt="야외 융합체에서 뻗는 빛줄기" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잎 뒤에 가려진 원형 표적 · The Game Post">
+<img src="./images/beam-end.webp" alt="잎 뒤에 가려진 원형 표적" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>3 · 관문 위 표적</h3>
+<p>연구실 융합체로 돌아와 파란 모듈이 있는 원형 방으로 갑니다. 관문에서 뻗는 빛을 보고 보라색 표적 바로 아래로 연결한 뒤 올라가서 부수세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다음 관문을 고를 때 보는 붉은 표식 · 고미베어">
+<img src="./images/chest3.webp" alt="다음 관문을 고를 때 보는 붉은 표식" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="원형 방에서 위로 이어지는 관문 · The Game Post">
+<img src="./images/portals.webp" alt="원형 방에서 위로 이어지는 관문" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>4 · 면역 해제</h3>
+<p>피스톤에서 돌아와 추가 관문을 탑니다. 파란 모듈로 작은 흰 큐브가 있는 위층에 연결하고 같은 표식의 큐브를 깨세요. 내려와 보스를 공격하고 반복합니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙의 적과 위층 방에 대응하는 표식 · The Game Post">
+<img src="./images/chest4.webp" alt="중앙의 적과 위층 방에 대응하는 표식" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보스 처치 후 중앙에 남은 파란 모듈과 관문 · The Game Post">
+<img src="./images/gate.webp" alt="보스 처치 후 중앙에 남은 파란 모듈과 관문" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>5 · 표본 네 개</h3>
+<p>연구실 쪽 추가 관문에서 빨간 모듈로 장벽을 엽니다. 첫 미노타우르 뒤 샛길 → 왼쪽 장벽 끝 → 파란 관문 너머 중앙 기둥 뒤에서 표본을 챙기세요. 노랑으로 귀환로를 열고 빨강을 회수해 시작점 근처 남은 문 안에서 네 번째를 줍습니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 표본이 있는 바위 뒤 샛길 · The Game Post">
+<img src="./images/sample.webp" alt="첫 표본이 있는 바위 뒤 샛길" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 모듈로 해제할 장벽 · The Game Post">
+<img src="./images/barrier.webp" alt="빨간 모듈로 해제할 장벽" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>6 · 순간이동하는 적 셋</h3>
+<p>2번 야외 구역 폐허 쪽의 다른 융합체를 작동합니다. 세 방향으로 나눠 순간이동하는 벡스 셋을 시간 안에 잡고 융합체로 돌아가세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="추가 융합체와 전투가 시작되는 야외 언덕 · 고미베어">
+<img src="./images/chest6.webp" alt="추가 융합체와 전투가 시작되는 야외 언덕" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="언덕에서 바라본 전투 구역과 바닥의 표식 · 고미베어">
+<img src="./images/field.webp" alt="언덕에서 바라본 전투 구역과 바닥의 표식" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>7 · 광선 반사</h3>
+<p>연구실에서 관문 방을 거쳐 격자 장벽이 있는 곳으로 들어갑니다. 초록 모듈을 설치하고 미노타우르가 떨어뜨린 머리로 반사판을 쏘세요. 광선이 안쪽 표적을 함께 지나도록 연결 위치를 바꿔 가며 전부 깨세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="반사판과 격자 장벽 안쪽의 표적 · 고미베어">
+<img src="./images/chest7.webp" alt="반사판과 격자 장벽 안쪽의 표적" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="연결 모듈로 반사판의 위치를 바꾸는 받침대 · 고미베어">
+<img src="./images/reflect.webp" alt="연결 모듈로 반사판의 위치를 바꾸는 받침대" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="987" data-caption="첫 방 열기 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="첫 방 열기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">16:27부터</span>
+</button>
+<figcaption>첫 방 열기 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=987s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="1059" data-caption="야외 표적 다섯 개 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="야외 표적 다섯 개 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">17:39부터</span>
+</button>
+<figcaption>야외 표적 다섯 개 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=1059s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="94V4yX6APEc" data-yt-start="1191" data-caption="관문 위 표적 (고미베어)">
+<img src="./images/yt_94V4yX6APEc.jpg" alt="관문 위 표적 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">19:51부터</span>
+</button>
+<figcaption>관문 위 표적 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=94V4yX6APEc&amp;t=1191s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="riR-3o4QmHs" data-yt-start="125" data-caption="6번 시간제 전투 (고미베어)">
+<img src="./images/yt_riR-3o4QmHs.jpg" alt="6번 시간제 전투 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:05부터</span>
+</button>
+<figcaption>6번 시간제 전투 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=riR-3o4QmHs&amp;t=125s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="riR-3o4QmHs" data-yt-start="304" data-caption="7번 광선 각도 (고미베어)">
+<img src="./images/yt_riR-3o4QmHs.jpg" alt="7번 광선 각도 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:04부터</span>
+</button>
+<figcaption>7번 광선 각도 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=riR-3o4QmHs&amp;t=304s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">게임 내 업적에서 현재 추적 가능한 항목을 먼저 확인하세요. 지난 시즌 업적도 포함되어 있습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">수집</span>
+<h3>센타우루스 해킹</h3>
+</div>
+<p><strong>조건:</strong> 경이 임무 "앙코르"에서 비밀 상자 7개를 모두 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 출시 당시 순서입니다. 첫 방을 열고 전반과 후반의 융합체에서 각각 세 곳을 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">생존</span>
+<h3>무결점 퍼포먼스</h3>
+</div>
+<p><strong>조건:</strong> 죽지 않고 경이 임무 "앙코르"를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 삭제벽이 나올 때 쓸 파란 관문을 열고 모두 건넌 뒤 모듈을 회수합니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘하나의 합창단’ 획득과 강화</h2>
+<p class="section-lead">최고급 작전에서 앙코르를 완료하면 하나의 합창단을 얻습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="하나의 합창단 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="하나의 합창단 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>하나의 합창단 (공허 경이 자동 소총)</h3>
+<p>하나의 합창단은 특수 탄약을 쓰는 자동 소총입니다. 추가 고유 속성과 촉매제는 마스터 이상 반복 완료를 목표로 하세요.</p>
+<ul class="bullet-list">
+<li>무기 재형성 화면에서 열린 제작 옵션을 확인하세요.</li>
+<li><strong>지휘 프레임:</strong> 사거리가 증가하고 발사 속도는 감소한 대구경 탄환을 발사합니다. 조준 사격 시 정밀 피해가 증가합니다.</li>
+<li><strong>광신자의 창:</strong> 빠른 결정타를 기록하면 대상이 폭발하고 방산충 체액 웅덩이가 생성됩니다.
+비조준 사격 시 더 느린 분산 패턴으로 여러 개의 투사체를 한 번에 발사합니다. 충돌 시 투사체가 폭발합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=3698448090">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>앙코르 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 15 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 연결과 분할</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 관문과 두 추격전</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 합창의 정신</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>비밀 상자 (7)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1 · 관문 방 열기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2 · 빛줄기 추적</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3 · 관문 위 표적</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4 · 면역 해제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>5 · 표본 네 개</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>6 · 순간이동하는 적 셋</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-7" /><span>7 · 광선 반사</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1554492016" /><span>센타우루스 해킹</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-573221005" /><span>무결점 퍼포먼스</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;하나의 합창단&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>추가 고유 속성 확인</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-2" /><span>촉매제 확인</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>상자 7개와 업적은 출시 당시 동선입니다. 현재 최고급 작전에서 일곱 방이 모두 열리는지와 개별 보상이 유지되는지는 확인하지 못했습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>Shacknews · Encore Exotic mission guide - Destiny 2:</strong> <a href="https://www.shacknews.com/article/141186/encore-exotic-mission-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/141186/encore-exotic-mission-destiny-2</a></li>
+<li><strong>The Game Post · Destiny 2 Encore Exotic Mission: All Secret Chest Locations:</strong> <a href="https://thegamepost.com/destiny-2-encore-exotic-mission-all-secret-chest-locations/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-encore-exotic-mission-all-secret-chest-locations/</a></li>
+<li><strong>ProGameTalk · Destiny 2 All Encore Chest Locations - ProGameTalk:</strong> <a href="https://progametalk.com/destiny-2/encore-chest-locations/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/encore-chest-locations/</a></li>
+<li><strong>번지 9.1.5 · 최종전 입구 변경:</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_1_5" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_1_5</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

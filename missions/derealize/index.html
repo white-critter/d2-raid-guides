@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/derealize.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>초현실 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="굴복자 영혼을 충전해 지상과 공중에 반납합니다. 룬은 왼쪽부터 읽고, 마지막에는 입구로 탈출해 문을 봉인하세요. 경이 무기 ‘한 쌍의 무덤’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="초현실 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="굴복자 영혼을 충전해 지상과 공중에 반납합니다. 룬은 왼쪽부터 읽고, 마지막에는 입구로 탈출해 문을 봉인하세요. 경이 무기 ‘한 쌍의 무덤’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/derealize/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/derealize/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_derealize_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">초현실</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">영혼 충전</a>
+<a href="#sec-step-2">군체 룬 네 개</a>
+<a href="#sec-step-3">수정과 시르 쿠우르</a>
+<a href="#sec-chests">수정 위치</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="드레드노트의 굴복자 오염 구역 · 번지">
+<img src="./images/hero.jpg" alt="드레드노트의 굴복자 오염 구역" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>초현실 경이 임무 공략</h1>
+<p class="hero-desc">굴복자 영혼을 충전해 지상과 공중에 반납합니다. 룬은 왼쪽부터 읽고, 마지막에는 입구로 탈출해 문을 봉인하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>룬 · 차원 이동</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>한 쌍의 무덤</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘한 쌍의 무덤’ 획득이 목표입니다. 시즌 당시 선행 퀘스트 구간은 건너뛰세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 초현실 선택.</li>
+<li>처음에는 길을 익히기 쉬운 난이도로 시작하세요. 용사와 부활 제한은 출발 전 조정 옵션에서 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>박해자의 약점과 먼 수정을 정확히 노릴 무기를 준비하세요.</li>
+<li>점프할 때는 앞사람과 간격을 두고 뒤쪽에서 보이는 수정도 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">초현실 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">굴복자 영혼</th>
+<td>오우거를 잡은 뒤 구체를 들고 적 처치</td>
+<td>충전된 구체로 검은 구체를 지웁니다.</td>
+</tr>
+<tr>
+<th scope="row">두 차원 사이</th>
+<td>지상에 반납하면 시야가 바뀜</td>
+<td>새로 보이는 발판을 타고 공중 목표에 접근합니다.</td>
+</tr>
+<tr>
+<th scope="row">군체 룬</th>
+<td>위쪽 가로줄과 아래 원판을 비교</td>
+<td>맨 왼쪽 남은 룬과 맞을 때만 이동합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>영혼 충전</h2>
+<p class="section-lead">영묘 아래와 위의 적을 정리하고 차원문을 거쳐 참호길로 들어가세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">충전한 영혼을 <mark>지상에 한 번, 공중에 한 번</mark> 반납하세요.</p>
+<p class="key-roles">운반 한 명 · 엄호 두 명은 충전용 잡몹 남기기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">오우거 소환</span>
+<span class="key-step-desc">보스가 면역이면 표식 적과 오우거 처치</span>
+</li>
+<li>
+<span class="key-step-title">지상 반납</span>
+<span class="key-step-desc">영혼을 들고 적을 잡아 충전 후 지상 구체로</span>
+</li>
+<li>
+<span class="key-step-title">공중 반납</span>
+<span class="key-step-desc">새 영혼 충전 후 발판을 타고 위쪽 구체로</span>
+</li>
+<li>
+<span class="key-step-title">보스 추격</span>
+<span class="key-step-desc">면역이 돌아오면 반복하고 도주한 보스 추격</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>충전 전에 적을 모두 잡으면 운반자가 다음 증원을 기다려야 합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>공중 구체까지 지워 면역 해제</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>충전 중 · 지상 완료 · 위로</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">참호길</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="참호길 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-1-v1" aria-selected="true" tabindex="0">진입</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-1-v2" aria-selected="false" tabindex="-1">차원 전환</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="참호길 전투 구역으로 들어가는 방향 · 고미베어">
+<img src="./images/trench.webp" alt="참호길 전투 구역으로 들어가는 방향" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>참호길 전투 구역으로 들어가는 방향 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지상 반납 뒤 달라진 시야 · 고미베어">
+<img src="./images/dimension.webp" alt="지상 반납 뒤 달라진 시야" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>지상 반납 뒤 달라진 시야 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="375" data-caption="영묘에서 참호길로 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="영묘에서 참호길로 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:15부터</span>
+</button>
+<figcaption>영묘에서 참호길로 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=375s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="430" data-caption="굴복자 영혼 충전과 반납 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="굴복자 영혼 충전과 반납 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:10부터</span>
+</button>
+<figcaption>굴복자 영혼 충전과 반납 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=430s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>영묘에서 박해자와 예속자를 정리해 차원문을 엽니다. 참호길에서 브리히스크를 때리다 보호막이 생기면 오우거를 찾으세요.</li>
+<li>영혼을 든 채 공격해 충전 완료 문구를 확인합니다. 바닥 오염을 없앤 뒤 새 영혼을 들어 공중의 발판을 타세요.</li>
+<li>보스가 도망가면 열린 길 안으로 추격해 마무리합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>엄호 담당은 큰 적을 정리하고 약한 적은 운반자에게 양보하세요.</li>
+<li>혼자라면 바닥 오염 위치를 먼저 보고 영혼을 집습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>영혼을 든 채 통달을 켜면 구체를 떨어뜨리고 관련 강화 효과가 사라집니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>군체 룬 네 개</h2>
+<p class="section-lead">발판에서 내려가는 방향으로 답을 입력합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>오른쪽 → 앞 → 뒤 → 왼쪽</mark> 순서로 맞을 때만 나가세요.</p>
+<p class="key-roles">한 명만 입력 · 나머지는 제자리 대기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">왼쪽부터 읽기</span>
+<span class="key-step-desc">위 가로줄의 첫 문양을 아래 원판과 비교</span>
+</li>
+<li>
+<span class="key-step-title">다르면 정지</span>
+<span class="key-step-desc">남은 시간이 끝나 자동 이동할 때까지 대기</span>
+</li>
+<li>
+<span class="key-step-title">맞으면 이동</span>
+<span class="key-step-desc">안내된 방향으로 발판에서 내려가기</span>
+</li>
+<li>
+<span class="key-step-title">성공 확인</span>
+<span class="key-step-desc">사라진 문양을 빼고 다음 문양 비교</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>다른 방에서 잘못 나가면 네 문양이 다시 나타납니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>오른쪽 · 앞 · 뒤 · 왼쪽</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">룬 대조</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="룬 대조 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-2-v1" aria-selected="true" tabindex="0">한국어 화면</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-2-v2" aria-selected="false" tabindex="-1">문양 확대</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위쪽 네 문양을 아래쪽 원판과 비교 · 고미베어">
+<img src="./images/runes.webp" alt="위쪽 네 문양을 아래쪽 원판과 비교" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>위쪽 네 문양을 아래쪽 원판과 비교 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="가로줄 맨 왼쪽과 아래 원 안의 문양부터 대조 · PC Gamer">
+<img src="./images/pattern.jpg" alt="가로줄 맨 왼쪽과 아래 원 안의 문양부터 대조" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>가로줄 맨 왼쪽과 아래 원 안의 문양부터 대조 · PC Gamer (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="506" data-caption="틀린 방에서 기다리는 시점 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="틀린 방에서 기다리는 시점 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:26부터</span>
+</button>
+<figcaption>틀린 방에서 기다리는 시점 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=506s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>방에 들어왔을 때 문양을 바라보는 방향이 앞입니다. 첫 방에서 오른쪽으로 나간 뒤 다음 방 문양이 맞지 않으면 멈추세요.</li>
+<li>예시 동선은 첫 순환 1번 방에서 오른쪽, 3번 방에서 앞으로 갑니다. 다음 순환 2번 방에서 뒤로, 4번 방에서 왼쪽으로 나갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 위쪽 남은 문양을 읽고 한 명만 움직이세요.</li>
+<li>혼자서는 발판 가운데에서 이동 입력을 놓고 다음 문양이 맞는지 기다리세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>네 방향을 쉬지 않고 연달아 누르는 퍼즐이 아닙니다. 방을 건너뛰는 대기 시간이 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>수정과 시르 쿠우르</h2>
+<p class="section-lead">침입 구역의 가시벽 양쪽을 오가며 벽 안의 보랏빛 수정을 찾습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">수정 세 곳을 부수고 두 차원을 오가다 <mark>입구 밖에서 봉인</mark>하세요.</p>
+<p class="key-roles">벽 양쪽 수정 수색 · 보스전에서는 모두 함께 복귀</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">발판 수색</span>
+<span class="key-step-desc">가시벽 옆 통로와 발판 밑 수정 셋 파괴</span>
+</li>
+<li>
+<span class="key-step-title">보스 시작</span>
+<span class="key-step-desc">제단을 확인하고 검은 구체 파괴</span>
+</li>
+<li>
+<span class="key-step-title">차원 전환</span>
+<span class="key-step-desc">면역이 없는 쪽 공격, 멈추면 주변 구체 제거</span>
+</li>
+<li>
+<span class="key-step-title">탈출</span>
+<span class="key-step-desc">철수 안내가 나오면 입구 밖 마법진으로 복귀</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>탈출 도중 전원이 죽으면 전투를 다시 해야 합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>면역이 없는 쪽으로 표적 전환</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>수정 셋 · 차원 바뀜 · 입구로</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">후반</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="후반 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-3-v1" aria-selected="true" tabindex="0">벽 안쪽</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-3-v2" aria-selected="false" tabindex="-1">보스 방</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-derealize-3-v3" aria-selected="false" tabindex="-1">봉인</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="가시벽 사이로 이어지는 좁은 발판 · 고미베어">
+<img src="./images/jump.webp" alt="가시벽 사이로 이어지는 좁은 발판" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>가시벽 사이로 이어지는 좁은 발판 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시르 쿠우르와 주변의 검은 구체 · 고미베어">
+<img src="./images/boss.webp" alt="시르 쿠우르와 주변의 검은 구체" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>시르 쿠우르와 주변의 검은 구체 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-derealize-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퇴각 후 돌아온 입구 바깥의 마법진 · 고미베어">
+<img src="./images/seal.webp" alt="퇴각 후 돌아온 입구 바깥의 마법진" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>퇴각 후 돌아온 입구 바깥의 마법진 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="600" data-caption="침입 구역 이동과 수정 탐색 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="침입 구역 이동과 수정 탐색 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:00부터</span>
+</button>
+<figcaption>침입 구역 이동과 수정 탐색 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=600s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="863" data-caption="시르 쿠우르와 마지막 탈출 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="시르 쿠우르와 마지막 탈출 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">14:23부터</span>
+</button>
+<figcaption>시르 쿠우르와 마지막 탈출 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=863s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>기계 주위만 돌지 말고 양쪽 벽 안으로 들어갑니다. 좁은 발판 아래와 뒤쪽의 보라색 빛을 찾으세요.</li>
+<li>문을 열어 제단을 조사합니다. 일반 모습과 굴복한 모습 중 피해가 들어가는 쪽을 때리고 구체가 나타나면 지우세요.</li>
+<li>두 모습이 합쳐지고 철수 지시가 나오면 공격을 멈추고 들어왔던 문 바깥 원 위에서 봉인을 끝냅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>구체를 찾은 사람은 방향을 말하고 나머지는 보스의 시선을 끕니다.</li>
+<li>혼자라면 처음 들어올 때 입구가 어느 쪽인지 미리 확인하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>철수 지시 뒤에는 더 싸우지 마세요. 방 바깥의 봉인까지가 완료 조건입니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>침입 구역 · 수정 수색 순서</h2>
+<p class="section-lead">어두운 벽 안에서 막히면 아래 영상의 건물별 시작 지점과 비교하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>첫 건물과 둘째 건물</h3>
+<p>가시가 튀어나오는 면에서 안전한 턱으로 이동하고 발판 아래를 뒤돌아보세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 건물 쪽으로 내려가는 입구 · 고미베어">
+<img src="./images/building1.webp" alt="첫 건물 쪽으로 내려가는 입구" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 번째 건물 안에서 빛나는 수정을 조준한 모습 · 고미베어">
+<img src="./images/building2.webp" alt="두 번째 건물 안에서 빛나는 수정을 조준한 모습" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>셋째 건물과 봉인문</h3>
+<p>마지막 수정까지 지웠으면 목표 표식을 따라 마법진이 있는 입구로 돌아오세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="세 번째 건물에서 위로 이어지는 발판 · 고미베어">
+<img src="./images/building3.webp" alt="세 번째 건물에서 위로 이어지는 발판" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 수정을 지우고 복귀한 전투 구역 · 고미베어">
+<img src="./images/return.webp" alt="마지막 수정을 지우고 복귀한 전투 구역" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="671" data-caption="첫 건물 수색 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="첫 건물 수색 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">11:11부터</span>
+</button>
+<figcaption>첫 건물 수색 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=671s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="708" data-caption="두 번째 건물 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="두 번째 건물 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">11:48부터</span>
+</button>
+<figcaption>두 번째 건물 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=708s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="bkIVU_49goo" data-yt-start="807" data-caption="세 번째 건물 (고미베어)">
+<img src="./images/yt_bkIVU_49goo.jpg" alt="세 번째 건물 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:27부터</span>
+</button>
+<figcaption>세 번째 건물 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=bkIVU_49goo&amp;t=807s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기 획득 뒤 추가로 도전할 만한 업적입니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">고유 속성</span>
+<h3>고유 반복</h3>
+</div>
+<p><strong>조건:</strong> 한 쌍의 무덤 고유 특성을 잠금 해제하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 완료할 때마다 재형성 화면에서 다음 단계가 열렸는지 확인합니다.</p>
+<p><strong>보상:</strong> 문양 &#x27;수레바퀴&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">재형성</span>
+<h3>한 쌍의 무덤 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 형성 또는 재형성을 통해, 한 쌍의 무덤에 촉매제를 적용하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 첫 완료로 받은 촉매제를 재형성 화면에서 적용하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘한 쌍의 무덤’ 획득과 강화</h2>
+<p class="section-lead">첫 완료는 난이도 무관입니다. 한 쌍의 무덤과 고유 속성 1·2, 촉매제 1을 함께 받습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="한 쌍의 무덤 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="한 쌍의 무덤 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>한 쌍의 무덤 (초월 경이 기관단총)</h3>
+<p>고유 속성 3·4·5는 난이도와 관계없이 추가 완료마다 순서대로 얻습니다.</p>
+<ul class="bullet-list">
+<li>촉매제 2·3·4는 마스터 이상에서 완료할 때 순서대로 받습니다.</li>
+<li><strong>패닉 반응:</strong> 피해를 주면 어둠그림자를 생성하는 무기입니다. 발사하지 않을 때는 어둠그림자가 소모되면서 탄창이 점차 채워집니다. 무기를 재장전하면 축적된 어둠그림자가 어둠그림자 추적체로 전환됩니다.</li>
+<li><strong>굴복자 일탈:</strong> 이 무기는 당신의 선택과 공명합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1481594633">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>초현실 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 영혼 충전</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 군체 룬 네 개</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 수정과 시르 쿠우르</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>수정 위치 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>첫 건물과 둘째 건물</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>셋째 건물과 봉인문</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2508814559" /><span>고유 반복</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2371798338" /><span>한 쌍의 무덤 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;한 쌍의 무덤&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>고유 속성 5까지 해제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-2" /><span>촉매제 4까지 해제</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>PC Gamer · Destiny 2 Derealize exotic mission: How to unlock Barrow-Dyad:</strong> <a href="https://www.pcgamer.com/games/fps/how-to-unlock-the-barrow-dyad-exotic-in-destiny-2/" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/games/fps/how-to-unlock-the-barrow-dyad-exotic-in-destiny-2/</a></li>
+<li><strong>Arcader News · ‘Derealize’ Exotic mission walkthrough in Destiny 2:</strong> <a href="https://arcader.org/news/derealize-exotic-mission-walkthrough-in-destiny-2/" target="_blank" rel="noopener noreferrer">https://arcader.org/news/derealize-exotic-mission-walkthrough-in-destiny-2/</a></li>
+<li><strong>번지 9.5.0.1 · 한 쌍의 무덤 획득과 강화 순서:</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_5_0_1" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_5_0_1</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

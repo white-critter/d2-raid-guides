@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/heliostat.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>태양 반사 장치 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="사이온에게 방사능 차단, 구조물 해체, 단말 해킹을 맡깁니다. 관측소에서는 바깥 단말에 먼저 배치하고 안쪽으로 들어가세요. 경이 무기 ‘늑대쐐기풀’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="태양 반사 장치 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="사이온에게 방사능 차단, 구조물 해체, 단말 해킹을 맡깁니다. 관측소에서는 바깥 단말에 먼저 배치하고 안쪽으로 들어가세요. 경이 무기 ‘늑대쐐기풀’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/heliostat/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/heliostat/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_heliostat_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">태양 반사 장치</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">반응로 침입</a>
+<a href="#sec-step-2">냉각수와 승강기</a>
+<a href="#sec-step-3">중앙 관측소</a>
+<a href="#sec-step-4">부양 장치와 발사장</a>
+<a href="#sec-chests">강화 퍼즐</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/13</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="역병지대의 전쟁위성 발사 시설 · 번지">
+<img src="./images/hero.jpg" alt="역병지대의 전쟁위성 발사 시설" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>태양 반사 장치 경이 임무 공략</h1>
+<p class="hero-desc">사이온에게 방사능 차단, 구조물 해체, 단말 해킹을 맡깁니다. 관측소에서는 바깥 단말에 먼저 배치하고 안쪽으로 들어가세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>4구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>사이온 협력</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>늑대쐐기풀</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘늑대쐐기풀’ 획득이 목표입니다. 사이온이 동료입니다. 신호기와 상호작용해 불러내세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 태양 반사 장치 선택.</li>
+<li>첫 진행은 일반 난이도와 조정 옵션이 고정됩니다. 함께할 때는 첫 도전자가 화력팀을 만들어 이미 깬 팀원을 초대하세요. 첫 완료 후 맞춤 설정이 열립니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>먼 벽의 작은 전력 노드를 연속으로 깰 총과 와이번을 빠르게 제압할 중화기를 챙기세요.</li>
+<li>늑대쐐기풀을 이미 얻었다면 가져가세요. 고유 속성용 노드를 부술 때 필요합니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">태양 반사 장치 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">보호 사이온</th>
+<td>보호막 안에서 방사능 방어 효과 획득</td>
+<td>시간이 남아 있을 때 다음 안전지대로 이동합니다.</td>
+</tr>
+<tr>
+<th scope="row">수은 사이온</th>
+<td>미노타우르가 남긴 웅덩이에서 게이지 충전</td>
+<td>사이온이 막힌 길로 이동하면 옆에서 돕습니다.</td>
+</tr>
+<tr>
+<th scope="row">해킹 사이온</th>
+<td>첫 단말에 먼저 배치</td>
+<td>다른 쪽 단말에서 파트너 해킹을 실행합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>반응로 침입</h2>
+<p class="section-lead">시설 입구의 벡스와 기갑단을 처치한 뒤 신호기를 세우세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>천장 1개와 통제실 3개</mark>의 보안 노드를 부수세요.</p>
+<p class="key-roles">한 명은 보호막과 해체 지원 · 둘은 미노타우르와 노드 담당</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">방사능 통과</span>
+<span class="key-step-desc">보호 사이온의 오라를 받고 이동</span>
+</li>
+<li>
+<span class="key-step-title">길 뚫기</span>
+<span class="key-step-desc">미노타우르 웅덩이 충전 후 사이온 옆에서 돕기</span>
+</li>
+<li>
+<span class="key-step-title">천장 사격</span>
+<span class="key-step-desc">반응로 중앙 위의 첫 노드를 파괴</span>
+</li>
+<li>
+<span class="key-step-title">통제실 세 곳</span>
+<span class="key-step-desc">충전과 해체를 반복하고 안쪽 노드 파괴</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>방사능에 노출되면 화면 정보가 사라지고 이동이 느려집니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>보호막 · 충전 완료 · 노드 셋</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">반응로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="반응로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-1-v1" aria-selected="true" tabindex="0">막힌 문</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-1-v2" aria-selected="false" tabindex="-1">보안 노드</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="붉은 통제실 입구와 앞쪽의 사이온 · 고미베어">
+<img src="./images/reactor.webp" alt="붉은 통제실 입구와 앞쪽의 사이온" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>붉은 통제실 입구와 앞쪽의 사이온 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="열린 통제실 위쪽에서 노드를 조준하는 위치 · 고미베어">
+<img src="./images/node.webp" alt="열린 통제실 위쪽에서 노드를 조준하는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>열린 통제실 위쪽에서 노드를 조준하는 위치 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="0" data-caption="보호막과 웅덩이 사용 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="보호막과 웅덩이 사용 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>보호막과 웅덩이 사용 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="73" data-caption="반응로의 보안 노드 네 곳 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="반응로의 보안 노드 네 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:13부터</span>
+</button>
+<figcaption>반응로의 보안 노드 네 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=73s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 구조물 앞에서 수은 사이온을 부르세요. 방산충 넥서스를 잡고 웅덩이 안에서 게이지를 채운 뒤 사이온을 따라가 상호작용합니다.</li>
+<li>반응로 중앙 천장의 노드를 쏘면 다음 미노타우르가 나옵니다. 방 하나씩 열고 안쪽 노드까지 부수면 바닥이 열립니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 웅덩이에서 빠지지 않도록 주변을 지켜 주세요.</li>
+<li>혼자라면 먼저 큰 적을 줄이고 사이온이 벽 앞에 도착할 때까지 따라갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>게이지만 채우고 자리를 뜨면 벽이 남습니다. 도와주기 안내가 보일 때 직접 누르세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>냉각수와 승강기</h2>
+<p class="section-lead">수면 근처 출구 대부분은 전기 함정입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">단말을 켜고 <mark>건너편 모니터를 바라본 왼쪽</mark>으로 나가세요.</p>
+<p class="key-roles">선두는 출구 확인 · 후속은 하강 중 전력 노드 사격</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">출구 확인</span>
+<span class="key-step-desc">단말 조작 후 모니터 왼쪽 벽 통로 이용</span>
+</li>
+<li>
+<span class="key-step-title">짝 해킹</span>
+<span class="key-step-desc">한쪽에 사이온을 놓고 반대편 단말 조작</span>
+</li>
+<li>
+<span class="key-step-title">승강기 호출</span>
+<span class="key-step-desc">뒤 모니터와 같은 문양 골라 해킹</span>
+</li>
+<li>
+<span class="key-step-title">하강</span>
+<span class="key-step-desc">가까운 전력 노드부터 차례로 쏴 전기벽 해제</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>전기벽은 다시 켜집니다. 노드를 깬 뒤 바로 통과하세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 통로 · 배치 완료 · 아래 노드</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">냉각수 통로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="냉각수 통로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-2-v1" aria-selected="true" tabindex="0">출구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-2-v2" aria-selected="false" tabindex="-1">위쪽 길</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-2-v3" aria-selected="false" tabindex="-1">하강</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="단말에서 건너편을 보며 찾는 벽의 출구 · 고미베어">
+<img src="./images/exit.webp" alt="단말에서 건너편을 보며 찾는 벽의 출구" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>단말에서 건너편을 보며 찾는 벽의 출구 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="화살표가 가리키는 위쪽 통로 · ProGameTalk">
+<img src="./images/upper.png" alt="화살표가 가리키는 위쪽 통로" class="zoomable-img" loading="lazy" width="950" height="534" />
+</button>
+<figcaption>화살표가 가리키는 위쪽 통로 · ProGameTalk (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="진행 방향에 보이는 푸른 전기벽과 전력 노드 · 고미베어">
+<img src="./images/lift.webp" alt="진행 방향에 보이는 푸른 전기벽과 전력 노드" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>진행 방향에 보이는 푸른 전기벽과 전력 노드 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="115" data-caption="냉각수 함정과 승강기 통과 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="냉각수 함정과 승강기 통과 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:55부터</span>
+</button>
+<figcaption>냉각수 함정과 승강기 통과 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=115s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>냉각수 방을 지나면 위쪽 발판을 타고 왼쪽 위 통로를 찾습니다. 막다른 곳에서는 벽 아래 작은 구멍을 보세요.</li>
+<li>수송로에서 사이온을 붉은 화면 앞에 세우고 반대쪽 틈으로 들어가 해킹합니다. 다음 승강기에서는 먼저 뒤쪽 정답 문양을 봅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>노드를 번갈아 쏠 수 있도록 한 명은 탄창을 채워 두세요.</li>
+<li>혼자서는 위에서 아래로 조준한 채 한 개씩 깨며 내려갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>눈에 보이는 첫 문으로 뛰면 감전됩니다. 승강기 문양도 틀리면 방사능이 나옵니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>중앙 관측소</h2>
+<p class="section-lead">중앙 화면에 나온 문양을 왼쪽부터 세 개 읽습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">문양마다 <mark>유리 밖 배치 → 환풍구 → 안쪽 해킹</mark>을 반복하세요.</p>
+<p class="key-roles">한 명은 중앙 순서 콜 · 한 명은 단말 · 한 명은 엄호</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">정답 읽기</span>
+<span class="key-step-desc">중앙에서 왼쪽부터 문양 세 개 확인</span>
+</li>
+<li>
+<span class="key-step-title">밖에서 배치</span>
+<span class="key-step-desc">해당 방 유리창 바깥 단말에 사이온 지정</span>
+</li>
+<li>
+<span class="key-step-title">안에서 해킹</span>
+<span class="key-step-desc">환풍구를 지나 짝 단말에 상호작용</span>
+</li>
+<li>
+<span class="key-step-title">상층으로</span>
+<span class="key-step-desc">세 방 완료 후 증원 정리, 중앙 단말 가동</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>바깥 단말을 놓치면 안에서 해킹할 수 없습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>첫 문양 · 바깥 완료 · 안쪽 완료</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">짝 해킹</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="짝 해킹 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-3-v1" aria-selected="true" tabindex="0">단말 문양</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-3-v2" aria-selected="false" tabindex="-1">환풍구</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="해킹 단말에서 확인하는 붉은 문양 · 고미베어">
+<img src="./images/symbol.webp" alt="해킹 단말에서 확인하는 붉은 문양" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>해킹 단말에서 확인하는 붉은 문양 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="유리 너머로 들어가는 낮은 통로 · 고미베어">
+<img src="./images/duct.webp" alt="유리 너머로 들어가는 낮은 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>유리 너머로 들어가는 낮은 통로 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="247" data-caption="관측소 세 방을 여는 순서 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="관측소 세 방을 여는 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:07부터</span>
+</button>
+<figcaption>관측소 세 방을 여는 순서 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=247s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>방마다 보이는 표식을 중앙 모니터 첫 문양과 대조합니다. 사이온을 먼저 배치한 뒤 벽 아래 통로로 들어가 반대 단말을 조작하세요.</li>
+<li>나머지 두 방도 표시 순서대로 마치고 중앙의 기갑단을 정리하세요. 부양 장치 단말을 켜고 위로 올라갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>바깥 담당이 배치를 알리고 안쪽 담당이 해킹합니다.</li>
+<li>혼자서는 모니터를 찍어 두고 한 방씩 진행하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>방 위치 순서로 돌지 마세요. 중앙에 표시된 문양 순서가 기준입니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-4" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">4단계</span>
+<div>
+<h2>부양 장치와 발사장</h2>
+<p class="section-lead">좌우 통로 끝 단말을 하나씩 켜고 초록불 두 개를 확인합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">통제실 양쪽을 연결하고 <mark>와이번을 잡아 보호 사이온</mark>을 구하세요.</p>
+<p class="key-roles">한 명은 해체와 해킹 · 둘은 와이번 최우선</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">양쪽 불 켜기</span>
+<span class="key-step-desc">한쪽 끝 단말 → 관문 복귀 → 반대편 반복</span>
+</li>
+<li>
+<span class="key-step-title">발사 지연</span>
+<span class="key-step-desc">양쪽 통제실을 뚫고 사이온과 짝 해킹</span>
+</li>
+<li>
+<span class="key-step-title">보스 공격</span>
+<span class="key-step-desc">방사능이 시작되면 와이번부터 잡고 보호막 복귀</span>
+</li>
+<li>
+<span class="key-step-title">위성 파괴</span>
+<span class="key-step-desc">사이온을 부르고 외피 파괴 후 안쪽 상호작용</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>보호 사이온이 갇혀 있으면 방사능을 막지 못합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>보호 사이온을 구출한 뒤 오라 안에서 공격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>양쪽 초록 · 와이번 · 보호막</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">발사 시설</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="발사 시설 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-4-v1" aria-selected="true" tabindex="0">상층</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-4-v2" aria-selected="false" tabindex="-1">보스전</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-heliostat-4-v3" aria-selected="false" tabindex="-1">마무리</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="부양 장치로 이어지는 상층 점프 구간 · 고미베어">
+<img src="./images/cross.webp" alt="부양 장치로 이어지는 상층 점프 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>부양 장치로 이어지는 상층 점프 구간 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발사장 전투와 방사능이 퍼지는 전장 · 고미베어">
+<img src="./images/launch.webp" alt="발사장 전투와 방사능이 퍼지는 전장" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>발사장 전투와 방사능이 퍼지는 전장 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-heliostat-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전쟁위성 중앙의 에너지와 상호작용할 곳 · 고미베어">
+<img src="./images/core.webp" alt="전쟁위성 중앙의 에너지와 상호작용할 곳" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>전쟁위성 중앙의 에너지와 상호작용할 곳 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="397" data-caption="부양 장치 양쪽 켜기 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="부양 장치 양쪽 켜기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:37부터</span>
+</button>
+<figcaption>부양 장치 양쪽 켜기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=397s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="588" data-caption="발사 지연부터 위성 파괴까지 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="발사 지연부터 위성 파괴까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:48부터</span>
+</button>
+<figcaption>발사 지연부터 위성 파괴까지 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=588s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="4단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-4-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-4-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>상층의 방사능이 지나간 직후 발판을 건넙니다. 발사장에 도착하면 첫 구간처럼 웅덩이를 채워 통제실을 열고 한쪽에 해킹 사이온을 둡니다.</li>
+<li>반대쪽도 열고 짝 해킹을 마치면 발루스 서언이 나타납니다. 체력 구간마다 와이번을 처리하고 갇힌 사이온을 구출하세요.</li>
+<li>처치 후 전쟁위성 앞에서 사이온을 다시 소환합니다. 껍데기를 부수고 내부 에너지까지 조작하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>보스가 방사능을 켜면 두 명이 와이번을 바로 처리합니다.</li>
+<li>혼자라면 통제실 안으로 물러나 좁은 입구에서 와이번을 잡으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>보스 처치로 끝나지 않습니다. 위성 앞에서 마지막 상호작용을 마쳐야 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>늑대쐐기풀 · 촉매제 네 가지</h2>
+<p class="section-lead">마스터 이상으로 출발해 자료를 단말에 넣고 마지막 보상까지 받으세요. 고유 속성용 노드는 늑대쐐기풀로 파괴합니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>소모 보주</h3>
+<p>초반 두 번째 사이온을 만나는 방 구석에서 자료를 줍고 붉은 단말에 넣습니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구석 바닥에 놓인 자료 · 고미베어">
+<img src="./images/pad.webp" alt="구석 바닥에 놓인 자료" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="자료를 넣기 전 붉게 빛나는 단말 · 고미베어">
+<img src="./images/console.webp" alt="자료를 넣기 전 붉게 빛나는 단말" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>집요한 강타</h3>
+<p>하강 승강기 아래에서 오른쪽 문양을 골라 올라가 자료를 회수합니다. 승강기를 다시 부른 뒤 가위표 문양으로 단말 층에 갑니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="승강기 옆 작은 방의 상자와 자료 · SaxPlaysGames">
+<img src="./images/lift-room.webp" alt="승강기 옆 작은 방의 상자와 자료" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다음 층을 고르는 승강기 문양 단말 · SaxPlaysGames">
+<img src="./images/lift-panel.webp" alt="다음 층을 고르는 승강기 문양 단말" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>불타는 야망</h3>
+<p>관측소 완료 후 진입부와 기둥 쪽 단말 세 곳을 켭니다. 새 문양 순서로 다시 해킹하고 지붕의 자료와 바닥에 열린 길을 확인하세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="관측소의 다이아몬드 표시 단말 · SaxPlaysGames">
+<img src="./images/hack.webp" alt="관측소의 다이아몬드 표시 단말" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="단말을 켠 뒤 새로 확인할 순서 · SaxPlaysGames">
+<img src="./images/symbols.webp" alt="단말을 켠 뒤 새로 확인할 순서" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>서브루틴: ~재귀</h3>
+<p>부양 장치로 가는 한쪽 통로 끝에서 왼쪽 틈을 확인합니다. 자료를 반대편 통로의 유사한 틈으로 가져갑니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="철제 상자 사이로 들어가는 길 · SaxPlaysGames">
+<img src="./images/passage.webp" alt="철제 상자 사이로 들어가는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="자료를 넣을 마지막 단말 · SaxPlaysGames">
+<img src="./images/subroutine.webp" alt="자료를 넣을 마지막 단말" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="733" data-caption="소모 보주와 고유 속성 세 구간 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="소모 보주와 고유 속성 세 구간 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">12:13부터</span>
+</button>
+<figcaption>소모 보주와 고유 속성 세 구간 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=733s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="97CXobzNtg8" data-yt-start="392" data-caption="집요한 강타 (SaxPlaysGames)">
+<img src="./images/yt_97CXobzNtg8.jpg" alt="집요한 강타 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:32부터</span>
+</button>
+<figcaption>집요한 강타 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=97CXobzNtg8&amp;t=392s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="97CXobzNtg8" data-yt-start="621" data-caption="불타는 야망 (SaxPlaysGames)">
+<img src="./images/yt_97CXobzNtg8.jpg" alt="불타는 야망 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:21부터</span>
+</button>
+<figcaption>불타는 야망 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=97CXobzNtg8&amp;t=621s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="97CXobzNtg8" data-yt-start="800" data-caption="서브루틴 퍼즐과 후반 노드 (SaxPlaysGames)">
+<img src="./images/yt_97CXobzNtg8.jpg" alt="서브루틴 퍼즐과 후반 노드 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:20부터</span>
+</button>
+<figcaption>서브루틴 퍼즐과 후반 노드 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=97CXobzNtg8&amp;t=800s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기 획득 뒤 추가로 도전할 만한 업적입니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">재형성</span>
+<h3>늑대쐐기풀 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 형성 또는 재형성을 통해, 늑대쐐기풀에 촉매제를 적용하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 자료를 단말에 넣고 임무 보상을 받은 뒤 늑대쐐기풀을 재형성해 열린 촉매제를 선택하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘늑대쐐기풀’ 획득과 강화</h2>
+<p class="section-lead">발사장에서 전쟁위성을 파괴하고 늑대쐐기풀을 받습니다. 도감에는 검으로 분류됩니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="늑대쐐기풀 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="늑대쐐기풀 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>늑대쐐기풀 (태양 경이 검)</h3>
+<p>재기 명령 강화는 세 구간에 있는 노드를 구간당 세 개씩 늑대쐐기풀로 파괴하고 임무를 끝내세요.</p>
+<ul class="bullet-list">
+<li>촉매제 네 가지는 위의 자료와 단말 퍼즐로 진행합니다. 완료 후 무기 재형성 화면에서 개방된 옵션을 확인하세요.</li>
+<li><strong>재기 명령:</strong> 약한 공격 시 검 에너지가 충전되며, 일정 확률로 추적형 수은 나노 기기를 생성합니다. 나노 기기가 부착되면 사용자를 회복시켜 줍니다.</li>
+<li><strong>나노 돌격:</strong> 사용자에게 부착된 수은 나노 기기가 검을 충전합니다. [대체 무기 동작] : 완전히 충전되면 부착된 나노 기기의 성능을 강화하여 검의 공격 성능을 강화합니다. 약한 공격 시 대상에 대한 공격력이 증가하며, 완전히 충전된 강한 공격 시 불타는 수은 회오리를 생성합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1753923263">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="758" data-caption="첫 노드 세 곳 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="첫 노드 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">12:38부터</span>
+</button>
+<figcaption>첫 노드 세 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=758s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="834" data-caption="두 번째 노드 세 곳 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="두 번째 노드 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:54부터</span>
+</button>
+<figcaption>두 번째 노드 세 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=834s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="fmoisObkgv0" data-yt-start="956" data-caption="마지막 노드 세 곳 (고미베어)">
+<img src="./images/yt_fmoisObkgv0.jpg" alt="마지막 노드 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">15:56부터</span>
+</button>
+<figcaption>마지막 노드 세 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=fmoisObkgv0&amp;t=956s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>태양 반사 장치 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 13 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 반응로 침입</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 냉각수와 승강기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 중앙 관측소</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-4" /><span>4단계 · 부양 장치와 발사장</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>강화 퍼즐 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>소모 보주</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>집요한 강타</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>불타는 야망</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>서브루틴: ~재귀</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2249784217" /><span>늑대쐐기풀 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;늑대쐐기풀&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>재기 명령 두 번째 단계</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-2" /><span>재기 명령 세 번째 단계</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-3" /><span>재기 명령 네 번째 단계</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>ProGameTalk · Destiny 2: Heliostat Mission Walkthrough - ProGameTalk:</strong> <a href="https://progametalk.com/destiny-2/heliostat-mission/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/heliostat-mission/</a></li>
+<li><strong>번지 9.1.5 · 첫 진행 조건:</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_1_5" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_1_5</a></li>
+<li><strong>번지 · 늑대쐐기풀과 임무 비밀:</strong> <a href="https://www.bungie.net/7/ko/News/Article/twid_10_09_2025" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/twid_10_09_2025</a></li>
+<li><strong>번지 · 태양 반사 장치 최초 공략과 맞춤 설정:</strong> <a href="https://www.bungie.net/7/ko/News/Article/twid_10_02_2025" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/twid_10_02_2025</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

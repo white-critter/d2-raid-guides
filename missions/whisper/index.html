@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/whisper.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>속삭임 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="붉은 발판과 초록 방 지름길을 지나 보스 셋을 불러냅니다. 마지막 오우거가 면역이면 뒤쪽 마법사부터 잡으세요. 경이 무기 ‘벌레의 속삭임’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="속삭임 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="붉은 발판과 초록 방 지름길을 지나 보스 셋을 불러냅니다. 마지막 오우거가 면역이면 뒤쪽 마법사부터 잡으세요. 경이 무기 ‘벌레의 속삭임’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/whisper/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/whisper/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_whisper_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">속삭임</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">동굴과 붉은 벽</a>
+<a href="#sec-step-2">초록 방 지름길</a>
+<a href="#sec-step-3">세 큐브와 오우거</a>
+<a href="#sec-chests">오라클</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/14</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="속삭임의 붉은 원형 통로 · 번지">
+<img src="./images/hero.jpg" alt="속삭임의 붉은 원형 통로" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>속삭임 경이 임무 공략</h1>
+<p class="hero-desc">붉은 발판과 초록 방 지름길을 지나 보스 셋을 불러냅니다. 마지막 오우거가 면역이면 뒤쪽 마법사부터 잡으세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>숨은 통로</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>벌레의 속삭임</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘벌레의 속삭임’ 획득이 목표입니다. 점프가 익숙하지 않으면 첫 큐브를 꼭 쏘세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 속삭임 선택.</li>
+<li>예전 영상 속 에리스 몬 퀘스트는 삭제됐습니다. 항해도에서 바로 시작하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>멀리 있는 저격수와 큐브를 맞힐 수 있는 무기를 챙기세요.</li>
+<li>점프할 때는 이동 능력을 한 번 남겨 두세요. 밀려났을 때 벽 쪽으로 돌아올 수 있습니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">속삭임 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">하얀 큐브</th>
+<td>동굴 오른쪽 위에서 사격</td>
+<td>왼쪽 벽에 보조 발판이 생깁니다.</td>
+</tr>
+<tr>
+<th scope="row">검은 구체</th>
+<td>안에 들어가 중심을 사격</td>
+<td>입구 아래에 통로가 열립니다.</td>
+</tr>
+<tr>
+<th scope="row">보스 방 큐브</th>
+<td>하나를 쏠 때마다 적이 등장</td>
+<td>세 보스를 처치하면 오우거가 나옵니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>동굴과 붉은 벽</h2>
+<p class="section-lead">시작 지점에서 오른쪽 위를 보세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">큐브를 쏴서 <mark>왼쪽 위 동굴</mark>로 올라가세요.</p>
+<p class="key-roles">선두가 큐브 사격 · 뒤에서 방패병 엄호</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">발판 만들기</span>
+<span class="key-step-desc">오른쪽 큐브를 쏘고 왼쪽으로 이동</span>
+</li>
+<li>
+<span class="key-step-title">구멍 열기</span>
+<span class="key-step-desc">방패병 뒤 검은 구체 안으로 들어가 파괴</span>
+</li>
+<li>
+<span class="key-step-title">붉은 턱 따라가기</span>
+<span class="key-step-desc">세로 틈 아래로 내려가 중앙 기둥을 경유</span>
+</li>
+<li>
+<span class="key-step-title">벽 넘기</span>
+<span class="key-step-desc">오르내리는 발판이 가장 높을 때 점프</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>돌출 벽과 충격파가 발판 밖으로 밀어냅니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>발판 열림 · 벽 대기</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">입구부터 순서대로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="입구부터 순서대로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-1-v1" aria-selected="true" tabindex="0">큐브</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-1-v2" aria-selected="false" tabindex="-1">붉은 턱</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-1-v3" aria-selected="false" tabindex="-1">중앙 기둥</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="동굴 오른쪽 위 흰 원 안의 큐브 · Shacknews">
+<img src="./images/cube.jpg" alt="동굴 오른쪽 위 흰 원 안의 큐브" class="zoomable-img" width="2560" height="1440" />
+</button>
+<figcaption>동굴 오른쪽 위 흰 원 안의 큐브 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="세로 틈 바로 아래 붉은빛이 비치는 좁은 턱 · Shacknews">
+<img src="./images/ledge.jpg" alt="세로 틈 바로 아래 붉은빛이 비치는 좁은 턱" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>세로 틈 바로 아래 붉은빛이 비치는 좁은 턱 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기둥에서 건너편 벽을 끼고 도는 방향 · Shacknews">
+<img src="./images/pillar.jpg" alt="기둥에서 건너편 벽을 끼고 도는 방향" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>기둥에서 건너편 벽을 끼고 도는 방향 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="yypQjy69Aw4" data-yt-start="0" data-caption="동굴 진입과 점프 동선 · 이전 퀘스트 설명은 건너뛰세요 (롱탐의 Game Hub)">
+<img src="./images/yt_yypQjy69Aw4.jpg" alt="동굴 진입과 점프 동선 · 이전 퀘스트 설명은 건너뛰세요 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>동굴 진입과 점프 동선 · 이전 퀘스트 설명은 건너뛰세요 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=yypQjy69Aw4" target="_blank" rel="noopener">YouTube에서 열기</a> (롱탐의 Game Hub)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>구체가 있던 자리 아래로 내려갑니다. 인공 구조물이 보이면 세로 틈을 통과하고 아래쪽 붉은 조명을 찾으세요.</li>
+<li>낮은 터널에서는 웅크리세요. 중앙 기둥에서 건너편 턱으로 뛰고 모서리를 감아 푸른빛이 도는 발판에 착지합니다.</li>
+<li>구체가 붙은 벽을 돌아 승강 발판으로 갑니다. 위에 올라서 왼쪽 경사로와 마름모 통로를 지나세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>선두가 다음 턱에 서서 빛을 비추면 뒤에서 착지점을 찾기 쉽습니다.</li>
+<li>혼자라면 건너편 저격수를 먼저 처치한 뒤 밀어내는 벽이 들어갈 때 출발하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>구체 밖에서는 중심에 피해가 들어가지 않습니다.</li>
+<li>세로 틈을 넘자마자 앞으로 멀리 뛰면 바로 아래 턱을 지나칩니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>초록 방 지름길</h2>
+<p class="section-lead">구멍이 여러 줄로 늘어선 큰 방부터 전투 구역까지입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>오른쪽 맨 위 끝 구멍</mark>을 통과한 뒤 초록 방 입구에서 바로 내려가세요.</p>
+<p class="key-roles">선두가 구멍 확인 · 후속은 같은 경로</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">구멍 고르기</span>
+<span class="key-step-desc">입구 기준 오른쪽 벽 윗줄 가장 먼 곳</span>
+</li>
+<li>
+<span class="key-step-title">초록 방 건너뛰기</span>
+<span class="key-step-desc">들어서자마자 오른쪽 아래 틈으로 웅크리기</span>
+</li>
+<li>
+<span class="key-step-title">곡선 벽 타기</span>
+<span class="key-step-desc">왼쪽 좁은 턱을 따라 끝 돌출부까지</span>
+</li>
+<li>
+<span class="key-step-title">아래로 뛰기</span>
+<span class="key-step-desc">맞은편 벽 아래 빛이 새는 틈에 착지</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>초록 방 입구를 지나치면 지름길이 등 뒤에 가려집니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>위 끝 · 오른쪽 아래 · 벽 틈</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">지름길</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="지름길 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-2-v1" aria-selected="true" tabindex="0">구멍 방</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-2-v2" aria-selected="false" tabindex="-1">초록 방</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-2-v3" aria-selected="false" tabindex="-1">착지점</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="오른쪽 벽 위쪽 끝 구멍으로 향하는 화살표 · Shacknews">
+<img src="./images/holes.jpg" alt="오른쪽 벽 위쪽 끝 구멍으로 향하는 화살표" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>오른쪽 벽 위쪽 끝 구멍으로 향하는 화살표 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="오른쪽 아래로 내려가는 입구 · Shacknews">
+<img src="./images/green.jpg" alt="오른쪽 아래로 내려가는 입구" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>오른쪽 아래로 내려가는 입구 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="곡선 끝에서 아래로 내려다본 착지 지점 · Shacknews">
+<img src="./images/gap.jpg" alt="곡선 끝에서 아래로 내려다본 착지 지점" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>곡선 끝에서 아래로 내려다본 착지 지점 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="먼 곳의 차원문 앞에서 왼쪽 벽을 감아 도는 길 · Shacknews">
+<img src="./images/curve.jpg" alt="먼 곳의 차원문 앞에서 왼쪽 벽을 감아 도는 길" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>먼 곳의 차원문 앞에서 왼쪽 벽을 감아 도는 길 · Shacknews (클릭 시 확대)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>충격파가 멎는 틈에 안쪽 턱을 건너 구멍 방으로 들어가세요. 오른쪽 벽 위쪽 끝에 몸을 넣고 미끄러져 내려갑니다.</li>
+<li>초록 방에서 오른쪽 아래 조명을 따라 기어가세요. 한 층 내려가 틈을 넘고 우회전해 계단과 세로 틈을 지납니다.</li>
+<li>멀리 보이는 차원문 쪽으로 직진하지 마세요. 왼쪽 곡선을 끝까지 돌고 아래 틈으로 건너가면 전투 구역이 나옵니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>앞사람이 지름길 안으로 사라지기 전에 입구에 잠깐 멈춰 주세요.</li>
+<li>혼자라면 아래를 조준해 밝은 틈을 찾은 다음 뛰세요. 마지막에 점프로 속도를 줄입니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>벽 양쪽의 구멍이 모두 출구로 이어지지는 않습니다. 입구에서 보이는 방향으로 오른쪽을 잡으세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>세 큐브와 오우거</h2>
+<p class="section-lead">전투 방을 차례로 비우고 마지막 방 바닥의 구체를 부숴 내려갑니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">세 보스를 잡고 <mark>마법사 둘</mark>을 처치해 오우거의 면역을 푸세요.</p>
+<p class="key-roles">좌우 마법사 한 명씩 · 나머지는 중앙 엄호</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">진입로 확보</span>
+<span class="key-step-desc">방마다 저격수와 적을 정리한 뒤 아래로</span>
+</li>
+<li>
+<span class="key-step-title">큐브 하나씩</span>
+<span class="key-step-desc">소환된 보스와 증원을 잡고 다음 큐브 사격</span>
+</li>
+<li>
+<span class="key-step-title">면역 해제</span>
+<span class="key-step-desc">오우거 뒤 양쪽 발판의 마법사 제거</span>
+</li>
+<li>
+<span class="key-step-title">한 번 더</span>
+<span class="key-step-desc">체력이 끊기면 새로 나온 마법사부터</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>큐브를 한꺼번에 쏘면 세 무리가 동시에 나옵니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>마법사 둘을 잡은 직후 오우거 눈 집중</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>하나만 · 양쪽 마법사 · 딜</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">보스 방</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="보스 방 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-3-v1" aria-selected="true" tabindex="0">소환</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-whisper-3-v2" aria-selected="false" tabindex="-1">오우거</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공중의 큐브를 쏴 보스를 불러내는 자리 · Shacknews">
+<img src="./images/summon.jpg" alt="공중의 큐브를 쏴 보스를 불러내는 자리" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>공중의 큐브를 쏴 보스를 불러내는 자리 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-whisper-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="최종 오우거와 양옆 후방 발판 · Shacknews">
+<img src="./images/ogre.jpg" alt="최종 오우거와 양옆 후방 발판" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>최종 오우거와 양옆 후방 발판 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="b_mo9RS5n5Y" data-yt-start="0" data-caption="업적의 기념비 이후 전체 동선 · 영어 영상 (StrawDesertHD)">
+<img src="./images/yt_b_mo9RS5n5Y.jpg" alt="업적의 기념비 이후 전체 동선 · 영어 영상 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>업적의 기념비 이후 전체 동선 · 영어 영상 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=b_mo9RS5n5Y" target="_blank" rel="noopener">YouTube에서 열기</a> (StrawDesertHD)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>좁은 방은 입구에서 위쪽 적을 끊고 전진합니다. 막힌 바닥의 구체 안으로 들어가 중심을 쏘세요.</li>
+<li>보스 방 첫 병력을 정리하고 집결합니다. 큐브를 하나만 쏴서 나온 보스를 잡고 증원까지 정리한 뒤 다음 큐브를 쏘세요.</li>
+<li>세 번째 보스 뒤에는 거대한 오우거가 등장합니다. 면역이 돌아올 때마다 뒤쪽 두 발판을 다시 봅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>좌우에서 마법사를 맡고 중앙은 몰려드는 적을 잡습니다. 둘 다 잡았다는 콜 뒤에 화력을 모으세요.</li>
+<li>혼자라면 바위 뒤에서 한쪽씩 처리합니다. 출입구 근처의 밀어내는 덫을 피하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>면역 표시가 뜨면 중화기 사용을 멈추세요. 마법사 한 마리만 살아도 보호막이 남습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>오라클 7개 · 오라클 추적자</h2>
+<p class="section-lead">앞 번호를 파괴하면 다음 오라클이 나타납니다. 전부 첫 전투 방 전에 있습니다. 무기부터 얻으려면 건너뛰세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1 · 붉은 턱 직전</h3>
+<p>첫 구체 아래로 내려와서 붉은 턱으로 뛰기 전에 왼쪽 낮은 벽을 넘고 뒤쪽을 따라가세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 낙하 지점에서 왼쪽을 보는 방향 · Shacknews">
+<img src="./images/oracle1.jpg" alt="첫 낙하 지점에서 왼쪽을 보는 방향" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="붉은 턱에 먼저 내려섰다면 위를 보세요. · Shacknews">
+<img src="./images/oracle1b.jpg" alt="붉은 턱에 먼저 내려섰다면 위를 보세요." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2 · 승강 발판 위</h3>
+<p>커다란 구체 두 개 옆 발판을 타고 올라가세요. 첫 통로를 지나쳐 좁은 턱 위쪽 벽의 작은 구멍으로 들어갑니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="승강 발판부터 오른쪽 위 구멍까지 · Shacknews">
+<img src="./images/oracle2.jpg" alt="승강 발판부터 오른쪽 위 구멍까지" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위쪽 구멍으로 들어가면 보이는 두 번째 오라클 · Esoterickk">
+<img src="./images/oracle2b.webp" alt="위쪽 구멍으로 들어가면 보이는 두 번째 오라클" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>3 · 마름모 통로 끝</h3>
+<p>빠르게 닫히는 문 앞에서 돌아서서 왼쪽 큐브를 쏩니다. 생긴 발판으로 건너가세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지나온 길을 보고 찾을 큐브 · Shacknews">
+<img src="./images/oracle3.jpg" alt="지나온 길을 보고 찾을 큐브" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="큐브를 파괴한 뒤 생긴 붉은 발판 · Esoterickk">
+<img src="./images/oracle3b.webp" alt="큐브를 파괴한 뒤 생긴 붉은 발판" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>4 · 초록 방 꼭대기</h3>
+<p>벽의 작은 턱을 밟아 방을 한 바퀴 돌며 올라갑니다. 입구 바로 위의 작은 풀밭으로 뛰어내리세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벽을 타고 올라갈 길 · Shacknews">
+<img src="./images/oracle4.jpg" alt="벽을 타고 올라갈 길" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막으로 내려설 풀밭 · Shacknews">
+<img src="./images/oracle4b.jpg" alt="마지막으로 내려설 풀밭" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>5 · 초록 방 지하</h3>
+<p>아래층 굴복자 노예가 나오는 곳으로 내려와 반대편 끝 어두운 복도 안 오른쪽 벽을 확인하세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바닥 아래로 내려가는 틈 · Shacknews">
+<img src="./images/oracle5.jpg" alt="바닥 아래로 내려가는 틈" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래층에서 어두운 복도로 들어가는 길 · Shacknews">
+<img src="./images/oracle5b.jpg" alt="아래층에서 어두운 복도로 들어가는 길" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>6 · 곡선 턱 아래</h3>
+<p>초록 방 다음 절벽에서 왼쪽 턱을 따라가세요. 전투 방으로 건너뛰기 전에 발밑의 숨은 턱으로 내려서 안으로 들어갑니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="멀리 뛰기 전에 턱 아래로 착지 · Shacknews">
+<img src="./images/oracle6.jpg" alt="멀리 뛰기 전에 턱 아래로 착지" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="옆에서 본 숨은 입구 · Shacknews">
+<img src="./images/oracle6b.jpg" alt="옆에서 본 숨은 입구" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>7 · 차원문 뒤</h3>
+<p>6번을 파괴한 뒤 절벽 시작점으로 되돌아오세요. 이번에는 오른쪽 발판을 밟아 차원문까지 건너가 뒤쪽 아래를 봅니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="차원문으로 이어지는 벽 쪽 발판 · Shacknews">
+<img src="./images/oracle7.jpg" alt="차원문으로 이어지는 벽 쪽 발판" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="차원문 뒤쪽의 마지막 오라클 · Shacknews">
+<img src="./images/oracle7b.jpg" alt="차원문 뒤쪽의 마지막 오라클" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="66v9zXYEQps" data-yt-start="0" data-caption="오라클 1~3번 (Esoterickk)">
+<img src="./images/yt_66v9zXYEQps.jpg" alt="오라클 1~3번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>오라클 1~3번 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=66v9zXYEQps" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="66v9zXYEQps" data-yt-start="221" data-caption="초록 방 꼭대기의 4번 (Esoterickk)">
+<img src="./images/yt_66v9zXYEQps.jpg" alt="초록 방 꼭대기의 4번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:41부터</span>
+</button>
+<figcaption>초록 방 꼭대기의 4번 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=66v9zXYEQps&amp;t=221s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="66v9zXYEQps" data-yt-start="282" data-caption="지하의 5번 (Esoterickk)">
+<img src="./images/yt_66v9zXYEQps.jpg" alt="지하의 5번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:42부터</span>
+</button>
+<figcaption>지하의 5번 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=66v9zXYEQps&amp;t=282s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="66v9zXYEQps" data-yt-start="302" data-caption="6번에서 7번까지 되돌아가는 길 (Esoterickk)">
+<img src="./images/yt_66v9zXYEQps.jpg" alt="6번에서 7번까지 되돌아가는 길 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:02부터</span>
+</button>
+<figcaption>6번에서 7번까지 되돌아가는 길 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=66v9zXYEQps&amp;t=302s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기 획득 뒤 추가로 도전할 만한 업적입니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">보스 소환</span>
+<h3>당황</h3>
+</div>
+<p><strong>조건:</strong> 경이 임무 속삭임에서 동시에 보스 셋을 모두 소환한 후 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 이 업적을 노릴 때만 큐브 세 개를 한꺼번에 깨세요. 보스 셋을 모두 확인하고 처치합니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">시간 단축</span>
+<h3>빠른 속삭임</h3>
+</div>
+<p><strong>조건:</strong> 13분 내로 경이 임무 "속삭임"을 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 오라클은 다른 회차로 미루고 초록 방 입구 오른쪽 아래 지름길로 들어가세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘벌레의 속삭임’ 획득과 강화</h2>
+<p class="section-lead">최고급 작전에서 속삭임을 완료하면 벌레의 속삭임을 받습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벌레의 속삭임 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="벌레의 속삭임 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1051" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>벌레의 속삭임 (태양 경이 저격총)</h3>
+<p>추가 제작 옵션은 마스터 이상에서 완료하세요. 업적 ‘폐허 업그레이드’로 확인할 수 있습니다.</p>
+<ul class="bullet-list">
+<li>전문가 이상 완료 업적 ‘전설 속삭임’과 추가 제작 옵션 업적은 요구 난이도가 다릅니다.</li>
+<li><strong>백색조:</strong> 기본 정밀 공격력이 증가합니다. 정밀 공격이 빠르게 세 번 적중하면 탄창이 재충전됩니다.</li>
+<li><strong>멀리건:</strong> 탄환이 빗나가면 일정 확률로 탄창에 탄약을 반환합니다.</li>
+<li><strong>촉매제 효과 속삭이는 심호흡:</strong> 이 무기로 짧은 시간 동안 조준 상태를 유지하면 사거리와 정밀 공격력이 증가하며, 발사하거나 확대를 취소하면 초기화됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1983149589">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>속삭임 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 14 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 동굴과 붉은 벽</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 초록 방 지름길</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 세 큐브와 오우거</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>오라클 (7)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1 · 붉은 턱 직전</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2 · 승강 발판 위</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3 · 마름모 통로 끝</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4 · 초록 방 꼭대기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>5 · 초록 방 지하</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>6 · 곡선 턱 아래</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-7" /><span>7 · 차원문 뒤</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3363739246" /><span>당황</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3373724086" /><span>빠른 속삭임</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;벌레의 속삭임&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>마스터 이상 완료 · 폐허 업그레이드</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>Shacknews · The Whisper Exotic quest - Destiny 2:</strong> <a href="https://www.shacknews.com/article/106275/how-to-get-the-whisper-of-the-worm-in-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/106275/how-to-get-the-whisper-of-the-worm-in-destiny-2</a></li>
+<li><strong>Shacknews · All Oracle locations in The Whisper for Oracular Seeker - Destiny 2:</strong> <a href="https://www.shacknews.com/article/139516/oracles-the-whisper-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/139516/oracles-the-whisper-destiny-2</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

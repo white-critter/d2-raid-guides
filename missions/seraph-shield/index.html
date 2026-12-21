@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/seraph-shield.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>작전: 세라프의 방어 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="스캐너로 안전한 바닥과 단말을 읽고, 조작으로 패널을 쏩니다. 마지막 보호막은 파란 드론 세 곳을 돌며 해제합니다. 경이 무기 ‘영점 보정’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="작전: 세라프의 방어 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="스캐너로 안전한 바닥과 단말을 읽고, 조작으로 패널을 쏩니다. 마지막 보호막은 파란 드론 세 곳을 돌며 해제합니다. 경이 무기 ‘영점 보정’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/seraph-shield/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/seraph-shield/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_seraph_shield_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">작전: 세라프의 방어</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">기지 잠입</a>
+<a href="#sec-step-2">가열실 바닥</a>
+<a href="#sec-step-3">빨간 패널과 외벽</a>
+<a href="#sec-step-4">억압과 최종전</a>
+<a href="#sec-chests">추가 탐색</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="궤도의 세라프 기지와 지구 · 번지">
+<img src="./images/hero.jpg" alt="궤도의 세라프 기지와 지구" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>작전: 세라프의 방어 경이 임무 공략</h1>
+<p class="hero-desc">스캐너로 안전한 바닥과 단말을 읽고, 조작으로 패널을 쏩니다. 마지막 보호막은 파란 드론 세 곳을 돌며 해제합니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>4구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>증강 교체</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>영점 보정</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘영점 보정’ 획득이 목표입니다. 색에 따라 할 일이 달라집니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 작전: 세라프의 방어 선택.</li>
+<li>처음에는 길을 익히기 쉬운 난이도로 시작하세요. 용사와 부활 제한은 출발 전 조정 옵션에서 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>먼 패널을 정확히 쏠 무기와 브리그를 상대할 중화기를 챙기세요.</li>
+<li>단말 위치는 입구에서 벽을 바라본 방향으로 말하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">작전: 세라프의 방어 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">스캐너 · 노랑</th>
+<td>빛나는 단말과 발판 판독</td>
+<td>단말 앞에서 상호작용합니다.</td>
+</tr>
+<tr>
+<th scope="row">조작 · 빨강</th>
+<td>벽이나 유리 너머의 패널 확인</td>
+<td>빨간 패널을 총으로 쏩니다.</td>
+</tr>
+<tr>
+<th scope="row">억압자 · 파랑</th>
+<td>파란 드론 밑에서 적을 공격</td>
+<td>세 곳을 마치면 방어막 발생기가 노출됩니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>기지 잠입</h2>
+<p class="section-lead">탑의 조준이 쌓이면 바위 뒤로 몸을 숨기세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>스캐너</mark>로 노란 단말을 찾아 발사 시설을 여세요.</p>
+<p class="key-roles">스캐너 한 명 · 나머지는 포탑 제거</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">발사장 진입</span>
+<span class="key-step-desc">바위와 건물을 엄폐물로 이용</span>
+</li>
+<li>
+<span class="key-step-title">발사 준비</span>
+<span class="key-step-desc">스캐너로 노란 단말 세 곳 해킹</span>
+</li>
+<li>
+<span class="key-step-title">기지로 이동</span>
+<span class="key-step-desc">포드에 탑승한 뒤 증강 반납</span>
+</li>
+<li>
+<span class="key-step-title">환풍구 탐색</span>
+<span class="key-step-desc">새 스캐너를 얻어 철망 뒤 단말까지 조작</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>탑에 계속 노출되면 조준이 완료돼 즉사합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>엄폐 · 노란 단말 · 반납</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">스캐너</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="스캐너 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-1-v1" aria-selected="true" tabindex="0">단말</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-1-v2" aria-selected="false" tabindex="-1">환풍구</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="노란 격자로 빛나는 해킹 대상 · 고미베어">
+<img src="./images/scan.webp" alt="노란 격자로 빛나는 해킹 대상" class="zoomable-img" width="854" height="480" />
+</button>
+<figcaption>노란 격자로 빛나는 해킹 대상 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다음 단말로 이어지는 통풍구 안내 · 고미베어">
+<img src="./images/vent.webp" alt="다음 단말로 이어지는 통풍구 안내" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>다음 단말로 이어지는 통풍구 안내 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="105" data-caption="첫 스캐너와 포드 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="첫 스캐너와 포드 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:45부터</span>
+</button>
+<figcaption>첫 스캐너와 포드 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=105s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="333" data-caption="유리 너머 단말 판독 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="유리 너머 단말 판독 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:33부터</span>
+</button>
+<figcaption>유리 너머 단말 판독 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=333s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>노란 표식이 붙은 적을 잡고 증강을 얻습니다. 빛나는 단말을 모두 해킹한 뒤 포드에 탑승하세요.</li>
+<li>궤도에 도착하면 증강을 반납합니다. 다음 단말이 안 보이면 철망을 부수고 환풍구 너머를 확인하세요.</li>
+<li>레이저가 번갈아 꺼지는 방을 지나 유리 너머 정답 단말의 위치를 기억하고 다음 방에서 같은 자리를 고릅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>스캐너가 단말을 찾을 동안 팀은 포탑과 서비터를 먼저 잡으세요.</li>
+<li>혼자라면 벽의 증강 반납 장치를 확인하고 막힌 문으로 돌아오세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>문이 닫혀 있으면 단말을 빼먹었거나 증강을 아직 반납하지 않은 경우가 많습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>가열실 바닥</h2>
+<p class="section-lead">유리창 위아래에서 서로 다른 정보를 읽습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">방에 들어가기 전 <mark>단말 세 곳과 안전한 바닥</mark>을 따로 기억하세요.</p>
+<p class="key-roles">밖에서 정답 안내 · 안에서 한 명만 입력</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">위층 창</span>
+<span class="key-step-desc">왼쪽·정면·오른쪽 벽의 빛나는 단말 기억</span>
+</li>
+<li>
+<span class="key-step-title">아래층 창</span>
+<span class="key-step-desc">밝은 칸만 이어지는 길 확인</span>
+</li>
+<li>
+<span class="key-step-title">바닥 따라가기</span>
+<span class="key-step-desc">레이저를 피하고 정답 세 곳만 해킹</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>틀린 단말이나 바닥을 밟으면 방 전체가 가열됩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 둘째 · 정면 첫째 · 오른쪽 셋째</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">가열실</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="가열실 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-2-v1" aria-selected="true" tabindex="0">한국어 도면</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-2-v2" aria-selected="false" tabindex="-1">위층 창</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-2-v3" aria-selected="false" tabindex="-1">아래층 창</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래 화살표가 입구, 노랑은 안전 경로, 삼각형은 단말 후보 · 고미베어">
+<img src="./images/map.webp" alt="아래 화살표가 입구, 노랑은 안전 경로, 삼각형은 단말 후보" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>아래 화살표가 입구, 노랑은 안전 경로, 삼각형은 단말 후보 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위층 창으로 보는 빛나는 단말 세 곳 · 고미베어">
+<img src="./images/consoles.webp" alt="위층 창으로 보는 빛나는 단말 세 곳" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>위층 창으로 보는 빛나는 단말 세 곳 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래 창에서 확인한 흰색 안전 발판 · The Nerd Stash">
+<img src="./images/floor.jpg" alt="아래 창에서 확인한 흰색 안전 발판" class="zoomable-img" loading="lazy" width="1024" height="576" />
+</button>
+<figcaption>아래 창에서 확인한 흰색 안전 발판 · The Nerd Stash (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="457" data-caption="스캐너로 정답 판독 후 가열실 통과 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="스캐너로 정답 판독 후 가열실 통과 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:37부터</span>
+</button>
+<figcaption>스캐너로 정답 판독 후 가열실 통과 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=457s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>각 벽을 정면에서 봤을 때 왼쪽부터 하나·둘·셋으로 세세요. 아래 콜은 예시이며 이번 판에 빛난 단말이 정답입니다.</li>
+<li>문을 넘으면 안내가 사라집니다. 그림의 화살표에서 출발해 노란 칸을 따라가며 각 벽에서 기록한 단말을 누르세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>밖에 남은 사람이 다음 모서리에서 꺾을 방향을 알려주세요.</li>
+<li>혼자서는 단말 세 번호를 먼저 적고 바닥 그림을 띄운 채 움직이세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>도면에서 삼각형은 단말 후보입니다. 전부 누르거나 예시 번호를 그대로 따라 하지 마세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>빨간 패널과 외벽</h2>
+<p class="section-lead">가열실을 지나면 증강 색이 바뀝니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>조작</mark>을 얻어 빨간 패널을 쏘고 우주 외벽을 따라 복귀하세요.</p>
+<p class="key-roles">조작 담당이 패널 사격 · 나머지는 브리그와 저격수 처리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">패널 조작</span>
+<span class="key-step-desc">벽·환풍구 안쪽의 빨간 패널 사격</span>
+</li>
+<li>
+<span class="key-step-title">매복 돌파</span>
+<span class="key-step-desc">기사와 브리그를 상대하고 투항</span>
+</li>
+<li>
+<span class="key-step-title">함선 탈출</span>
+<span class="key-step-desc">무기 회수 후 전투와 단말 조작</span>
+</li>
+<li>
+<span class="key-step-title">외벽 복귀</span>
+<span class="key-step-desc">빨간 패널로 발판을 펼치며 기지에 진입</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>우주에서는 관성이 커서 발판을 넘어가기 쉽습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>패널 찾음 · 투항 · 발판 열림</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">조작</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="조작 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-3-v1" aria-selected="true" tabindex="0">벽 패널</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-3-v2" aria-selected="false" tabindex="-1">외벽</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조작으로 쏘는 벽의 빨간 패널 · The Nerd Stash">
+<img src="./images/panel.jpg" alt="조작으로 쏘는 벽의 빨간 패널" class="zoomable-img" loading="lazy" width="1024" height="576" />
+</button>
+<figcaption>조작으로 쏘는 벽의 빨간 패널 · The Nerd Stash (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지구가 보이는 선체 바깥쪽 발판 · 고미베어">
+<img src="./images/orbit.webp" alt="지구가 보이는 선체 바깥쪽 발판" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>지구가 보이는 선체 바깥쪽 발판 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="565" data-caption="빨간 패널과 투항 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="빨간 패널과 투항 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:25부터</span>
+</button>
+<figcaption>빨간 패널과 투항 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=565s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="835" data-caption="외벽의 조작 패널 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="외벽의 조작 패널 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:55부터</span>
+</button>
+<figcaption>외벽의 조작 패널 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=835s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>조작 증강을 얻고 시야가 통하는 창이나 덕트에서 패널을 쏩니다. 막힌 길에서는 반납 장치도 살핍니다.</li>
+<li>전투 후 표시된 곳에서 무기를 내려놓습니다. 함선 내부에서 다시 무장하고 단말을 조작한 뒤 밖으로 나가세요.</li>
+<li>구조물의 돌출부를 따라 이동해 조작을 얻고 외벽 패널을 쏘세요. 복귀 후에는 조작과 스캐너를 교대합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>선두가 발판을 열 동안 다른 사람은 맞은편 저격수를 잡으세요.</li>
+<li>혼자서는 다음 발판이 펼쳐진 뒤에 도약합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>투항은 정상 진행입니다. 전투가 끝났다면 적을 더 찾기보다 표시된 상호작용 지점으로 가세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-4" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">4단계</span>
+<div>
+<h2>억압과 최종전</h2>
+<p class="section-lead">작은 방에서 배운 억압 절차를 마지막 보스에게 반복합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>드론 세 곳 아래</mark>에서 보스를 맞히고 노출된 장치를 파괴하세요.</p>
+<p class="key-roles">억압자 한 명 · 양옆 방어막 발생기 담당</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">억압 획득</span>
+<span class="key-step-desc">파란 표식 적을 잡고 증강 회수</span>
+</li>
+<li>
+<span class="key-step-title">한 발씩</span>
+<span class="key-step-desc">파란 드론 밑에서 보스에 명중, 세 곳 반복</span>
+</li>
+<li>
+<span class="key-step-title">장치 파괴</span>
+<span class="key-step-desc">열린 방의 방어막 발생기를 전부 파괴</span>
+</li>
+<li>
+<span class="key-step-title">보스 집중</span>
+<span class="key-step-desc">면역마다 반복하고 마지막 단말 작동</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>드론 아래에 서기만 하면 억압이 진행되지 않습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>방어막 발생기를 전부 부순 뒤</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>셋 완료 · 발생기 · 딜</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">억압</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="억압 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-4-v1" aria-selected="true" tabindex="0">연습</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-seraph-shield-4-v2" aria-selected="false" tabindex="-1">보스 방</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 드론 아래에서 적을 쏘는 연습 구역 · 고미베어">
+<img src="./images/practice.webp" alt="파란 드론 아래에서 적을 쏘는 연습 구역" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>파란 드론 아래에서 적을 쏘는 연습 구역 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-seraph-shield-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보스 방 높은 곳에서 본 파란 드론과 원형 범위 · 고미베어">
+<img src="./images/drones.webp" alt="보스 방 높은 곳에서 본 파란 드론과 원형 범위" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>보스 방 높은 곳에서 본 파란 드론과 원형 범위 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="993" data-caption="억압 연습 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="억압 연습 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">16:33부터</span>
+</button>
+<figcaption>억압 연습 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=993s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="1046" data-caption="보스 방의 드론과 발생기 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="보스 방의 드론과 발생기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">17:26부터</span>
+</button>
+<figcaption>보스 방의 드론과 발생기 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=1046s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="4단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-4-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-4-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>연습 구역에서 드론 아래로 들어가 적을 직접 맞힙니다. 세 곳을 마치고 열린 공간의 장치를 쏘세요.</li>
+<li>보스 방에서도 면역이 뜨면 같은 순서로 세 곳을 돌고 양옆과 중앙의 발생기를 확인하세요. 처치 후 업로드까지 마칩니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>억압자가 움직이는 동안 나머지는 적을 줄이고 문이 열리면 담당 발생기를 쏩니다.</li>
+<li>혼자라면 드론을 한 방향으로 돌며 빛이 바뀌었는지 보세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>면역 중에도 보스에게 한 발을 맞혀야 합니다. 드론 자체를 쏘지 마세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>추가 탐색 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">다음 구간으로 넘어가기 전에 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>스캐너 드론</h3>
+<p>노란 스캐너를 들고 작은 드론 무리를 봅니다. 빛나는 드론만 하나씩 쏘고 매번 새로 표시되는 대상을 찾으세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="드론 무리가 보이는 통로에서 스캐너로 순서를 확인합니다. · 고미베어">
+<img src="./images/scanner-drones.webp" alt="드론 무리가 보이는 통로에서 스캐너로 순서를 확인합니다." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="노랗게 표시된 드론부터 한 대씩 쏘세요. · 고미베어">
+<img src="./images/target.webp" alt="노랗게 표시된 드론부터 한 대씩 쏘세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>완료 방 확인</h3>
+<p>드론을 올바른 순서로 처리했다면 마지막 방 옆 통로를 살펴보세요. 옛 시즌 영상의 보상 구성은 현재와 다를 수 있습니다.</p>
+</article>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wcJA23Mjqio" data-yt-start="283" data-caption="보너스 상자용 드론 순서 확인 (고미베어)">
+<img src="./images/yt_wcJA23Mjqio.jpg" alt="보너스 상자용 드론 순서 확인 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:43부터</span>
+</button>
+<figcaption>보너스 상자용 드론 순서 확인 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=wcJA23Mjqio&amp;t=283s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">게임 내 업적에서 현재 추적 가능한 항목을 먼저 확인하세요. 지난 시즌 업적도 포함되어 있습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">잠입</span>
+<h3>덤불을 노려라</h3>
+</div>
+<p><strong>조건:</strong> "작전: 세라프의 방어"에서 죽지 않고 세라프 탑의 감시를 피해 세라프 기지에 침투하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 감시탑 경고가 뜨면 다음 엄폐물 뒤로 들어가 수치가 내려갈 때까지 기다리세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">시간 단축</span>
+<h3>우주 경주</h3>
+</div>
+<p><strong>조건:</strong> 30분 내로 "작전: 세라프의 방어"를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 스캐너가 아래 창으로 본 바닥 경로를 알려 주고 한 명이 단말 세 곳을 누르세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘영점 보정’ 획득과 강화</h2>
+<p class="section-lead">영점 보정 · 최고급 작전에서 ‘작전: 세라프의 방어’ 완료 후 보상을 확인하세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="영점 보정 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="영점 보정 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>영점 보정 (물리 경이 파동 소총)</h3>
+<p>영점 보정과 고유 속성·촉매제 보상이 최고급 작전으로 옮겨졌습니다.</p>
+<ul class="bullet-list">
+<li>무기를 얻은 뒤 마스터 이상으로 반복하고 재형성 화면에서 열리는 옵션을 확인하세요.</li>
+<li>예전 시즌 장비도 노린다면 출발 전 ‘고전적인 수집가’ 조정 옵션과 해당 보상 이용 조건을 확인하세요.</li>
+<li><strong>사냥꾼의 추적:</strong> 이 무기는 특별한 보호막 관통 탄약을 발사하며, [보호막 관통] 보호막 용사를 상대할 때 강합니다. 정밀 공격 시 공격 데이터가 부여됩니다. [대체 무기 동작]  : 대체 조준경으로 전환하면 공격 데이터의 양에 기반하여 고강도 탄환을 장착합니다. 이 고강도 탄환은 적중 시 충격파를 생성하여 적을 탈진시킵니다.</li>
+<li><strong>이동 표적:</strong> 조준하며 이동 시, 이동 속도가 증가하고 표적 획득이 향상됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1473821207">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>작전: 세라프의 방어 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 기지 잠입</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 가열실 바닥</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 빨간 패널과 외벽</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-4" /><span>4단계 · 억압과 최종전</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>추가 탐색 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>스캐너 드론</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>완료 방 확인</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2381003836" /><span>덤불을 노려라</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2659395324" /><span>우주 경주</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;영점 보정&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>추가 제작 옵션 확인</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>The Nerd Stash · Destiny 2: How To Complete Operation: Seraph&#x27;s Shield:</strong> <a href="https://thenerdstash.com/destiny-2-how-to-complete-operation-seraphs-shield/" target="_blank" rel="noopener noreferrer">https://thenerdstash.com/destiny-2-how-to-complete-operation-seraphs-shield/</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

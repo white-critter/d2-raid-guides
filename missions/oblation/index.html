@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/oblation.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>봉헌 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="달에서 봉인을 풀고 혈통 → 영혼 잠식 → 소각을 진행합니다. 첫 보스 뒤에 컬의 그림자를 장착하고 다음 구간을 여세요. 경이 무기 ‘컬의 그림자’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="봉헌 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="달에서 봉인을 풀고 혈통 → 영혼 잠식 → 소각을 진행합니다. 첫 보스 뒤에 컬의 그림자를 장착하고 다음 구간을 여세요. 경이 무기 ‘컬의 그림자’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/oblation/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/oblation/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_oblation_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">봉헌</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">달 봉인</a>
+<a href="#sec-step-2">혈통</a>
+<a href="#sec-step-3">혈통 보스</a>
+<a href="#sec-step-4">영혼 잠식</a>
+<a href="#sec-step-5">소각</a>
+<a href="#sec-chests">벌레 9마리</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/21</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="영혼불꽃 위로 줄지어 이동하는 석관 · Shacknews">
+<img src="./images/hero.jpg" alt="영혼불꽃 위로 줄지어 이동하는 석관" class="zoomable-img" fetchpriority="high" width="2500" height="1406" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>봉헌 경이 임무 공략</h1>
+<p class="hero-desc">달에서 봉인을 풀고 혈통 → 영혼 잠식 → 소각을 진행합니다. 첫 보스 뒤에 컬의 그림자를 장착하고 다음 구간을 여세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>5구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>영혼불꽃</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>컬의 그림자</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘컬의 그림자’ 획득이 목표입니다. 무기는 혈통에서 받습니다. 이후 네 가지 경이 속성을 열려면 무기를 계속 갖고 다니세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>달에서 진홍빛 요새 공격전을 먼저 진행합니다. 첫 봉인을 풀면 달에서 봉헌을 시작할 수 있습니다.</li>
+<li>이미 열었다면 달의 봉헌 아이콘에서 맞춤 설정으로 구간을 선택하세요. 세 구간을 잇는 통합 임무는 ‘봉헌’으로 표시됩니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>가시, 뼈의 식시귀, 악의의 손길, 괴사의 균열 중 하나를 준비하세요. 꺼내 들면 숨은 문양이 보입니다.</li>
+<li>원거리 적을 끊을 무기와 이동 중 회복 수단을 챙기세요. 화로에 넣을 충전과 던질 벌레는 서로 다릅니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">봉헌 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">초록 문양</th>
+<td>슬픔의 무기를 손에 들면 보임</td>
+<td>봉인에 적힌 순서를 확인한 뒤 같은 무기로 쏩니다.</td>
+</tr>
+<tr>
+<th scope="row">영혼불꽃 충전</th>
+<td>보호막이 사라진 대상 처치</td>
+<td>불이 꺼진 화로나 보스가 흡수 중인 화로에 넣습니다.</td>
+</tr>
+<tr>
+<th scope="row">빛나는 벌레</th>
+<td>영혼 잠식부터 화로에서 생성</td>
+<td>시간 안에 초록 수정에 던집니다. 숨겨진 수집용 벌레는 따로 있습니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>달에서 혈통 열기</h2>
+<p class="section-lead">공격전 보스방에서 시작합니다. 달의 네 경로는 원하는 순서로 조사하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">슬픔의 무기로 봉인을 풀고 <mark>달의 수정 네 개</mark>를 조사하세요.</p>
+<p class="key-roles">문양 확인 1 · 주변 정리 2</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">요새 문양 3개</span>
+<span class="key-step-desc">보스방에서 슬픔의 무기로 사격</span>
+</li>
+<li>
+<span class="key-step-title">첫 수정 조사</span>
+<span class="key-step-desc">보스 처치 후 열린 문 안 오른쪽</span>
+</li>
+<li>
+<span class="key-step-title">시신 따라가기</span>
+<span class="key-step-desc">달의 표식 네 곳에서 단서 확인</span>
+</li>
+<li>
+<span class="key-step-title">봉인 해제</span>
+<span class="key-step-desc">문에 그려진 순서대로 위에서 아래로</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>수정을 조사하기 전에 궤도로 나가면 단서가 열리지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“문양 세 개” · “수정 조사”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">첫 봉인과 임무 입구</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="첫 봉인과 임무 입구 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-1-v1" aria-selected="true" tabindex="0">요새 수정</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-1-v2" aria-selected="false" tabindex="-1">군체 문양</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-1-v3" aria-selected="false" tabindex="-1">다리 아래</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공격전 마지막 문 안에 있는 첫 수정 · 고미베어">
+<img src="./images/start.webp" alt="공격전 마지막 문 안에 있는 첫 수정" class="zoomable-img" width="854" height="480" />
+</button>
+<figcaption>공격전 마지막 문 안에 있는 첫 수정 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문양이 보이는 군체 통로 · 고미베어">
+<img src="./images/rune.webp" alt="문양이 보이는 군체 통로" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>문양이 보이는 군체 통로 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="요새로 가는 다리 아래 붉은 통로 · 고미베어">
+<img src="./images/tunnel.webp" alt="요새로 가는 다리 아래 붉은 통로" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>요새로 가는 다리 아래 붉은 통로 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="e1FE9lxr_40" data-yt-start="11" data-caption="진홍빛 요새 문양과 첫 수정 (인간나그네)">
+<img src="./images/yt_e1FE9lxr_40.jpg" alt="진홍빛 요새 문양과 첫 수정 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:11부터</span>
+</button>
+<figcaption>진홍빛 요새 문양과 첫 수정 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=e1FE9lxr_40&amp;t=11s" target="_blank" rel="noopener">YouTube에서 열기</a> (인간나그네)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="35" data-caption="궁수의 시위 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="궁수의 시위 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:35부터</span>
+</button>
+<figcaption>궁수의 시위 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=35s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="141" data-caption="빛의 닻 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="빛의 닻 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:21부터</span>
+</button>
+<figcaption>빛의 닻 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=141s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="241" data-caption="지옥문 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="지옥문 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:01부터</span>
+</button>
+<figcaption>지옥문 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=241s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="389" data-caption="슬픔의 안식처 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="슬픔의 안식처 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:29부터</span>
+</button>
+<figcaption>슬픔의 안식처 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=389s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="475" data-caption="임무 시작 지점 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="임무 시작 지점 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:55부터</span>
+</button>
+<figcaption>임무 시작 지점 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=475s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>진홍빛 요새의 마지막 전투에서 녹색 문양 세 개를 찾아 쏘세요. 보스를 잡은 뒤 큰 문 안 오른쪽 방에서 수정을 조사합니다.</li>
+<li>궁수의 시위는 중앙 분화구의 시신에서 출발해 동쪽 군체 통로로 내려가 첫 큰 홀에서 왼쪽으로 갑니다. 빛의 닻은 북쪽 건물 지붕에서 시작해 동쪽으로 내려갑니다.</li>
+<li>지옥문은 정문 앞에서 시작합니다. 아래의 둥근 구역에서 오른쪽으로 돌아 어두운 터널 깊숙이 들어가세요. 슬픔의 안식처는 요새 다리 서쪽 높은 지대에서 시작해 K1 계시 안으로 갑니다.</li>
+<li>각 경로 끝의 적을 처치합니다. 문에 적힌 순서대로 주변의 초록 문양을 쏘고 안쪽 수정을 조사하세요. 모두 마치면 슬픔의 안식처에서 요새 다리 동쪽 아래 통로로 들어갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 봉인 순서를 읽고 한 명만 사격하면 중복을 막을 수 있습니다.</li>
+<li>혼자라면 시신 가까이에서 화면의 신호를 확인하고 다음 시신을 따라가세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>문양이 안 보이면 슬픔의 무기를 다시 손에 드세요. 시신만 조사하고 다음 지역으로 가지 마세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>혈통 · 굴착기와 화로</h2>
+<p class="section-lead">냉각탑을 끄고 동굴로 들어가면 위로 올라갑니다. 저격하는 시종이 선 발판이 길입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">냉각탑 세 개를 멈추고 <mark>화로 세 곳</mark>에 불을 붙이세요.</p>
+<p class="key-roles">스위치 1 · 퓨즈와 통풍구 2</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">안전장치 해제</span>
+<span class="key-step-desc">백인대장 처치 후 스위치와 퓨즈 3개</span>
+</li>
+<li>
+<span class="key-step-title">통풍구 파괴</span>
+<span class="key-step-desc">붉게 열릴 때 각 탑의 네 면을 사격</span>
+</li>
+<li>
+<span class="key-step-title">굴착기 정지</span>
+<span class="key-step-desc">절벽 지휘실에서 스위치 조작</span>
+</li>
+<li>
+<span class="key-step-title">화로 점화</span>
+<span class="key-step-desc">마법사 제거 후 충전 운반을 세 번</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>발사대를 일찍 타거나 계단 끝의 구멍을 지나치지 마세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“퓨즈 끝” · “열림” · “세 번째 화로”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">굴착기에서 화로까지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="굴착기에서 화로까지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-2-v1" aria-selected="true" tabindex="0">퓨즈</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-2-v2" aria-selected="false" tabindex="-1">낙하 지점</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-2-v3" aria-selected="false" tabindex="-1">화로</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 스위치 뒤로 보이는 퓨즈 세 개 · Shacknews">
+<img src="./images/fuses.jpg" alt="첫 스위치 뒤로 보이는 퓨즈 세 개" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>첫 스위치 뒤로 보이는 퓨즈 세 개 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="붉은 계단이 끊기는 곳에서 아래로 내려갑니다. · Shacknews">
+<img src="./images/stairs.jpg" alt="붉은 계단이 끊기는 곳에서 아래로 내려갑니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>붉은 계단이 끊기는 곳에서 아래로 내려갑니다. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="영혼불꽃 충전을 넣을 화로 · Shacknews">
+<img src="./images/brazier.jpg" alt="영혼불꽃 충전을 넣을 화로" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>영혼불꽃 충전을 넣을 화로 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="519" data-caption="혈통의 굴착기부터 보스까지 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="혈통의 굴착기부터 보스까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:39부터</span>
+</button>
+<figcaption>혈통의 굴착기부터 보스까지 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=519s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>붉은 탑 앞 왼쪽으로 내려와 돌아보세요. 저격병 쪽 계단을 올라가 백인대장을 처치하고 스위치 뒤 퓨즈 세 개를 깹니다. 첫 탑의 통풍구 네 개를 부수면 발사대가 켜집니다.</li>
+<li>다음 스위치 기준 왼쪽 위, 맞은편, 건너편 왼쪽의 퓨즈를 파괴하세요. 남은 탑 두 개를 끄고 입구 쪽 절벽 지휘실에서 스위치를 누른 다음 발사대로 굴착 구멍에 들어갑니다.</li>
+<li>왼쪽 녹색 동굴로 올라가 시종이 있던 턱을 밟습니다. 매달린 석관과 벽을 번갈아 올라가 창살 복도 지붕을 넘고 붉은 계단의 구멍으로 빠지세요.</li>
+<li>마법사를 처치하고 보호막이 사라진 노예를 근접 공격합니다. 충전을 빈 화로에 넣은 뒤 적이 오는 옆방과 왼쪽 뒤 붉은 탑 위에서 반복하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>퓨즈를 찾는 동안 한 명은 탑 쪽에서 통풍구가 열리는지 살핍니다.</li>
+<li>혼자라면 마법사부터 전부 잡고 화로까지 돌아갈 길을 먼저 비우세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>탑 본체에 탄약을 쓰지 마세요. 붉은색이 드러나는 짧은 순간에 맞춰 쏩니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>혈통 · 컬의 그림자와 다음 문</h2>
+<p class="section-lead">첫 체력 막대를 깎은 뒤 기갑단 보스가 영혼불꽃을 흡수하는 화로를 찾으세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">보스가 쓰는 <mark>같은 화로</mark>에 충전을 넣고 처치 후 책을 찾으세요.</p>
+<p class="key-roles">화로 위치 확인 1 · 마법사 추적 2</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">첫 체력 소진</span>
+<span class="key-step-desc">마법사들이 이동하는 방 확인</span>
+</li>
+<li>
+<span class="key-step-title">충전 획득</span>
+<span class="key-step-desc">마법사 정리 후 보호받던 적 처치</span>
+</li>
+<li>
+<span class="key-step-title">흡수 끊기</span>
+<span class="key-step-desc">보스 쪽 화로에 넣고 공격 반복</span>
+</li>
+<li>
+<span class="key-step-title">책과 문양</span>
+<span class="key-step-desc">컬의 그림자를 들고 다음 문 열기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>무기를 받고 바로 떠나면 다음 구간을 여는 퍼즐을 놓칩니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>화로에 충전을 넣고 면역 해제 후 집중 사격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“흡수 왼쪽” · “충전 넣음” · “책부터”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">흡수와 다음 구간 개방</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="흡수와 다음 구간 개방 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-3-v1" aria-selected="true" tabindex="0">보스방</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-3-v2" aria-selected="false" tabindex="-1">책</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-3-v3" aria-selected="false" tabindex="-1">문양</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보스와 화로가 있는 중앙 구역 · Shacknews">
+<img src="./images/bloodline.jpg" alt="보스와 화로가 있는 중앙 구역" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>보스와 화로가 있는 중앙 구역 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="석관을 건넌 끝에서 조사할 책 · Shacknews">
+<img src="./images/tome.jpg" alt="석관을 건넌 끝에서 조사할 책" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>석관을 건넌 끝에서 조사할 책 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="책을 읽은 뒤 보스방 벽에 나타나는 문양 · Shacknews">
+<img src="./images/sigils.jpg" alt="책을 읽은 뒤 보스방 벽에 나타나는 문양" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>책을 읽은 뒤 보스방 벽에 나타나는 문양 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1020" data-caption="혈통에서 영혼 잠식 여는 법 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="혈통에서 영혼 잠식 여는 법 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">17:00부터</span>
+</button>
+<figcaption>혈통에서 영혼 잠식 여는 법 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1020s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>기갑단 보스가 다시 일어나면 화로로 이어진 불꽃을 봅니다. 옆방으로 날아간 마법사들을 잡고 충전을 가져와 흡수 중인 화로에 넣습니다. 면역이 돌아오면 오우거를 정리하고 다시 합니다.</li>
+<li>무기를 받고 컬의 그림자를 장착합니다. 앞 구역 마지막 충전을 얻었던 붉은 탑 위로 돌아가 적을 정리하고 오른쪽 석관을 건너 떠 있는 책을 조사하세요.</li>
+<li>보스방으로 돌아갑니다. 봉인의 위에서 아래 순서로 벽의 문양을 컬의 그림자로 쏘고 다음 문에 접근해 영혼 잠식을 시작하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>보스가 바라보는 화로를 알려 주면 나머지 둘이 마법사를 따라갑니다.</li>
+<li>혼자라면 마법사가 사라지기 전 이동 방향을 기억하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>충전을 넣자마자 쏘지 말고 면역 문구가 사라지는지 확인하세요. 재도전 중이라면 보스전에 들어가기 전 탑 위 책도 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-4" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">4단계</span>
+<div>
+<h2>영혼 잠식 · 벌레 운반과 세 보스</h2>
+<p class="section-lead">초록 수정에 벌레를 던져 불길을 끕니다. 이동 중 황금 단추와 감방의 책도 챙기세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">벌레로 길을 열고 <mark>가운데 → 양옆 수정</mark>으로 면역을 푸세요.</p>
+<p class="key-roles">벌레 운반 1 · 길 확보 1 · 엄호 1</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">화로 켜기</span>
+<span class="key-step-desc">기사 처치 후 충전을 화로에 넣기</span>
+</li>
+<li>
+<span class="key-step-title">수정 맞히기</span>
+<span class="key-step-desc">벌레를 가져와 불길을 차례로 끄기</span>
+</li>
+<li>
+<span class="key-step-title">옆길 확인</span>
+<span class="key-step-desc">석상 아래 단추 → 감방 안의 책</span>
+</li>
+<li>
+<span class="key-step-title">보스 셋 처치</span>
+<span class="key-step-desc">중앙 오우거 → 오른쪽 기사와 왼쪽 마법사</span>
+</li>
+<li>
+<span class="key-step-title">무기 문양 읽기</span>
+<span class="key-step-desc">총 옆면 순서대로 원판 6개 사격</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>벌레는 시간이 끝나면 손에서 터집니다. 황금 단추를 놓치면 감방이 닫힙니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>맞힌 수정에 대응하는 보스만 공격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“벌레 출발” · “책 획득” · “가운데 해제”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">이동 중 놓치기 쉬운 장치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="이동 중 놓치기 쉬운 장치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-4-v1" aria-selected="true" tabindex="0">투척</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-4-v2" aria-selected="false" tabindex="-1">황금 단추</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-4-v3" aria-selected="false" tabindex="-1">문양 순서</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문 위 녹색 수정을 향해 벌레를 던집니다. · Shacknews">
+<img src="./images/throw.jpg" alt="문 위 녹색 수정을 향해 벌레를 던집니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>문 위 녹색 수정을 향해 벌레를 던집니다. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="석관 출발점 아래쪽 석상에서 오른쪽 벽을 봅니다. · Shacknews">
+<img src="./images/button.jpg" alt="석관 출발점 아래쪽 석상에서 오른쪽 벽을 봅니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>석관 출발점 아래쪽 석상에서 오른쪽 벽을 봅니다. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="컬의 그림자 옆면의 문양을 위부터 읽습니다. · Shacknews">
+<img src="./images/order.jpg" alt="컬의 그림자 옆면의 문양을 위부터 읽습니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>컬의 그림자 옆면의 문양을 위부터 읽습니다. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1106" data-caption="첫 수정과 네 갈래 퍼즐 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="첫 수정과 네 갈래 퍼즐 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">18:26부터</span>
+</button>
+<figcaption>첫 수정과 네 갈래 퍼즐 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1106s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1320" data-caption="석상 아래 단추 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="석상 아래 단추 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">22:00부터</span>
+</button>
+<figcaption>석상 아래 단추 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1320s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1386" data-caption="감방 안 장치 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="감방 안 장치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">23:06부터</span>
+</button>
+<figcaption>감방 안 장치 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1386s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1409" data-caption="석관에서 보스전까지 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="석관에서 보스전까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">23:29부터</span>
+</button>
+<figcaption>석관에서 보스전까지 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1409s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1541" data-caption="소각으로 이어지는 문양 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="소각으로 이어지는 문양 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">25:41부터</span>
+</button>
+<figcaption>소각으로 이어지는 문양 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1541s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="4단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-4-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-4-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>회전 가시 아래 불기둥 옆 복도로 가서 왼쪽 작은 구멍으로 들어갑니다. 오른쪽을 따라 창살에서 돌아서 다시 오른쪽으로 가세요. 기사 충전으로 화로를 켜고 문 위와 처음 불기둥 쪽 수정에 하나씩 던지세요.</li>
+<li>다음 큰 방은 다리 위 기사를 잡고 다리 왼쪽 아래 화로를 켭니다. 화로 방에서 나가며 왼쪽 건너 작은 동굴 안, 그 왼쪽 높은 벽, 오른쪽 회전 가시 맞은편, 오른쪽 최상단 석관 옆의 네 곳에 던집니다.</li>
+<li>관을 지나 낙하한 뒤 위쪽 화로에서 중앙과 건너편 수정을 차례로 맞히세요. 다음 방 문 위 수정으로 석관을 움직이고 벌레를 들고 불기둥을 건너 끝 수정까지 맞힙니다.</li>
+<li>다시 건너와 출발점 직전 아래 그릇을 든 석상에 내려서 오른쪽 황금 단추를 누르세요. 다음 수직 통로 바닥의 열린 감방에서 책을 읽고 왼쪽 벽 석관을 따라 보스방으로 갑니다.</li>
+<li>아래층 노예를 잡아 화로를 켜고 벌레를 위층 중앙 수정에 던집니다. 오우거를 잡고 다시 점화한 뒤 양옆 보스를 한 명씩 잡으세요. 책을 조사하고 뒤쪽 장치에서 돌아서서 컬의 그림자 옆면의 문양을 위부터 읽고 같은 순서로 석상 원판을 쏩니다. 열린 단추로 소각에 진입하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>운반자가 수정에 던질 동안 나머지는 착지할 곳의 적을 처리합니다.</li>
+<li>혼자라면 빈손으로 길을 살펴본 뒤 아래층 방을 엄폐물로 삼아 한쪽씩 처리하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>보스 한 명이 쓰러지면 바닥에 속박 함정이 생깁니다. 보상 뒤에도 다음 임무 단추를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-5" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">5단계</span>
+<div>
+<h2>소각 · 발판과 제련 장인</h2>
+<p class="section-lead">석관이 다가오는 왼쪽으로 건너갑니다. 마지막 전투는 마법사부터 잡고 이후 벌레를 던집니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">발판 세 곳을 채운 뒤 제련 장인의 <mark>양쪽 수정</mark>을 맞히세요.</p>
+<p class="key-roles">바깥 화로 추적 1 · 수정 투척 1 · 엄호 1</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">길 열기</span>
+<span class="key-step-desc">빛나는 살을 깨고 오우거 처치</span>
+</li>
+<li>
+<span class="key-step-title">발판 세 곳</span>
+<span class="key-step-desc">체력 한 칸마다 마법사가 있는 곳 점령</span>
+</li>
+<li>
+<span class="key-step-title">첫 면역 해제</span>
+<span class="key-step-desc">외곽 화로의 마법사 셋 처치</span>
+</li>
+<li>
+<span class="key-step-title">다음 면역 해제</span>
+<span class="key-step-desc">중앙 폭발을 피하며 수정 두 개 활성화</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>중앙 구체가 터지면 중앙 발판이 위험합니다. 폭발마다 벌레가 나오는 곳이 바뀝니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>첫 공격은 마법사 셋 이후, 다음부터 수정 둘 이후</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“발판 이동” · “중앙 폭발” · “수정 둘”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">소각에서 살아남기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="소각에서 살아남기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-5-v1" aria-selected="true" tabindex="0">발판</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-5-v2" aria-selected="false" tabindex="-1">다리</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-oblation-5-v3" aria-selected="false" tabindex="-1">수정</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="불길이 지나갈 때 발판 가장자리로 피합니다. · Shacknews">
+<img src="./images/plate.jpg" alt="불길이 지나갈 때 발판 가장자리로 피합니다." class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>불길이 지나갈 때 발판 가장자리로 피합니다. · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽 아래로 내려가야 하는 마지막 다리 · Shacknews">
+<img src="./images/bridge.jpg" alt="왼쪽 아래로 내려가야 하는 마지막 다리" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>왼쪽 아래로 내려가야 하는 마지막 다리 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-oblation-5-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 양쪽 구조물 안의 녹색 수정 · Shacknews">
+<img src="./images/crystal.jpg" alt="중앙 양쪽 구조물 안의 녹색 수정" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>중앙 양쪽 구조물 안의 녹색 수정 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="1616" data-caption="소각의 발판과 최종 보스 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="소각의 발판과 최종 보스 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">26:56부터</span>
+</button>
+<figcaption>소각의 발판과 최종 보스 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=1616s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="5단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-5-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-5-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-5-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>왼쪽 끝 마법사 뒤 동굴에서 반짝이는 창살을 부수고 오른쪽으로 두 번 갑니다. 오우거를 잡고 입구 맞은편 머리 위로 올라가 관 속으로 내려갑니다.</li>
+<li>중간 보스 체력을 한 칸씩 깎을 때마다 마법사가 뜨는 방의 원형 발판을 채웁니다. 분출할 때는 발판 가장자리나 옆방으로 피하세요. 세 번 마치면 관이 열립니다.</li>
+<li>낙하 후 왼쪽 아래로 뛰고 오른쪽 벽을 타고 올라 파란 복도와 진자 함정을 통과합니다. 관에서 왼쪽으로 빠져 양옆 발판을 밟고 오른쪽 통로의 석관을 건너세요. 비명자를 제거하고 왼쪽 석상 뒤로 나가 다리 왼쪽 아래 가장 낮은 발판으로 내려갑니다.</li>
+<li>외곽 화로 세 곳의 마법사를 잡고 보스를 공격합니다. 면역이 돌아오면 불이 켜진 화로에서 벌레를 가져와 중앙 양옆 수정 두 개에 던지세요. 중앙 폭발 뒤에는 켜진 화로를 다시 찾습니다. 처치 후 마지막 상자까지 여세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-5-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>외곽에 한 명씩 서서 어느 화로가 켜졌는지 알리고 가까운 사람이 던지세요.</li>
+<li>혼자라면 중앙을 가로지르지 말고 바깥 고리를 타고 한쪽씩 활성화하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>석관이 있는 좁은 복도는 앞에서부터 불길이 채워집니다. 불이 지나간 직후 한 번에 건너세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>벌레 안녕? · 숨겨진 벌레 9마리</h2>
+<p class="section-lead">영상의 수집 순서입니다. 한 구간씩 다시 열어서 놓친 위치부터 확인할 수 있습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1 · 혈통 · 바위 턱</h3>
+<p>굴착 광선이 보이는 절벽에서 아래쪽 바위를 살피세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="굴착 광선이 보이는 절벽에서 아래쪽 바위를 살피세요. · 고미베어">
+<img src="./images/worm1.webp" alt="굴착 광선이 보이는 절벽에서 아래쪽 바위를 살피세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2 · 혈통 · 붉은 동굴</h3>
+<p>붉은빛이 비치는 동굴의 낮은 바닥을 살피세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="붉은빛이 비치는 동굴의 낮은 바닥을 살피세요. · 고미베어">
+<img src="./images/worm2.webp" alt="붉은빛이 비치는 동굴의 낮은 바닥을 살피세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>3 · 혈통 · 암벽 틈</h3>
+<p>바위 아래 어두운 틈 안쪽을 따라가세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바위 아래 어두운 틈 안쪽을 따라가세요. · 고미베어">
+<img src="./images/worm3.webp" alt="바위 아래 어두운 틈 안쪽을 따라가세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>4 · 영혼 잠식 · 기둥</h3>
+<p>불빛이 보이는 복도에서 굵은 기둥 뒤로 돌아가세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="불빛이 보이는 복도에서 굵은 기둥 뒤로 돌아가세요. · 고미베어">
+<img src="./images/worm4.webp" alt="불빛이 보이는 복도에서 굵은 기둥 뒤로 돌아가세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>5 · 소각 입구 · 석관</h3>
+<p>밝은 초록빛을 등진 매달린 석관을 기준으로 찾으세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="밝은 초록빛을 등진 매달린 석관을 기준으로 찾으세요. · 고미베어">
+<img src="./images/worm5.webp" alt="밝은 초록빛을 등진 매달린 석관을 기준으로 찾으세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>6 · 소각 입구 · 계단</h3>
+<p>불이 켜진 계단 옆 뾰족한 구조물 사이를 확인하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="불이 켜진 계단 옆 뾰족한 구조물 사이를 확인하세요. · 고미베어">
+<img src="./images/worm6.webp" alt="불이 켜진 계단 옆 뾰족한 구조물 사이를 확인하세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>7 · 소각 · 원통 바깥</h3>
+<p>아래가 녹색으로 빛나는 원통 바깥 턱을 돌아가세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래가 녹색으로 빛나는 원통 바깥 턱을 돌아가세요. · 고미베어">
+<img src="./images/worm7.webp" alt="아래가 녹색으로 빛나는 원통 바깥 턱을 돌아가세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>8 · 소각 · 동굴 창</h3>
+<p>주황색 암벽에 뚫린 창처럼 생긴 틈으로 나가세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="주황색 암벽에 뚫린 창처럼 생긴 틈으로 나가세요. · 고미베어">
+<img src="./images/worm8.webp" alt="주황색 암벽에 뚫린 창처럼 생긴 틈으로 나가세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>9 · 소각 · 다리 아래</h3>
+<p>보스 직전 다리 왼쪽에서 아래쪽 발판을 확인하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보스 직전 다리 왼쪽에서 아래쪽 발판을 확인하세요. · 고미베어">
+<img src="./images/worm9.webp" alt="보스 직전 다리 왼쪽에서 아래쪽 발판을 확인하세요." class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="2091" data-caption="혈통 1~3번 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="혈통 1~3번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">34:51부터</span>
+</button>
+<figcaption>혈통 1~3번 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=2091s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="2272" data-caption="영혼 잠식 4번 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="영혼 잠식 4번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">37:52부터</span>
+</button>
+<figcaption>영혼 잠식 4번 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=2272s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="2320" data-caption="소각 입구 5~6번 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="소각 입구 5~6번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">38:40부터</span>
+</button>
+<figcaption>소각 입구 5~6번 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=2320s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="oVgaGK_UBZ8" data-yt-start="2498" data-caption="소각 후반 7~9번 (고미베어)">
+<img src="./images/yt_oVgaGK_UBZ8.jpg" alt="소각 후반 7~9번 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">41:38부터</span>
+</button>
+<figcaption>소각 후반 7~9번 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=oVgaGK_UBZ8&amp;t=2498s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Ul5K2PB52cU" data-yt-start="143" data-caption="소각에서 거꾸로 5~6번 찾기 (Esoterickk)">
+<img src="./images/yt_Ul5K2PB52cU.jpg" alt="소각에서 거꾸로 5~6번 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:23부터</span>
+</button>
+<figcaption>소각에서 거꾸로 5~6번 찾기 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=Ul5K2PB52cU&amp;t=143s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기 획득 뒤 추가로 도전할 만한 업적입니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">수집</span>
+<h3>벌레 안녕?</h3>
+</div>
+<p><strong>조건:</strong> 경이 임무 "봉헌"에서 숨겨진 벌레 9마리를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 혈통에서 세 마리, 영혼 잠식에서 한 마리, 소각 입구부터 다섯 마리를 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">마지막 상자</span>
+<h3>내 차례군</h3>
+</div>
+<p><strong>조건:</strong> "봉헌" 경이 임무에서 제련 장인을 처치하고 마지막 보상 상자를 전리품으로 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 소각에서 제련 장인을 쓰러뜨린 뒤 마지막 상자의 보상까지 확인하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘컬의 그림자’ 획득과 강화</h2>
+<p class="section-lead">혈통의 마지막 보스 처치 후 컬의 그림자를 받고 세 구간에 걸쳐 속성을 여세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="컬의 그림자 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="컬의 그림자 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>컬의 그림자 (물리 경이 융합 소총)</h3>
+<p>혈통에서 책을 읽고 문양을 풀면 영혼불꽃 구원을 얻습니다.</p>
+<ul class="bullet-list">
+<li>영혼 잠식에서 감방의 책과 보스 처치 후 보상을 확인하세요. 영혼불꽃 원한을 받습니다.</li>
+<li>영혼 잠식에서 무기 옆면의 문양 퍼즐을 풀면 영혼불꽃 열광이 열립니다.</li>
+<li>소각의 제련 장인을 처치하고 마지막 보상 상자에서 영혼불꽃 꼬챙이를 받습니다.</li>
+<li>영혼불꽃 구원은 전면 칼날로 수정을 깨면 충전을 얻고 탄창을 일부 채웁니다. 영혼불꽃 원한은 적이 다가오면 수정이 폭발하며 오염을 퍼뜨립니다.</li>
+<li>주변에서 수정이 폭발하면 영혼불꽃 열광은 이동 속도와 피해 저항을 높이고, 영혼불꽃 꼬챙이는 전면 칼날에 오염 효과를 더합니다.</li>
+<li><strong>영혼연소:</strong> 이 무기의 전면 칼날로 결정타 또는 빠른 타격을 기록하면 본인을 치유하고 영혼불꽃 충전을 제공하여 이 무기가 강력한 오염을 가하는 탄환을 발생시킵니다. 이 전면 칼날은 오염에 영향을 받은 대상에게 향상된 피해를 가합니다.</li>
+<li><strong>사멸의 칼날:</strong> [###DestinyNamedSubstitutions.ui_player_action_melee_uncharged_button###] [###DestinyNamedSubstitutions.ui_player_action_melee_uncharged_verb###] : 이 무기의 전면 칼날을 사용해 근접 공격을 수행하세요. 빠른 두 번 공격 콤보가 가능합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2200470033">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>봉헌 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 21 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (5)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 달에서 혈통 열기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 혈통 · 굴착기와 화로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 혈통 · 컬의 그림자와 다음 문</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-4" /><span>4단계 · 영혼 잠식 · 벌레 운반과 세 보스</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-5" /><span>5단계 · 소각 · 발판과 제련 장인</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>벌레 9마리 (9)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1 · 혈통 · 바위 턱</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2 · 혈통 · 붉은 동굴</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3 · 혈통 · 암벽 틈</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4 · 영혼 잠식 · 기둥</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>5 · 소각 입구 · 석관</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>6 · 소각 입구 · 계단</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-7" /><span>7 · 소각 · 원통 바깥</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-8" /><span>8 · 소각 · 동굴 창</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-9" /><span>9 · 소각 · 다리 아래</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1401561385" /><span>벌레 안녕?</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-109458567" /><span>내 차례군</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (5)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;컬의 그림자&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>영혼불꽃 구원</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-2" /><span>영혼불꽃 원한</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-3" /><span>영혼불꽃 열광</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-4" /><span>영혼불꽃 꼬챙이</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>GamesRadar+ · Destiny 2 Oblation Exotic Mission walkthrough:</strong> <a href="https://www.gamesradar.com/games/destiny/destiny-2-oblation-culls-shadow-exotic-quest/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/games/destiny/destiny-2-oblation-culls-shadow-exotic-quest/</a></li>
+<li><strong>Shacknews · How to get the Cull&#x27;s Shadow Exotic in Destiny 2:</strong> <a href="https://www.shacknews.com/article/149588/how-to-complete-the-oblation-bloodline-exotic-mission-in-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/149588/how-to-complete-the-oblation-bloodline-exotic-mission-in-destiny-2</a></li>
+<li><strong>Shacknews · How to complete the Oblation: Soulfed Exotic mission in Destiny 2:</strong> <a href="https://www.shacknews.com/article/149612/how-to-complete-the-oblation-soulfed-exotic-mission-in-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/149612/how-to-complete-the-oblation-soulfed-exotic-mission-in-destiny-2</a></li>
+<li><strong>Shacknews · How to complete the Oblation: Immolation Exotic mission in Destiny 2:</strong> <a href="https://www.shacknews.com/article/149629/how-to-complete-the-oblation-immolation-exotic-mission-in-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/149629/how-to-complete-the-oblation-immolation-exotic-mission-in-destiny-2</a></li>
+<li><strong>번지 도움말 게시판 · 혈통 보스의 면역 해제:</strong> <a href="https://www.bungie.net/en-US/Forums/Post/265287890?page=0&amp;sort=0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/en-US/Forums/Post/265287890?page=0&amp;sort=0</a></li>
+<li><strong>번지 게시판 · 통합 임무 선택 경로:</strong> <a href="https://www.bungie.net/es-mx/Forums/Post/265324314?page=0&amp;sort=0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/es-mx/Forums/Post/265324314?page=0&amp;sort=0</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

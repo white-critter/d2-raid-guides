@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/kells-fall.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>켈의 몰락 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="거울을 깨서 현실과 망령 차원을 오갑니다. 정수 10개로 보호막을 벗기고 마지막에는 피크룰 뒤의 거울을 쏘세요. 경이 무기 ‘학살자의 송곳니’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="켈의 몰락 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="거울을 깨서 현실과 망령 차원을 오갑니다. 정수 10개로 보호막을 벗기고 마지막에는 피크룰 뒤의 거울을 쏘세요. 경이 무기 ‘학살자의 송곳니’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/kells-fall/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/kells-fall/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_kells_fall_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">켈의 몰락</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">요새와 격투장</a>
+<a href="#sec-step-2">성소 추격</a>
+<a href="#sec-step-3">피크룰</a>
+<a href="#sec-chests">오르간</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/9</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="망령 요새의 거울과 오르간 · 번지">
+<img src="./images/hero.jpg" alt="망령 요새의 거울과 오르간" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>켈의 몰락 경이 임무 공략</h1>
+<p class="hero-desc">거울을 깨서 현실과 망령 차원을 오갑니다. 정수 10개로 보호막을 벗기고 마지막에는 피크룰 뒤의 거울을 쏘세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>거울 · 정수</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>학살자의 송곳니</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘학살자의 송곳니’ 획득이 목표입니다. 거울을 통과하면 같은 장소의 구조가 바뀝니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 켈의 몰락 선택.</li>
+<li>처음에는 길을 익히기 쉬운 난이도로 시작하세요. 용사와 부활 제한은 출발 전 조정 옵션에서 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>지하전당에서 멀리 있는 석궁 사수를 잡을 총을 챙기세요.</li>
+<li>정수 담당이 모은 개수를 직접 말하고 동료는 근처에서 엄호하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">켈의 몰락 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">화로</th>
+<td>닫힌 문 양쪽 차원에서 불붙이기</td>
+<td>현실에 보이지 않으면 거울 건너편도 확인합니다.</td>
+</tr>
+<tr>
+<th scope="row">망령 정수</th>
+<td>망령 차원의 직조자를 처치하고 수집</td>
+<td>한 사람이 10개를 모아 망령 권능을 얻습니다.</td>
+</tr>
+<tr>
+<th scope="row">굴절</th>
+<td>성소 이후 거울 안에서 남은 시간 확인</td>
+<td>끝나기 전에 거울로 복귀하세요.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>요새와 격투장</h2>
+<p class="section-lead">입구의 협잡꾼이 물러나면 오르간 왼쪽 계단을 오릅니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">거울 너머에서 <mark>망령 정수 10개</mark>를 모아 집행자 둘을 잡으세요.</p>
+<p class="key-roles">정수 수집 한 명 · 두 명은 소굴 두목과 직조자 처리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">갤러리 진입</span>
+<span class="key-step-desc">화로를 켜고 돌무더기를 쏴 거울 찾기</span>
+</li>
+<li>
+<span class="key-step-title">문 열기</span>
+<span class="key-step-desc">거울 양쪽에서 화로 세 곳에 불붙이기</span>
+</li>
+<li>
+<span class="key-step-title">망령 권능 확보</span>
+<span class="key-step-desc">격투장 거울 안에서 직조자 처치 후 정수 수집</span>
+</li>
+<li>
+<span class="key-step-title">현실 복귀</span>
+<span class="key-step-desc">집행자 둘의 보호막을 깨고 카닉스 처치</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>정수를 나눠 주워 아무도 10개가 안 되면 면역을 풀 수 없습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>망령 권능으로 집행자의 보호막을 깬 뒤</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>화로 셋 · 열 개 · 현실 복귀</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">거울과 격투장</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="거울과 격투장 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-1-v1" aria-selected="true" tabindex="0">거울</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-1-v2" aria-selected="false" tabindex="-1">격투장</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-1-v3" aria-selected="false" tabindex="-1">망령 차원</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="사격하면 차원문으로 바뀌는 거울 · 고미베어">
+<img src="./images/mirror.webp" alt="사격하면 차원문으로 바뀌는 거울" class="zoomable-img" width="854" height="480" />
+</button>
+<figcaption>사격하면 차원문으로 바뀌는 거울 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="현실의 집행자와 거울이 있는 격투장 · 고미베어">
+<img src="./images/arena.webp" alt="현실의 집행자와 거울이 있는 격투장" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>현실의 집행자와 거울이 있는 격투장 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거울 너머에서 정수를 수집하는 구간 · 고미베어">
+<img src="./images/essence.webp" alt="거울 너머에서 정수를 수집하는 구간" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>거울 너머에서 정수를 수집하는 구간 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="WYMtZ-UDPW0" data-yt-start="0" data-caption="요새 입구와 거울 갤러리 (고미베어)">
+<img src="./images/yt_WYMtZ-UDPW0.jpg" alt="요새 입구와 거울 갤러리 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>요새 입구와 거울 갤러리 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=WYMtZ-UDPW0" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="WYMtZ-UDPW0" data-yt-start="173" data-caption="망령 권능을 얻어 격투장 돌파 (고미베어)">
+<img src="./images/yt_WYMtZ-UDPW0.jpg" alt="망령 권능을 얻어 격투장 돌파 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:53부터</span>
+</button>
+<figcaption>망령 권능을 얻어 격투장 돌파 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=WYMtZ-UDPW0&amp;t=173s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 거울을 쏘고 넘어가면 끊긴 바닥이 이어집니다. 출구가 닫혀 있으면 양쪽 차원의 화로를 찾으세요.</li>
+<li>격투장의 두 괴인은 처음에 면역입니다. 거울 안으로 들어가 소굴 두목을 잡고 나타난 직조자를 처치해 떨어진 정수를 모으세요.</li>
+<li>망령 권능이 뜨면 거울을 다시 깨고 돌아와 집행자 둘과 카닉스를 잡습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>수집 담당이 마지막 정수를 줍기 전 다음 직조자를 빨리 불러 주세요.</li>
+<li>혼자서는 정수가 사라지기 전에 가까이서 잡고 다음 두목으로 이동하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>바닥이 끊긴 곳에서 무리하게 뛰지 마세요. 숨은 통로를 막은 돌을 깨고 거울부터 찾습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>성소 추격</h2>
+<p class="section-lead">메인홀 아래층의 돌을 깨서 지하전당을 통과합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>굴절이 끝나기 전에</mark> 거울을 넘어 하이라크스를 추격하세요.</p>
+<p class="key-roles">한 명은 시간과 거울 확인 · 두 명은 화로와 보스</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">첫 추격</span>
+<span class="key-step-desc">거울 안에서 공격 후 반대편 거울로 탈출</span>
+</li>
+<li>
+<span class="key-step-title">화로 찾기</span>
+<span class="key-step-desc">두 차원의 화로 셋을 켜고 현실에서 재공격</span>
+</li>
+<li>
+<span class="key-step-title">마지막 추격</span>
+<span class="key-step-desc">다시 거울을 넘어 성소 반대편에서 마무리</span>
+</li>
+<li>
+<span class="key-step-title">탑 오르기</span>
+<span class="key-step-desc">오른쪽 출구로 복귀해 나선 계단의 협잡꾼 처치</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>굴절 시간이 다 되면 지속 피해로 죽습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>보스가 차원을 바꿀 때까지 공격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>굴절 확인 · 반대편 거울 · 화로 하나 남음</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">추격</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="추격 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-2-v1" aria-selected="true" tabindex="0">지하전당</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-2-v2" aria-selected="false" tabindex="-1">복귀</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="동굴 건너편 저격수를 먼저 처리할 자리 · 고미베어">
+<img src="./images/cave.webp" alt="동굴 건너편 저격수를 먼저 처리할 자리" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>동굴 건너편 저격수를 먼저 처리할 자리 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="성소의 현실 복귀용 거울 · 고미베어">
+<img src="./images/escape.webp" alt="성소의 현실 복귀용 거울" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>성소의 현실 복귀용 거울 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="WYMtZ-UDPW0" data-yt-start="330" data-caption="성소에서 화로와 거울 찾기 (고미베어)">
+<img src="./images/yt_WYMtZ-UDPW0.jpg" alt="성소에서 화로와 거울 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:30부터</span>
+</button>
+<figcaption>성소에서 화로와 거울 찾기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=WYMtZ-UDPW0&amp;t=330s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="WYMtZ-UDPW0" data-yt-start="500" data-caption="나선 계단과 협잡꾼 (고미베어)">
+<img src="./images/yt_WYMtZ-UDPW0.jpg" alt="나선 계단과 협잡꾼 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:20부터</span>
+</button>
+<figcaption>나선 계단과 협잡꾼 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=WYMtZ-UDPW0&amp;t=500s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>지하전당은 점프 전에 멀리 있는 적부터 끊으세요. 성소에서는 하이라크스가 사라질 때마다 다른 차원으로 넘어갑니다.</li>
+<li>두 번째 추격 전에 화로를 확인하세요. 처치 후 출구 거울을 넘어 부양 장치를 타고 위층 나선 계단으로 갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명은 거울에 남아 시간과 위치를 알립니다.</li>
+<li>혼자라면 시간을 넉넉히 남기고 거울로 돌아와 다시 진입하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>협잡꾼이 떨어뜨린 가짜 탄약을 피하세요. 나선 계단 끝에서 협잡꾼까지 잡아야 문이 열립니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>피크룰</h2>
+<p class="section-lead">알현실에 들어가면 먼저 거울 위치를 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">전멸기를 피해 들어가 정수를 모은 뒤 <mark>피크룰 뒤 거울</mark>을 깨세요.</p>
+<p class="key-roles">정수 수집 한 명 · 거울 사격 한 명 · 증원 정리 한 명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">차원 피신</span>
+<span class="key-step-desc">피크룰이 전멸기를 준비하면 거울로 진입</span>
+</li>
+<li>
+<span class="key-step-title">정수 모으기</span>
+<span class="key-step-desc">소굴 두목 → 직조자 → 정수 10개</span>
+</li>
+<li>
+<span class="key-step-title">전멸 차단</span>
+<span class="key-step-desc">피크룰이 들어오면 등 뒤 거울 사격</span>
+</li>
+<li>
+<span class="key-step-title">기절 딜</span>
+<span class="key-step-desc">일어나서 도주하면 현실로 돌아가 반복</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>현실에 남거나 피크룰 뒤 거울을 제때 깨지 못하면 전멸합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>피크룰 뒤 거울이 깨져 기절했을 때</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>거울 안으로 · 열 개 · 뒤 거울 · 딜</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">알현실</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="알현실 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-3-v1" aria-selected="true" tabindex="0">진입</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-kells-fall-3-v2" aria-selected="false" tabindex="-1">피크룰</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="피크룰을 피해 거울 너머로 들어간 모습 · 고미베어">
+<img src="./images/throne.webp" alt="피크룰을 피해 거울 너머로 들어간 모습" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>피크룰을 피해 거울 너머로 들어간 모습 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-kells-fall-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="피크룰 근처의 거울을 깨고 공격하는 구간 · 고미베어">
+<img src="./images/fikrul.webp" alt="피크룰 근처의 거울을 깨고 공격하는 구간" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+<figcaption>피크룰 근처의 거울을 깨고 공격하는 구간 · 고미베어 (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="WYMtZ-UDPW0" data-yt-start="540" data-caption="알현실의 두 차례 거울 사용 (고미베어)">
+<img src="./images/yt_WYMtZ-UDPW0.jpg" alt="알현실의 두 차례 거울 사용 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:00부터</span>
+</button>
+<figcaption>알현실의 두 차례 거울 사용 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=WYMtZ-UDPW0&amp;t=540s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 거울은 피신용입니다. 안으로 들어간 뒤 격투장에서 했던 순서로 망령 권능을 얻으세요.</li>
+<li>피크룰이 따라와 시전할 때 그 뒤의 거울을 깨 기절시킵니다. 남은 체력이 있으면 복귀해 다시 권능을 얻습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>사격 담당은 피크룰 몸에 조준선이 가리지 않게 비스듬히 서세요.</li>
+<li>혼자서는 정수 10개를 채우자마자 거울을 볼 수 있는 자리로 이동합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>두 번째는 거울 너머로 바로 나가지 마세요. 기절한 피크룰부터 공격합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>오르간 악보</h2>
+<p class="section-lead">오르간을 바라보고 왼쪽부터 1~13번입니다. 아래는 예전 요새의 숨은 방을 찾을 때 쓰던 악보입니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>건반 번호</h3>
+<p>오르간을 작동한 뒤 그림과 같은 위치의 표적을 차례로 쏘세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="오르간 앞에서 왼쪽부터 붙인 건반 번호 · 고미베어">
+<img src="./images/organ.webp" alt="오르간 앞에서 왼쪽부터 붙인 건반 번호" class="zoomable-img" loading="lazy" width="854" height="480" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>악보 세 가지</h3>
+<p>두 번째 단계는 2→11→1→10→7→6, 세 번째는 1→4→11→1→4→10, 네 번째는 1→8→1→6입니다.</p>
+</article>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="WYMtZ-UDPW0" data-yt-start="607" data-caption="오르간 사용법과 숨은 방 동선 (고미베어)">
+<img src="./images/yt_WYMtZ-UDPW0.jpg" alt="오르간 사용법과 숨은 방 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:07부터</span>
+</button>
+<figcaption>오르간 사용법과 숨은 방 동선 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=WYMtZ-UDPW0&amp;t=607s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">게임 내 업적에서 현재 추적 가능한 항목을 먼저 확인하세요. 지난 시즌 업적도 포함되어 있습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">생존</span>
+<h3>비몰락</h3>
+</div>
+<p><strong>조건:</strong> 경이 임무 "켈의 몰락"을 죽지 않고 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 거울 너머 제한 시간이 짧아지면 공격을 멈추고 복귀하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">시간 단축</span>
+<h3>빠른 학살자</h3>
+</div>
+<p><strong>조건:</strong> 경이 임무 "켈의 몰락"을 20분 내에 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 오르간 방은 지나치고 거울을 깨는 사람과 정수를 모으는 사람을 미리 정하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘학살자의 송곳니’ 획득과 강화</h2>
+<p class="section-lead">켈의 몰락을 완료하고 학살자의 송곳니를 받으세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="학살자의 송곳니 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="학살자의 송곳니 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>학살자의 송곳니 (공허 경이 산탄총)</h3>
+<p>추가 제작 옵션은 마스터 이상 반복 완료를 목표로 하세요. 오르간은 선택 탐색용입니다.</p>
+<ul class="bullet-list">
+<li><strong>밤의 맹세 시야:</strong> 대상을 상대로 결정타를 기록하면 밤의 맹세 시야가 부여됩니다.
+효과가 적용되는 동안 결정타를 기록하면 트루사이트를 획득하며, 재장전 속도와 정밀 피해가 증가하고, 투사체가 대상을 약화합니다.</li>
+<li><strong>심장 관통:</strong> 해당 무기의 탄환은 적중 시 소군탄으로 산산이 조각납니다. [분열] 과부하 용사를 상대할 때 강합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1047932517">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>켈의 몰락 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 9 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 요새와 격투장</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 성소 추격</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 피크룰</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>오르간 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>건반 번호</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>악보 세 가지</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4878266" /><span>비몰락</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-109257077" /><span>빠른 학살자</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;학살자의 송곳니&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>추가 제작 옵션 확인</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>시즌 당시 오르간 비밀 방의 개방과 보상 여부는 현행 최고급 작전에서 모두 확인하지 못했습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>Destinypedia · Kell&#x27;s Fall - Destinypedia, the Destiny wiki:</strong> <a href="https://www.destinypedia.com/Kell%27s_Fall" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Kell%27s_Fall</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>

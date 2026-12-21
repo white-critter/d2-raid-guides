@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/starcrossed.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>비운 경이 임무 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="검은 정원에서 파란 샘으로 문양을 읽고 주황 샘으로 안개를 건넙니다. 후반에는 두 효과를 합쳐 싸우세요. 경이 무기 ‘소원 파수꾼’ 획득과 강화 방법." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="비운 공략 — 데스티니 가디언즈 경이 임무" />
+<meta property="og:description" content="검은 정원에서 파란 샘으로 문양을 읽고 주황 샘으로 안개를 건넙니다. 후반에는 두 효과를 합쳐 싸우세요. 경이 무기 ‘소원 파수꾼’ 획득과 강화 방법." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/starcrossed/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/starcrossed/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
+<script src="../../assets/guide.js?v=20261221c" defer></script>
+</head>
+<body data-storage-key="d2_mission_starcrossed_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#missions" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">비운</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">첫 문양 세 개</a>
+<a href="#sec-step-2">안개 속 와이번</a>
+<a href="#sec-step-3">용의 왕관과 아르카돈</a>
+<a href="#sec-chests">상자 4개</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/11</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="검은 정원 나무와 벡스 유적 · 번지">
+<img src="./images/hero.jpg" alt="검은 정원 나무와 벡스 유적" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하여 확대</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최고급 작전 · 경이 임무</span>
+</div>
+<h1>비운 경이 임무 공략</h1>
+<p class="hero-desc">검은 정원에서 파란 샘으로 문양을 읽고 주황 샘으로 안개를 건넙니다. 후반에는 두 효과를 합쳐 싸우세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">핵심</span>
+<strong>샘 · 문양</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>소원 파수꾼</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>출발 전 확인</h2>
+<p class="section-lead">경이 무기 ‘소원 파수꾼’ 획득이 목표입니다. 문양 순서는 문 앞에서 위부터 읽습니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>항해도 목적지 → 선봉대 → 최고급 작전 → 비운 선택.</li>
+<li>처음에는 길을 익히기 쉬운 난이도로 시작하세요. 용사와 부활 제한은 출발 전 조정 옵션에서 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비물과 역할</h3>
+<ul class="bullet-list">
+<li>멀리 떨어진 꽃봉오리와 저격수를 맞힐 무기를 준비하세요.</li>
+<li>안개 속 전투가 길어지면 공격보다 샘 복귀를 우선하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 찾을 것</h2>
+<p class="section-lead">첫 진행에서 헷갈리기 쉬운 표식과 대처법입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">비운 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">아비의 의무</th>
+<td>파란 샘</td>
+<td>문양을 읽고 보호받는 방패병을 공격합니다.</td>
+</tr>
+<tr>
+<th scope="row">어미의 선물</th>
+<td>주황 샘</td>
+<td>주황 안개 안에서 살아남습니다.</td>
+</tr>
+<tr>
+<th scope="row">용의 왕관</th>
+<td>효과가 남아 있을 때 다른 색 샘 통과</td>
+<td>두 효과를 함께 쓰고 샘에서 시간을 갱신합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>첫 문양 세 개</h2>
+<p class="section-lead">꽃봉오리를 쏘면 잎이 펼쳐져 발판이 됩니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">파란 샘을 밟고 <mark>출구 문양 위에서 아래로</mark> 방패병을 잡으세요.</p>
+<p class="key-roles">한 명은 출구 순서 콜 · 나머지는 문양에 맞춰 공격</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">정원 횡단</span>
+<span class="key-step-desc">꽃잎을 펴서 건너고 들판에서 파란 샘 밟기</span>
+</li>
+<li>
+<span class="key-step-title">첫 문 열기</span>
+<span class="key-step-desc">문양이 뜬 방패병을 처리</span>
+</li>
+<li>
+<span class="key-step-title">세 문양 확인</span>
+<span class="key-step-desc">다음 출구 위쪽부터 순서대로 읽기</span>
+</li>
+<li>
+<span class="key-step-title">하나씩 해제</span>
+<span class="key-step-desc">같은 문양의 방패병을 잡고 샘으로 복귀</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>다른 순서로 잡으면 문양이 초기화됩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>맨 위부터 · 다음 문양 · 샘 갱신</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">문양 읽기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="문양 읽기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-1-v1" aria-selected="true" tabindex="0">한국어 화면</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-1-v2" aria-selected="false" tabindex="-1">비교</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="출구 문양을 읽는 위치 · 롱탐의">
+<img src="./images/order.webp" alt="출구 문양을 읽는 위치" class="zoomable-img" width="640" height="360" />
+</button>
+<figcaption>출구 문양을 읽는 위치 · 롱탐의 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="적 위의 문양 하나와 출구 쪽 세로 세 문양 비교 · Shacknews">
+<img src="./images/symbols.jpg" alt="적 위의 문양 하나와 출구 쪽 세로 세 문양 비교" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>적 위의 문양 하나와 출구 쪽 세로 세 문양 비교 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="V1729V3GaLc" data-yt-start="0" data-caption="두 색 샘과 문양 순서 (롱탐의 Game Hub)">
+<img src="./images/yt_V1729V3GaLc.jpg" alt="두 색 샘과 문양 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>두 색 샘과 문양 순서 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=V1729V3GaLc" target="_blank" rel="noopener">YouTube에서 열기</a> (롱탐의 Game Hub)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="48J8ytRwf5I" data-yt-start="342" data-caption="세 문양 해제 (SaxPlaysGames)">
+<img src="./images/yt_48J8ytRwf5I.jpg" alt="세 문양 해제 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:42부터</span>
+</button>
+<figcaption>세 문양 해제 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=48J8ytRwf5I&amp;t=342s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>파란 샘을 밟아 문양을 보이게 합니다. 출구의 세로 문양과 적 머리 위의 문양을 비교하세요.</li>
+<li>하나를 잡을 때마다 출구에서 사라진 문양을 확인하고 다음 표적을 정합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명만 순서를 불러 주세요. 팀은 엉뚱한 방패병에게 범위 피해를 넣지 않도록 주의합니다.</li>
+<li>혼자라면 맨 위 문양 하나만 읽고 샘을 경유하며 반복해도 됩니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>위치를 외워 순서를 고정하지 마세요. 정답은 이번 판의 출구 문양입니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>안개 속 와이번</h2>
+<p class="section-lead">주황 샘의 효과가 있어야 주황 장벽 안에서 버틸 수 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">안개 세 곳에서 <mark>와이번을 잡고 장치까지</mark> 작동하세요.</p>
+<p class="key-roles">처음이면 한 방씩 함께 · 익숙하면 세 방향 분담</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">주황 샘 밟기</span>
+<span class="key-step-desc">효과 확인 후 안개에 진입</span>
+</li>
+<li>
+<span class="key-step-title">와이번 처치</span>
+<span class="key-step-desc">보호가 풀린 벡스 장치에 상호작용</span>
+</li>
+<li>
+<span class="key-step-title">세 곳 반복</span>
+<span class="key-step-desc">매번 밖으로 나와 샘 갱신</span>
+</li>
+<li>
+<span class="key-step-title">중앙 복귀</span>
+<span class="key-step-desc">미노타우르와 와이번을 정리하고 관문 이동</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>안개 안에서 효과가 끝나면 느려지고 지속 피해를 받습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>와이번 · 장치 완료 · 복귀</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="주황 안개 너머에서 벡스 장치와 상호작용하는 구간 · 롱탐의">
+<img src="./images/wyvern.webp" alt="주황 안개 너머에서 벡스 장치와 상호작용하는 구간" class="zoomable-img" loading="lazy" width="640" height="360" />
+</button>
+<figcaption>주황 안개 너머에서 벡스 장치와 상호작용하는 구간 · 롱탐의 (클릭 시 확대)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="48J8ytRwf5I" data-yt-start="588" data-caption="세 갈래 방에서 장치 작동 (SaxPlaysGames)">
+<img src="./images/yt_48J8ytRwf5I.jpg" alt="세 갈래 방에서 장치 작동 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">9:48부터</span>
+</button>
+<figcaption>세 갈래 방에서 장치 작동 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=48J8ytRwf5I&amp;t=588s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>관문을 바라보고 좌우와 앞쪽 방을 확인합니다. 와이번 뒤의 장치를 작동해야 진행 수치가 오릅니다.</li>
+<li>중앙 전투를 끝내고 관문을 넘으면 움직이는 벽이 나옵니다. 벽이 들어갈 때 발판을 건너세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>둘이 와이번을 집중 공격하고 한 명이 장치를 확인합니다.</li>
+<li>혼자라면 주황 샘에서 방 하나씩 왕복하세요. 시간이 부족하면 나와서 다시 들어갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>장치 조작을 빠뜨렸다면 완료되지 않은 방으로 돌아가세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>용의 왕관과 아르카돈</h2>
+<p class="section-lead">이번 방에서는 주황 안개 속에 문양 방패병이 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">두 샘으로 <mark>용의 왕관</mark>을 만들고 보스 방에서도 시간을 갱신하세요.</p>
+<p class="key-roles">출구 문양 콜 · 좌우 방패병과 고블린 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">두 샘 연속</span>
+<span class="key-step-desc">파랑과 주황을 모두 밟아 효과 합치기</span>
+</li>
+<li>
+<span class="key-step-title">문양 다시 풀기</span>
+<span class="key-step-desc">출구 위부터 해당 방 방패병 처치</span>
+</li>
+<li>
+<span class="key-step-title">보스 진입</span>
+<span class="key-step-desc">두 효과를 받고 좌우 방패병 제거</span>
+</li>
+<li>
+<span class="key-step-title">히드라 공격</span>
+<span class="key-step-desc">무적 광선을 잇는 고블린부터 끊기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>보스 방 전체가 안개입니다. 효과가 끝나기 전에 양옆 샘으로 이동하세요.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>방패병 둘을 제거하고 고블린의 무적 광선을 끊은 뒤</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왕관 확인 · 고블린 · 갱신</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">왕관</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="왕관 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v1" aria-selected="true" tabindex="0">효과</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v2" aria-selected="false" tabindex="-1">입구</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽에 표시되는 용의 왕관과 남은 시간 · 롱탐의">
+<img src="./images/crown.webp" alt="왼쪽에 표시되는 용의 왕관과 남은 시간" class="zoomable-img" loading="lazy" width="640" height="360" />
+</button>
+<figcaption>왼쪽에 표시되는 용의 왕관과 남은 시간 · 롱탐의 (클릭 시 확대)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 샘을 밟고 통과할 마지막 주황 장벽 · Shacknews">
+<img src="./images/fog.jpg" alt="두 샘을 밟고 통과할 마지막 주황 장벽" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>두 샘을 밟고 통과할 마지막 주황 장벽 · Shacknews (클릭 시 확대)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="48J8ytRwf5I" data-yt-start="981" data-caption="두 효과를 합쳐 문양 해제 (SaxPlaysGames)">
+<img src="./images/yt_48J8ytRwf5I.jpg" alt="두 효과를 합쳐 문양 해제 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">16:21부터</span>
+</button>
+<figcaption>두 효과를 합쳐 문양 해제 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=48J8ytRwf5I&amp;t=981s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="48J8ytRwf5I" data-yt-start="1145" data-caption="아르카돈 공략 (SaxPlaysGames)">
+<img src="./images/yt_48J8ytRwf5I.jpg" alt="아르카돈 공략 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">19:05부터</span>
+</button>
+<figcaption>아르카돈 공략 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=48J8ytRwf5I&amp;t=1145s" target="_blank" rel="noopener">YouTube에서 열기</a> (SaxPlaysGames)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>안개에 들어가기 전에 출구 순서를 확인합니다. 방패병을 잡고 나올 때마다 샘을 들러 시간을 갱신합니다.</li>
+<li>집결 뒤 다시 두 샘을 거칩니다. 방패병 둘을 정리해 히드라의 회전 방어막을 없애고 고블린의 광선을 끊으세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명은 남은 시간을 알려 주고 다른 둘은 고블린과 방패병을 우선합니다.</li>
+<li>혼자라면 샘 가까이 엄폐하고 공격과 갱신을 번갈아 하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>주황만 있으면 안개는 버티지만 방패병을 처리하지 못합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>숨겨진 상자 4개</h2>
+<p class="section-lead">출시 당시 위치를 진행 순서대로 정리했습니다. 현재 보상은 임무 완료 보상과 구분하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>1 · 첫 나무 아래</h3>
+<p>큰 나무 구멍을 지난 뒤 아래쪽 잎을 펴고 동굴로 내려갑니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래로 이어지는 잎 · Spazmattic">
+<img src="./images/chest1.webp" alt="아래로 이어지는 잎" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>2 · 폭포 뒤</h3>
+<p>들판의 주황 샘을 밟고 폭포 뒤 안개를 통과하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들판의 폭포 입구 · Spazmattic">
+<img src="./images/chest2.webp" alt="들판의 폭포 입구" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>3 · 첫 문양 전투 뒤</h3>
+<p>두 샘을 모두 밟고 왼쪽 안개 안의 방패병을 잡아 길을 엽니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 앞 방패병의 문양 · Spazmattic">
+<img src="./images/chest3.webp" alt="상자 앞 방패병의 문양" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>4 · 움직이는 벽 다음</h3>
+<p>점프 구간을 빠져나오면 주황 샘을 밟고 건너편 벽의 안개 틈을 찾으세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 상자로 이어지는 안개 통로 · Spazmattic">
+<img src="./images/chest4.webp" alt="마지막 상자로 이어지는 안개 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="0" data-caption="상자 1·2 위치 (Spazmattic)">
+<img src="./images/yt_kEuYQgdyanw.jpg" alt="상자 1·2 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>상자 1·2 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="108" data-caption="상자 3·4 위치 (Spazmattic)">
+<img src="./images/yt_kEuYQgdyanw.jpg" alt="상자 3·4 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:48부터</span>
+</button>
+<figcaption>상자 3·4 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw&amp;t=108s" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">게임 내 업적에서 현재 추적 가능한 항목을 먼저 확인하세요. 지난 시즌 업적도 포함되어 있습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">생존</span>
+<h3>용에게 빈 소원</h3>
+</div>
+<p><strong>조건:</strong> 죽지 않고 "비운" 경이 임무를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 두 효과를 합친 뒤에도 샘으로 되돌아갈 시간을 남겨 두세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">시간 단축</span>
+<h3>초신성 질주</h3>
+</div>
+<p><strong>조건:</strong> 20분 내로 "비운" 경이 임무를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 문양 순서를 한 명이 읽고 다른 두 명이 다음 방패병 위치를 찾으세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘소원 파수꾼’ 획득과 강화</h2>
+<p class="section-lead">비운을 완료한 뒤 마지막 알 앞의 보상 상자를 확인하세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="소원 파수꾼 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="소원 파수꾼 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>소원 파수꾼 (초월 경이 전투 활)</h3>
+<p>소원 파수꾼의 패턴을 확보하고 마스터 이상 완료로 추가 제작 옵션을 노리세요.</p>
+<ul class="bullet-list">
+<li><strong>올가미직공:</strong> 정밀 공격과 결정타 기록 시 비조준 사격으로 발사할 수 있는 올가미직공 화살에 에너지가 축적됩니다. 올가미직공 화살은 충돌 시 근처 대상을 구속시키는 함정 패턴을 생성합니다.</li>
+<li><strong>비단구속 학살자:</strong> 해당 무기가 구속된 대상에게 추가 피해를 줍니다. 어떤 방식으로든 대상을 구속하거나, 또는 이 무기로 구속된 대상에게 피해를 주면 짧은 시간 동안 시위 당기는 속도가 빨라집니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2910326942">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>비운 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 11 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 첫 문양 세 개</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 안개 속 와이번</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 용의 왕관과 아르카돈</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>상자 4개 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>1 · 첫 나무 아래</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>2 · 폭포 뒤</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>3 · 첫 문양 전투 뒤</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>4 · 움직이는 벽 다음</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1613095499" /><span>용에게 빈 소원</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-267832476" /><span>초신성 질주</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;소원 파수꾼&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>추가 제작 옵션 확인</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
+<li><strong>Shacknews · How to unlock Wish-Keeper &amp; Starcrossed Exotic mission guide - Destiny 2:</strong> <a href="https://www.shacknews.com/article/138173/starcrossed-wish-keeper-mission-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/138173/starcrossed-wish-keeper-mission-destiny-2</a></li>
+<li><strong>GINX TV · Destiny 2 Starcrossed Exotic Quest: All Secret Chests Location - GINX TV:</strong> <a href="https://www.ginx.tv/en/starcrossed-exotic-quest-all-secret-chests-location" target="_blank" rel="noopener noreferrer">https://www.ginx.tv/en/starcrossed-exotic-quest-all-secret-chests-location</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-header">
+<h2 id="lightbox-caption">이미지 확대 보기</h2>
+<div class="lightbox-actions">
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+</div>
+</div>
+<div id="lightbox-stage" class="lightbox-stage"></div>
+</dialog>
+</body>
+</html>
