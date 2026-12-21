@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Destiny 2 레이드 공략 가이드 공통 스타일시트 — 오비탈 클린 시트 (Option C)
-   - 최적화 기준: FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한 지원
-   - 팔레트: #0A0C10 카본 블랙 · #12161E 서피스 · #6ED3C0 민트 틸 · #F0A854 시그널 앰버
+   데스티니 가디언즈 공략 — 궤도 (공통 토큰은 theme.css)
+   - FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 지원
    - 폰트: Pretendard Variable + Barlow Condensed + IBM Plex Mono
    - 내비게이션: 전 해상도 상단 1줄 고정 바 (.topbar-nav)
    ========================================================================== */
@@ -39,32 +38,6 @@
 }
 
 @layer tokens {
-  :root {
-    --bg-canvas: #0a0c10;
-    --bg-rail: #0d1016;
-    --bg-surface: #12161e;
-    --bg-elevated: #1a202c;
-    --border-subtle: rgba(244, 246, 249, 0.09);
-    --border-strong: rgba(244, 246, 249, 0.19);
-    --ink-primary: #f4f6f9;
-    --ink-secondary: #cbd3df;
-    --ink-muted: #909bad;
-    --accent-nav: #6ed3c0;
-    --accent-nav-soft: rgba(110, 211, 192, 0.14);
-    --accent-nav-border: rgba(110, 211, 192, 0.44);
-    --accent-goal: #f0a854;
-    --accent-goal-soft: rgba(240, 168, 84, 0.14);
-    --accent-goal-border: rgba(240, 168, 84, 0.44);
-    --danger: #f25c66;
-    --danger-soft: rgba(242, 92, 102, 0.13);
-    --danger-ink: #ffb4ba;
-    --radius: 8px;
-    --radius-sm: 6px;
-    --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    --font-condensed: "Barlow Condensed", "Pretendard Variable", Pretendard, sans-serif;
-    --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, monospace;
-  }
-
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
@@ -110,7 +83,7 @@
     inset-block-start: 0;
     z-index: 40;
     block-size: 56px;
-    background: rgba(13, 16, 22, 0.9);
+    background: color-mix(in srgb, var(--bg-rail) 96%, transparent);
     backdrop-filter: blur(12px);
     border-block-end: 1px solid var(--border-subtle);
   }
@@ -150,7 +123,7 @@
     inset-inline-start: -9999px;
     inset-block-start: 0;
     background: var(--accent-nav);
-    color: #0a0c10;
+    color: var(--on-accent);
     font-weight: 700;
     padding: 8px 14px;
     z-index: 100;
@@ -245,9 +218,9 @@
   .mobile-scroll-tabs a {
     flex: none;
     padding: 5px 9px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     border: 1px solid transparent;
-    background: var(--bg-surface);
+    background: none;
     color: var(--ink-secondary);
     font-size: 0.9375rem;
     font-weight: 600;
@@ -264,9 +237,9 @@
 
   .topbar-tabs a.active,
   .mobile-scroll-tabs a.active {
-    background: var(--accent-nav-soft);
-    border-color: var(--accent-nav-border);
-    color: var(--accent-nav);
+    background: var(--accent-nav);
+    border-color: transparent;
+    color: var(--on-accent);
   }
 
   .topbar-controls,
@@ -295,7 +268,7 @@
 
   .mini-progress-pill:hover {
     background: var(--accent-nav);
-    color: #0a0c10;
+    color: var(--on-accent);
     text-decoration: none;
   }
 
@@ -360,7 +333,7 @@
 
   .focus-toggle[aria-pressed="true"] {
     background: var(--accent-nav);
-    color: #0a0c10;
+    color: var(--on-accent);
   }
 
   .focus-toggle[aria-pressed="true"]::before {
@@ -368,7 +341,7 @@
   }
 
   /* ========================================================================
-     히어로 배너 — 클린 톤 분리
+     공략 대표 그림과 소개
      ======================================================================== */
   .hero-card {
     display: grid;
@@ -431,7 +404,7 @@
     margin: 10px 0 8px;
     font-size: clamp(1.75rem, 1.1rem + 1vw, 2.125rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     line-height: 1.3;
     color: var(--ink-primary);
   }
@@ -510,16 +483,17 @@
     font-weight: 800;
     font-size: 1.1875rem;
     letter-spacing: -0.01em;
-    color: #0a0c10;
-    background: var(--ink-primary);
+    color: var(--on-accent);
+    background: var(--accent-nav);
     border-radius: var(--radius-sm);
   }
 
   .section-header h2 {
     margin: 0 0 4px;
-    font-size: clamp(1.5625rem, 1rem + 0.85vw, 1.875rem);
+    font-size: clamp(1.875rem, 1.95vw, 2.375rem);
+    line-height: 1.3;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     color: var(--ink-primary);
   }
 
@@ -585,6 +559,7 @@
     padding-inline: 8px;
     border-radius: var(--radius-sm);
     background: var(--accent-nav-soft);
+    border: 1px solid var(--accent-nav-border);
     font-family: var(--font-ui);
     font-variant-numeric: tabular-nums;
     font-size: 1.0625rem;
@@ -597,8 +572,8 @@
     grid-column: 2;
     grid-row: 1;
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink-muted);
+    font-weight: 700;
+    color: var(--accent-nav);
   }
 
   .overview-goal {
@@ -642,11 +617,11 @@
   }
 
   /* ========================================================================
-     핵심 기믹 카드 (.key-card) — 2단 대시보드 + Barlow Condensed 숫자
+     핵심 기믹 카드 (.key-card)
      ======================================================================== */
   .key-card {
     background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius);
     padding: 22px 26px;
     margin-block-end: 18px;
@@ -669,7 +644,7 @@
     font-weight: 800;
     line-height: 1.42;
     letter-spacing: -0.02em;
-    color: #fff;
+    color: var(--ink-primary);
     overflow-wrap: anywhere;
   }
 
@@ -716,7 +691,7 @@
 
   .key-card mark,
   .overview-list mark {
-    background: linear-gradient(transparent 62%, rgba(240, 168, 84, 0.34) 0);
+    background: none;
     color: var(--accent-goal);
     padding: 0 2px;
   }
@@ -753,7 +728,7 @@
     font-size: 1.5625rem;
     font-weight: 700;
     line-height: 1;
-    color: var(--ink-muted);
+    color: var(--accent-nav);
   }
 
   .key-step-title {
@@ -768,7 +743,7 @@
     grid-column: 2;
     font-size: 1.09375rem;
     line-height: 1.54;
-    color: var(--ink-muted);
+    color: var(--ink-secondary);
     overflow-wrap: anywhere;
   }
 
@@ -811,6 +786,7 @@
     border: 1px solid rgba(242, 92, 102, 0.42);
   }
 
+  .key-fact-wipe dd,
   .key-fact-wipe dt {
     color: var(--danger-ink);
   }
@@ -1047,7 +1023,7 @@
      ======================================================================== */
   .diagram-figure {
     margin: 0 0 18px;
-    background: #060709;
+    background: var(--bg-rail);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius);
     padding: 12px;
@@ -1233,6 +1209,7 @@
     background: var(--bg-surface);
     border-radius: var(--radius-sm);
     padding: 3px;
+    border: 1px solid var(--border-subtle);
     max-inline-size: 100%;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -1257,9 +1234,9 @@
   }
 
   .img-switcher-tab[aria-selected="true"] {
-    background: var(--bg-elevated);
-    border-color: var(--accent-nav-border);
-    color: var(--accent-nav);
+    background: var(--accent-nav);
+    border-color: transparent;
+    color: var(--on-accent);
   }
 
   .img-switcher-panel[hidden] {
@@ -1543,19 +1520,19 @@
   }
 
   .table-wrapper.can-scroll-right:not(.can-scroll-left) {
-    box-shadow: inset -22px 0 18px -10px rgba(0, 0, 0, 0.9), inset -2px 0 0 0 rgba(110, 211, 192, 0.35);
+    box-shadow: inset -22px 0 18px -10px rgba(0, 0, 0, 0.9), inset -2px 0 0 0 var(--accent-nav-border);
   }
 
   .table-wrapper.can-scroll-left:not(.can-scroll-right) {
-    box-shadow: inset 22px 0 18px -10px rgba(0, 0, 0, 0.9), inset 2px 0 0 0 rgba(110, 211, 192, 0.35);
+    box-shadow: inset 22px 0 18px -10px rgba(0, 0, 0, 0.9), inset 2px 0 0 0 var(--accent-nav-border);
   }
 
   .table-wrapper.can-scroll-left.can-scroll-right {
     box-shadow:
       inset 22px 0 18px -10px rgba(0, 0, 0, 0.9),
       inset -22px 0 18px -10px rgba(0, 0, 0, 0.9),
-      inset 2px 0 0 0 rgba(110, 211, 192, 0.35),
-      inset -2px 0 0 0 rgba(110, 211, 192, 0.35);
+      inset 2px 0 0 0 var(--accent-nav-border),
+      inset -2px 0 0 0 var(--accent-nav-border);
   }
 
   .data-table {
@@ -1951,7 +1928,7 @@
 @layer modes {
   /* ========================================================================
      FHD 가로 (>= 1440px):
-     1) .key-card 좌(44% 목표·조분배·전멸) | 우(56% 번호 01..05) 2단 대시보드
+     1) 첫 지도가 바로 이어지지 않는 핵심 카드와 뉴비 가이드는 카드 안에서 두 단으로 배치
      2) 단독 지도 높이 제한 -> 핵심 카드 + 지도가 한 화면에 공존
      3) 역할 탭 (좌) + 전멸 경고 (우) 상단 라인 일치 병렬 배치 (높이 고정 늘림 없음)
      ======================================================================== */
@@ -1997,36 +1974,78 @@
       padding: 7px 12px;
     }
 
-    body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box),
-    body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) {
+    .encounter-section:has(> .tabs-container + .danger-box) {
       display: grid;
       grid-template-columns: minmax(0, 15fr) minmax(0, 9fr);
       column-gap: 22px;
       align-items: start;
     }
+  }
 
-    body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > :not(.tabs-container, .danger-box),
-    body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > :not(.tabs-container, .danger-box) {
-      grid-column: 1 / -1;
+  /* 핵심 카드 바로 다음의 첫 지도만 나란히 둔다. 이후 지도·영상은 전체 폭. */
+  [data-theme="orbit"] {
+    .hero-card, .key-card { background: linear-gradient(125deg, #202b4b, var(--bg-surface) 60%); }
+    .section-num, .overview-num { border-radius: 50px; }
+    .key-card-tag { background: none; padding: 0; font-size: 1.0625rem; }
+    .key-goal { margin-block: 8px 16px; }
+    .key-steps { gap: 4px; }
+    .key-steps > li::before {
+      font-family: var(--font-ui);
+      font-size: 1.125rem;
+      text-align: center;
+      border-radius: 50%;
+      line-height: 34px;
+      width: 34px;
+      background: var(--accent-nav-soft);
+      border: 1px solid var(--accent-nav-border);
+    }
+  }
+
+  @media (min-width: 1281px) {
+    [data-theme="orbit"] .main-content,
+    [data-theme="orbit"] .footer-shell { max-inline-size: 1820px; }
+
+    [data-theme="orbit"] .encounter-section:has(> .key-card + .diagram-figure) {
+      display: grid;
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      gap: 0 20px;
+      align-items: start;
     }
 
-    body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > .tabs-container,
-    body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > .tabs-container {
+    [data-theme="orbit"] .encounter-section:has(> .key-card + .diagram-figure) > .key-card {
       grid-column: 1;
-      align-self: start;
-      margin-block-end: 0;
+      display: block;
+      padding: 22px 26px;
     }
 
-    body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > .danger-box,
-    body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > .danger-box {
+    [data-theme="orbit"] .encounter-section:has(> .key-card + .diagram-figure) > .key-card .key-steps {
+      border: none;
+      padding: 0;
+      margin: 12px 0 18px;
+    }
+
+    [data-theme="orbit"] .encounter-section > .key-card + .diagram-figure { grid-column: 2; }
+
+    .encounter-section > * {
+      grid-column: 1 / -1;
+      min-inline-size: 0;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .encounter-section > .tabs-container:has(+ .danger-box) {
+      grid-column: 1;
+      margin-block-end: 0;
+    }
+    .encounter-section > .tabs-container + .danger-box {
       grid-column: 2;
-      align-self: start;
       margin-block-end: 0;
     }
-
-    body:not(.focus-mode) .encounter-section:has(> .tabs-container + .danger-box) > .danger-box ~ *,
-    body.focus-mode .encounter-section.is-expanded:has(> .tabs-container + .danger-box) > .danger-box ~ * {
+    .encounter-section > .tabs-container + .danger-box ~ * {
       margin-block-start: 16px;
+    }
+    body.focus-mode .encounter-section:not(.is-expanded) > .tabs-container + .danger-box {
+      grid-column: 1 / -1;
     }
   }
 
@@ -2211,7 +2230,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-      transition-duration: 0.01ms !important;
+      transition: none !important;
       scroll-behavior: auto !important;
     }
   }

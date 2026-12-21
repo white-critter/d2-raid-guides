@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tools", "dungeons")
 OUT = os.path.join(ROOT, "dungeons")
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261220b"
+VER = "20261221a"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -564,10 +564,9 @@ class Page:
         badges = '<span class="badge badge-gold">업데이트 9.7.0 \'업적의 기념비\' 기준</span>\n' + f'<span class="badge badge-cyan">{self.r(d["champs"], "용사")}</span>'
         desc = esc(plain(d["blurb"]))
         key = "d2_dungeon_" + slug.replace("-", "_") + "_checklist_v1"
-        icon = re.search(r'<link rel="icon"[^\n]+', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()).group(0)
         text = f"""<!DOCTYPE html>
 <!-- tools/build_dungeons.py 가 tools/dungeons/{slug}.json 으로 만든 파일. 직접 고치지 않는다. -->
-<html lang="ko">
+<html lang="ko" data-theme="orbit">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -575,19 +574,20 @@ class Page:
 <meta name="color-scheme" content="dark" />
 <title>{self.name} 던전 공략 — 데스티니 가디언즈</title>
 <meta name="description" content="{desc}" />
-<meta name="theme-color" content="#0a0c10" />
+<meta name="theme-color" content="#0c1021" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
 <meta property="og:title" content="{self.name} 공략 — 데스티니 가디언즈 던전" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{SITE}dungeons/{slug}/" />
 <meta property="og:image" content="{SITE}dungeons/{slug}/images/{esc(d['hero']['img'])}" />
-{icon}
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={VER}" />
 <script src="../../assets/guide.js?v={VER}" defer></script>
 </head>
@@ -673,13 +673,12 @@ def hub_cards():
         cards.append(f"""        <a href="./dungeons/{slug}/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/{slug}/images/{esc(d['hero']['img'])}" alt="{esc(d['hero']['alt'])}" class="raid-thumb" width="{w}" height="{h}" loading="lazy" />
-            <span class="diff" data-score="{score}"><span class="visually-hidden">난이도 10단계 중 {score}단계, </span><span class="diff-bars" aria-hidden="true">{bars}</span><span class="diff-num" aria-hidden="true">{score}<small>/10</small></span><span class="diff-word">{word}</span></span>
           </div>
           <div class="raid-body">
             <h2>{d['name']}</h2>
+            <span class="diff" data-score="{score}"><span class="visually-hidden">난이도 10단계 중 {score}단계, </span><span class="diff-bars" aria-hidden="true">{bars}</span><span class="diff-num" aria-hidden="true">{score}<small>/10</small></span><span class="diff-word">{word}</span></span>
             <p>{esc(d.get('card') or d['blurb'])}</p>
             <ul class="chip-row">{''.join(chips)}</ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>""")
         if not d.get("card"):

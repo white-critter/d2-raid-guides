@@ -1,0 +1,31 @@
+/* 궤도 — 허브, 공략과 장비 도구가 함께 쓰는 색·서체·모서리 */
+@layer reset, tokens, layout, components, modes, utilities;
+
+@layer tokens {
+  :root {
+    --bg-canvas: #0c1021;
+    --bg-rail: #11162a;
+    --bg-surface: #191f35;
+    --bg-elevated: #252e4a;
+    --ink-primary: #f7f8ff;
+    --ink-secondary: #dae1f7;
+    --ink-muted: #b0bbd6;
+    --accent-nav: #b4c7ff;
+    --accent-goal: #ffda93;
+    --on-accent: #0c1122;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --border-subtle: color-mix(in srgb, var(--ink-secondary) 15%, transparent);
+    --border-strong: color-mix(in srgb, var(--ink-secondary) 28%, transparent);
+    --accent-nav-soft: color-mix(in srgb, var(--accent-nav) 12%, transparent);
+    --accent-nav-border: color-mix(in srgb, var(--accent-nav) 46%, transparent);
+    --accent-goal-soft: color-mix(in srgb, var(--accent-goal) 12%, transparent);
+    --accent-goal-border: color-mix(in srgb, var(--accent-goal) 46%, transparent);
+    --danger: #f25c66;
+    --danger-soft: rgba(242, 92, 102, 0.13);
+    --danger-ink: #ffb4ba;
+    --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --font-condensed: "Barlow Condensed", "Pretendard Variable", Pretendard, sans-serif;
+    --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, monospace;
+  }
+}

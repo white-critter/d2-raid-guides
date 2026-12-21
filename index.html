@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="orbit">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,700 +7,85 @@
   <meta name="color-scheme" content="dark" />
   <title>데스티니 가디언즈 레이드·던전 공략 모음</title>
   <meta name="description" content="레이드·던전 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
-  <meta name="theme-color" content="#0a0c10" />
+  <meta name="theme-color" content="#0c1021" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
   <meta property="og:title" content="데스티니 가디언즈 레이드·던전 공략 모음" />
   <meta property="og:description" content="레이드·던전 도는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/vog/images/hero_vog.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%236ed3c0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f0a854'/%3E%3C/svg%3E" />
+  <link rel="icon" href="./assets/orbit.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <style>
-    @layer reset, tokens, layout, components, modes, utilities;
-
-    @layer reset {
-      html { color-scheme: dark; }
-      body, h1, h2, p, ul { margin: 0; }
-      :where(ul) { padding: 0; }
-      :where(*, *::before, *::after) { box-sizing: border-box; }
-      img { display: block; max-width: 100%; height: auto; }
-      button { font: inherit; }
-    }
-
-    @layer tokens {
-      :root {
-        --bg-canvas: #0a0c10;
-        --bg-rail: #0d1016;
-        --bg-surface: #12161e;
-        --bg-elevated: #1a202c;
-        --border-subtle: rgba(244, 246, 249, 0.09);
-        --ink-primary: #f4f6f9;
-        --ink-secondary: #cbd3df;
-        --ink-muted: #909bad;
-        --accent-nav: #6ed3c0;
-        --accent-nav-soft: rgba(110, 211, 192, 0.14);
-        --accent-goal: #f0a854;
-        --accent-goal-soft: rgba(240, 168, 84, 0.14);
-        --radius: 8px;
-        --radius-sm: 6px;
-        --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-        --font-condensed: "Barlow Condensed", "Pretendard Variable", Pretendard, sans-serif;
-        --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, monospace;
-      }
-
-      body {
-        min-block-size: 100dvb;
-        background-color: var(--bg-canvas);
-        color: var(--ink-primary);
-        font-family: var(--font-ui);
-        font-size: 1.15625rem;
-        line-height: 1.68;
-        -webkit-font-smoothing: antialiased;
-        padding: 28px clamp(24px, 3vw, 44px) 76px;
-        word-break: keep-all;
-        overflow-wrap: break-word;
-      }
-
-      main:focus {
-        outline: none;
-      }
-    }
-
-    @layer layout {
-      .container {
-        max-inline-size: 1640px;
-        margin-inline: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-      }
-
-      .hub-main {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-    }
-
-    @layer components {
-      .skip-link {
-        position: absolute;
-        inset-inline-start: -9999px;
-        inset-block-start: 0;
-        background: var(--accent-nav);
-        color: #0a0c10;
-        font-weight: 700;
-        padding: 8px 14px;
-        z-index: 100;
-      }
-
-      .skip-link:focus {
-        inset-inline-start: 12px;
-        inset-block-start: 12px;
-        border-radius: var(--radius-sm);
-      }
-
-      :where(a, button):focus-visible {
-        outline: 2px solid var(--accent-nav);
-        outline-offset: 2px;
-      }
-
-      /* 머리말: 넓은 화면에서는 제목과 소개를 한 줄에 나란히 둬 목록이 첫 화면에 들어오게 한다 */
-      .hero {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius);
-        padding: 20px 28px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px 56px;
-      }
-
-      .hero-title {
-        flex: none;
-      }
-
-      .tag {
-        display: inline-block;
-        font-family: var(--font-ui);
-        font-size: 0.9375rem;
-        font-weight: 700;
-        color: var(--accent-nav);
-        background: var(--accent-nav-soft);
-        padding: 4px 11px;
-        border-radius: var(--radius-sm);
-      }
-
-      h1 {
-        margin: 8px 0 0;
-        font-size: clamp(1.875rem, 1.15rem + 1vw, 2.25rem);
-        font-weight: 800;
-        line-height: 1.3;
-        letter-spacing: -0.02em;
-      }
-
-      .lead {
-        max-inline-size: 47em;
-        color: var(--ink-secondary);
-        font-size: 1.15625rem;
-      }
-
-      /* 도감·추천·가이드: 카드 네 장. 카드마다 제목, 한두 줄 소개, 바로 가는 줄 세 개 */
-      .tool-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .tool-card {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        padding: 16px 20px 18px;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius);
-      }
-
-      .tool-card h2 {
-        font-size: 1.40625rem;
-        font-weight: 800;
-        line-height: 1.3;
-      }
-
-      .tool-card h2 a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .tool-card h2 a:hover {
-        color: var(--accent-nav);
-      }
-
-      .tool-card > p {
-        font-size: 1.0625rem;
-        line-height: 1.56;
-        color: var(--ink-secondary);
-      }
-
-      .tool-card form {
-        display: flex;
-        gap: 6px;
-        margin-block-start: auto;
-      }
-
-      .tool-card input {
-        flex: 1 1 auto;
-        min-inline-size: 0;
-        padding: 7px 12px;
-        border-radius: var(--radius-sm);
-        border: 1px solid rgba(244, 246, 249, 0.19);
-        background: var(--bg-canvas);
-        color: var(--ink-primary);
-        font: inherit;
-        font-size: 1.0625rem;
-      }
-
-      .tool-card input::placeholder {
-        color: var(--ink-muted);
-      }
-
-      .tool-card input:focus-visible {
-        outline: 2px solid var(--accent-nav);
-        outline-offset: 2px;
-      }
-
-      .tool-card button {
-        flex: none;
-        padding: 7px 18px;
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: var(--accent-nav);
-        color: #0a0c10;
-        font-size: 1.0625rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .tool-card button:hover {
-        background: var(--ink-primary);
-      }
-
-      .tool-links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 5px;
-        margin-block-start: auto;
-        list-style: none;
-      }
-
-      .tool-card form + .tool-links {
-        margin-block-start: 0;
-      }
-
-      /* 기본은 한 줄에 하나. 검색창이 있는 카드만 짧은 두 개를 나란히 둬 카드 높이를 맞춘다 */
-      .tool-links li {
-        grid-column: 1 / -1;
-      }
-
-      .tool-links-pair li:nth-child(-n + 2) {
-        grid-column: auto;
-      }
-
-      .tool-links a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 5px 12px;
-        border: 1px solid transparent;
-        border-radius: var(--radius-sm);
-        background: var(--bg-canvas);
-        color: var(--accent-nav);
-        font-size: 1.03125rem;
-        font-weight: 700;
-        line-height: 1.45;
-        text-decoration: none;
-        transition: border-color 0.14s ease, background-color 0.14s ease;
-      }
-
-      .tool-links a::after {
-        content: "\2192" / "";
-        flex: none;
-        color: var(--ink-muted);
-        transition: color 0.14s ease, translate 0.14s ease;
-      }
-
-      .tool-links a:hover {
-        border-color: rgba(110, 211, 192, 0.44);
-        background: var(--accent-nav-soft);
-      }
-
-      .tool-links a:hover::after {
-        color: var(--accent-nav);
-        translate: 2px 0;
-      }
-
-      /* 공략 페이지 보는 법: 목록 아래로 내려 첫 화면을 목록에 양보한다 */
-      .howto {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-block-start: 8px;
-      }
-
-      .tips {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-        list-style: none;
-      }
-
-      .tips li {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-sm);
-        padding: 13px 15px;
-        font-size: 1rem;
-        color: var(--ink-muted);
-      }
-
-      .tips strong {
-        display: block;
-        color: var(--accent-nav);
-        font-size: 1.0625rem;
-        margin-block-end: 4px;
-      }
-
-      .section-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .section-head-left {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .section-title {
-        font-size: 1.15625rem;
-        font-weight: 700;
-        color: var(--ink-muted);
-      }
-
-      .sort-group {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 3px;
-        border-radius: var(--radius-sm);
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-      }
-
-      .sort-btn {
-        background: transparent;
-        border: 1px solid transparent;
-        border-radius: 4px;
-        padding: 5px 11px;
-        font-size: 0.9375rem;
-        font-weight: 600;
-        color: var(--ink-secondary);
-        cursor: pointer;
-        white-space: nowrap;
-        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-      }
-
-      .sort-btn:hover {
-        color: var(--ink-primary);
-        background: var(--bg-elevated);
-      }
-
-      .sort-btn[aria-pressed="true"] {
-        background: var(--accent-nav-soft);
-        border-color: rgba(110, 211, 192, 0.44);
-        color: var(--accent-nav);
-      }
-
-      /* 레이드 / 던전 전환: 정렬 단추보다 한 단계 크게 */
-      .kind-group .sort-btn {
-        padding: 7px 20px;
-        font-size: 1.15625rem;
-        font-weight: 800;
-      }
-
-      .kind-group small {
-        margin-inline-start: 6px;
-        font-size: 0.9375rem;
-        font-weight: 600;
-        opacity: 0.8;
-      }
-
-      .section-head {
-        scroll-margin-block-start: 16px;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .raid-card {
-        display: grid;
-        grid-template-columns: 38% minmax(0, 1fr);
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius);
-        overflow: clip;
-        color: inherit;
-        text-decoration: none;
-        transition: border-color 0.15s ease, background-color 0.15s ease;
-      }
-
-      .raid-card.active:hover {
-        border-color: var(--accent-nav);
-        background: var(--bg-elevated);
-        text-decoration: none;
-      }
-
-      .raid-card:focus-visible {
-        outline: 2px solid var(--accent-nav);
-        outline-offset: 3px;
-      }
-
-      .raid-media {
-        position: relative;
-        block-size: 100%;
-      }
-
-      .raid-thumb {
-        inline-size: 100%;
-        block-size: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        background: var(--bg-rail);
-      }
-
-      .raid-body {
-        padding: 18px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-
-      .raid-body h2 {
-        font-size: 1.40625rem;
-        font-weight: 800;
-        color: var(--ink-primary);
-        line-height: 1.3;
-      }
-
-      .raid-body p {
-        font-size: 1.0625rem;
-        color: var(--ink-secondary);
-        line-height: 1.56;
-        flex: 1 1 auto;
-      }
-
-      .chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        list-style: none;
-      }
-
-      .chip-row li {
-        font-size: 0.9375rem;
-        font-weight: 600;
-        color: var(--ink-secondary);
-        background: var(--bg-canvas);
-        border-radius: 4px;
-        padding: 4px 10px;
-      }
-
-      .chip-row li.exotic {
-        color: var(--accent-goal);
-        background: var(--accent-goal-soft);
-      }
-
-      .cta {
-        font-size: 1.03125rem;
-        font-weight: 700;
-        color: var(--accent-nav);
-      }
-
-      /* 난이도: 10단계 계단 막대. data-score = 1~10 */
-      .diff {
-        --c: #6ed3c0;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 4px 8px;
-        border-radius: 6px;
-        line-height: 1;
-        background: rgba(10, 12, 16, 0.85);
-        border: 1px solid var(--border-subtle);
-      }
-
-      .diff[data-score="1"], .diff[data-score="2"] { --c: #6ed3c0; }
-      .diff[data-score="3"] { --c: #75dbb0; }
-      .diff[data-score="4"] { --c: #98dc8a; }
-      .diff[data-score="5"] { --c: #dbd163; }
-      .diff[data-score="6"] { --c: #f0a854; }
-      .diff[data-score="7"] { --c: #f5934c; }
-      .diff[data-score="8"] { --c: #f47a54; }
-      .diff[data-score="9"] { --c: #f25c66; }
-      .diff[data-score="10"] { --c: #f2436e; }
-
-      .raid-media .diff {
-        position: absolute;
-        inset-inline-end: 8px;
-        inset-block-start: 8px;
-        backdrop-filter: blur(6px);
-      }
-
-      .diff-bars {
-        display: inline-flex;
-        align-items: flex-end;
-        gap: 1.5px;
-        block-size: 12px;
-      }
-
-      .diff-bars i {
-        inline-size: 3px;
-        border-radius: 1px;
-        background: rgba(244, 246, 249, 0.18);
-      }
-
-      .diff-bars i:nth-child(1) { block-size: 3px; }
-      .diff-bars i:nth-child(2) { block-size: 4px; }
-      .diff-bars i:nth-child(3) { block-size: 5px; }
-      .diff-bars i:nth-child(4) { block-size: 6px; }
-      .diff-bars i:nth-child(5) { block-size: 7px; }
-      .diff-bars i:nth-child(6) { block-size: 8px; }
-      .diff-bars i:nth-child(7) { block-size: 9px; }
-      .diff-bars i:nth-child(8) { block-size: 10px; }
-      .diff-bars i:nth-child(9) { block-size: 11px; }
-      .diff-bars i:nth-child(10) { block-size: 12px; }
-      .diff-bars i.on { background: var(--c); }
-
-      .diff-num {
-        font-family: var(--font-condensed);
-        font-size: 1.09375rem;
-        font-weight: 700;
-        color: var(--c);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .diff-num small {
-        margin-inline-start: 1px;
-        font-size: 0.8125rem;
-        color: var(--ink-muted);
-      }
-
-      .diff-word {
-        padding-inline-start: 7px;
-        border-inline-start: 1px solid var(--border-subtle);
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: var(--ink-primary);
-      }
-
-      .diff-legend {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.96875rem;
-        color: var(--ink-muted);
-      }
-
-      .diff-legend .diff {
-        background: transparent;
-        border: 0;
-        padding: 0;
-      }
-
-      .diff-legend-label {
-        font-weight: 700;
-        color: var(--ink-secondary);
-      }
-
-      .diff-legend-note { opacity: 0.85; }
-
-      footer {
-        text-align: center;
-        font-size: 0.96875rem;
-        color: var(--ink-muted);
-        padding-block-start: 8px;
-      }
-
-      footer a {
-        display: inline-block;
-        padding-block: 3px;
-        color: var(--accent-nav);
-        text-decoration: none;
-      }
-
-      footer a:hover {
-        text-decoration: underline;
-      }
-    }
-
-    @layer modes {
-      @media (max-width: 1280px) {
-        .container {
-          max-inline-size: 1040px;
-        }
-
-        .hero {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .tool-grid,
-        .tips {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      /* 창을 반으로 붙여 쓸 때(좁고 낮은 창): 소개 문장을 접어 목록을 끌어올린다 */
-      @media (max-width: 1280px) and (max-height: 1300px) {
-        .tool-card > p {
-          display: none;
-        }
-      }
-
-      @media (max-width: 720px) {
-        .tool-grid,
-        .tips,
-        .raid-card {
-          grid-template-columns: 1fr;
-        }
-      }
-    }
-
-    @layer utilities {
-      .visually-hidden {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-
-      @media (forced-colors: active) {
-        .raid-card, .hero { border: 1px solid CanvasText; }
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/theme.css?v=20261221a" />
+  <link rel="stylesheet" href="./assets/hub.css?v=20261221a" />
+  <script src="./assets/hub.js?v=20261221a" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
   <div class="container">
     <header class="hero">
       <div class="hero-title">
+        <svg class="symbol star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 30 18 46 24 30 30 24 46 18 30 2 24 18 18Z M24 15 27 21 33 24 27 27 24 33 21 27 15 24 21 21Z M9 15A18 18 0 0 1 15 9M33 9A18 18 0 0 1 39 15M39 33A18 18 0 0 1 33 39M15 39A18 18 0 0 1 9 33" /></svg>
         <span class="tag">데스티니 가디언즈</span>
         <h1>레이드·던전 공략 모음</h1>
       </div>
-      <p class="lead">레이드나 던전을 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
+      <form action="./weapons/" role="search" aria-label="무기·퍽 도감">
+        <label class="visually-hidden" for="dex-q">무기 또는 퍽 이름</label>
+        <input id="dex-q" name="q" type="search" placeholder="무기·퍽 이름" autocomplete="off" enterkeyhint="search" />
+        <button type="submit"><svg class="symbol search" viewBox="0 0 48 48" aria-hidden="true"><path d="M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20 M30 30 43 43" /></svg>찾기</button>
+      </form>
+      <p class="visually-hidden">레이드나 던전을 도는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
     </header>
 
     <main id="main-content" tabindex="-1" class="hub-main">
       <section class="tool-grid" aria-label="도감·추천·가이드">
         <article class="tool-card">
-          <h2 id="dex-title"><a href="./weapons/">무기·퍽 도감</a></h2>
-          <p>무기 이름으로 추천 퍽·등급·획득처를, 퍽 이름으로 정확한 수치를 찾습니다.</p>
-          <form action="./weapons/" role="search" aria-labelledby="dex-title">
-            <label class="visually-hidden" for="dex-q">무기 또는 퍽 이름</label>
-            <input id="dex-q" name="q" type="search" placeholder="무기·퍽 이름" autocomplete="off" enterkeyhint="search" />
-            <button type="submit">찾기</button>
-          </form>
-          <ul class="tool-links tool-links-pair">
+          <h2>
+            <a href="./weapons/"><svg class="symbol weapon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 15 19H24L34 9 39 14 25 28H20L17 35 12 40 9 37 13 29 7 33Z M37 11 44 4M20 19 28 11M17 26 20 23M22 28 28 34 32 30 27 26" /></svg>무기·퍽 도감</a>
+            <button type="button" aria-expanded="false" aria-label="무기·퍽 도감 바로가기 목록" aria-controls="links-weapon"><svg class="symbol down" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18 24 32 38 18" /></svg></button>
+          </h2>
+          <p class="visually-hidden">무기 이름으로 추천 퍽·등급·획득처를, 퍽 이름으로 정확한 수치를 찾습니다.</p>
+          <ul id="links-weapon" class="tool-links tool-links-pair">
             <li><a href="./weapons/">무기 도감</a></li>
             <li><a href="./weapons/#t=p">퍽 도감</a></li>
             <li><a href="./weapons/#t=m">내 무기 남길지 갈지 정리</a></li>
           </ul>
         </article>
         <article class="tool-card">
-          <h2><a href="./armor/">방어구 세트 추천</a></h2>
-          <p>상황별로 무엇을 2개·4개 입을지와 세트 56종의 수치·구할 곳을 알려 줍니다.</p>
-          <ul class="tool-links">
+          <h2>
+            <a href="./armor/"><svg class="symbol armor" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6 7 11 4 22 12 25 14 38 24 43 34 38 36 25 44 22 41 11 30 6 28 12H20Z M11 17 24 24 37 17 M16 28 24 32 32 28 M24 24V32" /></svg>방어구 세트 추천</a>
+            <button type="button" aria-expanded="false" aria-label="방어구 세트 추천 바로가기 목록" aria-controls="links-armor"><svg class="symbol down" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18 24 32 38 18" /></svg></button>
+          </h2>
+          <p class="visually-hidden">상황별로 무엇을 2개·4개 입을지와 세트 56종의 수치·구할 곳을 알려 줍니다.</p>
+          <ul id="links-armor" class="tool-links">
             <li><a href="./armor/">상황별 추천 조합</a></li>
             <li><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a></li>
             <li><a href="./armor/#all">세트 전체 보기</a></li>
           </ul>
         </article>
         <article class="tool-card">
-          <h2><a href="./builds/">빌드 목록</a></h2>
-          <p>직업별 빌드를 한 화면에 모았습니다. 가진 경이 이름으로 찾고 DIM으로 바로 엽니다.</p>
-          <ul class="tool-links">
+          <h2>
+            <a href="./builds/"><svg class="symbol build" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 15 24 26 4 15Z M4 24 24 35 44 24 M4 33 24 44 44 33 M24 12 30 15 24 18 18 15Z" /></svg>빌드 목록</a>
+            <button type="button" aria-expanded="false" aria-label="직업별 빌드 바로가기" aria-controls="links-build"><svg class="symbol down" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18 24 32 38 18" /></svg></button>
+          </h2>
+          <p class="visually-hidden">직업별 빌드를 한 화면에 모았습니다. 가진 경이 이름으로 찾고 DIM으로 바로 엽니다.</p>
+          <ul id="links-build" class="tool-links">
             <li><a href="./builds/#c=0">타이탄 빌드</a></li>
             <li><a href="./builds/#c=1">헌터 빌드</a></li>
             <li><a href="./builds/#c=2">워록 빌드</a></li>
           </ul>
         </article>
         <article class="tool-card">
-          <h2><a href="./beginner/">뉴비 가이드</a></h2>
-          <p>무엇부터 할지, 무엇이 무료인지, 전투력은 어떻게 올리는지 차례로 알려 줍니다.</p>
-          <ul class="tool-links">
+          <h2>
+            <a href="./beginner/"><svg class="symbol learn" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 9Q15 8 24 15 33 8 44 9V35Q32 34 24 40 16 34 4 35Z M24 15V40 M10 18 18 20M10 25 18 27M30 20 38 18M30 27 38 25" /></svg>뉴비 가이드</a>
+            <button type="button" aria-expanded="false" aria-label="뉴비 가이드 바로가기 목록" aria-controls="links-learn"><svg class="symbol down" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18 24 32 38 18" /></svg></button>
+          </h2>
+          <p class="visually-hidden">무엇부터 할지, 무엇이 무료인지, 전투력은 어떻게 올리는지 차례로 알려 줍니다.</p>
+          <ul id="links-learn" class="tool-links">
             <li><a href="./beginner/">시작 순서</a></li>
             <li><a href="./beginner/#sec-free">무료로 되는 것</a></li>
             <li><a href="./beginner/#sec-first">첫 던전·첫 레이드</a></li>
@@ -720,6 +105,7 @@
             <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">쉬운 순</button>
             <button type="button" class="sort-btn" data-sort="desc" aria-pressed="false">어려운 순</button>
           </div>
+          <button class="sort-btn info-toggle" type="button" aria-pressed="false" aria-controls="raids dungeons">설명·보상 보기</button>
         </div>
         <p class="diff-legend"><span class="diff-legend-label">난이도</span>
           <span class="diff" aria-hidden="true"><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
@@ -735,130 +121,120 @@
         <a href="./last-wish/" class="raid-card active">
           <div class="raid-media">
             <img src="./last-wish/images/hero_lw.jpg" alt="마지막 소원 모르게스 키 아트" class="raid-thumb" width="1600" height="900" fetchpriority="high" />
-            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>마지막 소원</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
             <p>문양 콜아웃과 금고 해독이 핵심. 문양 16종, 리븐 정공/글리칭, 소원의 벽 코드, 숨겨진 상자 2개, 도전 5종.</p>
             <ul class="chip-row"><li>1~6넴</li><li>포세이큰</li><li class="exotic">경이: 천의 목소리</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./garden-of-salvation/" class="raid-card active">
           <div class="raid-media">
             <img src="./garden-of-salvation/images/hero_gos.jpg" alt="구원의 정원 신성한 정신 키 아트" class="raid-thumb" width="1813" height="1020" fetchpriority="high" />
-            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
           </div>
           <div class="raid-body">
             <h2>구원의 정원</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
             <p>테더(줄 잇기)와 티끌 입금이 핵심. 2넴 야구장·3넴 눈/티끌 지도, 신성 7퍼즐, 숨겨진 상자 2개, 도전 4종.</p>
             <ul class="chip-row"><li>1~4넴</li><li>섀도우킵</li><li class="exotic">경이: 신성</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./deep-stone-crypt/" class="raid-card active">
           <div class="raid-media">
             <img src="./deep-stone-crypt/images/hero_dsc_1.webp" alt="딥스톤 무덤 괴인 타닉스 키 아트" class="raid-thumb" width="1000" height="562" />
-            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>딥스톤 무덤</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>증강 3종 역할 분담이 핵심. 구간별 지도, 아트락스·타닉스 공략, 숨겨진 상자 2개, 도전 4종.</p>
             <ul class="chip-row"><li>0~4넴</li><li>빛의 저편</li><li class="exotic">경이: 내일의 눈</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./vog/" class="raid-card active">
           <div class="raid-media">
             <img src="./vog/images/hero_vog.jpg" alt="유리 금고 레이드 키 아트" class="raid-thumb" width="1600" height="900" />
-            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>유리 금고</h2>
+            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>오라클 순서 콜아웃이 핵심. 한국어 지도, 고르곤 미궁 루트, 숨겨진 상자 4개, 도전 5종.</p>
             <ul class="chip-row"><li>0~5넴</li><li>복각 레이드</li><li class="exotic">경이: 벡스 신화배격자</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./vow-of-the-disciple/" class="raid-card active">
           <div class="raid-media">
             <img src="./vow-of-the-disciple/images/hero_votd.jpg" alt="신봉자의 서약 룰크 키 아트" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>신봉자의 서약</h2>
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
             <p>문양 콜아웃이 핵심. 한국어 정식 문양표 26종, 관리자 층별 지도, 전시 유물 릴레이, 숨겨진 상자 2개, 도전 4종.</p>
             <ul class="chip-row"><li>진입~4넴</li><li>마녀 여왕</li><li class="exotic">경이: 공동의 의무</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./kings-fall/" class="raid-card active">
           <div class="raid-media">
             <img src="./kings-fall/images/hero_kf.jpg" alt="왕의 몰락 드레드노트 관문 키 아트" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>왕의 몰락</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
             <p>낙인 탈취와 발판 연결이 핵심. 한국어 지도 10종, 문양 9곳, 숨겨진 상자 3개, 도전 5종.</p>
             <ul class="chip-row"><li>0~5넴</li><li>복각 레이드</li><li class="exotic">경이: 악의의 손길</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./root-of-nightmares/" class="raid-card active">
           <div class="raid-media">
             <img src="./root-of-nightmares/images/hero_ron.jpg" alt="악몽의 뿌리 네자렉 키 아트" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="2"><span class="visually-hidden">난이도 10단계 중 2단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">2<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>악몽의 뿌리</h2>
+            <span class="diff" data-score="2"><span class="visually-hidden">난이도 10단계 중 2단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">2<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>빛/어둠 노드 잇기가 핵심. 한국어 지도와 GIF, 3넴 행성 정렬, 숨겨진 상자 2개, 도전 4종.</p>
             <ul class="chip-row"><li>1~4넴</li><li>빛의 추락</li><li class="exotic">경이: 조건부 최종성</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./crotas-end/" class="raid-card active">
           <div class="raid-media">
             <img src="./crotas-end/images/hero_ce.jpg" alt="크로타의 최후 레이드 키 아트" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
           </div>
           <div class="raid-body">
             <h2>크로타의 최후</h2>
+            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
             <p>빛의 성배로 만든 광휘 쓰기가 핵심. 한국어 지도 14장, 석상 퍼즐, 숨겨진 상자 2개, 도전 4종.</p>
             <ul class="chip-row"><li>0~4넴</li><li>복각 레이드</li><li class="exotic">경이: 괴사의 균열</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./salvations-edge/" class="raid-card active">
           <div class="raid-media">
             <img src="./salvations-edge/images/hero_se.jpg" alt="구원의 경계 레이드 키 아트" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>구원의 경계</h2>
+            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
             <p>발판으로 공명을 만들어 도체를 잠그고 반납하기가 핵심. 한국어 지도 6장, 4넴 도형 해체 풀이표, 숨겨진 상자 2개, 도전 5종.</p>
             <ul class="chip-row"><li>1~5넴</li><li>최후의 형체</li><li class="exotic">경이: 조화로운 음조</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./desert-perpetual/" class="raid-card active">
           <div class="raid-media">
             <img src="./desert-perpetual/images/hero_dp.jpg" alt="영겁의 사막 레이드 키 아트" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>영겁의 사막</h2>
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
             <p>시간축 버프와 시간 양자 반납이 핵심. 한국어 지도 3장, 한국어 영상 12개, 에픽 변경점, 숨겨진 상자 3개, 도전 5종.</p>
             <ul class="chip-row"><li>1~4넴 (순서 자유)</li><li>운명의 경계</li><li class="exotic">경이: 회오리 갈채</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </section>
@@ -870,143 +246,132 @@
         <a href="./dungeons/shattered-throne/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/shattered-throne/images/hero.webp" alt="조각난 왕관 첫 구간 에레보스의 푸른 폐허 전경" class="raid-thumb" width="1634" height="920" loading="lazy" />
-            <span class="diff" data-score="1"><span class="visually-hidden">난이도 10단계 중 1단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">1<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>조각난 왕관</h2>
+            <span class="diff" data-score="1"><span class="visually-hidden">난이도 10단계 중 1단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">1<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>잡몹을 잡아 구체를 모으고, 버프가 끝나기 전에 딜하는 던전입니다. 구간 지도 5장, 숨겨진 상자 6개, 소원 종결자 퀘스트 순서.</p>
             <ul class="chip-row"><li>3네임드</li><li>포세이큰</li><li class="exotic">경이: 소원 종결자</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/pit-of-heresy/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/pit-of-heresy/images/hero.webp" alt="대검을 든 줄마크와 무릎 꿇은 군체 기사" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="2"><span class="visually-hidden">난이도 10단계 중 2단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">2<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>이단의 구덩이</h2>
+            <span class="diff" data-score="2"><span class="visually-hidden">난이도 10단계 중 2단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">2<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>군체 검으로 기사·마법사·비명자를 각각 다르게 잡고, 공허 구체를 나르는 던전입니다. 한국어 지도 2장, 숨겨진 상자 2개, 제노파지 퀘스트 순서.</p>
             <ul class="chip-row"><li>3네임드</li><li>섀도우킵</li><li class="exotic">경이: 제노파지</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/prophecy/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/prophecy/images/hero.webp" alt="보라색 하늘에 떠 있는 다이아몬드 구조물과 붉은 리본 길" class="raid-thumb" width="1600" height="900" loading="lazy" />
-            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>예언</h2>
+            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>빛에 서면 빛, 그림자에 서면 어둠. 티끌을 모아 같은 색 발판을 정화하는 기믹 하나로 끝까지 갑니다. 황무지 지도 1장, 숨겨진 상자 2개, 단지 12개.</p>
             <ul class="chip-row"><li>3네임드</li><li>무료</li><li>경이 없음</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/grasp-of-avarice/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/grasp-of-avarice/images/hero.webp" alt="동굴 호수 위에 매달린 거대한 붉은 구체" class="raid-thumb" width="1920" height="1080" loading="lazy" />
-            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>탐욕의 손아귀</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>엔그램을 주워 30초 안에 수정에 반납하면 보스가 약해집니다. 함정 길 사진 10장, 지뢰 단추 9개, 숨겨진 상자 2개, 메시지 12개, 걀라르호른 촉매제 상자 3개.</p>
             <ul class="chip-row"><li>3네임드</li><li>30주년</li><li class="exotic">경이: 걀라르호른</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/duality/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/duality/images/hero.webp" alt="붉은 악몽 세계로 바뀐 리바이어던 복도를 달리는 수호자들" class="raid-thumb" width="1280" height="720" loading="lazy" />
-            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
           </div>
           <div class="raid-body">
             <h2>이중성</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
             <p>종을 쳐 일반 세계와 악몽 세계를 오가며 깃발을 옮기는 기믹 하나로 끝까지 갑니다. 한국어 전투 지도 3장, 숨겨진 상자 2개, 억압된 기억 12개.</p>
             <ul class="chip-row"><li>3네임드</li><li>마녀 여왕</li><li class="exotic">경이: 심장음영</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/spire-of-the-watcher/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/spire-of-the-watcher/images/hero.webp" alt="화성 협곡 너머로 보이는 감시자의 첨탑" class="raid-thumb" width="1280" height="720" loading="lazy" />
-            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
           </div>
           <div class="raid-body">
             <h2>감시자의 첨탑</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
             <p>전기공 버프로 노드를 순서대로 쏘는 기믹 하나로 끝까지 갑니다. 한국어 노드 지도 3장, 숨겨진 상자 2개, 사악한 메시지 6개.</p>
             <ul class="chip-row"><li>3네임드</li><li>마녀 여왕</li><li class="exotic">경이: 욕구의 위계</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/ghosts-of-the-deep/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/ghosts-of-the-deep/images/hero.webp" alt="타이탄의 메탄 바다 밑에서 빛나는 난파선을 바라보는 수호자 세 명" class="raid-thumb" width="1600" height="900" loading="lazy" />
-            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>심해의 유령</h2>
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
             <p>군체 문양을 외워 같은 문양에 빛의 흔적을 넣는 기믹 하나로 끝까지 갑니다. 한국어 지도 3장, 숨겨진 상자 2개, 어둠의 기억 12개.</p>
             <ul class="chip-row"><li>3네임드</li><li>빛의 추락</li><li class="exotic">경이: 항해사</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/warlords-ruin/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/warlords-ruin/images/hero.webp" alt="눈 덮인 산 위에 초록빛이 새어 나오는 암흑기 성" class="raid-thumb" width="1600" height="900" loading="lazy" />
-            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
           </div>
           <div class="raid-body">
             <h2>전쟁군주의 폐허</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
             <p>소원 토템을 정화해 딜 시간을 여는 기믹 하나로 세 보스를 모두 잡습니다. 전투장 지도 4장, 숨겨진 상자 2개(후보 6곳 사진), 헤픈드의 뼈 10개, 촉매제 퍼즐 3곳.</p>
             <ul class="chip-row"><li>3네임드</li><li>빛의 추락</li><li class="exotic">경이: 숨겨진 혈통</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/vespers-host/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/vespers-host/images/hero.webp" alt="부서진 우주 기지 사이에서 주황빛을 내뿜는 원형 이상 현상" class="raid-thumb" width="1999" height="1125" loading="lazy" />
-            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>베스퍼의 주인</h2>
+            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
             <p>스캐너로 찾고 조작으로 쏘고 억압으로 터뜨리는 버프 세 가지를 돌려 씁니다. 한국어 지도 10장, 비밀 상자 2개, 숨겨진 메시지 6개, 장비 코드 9개, 촉매제 수정 4곳.</p>
             <ul class="chip-row"><li>3네임드</li><li>최후의 형체</li><li class="exotic">경이: 얼음 파쇄기</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/sundered-doctrine/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/sundered-doctrine/images/hero.webp" alt="안개 낀 룰크의 피라미드 내부를 바라보는 수호자 세 명" class="raid-thumb" width="1600" height="900" loading="lazy" />
-            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>찢어낸 교리</h2>
+            <span class="diff" data-score="9"><span class="visually-hidden">난이도 10단계 중 9단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="diff-num" aria-hidden="true">9<small>/10</small></span><span class="diff-word">매우 어려움</span></span>
             <p>문양 세 개로 문장을 맞추는 기믹 하나로 끝까지 갑니다. 한국어 렌즈·문양 지도, 정답 문장 11개, 숨겨진 상자 2개, 실험실 벌레 9마리.</p>
             <ul class="chip-row"><li>3네임드</li><li>최후의 형체</li><li class="exotic">경이: 최종성 관통</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
         <a href="./dungeons/equilibrium/" class="raid-card active">
           <div class="raid-media">
             <img src="./dungeons/equilibrium/images/hero.webp" alt="파란 칼날을 세워 든 수호자와 뒤에서 빨간 칼날을 겨눈 사람" class="raid-thumb" width="1600" height="900" loading="lazy" />
-            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
           </div>
           <div class="raid-body">
             <h2>평형</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
             <p>그림자 웅덩이를 모아 버프를 키우고 그림자 힘으로 치는 기믹 하나로 끝까지 갑니다. 한국어 전투장 지도 2장, 숨겨진 상자 2개, 홀로크론 3개, 사잇길 퀘스트 순서.</p>
             <ul class="chip-row"><li>3네임드</li><li>저항자</li><li class="exotic">경이: 가보</li></ul>
-            <span class="cta">공략 페이지 열기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
         <!-- 던전 카드 끝 -->
@@ -1030,74 +395,5 @@
     </footer>
   </div>
 
-  <script>
-    (function () {
-      const head = document.querySelector(".section-head");
-      const title = document.getElementById("grid-sort-title");
-      const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
-      const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
-      const names = { raids: "레이드", dungeons: "던전" };
-      const orders = { release: "출시 순", asc: "쉬운 순", desc: "어려운 순" };
-      const panels = Object.keys(names).map((id) => {
-        const el = document.getElementById(id);
-        const grid = el.querySelector(".grid");
-        const cards = Array.from(grid.querySelectorAll(".raid-card"), (card, i) => ({
-          card,
-          i,
-          score: Number(card.querySelector(".diff[data-score]")?.dataset.score || 0),
-        }));
-        return { id, el, grid, cards };
-      });
-      let kind = "raids";
-      let sort = "release";
-
-      const press = (btns, key, value) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[key] === value)));
-      const label = () => { title.textContent = `${names[kind]} 공략 (${orders[sort]})`; };
-
-      // 가려 둔 목록도 브라우저 찾기(Ctrl+F)에 걸리도록 until-found 로 숨긴다
-      function show(next) {
-        kind = next;
-        for (const p of panels) {
-          if (p.id === kind) p.el.removeAttribute("hidden");
-          else p.el.setAttribute("hidden", "until-found");
-        }
-        press(kindBtns, "kind", kind);
-        label();
-      }
-
-      function order(next) {
-        sort = next;
-        for (const p of panels) {
-          const list = p.cards.slice().sort((a, b) =>
-            (sort === "release" ? 0 : sort === "asc" ? a.score - b.score : b.score - a.score) || a.i - b.i);
-          p.grid.append(...list.map((x) => x.card));
-        }
-        press(sortBtns, "sort", sort);
-        label();
-      }
-
-      kindBtns.forEach((b) => {
-        const count = document.createElement("small");
-        count.textContent = panels.find((p) => p.id === b.dataset.kind).cards.length;
-        b.append(count);
-        b.addEventListener("click", () => {
-          show(b.dataset.kind);
-          history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}`);
-        });
-      });
-      sortBtns.forEach((b) => b.addEventListener("click", () => order(b.dataset.sort)));
-      panels.forEach((p) => p.el.addEventListener("beforematch", () => show(p.id)));
-
-      function fromHash() {
-        const id = location.hash.slice(1);
-        if (!names[id]) return false;
-        show(id);
-        requestAnimationFrame(() => head.scrollIntoView());
-        return true;
-      }
-      if (!fromHash()) show("raids");
-      window.addEventListener("hashchange", fromHash);
-    })();
-  </script>
 </body>
 </html>

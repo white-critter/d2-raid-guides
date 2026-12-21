@@ -284,10 +284,9 @@
     background: var(--bg-elevated);
   }
 
+  /* 창 너비와 기본 글자 크기에 관계없이 긴 무기·빌드 이름을 끝까지 보여 준다. */
   .dex-item :is(strong, small) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   .dex-item strong {
@@ -1528,11 +1527,6 @@
   @media (max-width: 1280px) {
     .dex-main {
       grid-template-columns: 320px minmax(0, 1fr);
-    }
-
-    /* 좁은 목록에서는 둘째 줄(종류·프레임)을 말줄임 대신 다음 줄로 넘긴다 */
-    .dex-item :is(strong, small) {
-      white-space: normal; /* 목록 칸이 좁아 이름·무기군이 말줄임되던 것을 줄바꿈으로 */
     }
 
     .wp {
