@@ -33,6 +33,7 @@ SRC = os.path.join(ROOT, "tools", "dungeons")
 OUT = os.path.join(ROOT, "dungeons")
 SITE = "https://white-critter.github.io/d2-raid-guides/"
 VER = "20261221a"
+GUIDE_CSS_VER = "20261221d"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -588,7 +589,7 @@ class Page:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
 <link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
-<link rel="stylesheet" href="../../assets/guide.css?v={VER}" />
+<link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
 <script src="../../assets/guide.js?v={VER}" defer></script>
 </head>
 <body data-storage-key="{key}">

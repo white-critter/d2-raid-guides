@@ -1,5 +1,6 @@
 /* 화면 검수 도구: 한 페이지를 지정한 크기의 iframe에 띄워 눈으로 놓치기 쉬운 문제를 센다.
-   가로 넘침, 14px 미만 글자, 대비 4.5 미만, 잘린 글, 한두 글자씩 꺾이는 좁은 칸, 화면 밖으로 나간 요소.
+   가로 넘침, 14px 미만 글자, 대비 4.5 미만, 잘린 글과 탭, 한두 글자씩 꺾이는 좁은 칸, 화면 밖으로 나간 요소.
+   encounters에는 첫 그림의 표시 크기와 좌우 높이 차이를 기록한다. 차이가 큰 구간은 화면을 직접 확인한다.
 
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
@@ -117,6 +118,11 @@
         }
         if (!scroller) add(offscreen, sig(el), Math.round(r.left) + "~" + Math.round(r.right));
       }
+      // 페이지 폭이 정상이어도 지도 버전이나 역할 탭이 내부 스크롤에 가려질 수 있다.
+      if (el.matches(".img-switcher-bar .img-switcher-tabs, .tabs-container [role=tablist]") &&
+          el.scrollWidth > el.clientWidth + 1) {
+        add(clipped, sig(el) + " 가려진 탭", el.closest("section")?.id + " +" + (el.scrollWidth - el.clientWidth) + "px");
+      }
       // 잘린 글
       if (/(hidden|clip)/.test(cs.overflowX + cs.overflowY) && el.textContent.trim() && !el.matches("html,body")) {
         const dx = el.scrollWidth - el.clientWidth, dy = el.scrollHeight - el.clientHeight;
@@ -138,6 +144,16 @@
     });
 
     const top = (m, k = 12) => Object.entries(m).sort((a, b) => b[1].n - a[1].n).slice(0, k).map(([key, v]) => `${v.n}× ${key} «${v.ex}»`);
+    out.encounters = Array.from(doc.querySelectorAll(".encounter-section > .key-card"), (card) => {
+      const map = card.nextElementSibling;
+      const row = { id: card.parentElement.id };
+      if (!map?.matches(".diagram-figure")) return row;
+      const l = card.getBoundingClientRect(), r = map.getBoundingClientRect();
+      const img = Array.from(map.querySelectorAll(".zoomable-img")).find((el) => visible(el, win));
+      if (img) row.image = [img.clientWidth, img.clientHeight];
+      if (l.right <= r.left) row.heightDiff = Math.round(l.height - r.height);
+      return row;
+    });
     out.small = top(small);
     out.contrast = top(contrast);
     out.clipped = top(clipped);
