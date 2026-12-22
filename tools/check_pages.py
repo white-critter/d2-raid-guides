@@ -128,7 +128,7 @@ def fix_dims(path, folder):
 
 
 def deep_link_targets():
-    """방어구 세트·무기 도감으로 가는 깊은 링크가 쓸 수 있는 고유 번호 (자료 파일에서 읽음)"""
+    """방어구 세트·경이 방어구·무기 도감의 고유 번호를 자료 파일에서 읽는다."""
     def read_data(kind):
         with open(os.path.join(ROOT, kind, "data.js"), encoding="utf-8") as fh:
             return json.loads(fh.read().split("=", 1)[1].strip().removesuffix(";"))
@@ -136,6 +136,7 @@ def deep_link_targets():
     weapons = read_data("weapons")["weapons"]
     targets = {
         "armor": {str(item["h"]) for item in read_data("armor")["sets"]},
+        "exotic-armor": {str(item["h"]) for item in read_data("exotic-armor")["items"]},
         "weapons": {str(v["h"]) for weapon in weapons for v in weapon["v"]},
     }
     guides = {}
@@ -179,8 +180,8 @@ def main():
         for name, key in guides.pop(slug, []):
             if f'weapons/#w={key}"' not in text:
                 problems.append(f"도감의 획득 공략에 해당 무기 링크가 없음: {name} ({key})")
-        for kind, key in re.findall(r'href="[^"]*(armor|weapons)/#(?:s|w=)(\d+)', text):
-            if key not in targets[kind]:
+        for kind, prefix, key in re.findall(r'href="(?:[^"#]*/)?(exotic-armor|armor|weapons)/#(s|w=|a=)(\d+)', text):
+            if prefix != {"armor": "s", "exotic-armor": "a=", "weapons": "w="}[kind] or key not in targets[kind]:
                 problems.append(f"{kind}/ 에 없는 대상으로 가는 링크: {key}")
 
         local = sorted({s[len('./images/'):] for s in audit.imgs if s.startswith("./images/")})

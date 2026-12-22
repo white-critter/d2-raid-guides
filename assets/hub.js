@@ -235,6 +235,9 @@ function initSearch() {
     const keys = [norm(name), norm(alias)];
     rows.push({ name, tag, href, keys, cho: keys.map(initials) });
   }
+  // ‘경이 방어구’는 아이코라 임무의 보상 태그와 겹친다. 도감을 먼저 보여 준다.
+  add("경이 방어구 도감", "장비", "./exotic-armor/", "경이 방어구|경이 방어구 검색|경이 도감|방어구 도감");
+  add("경이 직업 아이템", "특성 조합", "./exotic-armor/#s=4", "직업 방어구|정신 조합");
   for (const x of cards) {
     const tags = [...x.card.querySelectorAll(".chip-row li")].map(li => li.textContent);
     add(x.name, names[x.id], x.card.href, tags.join("|"));
@@ -250,6 +253,12 @@ function initSearch() {
   for (const [name, h, guide] of index.weapons) {
     if (index.guides[guide] && !cards.some(x => x.name === name)) add(name, "획득 · " + index.guides[guide].name, "./" + guide + "/");
     add(name, "무기", "./weapons/#w=" + h);
+  }
+  for (const [name, h, c, en, perk] of index.exoticArmor || []) {
+    add(name, ["타이탄", "헌터", "워록"][c] + " · 경이 방어구", "./exotic-armor/#a=" + h, en + "|" + perk);
+  }
+  for (const [name, item, h, side, id] of index.spirits || []) {
+    add(name, item + " · " + (side === "l" ? "왼쪽" : "오른쪽"), "./exotic-armor/#a=" + h + "&" + side + "=" + id);
   }
   for (const [name, tag, slug] of index.rewards || []) {
     add(name, tag + " · " + index.guides[slug].name, "./" + slug + "/#sec-loot");
@@ -283,6 +292,7 @@ function initSearch() {
     const message = hits.length ? "검색 결과 " + hits.length + "개" : "일치하는 이름이 없습니다.";
     if (!hits.length) results.textContent = message;
     results.append(quickLink("‘" + input.value.trim() + "’ 무기·퍽 도감에서 찾기", "./weapons/?q=" + encodeURIComponent(input.value.trim()), "도감"));
+    results.append(quickLink("‘" + input.value.trim() + "’ 경이 방어구에서 찾기", "./exotic-armor/?q=" + encodeURIComponent(input.value.trim()), "도감"));
     results.hidden = false;
     clearTimeout(announce);
     announce = setTimeout(() => { status.textContent = message + (hits.length > 9 ? ". 상위 9개 표시" : ""); }, 200);

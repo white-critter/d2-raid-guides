@@ -109,8 +109,9 @@
     const n = b.set.reduce((t, s) => t + s[1], 0);
     return `<div class="suit">${b.set.map((s, i) => `<div class="suit-set" data-i="${i}" style="--n:${s[1]}"><i></i><a href="../armor/#s${s[0]}">${esc(s[2])}</a> <b>${s[1]}세트</b></div>`).join("")}${n < 4 ? `<div class="suit-set suit-any" style="--n:${4 - n}"><i></i>${n ? "정해 둔 것 없음" : "정해 둔 세트 없음"}</div>` : ""}<div class="suit-set suit-exo" style="--n:1"><i></i>경이</div></div>`;
   };
+  const exoticUrl = (x) => "../exotic-armor/#a=" + x.h + (x.sp?.length ? "&l=" + x.sp[0] + "&r=" + x.sp[1] : "");
   const exotic = (b) =>
-    b.ex.map((x, i) => `<li class="wpn exo">${img(D.items[x.h][1], 60)}<div><button type="button" class="it-name" data-tip="${x.h}" aria-expanded="false">${esc(name(x.h))}</button><small>${i ? "대신 쓸 것" : "경이 방어구"}</small>${
+    b.ex.map((x, i) => `<li class="wpn exo">${img(D.items[x.h][1], 60)}<div><button type="button" class="it-name" data-tip="${x.h}" aria-expanded="false">${esc(name(x.h))}</button><small>${i ? "대신 쓸 것" : "경이 방어구"} · <a href="${esc(exoticUrl(x))}" aria-label="${esc(name(x.h))} 도감 보기">도감 보기</a></small>${
       x.sp?.length ? `<p class="wpn-pk">${x.sp.map((h) => tipBtn(h, 26)).join("")}</p>` : ""}${x.w ? `<p>${esc(x.w)}</p>` : ""}</div></li>`).join("");
   const dimUrl = (b) => {
     const [subHash, , , ab, as, fr] = D.sub[`${b.c}.${b.el}`];

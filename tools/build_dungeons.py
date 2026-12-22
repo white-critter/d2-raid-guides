@@ -15,6 +15,7 @@
 자동으로 채우는 것
   - 무기 종류·속성·등급·추천 속성: weapons/data.js (무기 도감)에서 이름으로 찾아 넣고 도감으로 연결
   - 방어구 세트 효과: armor/data.js 에서 던전 이름으로 찾음
+  - 경이 방어구 보상: exotic-armor/data.js 에서 직업과 이름으로 현재 장비 번호를 찾음
   - 업적 조건 문구·칭호: tools/dungeons/triumphs.json (번지 매니페스트 한국어 원문과 보상)
   - 체크리스트: 전투 구간·상자·수집품·업적에서 만듦
 """
@@ -85,6 +86,8 @@ def load_window(path, name):
 
 WEAPONS = load_window(os.path.join(ROOT, "weapons", "data.js"), "D2_WEAPONS")
 ARMOR = load_window(os.path.join(ROOT, "armor", "data.js"), "D2_ARMOR")
+EXOTICS = load_window(os.path.join(ROOT, "exotic-armor", "data.js"), "D2_EXOTIC_ARMOR")
+EXOTIC_IDS = {(EXOTICS["classes"][a["c"]], a["n"]): a["h"] for a in EXOTICS["items"]}
 TRI = json.load(open(os.path.join(SRC, "triumphs.json"), encoding="utf-8"))
 BY_NAME = {w["n"]: w for w in WEAPONS["weapons"]}
 
@@ -483,6 +486,14 @@ class Page:
                     out.append("<strong>촉매제 효과:</strong> " + esc(" · ".join(str(x) for x in cx["s"])))
         return '<ul class="bullet-list">\n' + "\n".join(f"<li>{x}</li>" for x in out) + "\n</ul>"
 
+    def exotic_link(self, job, name):
+        # 예전 판의 보상 번호는 그림과 진행도에 계속 쓰고 도감만 현행 수집품으로 연결한다.
+        h = EXOTIC_IDS.get((job, name))
+        if not h:
+            bad(self.slug, f"경이 방어구 도감에 없는 보상: {job} {name}")
+            return esc(name)
+        return f'<a href="../../exotic-armor/#a={h}">{self.r(name, "방어구")}</a>'
+
     def armor_rewards(self, rows):
         classes = ["타이탄", "헌터", "워록"]
         header = "".join(f'<th scope="col">{c}</th>' for c in classes)
@@ -491,7 +502,7 @@ class Page:
             items = row["items"]
             if [item["class"] for item in items] != classes:
                 bad(self.slug, f"직업별 보상 순서 오류: {row['switch']}")
-            cells = "".join(f'<td>{self.r(x["name"], "방어구")}</td>' for x in items)
+            cells = "".join(f'<td>{self.exotic_link(x["class"], x["name"])}</td>' for x in items)
             table.append(f'<tr><th scope="row">{esc(row["switch"])}</th>{cells}</tr>')
             pictures.append(self.switcher(dict(row, items=[
                 dict(x, tab=f'{x["class"]} · {x["name"]}') for x in items
@@ -523,6 +534,8 @@ class Page:
             title = f"경이 {hit[0]['t'] if hit else '무기'} '{ex['name']}' · 촉매제 &amp; 드랍 테이블" if ex.get("catalyst", True) else f"경이 '{ex['name']}' &amp; 드랍 테이블"
         out.append(self.head("드랍", title, L["lead"], "드랍"))
         if L.get("class_items"):
+            links = [self.exotic_link(*x["tab"].split(" · ", 1)) for x in L["class_items"]]
+            out.append('<p class="section-lead">도감에서 특성 조합 보기 · ' + " · ".join(links) + '</p>')
             out.append(self.switcher({"switch": "직업별 보상", "items": L["class_items"]}))
             out.append(self.ul(L["items"], "경이"))
         if L.get("armor_rewards"):

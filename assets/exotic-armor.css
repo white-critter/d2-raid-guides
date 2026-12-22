@@ -1,0 +1,318 @@
+/* 경이 방어구 도감. 상단 바와 두 칸 목록은 guide.css·weapons.css를 함께 쓴다. */
+@layer layout {
+  .ea .dex-detail {
+    --gutter: clamp(18px, 2.7cqi, 36px);
+    container: exotic / inline-size;
+    min-inline-size: 0;
+    scrollbar-gutter: stable;
+  }
+  .ea .dex-list { position: relative; min-inline-size: 0; }
+  .ea .dex-list-wrap { min-inline-size: 0; }
+  .ea .dex-filters { align-items: center; }
+  .ea-classes { grid-area: views; flex: none; }
+  .ea-extra { margin-inline-start: auto; }
+  .ea-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(285px, 33%);
+    padding: var(--gutter);
+    gap: var(--gutter);
+  }
+}
+
+@layer components {
+  /* 직접 연결한 마지막 행까지 실제 높이로 스크롤하도록 목록의 레이아웃은 미루지 않는다. */
+  .ea .dex-list > li:nth-child(n + 16) { content-visibility: visible; }
+  .ea button { cursor: pointer; }
+  .ea select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 35px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink-primary);
+    background: var(--bg-surface);
+    font-weight: 650;
+    padding-inline: 9px;
+    cursor: pointer;
+  }
+  .ea :is(button, input, a, select, summary):focus-visible {
+    outline: 2px solid var(--accent-nav);
+    outline-offset: 2px;
+  }
+  .ea :is(.dex-item, .ea-photo, .ea-picture):focus-visible { outline-offset: -3px; }
+  .ea .dex-detail:focus-visible { outline: 2px solid var(--accent-nav); outline-offset: -2px; }
+  .ea-classes .fchip { padding-inline: 12px; font-size: 1.0625rem; font-weight: 750; }
+  .ea-classes b { font-size: 0.95rem; font-weight: 550; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .ea-extra button { min-block-size: max(32px, 2rem); }
+  .ea-reset {
+    padding: 0 8px;
+    font-size: 0.96875rem;
+    font-weight: 650;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--ink-muted);
+    background: transparent;
+  }
+  .ea-reset:hover { color: var(--ink-primary); background: var(--bg-elevated); }
+  .ea .dex-count { display: flex; justify-content: space-between; align-items: center; padding-inline-end: 6px; }
+  .ea .dex-count b { color: var(--ink-primary); font-variant-numeric: tabular-nums; }
+  .ea .dex-count select { min-block-size: 33px; font-size: 0.96875rem; background: var(--bg-rail); }
+  .ea .dex-item[aria-current] { border-color: var(--accent-goal); background: var(--accent-goal-soft); }
+  .ea .dex-item[aria-current] strong, .ea-saved { color: var(--accent-goal); }
+  .ea-tally {
+    grid-area: 1 / 3 / 3 / 4;
+    color: var(--accent-nav);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 번지의 16:9 착용 사진은 오른쪽에 장비가 있다. 원본 비율을 유지한다. */
+  .ea-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: clamp(318px, 33cqi, 425px);
+    background-color: var(--bg-surface);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+  .ea .ea-photo, .ea .ea-picture {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--ink-primary);
+    cursor: zoom-in;
+  }
+  .ea .ea-photo {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    block-size: 100%;
+    aspect-ratio: 16 / 9;
+    max-inline-size: 100%;
+  }
+  .ea-photo img { inline-size: 100%; block-size: 100%; object-fit: contain; object-position: right center; }
+  .ea-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--bg-surface) 0%, #191f35e0 18%, #191f3566 43%, transparent 60%);
+  }
+  .ea-photo span {
+    position: absolute;
+    inset-inline-end: 15px;
+    inset-block-end: 15px;
+    z-index: 1;
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    line-height: 1.4;
+    padding: 7px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #0c1021d9;
+  }
+  .ea-photo:hover span { background: var(--bg-elevated); border-color: var(--accent-nav); }
+  .ea :is(.ea-actions, .ea-photo) svg {
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+  }
+  .ea-caption {
+    position: relative;
+    inline-size: min(62%, 735px);
+    padding: 30px 0 30px var(--gutter);
+  }
+  .ea-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px 14px;
+    color: var(--accent-goal);
+    font-size: 1.125rem;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+  .ea-meta span {
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid var(--border-strong);
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    font-weight: 550;
+  }
+  #item-title {
+    font-size: clamp(2rem, 4.2cqi, 3.5rem);
+    font-weight: 820;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-block: 12px 16px;
+  }
+  .ea-one {
+    max-inline-size: 30em;
+    font-size: clamp(1.18rem, 1.9cqi, 1.5rem);
+    font-weight: 550;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    text-wrap: balance;
+  }
+  .ea-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 26px; }
+  .ea-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-block-size: 40px;
+    padding-inline: 13px;
+    background: var(--bg-rail);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  .ea-actions span { font-size: 1.3rem; line-height: 1; }
+  .ea-actions [aria-pressed="true"] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
+  .ea-actions button:hover { border-color: var(--accent-nav); background: var(--bg-elevated); }
+  .ea-notice:not(:empty) { margin-block-start: 8px; font-size: 1rem; color: var(--accent-goal); }
+  .ea-notice input { display: block; inline-size: 100%; }
+
+  /* 왼쪽에는 게임 설명과 실측값, 오른쪽에는 획득처와 실제로 쓰는 빌드를 둔다. */
+  .ea-body, .ea-info { font-size: 1.125rem; line-height: 1.67; color: var(--ink-secondary); }
+  .ea-body :is(h3, h4), .ea-info h3 { font-weight: 760; color: var(--ink-primary); line-height: 1.38; }
+  .ea-body h3, .ea-info h3 { font-size: 1.375rem; }
+  .ea-body h4 { font-size: 1.25rem; margin-block: 24px 10px; }
+  .ea-body :is(h3 b, h3 small) { color: var(--ink-muted); font-size: 1.0625rem; margin-inline-start: 6px; font-weight: 550; }
+  .ea-kind, .ea-sect h4 { display: flex; gap: 14px; align-items: center; }
+  .ea-kind img, .ea-sect img { flex: none; border-radius: var(--radius-sm); background: var(--bg-elevated); }
+  .ea-kind p { color: var(--accent-goal); font-size: 1rem; font-weight: 650; }
+  .ea-kind h3 { font-size: 1.625rem; }
+  .ea-desc { white-space: pre-line; margin-block-start: 14px; }
+  .ea-tips { display: grid; gap: 10px; padding-inline-start: 1.16em; }
+  .ea-tips li::marker, .ea-info li::marker { color: var(--accent-goal); }
+  .ea-tips b, .ea-value b { color: var(--accent-goal); font-weight: 720; }
+  .ea-tips a { text-decoration: underline; text-underline-offset: 3px; }
+  .ea-body aside {
+    min-inline-size: 0;
+    border-inline-start: 1px solid var(--border-subtle);
+    padding-inline-start: var(--gutter);
+    font-size: 1.0625rem;
+  }
+  .ea-source h3 { margin-block-end: 12px; }
+  .ea-route { color: var(--accent-goal); font-size: 1.1875rem; font-weight: 700; }
+  .ea-source p + p { margin-block-start: 5px; }
+  .ea-source a { display: inline-block; margin-block-start: 8px; }
+  .ea-body a { color: var(--accent-nav); font-weight: 650; }
+  #related { padding-block-start: 20px; margin-block-start: 22px; border-block-start: 1px solid var(--border-subtle); }
+  #related ul { list-style: none; margin-block-start: 9px; }
+  #related li { padding-block: 6px; }
+  #related a { display: inline-block; }
+  #related li small { margin-inline-start: 6px; font-size: 0.9375rem; color: var(--ink-muted); }
+  #related button {
+    display: block;
+    padding: 5px 9px;
+    margin-block-start: 4px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--ink-secondary);
+    background: var(--bg-surface);
+    font-size: 1rem;
+    text-align: start;
+    line-height: 1.5;
+  }
+  #related button:hover { background: var(--bg-elevated); }
+  #related button[aria-pressed="true"] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
+
+  .ea-sect details { margin-block-start: 10px; }
+  .ea-sect summary { width: fit-content; color: var(--accent-nav); cursor: pointer; }
+  .ea-sect details p { margin-block-start: 6px; }
+  .ea-explain { margin-block-start: 6px; color: var(--ink-muted); }
+  .ea-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-block-start: 15px; }
+  .ea-pair label { display: block; margin-block-end: 6px; font-size: 1rem; color: var(--accent-goal); font-weight: 650; }
+  .ea-pair select { inline-size: 100%; min-block-size: 44px; }
+  .ea-choice { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; align-items: center; margin-block-end: 14px; }
+  .ea-choice img { border-radius: var(--radius-sm); background: var(--bg-elevated); }
+  .ea-value { margin-block-start: 14px; padding-block-start: 14px; border-block-start: 1px solid var(--border-subtle); }
+  .ea-none { padding: 24px 15px; text-align: center; color: var(--ink-secondary); }
+  .ea-none .link-btn { display: block; margin: 12px auto 0; }
+
+  .ea dialog {
+    padding: 0;
+    max-inline-size: calc(100dvi / var(--page-scale) - 32px);
+    max-block-size: calc(100dvb / var(--page-scale) - 32px);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    background: var(--bg-rail);
+    overscroll-behavior: contain;
+  }
+  .ea dialog::backdrop { background: #040610dc; }
+  .ea-bar {
+    position: sticky;
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-block-end: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+  }
+  .ea-bar h2 { font-size: 1.375rem; line-height: 1.4; }
+  .ea kbd { font: 550 0.95rem var(--font-mono); color: var(--ink-muted); }
+  .ea .ea-picture { cursor: zoom-out; }
+  #full { inline-size: auto; max-block-size: calc(100dvb / var(--page-scale) - 113px); object-fit: contain; }
+  #help { inline-size: 780px; }
+  .ea-info { padding: 24px 30px 30px; }
+  .ea-info h3:not(:first-child) { margin-block-start: 23px; }
+  .ea-info p, .ea-info ul { margin-block-start: 10px; }
+  .ea-info ul { display: grid; gap: 7px; padding-inline-start: 1.2em; }
+  .ea-info a { display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
+  #version { display: block; font-family: var(--font-mono); font-size: 0.9375rem; color: var(--ink-muted); overflow-wrap: anywhere; }
+}
+
+@layer modes {
+  @container exotic (width < 1000px) {
+    .ea-caption { inline-size: 56%; }
+    .ea-meta { font-size: 1.0625rem; }
+    .ea-body { grid-template-columns: minmax(0, 1fr); }
+    .ea-body aside { border: 0; padding: 0; }
+    .ea-source { border-block-start: 1px solid var(--border-subtle); padding-block-start: 20px; }
+  }
+  @container exotic (width < 680px) {
+    .ea-hero { display: grid; grid-template-columns: 1fr; }
+    .ea .ea-photo { position: relative; grid-area: 1 / 1; inline-size: 100%; block-size: auto; }
+    .ea-caption { display: contents; }
+    .ea-meta, #item-title { position: relative; grid-area: 1 / 1; inline-size: 50%; margin: 0; padding-inline-start: var(--gutter); }
+    .ea-meta { align-self: start; padding-block-start: 20px; }
+    .ea-meta span { padding: 0; border: 0; flex-basis: 100%; }
+    .ea-hero #item-title { align-self: center; margin-block-start: 50px; }
+    .ea-one { padding: 14px var(--gutter) 0; max-inline-size: none; }
+    .ea-actions { margin: 16px var(--gutter) 22px; }
+    .ea-notice:not(:empty) { margin: 0 var(--gutter) 14px; }
+    .ea-photo span { inset-inline-end: 10px; inset-block-end: 10px; }
+  }
+  @container exotic (width < 600px) {
+    .ea-pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container exotic (width < 455px) {
+    .ea-hero .ea-meta, .ea-hero #item-title { grid-area: auto; inline-size: 100%; padding-inline: var(--gutter); }
+    .ea-hero #item-title { margin-block-start: 8px; }
+  }
+  @media (max-width: 1210px) {
+    .ea-classes .fchip { padding-inline: 9px; }
+  }
+  @media (max-width: 774px) {
+    .ea .topbar-inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "brand" "views" "search" "links";
+    }
+    .ea .topbar-links { flex-wrap: wrap; }
+    .ea .topbar-nav { position: static; }
+    .ea .dex-detail { scrollbar-gutter: auto; }
+  }
+  @media (forced-colors: active) {
+    .ea [aria-current], .ea [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+    .ea-caption { background: Canvas; }
+  }
+}

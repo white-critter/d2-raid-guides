@@ -19,9 +19,22 @@ def plain(value):
 
 def indexes():
     dex, armor, builds = data("weapons"), data("armor"), data("builds")
+    exotic = data("exotic-armor")
+    by_id = {a["h"]: a for a in exotic["items"]}
+    by_name = {(exotic["classes"][a["c"]], a["n"]): a["h"] for a in exotic["items"]}
     guides = {}
     rewards = []
-    links = {"drops": {}, "sets": {}, "buildWeapons": {}, "buildSets": {}, "quests": {}}
+    links = {"drops": {}, "sets": {}, "buildWeapons": {}, "buildSets": {}, "quests": {},
+             "buildExotics": {}, "exoticQuests": {}, "exoticWeapons": {}}
+    weapon_ids = {w["n"]: w["v"][0]["h"] for w in dex["weapons"]}
+    for a in exotic["items"]:
+        for name in a.get("weapons", []):
+            links["exoticWeapons"][name] = weapon_ids[name]
+    mastery = json.loads((ROOT / "tools/missions/subclass-mastery.json").read_text(encoding="utf-8"))
+    for row in mastery["loot"]["armor_rewards"]:
+        for item in row["items"]:
+            h = by_name[item["class"], item["name"]]
+            links["exoticQuests"][h] = row["switch"]
     # 손으로 작성하는 레이드와 생성하는 공략 모두 실제 목차와 구간 제목을 사용한다.
     for page in sorted(ROOT.glob("*/index.html")) + sorted(ROOT.glob("*/*/index.html")):
         if not (page.parent / "images").is_dir():
@@ -41,8 +54,11 @@ def indexes():
                 for key, pattern in (("drops", "weapons/#w="), ("sets", "armor/#s")):
                     for h in re.findall(pattern + r'(\d+)"', section[0]):
                         links[key][h] = [slug, name]
-        # 경이 방어구는 세트 도감과 별개다. 직업과 보상 이름은 체크리스트에서 얻는다.
+        # 체크리스트 번호는 구판일 수 있으므로 직업·이름으로 도감의 현행 번호와 맞춘다.
         for job, item in re.findall(r'data-check-id="(?:class|armor)-\d+"[^>]*><span>([^<]+?) · ([^<]+?) 획득</span>', source):
+            h = by_name[plain(job), plain(item)]
+            if f'exotic-armor/#a={h}"' not in source:
+                raise ValueError(f"{slug} 경이 방어구 도감 연결 누락 {item}")
             rewards.append([plain(item), plain(job), slug])
         guides[slug] = {"name": name, "sections": sections}
 
@@ -70,9 +86,25 @@ def indexes():
         "weapons": [[w["n"], w["v"][0]["h"], w.get("guide", "")] for w in dex["weapons"]],
         "perks": [p["n"] for p in dex["perks"]],
         "sets": [[s["n"], s["h"]] for s in armor["sets"]],
+        "exoticArmor": [[a["n"], a["h"], a["c"], a["en"], "|".join(p["n"] for p in exotic["aeon"])
+                         if a.get("aeon") else a.get("perk", {}).get("n", "")]
+                        for a in exotic["items"]],
+        "spirits": [[exotic["spirits"][str(h)]["n"], a["n"], a["h"], side, h]
+                    for a in exotic["items"] for side, col in zip("lr", a.get("cols", [])) for h in col],
         "builds": [[b["n"], b["id"], b["c"], b["al"]] for b in builds["builds"]],
     }
     for b in builds["builds"]:
+        for i, x in enumerate(b["ex"]):
+            a = by_id[x["h"]]
+            pair, cols = x.get("sp", []), a.get("cols", [])
+            if (a["c"] != b["c"] or builds["items"][str(a["h"])][0] != a["n"] or
+                    len(pair) != len(cols) or any(h not in col for h, col in zip(pair, cols))):
+                raise ValueError(f'{b["id"]} 경이 방어구 또는 특성 조합 오류 {x}')
+            # 같은 빌드가 같은 직업 아이템의 두 조합을 제시해도 빌드 링크는 한 번만 만든다.
+            group = links["buildExotics"].setdefault(a["h"], {})
+            ref = group.setdefault(b["id"], {"n": b["n"], "alt": i > 0, "pairs": []})
+            if pair:
+                ref["pairs"].append(pair)
         for key, items in (("buildWeapons", {w["n"] for w in b["w"]}),
                            ("buildSets", {s[2] for s in b["set"]})):
             for item in items:
