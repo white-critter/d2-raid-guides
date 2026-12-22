@@ -5,6 +5,7 @@
 
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
+     await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
      uiAuditHere()                             → 지금 열려 있는 페이지를 그대로 검사
    iframe 크기가 곧 화면 크기라서 창 크기를 바꾸지 않아도 된다. 봐야 할 크기는
    1920×1080, 1080×1920, 960×1080, 793×1206 (AGENT_NOTES.md 25절).
@@ -262,4 +263,32 @@
     return res;
   };
   window.uiAuditHere = () => audit(window);
+  window.uiAuditHub = async (w, h) => {
+    await window.uiAudit("../", w, h, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const doc = win.document;
+    const toggle = doc.querySelector(".info-toggle");
+    const initial = toggle.getAttribute("aria-pressed");
+    const results = [];
+    try {
+      for (const kind of doc.querySelectorAll("[data-kind]")) {
+        kind.click();
+        for (const expanded of [false, true]) {
+          // CSS가 읽는 표시 상태만 바꿔서 검사 중에도 사용자의 저장값을 유지한다.
+          toggle.setAttribute("aria-pressed", String(expanded));
+          const list = doc.getElementById(kind.dataset.kind);
+          await doc.fonts.ready;
+          await new Promise(resolve => win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)));
+          const cards = list.querySelectorAll(".raid-card");
+          const report = audit(win);
+          results.push({ kind: kind.dataset.kind, expanded, cards: cards.length,
+            bottom: Math.round(cards[cards.length - 1].getBoundingClientRect().bottom), ...report });
+        }
+      }
+    } finally {
+      toggle.setAttribute("aria-pressed", initial);
+      doc.querySelector('[data-kind="raids"]').click();
+    }
+    return results;
+  };
 })();

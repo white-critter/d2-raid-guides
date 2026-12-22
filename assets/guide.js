@@ -819,7 +819,8 @@
         clearTimeout(recentTimer);
         // 신성·소원 종결자처럼 상자 섹션 안에 따로 있는 퀘스트도 원래 위치를 복원한다.
         const target = document.getElementById(location.hash.slice(1));
-        const inside = target?.closest("section")?.id === sectionId && target?.getBoundingClientRect().bottom > 0;
+        const inside = target?.id.startsWith("sec-") && target.closest("section")?.id === sectionId &&
+          target.getBoundingClientRect().top < window.innerHeight && target.getBoundingClientRect().bottom > 0;
         pending = { slug, section: inside ? target.id : sectionId, secrets };
         recentTimer = setTimeout(saveRecent, 900);
       }

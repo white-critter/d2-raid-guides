@@ -27,13 +27,15 @@
       const n = c.charCodeAt(0) - 0xac00;
       return n >= 0 && n < 11172 ? CHO[Math.floor(n / 588)] : c;
     }).join("");
-  // 3: 이름이 검색어로 시작, 2: 이름에 들어 있음, 1: 영문 이름에 들어 있음
+  // 4: 이름 일치, 3: 이름이 검색어로 시작, 2: 이름에 들어 있음, 1: 영문 이름에 들어 있음
   const matcher = (q) => {
     const key = norm(q);
     if (!key) return () => 1;
     const onlyCho = /^[ㄱ-ㅎ]+$/.test(key);
     return (x) => {
-      const at = (onlyCho ? x.cho : x.key).indexOf(key);
+      const name = onlyCho ? x.cho : x.key;
+      if (name === key) return 4;
+      const at = name.indexOf(key);
       if (at === 0) return 3;
       if (at > 0) return 2;
       return !onlyCho && key.length > 2 && x.enKey.includes(key) ? 1 : 0;
@@ -177,7 +179,8 @@
         ? list
             .map((w) => {
               const v = versionFor(w, S);
-              const els = [...new Set(w.v.map((x) => x.el))].map((e) => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
+              const els = [...new Set(w.v.filter(x => matchesVersion(x, S, perk)).map(x => x.el))]
+                .map((e) => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
               return `<li><a class="dex-item" href="#w=${v.h}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
                 w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
                 perk && picks(w, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(w.best)}</a></li>`;
@@ -745,7 +748,7 @@
       go({ w: d.ver });
       document.querySelector(`[data-ver="${d.ver}"]`)?.focus();
     } else if (d.perk) go({ ...DEFAULTS, p: D.perks[d.perk].en, w: S.w }, true);
-    else if ("help" in d) go({ t: "w", w: "" }, true);
+    else if ("help" in d) go(detailSig === "empty" ? { ...DEFAULTS } : { t: "w", w: "" }, true);
     else if ("clearPerk" in d) go({ p: "" }, true);
     else if ("clearQ" in d) go({ q: "" });
     else if ("reset" in d) go({ ...DEFAULTS, t: S.t, w: S.w }, true);
@@ -756,7 +759,9 @@
   $("q").addEventListener("keydown", (ev) => {
     if (ev.key !== "Enter" || ev.isComposing || S.t === "p") return;
     const first = document.querySelector(".dex-item");
-    if (first) go(S.t === "m" ? { m: first.dataset.m } : { w: first.dataset.w }, true);
+    if (first && first.getAttribute("aria-current") !== "true") {
+      go(S.t === "m" ? { m: first.dataset.m } : { w: first.dataset.w }, true);
+    }
   });
   document.addEventListener("keydown", (ev) => {
     const on = document.activeElement;
