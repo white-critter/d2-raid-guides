@@ -7,8 +7,8 @@
 레이드는 저장소 바로 아래 폴더, 던전과 경이 임무는 dungeons/<slug>/ 와 missions/<slug>/ 를 본다.
 생성 페이지는 tools/ 아래 같은 경로의 원본 JSON을 고친 뒤 build_dungeons.py 로 다시 만든다.
 
-검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드 섹션의 .key-card /
-.key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일과 시작 시각,
+검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드별 핵심 카드와 배지·목표·조 분배·단계·전멸 조건의
+누락 및 중복, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일과 시작 시각,
 그림 전체 보기와 닫기 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
 본문 완료 단추와 체크리스트의 연결, 검색 및 장비 연결 색인 최신 여부,
 <img> width/height 속성 누락·실제 크기와 불일치 (guide.js가 이 속성으로 지연 로딩 이미지의 자리를 미리 잡으므로
@@ -19,11 +19,13 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENCOUNTER_FIELDS = ("key-card", "key-card-tag", "key-goal", "key-roles", "key-steps", "key-fact-wipe")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -37,7 +39,7 @@ class Audit(HTMLParser):
         self.img_dims = []  # (src, width, height)
         self.svg = 0
         self.checks = 0
-        self.sections = []  # [id, has_key_card, wipe_count, has_summary]
+        self.sections = []  # (구간 id, 클래스별 요소 수)
         self.cur = None
         self.cur_depth = 0
         self.yt = []
@@ -70,16 +72,11 @@ class Audit(HTMLParser):
         if "zoom-trigger" in cls:
             self.zoom += 1
         if tag == "section" and "encounter-section" in cls:
-            self.cur = [a.get("id", "?"), 0, 0, 0]
+            self.cur = Counter()
             self.cur_depth = len(self.stack)
-            self.sections.append(self.cur)
+            self.sections.append((a.get("id", "?"), self.cur))
         if self.cur is not None:
-            if "key-card" in cls:
-                self.cur[1] += 1
-            if "key-fact-wipe" in cls:
-                self.cur[2] += 1
-            if "summary-box" in cls:
-                self.cur[3] += 1
+            self.cur.update(set(cls))
         if tag not in VOID:
             self.stack.append(tag)
 
@@ -200,12 +197,11 @@ def main():
         dup = [k for k, v in audit.ids.items() if v > 1]
         if dup:
             problems.append(f"중복 id: {dup}")
-        for sid, key, wipe, summary in audit.sections:
-            if key != 1:
-                problems.append(f"#{sid}: .key-card {key}개 (1개여야 함)")
-            if wipe != 1:
-                problems.append(f"#{sid}: .key-fact-wipe {wipe}개 (1개여야 함)")
-            if summary:
+        for sid, counts in audit.sections:
+            for field in ENCOUNTER_FIELDS:
+                if counts[field] != 1:
+                    problems.append(f"#{sid}: .{field} {counts[field]}개 (1개여야 함)")
+            if counts["summary-box"]:
                 problems.append(f"#{sid}: .summary-box 남아 있음")
         if audit.svg:
             problems.append(f"인라인 <svg> {audit.svg}개")
