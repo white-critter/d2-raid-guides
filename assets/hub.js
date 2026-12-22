@@ -15,10 +15,11 @@ for (const menu of menus) {
   });
 }
 document.addEventListener("click", event => {
-  if (!event.target.closest(".tool-card")) closeMenus();
+  if (!event.target.closest(".tool-grid")) closeMenus();
 });
 document.addEventListener("focusin", event => {
-  if (!event.target.closest(".tool-card:has([aria-expanded=true])")) closeMenus();
+  // 포인터로 바깥 단추를 누를 때는 클릭이 끝난 뒤에 닫아 좌표가 바뀌지 않게 한다.
+  if (event.target.matches(":focus-visible") && !event.target.closest(".tool-card:has([aria-expanded=true]), .tool-links")) closeMenus();
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
@@ -46,6 +47,9 @@ info.addEventListener("click", () => {
 });
 
 const head = document.querySelector(".section-head");
+new ResizeObserver(([entry]) => {
+  head.parentElement.style.setProperty("--heading-height", entry.borderBoxSize[0].blockSize + "px");
+}).observe(head);
 const title = document.getElementById("grid-sort-title");
 const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
 const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
@@ -130,6 +134,7 @@ function fromHash() {
   return true;
 }
 if (!fromHash()) show("raids");
+delete document.documentElement.dataset.panel;
 window.addEventListener("hashchange", () => {
   if (!location.hash) show("raids");
   else fromHash();
@@ -139,7 +144,7 @@ window.addEventListener("hashchange", () => {
 const cards = panels.flatMap(p => p.cards);
 const favorites = document.querySelector(".favorites");
 const favoriteLinks = document.getElementById("favorite-links");
-const index = window.D2_INDEX;
+let index = window.D2_INDEX;
 const recent = document.querySelector(".recent");
 const records = key => {
   const list = read(key, []);
@@ -163,8 +168,11 @@ function renderFavorites() {
     x.star.setAttribute("aria-pressed", String(active));
     if (active) favoriteLinks.append(quickLink(x.name, x.card.href, names[x.id]));
   }
+  for (const gear of (index && window.D2Search ? D2Search.bookmarks(false) : [])) {
+    favoriteLinks.append(D2Search.link(gear));
+  }
   document.getElementById("favorite-count").textContent = favoriteLinks.childElementCount;
-  if (!favoriteLinks.childElementCount) favoriteLinks.textContent = "카드의 ☆을 눌러 자주 보는 공략을 모아 두세요.";
+  if (!favoriteLinks.childElementCount) favoriteLinks.textContent = "공략·장비·빌드의 ☆을 누르거나 정신 조합을 저장해 보세요.";
 }
 for (const x of cards) x.star.addEventListener("click", () => {
   if (saved.has(x.key)) saved.delete(x.key);
@@ -177,7 +185,14 @@ function renderRecent() {
   const links = document.getElementById("recent-links");
   links.replaceChildren();
   for (const entry of records("d2_recent")) {
-    const guide = index?.guides[entry?.slug];
+    if (typeof entry?.slug !== "string") continue;
+    let guide = index?.guides[entry.slug];
+    if (!index) {
+      // 색인이 늦게 도착해도 먼저 카드에 있는 공략명으로 이어보기 한 줄을 만든다.
+      const card = cards.find(x => x.key === x.id + "/" + entry.slug + "/");
+      const name = entry.slug === "beginner" ? "뉴비 가이드" : card?.name;
+      if (name) guide = { name, sections: /^sec-[a-z0-9-]+$/.test(entry.section) ? [[entry.section, "최근 구간"]] : [] };
+    }
     if (!guide?.sections) continue;
     const shortcut = cards.find(x => x.key === "secrets/" + entry.slug + "/#" + entry.section);
     const tab = shortcut ? [entry.section, shortcut.name] :
@@ -194,10 +209,37 @@ document.getElementById("clear-recent").addEventListener("click", () => {
   recent.hidden = true;
   document.querySelector(".kind-group [aria-pressed=true]").focus();
 });
+function renderProgress(changed) {
+  for (const x of cards) {
+    const path = x.key.slice(x.id.length + 1);
+    if (path.includes("#")) continue;
+    const guide = index?.guides[path.slice(0, -1)];
+    if (!guide || (changed && guide.key !== changed)) continue;
+    const state = read(guide.key, {});
+    const done = guide.checks.filter(id => state[id] === true).length;
+    if (!done) {
+      x.progress?.remove();
+      x.progress = null;
+      continue;
+    }
+    const next = guide.checks.find(id => id.startsWith("enc-") && state[id] !== true);
+    const section = next && guide.sections.find(([id]) => id === "sec-" + next.slice(4));
+    const link = x.progress || document.createElement("a");
+    const count = done + "/" + guide.checks.length;
+    link.className = "resume-guide";
+    link.textContent = (done === guide.checks.length ? "완료 " : "진행 ") + count + (section ? " →" : "");
+    link.title = x.name + " " + count + " · " + (section ? section[1] + " 이어하기" : "체크리스트 보기");
+    link.setAttribute("aria-label", link.title);
+    link.href = x.card.href + "#" + (section ? section[0] : "sec-checklist");
+    if (!x.progress) x.item.append(link);
+    x.progress = link;
+  }
+}
 function refreshLibrary() {
   saved = new Set(records("d2_favorites"));
   renderFavorites();
   renderRecent();
+  renderProgress();
 }
 refreshLibrary();
 addEventListener("pageshow", event => {
@@ -205,7 +247,9 @@ addEventListener("pageshow", event => {
 });
 addEventListener("storage", e => {
   if (!e.key || e.key === "d2_favorites" || e.key === "d2_recent") refreshLibrary();
+  else if (e.key.includes("_checklist_")) renderProgress(e.key);
 });
+addEventListener("d2-bookmarks", renderFavorites);
 document.addEventListener("click", e => {
   if (!favorites.contains(e.target)) favorites.open = false;
 });
@@ -219,118 +263,25 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// 통합 검색. 링크를 그대로 써서 새 탭 열기와 주소 복사도 가능하게 한다.
-function initSearch() {
-  const input = document.getElementById("dex-q");
-  const form = input.form;
-  const results = document.getElementById("matches");
-  const status = document.getElementById("search-status");
-  const norm = s => s.normalize("NFC").toLowerCase().replace(/[\s·:'"’.,()\-/+]/g, "");
-  const initials = s => Array.from(s, c => {
-    const n = c.charCodeAt(0) - 0xac00;
-    return n >= 0 && n < 11172 ? "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"[Math.floor(n / 588)] : c;
-  }).join("");
-  const rows = [];
-  function add(name, tag, href, alias = "") {
-    const keys = [norm(name), norm(alias)];
-    rows.push({ name, tag, href, keys, cho: keys.map(initials) });
+if (index && window.D2Search) D2Search.attachHub();
+else if (window.D2Site) {
+  // 분류부터 열고 검색 색인이 도착하면 자동 완성·진행도도 연결한다.
+  const field = document.getElementById("dex-q");
+  const retry = event => {
+    event.preventDefault();
+    D2Site.openSearch(field.value);
+  };
+  field.form.addEventListener("submit", retry);
+  function connectSearch() {
+    if (!window.D2_INDEX || !window.D2Search) return;
+    index = window.D2_INDEX;
+    removeEventListener("d2-search-ready", connectSearch);
+    field.form.removeEventListener("submit", retry);
+    D2Search.attachHub();
+    renderFavorites();
+    renderRecent();
+    renderProgress();
   }
-  // ‘경이 방어구’는 아이코라 임무의 보상 태그와 겹친다. 도감을 먼저 보여 준다.
-  add("경이 방어구 도감", "장비", "./exotic-armor/", "경이 방어구|경이 방어구 검색|경이 도감|방어구 도감");
-  add("경이 직업 아이템", "특성 조합", "./exotic-armor/#s=4", "직업 방어구|정신 조합");
-  for (const x of cards) {
-    const tags = [...x.card.querySelectorAll(".chip-row li")].map(li => li.textContent);
-    add(x.name, names[x.id], x.card.href, tags.join("|"));
-  }
-  add("뉴비 가이드", "시작", "./beginner/");
-  for (const [slug, guide] of Object.entries(index.guides)) {
-    for (const [id, label, title] of guide.sections) {
-      const short = label.replace(/^\d+넴\s*/, "");
-      add(title, guide.name + " · " + label, "./" + slug + "/#" + id,
-        [guide.name + label, guide.name + title, label, short].join("|"));
-    }
-  }
-  for (const [name, h, guide] of index.weapons) {
-    if (index.guides[guide] && !cards.some(x => x.name === name)) add(name, "획득 · " + index.guides[guide].name, "./" + guide + "/");
-    add(name, "무기", "./weapons/#w=" + h);
-  }
-  for (const [name, h, c, en, perk] of index.exoticArmor || []) {
-    add(name, ["타이탄", "헌터", "워록"][c] + " · 경이 방어구", "./exotic-armor/#a=" + h, en + "|" + perk);
-  }
-  for (const [name, item, h, side, id] of index.spirits || []) {
-    add(name, item + " · " + (side === "l" ? "왼쪽" : "오른쪽"), "./exotic-armor/#a=" + h + "&" + side + "=" + id);
-  }
-  for (const [name, tag, slug] of index.rewards || []) {
-    add(name, tag + " · " + index.guides[slug].name, "./" + slug + "/#sec-loot");
-  }
-  for (const name of index.perks) add(name, "퍽", "./weapons/#t=p&q=" + encodeURIComponent(name));
-  for (const [name, h] of index.sets) add(name, "방어구", "./armor/#s" + h);
-  for (const [name, id, c, aliases] of index.builds) {
-    add(name, ["타이탄", "헌터", "워록"][c] + " 빌드", "./builds/#b=" + id, aliases?.join("|"));
-  }
-
-  let announce;
-  function hide() {
-    clearTimeout(announce);
-    results.hidden = true;
-    status.textContent = "";
-  }
-  function search() {
-    results.replaceChildren();
-    const q = norm(input.value);
-    if (!q) return hide();
-    const cho = /^[ㄱ-ㅎ]+$/.test(q);
-    const hits = [];
-    for (const row of rows) {
-      const [name, alias] = cho ? row.cho : row.keys;
-      const score = name === q ? 5 : alias.split("|").includes(q) ? 4 :
-        name.startsWith(q) ? 3 : name.includes(q) ? 2 : alias.includes(q) ? 1 : 0;
-      if (score) hits.push({ row, score });
-    }
-    hits.sort((a, b) => b.score - a.score);
-    for (const { row } of hits.slice(0, 9)) results.append(quickLink(row.name, row.href, row.tag));
-    const message = hits.length ? "검색 결과 " + hits.length + "개" : "일치하는 이름이 없습니다.";
-    if (!hits.length) results.textContent = message;
-    results.append(quickLink("‘" + input.value.trim() + "’ 무기·퍽 도감에서 찾기", "./weapons/?q=" + encodeURIComponent(input.value.trim()), "도감"));
-    results.append(quickLink("‘" + input.value.trim() + "’ 경이 방어구에서 찾기", "./exotic-armor/?q=" + encodeURIComponent(input.value.trim()), "도감"));
-    results.hidden = false;
-    clearTimeout(announce);
-    announce = setTimeout(() => { status.textContent = message + (hits.length > 9 ? ". 상위 9개 표시" : ""); }, 200);
-  }
-  input.addEventListener("input", search);
-  input.addEventListener("focus", search);
-  form.addEventListener("submit", e => {
-    if (!input.value.trim()) {
-      e.preventDefault();
-      input.focus();
-      return;
-    }
-    search();
-    if (results.firstElementChild) {
-      e.preventDefault();
-      results.firstElementChild.click();
-    }
-  });
-  form.addEventListener("keydown", e => {
-    if (e.isComposing || results.hidden) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      input.focus();
-      hide();
-    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      const list = [input, ...results.children];
-      const i = Math.max(0, list.indexOf(e.target));
-      list[(i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
-    }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target === input) return;
-    e.preventDefault();
-    input.focus();
-    input.select();
-  });
-  document.addEventListener("click", e => { if (!form.contains(e.target)) hide(); });
-  document.addEventListener("focusin", e => { if (!form.contains(e.target)) hide(); });
+  document.addEventListener("DOMContentLoaded", connectSearch, { once: true });
+  addEventListener("d2-search-ready", connectSearch);
 }
-if (index) initSearch();

@@ -199,6 +199,10 @@
     "call": "\"다섯 개 확인\" 뒤에 사격 시작"
    },
    "media": [
+    {"grid": [
+     {"img": "descent_wire.jpg", "alt": "왼쪽 벽에서 난간 아래로 이어지는 빨간 전선", "cap": "먼저 굵은 빨간 전선을 찾으세요. 난간 아래로 꺾인 줄도 따라갑니다."},
+     {"img": "descent_node.webp", "alt": "천장 쪽 가로대에 붙은 마름모 모양의 전기 노드", "cap": "시선을 위로 올리세요. 화면 왼쪽 위 가로대에도 노드가 있습니다."}
+    ]},
     {"videos": [
      {"id": "ECqqn0xkicI", "start": 350, "cap": "빨간 전선 3구간 노드 위치", "by": "고미베어", "year": 2022},
      {"id": "uGGhhI7XWIo", "start": 396, "cap": "퍼즐 구간 설명", "by": "시루s", "year": 2023}
@@ -354,6 +358,8 @@
   ["비겜홀리 · 사악한 메시지 위치 영상", "https://www.youtube.com/watch?v=kISshgLxa4M"],
   ["나무위키 · 데스티니 가디언즈 던전 (기믹 · 한국어 화면 문구)", "https://namu.wiki/w/데스티니%20가디언즈/던전"],
   ["Shacknews · 던전 가이드와 전투장 사진", "https://www.shacknews.com/article/133423/spire-of-the-watcher-dungeon-guide-destiny-2"],
+  ["High Ground Gaming · 하강 구간 빨간 전선 사진 (Brett Moss)", "https://www.highgroundgaming.com/destiny-2-spire-of-the-watcher-dungeon-guide/"],
+  ["Destiny 2 Zone · 하강 구간 노드 위치 사진", "https://destiny2zone.com/spire-of-the-watcher-dungeon-guide-for-rite-of-the-nine"],
   ["Blueberries.gg · 드랍표", "https://www.blueberries.gg/weapons/spire-of-the-watcher-loot/"],
   ["IBTimes · 숨겨진 상자 위치와 사진", "https://www.ibtimes.com/destiny-2-spire-watcher-secret-chest-locations-3646111"],
   ["Prima Games · 숨겨진 상자 위치와 사진", "https://primagames.com/tips/all-secret-chest-locations-in-destiny-2s-spire-of-the-watcher"],

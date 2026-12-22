@@ -20,9 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261222h" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261222h" />
-  <script src="../assets/guide.js?v=20261222h" defer></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261222j" />
+  <script src="../assets/site.js?v=20261222j" defer></script>
+  <script src="../assets/guide.js?v=20261222j" defer></script>
 </head>
 <body data-storage-key="d2_desert_perpetual_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -47,6 +49,7 @@
  <a href="#sec-challenges">위업/도전</a>
  <a href="#sec-loot">경이/드랍</a>
  <a href="#sec-checklist">체크리스트</a>
+ <a href="#sec-sources">출처</a>
  </nav>
  <div class="topbar-controls">
  <a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/18</a>
@@ -1244,16 +1247,22 @@
  </li>
  <li>
  <span class="key-step-title">딜 → 다음 시간선</span>
- <span class="key-step-desc">다섯 번째 시간선의 발악에서 마무리</span>
+ <span class="key-step-desc">중앙에 하피가 뜨면 등반 순서부터 정하기</span>
  </li>
  </ol>
  <dl class="key-facts">
- <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>다섯 번째 시간선의 발악에서 못 잡으면 진짜 전멸 — 첫 시간선부터 다시 (그 전의 시간선 파열은 진행의 일부)</dd></div>
+ <div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>발악에서 처치에 실패하면 첫 시간선부터 다시 시작합니다. 그 전의 시간선 파열은 정상 진행입니다.</dd></div>
  <div class="key-fact key-fact-dps"><dt>딜</dt><dd>안쪽 핵이 깨지면 딜 시작, 시간축 안정성이 바닥날 때까지 · 딜 중 실패작의 능력이 순서대로 발동</dd></div>
  <div class="key-fact"><dt>주의</dt><dd>추방은 30초 뒤 즉사 — 맞는 차원문에 들어가거나 중앙 네트워크 노드로 지움</dd></div>
  <div class="key-fact"><dt>콜</dt><dd>"수정이 왼쪽 문" · "노드 씁니다" · "다음 색 파랑" · "왜곡 깼어요 핵 쏴요"</dd></div>
  </dl>
  </div>
+ <figure class="diagram-figure">
+ <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="에픽 코레고스 · 아래가 깃발, 보라색은 차원문 3곳, 왼쪽 노란 모래시계, 오른쪽 위 민트색은 위층 딜 발판 (Ryndi)">
+ <img src="./images/epic_koregos_ryndi.webp" alt="에픽 코레고스 전투장 지도. 중앙 낮은 바닥 주위로 위, 왼쪽 아래, 오른쪽 아래에 차원문이 하나씩 있습니다." loading="lazy" width="3840" height="2160" />
+ </button>
+ <figcaption>에픽 전투장 · 아래 깃발에서 중앙을 바라본 방향입니다. 보라색은 차원문, 왼쪽 노란 모래시계는 양자를 넣는 곳, 오른쪽 위 민트색 네모는 위층 딜 발판입니다. (Ryndi)</figcaption>
+ </figure>
  <figure class="video-figure">
  <button type="button" class="video-facade" data-yt-id="cG9yZDqKPM0" data-yt-start="1184" data-caption="에픽 시간균열자 코레고스 공략 (연이브)">
  <img src="./images/yt_cG9yZDqKPM0.jpg" alt="연이브 영겁의 사막 에픽 레이드 공략 썸네일" loading="lazy" width="480" height="360" />
@@ -1267,7 +1276,7 @@
  <button type="button" class="tab-btn" role="tab" id="te-t1" aria-selected="true" tabindex="0">첫 시간선</button>
  <button type="button" class="tab-btn" role="tab" id="te-t2" aria-selected="false" tabindex="-1">2~4번째 시간선</button>
  <button type="button" class="tab-btn" role="tab" id="te-mini" aria-selected="false" tabindex="-1">실패작 미니게임</button>
- <button type="button" class="tab-btn" role="tab" id="te-t5" aria-selected="false" tabindex="-1">다섯 번째 · 발악</button>
+ <button type="button" class="tab-btn" role="tab" id="te-t5" aria-selected="false" tabindex="-1">마지막 · 등반과 발악</button>
  </div>
 
  <div class="tab-panel" role="tabpanel" aria-labelledby="te-t1">
@@ -1304,8 +1313,9 @@
 
  <div class="tab-panel" role="tabpanel" aria-labelledby="te-t5" hidden="until-found">
  <ol class="step-list">
- <li><strong>입장:</strong> 중앙의 보스급 하피를 잡으면 차원문이 열리고 발악 구역으로 갑니다. 세 번째 시간선에서 발악 지점까지 깎았다면 네 번째를 건너뛰고 바로 옵니다.</li>
- <li><strong>등반:</strong> 전원에게 추방이 걸립니다. 생기는 발판을 타고 코레고스에게 가면서 네트워크 노드로 추방을 지웁니다.</li>
+ <li><strong>진입 신호:</strong> 중앙에 코레고스 대신 보스급 하피가 보이면 마지막 시간선입니다. 세 번째 시간선에 발악 지점까지 체력을 깎으면 네 번째를 건너뛸 수 있습니다.</li>
+ <li><strong>하피를 잡기 전:</strong> 6명이 노드를 쓸 순서를 정합니다. 하피를 처치하면 전원에게 추방이 걸리고 차원문이 열립니다.</li>
+ <li><strong>등반:</strong> 정한 순서대로 한 사람씩 네트워크 노드를 써서 추방을 지웁니다. 다음 발판으로 다 같이 넘어간 뒤 다음 사람을 부르세요.</li>
  <li><strong>떨어지면:</strong> 위로 올려 주는 점프 패드를 기다립니다.</li>
  <li><strong>딜:</strong> 코레고스 위의 왜곡 지점 3개를 깨야 딜이 들어갑니다. 중간에 다시 생기면 바로 깹니다.</li>
  <li><strong>처치 뒤:</strong> 일반처럼 양자 결깨짐이 옵니다. 아래층으로 내려가거나 뒤쪽 차원문으로 나갑니다.</li>
@@ -1689,7 +1699,7 @@
  <label class="check-item"><input type="checkbox" data-check-id="enc-2" /><span>2넴 · 내면을 보는 이아트로스 (이완기 상자 · 등반)</span></label>
  <label class="check-item"><input type="checkbox" data-check-id="enc-3" /><span>3넴 · 양자의 군주 에포프테스 (눈 번호 교환)</span></label>
  <label class="check-item"><input type="checkbox" data-check-id="enc-4" /><span>4넴 · 세계선의 코레고스 (지뢰 · 모래시계 6칸)</span></label>
- <label class="check-item"><input type="checkbox" data-check-id="enc-epic" /><span>에픽 · 시간균열자 코레고스 (시간선 5개)</span></label>
+ <label class="check-item"><input type="checkbox" data-check-id="enc-epic" /><span>에픽 · 시간균열자 코레고스 (등반과 발악까지)</span></label>
  </fieldset>
 
  <fieldset class="check-group">
@@ -1744,6 +1754,7 @@
           <li><strong>YouTube · DemiGod7 (상자와 문양 위치 · 2026-01 · 문양별 챕터) / Skarrow9 (전리품 집중과 촉매제 퍼즐 · 2025-09):</strong> <a href="https://www.youtube.com/watch?v=45-b6T85YtA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=45-b6T85YtA</a> · <a href="https://www.youtube.com/watch?v=CBld-DUwyy4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CBld-DUwyy4</a></li>
           <li><strong>gobble.tools (화력팀 필드 가이드 · 2026-07 검토 · 9.7.0 이후 딜 세팅 · 숨겨진 상자 문양 위치 · 닻 · 인게임 장면):</strong> <a href="https://gobble.tools/pages/desert-perpetual-raid-guide/" target="_blank" rel="noopener noreferrer">https://gobble.tools/pages/desert-perpetual-raid-guide/</a></li>
           <li><strong>The Game Post (일반 공략과 인게임 스크린샷 · 에픽 공략 · 에픽 드랍 · 회오리 갈채):</strong> <a href="https://thegamepost.com/destiny-2-desert-perpetual-raid-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-desert-perpetual-raid-guide/</a> · <a href="https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-guide/</a> · <a href="https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-loot-table/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-desert-perpetual-epic-raid-loot-table/</a> · <a href="https://thegamepost.com/destiny-2-how-to-get-whirling-ovation-exotic-guide/" target="_blank" rel="noopener noreferrer">https://thegamepost.com/destiny-2-how-to-get-whirling-ovation-exotic-guide/</a></li>
+          <li><strong>에픽 코레고스:</strong> <a href="https://atlas.ryndi.dev/activity/the-desert-perpetual-epic" target="_blank" rel="noopener noreferrer">Endgame Atlas · Ryndi 전투장 지도</a> · <a href="https://vaexil.tv/destiny2/guides/raids/desert-perpetual/epic" target="_blank" rel="noopener noreferrer">Vaexil · 위층 발판과 등반 순서</a></li>
           <li><strong>Destinypedia (The Desert Perpetual · 전투 서술 · 위업 · 도전 · 키 아트와 이동 구간 사진 / Whirling Ovation):</strong> <a href="https://www.destinypedia.com/The_Desert_Perpetual" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/The_Desert_Perpetual</a> · <a href="https://www.destinypedia.com/Whirling_Ovation" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Whirling_Ovation</a></li>
           <li><strong>Blueberries.gg (드랍 테이블 2026-05 · 인포그래픽 · 세트 보너스 · 파밍 규칙 / 회오리 갈채):</strong> <a href="https://www.blueberries.gg/weapons/desert-perpetual-loot-table/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/desert-perpetual-loot-table/</a> · <a href="https://www.blueberries.gg/weapons/whirling-ovation-exotic/" target="_blank" rel="noopener noreferrer">https://www.blueberries.gg/weapons/whirling-ovation-exotic/</a></li>
           <li><strong>Kyber's Corner (받침대 문구와 보스 · 숨겨진 상자 보상 · 2025-07 난이도 조정 공지 인용):</strong> <a href="https://kyberscorner.com/destiny-2-the-desert-perpetual-raid/" target="_blank" rel="noopener noreferrer">https://kyberscorner.com/destiny-2-the-desert-perpetual-raid/</a></li>

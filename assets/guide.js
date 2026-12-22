@@ -14,6 +14,7 @@
   "use strict";
 
   const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
+  let openPicture;
 
   document.addEventListener("DOMContentLoaded", () => {
     initImageBoxes();
@@ -197,9 +198,9 @@
       });
     }
 
-    function apply(isOn) {
+    function apply(isOn, keepPosition = true) {
       // 켜고 끌 때 보고 있던 섹션이 화면 밖으로 밀려나지 않도록 기준 위치를 기억했다가 복원
-      const anchor = Array.from(document.querySelectorAll("main > section, footer[id]"))
+      const anchor = keepPosition && Array.from(document.querySelectorAll("main > section, footer[id]"))
         .find((sec) => sec.getBoundingClientRect().bottom > 120);
       const before = anchor ? anchor.getBoundingClientRect().top : 0;
 
@@ -265,7 +266,8 @@
       firstDetail.before(btn);
     });
 
-    apply(readStored());
+    // 처음에는 아직 목차와 표를 만드는 중이다. 전체 높이를 미리 계산할 필요가 없다.
+    apply(readStored(), false);
   }
 
   /**
@@ -367,6 +369,46 @@
     if (!dialog || !header || !viewer || !stage || !caption || !closeBtn) return;
 
     let shownTrigger;
+    let originalTrigger;
+    let group = [];
+    let index = 0;
+    const controls = document.createElement("div");
+    controls.className = "lightbox-tools";
+    controls.innerHTML =
+      '<div class="lightbox-arrows">' +
+      '<button type="button" title="이전 그림 (Page Up)" aria-label="이전 그림" aria-keyshortcuts="PageUp">이전</button>' +
+      '<span aria-live="polite"></span>' +
+      '<button type="button" title="다음 그림 (Page Down)" aria-label="다음 그림" aria-keyshortcuts="PageDown">다음</button></div>' +
+      '<button type="button" class="lightbox-toggle" aria-pressed="false" aria-controls="lightbox-notes">핵심 같이 보기</button>' +
+      '<button type="button" class="lightbox-copy" title="지금 보는 그림과 버전의 링크 복사">그림 링크</button>';
+    header.insertBefore(controls, closeBtn);
+    const arrows = controls.firstElementChild;
+    const counter = arrows.querySelector("span");
+    const toggle = controls.querySelector(".lightbox-toggle");
+    const notes = document.createElement("aside");
+    notes.id = "lightbox-notes";
+    notes.setAttribute("aria-label", "현재 구간 핵심 기믹");
+    notes.tabIndex = 0;
+    notes.hidden = true;
+    dialog.append(notes);
+    caption.setAttribute("aria-live", "polite");
+    function setNotes(show) {
+      const on = show && !toggle.hidden;
+      dialog.classList.toggle("with-notes", on);
+      notes.hidden = !on;
+      toggle.setAttribute("aria-pressed", String(on));
+      toggle.textContent = on ? "그림만 보기" : "핵심 같이 보기";
+    }
+    toggle.addEventListener("click", () => setNotes(notes.hidden));
+    const fileOf = trigger => trigger.querySelector("img")?.src.split("/").pop();
+    const copy = controls.querySelector(".lightbox-copy");
+    copy.addEventListener("click", () => {
+      const url = new URL(".", location.href);
+      url.searchParams.set("map", fileOf(shownTrigger));
+      if (!notes.hidden) url.searchParams.set("notes", "1");
+      url.hash = shownTrigger.closest("section[id]").id;
+      D2Site.copy(url.href);
+    });
     let hideTimer;
     function showControls() {
       clearTimeout(hideTimer);
@@ -378,6 +420,7 @@
       const source = trigger.querySelector("img, svg");
       if (!source) return;
       shownTrigger = trigger;
+      copy.hidden = !window.D2Site || !fileOf(trigger) || !trigger.closest("section[id]");
       caption.textContent = trigger.dataset.caption || source.alt || "그림 전체 보기";
       if (source.tagName === "IMG") {
         const image = new Image();
@@ -441,13 +484,50 @@
       header.prepend(list);
     }
 
+    // 한 그림의 한국어판과 영문판 등은 같은 자리로 묶는다. 좌우 방향키는
+    // 버전, PageUp·PageDown은 같은 구간의 다른 그림으로 이동한다.
+    const groupOf = trigger => trigger.closest("[data-img-switcher]") || trigger;
+    const visibleTrigger = item => item.matches(".zoom-trigger") ? item :
+      item.querySelector(':scope > [role="tabpanel"]:not([hidden]) .zoom-trigger');
+    function display(trigger) {
+      showImage(trigger);
+      mountVersions(trigger.closest("[data-img-switcher]"));
+      counter.textContent = (index + 1) + " / " + group.length;
+    }
+    function movePicture(direction) {
+      const next = (index + group.length + direction) % group.length;
+      const trigger = visibleTrigger(group[next]);
+      if (!trigger) return;
+      const focusStage = header.querySelector(".lightbox-switcher")?.contains(document.activeElement);
+      index = next;
+      display(trigger);
+      if (focusStage) stage.focus({ preventScroll: true });
+    }
+    arrows.firstElementChild.addEventListener("click", () => movePicture(-1));
+    arrows.lastElementChild.addEventListener("click", () => movePicture(1));
+    openPicture = (trigger, withNotes = false) => {
+      if (!trigger || dialog.open) return;
+      originalTrigger = trigger;
+      const section = trigger.closest("section[id]");
+      group = section ? [...new Set([...section.querySelectorAll(".zoom-trigger")].map(groupOf))] : [groupOf(trigger)];
+      index = group.indexOf(groupOf(trigger));
+      arrows.hidden = group.length < 2;
+      const key = section?.querySelector(":scope > .key-card");
+      toggle.hidden = !key;
+      if (key) {
+        const card = key.cloneNode(true);
+        card.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+        card.querySelector(".key-card-tag").textContent = section.querySelector("h2").textContent;
+        notes.replaceChildren(card);
+      }
+      setNotes(withNotes);
+      display(trigger);
+      dialog.showModal();
+      notes.scrollTop = 0;
+    };
     document.querySelectorAll(".zoom-trigger").forEach((trigger) => {
       trigger.setAttribute("aria-haspopup", "dialog");
-      trigger.addEventListener("click", () => {
-        showImage(trigger);
-        mountVersions(trigger.closest("[data-img-switcher]"));
-        dialog.showModal();
-      });
+      trigger.addEventListener("click", () => openPicture(trigger));
     });
 
     stage.addEventListener("click", () => dialog.close());
@@ -455,6 +535,12 @@
     dialog.addEventListener("pointermove", showControls);
     dialog.addEventListener("keydown", (event) => {
       showControls();
+      if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || notes.contains(event.target)) return;
+      if (group.length > 1 && ["PageUp", "PageDown"].includes(event.key)) {
+        event.preventDefault();
+        movePicture(event.key === "PageUp" ? -1 : 1);
+        return;
+      }
       const tabs = [...header.querySelectorAll('[role="tab"]')];
       if (!tabs.length) return;
       const current = tabs.findIndex((tab) => tab.tabIndex === 0);
@@ -471,18 +557,51 @@
       clearTimeout(hideTimer);
       // 버전을 바꿔 처음 누른 그림이 숨겨진 경우 현재 그림으로 초점을 돌린다.
       if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
-        shownTrigger?.focus({ preventScroll: true });
+        if (originalTrigger) visibleTrigger(groupOf(originalTrigger))?.focus({ preventScroll: true });
       }
+      setNotes(false);
+      notes.replaceChildren();
       stage.replaceChildren();
-      shownTrigger = null;
+      originalTrigger = shownTrigger = null;
+      group = [];
       clearVersions();
     });
+
+    // 공유 주소로 받은 파일명은 현재 구간에 실제로 있는 그림과 대조한다.
+    const url = new URL(location.href);
+    const file = url.searchParams.get("map");
+    if (file) {
+      const section = document.getElementById(url.hash.slice(1));
+      const trigger = section?.matches("section") && [...section.querySelectorAll(".zoom-trigger")].find(t => fileOf(t) === file);
+      if (trigger) {
+        const switcher = trigger.closest("[data-img-switcher]");
+        if (switcher) {
+          const panels = [...switcher.querySelectorAll(':scope > [role="tabpanel"]')];
+          switcher._selectVersion(panels.findIndex(p => p.contains(trigger)), false);
+        }
+        openPicture(trigger, url.searchParams.get("notes") === "1");
+        dialog.addEventListener("close", () => {
+          url.searchParams.delete("map");
+          url.searchParams.delete("notes");
+          history.replaceState(null, "", url);
+          section.scrollIntoView({ behavior: "instant" });
+          section.querySelector(".section-actions button")?.focus({ preventScroll: true });
+        }, { once: true });
+      }
+    }
   }
 
   /**
    * 2. 네임드별 역할 탭 전환 ([전체 흐름 / 기믹조 / 잡몹조])
    */
   function initTabs() {
+    // 역할 안내와 그림 전환 모두 탭과 패널을 양방향으로 연결한다.
+    for (const panel of document.querySelectorAll('[role="tabpanel"][aria-labelledby]')) {
+      const tab = document.getElementById(panel.getAttribute("aria-labelledby"));
+      if (tab?.getAttribute("role") !== "tab") continue;
+      panel.id ||= tab.id + "-panel";
+      tab.setAttribute("aria-controls", panel.id);
+    }
     const tabContainers = document.querySelectorAll("[data-tabs]");
 
     tabContainers.forEach((container) => {
@@ -562,10 +681,11 @@
       };
       if ("ResizeObserver" in window) {
         new ResizeObserver(sync).observe(wrapper);
+      } else {
+        sync();
       }
       window.addEventListener("resize", sync);
       wrapper.addEventListener("scroll", sync, { passive: true });
-      sync();
     });
   }
 
@@ -585,7 +705,8 @@
     dialog.className = "guide-menu";
     dialog.setAttribute("aria-labelledby", "guide-menu-label");
     dialog.setAttribute("closedby", "any");
-    dialog.innerHTML = '<header><h2 id="guide-menu-label"></h2><form method="dialog"><button class="hub-back-link">닫기</button></form></header><nav aria-label="전체 목차"></nav>';
+    dialog.innerHTML = '<header><h2 id="guide-menu-label"></h2><form method="dialog"><button class="hub-back-link">닫기</button></form></header>' +
+      '<a class="next-step" hidden><span>다음 미완료 구간</span><strong></strong></a><nav aria-label="전체 목차"></nav>';
     dialog.querySelector("h2").textContent = document.querySelector(".topbar-title").textContent + " 목차";
     const nav = dialog.querySelector("nav");
     for (const link of tabs.querySelectorAll("a")) {
@@ -600,6 +721,14 @@
     document.body.append(dialog);
     trigger.addEventListener("click", () => {
       const current = tabs.querySelector("[aria-current]")?.hash;
+      const next = dialog.querySelector(".next-step");
+      const remaining = document.querySelector('input[data-check-id^="enc-"]:not(:checked)');
+      const target = remaining && document.getElementById("sec-" + remaining.dataset.checkId.slice(4));
+      next.hidden = !target || !document.querySelector('input[data-check-id^="enc-"]:checked');
+      if (!next.hidden) {
+        next.href = "#" + target.id;
+        next.querySelector("strong").textContent = target.querySelector("h2").textContent;
+      }
       for (const a of nav.children) {
         if (a.hash === current) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
@@ -615,23 +744,33 @@
       }
     });
 
-    for (const section of document.querySelectorAll(".encounter-section")) {
-      const header = section.querySelector(".section-header");
+    for (const section of document.querySelectorAll("main > section[id], footer#sec-sources")) {
+      const header = section.querySelector(":scope > .section-header, :scope > .footer-sources > .section-header");
+      if (!header) continue;
       const actions = document.createElement("span");
       actions.className = "section-actions";
-      const figure = section.querySelector(":scope > .diagram-figure");
-      if (figure?.querySelector(".zoom-trigger")) {
-        const open = document.createElement("button");
-        open.type = "button";
-        open.textContent = "그림 보기";
-        open.setAttribute("aria-haspopup", "dialog");
-        open.addEventListener("click", () => {
-          const image = [...figure.querySelectorAll(".zoom-trigger")].find(el => !el.closest("[hidden]"));
-          image?.click();
-        });
-        actions.append(open);
+      const figure = section.matches(".encounter-section") && section.querySelector(":scope > .diagram-figure");
+      if (window.D2Site) {
+        const title = header.querySelector("h2")?.textContent || "";
+        actions.innerHTML = D2Site.share("#" + section.id, title, "구간 링크 복사");
+        const copy = actions.firstElementChild;
+        copy.title = "구간 링크 복사";
+        copy.replaceChildren();
       }
-      header.append(actions);
+      if (figure && figure.querySelector(".zoom-trigger") && openPicture) {
+        for (const [label, withNotes] of [["그림 보기", false], ["그림과 핵심", true]]) {
+          const open = document.createElement("button");
+          open.type = "button";
+          open.textContent = label;
+          open.setAttribute("aria-haspopup", "dialog");
+          open.addEventListener("click", () => {
+            const image = [...figure.querySelectorAll(".zoom-trigger")].find(el => !el.closest("[hidden]"));
+            openPicture(image, withNotes);
+          });
+          actions.append(open);
+        }
+      }
+      if (actions.childElementCount || section.matches(".encounter-section")) header.append(actions);
     }
   }
 
@@ -656,7 +795,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return {};
         const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === "object" ? parsed : {};
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
       } catch (_err) {
         return {};
       }
@@ -754,6 +893,10 @@
    * 5. 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드
    */
   function initNavigation() {
+    // 브라우저가 최초 해시를 배치한 뒤부터 사용자 목차 이동만 부드럽게 한다.
+    window.addEventListener("load", () => requestAnimationFrame(() => {
+      document.documentElement.classList.add("in-guide");
+    }), { once: true });
     const topbarNav = document.querySelector(".topbar-nav, .mobile-nav");
     const topbarTabs = document.querySelector(".topbar-tabs, .mobile-scroll-tabs");
     const navLinks = Array.from(document.querySelectorAll(".sidebar-nav a, .topbar-tabs a, .mobile-scroll-tabs a"));
@@ -882,8 +1025,12 @@
       ? Array.from(topbarTabs.querySelectorAll("a[href^='#']")).pop()?.getAttribute("href")
       : null;
     let activeId;
-    let clickedId = null;
+    const linkedTab = () => navLinks.find(link => link.hash === location.hash)?.hash.slice(1) || null;
+    // 출처와 체크리스트가 동시에 보이는 창에서도 공유받은 탭을 유지한다.
+    let clickedId = performance.getEntriesByType("navigation")[0]?.type === "navigate" ? linkedTab() : null;
     let clickY = null;
+    const layout = () => [innerWidth, innerHeight, getComputedStyle(root).fontSize].join("/");
+    let viewport = layout();
     let settleTimer = 0;
     let ticking = false;
 
@@ -918,6 +1065,20 @@
       requestAnimationFrame(refresh);
     }
 
+    // 모니터를 옮기거나 글자 크기를 조정하면 같은 스크롤 높이가 전혀 다른 구간이 된다.
+    // 사용자가 목차에서 연 위치만 다시 맞춘다. 휠·터치·키보드로 읽기 시작하면 따라가지 않는다.
+    function layoutChanged() {
+      const next = layout();
+      if (viewport !== next) {
+        viewport = next;
+        if (clickedId && !document.querySelector("dialog[open]")) {
+          document.getElementById(clickedId)?.scrollIntoView({ behavior: "instant" });
+          clickY = window.scrollY;
+        }
+      }
+      requestRefresh();
+    }
+
     // 링크 이동이 끝난 위치를 기록 — 그 뒤로 위치가 바뀌면(직접 스크롤·찾기 등) 위치 기준으로 돌아감.
     // scrollend를 지원하면 그걸로(부드러운 스크롤 도중 잠깐 멈칫해도 끝으로 오인하지 않음), 아니면 160ms 정지로 판단
     const hasScrollEnd = "onscrollend" in window;
@@ -930,9 +1091,26 @@
       settleTimer = setTimeout(markSettled, 160);
     }
     if (hasScrollEnd) window.addEventListener("scrollend", markSettled);
+    function atLinkedSection() {
+      // 글꼴 전환과 고정 바 높이 보정도 scroll을 일으킨다. 구간 제목이 기준선에
+      // 그대로 있거나 문서 끝이라 더 올리지 못한 경우는 직접 스크롤한 것이 아니다.
+      const target = document.getElementById(clickedId);
+      if (!target) return false;
+      const top = target.getBoundingClientRect().top;
+      const line = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      return Math.abs(top - line) <= 10 ||
+        (top >= line && top < innerHeight && innerHeight + scrollY >= root.scrollHeight - 2);
+    }
+    window.addEventListener("hashchange", () => {
+      clickedId = linkedTab();
+      clickY = null;
+      armSettle();
+      requestRefresh();
+    });
 
     function releaseClick(event) {
-      if (event && event.target instanceof Element && event.target.closest(".topbar-nav, .mobile-nav")) return;
+      if (event && event.target instanceof Element && event.target.closest(".topbar-nav, .mobile-nav, dialog")) return;
+      if (event?.type === "keydown" && !["ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown", " "].includes(event.key)) return;
       if (!clickedId) return;
       clickedId = null;
       clickY = null;
@@ -940,8 +1118,10 @@
     }
 
     document.addEventListener("click", (event) => {
-      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      const link = event.target instanceof Element ? event.target.closest('a[href*="#"]') : null;
       if (!link || event.defaultPrevented) return;
+      if (link.origin !== location.origin || link.pathname !== location.pathname ||
+          link.search !== location.search || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       let id = link.hash.slice(1);
       try {
         id = decodeURIComponent(id);
@@ -957,7 +1137,8 @@
     window.addEventListener(
       "scroll",
       () => {
-        if (clickedId && clickY !== null && Math.abs(window.scrollY - clickY) > 4) {
+        if (clickedId && clickY !== null && Math.abs(window.scrollY - clickY) > 4 &&
+            viewport === layout() && !atLinkedSection()) {
           clickedId = null;
           clickY = null;
         }
@@ -969,10 +1150,10 @@
     window.addEventListener("wheel", releaseClick, { passive: true });
     window.addEventListener("touchstart", releaseClick, { passive: true });
     window.addEventListener("keydown", releaseClick);
-    window.addEventListener("resize", requestRefresh);
+    window.addEventListener("resize", layoutChanged);
     // 핵심만 보기·펼치기처럼 스크롤 없이 본문 높이만 바뀌어도 다시 계산
     if ("ResizeObserver" in window) {
-      new ResizeObserver(requestRefresh).observe(document.querySelector("main") || document.body);
+      new ResizeObserver(layoutChanged).observe(document.querySelector("main") || document.body);
     }
     requestRefresh();
   }

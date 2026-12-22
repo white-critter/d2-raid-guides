@@ -10,9 +10,10 @@
 @layer reset {
   html {
     color-scheme: dark;
-    scroll-behavior: smooth;
     scroll-padding-top: calc(70px * var(--page-scale));
   }
+  /* 직접 주소로 들어오면 긴 본문을 지나가지 않고 바로 해당 구간에서 시작한다. */
+  html.in-guide { scroll-behavior: smooth; }
 
   body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
     margin: 0;
@@ -62,6 +63,14 @@
     color: var(--ink-primary);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  :where(p, figcaption, li, dd, td, small, .section-lead, .arm-help, .dex-help, .wp-src,
+         .gear-links, .guide-footer, #fit-effects, .suit-set) a:not(.dex-item, .go-links a, .overview-list a) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
   }
 
   code {
@@ -1602,6 +1611,11 @@
     text-wrap: balance;
   }
 
+  /* 네 칸 드랍 표에서 방어구 이름이 한 단어씩 꺾이지 않게 한다. */
+  #sec-loot .data-table thead th:nth-child(3):nth-last-child(2) {
+    min-inline-size: 6.8em;
+  }
+
   .data-table tbody th,
   .data-table tbody td {
     padding: 12px 16px;
@@ -1788,7 +1802,8 @@
     inset: 16px 18px auto;
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 10px;
+    flex-wrap: wrap;
     pointer-events: none;
   }
 
@@ -1842,11 +1857,168 @@
     text-wrap: pretty;
   }
 
-  #lightbox.is-idle:not(:has(.lightbox-header :is(:hover, :focus-visible))) {
+  .lightbox-tools, .lightbox-arrows:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lightbox-tools {
+    margin-inline-start: auto;
+    pointer-events: auto;
+    flex-wrap: wrap;
+    border-radius: var(--radius-sm);
+    color: var(--ink-secondary);
+    background: rgb(12 16 33 / 96%);
+    font-weight: 650;
+    box-shadow: 0 3px 14px #0005;
+  }
+  .lightbox-tools button {
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: 9px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    background: var(--bg-rail);
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+  .lightbox-tools button:hover, .lightbox-tools button[aria-pressed=true] {
+    color: var(--accent-nav);
+    border-color: var(--accent-nav-border);
+    background: var(--bg-elevated);
+  }
+  .lightbox-arrows span { font-variant-numeric: tabular-nums; }
+  .lightbox-header .lightbox-close-btn { margin-inline-start: 0; }
+  .lightbox-switcher { flex: 0 1 auto; }
+  #lightbox.is-idle:not(.with-notes):not(:has(.lightbox-header :is(:hover, :focus-visible))) {
     :is(.lightbox-header, #lightbox-caption) { opacity: 0; }
-    :is(.lightbox-switcher, .lightbox-close-btn) { pointer-events: none; }
+    :is(.lightbox-switcher, .lightbox-tools, .lightbox-close-btn) { pointer-events: none; }
   }
 
+}
+@layer modes {
+  /* 원래 그림만 보는 화면은 그대로 창 전체를 사용한다. 두 자료를 같이
+     보는 동안에는 단추와 캡션이 그림의 가장자리를 가리지 않게 배치한다. */
+  #lightbox.with-notes[open] {
+    display: grid;
+    grid-template-areas: "bar bar" "picture notes" "caption notes";
+    grid-template-columns: minmax(0, 1fr) clamp(420px, 35%, 690px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px 18px;
+    padding: 14px 18px;
+  }
+  #lightbox.with-notes .lightbox-header {
+    grid-area: bar;
+    position: static;
+    align-items: center;
+  }
+  #lightbox.with-notes .lightbox-viewer {
+    grid-area: picture;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+  #lightbox.with-notes #lightbox-caption {
+    grid-area: caption;
+    position: static;
+    max-inline-size: 100%;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink-secondary);
+    padding: 0 4px;
+  }
+  #lightbox-notes {
+    grid-area: notes;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--bg-surface);
+    border-radius: var(--radius);
+    scrollbar-width: thin;
+  }
+  #lightbox-notes .key-card {
+    display: block;
+    margin: 0;
+    padding: 20px;
+    border: 0;
+    background: transparent;
+  }
+  #lightbox-notes .key-card-tag { font-size: 1.125rem; }
+  #lightbox-notes .key-goal { font-size: 1.5rem; }
+  #lightbox-notes .key-steps {
+    border: 0;
+    padding: 0;
+    margin-block: 0 14px;
+    gap: 3px;
+  }
+  #lightbox-notes .key-steps li { grid-template-columns: 32px minmax(0,1fr); padding-block: 6px; }
+  #lightbox-notes .key-fact { padding: 7px 10px; }
+  #lightbox-notes .key-fact dt { min-inline-size: 2.2em; }
+  @media (max-height: 940px) and (min-aspect-ratio: 5/4) and (min-width: 941px) {
+    /* 창이 낮을 때만 단계 제목과 설명을 이어서 쓴다. 글자 크기와 그림 비율은 유지한다. */
+    #lightbox.with-notes[open] {
+      grid-template-columns: minmax(0, 1fr) clamp(445px, 41%, 730px);
+      padding: 10px 12px;
+      gap: 8px 14px;
+    }
+    #lightbox.with-notes[open]:has(.key-facts > :nth-child(4)) {
+      grid-template-columns: minmax(0, 1fr) clamp(460px, 43%, 730px);
+    }
+    #lightbox-notes .key-card { padding: 10px 12px; line-height: 1.4; }
+    #lightbox-notes .key-card-tag { line-height: 1.24; }
+    #lightbox-notes .key-goal { margin-block: 4px; line-height: 1.29; }
+    #lightbox-notes .key-roles { margin-block: 5px; line-height: 1.37; }
+    #lightbox-notes .key-steps { gap: 0; margin-block-end: 4px; }
+    #lightbox-notes .key-steps li {
+      position: relative;
+      display: block;
+      padding-block: 3px;
+      padding-inline-start: 41px;
+      min-block-size: 40px;
+      line-height: 1.34;
+    }
+    #lightbox-notes .key-steps li::before { position: absolute; inset: 2px auto auto 0; }
+    #lightbox-notes .key-step-title { margin-inline-end: 3px; }
+    #lightbox-notes .key-step-desc { line-height: 1.36; }
+    #lightbox-notes .key-facts { gap: 3px; }
+    #lightbox-notes .key-fact { padding: 3px 7px; gap: 7px; line-height: 1.36; }
+    #lightbox-notes .key-fact dt { min-inline-size: 2em; }
+    @media (max-height: 750px) {
+      #lightbox.with-notes[open]:has(.key-facts > :nth-child(4)) {
+        grid-template-columns: minmax(0, 1fr) clamp(460px, 47.5%, 730px);
+      }
+      #lightbox-notes .key-goal { text-wrap: wrap; }
+      #lightbox-notes .key-card-tag { line-height: 1.2; }
+    }
+  }
+  @media (max-aspect-ratio: 5/4), (max-width: 940px) {
+    #lightbox.with-notes[open] {
+      grid-template-areas: "bar" "picture" "caption" "notes";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto fit-content(min(52dvb, 780px));
+      padding: 12px;
+      gap: 10px;
+    }
+    #lightbox-notes .key-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 18px;
+      align-items: start;
+    }
+    #lightbox-notes :is(.key-card-tag, .key-goal, .key-roles, .key-facts) { grid-column: 1; }
+    #lightbox-notes .key-steps { grid-column: 2; grid-row: 1 / span 5; }
+  }
+  @media (max-aspect-ratio: 5/4) and (max-height: 1350px) {
+    #lightbox-notes .key-card { padding: 14px; }
+    #lightbox-notes .key-goal, #lightbox-notes .key-roles { margin-block: 4px; }
+    #lightbox-notes .key-facts { gap: 4px; }
+    #lightbox-notes .key-fact { padding-block: 5px; }
+    #lightbox-notes .key-steps { margin-block-end: 0; }
+  }
+
+}
+@layer components {
   .section-expand-btn {
     display: none;
     inline-size: 100%;
@@ -2289,6 +2461,18 @@
     scroll-padding-top: 78px;
   }
   .guide-menu::backdrop { background: #060818bb; }
+  .guide-menu[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .guide-menu > :is(header, .next-step) { flex: none; }
+  .guide-menu nav {
+    min-block-size: 0;
+    padding: 4px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
   .guide-menu header {
     position: sticky;
     top: 0;
@@ -2314,6 +2498,8 @@
   .guide-menu a span { color: var(--accent-nav); font-weight: 720; }
   .guide-menu a:is(:hover,:focus-visible,[aria-current]) { background: var(--bg-elevated); }
   .guide-menu a[aria-current] span { color: var(--accent-goal); }
+  .guide-menu .next-step { background: var(--accent-nav-soft); color: var(--ink-primary); }
+  .guide-menu .next-step[hidden] { display: none; }
   .section-actions {
     display: flex;
     gap: 8px;

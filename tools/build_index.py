@@ -1,4 +1,4 @@
-"""허브 검색과 장비 도감의 역방향 링크를 만든다. 공략·장비 생성 후 실행."""
+"""사이트 통합 검색, 체크리스트 연결과 장비 도감의 역방향 링크를 만든다."""
 import html
 import json
 import re
@@ -17,19 +17,101 @@ def plain(value):
     return " ".join(html.unescape(re.sub(r"<[^>]*>", "", value)).split())
 
 
+def check_catalogs(dex, armor, exotic, builds):
+    """화면·즐겨찾기에서 쓰는 키가 유일하고 서로 같은 장비를 가리켜야 한다."""
+    versions = [v for w in dex["weapons"] for v in w["v"]]
+    for label, ids in (
+        ("무기 버전", [v["h"] for v in versions]),
+        ("퍽", [p["en"] for p in dex["perks"]]),
+        ("세트", [s["h"] for s in armor["sets"]]),
+        ("경이 방어구", [a["h"] for a in exotic["items"]]),
+        ("빌드", [b["id"] for b in builds["builds"]]),
+    ):
+        if not all(ids) or len(ids) != len(set(ids)):
+            raise ValueError(f"{label} 링크 키 누락 또는 중복")
+    weapons = {v["h"]: w["n"] for w in dex["weapons"] for v in w["v"]}
+    for w in dex["weapons"]:
+        if w.get("x"):
+            continue
+        labels = {(v["s"], v["el"], v.get("variant")) for v in w["v"]}
+        if len(labels) != len(w["v"]):
+            raise ValueError(f'{w["n"]} 버전 표시가 겹칩니다.')
+        for v in w["v"]:
+            for side in ("a", "b"):
+                if not v.get(side) or any(i not in range(len(dex["perks"])) for i in v[side]):
+                    raise ValueError(f'{w["n"]} {v["h"]} 퍽 칸 확인 필요 {side}')
+                if not set(v.get("rec", {}).get(side, [])) <= set(v[side]):
+                    raise ValueError(f'{w["n"]} {v["h"]} 해당 버전에 없는 추천 퍽 {side}')
+            for side, p, h in v.get("elsewhere", []):
+                target = next((other for other in w["v"] if other["h"] == h), None)
+                if (side not in ("a", "b") or p in v[side] or not target or p not in target[side]
+                        or p in target.get("x", [])):
+                    raise ValueError(f'{w["n"]} {v["h"]} 다른 버전의 추천 퍽 확인 필요 {h}')
+    for a in exotic["items"]:
+        if a["s"] != 4:
+            continue
+        cols = a["cols"]
+        if len(cols) != 2 or any(len(col) != 8 or len(set(col)) != 8 for col in cols):
+            raise ValueError(f'{a["n"]} 정신 칸 누락 또는 중복')
+        if {r for p in a["picks"] for r in p["roles"]} != set(exotic["roles"]):
+            raise ValueError(f'{a["n"]} 상황별 비교 목록 확인 필요')
+        for p in a["picks"]:
+            if len(p["pair"]) != 2 or any(h not in col for h, col in zip(p["pair"], cols)):
+                raise ValueError(f'{a["n"]} {p["n"]} 장착 불가')
+    sets = {s["h"]: s["n"] for s in armor["sets"]}
+    for s in armor["sets"]:
+        if [b["n"] for b in s["b"]] != [2, 4] or len(s["i"]) != 3 or any(len(c) != 5 for c in s["i"]):
+            raise ValueError(f'{s["n"]} 세트 보너스 또는 부위 누락')
+    for b in builds["builds"]:
+        for h, n, label in b["set"]:
+            if sets.get(h) != label or n not in (2, 4):
+                raise ValueError(f'{b["id"]} 세트 연결 오류 {h} {label} {n}')
+        for w in b["w"]:
+            if weapons.get(str(w["h"])) != w["n"]:
+                raise ValueError(f'{b["id"]} 무기 연결 오류 {w["n"]}')
+
+
+def guide_cards(guides):
+    """메인 카드의 제목과 보상 표기를 다른 화면의 검색에도 그대로 사용한다."""
+    source = (ROOT / "index.html").read_text(encoding="utf-8")
+    cards = []
+    for kind in ("raids", "dungeons", "missions", "secrets"):
+        block = source.split(f'<div id="{kind}" class="list-panel"', 1)[1].split("</section>", 1)[0]
+        entries = re.findall(r'<a href="\./([^"]+)" class="raid-card[^"]*">(.*?)</a>', block, re.S)
+        if not entries:
+            raise ValueError(f"메인 카드 없음 {kind}")
+        for path, markup in entries:
+            slug = path.split("#")[0].rstrip("/")
+            if slug not in guides:
+                raise ValueError(f"카드와 연결된 공략 없음 {path}")
+            title = plain(re.search(r"<h2>(.*?)</h2>", markup, re.S)[1])
+            tags = re.search(r'<ul class="chip-row">(.*?)</ul>', markup, re.S)
+            labels = re.findall(r"<li\b[^>]*>(.*?)</li>", tags[1], re.S) if tags else []
+            cards.append([kind, title, path, [plain(s) for s in labels]])
+    return cards
+
+
 def indexes():
     dex, armor, builds = data("weapons"), data("armor"), data("builds")
     exotic = data("exotic-armor")
+    check_catalogs(dex, armor, exotic, builds)
     by_id = {a["h"]: a for a in exotic["items"]}
     by_name = {(exotic["classes"][a["c"]], a["n"]): a["h"] for a in exotic["items"]}
     guides = {}
     rewards = []
     links = {"drops": {}, "sets": {}, "buildWeapons": {}, "buildSets": {}, "quests": {},
-             "buildExotics": {}, "exoticQuests": {}, "exoticWeapons": {}}
+             "buildExotics": {}, "exoticQuests": {}, "exoticWeapons": {}, "weaponExotics": {},
+             "spiritStats": exotic["spiritStats"],
+             "armorChoices": [[a["h"], a["n"], a["c"], a["s"], a["ic"]] for a in exotic["items"]],
+             "spiritPairs": {a["h"]: [[*p["pair"], p["n"]] for p in a["picks"]]
+                             for a in exotic["items"] if a.get("picks")},
+             "spiritChoices": {a["h"]: [{h: exotic["spirits"][str(h)]["n"] for h in col}
+                                         for col in a["cols"]] for a in exotic["items"] if a.get("cols")}}
     weapon_ids = {w["n"]: w["v"][0]["h"] for w in dex["weapons"]}
     for a in exotic["items"]:
         for name in a.get("weapons", []):
             links["exoticWeapons"][name] = weapon_ids[name]
+            links["weaponExotics"].setdefault(name, []).append([a["h"], a["n"]])
     mastery = json.loads((ROOT / "tools/missions/subclass-mastery.json").read_text(encoding="utf-8"))
     for row in mastery["loot"]["armor_rewards"]:
         for item in row["items"]:
@@ -44,12 +126,16 @@ def indexes():
         name = plain(re.search(r'class="topbar-title">(.+?)</', source)[1])
         nav = re.search(r'<nav class="topbar-tabs".*?</nav>', source, re.S)[0]
         sections = []
+        terms = {}
         for sid, label in re.findall(r'<a [^>]*href="#([^"]+)"[^>]*>(.*?)</a>', nav, re.S):
-            section = re.search(r'<section id="' + re.escape(sid) + r'".*?</section>', source, re.S)
+            tag = "footer" if sid == "sec-sources" else "section"
+            section = re.search(rf'<{tag} id="{re.escape(sid)}".*?</{tag}>', source, re.S)
             if not section:
                 raise ValueError(f"{slug} 목차 대상 없음 #{sid}")
             title = plain(re.search(r"<h2\b[^>]*>(.*?)</h2>", section[0], re.S)[1])
             sections.append([sid, plain(label), title])
+            if sid == "sec-challenges":
+                terms[sid] = [plain(t) for t in re.findall(r'<div class="challenge-head">.*?<h3>(.*?)</h3>', section[0], re.S)]
             if sid == "sec-loot":
                 for key, pattern in (("drops", "weapons/#w="), ("sets", "armor/#s")):
                     for h in re.findall(pattern + r'(\d+)"', section[0]):
@@ -60,7 +146,11 @@ def indexes():
             if f'exotic-armor/#a={h}"' not in source:
                 raise ValueError(f"{slug} 경이 방어구 도감 연결 누락 {item}")
             rewards.append([plain(item), plain(job), slug])
-        guides[slug] = {"name": name, "sections": sections}
+        checks = re.findall(r'<input\b[^>]*data-check-id="([^"]+)"', source)
+        key = re.search(r'<body\b[^>]*data-storage-key="([^"]+)"', source)[1]
+        if not checks or len(checks) != len(set(checks)) or any(g["key"] == key for g in guides.values()):
+            raise ValueError(f"체크리스트 번호 또는 진행도 저장 키 확인 필요 {slug}")
+        guides[slug] = dict(name=name, sections=sections, terms=terms, key=key, checks=checks)
 
     quests = json.loads((ROOT / "tools" / "secret_quests.json").read_text(encoding="utf-8"))
     for quest in quests:
@@ -76,22 +166,58 @@ def indexes():
         if not w.get("x"):
             for v in w["v"]:
                 if v["h"] in links["drops"]:
-                    rewards.append([w["n"], "드랍", links["drops"][v["h"]][0]])
+                    slug = links["drops"][v["h"]][0]
+                    rewards.append([w["n"], "획득" if slug.startswith("missions/") else "드랍", slug])
                     break
+
+    # 빌드명에 속성이 없더라도 '전기 타이탄', '헌터 태양' 등으로 찾을 수 있게 한다.
+    def build_aliases(b):
+        subclass = builds["sub"][f'{b["c"]}.{b["el"]}'][1]
+        items = [b.get("sup"), *b["ab"], *b["as"], *b["fr"]]
+        for x in b["ex"]:
+            items.extend((x["h"], *x.get("sp", [])))
+        aliases = [*b["al"], *b["use"], subclass]
+        aliases.extend(builds["items"][str(h)][0] for h in items if h)
+        aliases.extend(w["n"] for w in b["w"])
+        aliases.extend(s[2] for s in b["set"])
+        return list(dict.fromkeys(aliases))
+
+    # 무기·시즌을 가로질러 조합을 만들지 않는다. 상세 도감 없이도 통합 검색에서
+    # 두 퍽의 순서와 출시 이력을 판별하도록 3번 번호별 4번 번호만 담는다.
+    rolls = {}
+    for w in dex["weapons"]:
+        if w.get("x"):
+            continue
+        for v in w["v"]:
+            unavailable = set(v.get("x", []))
+            for left in set(v["a"]) - unavailable:
+                rolls.setdefault(left, set()).update(set(v["b"]) - unavailable)
 
     # 검색에는 이름과 연결에 필요한 번호만 싣는다. 전체 도감은 각 도구에서만 읽는다.
     search = {
         "guides": guides,
+        "cards": guide_cards(guides),
         "rewards": rewards,
-        "weapons": [[w["n"], w["v"][0]["h"], w.get("guide", "")] for w in dex["weapons"]],
+        "xur": [v["h"] for w in dex["weapons"] for v in w["v"] if v.get("xur")],
+        "weapons": [[w["n"], w["v"][0]["h"], w.get("guide", ""), w["t"], w["en"],
+                     [[v["h"], v.get("s", ""), dex["el"][str(v["el"])]]
+                      + ([v["variant"]] if v.get("variant") else ["고정 퍽"] if v.get("fixed") else []) for v in w["v"]],
+                     [dex["el"][str(w["v"][0]["el"])], dex["am"][str(w["am"])]] + (["경이"] if w.get("x") else [])]
+                    for w in dex["weapons"]],
         "perks": [p["n"] for p in dex["perks"]],
-        "sets": [[s["n"], s["h"]] for s in armor["sets"]],
+        "perkEn": [p["en"] for p in dex["perks"]],
+        "perkKind": [("기원 속성" if p.get("o") else "·".join(p["t"])) for p in dex["perks"]],
+        "rolls": {i: sorted(ids) for i, ids in rolls.items() if ids},
+        "sets": [[s["n"], s["h"], s["en"], s["src"], [b["p"] for b in s["b"]]] for s in armor["sets"]],
         "exoticArmor": [[a["n"], a["h"], a["c"], a["en"], "|".join(p["n"] for p in exotic["aeon"])
-                         if a.get("aeon") else a.get("perk", {}).get("n", "")]
+                         if a.get("aeon") else a.get("perk", {}).get("n", ""), a["slot"], a["uses"]]
                         for a in exotic["items"]],
         "spirits": [[exotic["spirits"][str(h)]["n"], a["n"], a["h"], side, h]
                     for a in exotic["items"] for side, col in zip("lr", a.get("cols", [])) for h in col],
-        "builds": [[b["n"], b["id"], b["c"], b["al"]] for b in builds["builds"]],
+        "roles": exotic["roles"],
+        "picks": [[p["n"], a["n"], a["h"], p["pair"], p["kit"], p["roles"]]
+                  for a in exotic["items"] for p in a.get("picks", [])],
+        "builds": [[b["n"], b["id"], b["c"], build_aliases(b), b["el"]] for b in builds["builds"]],
     }
     for b in builds["builds"]:
         for i, x in enumerate(b["ex"]):

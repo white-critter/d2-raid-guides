@@ -4,14 +4,13 @@
   "use strict";
   const D = window.D2_BUILDS;
   const $ = (id) => document.getElementById(id);
-  if (!D) {
-    $("status").textContent = "빌드 자료(data.js)를 불러오지 못했습니다. 새로 고침해 보세요.";
+  if (!D || !window.D2Site) {
+    $("status").textContent = "빌드 목록을 불러오지 못했습니다. 새로고침해 보세요.";
     return;
   }
   const ICON = "https://www.bungie.net/common/destiny2_content/icons/";
   const POST = "https://gall.dcinside.com/mgallery/board/view/?id=destiny&no=";
-  const CLASSES = ["타이탄", "헌터", "워록"];
-  const ELS = { arc: ["전기", 2], solar: ["태양", 3], void: ["공허", 4], stasis: ["시공", 6], strand: ["초월", 7], prism: ["프리즘", 9] };
+  const { jobs: CLASSES, elements: ELS, buildTerms, subclassOf } = D2Site;
   const PARTS = ["머리", "팔", "가슴", "다리", "직업"];
   const SLOTS = ["물리", "원소", "중화기"];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -20,20 +19,13 @@
   const elIcon = (k, size) => img(D.sub[`0.${k}`][2], size, "el-ic");
 
   /* ── 검색 ────────────────────────────────────────────────── */
-  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-  const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s·:'"’.,()\-/+]/g, "");
-  const chosung = (s) =>
-    Array.from(norm(s), (c) => {
-      const n = c.charCodeAt(0) - 0xac00;
-      return n >= 0 && n < 11172 ? CHO[Math.floor(n / 588)] : c;
-    }).join("");
+  const { searchable, matchesText } = D2Site;
   const name = (h) => D.items[h][0];
   const byId = new Map(D.builds.map((b) => [b.id, b]));
   for (const b of D.builds) {
     const main = [b.n, ...b.al, ...b.ex.flatMap((x) => [name(x.h), ...(x.sp || []).map(name)]), ...b.w.map((w) => w.n), ...b.set.map((s) => s[2])];
-    const more = [CLASSES[b.c], el(b)[0], b.one, ...b.use, ...[b.sup, ...b.ab, ...b.as, ...b.fr].filter(Boolean).map(name), b.art ? name(b.art.h) : "", ...b.src.flatMap((s) => [s.t, s.by])];
-    b.key = norm([...main, ...more].join("|"));
-    b.cho = main.map(chosung).join("|");
+    const more = [...buildTerms(b.c, b.el), b.one, ...b.use, ...[b.sup, ...b.ab, ...b.as, ...b.fr].filter(Boolean).map(name), b.art ? name(b.art.h) : "", ...b.src.flatMap((s) => [s.t, s.by])];
+    Object.assign(b, searchable([...main, ...more, D.sub[`${b.c}.${b.el}`][1]].join("|")));
     b.up = Math.max(...b.src.map((s) => s.up));
     b.at = b.src.reduce((m, s) => (s.at > m ? s.at : m), "");
     b.pic = b.ex[0] ? D.items[b.ex[0].h][1] : b.w[0]?.ic || D.items[b.sup][1];
@@ -66,10 +58,6 @@
   }
 
   /* ── 목록 ────────────────────────────────────────────────── */
-  const matches = (b, s, c = s.c) => {
-    const key = norm(s.q);
-    return (!c || String(b.c) === c) && (!s.el || b.el === s.el) && (!s.u || b.use.includes(s.u)) && (!key || (/^[ㄱ-ㅎ]+$/.test(key) ? b.cho : b.key).includes(key));
-  };
   const item = (b) => `<li><a class="dex-item" href="${esc(toUrl({ ...S, b: b.id }))}" data-b="${b.id}" data-el="${el(b)[1]}"${b.id === S.b ? ' aria-current="true"' : ""}>
     ${img(b.pic, 48)}<strong>${esc(b.n)}</strong><small><span class="el">${el(b)[0]}</span> ${S.c ? "" : `${CLASSES[b.c]}, `}${esc(b.use.join(", "))}</small>
     <span class="bld-up" title="갤러리 추천 수">추천 ${b.up}</span></a></li>`;
@@ -77,12 +65,15 @@
     `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span><div class="fgroup-items">${list
       .map(([v, t]) => `<button type="button" class="fchip" data-f="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${k === "el" && v ? elIcon(v, 18) : ""}${t}</button>`).join("")}</div></div>`;
   const drawList = () => {
-    const rows = D.builds.filter((b) => matches(b, S)).sort((a, b) => (S.o === "up" ? b.up - a.up : 0) || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+    const sub = subclassOf(S.q);
+    const all = D.builds.filter(b => (!S.el || b.el === S.el) && (!S.u || b.use.includes(S.u)) &&
+      (sub ? b.c + "." + b.el === sub : matchesText(b, S.q)));
+    const rows = all.filter(b => !S.c || String(b.c) === S.c).sort((a, b) => (S.o === "up" ? b.up - a.up : 0) || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
     $("classes").innerHTML = [["", "전체"], ...CLASSES.map((n, i) => [String(i), n])]
-      .map(([v, t]) => `<button type="button" class="fchip" data-f="c" data-v="${v}" aria-pressed="${S.c === v}">${t} <b>${D.builds.filter((b) => matches(b, S, v)).length}</b></button>`).join("");
+      .map(([v, t]) => `<button type="button" class="fchip" data-f="c" data-v="${v}" aria-pressed="${S.c === v}">${t} <b>${v ? all.filter(b => String(b.c) === v).length : all.length}</b></button>`).join("");
     $("filters").innerHTML = FILTERS.map(chips).join("");
     $("status").textContent = `${S.c ? CLASSES[S.c] : "전체"} 빌드 ${rows.length}개`;
-    const other = D.builds.filter((b) => matches(b, S, "")).length;
+    const other = all.length;
     $("list").innerHTML = rows.length
       ? rows.map(item).join("")
       : `<li class="bld-none"><p>조건에 맞는 빌드가 없습니다.</p>${other ? `<button type="button" class="link-btn" data-f="c" data-v="">다른 직업에서 ${other}개 보기</button>` : '<button type="button" class="link-btn" data-reset>검색·거르기 모두 지우기</button>'}</li>`;
@@ -107,7 +98,10 @@
   // 다섯 칸에 무엇을 입는지: 세트 조각 수만큼 + 경이 한 칸
   const armor = (b) => {
     const n = b.set.reduce((t, s) => t + s[1], 0);
-    return `<div class="suit">${b.set.map((s, i) => `<div class="suit-set" data-i="${i}" style="--n:${s[1]}"><i></i><a href="../armor/#s${s[0]}">${esc(s[2])}</a> <b>${s[1]}세트</b></div>`).join("")}${n < 4 ? `<div class="suit-set suit-any" style="--n:${4 - n}"><i></i>${n ? "정해 둔 것 없음" : "정해 둔 세트 없음"}</div>` : ""}<div class="suit-set suit-exo" style="--n:1"><i></i>경이</div></div>`;
+    const ex = b.ex[0];
+    const fit = n === 4 ? D2Site.outfit(b.c, ex?.h, ex?.sp, b.set.map(s => s[0])) : "";
+    return `<div class="suit">${b.set.map((s, i) => `<div class="suit-set" data-i="${i}" style="--n:${s[1]}"><i></i><a href="../armor/#s${s[0]}">${esc(s[2])}</a> <b>${s[1]}세트</b></div>`).join("")}${n < 4 ? `<div class="suit-set suit-any" style="--n:${4 - n}"><i></i>${n ? "정해 둔 것 없음" : "정해 둔 세트 없음"}</div>` : ""}<div class="suit-set suit-exo" style="--n:1"><i></i>경이</div></div>` +
+      (fit ? `<a class="bd-outfit" href="../armor/${esc(fit)}">이 구성으로 세트 맞추기 →</a>` : "");
   };
   const exoticUrl = (x) => "../exotic-armor/#a=" + x.h + (x.sp?.length ? "&l=" + x.sp[0] + "&r=" + x.sp[1] : "");
   const exotic = (b) =>
@@ -149,7 +143,7 @@
       <header class="bd-head">${img(b.pic, 84)}
         <div><h2>${esc(b.n)}</h2><p class="bd-sub"><span class="el">${elIcon(b.el, 22)}${en} ${CLASSES[b.c]}</span>${b.use.map((u) => `<span class="mark${u === "PvP" ? " mark-pvp" : ""}">${esc(u)}</span>`).join("")}${
           b.al.length ? `<span class="bd-al">갤러리에서는 ${b.al.map((a) => `‘${esc(a)}’`).join(", ")}</span>` : ""}</p></div>
-        <div class="bd-act"><a class="vbtn" href="${esc(dimUrl(b))}" target="_blank" rel="noopener noreferrer">DIM으로 열기</a><button type="button" class="vbtn vbtn-ghost" data-copy="${b.id}">링크 복사</button></div>
+        <div class="bd-act">${D2Site.pin("b/" + b.id, b.n)}<a class="vbtn" href="${esc(dimUrl(b))}" target="_blank" rel="noopener noreferrer">DIM으로 열기</a>${D2Site.share("#b=" + b.id, b.n)}</div>
       </header>
       <div class="bd-top">
         <section class="bd-how" aria-labelledby="h-how"><p class="bd-one">${esc(b.one)}</p>
@@ -195,7 +189,10 @@
       drawList();
     }
     history[push ? "pushState" : "replaceState"](null, "", toUrl(S));
-    if (rows.length) drawDetail();
+    if (rows.length) {
+      drawDetail();
+      D2Site.revealRow($("list"));
+    }
     else {
       shown = null;
       document.title = "검색 결과 없음 | 빌드 목록";
@@ -243,8 +240,12 @@
   $("detail").addEventListener("scroll", closeTip, { passive: true });
 
   /* ── 조작 ────────────────────────────────────────────────── */
-  document.addEventListener("click", async (ev) => {
-    const t = ev.target.closest(`[data-b],[data-f],[data-reset],[data-help],[data-copy],${TIPS}`);
+  document.querySelector(".skip-link").addEventListener("click", ev => {
+    ev.preventDefault();
+    $("detail").focus();
+  });
+  document.addEventListener("click", (ev) => {
+    const t = ev.target.closest(`[data-b],[data-f],[data-reset],[data-help],${TIPS}`);
     if (!t) return;
     const d = t.dataset;
     if (d.b) {
@@ -261,15 +262,6 @@
         } catch { /* 저장하지 못해도 지금 화면은 바뀐다 */ }
       }
       document.querySelector(`.fchip[data-f="${d.f}"][data-v="${v}"]`)?.focus({ preventScroll: true });
-    } else if (d.copy) {
-      const url = `${location.origin}${location.pathname}#b=${d.copy}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        t.textContent = "복사했습니다";
-      } catch {
-        t.textContent = "주소창에서 복사하세요";
-      }
-      setTimeout(() => (t.textContent = "링크 복사"), 1800);
     } else if ("help" in d) {
       shown = null;
       help();
@@ -302,7 +294,8 @@
     all[Math.min(at + step, all.length - 1)].focus();
   });
   document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey || document.activeElement.matches("input")) return;
+    if (ev.key !== "/" || ev.isComposing || ev.ctrlKey || ev.metaKey || ev.altKey ||
+        document.querySelector("dialog[open]") || document.activeElement.matches("input")) return;
     ev.preventDefault();
     $("q").focus();
   });
@@ -312,5 +305,4 @@
   });
 
   go({});
-  document.querySelector("[data-b][aria-current]")?.scrollIntoView({ block: "nearest" });
 })();

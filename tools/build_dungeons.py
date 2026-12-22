@@ -37,8 +37,8 @@ KIND = "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261222h"
-GUIDE_CSS_VER = "20261222h"
+VER = "20261222j"
+GUIDE_CSS_VER = "20261222j"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -150,6 +150,8 @@ def rich(slug, s, where=""):
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
         visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense)$", "", visible)
+    if slug == "khvostov":
+        visible = re.sub(r"7G-0[X2]", "", visible)
     visible = visible.replace("크보스토브 7G-0X", "크보스토브").replace("필생의 역작 II", "필생의 역작")
     visible = re.sub(r"유로파 탐험가 II?(?![a-zA-Z])", "유로파 탐험가", visible)
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):
@@ -535,7 +537,7 @@ class Page:
         out.append(self.head("드랍", title, L["lead"], "드랍"))
         if L.get("class_items"):
             links = [self.exotic_link(*x["tab"].split(" · ", 1)) for x in L["class_items"]]
-            out.append('<p class="section-lead">도감에서 특성 조합 보기 · ' + " · ".join(links) + '</p>')
+            out.append('<p class="section-lead">직업별 추천 정신 조합과 쓰는 법 · ' + " · ".join(links) + '</p>')
             out.append(self.switcher({"switch": "직업별 보상", "items": L["class_items"]}))
             out.append(self.ul(L["items"], "경이"))
         if L.get("armor_rewards"):
@@ -679,7 +681,7 @@ class Page:
         loot_label = "경이/드랍" if d["loot"].get("exotic") else "드랍"
         if MISSION:
             loot_label = "경이 방어구" if d["loot"].get("class_items") or d["loot"].get("armor_rewards") else "경이/강화"
-        tabs += [("sec-loot", loot_label), ("sec-checklist", "체크리스트")]
+        tabs += [("sec-loot", loot_label), ("sec-checklist", "체크리스트"), ("sec-sources", "출처")]
         nav = "\n".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in tabs)
         stats = "\n".join(f'<div class="stat-pill">\n<span class="stat-label">{esc(a)}</span>\n<strong>{self.r(b, "통계")}</strong>\n</div>' for a, b in d["stats"])
         if len(d["stats"]) != 4:
@@ -715,6 +717,8 @@ class Page:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
 <link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
+<link rel="stylesheet" href="../../assets/site.css?v={VER}" />
+<script src="../../assets/site.js?v={VER}" defer></script>
 <script src="../../assets/guide.js?v={VER}" defer></script>{extra_assets}
 </head>
 <body data-storage-key="{key}">

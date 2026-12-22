@@ -1,0 +1,202 @@
+/* 공통 검색·즐겨찾기·링크. 창을 열기 전에는 상단의 검색 단추만 보인다. */
+@layer components {
+  .spirit-summary {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px 15px;
+    flex-wrap: wrap;
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  .spirit-summary > * { white-space: nowrap; }
+  .spirit-summary strong { color: var(--accent-nav); }
+  .spirit-summary b { color: var(--ink-primary); }
+}
+.topbar-brand .site-open, .site-pin, .site-share, :where(.site-popup) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-block-size: var(--control-height, 38px);
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  background: transparent;
+  font: 620 1.0625rem/1.35 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.site-pin {
+  min-inline-size: 38px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.section-actions .site-share {
+  inline-size: 39px;
+  min-block-size: 39px;
+  padding: 0;
+  gap: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border-color: transparent;
+}
+.section-actions .site-share::before,
+.section-actions .site-share::after {
+  content: "";
+  inline-size: 14px;
+  block-size: 9px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  transform: translate(3px, 3px) rotate(-42deg);
+}
+.section-actions .site-share::after { transform: translate(-3px, -3px) rotate(-42deg); }
+@media (max-width: 1152px) {
+  .section-actions { gap: 5px; }
+  .section-actions button:not(.site-share) { padding-inline: 9px; }
+}
+.site-open span:first-child {
+  inline-size: 15px;
+  block-size: 15px;
+  position: relative;
+  border: 2px solid;
+  border-radius: 50%;
+  margin: 0 3px 3px 0;
+}
+.site-open span:first-child::after {
+  content: "";
+  position: absolute;
+  inset: auto -6px -4px auto;
+  inline-size: 8px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.topbar-brand .site-open {
+  padding-block: 0;
+  color: var(--accent-nav);
+  background: var(--accent-nav-soft);
+  border-color: transparent;
+}
+@media (max-width: 1494px) {
+  .topbar-brand .site-open { padding-inline: 9px; }
+  .site-open span:last-child { display: none; }
+}
+.topbar-brand .site-open:is(:hover,:focus-visible), .site-share:is(:hover,:focus-visible),
+.site-popup button:is(:hover,:focus-visible), #site-results a:is(:hover,:focus-visible) {
+  background: var(--bg-elevated);
+  border-color: var(--accent-nav-border);
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+.site-pin:is(:hover,:focus-visible,[aria-pressed=true]) {
+  background: var(--accent-goal-soft);
+  border-color: var(--accent-goal-border);
+  color: var(--accent-goal);
+}
+.site-popup :is(button, input, a):focus-visible, :is(.site-open,.site-share,.site-pin):focus-visible {
+  outline: 2px solid var(--accent-nav);
+  outline-offset: 2px;
+}
+html:has(.site-popup[open]) { overflow: hidden; }
+dialog.site-popup {
+  margin: auto;
+  padding: 22px 26px;
+  inline-size: min(810px, calc(100dvi / var(--page-scale) - 36px));
+  max-inline-size: none;
+  max-block-size: calc(100dvb / var(--page-scale) - 36px);
+  background: var(--bg-rail);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--ink-primary);
+  box-shadow: 0 28px 120px #0009;
+  font: 500 1.125rem/1.5 var(--font-ui);
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+dialog.site-popup::backdrop { background: #040612cf; }
+#site-search[open] {
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(9rem, 1fr);
+  gap: 12px;
+  block-size: min(800px, calc(88dvb / var(--page-scale)));
+}
+.site-heading, .site-copy form, #site-scopes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-heading { justify-content: space-between; }
+.site-copy form { align-items: end; }
+.site-copy label { flex: 1; }
+.site-popup .site-heading h2 { color: var(--ink-primary); margin: 0; font: 750 1.55rem/1.3 var(--font-ui); }
+.site-popup input {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: 1px solid var(--accent-nav-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  padding: 10px 14px;
+  font: 550 1.1875rem/1.55 var(--font-ui);
+}
+.site-popup input::placeholder { color: var(--ink-muted); }
+#site-scopes { flex-wrap: wrap; margin-block-start: 5px; }
+#site-scopes [aria-pressed=true] {
+  background: var(--accent-nav);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-weight: 750;
+}
+#site-status {
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+  margin-block: 0 -6px;
+}
+#site-results {
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding: 4px;
+  margin-inline: -4px;
+}
+#site-results a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px;
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-weight: 680;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-sm);
+  scroll-margin-block: 8px;
+}
+#site-results a + a { border-block-start: 1px solid var(--border-subtle); }
+#site-results a span { color: var(--accent-nav); font-size: 1.0625rem; font-weight: 580; }
+#site-results a small { display: block; color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 490; }
+#site-results button { inline-size: 100%; margin-block-start: 8px; }
+#site-toast:empty { display: none; }
+#site-toast:not(:empty) {
+  position: fixed;
+  z-index: 100;
+  inset: auto 50% 28px auto;
+  transform: translateX(50%);
+  color: var(--on-accent);
+  background: var(--accent-nav);
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 36px #0006;
+  pointer-events: none;
+  font-size: 1.0625rem;
+  font-weight: 660;
+}
+@media (forced-colors: active) {
+  #site-scopes [aria-pressed=true], .site-pin[aria-pressed=true] { border: 2px solid Highlight; }
+}

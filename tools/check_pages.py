@@ -11,6 +11,7 @@
 누락 및 중복, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일과 시작 시각,
 그림 전체 보기와 닫기 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
 본문 완료 단추와 체크리스트의 연결, 검색 및 장비 연결 색인 최신 여부,
+허브와 도구를 포함한 내부 주소·그림·공통 파일·레이블 대상,
 <img> width/height 속성 누락·실제 크기와 불일치 (guide.js가 이 속성으로 지연 로딩 이미지의 자리를 미리 잡으므로
 틀리면 그림이 엉뚱한 크기로 보임 — 이미지를 바꿨으면 --fix-dims).
 """
@@ -21,7 +22,7 @@ import subprocess
 import sys
 from collections import Counter
 from html.parser import HTMLParser
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,12 +46,22 @@ class Audit(HTMLParser):
         self.yt = []
         self.video = None
         self.zoom = 0
+        self.refs = []
+        self.labels = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         cls = (a.get("class") or "").split()
         if "id" in a:
             self.ids[a["id"]] = self.ids.get(a["id"], 0) + 1
+        for key in ("src", "href", "action"):
+            if a.get(key):
+                self.refs.append((self.getpos()[0], a[key]))
+        for key in ("aria-controls", "aria-labelledby", "aria-describedby", "for", "list"):
+            for item in a.get(key, "").split():
+                self.labels.append((self.getpos()[0], key, item))
+        if tag == "img" and "alt" not in a:
+            self.errors.append(f"그림 대체 텍스트 속성 누락 (line {self.getpos()[0]})")
         if tag == "img" and a.get("src"):
             self.imgs.append(a["src"])
             self.img_dims.append((a["src"], a.get("width"), a.get("height")))
@@ -133,17 +144,157 @@ def deep_link_targets():
         with open(os.path.join(ROOT, kind, "data.js"), encoding="utf-8") as fh:
             return json.loads(fh.read().split("=", 1)[1].strip().removesuffix(";"))
 
-    weapons = read_data("weapons")["weapons"]
+    dex = read_data("weapons")
+    weapons = dex["weapons"]
+    exotic = read_data("exotic-armor")
+    builds = read_data("builds")["builds"]
     targets = {
         "armor": {str(item["h"]) for item in read_data("armor")["sets"]},
-        "exotic-armor": {str(item["h"]) for item in read_data("exotic-armor")["items"]},
-        "weapons": {str(v["h"]) for weapon in weapons for v in weapon["v"]},
+        "exotic-armor": {str(item["h"]): item for item in exotic["items"]},
+        "uses": set(exotic["uses"]),
+        "compare": set(exotic["roles"]),
+        "builds": {b["id"]: b for b in builds},
+        "elements": {b["el"] for b in builds},
+        "weapons": {str(v["h"]): v for weapon in weapons for v in weapon["v"]},
+        "perks": {p["en"]: i for i, p in enumerate(dex["perks"])},
     }
     guides = {}
     for weapon in weapons:
         if "guide" in weapon:
             guides.setdefault(weapon["guide"], []).append((weapon["n"], weapon["v"][0]["h"]))
     return targets, guides
+
+
+def valid_item(params, targets, job):
+    """직업과 좌우 칸을 대조한다. 정신 하나만 지정한 링크도 허용한다."""
+    item = targets["exotic-armor"].get(params.get("a"))
+    if not item:
+        return not any(k in params for k in ("a", "l", "r", "vs", "basis"))
+    if job is not None and job != str(item["c"]):
+        return False
+    columns = [{str(h) for h in col} for col in item.get("cols", [])]
+    if not columns:
+        return not any(k in params for k in ("l", "r", "vs", "basis"))
+    if "basis" in params and "vs" not in params:
+        return False
+    for k in ("vs", "basis"):
+        if k not in params:
+            continue
+        pair = params[k].split(",")
+        if len(pair) != 2 or any(h not in col for h, col in zip(pair, columns)):
+            return False
+    return all(k not in params or params[k] in col for k, col in zip("lr", columns))
+
+
+def catalog_fragment(folder, fragment, targets):
+    """도감은 정적 id 외에도 주소에 장비 번호와 검색 조건을 담는다."""
+    if folder == "armor":
+        return fragment.startswith("s") and fragment[1:] in targets["armor"]
+    values = parse_qs(fragment, keep_blank_values=True)
+    if not values or any(len(parts) != 1 for parts in values.values()):
+        return False
+    params = {k: v[0] for k, v in values.items()}
+    job = {"0", "1", "2"}
+    if folder == "exotic-armor":
+        if not valid_item(params, targets, None if params.get("c") == "all" else params.get("c")):
+            return False
+        item = targets["exotic-armor"].get(params.get("a"))
+        if item and "s" in params and params["s"] != str(item["s"]):
+            return False
+        panels = {"stats", "compare", "vs"} & params.keys()
+        class_item = item.get("cols") if item else params.get("s") == "4"
+        if panels and (len(panels) > 1 or not class_item):
+            return False
+        if "stats" not in params and {"want", "job", "lock", "recs"} & params.keys():
+            return False
+        if "want" in params:
+            want = params["want"]
+            if not re.fullmatch("[0-5]{1,3}", want) or len(set(want)) != len(want):
+                return False
+        for k in ("l", "r", "vs", "basis", "want"):
+            params.pop(k, None)
+    if folder == "weapons":
+        pair = [(side, targets["perks"].get(params[key])) for key, side in (("p3", "a"), ("p4", "b")) if key in params]
+        variants = targets["weapons"]
+        candidates = [variants.get(params["w"], {})] if "w" in params else variants.values()
+        if pair and not any(all(i in v.get(col, []) and i not in v.get("x", []) for col, i in pair)
+                            for v in candidates):
+            return False
+    if folder == "builds" and (build := targets["builds"].get(params.get("b"))):
+        if any(k in params and str(build[k]) != params[k] for k in ("el", "c")):
+            return False
+    allowed = {
+        "weapons": {"w": targets["weapons"], "t": {"w", "p", "m"},
+                    **dict.fromkeys(("p", "p3", "p4", "focus"), targets["perks"])},
+        "exotic-armor": {"a": targets["exotic-armor"], "s": {"0", "1", "2", "3", "4"},
+                         "c": job | {"all"}, "compare": targets["compare"], "stats": {"1"},
+                         "u": targets["uses"], "sort": {"name", "new", "builds"}, "fav": {"1"}, "build": {"1"},
+                         "job": job, "lock": {"l", "r"}, "recs": {"1"}},
+        "builds": {"b": targets["builds"], "el": targets["elements"], "c": job},
+    }.get(folder, {})
+    if allowed:
+        params.pop("q", None)
+    return bool(allowed) and all(v in allowed.get(k, ()) for k, v in params.items())
+
+
+def valid_outfit(query, targets):
+    values = parse_qs(query, keep_blank_values=True)
+    if any(len(parts) != 1 for parts in values.values()):
+        return False
+    params = {k: v[0] for k, v in values.items()}
+    if {"vs", "basis"} & params.keys() or ("l" in params) != ("r" in params):
+        return False
+    if params.get("job", "0") not in ("0", "1", "2") or not valid_item(params, targets, params.get("job")):
+        return False
+    sets = params["fit"].split(",") if "fit" in params else []
+    return len(sets) <= 2 and len(sets) == len(set(sets)) and set(sets) <= targets["armor"]
+
+
+def check_site(pages, targets):
+    """Pages 하위 경로를 포함해 같은 사이트에서 실제로 열리는지 대조한다."""
+    issues = []
+    for name in ("", "armor", "exotic-armor", "weapons", "builds"):
+        audit = Audit()
+        with open(os.path.join(ROOT, name, "index.html"), encoding="utf-8") as fh:
+            audit.feed(fh.read())
+        pages[name] = audit
+        issues.extend(f"{name}/ {msg}" for msg in audit.errors)
+        if audit.stack or any(n > 1 for n in audit.ids.values()):
+            issues.append(f"{name}/ 열려 있는 태그 또는 중복 id 확인 필요")
+    prefix = "https://site.invalid/project/"
+    count = 0
+    versions = {}
+    for folder, page in pages.items():
+        for line, attr, ref in page.labels:
+            if ref not in page.ids:
+                issues.append(f"{folder}/ {line}행 {attr} 대상 없음 {ref}")
+        base = prefix + (folder + "/" if folder else "")
+        for line, ref in page.refs:
+            target = urlsplit(urljoin(base, ref))
+            if target.netloc != "site.invalid":
+                continue
+            count += 1
+            path = unquote(target.path).removeprefix("/project/").removesuffix("index.html").rstrip("/")
+            if path in pages:
+                if path == "armor" and target.query and not valid_outfit(target.query, targets):
+                    issues.append(f"{folder}/ {line}행 방어구 구성 확인 필요 {ref}")
+                    continue
+                if not target.fragment or unquote(target.fragment) in pages[path].ids:
+                    continue
+                if catalog_fragment(path, target.fragment, targets):
+                    continue
+            elif target.path.startswith("/project/") and os.path.isfile(os.path.join(ROOT, path)):
+                if path.startswith("assets/") and path.endswith((".js", ".css")):
+                    versions.setdefault(path, set()).add(target.query)
+                continue
+            issues.append(f"{folder}/ {line}행 내부 주소 확인 필요 {ref}")
+    for path, queries in versions.items():
+        if len(queries) > 1:
+            issues.append(f"공통 파일의 버전 불일치 {path} {sorted(queries)}")
+    print(f"사이트 {len(pages)}쪽 · 내부 주소 {count}개 · 문제 {len(issues)}개")
+    for issue in issues:
+        print("   -", issue)
+    return not issues
 
 
 def main():
@@ -155,6 +306,7 @@ def main():
         Image = None
         print("(Pillow가 없어 width/height 실제 크기 대조는 건너뜀 — pip install pillow)")
     targets, guides = deep_link_targets()
+    pages = {}
     slugs = sorted(os.listdir(ROOT))
     for group in ("dungeons", "missions"):
         folder = os.path.join(ROOT, group)
@@ -170,6 +322,7 @@ def main():
         text = open(page, encoding="utf-8").read()
         audit = Audit()
         audit.feed(text)
+        pages[slug] = audit
         problems = list(audit.errors)
         if audit.stack:
             problems.append(f"닫히지 않은 태그: {audit.stack}")
@@ -180,10 +333,6 @@ def main():
         for name, key in guides.pop(slug, []):
             if f'weapons/#w={key}"' not in text:
                 problems.append(f"도감의 획득 공략에 해당 무기 링크가 없음: {name} ({key})")
-        for kind, prefix, key in re.findall(r'href="(?:[^"#]*/)?(exotic-armor|armor|weapons)/#(s|w=|a=)(\d+)', text):
-            if prefix != {"armor": "s", "exotic-armor": "a=", "weapons": "w="}[kind] or key not in targets[kind]:
-                problems.append(f"{kind}/ 에 없는 대상으로 가는 링크: {key}")
-
         local = sorted({s[len('./images/'):] for s in audit.imgs if s.startswith("./images/")})
         on_disk = sorted(os.listdir(os.path.join(folder, "images")))
         for name in local:
@@ -251,6 +400,8 @@ def main():
     for slug, entries in guides.items():
         failed = True
         print(f"도감에서 연결한 공략을 찾을 수 없음: {slug} {entries}")
+    if not check_site(pages, targets):
+        failed = True
     sys.stdout.flush()
     if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_index.py"), "--check"]):
         failed = True

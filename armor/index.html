@@ -21,13 +21,16 @@
   <link rel="preconnect" href="https://www.bungie.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261222h" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261222h" />
-  <link rel="stylesheet" href="../assets/weapons.css?v=20261222h" />
-  <link rel="stylesheet" href="../assets/armor.css?v=20261222h" />
-  <script src="../assets/gear-links.js?v=20261222h" defer></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/armor.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261222j" />
+  <script src="../assets/site.js?v=20261222j" defer></script>
+  <script src="../assets/gear-links.js?v=20261222j" defer></script>
   <script src="./data.js?v=20261222a" defer></script>
-  <script src="../assets/armor.js?v=20261222h" defer></script>
+  <script src="../assets/armor-plan.js?v=20261222j" defer></script>
+  <script src="../assets/armor.js?v=20261222j" defer></script>
 </head>
 <body class="arm">
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -54,6 +57,28 @@
     <section id="pick" aria-labelledby="pick-title">
       <h2 id="pick-title">상황별 추천 조합</h2>
       <p class="arm-lead">같은 세트를 <b>2개</b> 입으면 첫 번째 효과, <b>4개</b> 입으면 두 번째 효과까지 켜집니다. 남는 한 칸은 <a href="../exotic-armor/">경이 방어구</a> 자리입니다. 부위는 그림과 달라도 됩니다.</p>
+      <details id="plan" class="arm-plan">
+        <summary>세트 직접 맞추기 <span>경이 1개 + 4세트 또는 2 + 2세트</span></summary>
+        <div class="fit-body">
+          <div class="fit-preset">
+            <label>상황별 예시 <select id="fit-example"></select></label>
+            <span id="fit-actions"></span>
+          </div>
+          <div class="fit-inputs">
+            <label>직업 <select id="fit-job"></select></label>
+            <label>경이 방어구 <select id="fit-item"></select></label>
+            <label>첫 두 칸 <select id="fit-first"></select></label>
+            <label>나머지 두 칸 <select id="fit-other"></select></label>
+          </div>
+          <div id="fit-pair"></div>
+          <div id="fit-stats" hidden></div>
+          <p id="fit-info"></p>
+          <div id="fit-pieces"></div>
+          <div id="fit-effects"></div>
+          <p class="fit-note">부위 배치는 한 가지 예시입니다. 경이 부위를 제외하고 같은 세트 수를 유지하면 부위를 바꿔도 됩니다.</p>
+          <p id="fit-status" role="status" class="visually-hidden"></p>
+        </div>
+      </details>
       <div id="recs"></div>
       <div class="arm-type">
         <h3>능력치는 이 네 유형으로</h3>
@@ -92,8 +117,10 @@
           <h3>고르는 순서</h3>
           <ol>
             <li>위 추천에서 지금 하는 일에 맞는 조합을 고릅니다.</li>
+            <li><a href="#plan">세트 직접 맞추기</a>에서 직업과 경이 방어구를 고르세요. 직업 아이템은 정신 두 개도 고를 수 있습니다. 장비 그림을 누르면 효과와 획득처로 이동합니다.</li>
             <li>2세트를 이미 하나 쓰고 있으면, 세트 전체에서 <strong>2세트 효과만</strong>을 눌러 나머지 두 칸을 고릅니다.</li>
             <li>세트 이름 아래의 획득처에서 모읍니다.</li>
+            <li>☆을 누르면 구성이 이 브라우저의 즐겨찾기에 남습니다. 다른 사람에게는 ‘구성 링크 복사’로 보내세요.</li>
           </ol>
           <h3>목적지 세트 모으기</h3>
           <p>목적지에서 나오는 세트는 레이드 없이 모을 수 있습니다. 획득처에 ‘잊혀진 구역’이 적힌 세트의 5단계 방어구는 두 가지 방법으로 얻습니다. 케플러·무법지대 세트와 광택은 표에 적힌 곳에서 얻습니다.</p>

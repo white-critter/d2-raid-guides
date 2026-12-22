@@ -1,0 +1,304 @@
+"use strict";
+
+// 모든 화면에서 공통으로 쓰는 검색 단추와 링크 도구. 공략·도감에서는
+// 통합 색인과 결과 목록 코드를 검색창을 처음 열 때만 불러온다.
+(() => {
+  const source = new URL(document.currentScript.src);
+  const home = new URL("../", source);
+  const hub = document.getElementById("dex-q");
+  const firstIndex = hub && new Promise(resolve =>
+    document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+  const base = hub ? "./" : new URL(home).href;
+  const pinKey = "d2_gear_favorites_v1";
+  const lists = [pinKey, "d2_exotic_armor_favorites_v1", "d2_exotic_armor_pairs_v1", "d2_favorites"];
+  const records = key => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved)) return saved;
+    } catch { /* 저장을 막은 창도 열람할 수 있다. */ }
+    return [];
+  };
+  const esc = s => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  const norm = s => s.normalize("NFC").toLowerCase().replace(/[\s·:'"’.,()\-/+]/g, "");
+  const initials = s => Array.from(s, c => {
+    const n = c.charCodeAt(0) - 0xac00;
+    return n >= 0 && n < 11172 ? "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"[Math.floor(n / 588)] : c;
+  }).join("");
+  const terms = q => q.trim().split(/[\s+]+/).map(norm).filter(Boolean);
+  const shortSpirit = name => name.replace(/의? 정신$/, "");
+  // 이름 중간에도 공백이 있다. 두 이름이 갈릴 수 있는 곳만 보고, 같은 이름의
+  // 다른 퍽과 3·4번이 뒤집힌 조합도 각각 실제 출시판이 있는지 확인한다.
+  function rollLookup(names, english, available) {
+    const ids = new Map();
+    let longest = 0;
+    names.forEach((name, i) => {
+      for (const key of [norm(name), norm(english[i]), initials(norm(name))]) {
+        if (!ids.has(key)) ids.set(key, new Set());
+        ids.get(key).add(i);
+        longest = Math.max(key.length, longest);
+      }
+    });
+    return text => {
+      const q = norm(text);
+      if (!q || q.length > longest * 2 || (/^[ㄱ-ㅎ]+$/.test(q) && q.length < 4)) return [];
+      const hits = [], reverse = [];
+      for (let i = 1; i < q.length; i++) {
+        const left = ids.get(q.slice(0, i)), right = ids.get(q.slice(i));
+        if (!left || !right) continue;
+        for (const l of left) for (const r of right) {
+          hits.push([l, r]);
+          reverse.push([r, l]);
+        }
+      }
+      const used = new Set();
+      return hits.concat(reverse).filter(([l, r]) => {
+        const key = l + "," + r;
+        if (used.has(key)) return false;
+        used.add(key);
+        return available(l, r);
+      });
+    };
+  }
+  const jobs = ["타이탄", "헌터", "워록"];
+  const elements = { arc: ["전기", 2], solar: ["태양", 3], void: ["공허", 4], stasis: ["시공", 6], strand: ["초월", 7], prism: ["프리즘", 9] };
+  const buildTerms = (job, el) => {
+    const c = jobs[job], name = elements[el][0];
+    return [c, name, name + c, c + name];
+  };
+  // 직업과 속성만 입력하면 무기나 조각의 속성이 섞이지 않도록 하위직업을 한정한다.
+  const subclasses = new Map();
+  jobs.forEach((_, c) => {
+    for (const el of Object.keys(elements)) {
+      for (const term of buildTerms(c, el).slice(2)) subclasses.set(term, c + "." + el);
+    }
+  });
+  const subclassOf = text => subclasses.get(norm(text).replace(/빌드$/, ""));
+  function spiritRoll(stats, l, r) {
+    const [type, first, second] = stats.left[l];
+    const third = stats.right[r].find(name => name !== first && name !== second);
+    return { type, names: [first, second, third] };
+  }
+  function spiritSummary({ type, names }) {
+    return '<span class="spirit-summary"><strong>' + esc(type) + '</strong>' +
+      names.map((name, i) => '<span>' + esc(name) + ' <b>' + [30, 25, 20][i] + '</b></span>').join("") + '</span>';
+  }
+  const situationTerms = (roles, keys, job) => keys.flatMap(key =>
+    roles[key].flatMap(term => [term, job + term, term + job]));
+  function searchable(text) {
+    const key = norm(text);
+    return { key, cho: initials(key) };
+  }
+  function includes(row, word) {
+    return (/^[ㄱ-ㅎ]+$/.test(word) ? row.cho : row.key).includes(word);
+  }
+  // 같은 검색어를 장비·출시 버전마다 다시 분해하지 않는다.
+  let query, key, words;
+  function matchesText(row, value) {
+    if (!value) return true;
+    if (value !== query) {
+      query = value;
+      key = norm(value);
+      words = terms(value);
+    }
+    return includes(row, key) || (words.length > 1 && words.every(word => includes(row, word)));
+  }
+
+  // 외부 링크·뒤로 가기·필터 변경 뒤에도 선택한 행이 보이게 하되 이미 보이는 목록은 그대로 둔다.
+  function revealRow(list) {
+    const row = list.querySelector("[aria-current]");
+    if (!row) return;
+    const reveal = () => {
+      const box = row.parentElement.getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      if (box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1) {
+        row.parentElement.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    };
+    reveal();
+    if (document.fonts.status === "loading") {
+      const top = list.scrollTop;
+      document.fonts.ready.then(() => {
+        if (row.isConnected && row.hasAttribute("aria-current") && list.scrollTop === top) reveal();
+      });
+    }
+  }
+
+  let pins = new Set(records(pinKey));
+  let timer;
+  function announce(text) {
+    let notice = document.getElementById("site-toast");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "site-toast";
+      notice.setAttribute("role", "status");
+    }
+    const modal = document.querySelector("dialog:modal");
+    (modal || document.body).append(notice);
+    notice.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => notice.textContent = "", 2600);
+  }
+  function pin(key, name) {
+    const active = pins.has(key);
+    return '<button type="button" class="site-pin" data-pin="' + esc(key) + '" aria-label="' + esc(name) +
+      ' 즐겨찾기" aria-pressed="' + active + '" title="즐겨찾기">' + (active ? "★" : "☆") + '</button>';
+  }
+  function share(url, name, text = "링크 복사") {
+    return '<button type="button" class="site-share" data-share="' + esc(url) + '" aria-label="' +
+      esc(name + " " + text) + '">' + esc(text) + '</button>';
+  }
+  function outfit(job, item, pair, sets = []) {
+    const params = new URLSearchParams({ job });
+    if (item) params.set("a", item);
+    if (pair?.length === 2 && pair.every(Boolean)) {
+      params.set("l", pair[0]);
+      params.set("r", pair[1]);
+    }
+    if (sets.length) params.set("fit", sets.join(","));
+    return "?" + params + "#plan";
+  }
+  function syncPins() {
+    for (const el of document.querySelectorAll("[data-pin]")) {
+      const on = pins.has(el.dataset.pin);
+      el.textContent = on ? "★" : "☆";
+      el.setAttribute("aria-pressed", on);
+    }
+    window.dispatchEvent(new Event("d2-bookmarks"));
+  }
+  async function copy(url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      announce("링크를 복사했습니다.");
+    } catch {
+      const dialog = document.createElement("dialog");
+      dialog.className = "site-popup site-copy";
+      dialog.setAttribute("closedby", "any");
+      dialog.setAttribute("aria-label", "링크 복사");
+      dialog.innerHTML = '<form method="dialog"><label>링크를 직접 복사하세요<input type="text" readonly /></label><button>닫기</button></form>';
+      const input = dialog.querySelector("input");
+      input.value = url;
+      dialog.addEventListener("close", () => dialog.remove(), { once: true });
+      document.body.append(dialog);
+      dialog.showModal();
+      input.select();
+    }
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-pin],button[data-share]");
+    if (!btn) return;
+    if (btn.dataset.share) {
+      copy(new URL(btn.dataset.share, location.href.split(/[?#]/)[0]).href);
+      return;
+    }
+    const key = btn.dataset.pin;
+    const on = !pins.has(key);
+    if (on) pins.add(key);
+    else pins.delete(key);
+    syncPins();
+    try {
+      localStorage.setItem(pinKey, JSON.stringify([...pins]));
+      announce(on ? "즐겨찾기에 추가했습니다." : "즐겨찾기에서 뺐습니다.");
+    } catch { announce("이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요."); }
+  });
+  function reload() {
+    pins = new Set(records(pinKey));
+    syncPins();
+  }
+  addEventListener("storage", e => {
+    if (!e.key || e.key === pinKey) reload();
+    else if (lists.includes(e.key)) window.dispatchEvent(new Event("d2-bookmarks"));
+  });
+  addEventListener("pageshow", e => { if (e.persisted) reload(); });
+
+  const loads = new Map();
+  function load(file) {
+    if (!loads.has(file)) loads.set(file, new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = new URL(file + ".js" + source.search, source).href;
+      script.onload = () => (file === "search" ? window.D2Search : window.D2_INDEX) ? resolve() : script.onerror();
+      script.onerror = () => {
+        loads.delete(file);
+        script.remove();
+        reject();
+      };
+      document.head.append(script);
+    }));
+    return loads.get(file);
+  }
+  let dialog;
+  async function openSearch(value = "", filter = "") {
+    if (dialog?.open) return;
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.id = "site-search";
+      dialog.className = "site-popup";
+      dialog.setAttribute("aria-labelledby", "site-title");
+      dialog.setAttribute("closedby", "any");
+      dialog.innerHTML = '<form method="dialog" class="site-heading"><h2 id="site-title">통합 검색</h2>' +
+        '<button aria-label="검색창 닫기">닫기</button></form>' +
+        '<input id="site-q" type="search" aria-label="공략과 장비 통합 검색" aria-controls="site-results" ' +
+        'placeholder="공략·구간·장비·빌드 이름 또는 초성" autocomplete="off" spellcheck="false" autofocus />' +
+        '<div id="site-scopes" role="group" aria-label="검색 범위"></div>' +
+        '<div id="site-status" role="status"></div><div id="site-results"></div>';
+      document.body.append(dialog);
+    }
+    const field = dialog.querySelector("input");
+    field.value = value;
+    dialog.showModal();
+    field.focus();
+    if (value) field.select();
+    if (!window.D2Search || !window.D2_INDEX) {
+      const status = document.getElementById("site-status");
+      status.textContent = "검색 자료를 불러오는 중…";
+      try {
+        if (firstIndex) await firstIndex;
+        if (!window.D2_INDEX || !window.D2Search) {
+          await Promise.all([window.D2_INDEX || load("guide-index"), window.D2Search || load("search")]);
+          if (hub) window.dispatchEvent(new Event("d2-search-ready"));
+        }
+      } catch {
+        status.innerHTML = '검색 자료를 열 수 없습니다. <button type="button">다시 시도</button>';
+        status.querySelector("button").onclick = () => {
+          dialog.close();
+          openSearch(field.value, filter);
+        };
+        return;
+      }
+    }
+    if (dialog.open) window.D2Search.open(dialog, filter);
+  }
+  const brand = document.querySelector(".topbar-brand");
+  if (brand) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "site-open";
+    button.setAttribute("aria-label", "통합 검색");
+    button.setAttribute("aria-haspopup", "dialog");
+    const local = !!document.getElementById("q");
+    button.title = "통합 검색 (" + (local ? "Alt + /" : "/") + ")";
+    button.setAttribute("aria-keyshortcuts", local ? "Alt+/" : "/ Alt+/");
+    button.innerHTML = '<span aria-hidden="true"></span><span>통합 검색</span>';
+    button.addEventListener("click", () => openSearch());
+    brand.append(button);
+  }
+  document.addEventListener("keydown", e => {
+    // 검색어가 있으면 일부 브라우저가 Esc를 지우기로만 처리한다.
+    if (e.key === "Escape" && !e.isComposing && e.target.matches('.site-popup input[type="search"]')) {
+      e.preventDefault();
+      e.target.closest("dialog").close();
+      return;
+    }
+    if (e.key !== "/" || e.isComposing || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey ||
+        document.querySelector("dialog[open]") || e.target.isContentEditable) return;
+    if (!e.altKey && (e.target.matches("input,textarea,select") || document.getElementById("q"))) return;
+    e.preventDefault();
+    if (hub && !e.altKey) {
+      hub.focus();
+      hub.select();
+    } else openSearch(e.altKey && e.target.matches("input[type=search]") ? e.target.value : "");
+  });
+  window.D2Site = { base, records, pins: () => pins, pin, share, copy, announce, esc, outfit,
+    norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
+    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary };
+})();

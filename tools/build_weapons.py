@@ -36,7 +36,7 @@ WATERMARK = ("https://raw.githubusercontent.com/DestinyItemManager/d2-additional
 SHEET = "1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY"
 TABLES = {
     "en": ["InventoryItem", "PlugSet", "Record", "StatGroup"],
-    "ko": ["InventoryItem", "Collectible", "Record", "Stat", "Season", "SandboxPerk", "DamageType"],
+    "ko": ["InventoryItem", "Collectible", "Record", "Stat", "Season", "SandboxPerk", "DamageType", "Vendor"],
 }
 WEAPON_TABS = ["Autos", "Bows", "HCs", "Pulses", "Scouts", "Sidearms", "SMGs", "BGLs", "Fusions",
                "Glaives", "Shotguns", "Snipers", "Rocket Sidearms", "Traces", "HGLs", "LFRs", "LMGs",
@@ -192,11 +192,13 @@ def plug_hashes(socket):
         if ref:
             out += [(p["plugItemHash"], p.get("currentlyCanRoll", True))
                     for p in PLUGSETS[str(ref)]["reusablePlugItems"]]
-    if not out:  # 2026년 무기의 기원 속성처럼 플러그 묶음 없이 소켓에 바로 적힌 것
-        out = [(p["plugItemHash"], True) for p in socket.get("reusablePlugItems") or []]
-    if not out and socket.get("singleInitialItemHash"):
-        out = [(socket["singleInitialItemHash"], True)]
-    return [(h, ok) for h, ok in out if str(h) in EN and not en_name(h).startswith("Empty ")]
+    # 제작 무기 169종은 참조된 묶음이 '빈 기원 소켓' 하나뿐이고 실제 후보는 소켓 안에 있다.
+    # 빈 자리부터 빼야 과도함이나 제조사별 두 번째 기원 속성을 놓치지 않는다.
+    def usable(pairs):
+        return [(h, ok) for h, ok in pairs if str(h) in EN and not en_name(h).startswith("Empty ")]
+
+    return (usable(out) or usable((p["plugItemHash"], True) for p in socket.get("reusablePlugItems") or [])
+            or usable([(socket.get("singleInitialItemHash"), True)]))
 
 
 def category(h):
@@ -226,6 +228,8 @@ def column(socket, kind):
     ids, retired = [], set()
     live = set()
     for h, ok in plug_hashes(socket):
+        if category(h) != ("origins" if kind == "o" else "frames"):
+            continue
         pid = perk_id(h, kind)
         HASH_PERK[str(h)] = pid
         if pid not in ids:
@@ -274,7 +278,19 @@ def base_stats(item, frame):
     return out
 
 
+# 구형 가면 축제 무기들은 연도에 관계없이 releases.v400.season과 같은 축제 문양을 쓴다.
+# light.gg에서 각 아이템 번호로 확인한 최초 수록 시즌. 원본 무서운 이야기와 천둥의 왕은 4 그대로.
+FESTIVAL_SEASON = {
+    528834068: 8, 2261046232: 15,
+    2869466318: 18, 2603335652: 18, 1280894514: 18,
+    177568179: 22, 3103255595: 22, 3871226707: 22, 413901114: 22,
+    3558681245: 25, 689294985: 25, 3649985571: 25, 2477980485: 25, 425681240: 25,
+}
+
+
 def season_of(item):
+    if item["hash"] in FESTIVAL_SEASON:
+        return FESTIVAL_SEASON[item["hash"]]
     for t in item.get("traitIds") or []:
         if t.startswith("releases.v970"):
             return 29
@@ -343,11 +359,35 @@ def intrinsic(item):
     return None
 
 
+def xur_offers():
+    """쥴의 '이상한 장비 품목' 중 전설 무기 판매 후보. 실시간 재고와 구분한다."""
+    vendor = DEF["ko", "Vendor"]["3751514131"]
+    categories = vendor["displayCategories"]
+    offers = {}
+    for entry in vendor["itemList"]:
+        if categories[entry["displayCategoryIndex"]]["identifier"] != "category.weapons_past":
+            continue
+        h = str(entry["itemHash"])
+        item = KO[h]
+        if item.get("itemType") != 3 or item["inventory"].get("tierType") != 5:
+            continue  # 같은 칸의 무기 엔그램 제외
+        costs = entry["currencies"]
+        if len(costs) != 1 or ko_name(costs[0]["itemHash"]) != "이상한 동전":
+            raise ValueError(f"쥴 판매 비용 확인 필요 {h}")
+        variant = VARIANT_KO.search(ko_name(h))
+        offers[h] = (variant[1] if variant else "일반판", costs[0]["quantity"])
+    if not offers:
+        raise ValueError("쥴 전설 무기 목록 확인 필요")
+    return offers
+
+
+XUR = xur_offers()
 groups = {}
 for h, item in EN.items():
     if item.get("itemType") != 3 or item["inventory"].get("tierType") != 5:
         continue
-    cols, origins = [], []
+    cols, origins, choices = [], [], []
+    shared_socket = ""
     for s in (item.get("sockets") or {}).get("socketEntries", []):
         plugs = plug_hashes(s)
         if not plugs:
@@ -355,8 +395,16 @@ for h, item in EN.items():
         cat = category(plugs[0][0])
         if cat == "frames" and s.get("randomizedPlugSetHash"):
             cols.append(s)
-        elif cat == "origins":
+        elif cat == "frames" and len({en_name(x) for x, ok in plugs if ok and category(x) == "frames"}) > 1:
+            choices.append(s)
+        elif cat == "origins" or (cat == "stocks" and any(category(x) == "origins" for x, _ in plugs)):
             origins.append(s)
+            if cat == "stocks":
+                shared_socket = KO[str(plugs[0][0])]["itemTypeDisplayName"]
+    # 두 특성 칸 모두 복수의 고정 후보를 가진 무기(전설 크보스토브 등)도 도감에서 비교한다.
+    fixed = not cols and len(choices) == 2
+    if fixed:
+        cols = choices
     if len(cols) < 2:
         continue
     c3, r3 = column(cols[0], "p")
@@ -369,6 +417,7 @@ for h, item in EN.items():
     frame = intrinsic(item)
     ver = {
         "hs": [h], "index": item.get("index", 0), "s": season_of(item), "src": source_of(item),
+        "fixed": fixed, "shared": shared_socket,
         "el": item.get("defaultDamageType"), "f": frame_id(frame), "c3": c3, "c4": c4,
         "ret": sorted(set(r3 + r4)), "o": org, "st": base_stats(item, frame), "ic": icon(h),
         "ad": VARIANT_KO.search(ko_name(h)).group(1) if VARIANT_KO.search(ko_name(h)) else "",
@@ -378,6 +427,7 @@ for h, item in EN.items():
     g = groups.setdefault(key, {"en": base, "n": VARIANT_KO.sub("", ko_name(h)), "t": KO[h]["itemTypeDisplayName"],
                                 "v": []})
     same = next((v for v in g["v"] if v["s"] == ver["s"] and v["el"] == ver["el"] and v["f"] == ver["f"]
+                 and v["fixed"] == fixed and v["shared"] == shared_socket
                  and set(v["c3"]) == set(c3) and set(v["c4"]) == set(c4) and set(v["o"]) == set(org)), None)
     if same:
         same["hs"].append(h)
@@ -393,6 +443,10 @@ for h, item in EN.items():
         g["v"].append(ver)
 for g in groups.values():
     g["v"].sort(key=lambda v: -v["index"])
+    for v in g["v"]:
+        v["xur"] = sorted({XUR[h] for h in v["hs"] if h in XUR}, key=lambda x: x[1])
+    if any(v["fixed"] or int(v["hs"][0]) in FESTIVAL_SEASON for v in g["v"]):
+        g["v"].sort(key=lambda v: v["s"] or 0, reverse=True)
 
 # ── 시트 등급·추천 퍽 ────────────────────────────────────────────────────
 ITEM_KO = collections.defaultdict(collections.Counter)
@@ -522,14 +576,11 @@ for tab in WEAPON_TABS:
                          same_origin, v["index"])
                 if best_score is None or score > best_score:
                     best, best_score = v, score
-        hit = sum(p in best["c3"] for p in p3) + sum(p in best["c4"] for p in p4)
-        if hit < len(p3) + len(p4):
-            notes[f"추천 퍽 일부가 퍽 목록에 없음: {title[0]} ({tab}) {hit}/{len(p3) + len(p4)}"] += 1
         src_col = 4 if tab == "Traces" else 5
         rec = {"g": tier, "r": int(rank) if rank.isdigit() else 0, "a": [p for p in p3 if p in best["c3"]],
                "b": [p for p in p4 if p in best["c4"]], "br": parts_ko(row[-9]), "mg": parts_ko(row[-8]),
                "mw": [MW_KO[x.lower()] for x in split_cell(row[-7]) if x.lower() in MW_KO],
-               "src": source_ko(row[src_col]), "tab": tab}
+               "src": source_ko(row[src_col]), "tab": tab, "c3": p3, "c4": p4, "season": season}
         sheet_rows.append((cands, best, season, set(origins), p3, p4, rec))
         for x in split_cell(row[-7]):
             if x.lower() not in MW_KO:
@@ -540,9 +591,6 @@ for tab in WEAPON_TABS:
                 best["rec"]["src"] += f", {rec['src']}"
             continue
         best["rec"] = rec
-        if not best["o"]:
-            # 제작 무기는 매니페스트에 "빈 기원 소켓"만 있어 시트의 기원 속성으로 채운다
-            best["o"] = origins
         matched += 1
 
 # 시트 한 줄이 두 버전을 함께 평가한 경우(예: 아다만타이트): 시즌·기원 속성이 맞는데 비어 있는 버전에도 붙인다
@@ -556,6 +604,8 @@ for cands, best, season, origins, p3, p4, rec in sheet_rows:
 # ── DIM 추천 목록 ────────────────────────────────────────────────────────
 LINE = re.compile(r"^dimwishlist:item=(\d+)&perks=([\d,]+)(?:#notes:(.*))?")
 owner = {h: (g, v) for g in groups.values() for v in g["v"] for h in v["hs"]}
+for h in sorted(XUR.keys() - owner.keys()):
+    notes[f"도감에 없는 쥴 판매 후보: {ko_name(h)} ({h})"] += 1
 pairs = collections.defaultdict(lambda: {"e": collections.defaultdict(set), "v": collections.defaultdict(set)})
 block, block_no, title = "", 0, ""
 with open(fetch(DIM_LIST, "voltron.txt"), encoding="utf-8") as fh:
@@ -726,23 +776,6 @@ for h, i in EN.items():
         e = e if (len(e["tr"]), e["index"]) >= (len(old["tr"]), old["index"]) else old
     exotics[n] = e
 
-# 같은 레이드·던전에서 나온 같은 시즌 무기끼리는 기원 속성이 같다
-shared = collections.defaultdict(collections.Counter)
-for g in groups.values():
-    for v in g["v"]:
-        if v["o"] and v["src"] and ("레이드" in v["src"] or "던전" in v["src"]):
-            shared[v["src"]][tuple(v["o"])] += 1
-for g in groups.values():
-    for v in g["v"]:
-        if not v["o"] and v["cr"]:
-            known = [x for x in g["v"] if x["o"] and x["s"] == v["s"]]
-            if known:
-                v["o"] = known[0]["o"]
-            elif len(shared.get(v["src"], {})) == 1:
-                v["o"] = list(next(iter(shared[v["src"]])))
-            else:
-                notes[f"기원 속성 모름: {g['n']} ({v['src'] or '획득처 없음'})"] += 1
-
 # ── 퍽 마무리 ────────────────────────────────────────────────────────────
 users = collections.defaultdict(set)
 for key, g in groups.items():
@@ -770,20 +803,69 @@ for pid, p in enumerate(PERKS):
 unused = [n for k in "po" for n in DETAIL[k] if (k, n) not in PERK_ID]
 
 # ── 무기 마무리 ──────────────────────────────────────────────────────────
+def distinguish_versions(versions):
+    """같은 시즌·속성이면 실제로 다른 기원 속성이나 상위판으로 구분한다."""
+    groups = collections.defaultdict(list)
+    for v in versions:
+        groups[v["s"], v["el"]].append(v)
+    for group in groups.values():
+        if len(group) == 1:
+            continue
+        origins = [set(v.get("o", [])) for v in group]
+        different = set.union(*origins) - set.intersection(*origins)
+        if len({v.get("ad") for v in group}) == len(group):
+            labels = [v.get("ad", "일반판") for v in group]
+        elif len(different) == 1:
+            p = different.pop()
+            labels = [perks_out[p]["n"] + (" 있음" if p in col else " 없음") for col in origins]
+        else:
+            labels = [" · ".join(perks_out[p]["n"] for p in v.get("o", []) if p in different) for v in group]
+        for v, label in zip(group, labels):
+            v["variant"] = label if label and labels.count(label) == 1 else "번호 " + v["h"]
+
+
+def alternate_perks(group, version, rec):
+    """여러 판을 한 줄로 평가한 경우, 해당 칸이 있는 다른 판으로만 연결한다."""
+    for side, col in (("a", "c3"), ("b", "c4")):
+        for p in rec[col]:
+            if p in version[col]:
+                continue
+            eligible = [v for v in group["v"] if p in v[col] and p not in v["ret"]]
+            if not eligible:
+                notes[f"추천 퍽을 어느 판에서도 못 찾음: {group['en']} {PERKS[p]['en']}"] += 1
+                continue
+            # 같은 칸이 여러 판에 있으면 시트의 획득처와 일치하는 판을 먼저 본다.
+            target = next((v for v in eligible if v["xur"] and "쥴" in rec["src"]), eligible[0])
+            yield [side, p, target["hs"][0]]
+
+
 weapons = []
 for g in groups.values():
     vs = []
+    has_xur = any(v["xur"] for v in g["v"])
     for v in g["v"]:
         rec = v.get("rec")
         row = {"h": v["hs"][0], "s": SEASON_NAME.get(v["s"], "") if v["s"] else "", "i": v["s"] or 0, "el": v["el"], "f": v["f"],
                "a": v["c3"], "b": v["c4"], "ic": v["ic"], "st": [v["st"].get(s, 0) for s in STAT_ORDER]}
-        src = (rec or {}).get("src") or v["src"]
-        if src:
-            row["src"] = src
-            if not (rec or {}).get("src"):
-                row["old"] = 1  # 시트(현재 기준)에 없어 출시 당시 매니페스트 문구를 쓴 것
+        src = (rec or {}).get("src", "")
+        if has_xur and "쥴" in src:
+            # 시트에 함께 적힌 이단의 구덩이는 새 시즌 판만 해당. 쥴은 아이템 번호로 판별한다.
+            src = ", ".join(s for s in src.split(", ") if s != "쥴" and
+                            not (s == "이단의 구덩이 던전" and v["s"] != rec["season"]))
+        elif src == "쥴":
+            src = "쥴 (이지스 시트)"
+        if v["xur"]:
+            row["xur"] = v["xur"]
+        if src or v["src"]:
+            row["src"] = src or v["src"]
+            if not src:
+                row["old"] = 1  # 출시 당시 매니페스트 문구
         if v["o"]:
             row["o"] = v["o"]
+        if v["shared"]:
+            row["shared"] = v["shared"]
+        if v["fixed"]:
+            row["fixed"] = 1
         if v["ret"]:
             row["x"] = v["ret"]
         if v["ad"]:
@@ -792,9 +874,13 @@ for g in groups.values():
             row["cr"] = 1
         if rec:
             row["rec"] = {k: rec[k] for k in ("g", "r", "a", "b", "br", "mg", "mw") if rec[k]}
+            elsewhere = list(alternate_perks(g, v, rec))
+            if elsewhere:
+                row["elsewhere"] = elsewhere
         if v["dim"]:
             row["dim"] = v["dim"]
         vs.append(row)
+    distinguish_versions(vs)
     weapons.append({"n": g["n"], "en": g["en"], "t": g["t"], "am": g["v"][0]["am"], "v": vs})
 for e in exotics.values():
     row = {"n": e["n"], "en": e["en"], "t": e["t"], "am": e["am"], "x": 1,
@@ -847,7 +933,8 @@ leg = [w for w in weapons if not w.get("x")]
 print(f"전설 {len(leg)}종 (버전 {sum(len(w['v']) for w in leg)}) · 경이 {len(weapons) - len(leg)}종 · "
       f"속성 {sum(1 for p in perks_out if not p.get('o'))} · 기원 속성 {sum(1 for p in perks_out if p.get('o'))}")
 print(f"시트 등급이 붙은 버전 {matched} · DIM 추천이 있는 버전 {sum('dim' in v for w in leg for v in w['v'])}")
-print(f"획득처 있는 전설 버전 {sum('src' in v for w in leg for v in w['v'])} · 촉매제 획득처 "
+print(f"쥴 판매 후보 {len(XUR)}개 · 다른 버전에서 찾은 추천 퍽 {sum(len(v.get('elsewhere', [])) for w in leg for v in w['v'])}개")
+print(f"획득처 있는 전설 버전 {sum('src' in v or 'xur' in v for w in leg for v in w['v'])} · 촉매제 획득처 "
       f"{sum('cs' in w for w in weapons)} · 촉매제 효과 {sum('cx' in w for w in weapons)}")
 print(f"{OUT} {os.path.getsize(OUT):,} 바이트 · 판정용 {os.path.getsize(JUDGE_OUT):,} 바이트 · "
       f"경이 상세 {sum(len(t) > 4 for w in weapons for t in w.get('tr', []))}칸")

@@ -5,8 +5,8 @@
   const D = window.D2_WEAPONS;
   const $ = (id) => document.getElementById(id);
   const body = document.body;
-  if (!D) {
-    $("status").textContent = "무기 자료(data.js)를 불러오지 못했습니다. 새로 고침해 보세요.";
+  if (!D || !window.D2Site) {
+    $("status").textContent = "무기 도감을 불러오지 못했습니다. 새로고침해 보세요.";
     return;
   }
 
@@ -20,58 +20,62 @@
   const gradeRank = (g) => (g ? GRADES.indexOf(g) : 9);
 
   /* ── 검색용 글자 ─────────────────────────────────────────── */
-  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-  const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s·:'"’.,()\-/]/g, "");
-  const chosung = (s) =>
-    Array.from(norm(s), (c) => {
-      const n = c.charCodeAt(0) - 0xac00;
-      return n >= 0 && n < 11172 ? CHO[Math.floor(n / 588)] : c;
-    }).join("");
-  // 4: 이름 일치, 3: 이름이 검색어로 시작, 2: 이름에 들어 있음, 1: 영문 이름에 들어 있음
+  const { norm, searchable, matchesText } = D2Site;
+  const index = (x) => {
+    Object.assign(x, searchable(x.n));
+    x.enKey = norm(x.en);
+  };
+  // 이름 일치를 우선하고, 여러 단어는 무기 한 버전 안에서만 맞춘다.
   const matcher = (q) => {
     const key = norm(q);
     if (!key) return () => 1;
     const onlyCho = /^[ㄱ-ㅎ]+$/.test(key);
     return (x) => {
       const name = onlyCho ? x.cho : x.key;
-      if (name === key) return 4;
-      const at = name.indexOf(key);
-      if (at === 0) return 3;
-      if (at > 0) return 2;
-      return !onlyCho && key.length > 2 && x.enKey.includes(key) ? 1 : 0;
+      if (name === key) return 5;
+      if (name.startsWith(key)) return 4;
+      if (name.includes(key)) return 3;
+      if (!onlyCho && key.length > 2 && x.enKey.includes(key)) return 2;
+      if (x.v) return x.v.some(v => matchesText(v.search, q)) ? 1 : 0;
+      return matchesText(x.search, q) ? 1 : 0;
     };
   };
-  const index = (x) => {
-    x.key = norm(x.n);
-    x.cho = chosung(x.n);
-    x.enKey = norm(x.en);
-  };
-
   D.perks.forEach((p, i) => {
     p.id = i;
     index(p);
+    p.search = searchable([p.n, p.en, ...p.t, p.o ? "기원 속성" : ""].join("|"));
   });
   const byHash = new Map(); // 아이템 해시 → [무기, 버전 번호]
   D.weapons.forEach((w) => {
     index(w);
-    const best = w.x ? null : w.v.filter((v) => v.rec).sort((a, b) => gradeRank(a.rec.g) - gradeRank(b.rec.g))[0];
-    w.best = w.x ? w.g || "" : best ? best.rec.g : "";
-    w.rank = best ? best.rec.r || 999 : 999;
-    w.newest = Math.max(...w.v.map((v) => v.i || 0));
-    w.v.forEach((v, i) => byHash.set(String(v.h), [w, i]));
+    w.v.forEach((v, i) => {
+      byHash.set(String(v.h), [w, i]);
+      v.grade = (w.x ? w.g : v.rec?.g) || "";
+      const parts = [w.n, w.en, w.t, D.el[v.el], D.am[w.am], w.x ? "경이" : "전설",
+        D.frames[v.f]?.n, v.s, v.src || w.src, v.ad, v.h, v.fixed ? "고정 퍽" : "",
+        v.xur ? "쥴 판매 후보 이상한 동전" : "", ...(v.o || []).map(p => D.perks[p].n)];
+      // '가속 공격 없음'은 '가속 공격'을 검색할 때 포함하지 않는다.
+      if (v.variant?.endsWith(" 없음")) v.absence = searchable([...parts, v.variant].join("|"));
+      else parts.push(v.variant);
+      v.search = searchable(parts.join("|"));
+    });
   });
   const perkByEn = new Map(D.perks.map((p) => [p.en, p]));
 
   const CALLS = { junk: "갈기", hold: "보류", keep: "남김" };
 
   /* ── 상태 ↔ 주소 ─────────────────────────────────────────── */
-  const DEFAULTS = { t: "w", q: "", ty: "", el: "", am: "", g: "", k: "", s: "g", w: "", p: "", tag: "", pk: "", ps: "g", c: "junk", m: "" };
+  const DEFAULTS = { t: "w", q: "", ty: "", el: "", am: "", g: "", k: "", s: "g", w: "", p: "", p3: "", p4: "", focus: "", tag: "", pk: "", ps: "g", c: "junk", m: "" };
   let S = { ...DEFAULTS };
   const readHash = () => {
     const out = { ...DEFAULTS };
     for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (Object.hasOwn(out, k)) out[k] = v;
     if (!["w", "p", "m"].includes(out.t)) out.t = "w";
+    if (!["g", "n", "r"].includes(out.s)) out.s = DEFAULTS.s;
+    if (!["g", "n", "w"].includes(out.ps)) out.ps = DEFAULTS.ps;
     if (!Object.hasOwn(CALLS, out.c)) out.c = DEFAULTS.c;
+    for (const prop of ["p", "p3", "p4", "focus"]) if (!perkByEn.has(out[prop])) out[prop] = "";
+    if (out.t === "w" && !out.w && out.p3 && out.p4) out.w = findWeapons(out)[0]?.first.h || "";
     return out;
   };
   const toUrl = (s) => {
@@ -95,6 +99,10 @@
       .join("")}</ul>`;
   const perkUse = (p) =>
     p.w ? `<button type="button" class="link-btn" data-perk="${p.id}">붙는 무기 ${p.w}종 보기</button>` : "";
+  const perkLink = (p) => "#t=p&q=" + encodeURIComponent(p.n) + "&focus=" + encodeURIComponent(p.en);
+  const weaponLink = h => "#w=" + h + (S.p3 ? "&p3=" + encodeURIComponent(S.p3) : "") +
+    (S.p4 ? "&p4=" + encodeURIComponent(S.p4) : "");
+  const perkActions = (p) => `<span class="wp-actions">${D2Site.pin("p/" + p.en, p.n)}${D2Site.share(perkLink(p), p.n)}</span>`;
 
   /* ── 거르기 줄 ───────────────────────────────────────────── */
   const chips = (name, label, list) =>
@@ -107,6 +115,12 @@
     const all = ["", "전체"];
     const gr = [all, ...GRADES.map((g) => [g, g])];
     const p = perkByEn.get(S.p);
+    const pair = [S.p3, S.p4].map((en, i) => en && (i + 3) + "번 " + perkByEn.get(en).n).filter(Boolean);
+    const finder = `<div class="roll-filter">
+      <button type="button" class="fchip" data-roll-open aria-haspopup="dialog" aria-pressed="${!!pair.length}">${pair.length ? esc(pair.join(" + ")) : "3·4번 퍽 조합 찾기"}</button>
+      ${pair.length ? '<button type="button" class="fchip" data-clear-roll>조합 해제</button>' : ""}
+      ${S.p3 && S.p3 === S.p4 ? '<span class="roll-warning">같은 퍽의 효과 중첩은 미확인</span>' : ""}
+      </div>`;
     $("filters").innerHTML =
       S.t === "w"
         ? (p ? `<button type="button" class="fchip fchip-perk" data-clear-perk>‘${esc(p.n)}’ 붙는 무기만 보는 중 ✕</button>` : "") +
@@ -115,8 +129,9 @@
           chips("am", "탄약", [all, ...Object.entries(D.am)]) +
           chips("g", "등급", gr) +
           chips("k", "종류", [all, ["l", "전설"], ["x", "경이"]]) +
-          chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]])
-        : chips("tag", "용도", [all, ...TAGS.map((t) => [t, t])]) +
+          chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]]) + finder
+        : (S.focus ? '<button type="button" class="fchip fchip-perk" data-clear-focus>선택한 퍽만 보는 중 ✕</button>' : "") +
+          chips("tag", "용도", [all, ...TAGS.map((t) => [t, t])]) +
           chips("g", "등급", gr) +
           chips("pk", "종류", [all, ["p", "3·4번 퍽"], ["o", "기원 속성"]]) +
           chips("ps", "정렬", [["g", "등급순"], ["n", "이름순"], ["w", "많이 붙는 순"]]);
@@ -127,36 +142,40 @@
   const byName = (a, b) => ko.compare(a.n, b.n);
   const matchesVersion = (v, s, perk) =>
     (!s.el || String(v.el) === s.el) &&
-    (!perk || [v.a, v.b, v.o].some(col => col?.includes(perk.id)));
-  const versionFor = (w, s) => w.v.find(v => matchesVersion(v, s, perkByEn.get(s.p)));
-  const picks = (w, id) => !w.x && w.v.some((v) => v.rec && [...(v.rec.a || []), ...(v.rec.b || [])].includes(id));
+    (!s.g || v.grade === s.g) &&
+    (!perk || [v.a, v.b, v.o].some(col => col?.includes(perk.id))) &&
+    (!s.p3 || (v.a?.includes(perkByEn.get(s.p3).id) && !v.x?.includes(perkByEn.get(s.p3).id))) &&
+    (!s.p4 || (v.b?.includes(perkByEn.get(s.p4).id) && !v.x?.includes(perkByEn.get(s.p4).id))) &&
+    matchesText(v.absence && s.q.includes("없음") ? v.absence : v.search, s.q);
+  const picks = (v, id) => v.rec?.a?.includes(id) || v.rec?.b?.includes(id);
 
   const findWeapons = (s, queryOnly) => {
     const score = matcher(s.q);
-    const perk = queryOnly ? null : perkByEn.get(s.p);
-    const keep = (w) =>
-      queryOnly ||
-      ((!s.ty || w.t === s.ty) &&
-        (!perk || !w.x) &&
-        w.v.some(v => matchesVersion(v, s, perk)) &&
-        (!s.am || String(w.am) === s.am) &&
-        (!s.g || w.best === s.g) &&
-        (!s.k || (s.k === "x") === Boolean(w.x)));
-    const order =
-      { n: byName, r: (a, b) => b.newest - a.newest || gradeRank(a.best) - gradeRank(b.best) || byName(a, b) }[s.s] ||
-      ((a, b) => gradeRank(a.best) - gradeRank(b.best) || a.rank - b.rank || byName(a, b));
-    return D.weapons
-      .filter(keep)
-      .map((w) => [w, score(w), perk && picks(w, perk.id) ? 1 : 0])
-      .filter((r) => r[1])
-      .sort((a, b) => (s.q ? b[1] - a[1] : 0) || b[2] - a[2] || order(a[0], b[0]))
-      .map((r) => r[0]);
+    if (queryOnly) return D.weapons.filter(score);
+    const perk = perkByEn.get(s.p);
+    const results = [];
+    for (const w of D.weapons) {
+      if ((s.ty && w.t !== s.ty) || (s.am && String(w.am) !== s.am) ||
+          (s.k && (s.k === "x") !== !!w.x) || (perk && w.x)) continue;
+      // 후보를 먼저 버전 단위로 좁힌다. 다른 시즌 등급·추천으로 순서나 첫 선택이 바뀌지 않게 한다.
+      const versions = w.v.filter(v => matchesVersion(v, s, perk));
+      if (!versions.length) continue;
+      const pick = perk && versions.find(v => picks(v, perk.id));
+      const best = versions.reduce((a, b) => gradeRank(b.grade) < gradeRank(a.grade) ? b : a);
+      const first = pick || (s.s === "g" ? best : versions[0]);
+      results.push({ w, versions, first, score: score(w), pick: !!pick,
+        newest: Math.max(...versions.map(v => v.i)), grade: gradeRank(first.grade), rank: first.rec?.r || 999 });
+    }
+    return results.sort((a, b) => b.score - a.score || b.pick - a.pick ||
+      (s.s === "n" ? 0 : s.s === "r" ? b.newest - a.newest || a.grade - b.grade :
+        a.grade - b.grade || a.rank - b.rank) || byName(a.w, b.w));
   };
   const findPerks = (s, queryOnly) => {
     const score = matcher(s.q);
     const keep = (p) =>
       queryOnly ||
-      ((!s.tag || p.t.includes(s.tag)) && (!s.g || p.g === s.g) && (!s.pk || (s.pk === "o") === Boolean(p.o)));
+      ((!s.tag || p.t.includes(s.tag)) && (!s.g || p.g === s.g) && (!s.pk || (s.pk === "o") === Boolean(p.o)) &&
+        (!s.focus || s.focus === p.en));
     const order =
       { n: byName, w: (a, b) => b.w - a.w || byName(a, b) }[s.ps] ||
       ((a, b) => gradeRank(a.g) - gradeRank(b.g) || byName(a, b));
@@ -168,36 +187,103 @@
       .map((r) => r[0]);
   };
 
+  // 입력 도중에는 검색어를 바꾸지 않는다. 칸이 반대인 두 조합이 모두 있으면 따로 보여 준다.
+  const rollMatches = D2Site.rollLookup(D.perks.map(p => p.n), D.perks.map(p => p.en), (l, r) =>
+    D.weapons.some(w => !w.x && w.v.some(v => v.a.includes(l) && v.b.includes(r) &&
+      !v.x?.includes(l) && !v.x?.includes(r))));
+  function rollSuggestions() {
+    const links = [], groups = [];
+    const perks = new Set(), weapons = new Set();
+    for (const [l, r] of rollMatches(S.q)) {
+      const left = D.perks[l], right = D.perks[r];
+      const pair = { ...DEFAULTS, p3: left.en, p4: right.en };
+      const local = S.t === "w" ? { ...pair, ty: S.ty, am: S.am, el: S.el, g: S.g, s: S.s } : pair;
+      let matches = findWeapons(local);
+      const relax = !matches.length;
+      if (relax) matches = findWeapons(pair);
+      const path = h => esc(toUrl({ ...(relax ? pair : local), w: h }));
+      const label = p => esc(p.n + (D.perks.some(other => other !== p && other.n === p.n) ? " (" + p.t.join("·") + ")" : ""));
+      perks.add(left);
+      perks.add(right);
+      const title = `3번 ${label(left)} + 4번 ${label(right)}`;
+      links.push(`<a class="roll-query" data-roll-result href="${path(matches[0].first.h)}">
+        <span>${img(left.ic, 30)}3번 ${label(left)}</span>
+        <span>${img(right.ic, 30)}4번 ${label(right)}</span>
+        <strong>${relax ? "조건 풀고 " : ""}무기 ${matches.length}종 보기 →</strong></a>`);
+      const items = matches.map(({ w, first }) => {
+        weapons.add(w);
+        return `<a href="${path(first.h)}">${img(first.ic, 44)}<span>${esc(w.n)}<small>${esc(D.el[first.el])} · ${esc(w.t)}</small></span></a>`;
+      });
+      groups.push(`<section class="roll-matches"><h2>${title} · ${matches.length}종${relax ? " (조건 해제)" : ""}</h2><div>${items.join("")}</div></section>`);
+    }
+    if (!links.length) return;
+    return {
+      label: `퍽 조합 ${links.length}가지 · 무기 ${weapons.size}종`,
+      weapons: weapons.size, perks: perks.size,
+      list: `<div class="roll-results">${links.join("")}<button type="button" class="link-btn" data-clear-q>검색어 지우기</button></div>`,
+      detail: `<div class="roll-preview">${[...perks].map(pcard).join("")}${groups.join("")}</div>`
+    };
+  }
+
+  function openRollFinder() {
+    if (!window.D2RollFinder) return D2Site.announce("조합 찾기를 불러오지 못했습니다. 새로고침해 보세요.");
+    // 무기군 등은 선택적으로 유지한다. 한 칸 검색이나 경이 전용 조건은
+    // 3·4번 퍽 조합 검색과 함께 걸지 않는다.
+    const kept = { ...S, t: "w", k: "", p: "", p3: "", p4: "", focus: "", w: "" };
+    const variants = s => findWeapons({ ...s, k: "l" })
+      .flatMap(({ w, versions }) => versions.map(v => ({ w, v })));
+    const limited = [S.ty, S.am, S.el, S.q, S.g].some(Boolean);
+    D2RollFinder({
+      all: variants(DEFAULTS), filtered: limited ? variants(kept) : null,
+      initial: [perkByEn.get(S.p3), perkByEn.get(S.p4)],
+      apply: (third, fourth, keep) => {
+        const next = { ...(keep ? kept : DEFAULTS), p3: third, p4: fourth };
+        const first = findWeapons(next)[0];
+        next.w = first?.first.h || "";
+        go(next, true);
+        document.querySelector("[data-roll-open]")?.focus();
+      },
+    });
+  }
+
   /* ── 무기 목록 ───────────────────────────────────────────── */
   let listSig = null;
+  let alternate = -1;
   const drawList = (list, emptyHtml) => {
     const perk = perkByEn.get(S.p);
-    const sig = `${S.el}|${S.p}|${S.q && !list.length ? S.q : ""}|${list.map((w) => w.v[0].h).join()}`;
+    const sig = [S.p, S.p3, S.p4, S.s, list.length ? list.map(r => r.versions.map(v => v.h).join(".")).join() : emptyHtml].join("|");
+    const rowLink = ({ w, versions, first }, v = first) => {
+      const els = [...new Set(versions.map(x => x.el))]
+        .map(e => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
+      return `<a class="dex-item" href="${esc(weaponLink(v.h))}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
+        w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
+        perk && picks(v, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(v.grade)}</a>`;
+    };
     if (sig !== listSig) {
       listSig = sig;
+      alternate = -1;
       $("list").innerHTML = list.length
-        ? list
-            .map((w) => {
-              const v = versionFor(w, S);
-              const els = [...new Set(w.v.filter(x => matchesVersion(x, S, perk)).map(x => x.el))]
-                .map((e) => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
-              return `<li><a class="dex-item" href="#w=${v.h}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
-                w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
-                perk && picks(w, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(w.best)}</a></li>`;
-            })
-            .join("")
+        ? list.map(r => `<li>${rowLink(r)}</li>`).join("")
         : `<li>${emptyHtml}</li>`;
       $("list").scrollTop = 0;
     }
     const cur = byHash.get(S.w);
-    for (const a of $("list").querySelectorAll(".dex-item")) {
-      if (cur && byHash.get(a.dataset.w)[0] === cur[0]) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+    const at = cur ? list.findIndex(r => r.w === cur[0]) : -1;
+    // 상세에서 바꾼 버전과 목록의 등급·주소를 맞춘다. 다른 무기로 가면 원래 행으로 복원한다.
+    if (alternate >= 0 && alternate !== at) $("list").children[alternate].innerHTML = rowLink(list[alternate]);
+    alternate = -1;
+    $("list").querySelector("[aria-current]")?.removeAttribute("aria-current");
+    if (at >= 0) {
+      const li = $("list").children[at];
+      if (li.firstElementChild.dataset.w !== S.w) li.innerHTML = rowLink(list[at], cur[0].v[cur[1]]);
+      if (list[at].first.h !== S.w) alternate = at;
+      li.firstElementChild.setAttribute("aria-current", "true");
+      D2Site.revealRow($("list"));
     }
   };
 
   /* ── 무기 상세 ───────────────────────────────────────────── */
-  const perkColumn = (v, side, title, own = []) => {
+  const perkColumn = (v, side, title, own = [], unsure = []) => {
     const rec = (v.rec && v.rec[side]) || [];
     const votes = (m, id) => (v.dim && v.dim[m] && v.dim[m].p[id]) || 0;
     const rows = v[side].map((id) => ({
@@ -206,24 +292,27 @@
       e: votes("e", id),
       v: votes("v", id),
       off: (v.x || []).includes(id) ? 1 : 0,
+      chosen: D.perks[id].en === (side === "a" ? S.p3 : S.p4) && S.t === "w" ? 1 : 0,
       own: own.includes(id) ? 1 : 0,
     }));
-    rows.sort((a, b) => b.own - a.own || a.off - b.off || a.at - b.at || b.e - a.e || b.v - a.v || gradeRank(a.p.g) - gradeRank(b.p.g));
+    rows.sort((a, b) => b.chosen - a.chosen || b.own - a.own || a.off - b.off || a.at - b.at || b.e - a.e || b.v - a.v || gradeRank(a.p.g) - gradeRank(b.p.g));
     const top = Math.max(...rows.map((r) => r.e));
     return `<section><h3>${title}<small>${rows.length}종</small></h3>${rows
       .map((r) => {
         const pick = r.at < 99;
         // 추천 퍽은 펼쳐 둔다. 시트에 없는 무기는 커뮤니티 추천이 가장 많은 퍽을 펼친다.
-        const open = r.own || pick || (!rec.length && top > 0 && r.e === top);
+        const open = r.chosen || r.own || pick || (!rec.length && top > 0 && r.e === top);
         const marks =
-          (r.own ? '<span class="mark mark-own">내 퍽</span>' : "") +
+          (r.chosen ? '<span class="mark mark-own">선택</span>' : "") +
+          (unsure.includes(r.p.id) ? '<span class="mark mark-off">칸 확인 필요</span>' :
+            r.own ? '<span class="mark mark-own">내 퍽</span>' : "") +
           (pick ? '<span class="mark mark-pick">추천</span>' : "") +
           (r.e ? `<span class="mark mark-pve">PvE ${r.e}</span>` : "") +
           (r.v ? `<span class="mark mark-pvp">PvP ${r.v}</span>` : "") +
           (r.off ? '<span class="mark mark-off">지금은 안 나옴</span>' : "");
         return `<details class="perk${r.own ? " is-own" : pick ? " is-pick" : ""}"${open ? " open" : ""}><summary>${img(r.p.ic, 34)}<span class="perk-name">${esc(
           r.p.n)}${grade(r.p.g)}</span><span class="perk-marks">${marks}</span><span class="perk-peek">${esc(
-          r.p.x[0])}</span></summary><div class="perk-body">${effects(r.p)}<p class="perk-foot">${r.p.t.map(esc).join(", ")} ${perkUse(r.p)}</p></div></details>`;
+          r.p.x[0])}</span></summary><div class="perk-body">${effects(r.p)}<p class="perk-foot">${r.p.t.map(esc).join(", ")} ${perkUse(r.p)} <a href="${esc(perkLink(r.p))}">퍽 도감</a></p></div></details>`;
       })
       .join("")}</section>`;
   };
@@ -249,7 +338,7 @@
   };
   const originBox = (v) =>
     (v.o || []).length
-      ? `<section><h3>기원 속성</h3>${v.o
+      ? `<section><h3>기원 속성</h3>${v.shared ? `<p class="wp-frame">${esc(v.shared)}과 같은 칸에 있어 둘 중 하나만 고릅니다.</p>` : ""}${v.o
           .map((id) => {
             const p = D.perks[id];
             return `<details class="perk" open><summary>${img(p.ic, 34)}<span class="perk-name">${esc(p.n)}${grade(p.g)}</span><span></span><span class="perk-peek">${esc(
@@ -261,12 +350,14 @@
     const rows = v.st.map((n, i) => [D.st[i][0], n, D.st[i][1]]).filter((r) => r[1]);
     return rows.length
       ? `<section><h3>기본 능력치<small>부품 제외</small></h3><dl class="stats">${rows
-          .map(([k, n, plain]) => `<div><dt>${esc(k)}</dt><dd>${n}</dd>${plain ? "" : `<i style="--v:${Math.min(100, n)}%"></i>`}</div>`)
+          .map(([k, n, plain]) => `<div><dt>${esc(k)}</dt><dd>${n}${plain ? "" : `<i aria-hidden="true" style="--v:${Math.min(100, n)}%"></i>`}</dd></div>`)
           .join("")}</dl></section>`
       : "";
   };
   const head = (w, v, g, extra) =>
-    `<header class="wp-head">${img(v.ic, 84, false)}<div><h2>${esc(w.n)}</h2><p class="wp-sub"><span class="el">${img(
+    `<header class="wp-head">${img(v.ic, 84, false)}<div><div class="wp-name"><h2>${esc(w.n)}</h2>${
+      S.t === "m" ? "" : `<span class="wp-actions">${D2Site.pin("w/" + v.h, w.n)}${D2Site.share(weaponLink(v.h), w.n, S.p3 || S.p4 ? "조합 링크 복사" : "링크 복사")}</span>`
+    }</div><p class="wp-sub"><span class="el">${img(
       D.eli[v.el], 18, false)}${esc(D.el[v.el])}</span><span>${esc(w.t)}</span>${w.am ? `<span>${esc(D.am[w.am])} 탄약</span>` : ""}<span>${extra}</span></p></div>${
       g ? `<div class="wp-grade">${grade(g, "grade-lg")}<br />PvE 등급<small>${w.x ? "경이" : "같은 무기군"}끼리 비교</small></div>` : ""}</header>`;
   const fact = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
@@ -274,9 +365,13 @@
     const links = window.D2_LINKS;
     if (!links) return "";
     const drop = links.drops[v.h];
-    const guide = !w.x && drop ? fact("드랍", `<a href="../${esc(drop[0])}/#sec-loot">${esc(drop[1])} 보상표</a>`) : "";
+    const mission = drop?.[0].startsWith("missions/");
+    const guide = !w.x && drop ? fact(mission ? "공략" : "드랍",
+      `<a href="../${esc(drop[0])}/#sec-loot">${esc(drop[1])} ${mission ? "획득 공략" : "보상표"}</a>`) : "";
     const builds = links.buildWeapons[w.n] ? fact("세팅", `<a href="../builds/#q=${encodeURIComponent(w.n)}">관련 빌드 보기</a>`) : "";
-    return guide + builds;
+    const armor = links.weaponExotics?.[w.n];
+    return guide + (armor ? fact("경이 방어구", armor.map(([h, name]) =>
+      `<a href="../exotic-armor/#a=${h}">${esc(name)}</a>`).join(" · ")) : "") + builds;
   };
   const NO_SOURCE = "<em>공식 안내 없음</em>";
 
@@ -305,12 +400,40 @@
       `<div class="wp-more">${statBox(v)}</div>`
     );
   };
-  const legendaryHtml = (w, v, own) => {
+  const weaponSources = (w, v) => {
+    const source = v.src ? fact(v.old ? "출시 당시 안내" : "획득처", esc(v.src)) : "";
+    if (!v.xur) {
+      if (source) return source;
+      const other = w.v.find(x => x.xur);
+      return fact("획득처", NO_SOURCE) + (other ? fact("쥴의 다른 버전",
+        `<a class="wp-offer" href="#w=${other.h}">${esc(other.variant || other.s)} 보기 →</a>`) : "");
+    }
+    const prices = v.xur.map(([type, cost]) => (v.xur.length > 1 ? esc(type) + " " : "") + cost + "개");
+    return source + fact("쥴 판매 후보", "이상한 동전 " + prices.join(" · ") + " <em>(주마다 변경)</em>");
+  };
+  const otherVersions = (w, v) => {
+    if (!v.elsewhere) return "";
+    // 같은 출시판의 양쪽 칸으로 연결되면 한 번에 두 퍽을 선택할 수 있게 한다.
+    const [left, right] = v.elsewhere;
+    const both = v.elsewhere.length === 2 && left[0] !== right[0] && left[2] === right[2];
+    const groups = both ? [v.elsewhere] : v.elsewhere.map(item => [item]);
+    return fact("다른 버전의 추천 퍽", groups.map(group => {
+      const version = w.v.find(x => x.h === group[0][2]);
+      const params = new URLSearchParams({ w: version.h });
+      const names = group.map(([side, id]) => {
+        const n = side === "a" ? 3 : 4;
+        params.set("p" + n, D.perks[id].en);
+        return n + "번 " + D.perks[id].n;
+      });
+      const label = [version.s || "시즌 미확인", version.variant].filter(Boolean).join(" · ");
+      return `<a class="wp-other" href="#${esc(params)}">${esc(names.join(" + "))} → ${esc(label)}</a>`;
+    }).join(" / "));
+  };
+  const legendaryHtml = (w, v, own, visibleVersions = []) => {
     const label = (x) => {
-      const same = w.v.filter((y) => y.s === x.s).length > 1;
-      return [x.s || "시즌 미확인", same && D.el[x.el], x.ad, x.rec && x.rec.g].filter(Boolean).join(" ");
+      const same = w.v.some(y => y.s === x.s && y.el !== x.el);
+      return [x.s || "시즌 미확인", same && D.el[x.el], x.variant || x.ad, x.fixed && "고정 퍽", x.grade].filter(Boolean).join(" · ");
     };
-    const visibleVersions = own ? [] : w.v.filter(x => matchesVersion(x, S, perkByEn.get(S.p)));
     const versions =
       visibleVersions.length > 1
         ? `<div class="wp-versions" role="group" aria-label="출시 버전"><span aria-hidden="true">버전</span>${visibleVersions
@@ -321,10 +444,12 @@
       head(w, v, v.rec && v.rec.g, esc(D.frames[v.f].n)) +
       (own ? own.box : "") +
       versions +
-      `<dl class="wp-src">${fact("획득처", (v.src ? esc(v.src) : NO_SOURCE) + (v.old ? " <em>(출시 당시 안내)</em>" : ""))}${
-        v.s ? fact("출시", esc(v.s)) : ""}${v.cr ? fact("제작", "가능") : ""}${(own ? own.up : v.ad) ? fact("상위 버전", esc(own ? own.up : v.ad)) : ""}${related(w, v)}</dl>` +
+      `<dl class="wp-src">${weaponSources(w, v)}${
+        v.s ? fact("출시", esc(v.s)) : ""}${v.variant && v.variant !== v.ad ? fact("구분", esc(v.variant)) : ""}${
+        v.fixed ? fact("고정 퍽", "3·4번 칸에서 하나씩 선택") : ""}${v.cr ? fact("제작", "가능") : ""}${
+        (own ? own.up : v.ad) ? fact("상위 버전", esc(own ? own.up : v.ad)) : ""}${related(w, v)}${own ? "" : otherVersions(w, v)}</dl>` +
       (D.frames[v.f].d ? `<p class="wp-frame"><strong>${esc(D.frames[v.f].n)}</strong> ${esc(D.frames[v.f].d)}</p>` : "") +
-      `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽", own && own.a)}${perkColumn(v, "b", "4번 퍽", own && own.b)}</div>` +
+      `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽", own?.a, own?.unsure)}${perkColumn(v, "b", "4번 퍽", own?.b, own?.unsure)}</div>` +
       `<div class="wp-more">${combos(v)}<div class="wp-stack">${parts(v)}${originBox(v)}</div>${statBox(v)}</div>`
     );
   };
@@ -337,9 +462,9 @@
 
   /* ── 퍽 도감 ─────────────────────────────────────────────── */
   const pcard = (p) =>
-    `<section class="pcard">${img(p.ic, 42)}<header><h3>${esc(p.n)}</h3>${grade(p.g)}<span class="pkind">${p.o ? "기원 속성, " : ""}${p.t
+    `<section class="pcard">${img(p.ic, 42)}<header><h2>${esc(p.n)}</h2>${grade(p.g)}<span class="pkind">${p.o ? "기원 속성, " : ""}${p.t
       .map(esc)
-      .join(", ")}</span>${perkUse(p)}</header>${effects(p)}<details><summary>게임 내 설명</summary><p>${esc(p.d)}</p></details></section>`;
+      .join(", ")}</span>${perkUse(p)}${perkActions(p)}</header>${effects(p)}<details><summary>게임 내 설명</summary><p>${esc(p.d)}</p></details></section>`;
   // weapons.css의 한 칸 배치와 맞춰 창 크기가 바뀌어도 왼쪽·오른쪽 순으로 읽게 한다.
   const singleColumn = matchMedia("(max-width: 774px)");
   const drawPerks = (list) => {
@@ -358,20 +483,37 @@
   const SAVE = "d2_my_weapons_v1";
   const LEVELS = [["loose", "느슨하게"], ["normal", "보통"], ["strict", "빡빡하게"]];
   const JUNK_QUERY = "is:weapon tag:junk";
-  const RULE_ROWS = [["top", "S·A등급 무기"], ["mid", "B·C등급 무기"], ["low", "D등급 이하"], ["none", "등급 자료가 없는 옛 무기"]];
+  const RULE_ROWS = [["top", "S·A등급 무기"], ["mid", "B·C등급 무기"], ["low", "D등급 이하"], ["none", "등급 자료가 없는 버전"]];
   let V = null; // 넣은 파일: { rows, file, at, manual, level, pvp, keepToo, demo, sent(태그 파일로 내보낸 무기 → 태그) }
   let mine = null; // 판정 결과
   let shown = []; // 지금 목록에 보이는 무기 Id
   let lastAt = 0; // 목록에서 마지막으로 보던 자리 (판정을 바꿔 목록에서 빠져도 이어서 넘기려고)
   let notice = "";
+  let savedText = null;
 
+  const removeVault = () => {
+    try {
+      localStorage.removeItem(SAVE);
+      savedText = null;
+    } catch {
+      notice = "이 화면의 목록만 닫았습니다. 브라우저 저장이 차단돼 저장된 목록은 지울 수 없습니다.";
+    }
+  };
   const dropSaved = () => {
     V = mine = null;
     notice = "저장해 둔 무기 목록을 읽지 못해 지웠습니다. DIM에서 파일을 다시 받아 넣어 주세요.";
-    localStorage.removeItem(SAVE);
+    removeVault();
   };
-  try {
-    const text = localStorage.getItem(SAVE);
+  const readVault = () => {
+    if (!X || V?.demo) return false;
+    let text;
+    try {
+      text = localStorage.getItem(SAVE);
+    } catch { return false; }
+    if (text === savedText) return false;
+    savedText = text;
+    V = mine = null;
+    notice = "";
     if (text) {
       let saved = null;
       try {
@@ -381,15 +523,20 @@
         V = { ...saved, manual: saved.manual || {}, sent: saved.sent || {}, level: Object.hasOwn(X.TABLE, saved.level) ? saved.level : "normal" };
       } else dropSaved();
     }
-  } catch { /* 저장소를 못 쓰는 브라우저 */ }
+    return true;
+  };
+  readVault();
 
   const saveVault = () => {
     if (!V || V.demo) return;
     try {
-      localStorage.removeItem(SAVE); // 저장에 실패했을 때 예전 목록이 남아 있지 않게
-      localStorage.setItem(SAVE, JSON.stringify(V));
+      const text = JSON.stringify(V);
+      localStorage.setItem(SAVE, text);
+      savedText = text;
     } catch {
+      removeVault(); // 저장 공간이 모자라면 예전 목록이 다음에 다시 열리지 않게 한다.
       notice = "이 브라우저에 저장하지 못했습니다. 지금은 볼 수 있지만 새로 고치면 사라집니다.";
+      D2Site.announce(notice);
     }
   };
   // DIM 추천 조합 전체(170KB)는 판정할 때만 받는다
@@ -398,7 +545,7 @@
     (judgeData ||= new Promise((done, fail) => {
       const el = document.createElement("script");
       el.src = document.querySelector('script[src*="data.js"]').src.replace("data.js", "judge-data.js");
-      el.onload = done;
+      el.onload = () => window.D2_JUDGE?.c && window.D2_JUDGE.h ? done() : el.onerror();
       el.onerror = () => {
         judgeData = null;
         el.remove();
@@ -408,6 +555,12 @@
     }));
   const rejudge = () => {
     mine = X.judge(V.rows, byHash, D, window.D2_JUDGE, V);
+    // 이름, 속성, 실제로 붙은 퍽을 한 무기에서 함께 찾는다. 개인 메모는 색인에 넣지 않는다.
+    for (const x of mine) {
+      if (!x.call) continue;
+      const perks = [...(x.a || []), ...(x.b || [])].flatMap(id => [D.perks[id].n, D.perks[id].en]);
+      x.search = searchable([x.row.n, x.v?.search.key, ...perks].join("|"));
+    }
     detailSig = null;
   };
   const setVault = (patch) => {
@@ -436,6 +589,7 @@
     go({ ...DEFAULTS, t: "m" }, true);
   };
   const readFiles = async (files) => {
+    if (!X) return D2Site.announce("무기 판정 기능을 불러오지 못했습니다. 새로고침해 보세요.");
     const file = [...files].find((f) => /\.csv$/i.test(f.name)) || files[0];
     if (!file) return;
     try {
@@ -464,6 +618,7 @@
   };
   const vaultAction = (what) => {
     if (what === "pick") $("vault-file").click();
+    else if (what === "retry") render();
     else if (what === "demo") openVault(X.readDim(X.demoCsv(D)), { demo: true, file: "예시" });
     else if (what === "home") go({ m: "" }, true);
     else if (what === "save") download();
@@ -475,9 +630,9 @@
       document.querySelector('[data-vault="pvp"]')?.focus();
     } else if (what === "clear") {
       if (!V.demo && !confirm("넣은 무기 목록과 직접 바꾼 판정을 이 브라우저에서 지울까요? DIM과 게임에는 영향이 없습니다.")) return;
-      if (!V.demo) localStorage.removeItem(SAVE);
-      V = mine = null;
       notice = "";
+      if (!V.demo) removeVault();
+      V = mine = null;
       go({ ...DEFAULTS, t: "m" });
       $("vault-title").focus();
     }
@@ -485,7 +640,7 @@
   const vaultKey = (ev, on) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
     const call = { 1: "keep", 2: "hold", 3: "junk" }[ev.key];
-    if (call && S.m) {
+    if (call && S.m && mine.some(x => x.call && x.row.id === S.m)) {
       if (!ev.repeat) setCall(S.m, call); // 길게 눌러도 켜졌다 꺼졌다 하지 않게
     } else if (step && (!$("dex-detail").contains(on) || on.matches("[data-call]")) && shown.length) {
       ev.preventDefault();
@@ -499,7 +654,7 @@
   };
 
   const callTag = (call, text = CALLS[call]) => `<span class="call" data-verdict="${call}">${text}</span>`;
-  const rolls = (x) => [x.a, x.b].map((l) => l.map((id) => esc(D.perks[id].n)).join("·") || "?").join(" + ");
+  const rolls = (x) => [x.a, x.b].map((l) => l.map((id) => esc(D.perks[id].n) + (x.unsure.includes(id) ? "?" : "")).join("·") || "?").join(" + ");
   const ruleHtml = (level) =>
     `<table class="rule"><thead><tr><th scope="col">무기</th><th scope="col">추천 퍽 두 칸 다</th><th scope="col">한 칸만</th><th scope="col">없음</th></tr></thead><tbody>${RULE_ROWS.map(
       ([k, n]) => `<tr><th scope="row">${n}</th>${X.TABLE[level][k].map((c) => `<td>${callTag(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
@@ -507,7 +662,8 @@
     `<ul class="vnotes"><li><strong>추천 퍽</strong>은 이지스 시트가 고른 PvE 퍽과, DIM 커뮤니티에서 PvE 추천 글이 둘 이상 있는 조합입니다. ‘PvP 조합도 챙기기’를 켜면 PvP 추천 조합인 무기를 갈기 대신 보류로 둡니다.</li>
       <li>같은 무기가 여러 개면 좋은 퍽이 겹치는 쪽은 <strong>갈기</strong>로 보냅니다. 서로 다른 좋은 조합이면 둘 다 남깁니다.</li>
       <li>DIM에서 즐겨찾기·유지 태그를 단 무기는 <strong>남김</strong>, 로드아웃에 있거나 장착 중이거나 제작·강화했거나 ${X.KILLS.toLocaleString("ko")}번 이상 처치했거나 보관·주입 태그를 단 무기는 갈기 대신 <strong>보류</strong>로 둡니다.</li>
-      <li>추천 자료가 부족한 버전은 <strong>보류</strong>로 둡니다. 다만 위 표에서 세 칸이 모두 갈기인 무기는 그대로 갈기입니다. 총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
+      <li>해당 버전의 추천만 대조합니다. 3·4번 칸 모두 고정된 후보 중에서 퍽을 고르는 무기는 직접 정리하도록 보류합니다.</li>
+      <li>추천 조합 자료가 부족하거나 퍽이 어느 칸인지 모호하면 모든 기준에서 <strong>보류</strong>하고 중복 비교에서도 뺍니다. 물음표가 붙은 퍽의 위치는 게임에서 확인하세요. 총열·탄창과 경이 무기는 판정에 넣지 않습니다.</li></ul>`;
 
   const drawVaultBar = () => {
     if (!V || !mine) return void ($("filters").innerHTML = "");
@@ -563,12 +719,12 @@
     return `<div class="vsum">
       ${msg ? `<p class="vault-msg" role="alert">${esc(msg)}</p>` : ""}
       ${V.demo ? '<p class="vdemo"><span>예시 무기함입니다. 실제 내 무기가 아닙니다.</span><button type="button" class="vbtn" data-vault="pick">내 파일 넣기</button><button type="button" class="link-btn" data-vault="clear">파일 받는 법</button></p>' : ""}
-      <h2>전설 무기 ${judged.length}개 가운데 ${junk}개는 갈아도 됩니다</h2>
+      <h2>전설 무기 ${judged.length}개 중 분해 후보 ${junk}개</h2>
       ${skip ? `<p class="vsub">${skip}는 판정하지 않았습니다.</p>` : ""}
       ${pvpOnly ? `<p class="vsub">갈기 가운데 ${pvpOnly}개는 PvP에서 추천받는 조합입니다. PvP를 한다면 위의 <strong>PvP 조합도 챙기기</strong>를 켜세요.</p>` : ""}
       <ol class="vsteps">
         <li><h3>갈기 목록을 훑어봅니다</h3>
-          <p>왼쪽에서 무기를 누르면 이유와 추천 퍽이 나옵니다. 아까우면 <strong>남김</strong>이나 <strong>보류</strong>로 바꾸세요. 바꾼 판정은 저장됩니다.</p>
+          <p>왼쪽에서 무기를 누르면 이유와 추천 퍽이 나옵니다. 직접 써 보거나 수집할 무기는 <strong>남김</strong>이나 <strong>보류</strong>로 바꾸세요.</p>
           <p class="vkeys"><span><kbd>↑</kbd> <kbd>↓</kbd> 다음 무기</span><span><kbd>1</kbd> 남김</span><span><kbd>2</kbd> 보류</span><span><kbd>3</kbd> 갈기</span></p></li>
         <li><h3>DIM에 태그로 옮깁니다</h3>
           ${V.demo
@@ -587,14 +743,9 @@
   };
 
   const typeAt = (x) => (x.w ? D.types.indexOf(x.w.t) : 99);
-  const inQuery = (x, key, cho) =>
-    !key || (cho ? Boolean(x.w) && x.w.cho.includes(key)
-      : (x.w ? [x.w.key, x.w.enKey, norm(x.w.t)] : [norm(x.row.n)]).concat([...(x.a || []), ...(x.b || [])].map((id) => D.perks[id].key)).some((s) => s.includes(key)));
   const drawVaultList = () => {
-    const key = norm(S.q);
-    const cho = /^[ㄱ-ㅎ]+$/.test(key);
     const list = mine
-      .filter((x) => x.call && callOf(x) === S.c && inQuery(x, key, cho))
+      .filter((x) => x.call && callOf(x) === S.c && matchesText(x.search, S.q))
       .sort((p, q) => typeAt(p) - typeAt(q) || ko.compare(p.w ? p.w.n : p.row.n, q.w ? q.w.n : q.row.n) || q.level - p.level);
     shown = list.map((x) => x.row.id);
     $("status").textContent = `${CALLS[S.c]} ${list.length}개${S.q ? ` (‘${S.q}’ 검색)` : ""}`;
@@ -629,28 +780,43 @@
     body.dataset.vault = V ? "on" : "off";
     $("vault-msg").textContent = V ? "" : notice;
     $("vault-msg").hidden = Boolean(V) || !notice;
-    if (!V) return;
+    if (!V) {
+      $("list").replaceChildren();
+      $("dex-detail").replaceChildren();
+      $("status").textContent = "";
+      shown = [];
+      listSig = detailSig = null;
+      return;
+    }
     if (!mine) {
+      const pending = V;
       $("status").textContent = "판정하는 중입니다.";
       $("list").innerHTML = "";
       $("dex-detail").innerHTML = "";
       listSig = detailSig = null;
       needJudgeData().then(
         () => {
+          if (pending !== V || mine) return;
           try {
             rejudge();
           } catch (e) {
             console.error(e);
             dropSaved();
           }
-          render();
+          if (S.t === "m") render();
         },
         () => {
-          $("status").textContent = "추천 조합 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고침해 주세요.";
+          if (pending !== V || S.t !== "m") return;
+          $("status").textContent = "추천 조합 자료를 불러오지 못했습니다.";
+          $("dex-detail").innerHTML = '<div class="vsum"><h2>인터넷 연결을 확인해 주세요</h2>' +
+            '<p>무기 목록을 다시 넣을 필요 없이 판정만 다시 시도할 수 있습니다.</p>' +
+            '<button type="button" class="vbtn" data-vault="retry">다시 시도</button> ' +
+            '<button type="button" class="link-btn" data-vault="clear">목록 지우기</button></div>';
         });
       return;
     }
     drawVaultList();
+    D2Site.revealRow($("list"));
     const x = S.m && mine.find((y) => y.row.id === S.m && y.call);
     const sig = `m${x ? S.m : ""}`;
     if (sig === detailSig) return;
@@ -659,7 +825,7 @@
     $("dex-detail").innerHTML = !x
       ? summaryHtml()
       : x.v
-        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, { box: mineBox(x), a: x.a, b: x.b, up: x.up })}</div>`
+        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, { box: mineBox(x), a: x.a, b: x.b, unsure: x.unsure, up: x.up })}</div>`
         : `<div class="wp"><h2>${esc(x.row.n)}</h2>${mineBox(x)}<p>도감 자료에 없는 무기입니다. 너무 오래됐거나 이번 자료 이후에 나온 무기일 수 있습니다.</p></div>`;
     if (fresh) $("dex-detail").scrollTop = 0;
     if (x) document.title = `${x.w ? x.w.n : x.row.n} | 내 무기 판정 | 데스티니 가디언즈`;
@@ -686,27 +852,51 @@
     drawFilters();
     $("perks").hidden = S.t !== "p";
     $("vault").hidden = S.t !== "m" || Boolean(V);
+    if (S.q && S.t !== "m" && !ws.length && !ps.length) {
+      const suggestions = rollSuggestions();
+      if (suggestions) {
+        $("count-w").textContent = suggestions.weapons;
+        $("count-p").textContent = suggestions.perks;
+        $("status").textContent = suggestions.label;
+        document.title = suggestions.label + " | 무기·퍽 도감";
+        if (S.t === "p") {
+          perksSig = null;
+          $("perks").innerHTML = suggestions.list + suggestions.detail;
+          $("perks").scrollTop = 0;
+        } else {
+          if (S.w) {
+            S.w = "";
+            history.replaceState(null, "", toUrl(S));
+          }
+          detailSig = null;
+          drawList([], suggestions.list);
+          $("dex-detail").innerHTML = suggestions.detail;
+          $("dex-detail").scrollTop = 0;
+        }
+        return;
+      }
+    }
     if (S.t === "m") renderVault();
     else if (S.t === "w") {
       // 검색 결과가 바뀌면 목록과 같은 무기·버전을 가리키는 주소와 상세만 남긴다.
-      const selected = byHash.get(S.w);
-      const weapon = selected?.[0];
-      if ((S.q && (searchChanged || (!S.w && detailSig === "empty" && ws.length))) || (S.w && (!ws.includes(weapon) ||
-        !matchesVersion(weapon.v[selected[1]], S, perkByEn.get(S.p))))) {
-        const next = !searchChanged && ws.includes(weapon) ? weapon : ws[0];
-        S.w = next ? String(versionFor(next, S).h) : "";
+      const weapon = byHash.get(S.w)?.[0];
+      let selected = weapon && ws.find(r => r.w === weapon);
+      if ((S.q && (searchChanged || (!S.w && detailSig === "empty" && ws.length))) ||
+          (S.w && !selected?.versions.some(v => v.h === S.w))) {
+        selected = (!searchChanged && selected) || ws[0];
+        S.w = selected?.first.h || "";
         history.replaceState(null, "", toUrl(S));
       }
       $("status").textContent = `무기 ${ws.length}종${S.s === "g" && !S.ty && !S.q && ws.length ? ". 등급은 같은 무기군끼리만 비교하세요" : ""}`;
       drawList(ws, empty("무기가", "퍽", S.q ? ps.length : 0, "p"));
       const hit = byHash.get(S.w);
-      const sig = hit ? S.w : ws.length ? "help" : "empty";
+      const sig = hit ? [S.w, S.p, S.p3, S.p4, selected.versions.map(v => v.h)].join("|") : ws.length ? "help" : "empty";
       if (sig !== detailSig) {
         detailSig = sig;
         if (hit) {
           const [w, vi] = hit;
           const v = w.v[vi];
-          $("dex-detail").innerHTML = `<div class="wp" data-el="${v.el}">${w.x ? exoticHtml(w, v) : legendaryHtml(w, v)}</div>`;
+          $("dex-detail").innerHTML = `<div class="wp" data-el="${v.el}">${w.x ? exoticHtml(w, v) : legendaryHtml(w, v, null, selected.versions)}</div>`;
         } else if (ws.length) drawHelp();
         else $("dex-detail").innerHTML = '<p class="dex-empty">검색어나 무기 조건을 바꿔 보세요.</p>';
         $("dex-detail").scrollTop = 0;
@@ -725,13 +915,25 @@
   }
 
   /* ── 조작 ────────────────────────────────────────────────── */
+  document.querySelector(".skip-link").addEventListener("click", ev => {
+    ev.preventDefault();
+    // 주소에 든 장비·검색 조건을 유지한 채 현재 보이는 화면으로 이동한다.
+    (S.t === "p" ? $("perks") : S.t === "m" && !V ? $("vault-title") : $("dex-detail")).focus();
+  });
   document.addEventListener("click", (ev) => {
     if (ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-    const t = ev.target.closest("a[data-w],a[data-m],[data-c],[data-call],[data-level],[data-vault],[data-f],[data-ver],[data-perk],a[data-view],[data-view-go],[data-help],[data-clear-perk],[data-clear-q],[data-reset]");
+    const t = ev.target.closest("a[data-w],a[data-m],[data-c],[data-call],[data-level],[data-vault],[data-f],[data-ver],[data-perk],a[data-view],[data-view-go],[data-help],[data-clear-perk],[data-clear-q],[data-reset],[data-roll-open],[data-clear-roll],[data-clear-focus]");
     if (!t) return;
     const d = t.dataset;
     if (t.tagName === "A") ev.preventDefault();
-    if (d.w) go({ t: "w", w: d.w }, true);
+    if ("rollOpen" in d) openRollFinder();
+    else if ("clearRoll" in d) {
+      go({ p3: "", p4: "" }, true);
+      document.querySelector("[data-roll-open]")?.focus();
+    } else if ("clearFocus" in d) {
+      go({ focus: "" }, true);
+      $("q").focus();
+    } else if (d.w) go(S.t === "m" ? { ...DEFAULTS, w: d.w } : { t: "w", w: d.w }, true);
     else if (d.m) go({ m: d.m }, true);
     else if (d.c) go({ c: d.c, m: "" }, true);
     else if (d.call) setCall(S.m, d.call);
@@ -753,11 +955,25 @@
     else if ("clearQ" in d) go({ q: "" });
     else if ("reset" in d) go({ ...DEFAULTS, t: S.t, w: S.w }, true);
     else if (d.viewGo) go({ ...DEFAULTS, t: d.viewGo, q: S.q, w: S.w }, true);
-    else if (d.view !== S.t) go({ t: d.view, g: "" }, true);
+    else if (d.view && d.view !== S.t) go({ t: d.view, g: "", focus: "", m: "" }, true);
   });
-  $("q").addEventListener("input", () => go({ q: $("q").value, ...(S.t === "m" ? { m: "" } : {}) }));
+  $("q").addEventListener("input", () => go({ q: $("q").value, focus: "", ...(S.t === "m" ? { m: "" } : {}) }));
   $("q").addEventListener("keydown", (ev) => {
-    if (ev.key !== "Enter" || ev.isComposing || S.t === "p") return;
+    if (ev.isComposing) return;
+    const suggestion = S.t !== "m" && $(S.t === "p" ? "perks" : "list").querySelector("[data-roll-result]");
+    if (suggestion && ["Enter", "ArrowDown"].includes(ev.key)) {
+      ev.preventDefault();
+      if (ev.key === "Enter") suggestion.click();
+      else suggestion.focus();
+      return;
+    }
+    if (S.t === "p") return;
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      ($("list").querySelector(".dex-item[aria-current]") || $("list").querySelector(".dex-item"))?.focus();
+      return;
+    }
+    if (ev.key !== "Enter") return;
     const first = document.querySelector(".dex-item");
     if (first && first.getAttribute("aria-current") !== "true") {
       go(S.t === "m" ? { m: first.dataset.m } : { w: first.dataset.w }, true);
@@ -765,16 +981,37 @@
   });
   document.addEventListener("keydown", (ev) => {
     const on = document.activeElement;
-    if (ev.ctrlKey || ev.metaKey || ev.altKey || (on.matches("input, textarea") && on.type !== "checkbox")) return;
+    if (ev.isComposing || ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector("dialog[open]") ||
+        (on.matches("input, textarea") && on.type !== "checkbox")) return;
     if (ev.key === "/") {
       ev.preventDefault();
       $("q").focus();
+    } else if (S.t === "w" && on.matches(".dex-item") && ["ArrowDown", "ArrowUp"].includes(ev.key)) {
+      ev.preventDefault();
+      const down = ev.key === "ArrowDown";
+      const row = down ? on.parentNode.nextElementSibling : on.parentNode.previousElementSibling;
+      if (row) row.querySelector("a").focus();
+      else if (!down) $("q").focus();
     } else if (S.t === "m" && mine) vaultKey(ev, on);
   });
   addEventListener("popstate", () => {
     S = readHash();
     render();
   });
+
+  // 다른 탭에서 목록을 지우거나 새 파일을 넣었으면 예전 자료로 덮어쓰지 않는다.
+  const syncVault = () => {
+    if (!readVault()) return;
+    if (S.t !== "m") return;
+    listSig = detailSig = null;
+    if (S.m && !V?.rows.some(r => r.id === S.m)) go({ m: "" });
+    else render();
+    D2Site.announce(V ? "다른 탭에서 바꾼 판정을 반영했습니다." : "다른 탭에서 무기 목록을 지웠습니다.");
+  };
+  addEventListener("storage", ev => {
+    if (!ev.key || ev.key === SAVE) syncVault();
+  });
+  addEventListener("pageshow", ev => { if (ev.persisted) syncVault(); });
 
   /* ── 내 무기: 파일 넣기 · 복사 ───────────────────────────── */
   $("vault-file").addEventListener("change", (ev) => readFiles(ev.target.files));
@@ -823,7 +1060,12 @@
       if (target) copyText(button, target);
     });
   }
-  $("vault-rule").innerHTML = ruleHtml("normal") + ruleNotes();
+  if (X) $("vault-rule").innerHTML = ruleHtml("normal") + ruleNotes();
+  else {
+    notice = "무기 판정 기능을 불러오지 못했습니다. 새로고침해 보세요.";
+    for (const button of $("vault").querySelectorAll("[data-vault]")) button.disabled = true;
+    document.querySelector(".vault-rule").hidden = true;
+  }
 
   // 첫 화면 검색창(?q=)에서 넘어오면 맨 앞 무기를 열고, 무기가 없으면 퍽 도감에서 찾는다
   const asked = new URLSearchParams(location.search).get("q");
@@ -831,6 +1073,13 @@
   if (asked && !location.hash) {
     const s = { ...DEFAULTS, q: asked };
     const found = findWeapons(s);
-    go(found.length ? { ...s, w: found[0].v[0].h } : findPerks(s).length ? { ...s, t: "p" } : s);
-  } else render();
+    go(found.length ? { ...s, w: found[0].first.h } : findPerks(s).length ? { ...s, t: "p" } : s);
+  } else {
+    render();
+    if (!location.hash && new URLSearchParams(location.search).get("roll") === "1") {
+      history.replaceState(null, "", location.pathname);
+      document.querySelector("[data-roll-open]").focus();
+      openRollFinder();
+    }
+  }
 })();

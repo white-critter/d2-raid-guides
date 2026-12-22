@@ -1,0 +1,114 @@
+/* node tools/check_weapons.js
+   실제 도감과 추천 자료를 그대로 사용한다. 계정이나 사용자의 파일은 필요 없다. */
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const X = require("../assets/weapons-judge.js");
+const data = file => {
+  const text = fs.readFileSync(path.join(__dirname, "../weapons", file), "utf8");
+  return JSON.parse(text.slice(text.indexOf("=") + 1).trim().replace(/;$/, ""));
+};
+const D = data("data.js");
+const J = data("judge-data.js");
+const byHash = new Map();
+const versions = [];
+for (const w of D.weapons) {
+  w.v.forEach((v, i) => {
+    assert.ok(!byHash.has(v.h), "중복 버전 " + v.h);
+    byHash.set(v.h, [w, i]);
+    if (!w.x) versions.push(v);
+  });
+}
+function row(v, i, changes = {}) {
+  return {
+    id: String(6917529000000000000n + BigInt(i)), h: v.h, n: byHash.get(v.h)[0].n,
+    r: "Legendary", tier: 1, tag: "", note: "", cr: 0, kills: 0, load: 0, eq: 0, mw: 0, pw: 0,
+    perks: [D.perks[v.a[0]].n + "*", D.perks[v.b[0]].n + "*"], ...changes,
+  };
+}
+const judge = (rows, level = "normal", pvp = false, manual = {}) =>
+  X.judge(rows, byHash, D, J, { level, pvp, manual });
+
+// 다른 출시 버전과 섞인 퍽이 없는지 검사한다. 강화 표기와 동명 기원 속성도 포함한다.
+let count = 0;
+let multi = 0;
+const uncertain = [];
+for (const v of versions) {
+  for (const side of ["a", "b"]) {
+    assert.ok(v[side].length);
+    for (const id of v.rec?.[side] || []) assert.ok(v[side].includes(id), "시트 " + v.h);
+  }
+  for (const list of Object.values(J.c[v.h] || {})) {
+    assert.equal(list.length % 3, 0);
+    for (let i = 0; i < list.length; i += 3)
+      assert.ok(v.a.includes(list[i]) && v.b.includes(list[i + 1]), "DIM " + v.h);
+  }
+  for (const lang of ["n", "en"]) {
+    const origin = (v.o || []).map((id, i) => D.perks[id][lang] + (i ? "" : "*"));
+    for (const prefix of ["", lang === "n" ? "강화된 " : "Enhanced "]) {
+      for (const a of v.a) for (const b of v.b) {
+        const perks = [a, b].map(id => prefix + D.perks[id][lang] + "*");
+        const split = X.splitPerks([...perks, ...origin], v, D);
+        assert.deepEqual(split, { a: [a], b: [b], unsure: [] }, v.h + " " + perks.join(" + "));
+        count++;
+      }
+    }
+  }
+  // 한 번만 나온 이름이 두 칸의 후보가 되면 확정한 것처럼 보여 주지 않는다.
+  for (const i of [0, 1]) for (const j of [0, 1]) {
+    const a = v.a.slice(i, i + 2), b = v.b.slice(j, j + 2);
+    if (!a.length || !b.length) continue;
+    const perks = [a, b].flatMap(side => side.map((id, n) => D.perks[id].n + (n ? "" : "*")));
+    const split = X.splitPerks(perks, v, D);
+    assert.ok(a.every(id => split.a.includes(id)) && b.every(id => split.b.includes(id)), v.h);
+    const extra = [...split.a.filter(id => !a.includes(id)), ...split.b.filter(id => !b.includes(id))];
+    assert.deepEqual(new Set(split.unsure), new Set(extra), v.h);
+    if (extra.length && !v.fixed) uncertain.push(row(v, multi, { perks }));
+    multi++;
+  }
+}
+
+const aliases = Object.entries(J.h).map(([h, primary], i) => {
+  const [w, n] = byHash.get(primary);
+  return row(w.v[n], i, { h });
+});
+for (const x of judge(aliases)) assert.equal(x.v.h, J.h[x.row.h]);
+const base = versions.map((v, i) => row(v, i));
+for (const level of Object.keys(X.TABLE)) for (const pvp of [false, true]) {
+  const result = judge(base, level, pvp);
+  for (const x of result) {
+    assert.equal(x.grade, x.v.rec?.g || "", x.v.h);
+    assert.equal(x.kind, x.v.fixed ? "fixed" : "ok");
+    if (x.v.fixed || !x.known) assert.equal(x.call, "hold", x.v.h);
+  }
+  for (const x of judge(uncertain, level, pvp)) {
+    assert.equal(x.kind, "ambiguous");
+    assert.equal(x.call, "hold");
+  }
+}
+
+// 같은 무기의 비교 대상으로 이미 버릴 무기를 쓰면 둘 다 사라진다.
+const v = versions.find(v => !v.fixed && v.rec?.a?.length && v.rec?.b?.length && v.rec.g === "S");
+const perks = [v.rec.a[0], v.rec.b[0]].map(id => D.perks[id].n + "*");
+const first = row(v, 1, { perks }), better = row(v, 2, { tier: 5, perks });
+assert.equal(judge([first, better])[0].call, "junk");
+for (const tag of ["junk", "infuse"]) assert.equal(judge([first, { ...better, tag }])[0].call, "keep");
+assert.equal(judge([first, better], "strict", false, { [better.id]: "junk" })[0].call, "keep");
+for (const change of [{ cr: 1 }, { load: 1 }, { kills: X.KILLS }, { eq: 1 }, { tag: "archive" }])
+  assert.equal(judge([{ ...first, ...change }, better])[0].call, "hold");
+for (const tag of ["favorite", "keep"]) assert.equal(judge([{ ...first, tag }, better])[0].call, "keep");
+
+// 메모의 쉼표·따옴표·줄 바꿈과 긴 무기 번호를 보존한다. 잘못된 파일은 덮어쓰기 전에 거절한다.
+const note = '첫 줄, "개인 메모"\r\n둘째 줄';
+const rows = [{ ...first, note }];
+const csv = X.toCsv(X.changes(judge(rows), { [first.id]: "junk" }, false));
+assert.deepEqual(X.parseCsv(csv)[1], [first.n, v.h, '"' + first.id + '"', "junk", note]);
+assert.equal(X.changes(judge(rows), {}, false, { [first.id]: "junk" })[0].tag, "");
+assert.deepEqual(X.carryOver({ rows, manual: { [first.id]: "junk" } }, [{ ...first, tag: "keep" }]), {});
+const demo = X.demoCsv(D);
+assert.ok(X.sound(X.readDim(demo)));
+for (const broken of [demo.replace("Notes", ""), demo.replace("Tag", ""), demo + "\r\n" + demo.split("\r\n")[1], demo + '"'])
+  assert.throws(() => X.readDim(broken), X.FileError);
+console.log(`전설 ${versions.length}개 버전 · 퍽 대조 ${count}건 · 복수 후보 ${multi}건 · 다른 번호 ${aliases.length}개 · 판정과 태그 파일 검사 통과`);

@@ -30,6 +30,15 @@ main:focus { outline: none; }
   flex-direction: column;
   gap: 20px;
 }
+/* 검색 자료가 늦어져도 주소로 연 분류를 처음부터 그린다. 상단 분류와 정렬은 화면에 남긴다. */
+.list-panel { scroll-margin-block-start: calc(var(--heading-height, 49px) + 36px); }
+html[data-panel] #raids { display: none; }
+html[data-panel="dungeons"] #dungeons,
+html[data-panel="missions"] #missions,
+html[data-panel="secrets"] #secrets {
+  display: block;
+  content-visibility: visible;
+}
 .skip-link {
   position: absolute;
   inset-inline-start: -9999px;
@@ -188,26 +197,20 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
 .tool-links {
   display: none;
   list-style: none;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 5px;
-  position: absolute;
-  top: calc(100% + 6px);
-  inset-inline: 0;
-  min-width: 240px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 16px 36px #05071538;
-  z-index: 5;
-  padding: 10px;
+  order: 1;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  padding: 8px 12px;
+  background: var(--bg-rail);
+  border: 1px solid var(--accent-nav-border);
   border-radius: var(--radius);
 }
-.tool-card:has([aria-expanded=true]) .tool-links { display: grid; }
-
-.tool-links li { grid-column: 1 / -1; }
-.tool-links-pair li:nth-child(-n + 2) { grid-column: auto; }
+.tool-card:has([aria-expanded=true]) { border-color: var(--accent-nav-border); }
+.tool-card:has([aria-expanded=true]) + .tool-links { display: flex; }
 .tool-links a {
   display: block;
-  padding: 10px;
+  padding: 9px 13px;
   border-radius: var(--radius-sm);
   font-size: 1.03125rem;
   font-weight: 700;
@@ -215,7 +218,7 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   text-decoration: none;
   color: var(--accent-nav);
 }
-.tool-links a:hover { background: var(--accent-nav-soft); }
+.tool-links a:is(:hover, :focus-visible) { background: var(--accent-nav-soft); color: var(--ink-primary); }
 
 /* 종류와 정렬 기준을 바꿔도 상세 정보 표시 상태를 유지한다. */
 .section-head, .section-head-left, .sort-group {
@@ -230,6 +233,7 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   scroll-margin-block-start: 16px;
 }
 .section-head-left { gap: 10px clamp(12px, 1.4vw, 24px); }
+.kind-group button[data-kind]:not(:has(small)) { padding-inline-end: 26px; }
 .sort-group { gap: 2px; }
 .sort-btn {
   background: transparent;
@@ -397,6 +401,16 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
 .diff-legend-label {
   font-weight: 700;
   color: var(--ink-secondary);
+}
+
+/* 넓은 화면에서는 대체 글꼴의 폭이 커도 난이도 설명 안에서만 줄을 바꾼다. */
+@media (min-width: 1490px) {
+  .diff-legend {
+    flex: 1 0 21.5rem;
+    justify-content: flex-end;
+    line-height: 1.45;
+    row-gap: 0;
+  }
 }
 
 /* 공략 페이지 보는 법: 목록 아래로 내려 첫 화면을 목록에 양보한다 */
@@ -600,6 +614,17 @@ footer a:hover { text-decoration: underline; }
 }
 .quick-list a span, .recent a span { color: var(--accent-nav); font-size: 1rem; font-weight: 570; }
 .quick-list a span { flex: 0 0 31%; }
+.quick-list a strong { font-weight: inherit; }
+.quick-list a small { display: block; color: var(--ink-secondary); font-size: 1rem; }
+#matches button {
+  width: 100%;
+  justify-content: center;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-nav-soft);
+  color: var(--accent-nav);
+}
+#matches button:is(:hover, :focus-visible) { color: var(--ink-primary); background: var(--bg-elevated); }
 .quick-list a + a { border-top: 1px solid var(--border-subtle); }
 .quick-list a:is(:hover,:focus-visible), .recent a:is(:hover,:focus-visible),
 .hero form:not(:has(.quick-list a:is(:hover,:focus))) a:first-child { background: var(--bg-elevated); }
@@ -654,6 +679,23 @@ footer a:hover { text-decoration: underline; }
   color: var(--accent-goal);
   border-color: var(--accent-goal-border);
 }
+.resume-guide {
+  position: absolute;
+  inset: 10px auto auto 10px;
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding-inline: 12px;
+  border: 1px solid var(--accent-nav-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 670;
+  text-decoration: none;
+  background: #0c1021eb;
+  color: var(--accent-nav);
+  font-variant-numeric: tabular-nums;
+}
+.resume-guide:is(:hover,:focus-visible) { color: var(--on-accent); background: var(--accent-nav); }
 @media (max-width: 1152px) {
   .kind-group { flex-basis: 100%; }
   .section-head-left { flex: 1; }

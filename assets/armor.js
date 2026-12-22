@@ -4,8 +4,9 @@
   "use strict";
   const D = window.D2_ARMOR;
   const $ = (id) => document.getElementById(id);
-  if (!D) {
-    $("status").textContent = "방어구 자료(data.js)를 불러오지 못했습니다. 새로 고침해 보세요.";
+  if (!D || !window.D2Site) {
+    $("status").textContent = $("recs").textContent = "방어구 세트를 불러오지 못했습니다. 새로고침해 보세요.";
+    $("plan").hidden = true;
     return;
   }
   const ICON = "https://www.bungie.net/common/destiny2_content/icons/";
@@ -24,6 +25,8 @@
     cls = Math.max(0, CLASSES.indexOf(localStorage.getItem("d2_armor_class")));
   } catch { /* 저장소를 못 쓰면 타이탄부터 */ }
   const bySet = new Map(D.sets.map((s) => [s.h, s]));
+  const requested = new URLSearchParams(location.search);
+  if (["0", "1", "2"].includes(requested.get("job"))) cls = Number(requested.get("job"));
   const piece = (s, slot, size) =>
     `<img src="${ICON}${s.i[cls][slot][1]}" title="${esc(s.i[cls][slot][0])}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" data-piece="${s.h}.${slot}" />`;
   const drawClass = () => {
@@ -48,7 +51,7 @@
         return `<div class="wear" style="--n:${n}"><div class="wear-row">${mine.map((i) => piece(bySet.get(h), i, 66)).join("")}</div><p>${setName(h)}<span class="wear-n">${n}세트 ${gradeOf(h, n)}</span></p></div>`;
       })
       .join("");
-    return `<article class="rec"><h4>${esc(r.t)}</h4>
+    return `<article class="rec"><h4>${esc(r.t)} <button type="button" class="link-btn" data-fit="${r.wear.map(x => x[0]).join(",")}">직접 맞추기</button></h4>
       <div class="loadout">${wear}<div class="wear wear-exo" style="--n:1"><div class="wear-row"><span></span></div><p>경이</p></div></div>
       <p class="rec-why">${esc(r.why)}</p><p class="rec-tip">${esc(r.tip)}</p>
       <div class="rec-alt"><h5>다른 선택</h5><ul>${r.alt.map(([h, n, why]) => `<li>${setName(h, ` ${n}세트`)}${gradeOf(h, n)}<span>${esc(why)}</span></li>`).join("")}</ul></div>
@@ -74,24 +77,20 @@
       <details class="official"><summary>게임 내 설명</summary><p>${esc(b.d)}</p></details></td>`;
   $("sets").innerHTML = D.sets
     .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
-      .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}</th>${s.b.map(cell).join("")}</tr>`)
+      .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}
+      <div class="set-actions">${D2Site.pin("s/" + s.h, s.n)}${D2Site.share("#s" + s.h, s.n)}
+      <button type="button" class="link-btn" data-fit="${s.h}">맞춰 보기</button></div></th>${s.b.map(cell).join("")}</tr>`)
     .join("");
 
   /* ── 거르기·정렬 ─────────────────────────────────────────── */
-  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-  const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s·:'"’.,()\-/]/g, "");
-  const chosung = (s) =>
-    Array.from(norm(s), (c) => {
-      const n = c.charCodeAt(0) - 0xac00;
-      return n >= 0 && n < 11172 ? CHO[Math.floor(n / 588)] : c;
-    }).join("");
+
   const ko = new Intl.Collator("ko");
   const rows = D.sets.map((s) => ({
     s,
     el: $(`s${s.h}`),
     cells: [...$(`s${s.h}`).querySelectorAll("td")],
-    cho: chosung(s.n),
-    key: norm([s.n, s.en, s.c, s.src, ...s.b.flatMap((b) => [b.p, b.d, ...b.x])].join(" ")),
+    ...D2Site.searchable([s.n, s.en, s.c, s.src, ...s.i.flat().map(i => i[0]),
+      ...s.b.flatMap((b) => [b.p, b.d, ...b.x, ...b.t])].join("|")),
   }));
   const DEFAULTS = { n: "", tag: "", c: "", o: "g", q: "" };
   const FILTERS = [
@@ -100,25 +99,45 @@
     ["c", "구할 곳", [["", "전체"], ...D.kinds.map((k) => [k, k])]],
     ["o", "정렬", [["g", "등급순"], ["k", "이름순"]]],
   ];
-  const S = { ...DEFAULTS };
-  for (const [k, v] of new URLSearchParams(location.search)) {
-    if (k === "q" || FILTERS.some(([f, , list]) => f === k && list.some(([x]) => x === v))) S[k] = v;
+  const S = {};
+  function readFilters(query) {
+    Object.assign(S, DEFAULTS);
+    for (const [k, v] of query) {
+      if (k === "q" || FILTERS.some(([f, , list]) => f === k && list.some(([x]) => x === v))) S[k] = v;
+    }
   }
+  readFilters(requested);
 
   const tbody = $("sets");
+  function updateClass(next) {
+    cls = next;
+    try { localStorage.setItem("d2_armor_class", CLASSES[cls]); } catch { /* 현재 창에서만 */ }
+    drawClass();
+  }
+  const plan = window.D2ArmorPlan?.({ bySet, classes: CLASSES, getClass: () => cls, updateClass, updateURL, grade, fx });
+  if (!plan) {
+    $("plan").innerHTML = "<summary>세트 맞추기를 불러오지 못했습니다. 새로고침해 보세요.</summary>";
+    for (const button of document.querySelectorAll("[data-fit]")) button.hidden = true;
+  }
+  let search = location.search;
+  function updateURL() {
+    const u = new URLSearchParams(Object.entries(S).filter(([k, v]) => v !== DEFAULTS[k]));
+    if (plan && $("plan").open) for (const [key, value] of plan.params()) u.set(key, value);
+    const hash = !$("plan").open && location.hash === "#plan" ? "" : location.hash;
+    history.replaceState(null, "", `${location.pathname}${u.size ? `?${u}` : ""}${hash}`);
+    search = location.search;
+  }
   // 줄을 새로 만들지 않고 옮긴다. 펼쳐 둔 설명과 초점이 그대로 남는다.
   const move = "moveBefore" in Element.prototype ? (el) => tbody.moveBefore(el, null) : (el) => tbody.append(el);
   let order = "";
-  const apply = () => {
-    const key = norm(S.q);
-    const cho = /^[ㄱ-ㅎ]+$/.test(key);
+  const apply = (filterChanged = false) => {
     let shown = 0;
     for (const r of rows) {
       const hit = r.s.b.map((b) => (!S.n || String(b.n) === S.n) && (!S.tag || b.t.includes(S.tag)));
       r.cells.forEach((td, i) => td.classList.toggle("is-off", !hit[i]));
       const ranks = r.s.b.filter((_, i) => hit[i]).map((b) => b.r);
       r.rank = Math.min(...ranks, 999);
-      r.el.hidden = !(ranks.length && (!S.c || r.s.c === S.c) && (!key || (cho ? r.cho : r.key).includes(key)));
+      r.el.hidden = !(ranks.length && (!S.c || r.s.c === S.c) && D2Site.matchesText(r, S.q));
       shown += r.el.hidden ? 0 : 1;
     }
     const next = [...rows].sort((a, b) => (S.o === "g" ? a.rank - b.rank : 0) || ko.compare(a.s.n, b.s.n));
@@ -131,8 +150,10 @@
       ([k, label, list]) => `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span><div class="fgroup-items">${list
         .map(([v, t]) => `<button type="button" class="fchip" data-f="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${t}</button>`).join("")}</div></div>`).join("");
     if ($("q").value !== S.q) $("q").value = S.q;
-    const u = new URLSearchParams(Object.entries(S).filter(([k, v]) => v !== DEFAULTS[k]));
-    history.replaceState(null, "", `${location.pathname}${u.size ? `?${u}` : ""}${location.hash}`);
+    // 직접 고른 새 조건이 가린 행은 새로고침 때 거르기를 다시 풀지 않도록 한다.
+    if (filterChanged && /^#s\d+$/.test(location.hash) && $(location.hash.slice(1))?.hidden)
+      history.replaceState(null, "", "#all");
+    updateURL();
   };
   // 추천에서 세트 이름을 눌렀는데 거르기에 가려져 있으면 거르기를 푼다
   const reveal = () => {
@@ -152,15 +173,12 @@
     if (!t) return;
     const d = t.dataset;
     if (d.class) {
-      cls = Number(d.class);
-      try {
-        localStorage.setItem("d2_armor_class", CLASSES[cls]);
-      } catch { /* 저장하지 못해도 지금 화면은 바뀐다 */ }
-      drawClass();
+      updateClass(Number(d.class));
+      plan?.changeClass();
       document.querySelector(`[data-class="${cls}"]`).focus();
     } else if (d.f) {
       S[d.f] = S[d.f] === d.v ? DEFAULTS[d.f] : d.v;
-      apply();
+      apply(true);
       document.querySelector(`[data-f="${d.f}"][data-v="${d.v}"]`).focus({ preventScroll: true });
     } else {
       Object.assign(S, DEFAULTS);
@@ -170,12 +188,25 @@
   });
   $("q").addEventListener("input", () => {
     S.q = $("q").value;
-    apply();
+    apply(true);
   });
   document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey || document.activeElement.matches("input")) return;
+    if (ev.key !== "/" || ev.isComposing || ev.ctrlKey || ev.metaKey || ev.altKey ||
+        document.querySelector("dialog[open]") || document.activeElement.matches("input,select")) return;
     ev.preventDefault();
     $("q").focus();
+  });
+  addEventListener("popstate", () => {
+    // #plan 안에서도 추천을 다시 고르면 쿼리만 달라진다. 해시 이동과 구분한다.
+    if (search === location.search) return;
+    const params = new URLSearchParams(location.search);
+    if (/^[0-2]$/.test(params.get("job")) && cls !== Number(params.get("job"))) {
+      cls = Number(params.get("job"));
+      drawClass();
+    }
+    readFilters(params);
+    plan?.restore(params);
+    apply();
   });
   addEventListener("hashchange", reveal);
 
@@ -190,9 +221,10 @@
   // 처음 이동이 부드럽게 굴러가는 중일 수 있어, 불러온 직후와 첫 스크롤이 멈춘 때 두 번 본다
   const align = () => {
     if (aligned || !barH || document.readyState !== "complete") return;
-    const el = barH > 60 && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const el = barH > 60 && location.hash.length > 1 && $(location.hash.slice(1));
     if (!el) return void (aligned = true);
-    const top = el.getBoundingClientRect().top / (el.currentCSSZoom || 1);
+    const rect = el.getBoundingClientRect();
+    const top = rect.top / (el.currentCSSZoom || rect.width / el.offsetWidth || 1);
     if (top < 0 || top > barH + 11 + parseFloat(getComputedStyle(el).scrollMarginTop)) return;
     aligned = true;
     el.scrollIntoView({ behavior: "instant" });

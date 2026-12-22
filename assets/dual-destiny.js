@@ -25,7 +25,7 @@ document.querySelectorAll("[data-dual-clock]").forEach((root) => {
     const count = create(center, "b", "");
     const buttons = hours.map((hour) => {
       const button = create(face, "button", "dual-hour", String(hour));
-      button.setAttribute("aria-label", hour + "시");
+      create(button, "span", "visually-hidden", "시");
       const angle = (hour * Math.PI) / 6;
       button.style.left = (50 + 40 * Math.sin(angle)) + "%";
       button.style.top = (50 - 40 * Math.cos(angle)) + "%";

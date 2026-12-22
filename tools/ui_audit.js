@@ -6,10 +6,12 @@
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
      await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
+     await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
+     await uiAuditSearch()                    → 통합 검색에서 도감·공략 이름과 구간별 주소 전수 대조
      uiAuditHere()                             → 지금 열려 있는 페이지를 그대로 검사
    iframe 크기가 곧 화면 크기라서 창 크기를 바꾸지 않아도 된다. 봐야 할 크기는
    1920×1080, 1080×1920, 960×1080, 793×1206 (AGENT_NOTES.md 25절).
-   결과에서 빼도 되는 것: visually-hidden, skip-link, check-item > input, perk-peek (일부러 숨기거나 작게 둔 것) */
+   체크 항목은 누를 수 있는 상위 라벨까지 포함해 잰다. */
 (function () {
   function parseColor(s) {
     const m = s.match(/rgba?\(([^)]+)\)/);
@@ -86,7 +88,8 @@
     });
     // 제목 또는 보상 이름이 길어져도 같은 행의 모든 기준선이 맞아야 한다.
     each(".list-panel:not([hidden]) .grid", (grid) => {
-      const gap = parseFloat(win.getComputedStyle(grid).columnGap) * (grid.currentCSSZoom || 1);
+      const scale = grid.currentCSSZoom || rect(grid).width / grid.offsetWidth;
+      const gap = parseFloat(win.getComputedStyle(grid).columnGap) * scale;
       let first, prev;
       for (const card of grid.querySelectorAll(".raid-card")) {
         const r = rect(card);
@@ -162,7 +165,7 @@
       seen.add(el);
       if (/^(SCRIPT|STYLE|NOSCRIPT|OPTION|TEMPLATE)$/.test(el.tagName)) continue;
       if (!visible(el, win)) continue;
-      if (el.closest("[hidden],dialog:not([open])")) continue;
+      if (el.closest("[hidden],dialog:not([open]),.visually-hidden,.sr-only,.skip-link:not(:focus)")) continue;
       const cs = win.getComputedStyle(el);
       const fs = parseFloat(cs.fontSize);
       const key = sig(el);
@@ -186,7 +189,7 @@
 
     doc.querySelectorAll("body *").forEach((el) => {
       if (!visible(el, win)) return;
-      if (el.closest("[hidden],dialog:not([open])")) return;
+      if (el.closest("[hidden],dialog:not([open]),.visually-hidden,.sr-only,.skip-link:not(:focus)")) return;
       const cs = win.getComputedStyle(el);
       const r = el.getBoundingClientRect();
       // 화면 오른쪽 밖으로 나간 것 (가로 스크롤 상자 안은 제외)
@@ -213,7 +216,9 @@
       // 누르기 작은 단추·링크
       if (el.matches("a[href],button,[role=tab],summary,input[type=checkbox],select")) {
         if (cs.display === "inline") return;
-        if (r.height < 24 || r.width < 24) add(tap, sig(el) + " " + Math.round(r.width) + "x" + Math.round(r.height), (el.textContent || "").trim().slice(0, 20));
+        // 체크박스를 감싼 라벨도 클릭할 수 있다.
+        const target = el.matches("input[type=checkbox]") ? el.closest("label")?.getBoundingClientRect() || r : r;
+        if (target.height < 24 || target.width < 24) add(tap, sig(el) + " " + Math.round(target.width) + "x" + Math.round(target.height), (el.textContent || "").trim().slice(0, 20));
       }
       // 글자가 상자 가장자리에 붙은 것
       if (el.children.length === 0 && el.textContent.trim().length > 6) {
@@ -263,10 +268,11 @@
     return res;
   };
   window.uiAuditHere = () => audit(window);
-  window.uiAuditHub = async (w, h) => {
+  window.uiAuditHub = async (w, h, fontSize) => {
     await window.uiAudit("../", w, h, 0);
     const win = document.getElementById("audit-frame").contentWindow;
     const doc = win.document;
+    if (fontSize) doc.documentElement.style.fontSize = fontSize + "px";
     const toggle = doc.querySelector(".info-toggle");
     const initial = toggle.getAttribute("aria-pressed");
     const results = [];
@@ -290,5 +296,124 @@
       doc.querySelector('[data-kind="raids"]').click();
     }
     return results;
+  };
+
+  // 별표나 저장한 조합을 바꾸지 않고, 각 조합에 연결된 안내와 비교창의 정렬을 함께 확인한다.
+  window.uiAuditClassItems = async (w, h, fontSize) => {
+    await window.uiAudit("../exotic-armor/#s=4", w, h, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const doc = win.document;
+    if (fontSize) doc.documentElement.style.fontSize = fontSize + "px";
+    const results = [];
+    const frame = async () => {
+      await doc.fonts.ready;
+      await new Promise(resolve => win.requestAnimationFrame(resolve));
+    };
+    for (const a of win.D2_EXOTIC_ARMOR.items.filter(item => item.cols)) {
+      doc.querySelector(`[data-a="${a.h}"]`).click();
+      for (const pick of a.picks) {
+        doc.querySelector(`.ea-picks [data-pair="${pick.pair}"]`).click();
+        await frame();
+        const advice = doc.getElementById("ea-advice");
+        const fields = [...doc.querySelectorAll("[data-spirit]")].map(field => Number(field.value));
+        if (String(fields) !== String(pick.pair) ||
+            ![pick.n, ...pick.kit, pick.when, pick.play, pick.caution].every(t => advice.textContent.includes(t))) {
+          throw Error(a.n + " 추천이 선택과 다릅니다. " + pick.n);
+        }
+        results.push({ item: a.n, pick: pick.n, ...audit(win) });
+      }
+      doc.getElementById("find-stats").click();
+      await frame();
+      const list = doc.getElementById("stats-list");
+      const offered = new Set([...list.querySelectorAll("a")].map(link => link.dataset.statPair));
+      if (offered.size !== 64 || !list.firstElementChild.hasAttribute("aria-current") ||
+          !a.cols[0].every(l => a.cols[1].every(r => offered.has(l + "," + r)))) {
+        throw Error(a.n + " 능력치 목록의 정신 조합 확인 필요");
+      }
+      results.push({ item: a.n, filter: "능력치", ...audit(win) });
+      doc.getElementById("ea-stats").close();
+      doc.getElementById("open-pairs").click();
+      await frame();
+      const columns = [...doc.querySelectorAll("#pair-columns section")];
+      const pair = column => [...column.querySelectorAll("[data-side]")].map(s => Number(s.value));
+      if (columns.length !== 2 || String(pair(columns[0])) !== String(a.picks.at(-1).pair) ||
+          String(pair(columns[0])) === String(pair(columns[1])) ||
+          columns[0].getBoundingClientRect().right > columns[1].getBoundingClientRect().left + 1) {
+        throw Error(a.n + " 두 조합 비교 선택과 정렬 확인 필요");
+      }
+      results.push({ item: a.n, compare: "두 조합", ...audit(win) });
+      doc.getElementById("pair-compare").close();
+    }
+    doc.getElementById("open-compare").click();
+    for (const button of doc.querySelectorAll("#compare-modes button")) {
+      button.click();
+      await frame();
+      const groups = doc.querySelectorAll("#compare-grid section");
+      if (groups.length !== 3 || ![...groups].every(section => section.querySelectorAll("a").length >= 2)) {
+        throw Error(button.textContent + " 직업별 추천 누락");
+      }
+      results.push({ compare: button.textContent, ...audit(win) });
+    }
+    doc.getElementById("ea-compare").close();
+    return results;
+  };
+
+  window.uiAuditSearch = async () => {
+    await window.uiAudit("../", 1366, 768, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const db = win.D2_INDEX;
+    const errors = [];
+    let count = 0;
+    function check(term, address, scope) {
+      const target = new URL(address, win.location).href;
+      const results = win.D2Search.find(term, scope);
+      if (!results.some(row => new URL(row.href, win.location).href === target)) errors.push({ term, target });
+      count++;
+    }
+    const offers = new Set(db.xur);
+    check("쥴 판매 후보", "weapons/?q=" + encodeURIComponent("쥴 판매 후보"));
+    for (const [n, h, , , , versions] of db.weapons) {
+      check(n, "weapons/#w=" + h);
+      for (const [ver, season, element, detail] of versions) {
+        if (offers.has(ver)) check("쥴 " + n, "weapons/#w=" + ver, "무기");
+        check([n, season, element, detail].filter(Boolean).join(" "), "weapons/#w=" + ver, "무기");
+      }
+    }
+    db.perks.forEach((n, i) => check(n, "weapons/#t=p&q=" + encodeURIComponent(n) + "&focus=" + encodeURIComponent(db.perkEn[i])));
+    // 3번 퍽마다 한 쌍을 통합 검색으로 열고, 나머지도 이름·역순·영문명에서 두 번호가 복원되는지 본다.
+    const rollLookup = win.D2Site.rollLookup(db.perks, db.perkEn, (l, r) => db.rolls[l]?.includes(r));
+    let rolls = 0;
+    for (const [id, list] of Object.entries(db.rolls)) {
+      const l = Number(id);
+      const r = list[0];
+      check(db.perks[l] + " + " + db.perks[r],
+        "weapons/#" + new URLSearchParams({ p3: db.perkEn[l], p4: db.perkEn[r] }), "무기");
+      for (const right of list) {
+        const queries = [db.perks[l] + " + " + db.perks[right], db.perks[right] + db.perks[l],
+          db.perkEn[l] + " " + db.perkEn[right], db.perkEn[right] + " + " + db.perks[l]];
+        for (const q of queries) {
+          if (!rollLookup(q).some(([a, b]) => a === l && b === right)) errors.push({ q, l, right });
+          rolls++;
+        }
+      }
+    }
+    for (const [n, h] of db.exoticArmor) check(n, "exotic-armor/#a=" + h);
+    for (const [n, h] of db.sets) check(n, "armor/#s" + h);
+    for (const [n, id] of db.builds) check(n, "builds/#b=" + id);
+    for (const [n, , h, side, id] of db.spirits) check(n, "exotic-armor/#a=" + h + "&" + side + "=" + id);
+    for (const [left, item, h, side, l] of db.spirits) {
+      if (side !== "l") continue;
+      for (const [right, , a, column, r] of db.spirits) {
+        if (a !== h || column !== "r") continue;
+        const order = win.D2Site.shortSpirit(right) + win.D2Site.shortSpirit(left);
+        for (const q of [left + " + " + right, item + order])
+          check(q, "exotic-armor/#a=" + a + "&l=" + l + "&r=" + r, "방어구");
+      }
+    }
+    for (const [n, , h, [l, r]] of db.picks) check(n, "exotic-armor/#a=" + h + "&l=" + l + "&r=" + r);
+    for (const [slug, guide] of Object.entries(db.guides)) {
+      for (const [id, label] of guide.sections) check(guide.name + " " + label, slug + "/#" + id, "구간");
+    }
+    return { count, rolls, errors };
   };
 })();

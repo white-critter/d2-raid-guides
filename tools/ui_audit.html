@@ -7,6 +7,8 @@
 </head>
 <body style="margin:0;background:#000;color:#9aa4b2;font:14px/1.6 sans-serif">
 <p style="margin:16px">콘솔에서 공략은 <code>await uiAudit('../vog/', 1920, 1080)</code>, 메인 8가지 상태는 <code>await uiAuditHub(1920, 1080)</code>으로 확인합니다.</p>
+<p style="margin:16px">직업별 추천, 능력치 찾기와 두 조합·세 직업 비교창은 <code>await uiAuditClassItems(1080, 1920, 18)</code>로 검사합니다. 마지막 숫자는 기본 글자 크기입니다. 생략하면 브라우저 설정을 따릅니다.</p>
+<p style="margin:16px">통합 검색의 장비·정신·빌드·공략 구간 링크와 퍽 두 칸은 <code>await uiAuditSearch()</code>로 대조합니다. 결과의 <code>count</code>는 링크 수, <code>rolls</code>는 퍽 조합 검색 횟수입니다. 실패한 항목은 <code>errors</code>에 표시됩니다.</p>
 <script src="./ui_audit.js"></script>
 </body>
 </html>

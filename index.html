@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
+  <script>
+    // 브라우저가 :target을 정하기 전에도 요청한 분류의 그림부터 그린다.
+    if (/^#(dungeons|missions|secrets)$/.test(location.hash)) {
+      document.documentElement.dataset.panel = location.hash.slice(1);
+    }
+  </script>
   <title>데스티니 가디언즈 레이드·던전·경이 임무 공략</title>
   <meta name="description" content="레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta name="theme-color" content="#0c1021" />
@@ -20,10 +26,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="./assets/theme.css?v=20261222h" />
-  <link rel="stylesheet" href="./assets/hub.css?v=20261222i" />
-  <script src="./assets/guide-index.js?v=20261222i" defer></script>
-  <script src="./assets/hub.js?v=20261222i" defer></script>
+  <link rel="stylesheet" href="./assets/theme.css?v=20261222j" />
+  <link rel="stylesheet" href="./assets/hub.css?v=20261222j" />
+  <link rel="stylesheet" href="./assets/site.css?v=20261222j" />
+  <script src="./assets/site.js?v=20261222j" defer></script>
+  <script src="./assets/hub.js?v=20261222j" defer></script>
+  <script src="./assets/guide-index.js?v=20261222j" defer></script>
+  <script src="./assets/search.js?v=20261222j" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
@@ -36,7 +45,7 @@
       </div>
       <form action="./weapons/" role="search" aria-label="공략과 장비 통합 검색">
         <label class="visually-hidden" for="dex-q">공략, 네임드, 무기, 퍽, 세트, 경이 방어구, 빌드 검색</label>
-        <input id="dex-q" name="q" type="search" placeholder="공략·네임드·장비·빌드" autocomplete="off" enterkeyhint="search" aria-controls="matches" aria-keyshortcuts="/" />
+        <input id="dex-q" name="q" type="search" placeholder="공략·장비·정신 조합·빌드" autocomplete="off" enterkeyhint="search" aria-controls="matches" aria-keyshortcuts="/" />
         <button type="submit"><svg class="symbol search" viewBox="0 0 48 48" aria-hidden="true"><path d="M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20 M30 30 43 43" /></svg>찾기</button>
         <div id="matches" class="quick-list" hidden></div>
         <span id="search-status" class="visually-hidden" role="status"></span>
@@ -52,12 +61,13 @@
             <button type="button" aria-expanded="false" aria-label="무기·퍽 도감 바로가기 목록" aria-controls="links-weapon"><svg class="symbol down" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 15 18 21 24 15" /></svg></button>
           </h2>
           <p class="visually-hidden">무기 이름으로 추천 퍽·등급·획득처를, 퍽 이름으로 정확한 수치를 찾습니다.</p>
-          <ul id="links-weapon" class="tool-links tool-links-pair">
-            <li><a href="./weapons/">무기 도감</a></li>
-            <li><a href="./weapons/#t=p">퍽 도감</a></li>
-            <li><a href="./weapons/#t=m">내 무기 남길지 갈지 정리</a></li>
-          </ul>
         </article>
+        <ul id="links-weapon" class="tool-links" aria-label="무기·퍽 바로가기">
+          <li><a href="./weapons/">무기 도감</a></li>
+          <li><a href="./weapons/#t=p">퍽 도감</a></li>
+          <li><a href="./weapons/?roll=1">3·4번 퍽 조합 찾기</a></li>
+          <li><a href="./weapons/#t=m">내 무기 남길지 갈지 정리</a></li>
+        </ul>
         <article class="tool-card">
           <h2>
             <svg class="symbol armor" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6 7 11 4 22 12 25 14 38 24 43 34 38 36 25 44 22 41 11 30 6 28 12H20Z M11 17 24 24 37 17 M16 28 24 32 32 28 M24 24V32" /></svg>
@@ -68,40 +78,42 @@
             <button type="button" aria-expanded="false" aria-label="방어구 바로가기 목록" aria-controls="links-armor"><svg class="symbol down" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 15 18 21 24 15" /></svg></button>
           </h2>
           <p class="visually-hidden">방어구 세트 추천과 직업별 경이 방어구의 효과, 획득처, 빌드를 찾습니다.</p>
-          <ul id="links-armor" class="tool-links">
-            <li><a href="./exotic-armor/">경이 방어구 도감</a></li>
-            <li><a href="./exotic-armor/#s=4">경이 직업 아이템 특성 조합</a></li>
-            <li><a href="./armor/">상황별 추천 조합</a></li>
-            <li><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a></li>
-            <li><a href="./armor/#all">세트 전체 보기</a></li>
-          </ul>
         </article>
+        <ul id="links-armor" class="tool-links" aria-label="방어구 바로가기">
+          <li><a href="./exotic-armor/">경이 방어구 도감</a></li>
+          <li><a href="./exotic-armor/#s=4">직업별 정신 조합 추천</a></li>
+          <li><a href="./exotic-armor/#s=4&amp;compare=boss">같은 상황에서 세 직업 비교</a></li>
+          <li><a href="./exotic-armor/#s=4&amp;stats=1">능력치로 정신 조합 찾기</a></li>
+          <li><a href="./armor/#plan">경이와 세트 직접 맞추기</a></li>
+          <li><a href="./armor/">상황별 추천 조합</a></li>
+          <li><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a></li>
+          <li><a href="./armor/#all">세트 전체 보기</a></li>
+        </ul>
         <article class="tool-card">
           <h2>
             <a href="./builds/"><svg class="symbol build" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 15 24 26 4 15Z M4 24 24 35 44 24 M4 33 24 44 44 33 M24 12 30 15 24 18 18 15Z" /></svg>빌드 목록</a>
             <button type="button" aria-expanded="false" aria-label="직업별 빌드 바로가기" aria-controls="links-build"><svg class="symbol down" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 15 18 21 24 15" /></svg></button>
           </h2>
           <p class="visually-hidden">직업별 빌드를 한 화면에 모았습니다. 가진 경이 이름으로 찾고 DIM으로 바로 엽니다.</p>
-          <ul id="links-build" class="tool-links">
-            <li><a href="./builds/#c=0">타이탄 빌드</a></li>
-            <li><a href="./builds/#c=1">헌터 빌드</a></li>
-            <li><a href="./builds/#c=2">워록 빌드</a></li>
-          </ul>
         </article>
+        <ul id="links-build" class="tool-links" aria-label="빌드 바로가기">
+          <li><a href="./builds/#c=0">타이탄 빌드</a></li>
+          <li><a href="./builds/#c=1">헌터 빌드</a></li>
+          <li><a href="./builds/#c=2">워록 빌드</a></li>
+        </ul>
         <article class="tool-card">
           <h2>
             <a href="./beginner/"><svg class="symbol learn" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 9Q15 8 24 15 33 8 44 9V35Q32 34 24 40 16 34 4 35Z M24 15V40 M10 18 18 20M10 25 18 27M30 20 38 18M30 27 38 25" /></svg>뉴비 가이드</a>
             <button type="button" aria-expanded="false" aria-label="뉴비 가이드 바로가기 목록" aria-controls="links-learn"><svg class="symbol down" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 15 18 21 24 15" /></svg></button>
           </h2>
           <p class="visually-hidden">무엇부터 할지, 무엇이 무료인지, 전투력은 어떻게 올리는지 차례로 알려 줍니다.</p>
-          <ul id="links-learn" class="tool-links">
-            <li><a href="./beginner/">시작 순서</a></li>
-            <li><a href="./beginner/#sec-free">무료로 되는 것</a></li>
-            <li><a href="./beginner/#sec-first">첫 던전·첫 레이드</a></li>
-          </ul>
         </article>
+        <ul id="links-learn" class="tool-links" aria-label="뉴비 가이드 바로가기">
+          <li><a href="./beginner/">시작 순서</a></li>
+          <li><a href="./beginner/#sec-free">무료로 되는 것</a></li>
+          <li><a href="./beginner/#sec-first">첫 던전·첫 레이드</a></li>
+        </ul>
       </section>
-
       <div class="recent" hidden>
         <strong>이어보기</strong>
         <div id="recent-links"></div>
@@ -976,10 +988,10 @@
       <section class="howto" aria-labelledby="howto-title">
         <h2 class="section-title" id="howto-title">공략 페이지 보는 법</h2>
         <ul class="tips">
-          <li><strong>핵심만 보기</strong>상단 버튼을 켜면 구간별 핵심 카드·지도·영상·주의 사항만 남습니다.</li>
-          <li><strong>구간 찾기</strong>검색창에 공략 이름이나 초성을 입력하세요. 공략 안에서는 목차에서 원하는 구간을 바로 고를 수 있습니다.</li>
-          <li><strong>지도·영상</strong>그림을 누르면 창 크기에 맞춰 보입니다. 다시 누르거나 Esc를 누르면 본문으로 돌아갑니다. 영상은 해당 구간부터 재생됩니다.</li>
-          <li><strong>진행도 체크</strong>구간·상자·수집품 옆에서 완료를 표시하세요. 체크리스트와 즐겨찾기, 최근 본 구간은 이 브라우저에 저장됩니다.</li>
+          <li><strong>전투 중에 보기</strong>상단의 ‘핵심만 보기’로 공략을 줄이고, 구간 옆 ‘그림과 핵심’으로 지도와 행동 순서를 함께 띄우세요.</li>
+          <li><strong>구간과 장비 찾기</strong>‘유리 금고 5넴’이나 ‘헌터 보스’처럼 입력하세요. 어느 화면에서든 Alt + /로 통합 검색을 엽니다. 초성도 됩니다.</li>
+          <li><strong>화력팀과 공유하기</strong>구간 제목 옆의 고리 단추로 주소를 복사하세요. 그림을 크게 연 뒤 ‘그림 링크’를 누르면 같은 버전의 그림이 열립니다.</li>
+          <li><strong>다시 찾아오기</strong>완료를 표시한 공략은 카드의 진행도를 눌러 이어가세요. 공략과 장비에 찍은 별, 저장한 정신 조합은 이 브라우저의 즐겨찾기에 모입니다.</li>
         </ul>
       </section>
     </main>

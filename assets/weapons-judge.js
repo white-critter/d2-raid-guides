@@ -42,6 +42,7 @@
         cell = "";
       } else cell += c;
     }
+    if (quoted) throw new FileError("파일이 중간에 끊겼습니다. DIM에서 다시 받아 주세요.");
     if (cell || row.length) rows.push([...row, cell]);
     return rows.filter((r) => r.some((x) => x !== ""));
   };
@@ -68,6 +69,7 @@
     const perkAt = head.map((k, i) => (/^Perks\b/.test(k) ? i : -1)).filter((i) => i >= 0);
     if (!perkAt.length) throw new FileError("이 파일에는 퍽이 없습니다. DIM에서 받은 파일을 고치지 말고 그대로 넣어 주세요.");
     if (!("Ammo" in at)) throw new FileError("방어구나 고스트 파일로 보입니다. DIM 설정의 소지품 스프레드시트에서 ‘무기’를 눌러 받아 주세요.");
+    if (!("Tag" in at) || !("Notes" in at)) throw new FileError("태그나 메모 열이 빠져 있습니다. 기존 내용을 유지하려면 DIM에서 받은 원본 파일을 넣어 주세요.");
     const rows = body
       .map((r) => {
         const get = (k) => (k in at ? (r[at[k]] || "").trim() : "");
@@ -78,7 +80,7 @@
           r: get("Rarity"),
           tier: +get("Tier") || 0,
           tag: get("Tag").toLowerCase(),
-          note: plainNote("Notes" in at ? r[at.Notes] || "" : ""),
+          note: plainNote(r[at.Notes] || ""),
           cr: get("Crafted") === "crafted" ? 1 : 0,
           kills: +get("Kill Tracker") || 0,
           load: +(get("Loadouts").match(/^\d+/) || [0])[0],
@@ -90,13 +92,19 @@
       })
       .filter((r) => /^\d+$/.test(r.id) && /^\d+$/.test(r.h));
     if (!rows.length) throw new FileError("파일에 무기가 하나도 없습니다.");
+    if (rows.length !== body.length || new Set(rows.map(r => r.id)).size !== rows.length ||
+        body.some(r => r.length <= Math.max(at.Notes, at.Tag))) {
+      throw new FileError("무기 번호가 중복되거나 일부 항목을 읽지 못했습니다. DIM에서 받은 원본 파일 하나를 넣어 주세요.");
+    }
     return rows;
   };
 
   /** 저장해 둔 줄이 지금 코드가 아는 모양인지 */
   const sound = (rows) =>
     Array.isArray(rows) && rows.length > 0 &&
-    rows.every((r) => r && /^\d+$/.test(r.id) && /^\d+$/.test(r.h) && typeof r.tag === "string" && typeof r.note === "string" && Array.isArray(r.perks));
+    rows.every((r) => r && /^\d+$/.test(r.id) && /^\d+$/.test(r.h) &&
+      [r.n, r.r, r.tag, r.note].every(s => typeof s === "string") &&
+      Array.isArray(r.perks) && r.perks.every(p => typeof p === "string"));
 
   /* ── 퍽 이름 → 3번 칸·4번 칸 ─────────────────────────────── */
   const plain = (s) => s.toLowerCase().replace(/^enhanced |\s*enhanced$|\s*강화$|^강화된? /g, "").replace(/[\s:'’.,\-]/g, "");
@@ -122,7 +130,12 @@
       // 어느 칸인지 끝내 가를 수 없는 퍽은 양쪽에 다 넣는다. 좋은 퍽을 못 보고 지나치는 것보다 낫다
       else if (score === best.score) best = { score, a: [...best.a, ...a], b: [...best.b, ...b] };
     }
-    return best ? { a: tidy(best.a), b: tidy(best.b) } : { a: [], b: [] };
+    const a = tidy(best.a);
+    const b = tidy(best.b);
+    // 한 번 읽은 이름이 두 칸 후보에 남아 있으면 어느 쪽인지 확정할 수 없다.
+    // 두 칸 모두에 실제로 붙어 같은 이름이 두 번 나오는 경우는 정상이다.
+    const unsure = a.filter((id) => b.includes(id) && seq.filter((x) => x.ids.includes(id)).length < 2);
+    return { a, b, unsure };
   };
 
   /* ── 무기 하나 ───────────────────────────────────────────── */
@@ -132,17 +145,15 @@
     for (let i = 0; i < list.length; i += 3) if (list[i + 2] >= MIN_VOTES && a.includes(list[i]) && b.includes(list[i + 1])) out.push(list.slice(i, i + 3));
     return out.sort((x, y) => y[2] - x[2]);
   };
-  /** 이 버전의 시트 추천. 없으면 같은 무기의 다른 버전 것을 빌린다. */
-  const recFor = (w, v) => v.rec || (w.v.filter((x) => x.rec).sort((x, y) => (y.el === v.el) - (x.el === v.el))[0] || {}).rec || null;
-
   const look = (row, byHash, D, J) => {
     const hit = byHash.get(J.h[row.h] || row.h);
     if (!hit) return { row, kind: { legendary: "unknown", exotic: "exotic" }[row.r.toLowerCase()] || "other" };
     const [w, vi] = hit;
     if (w.x) return { row, w, kind: "exotic" };
     const v = w.v[vi];
-    const rec = recFor(w, v);
-    const { a, b } = splitPerks(row.perks, v, D);
+    // 복각판은 같은 이름이어도 퍽과 등급이 다르다. 같은 버전의 시트와 DIM 기록만 대조한다.
+    const rec = v.rec || null;
+    const { a, b, unsure } = splitPerks(row.perks, v, D);
     const ra = a.filter((id) => rec && (rec.a || []).includes(id));
     const rb = b.filter((id) => rec && (rec.b || []).includes(id));
     const pve = pairVotes(J, v, "e", a, b);
@@ -150,7 +161,8 @@
     const level = (ra.length && rb.length) || pve.length ? 2 : ra.length || rb.length ? 1 : 0;
     // 이 버전에서 나올 수 있는 퍽 가운데 추천 조합이 하나라도 있는지. 없으면 어떤 퍽이 나와도 판정할 근거가 없다
     const known = Boolean(rec && ["a", "b"].every((k) => (rec[k] || []).some((id) => v[k].includes(id)))) || pairVotes(J, v, "e", v.a, v.b).length > 0;
-    return { row, w, v, vi, rec, a, b, ra, rb, pve, pvp, level, known, up: J.u[row.h] || "", grade: rec ? rec.g : "", kind: a.length && b.length ? "ok" : "unread" };
+    const kind = v.fixed ? "fixed" : unsure.length ? "ambiguous" : a.length && b.length ? "ok" : "unread";
+    return { row, w, v, vi, rec, a, b, unsure, ra, rb, pve, pvp, level, known, up: J.u[row.h] || "", grade: rec ? rec.g : "", kind };
   };
 
   /* ── 전체 판정 ───────────────────────────────────────────── */
@@ -161,7 +173,7 @@
     const manual = opt.manual || {};
     const items = rows.map((r) => look(r, byHash, D, J));
     const same = new Map(); // 같은 무기끼리
-    for (const x of items) if (x.kind === "ok") {
+    for (const x of items) if (x.kind === "ok" && x.known) {
       const key = `${x.w.en}|${x.v.el}|${x.v.f}`;
       x.mates = same.get(key) || [];
       x.mates.push(x);
@@ -172,7 +184,7 @@
       x.worth = new Set([...x.ra.map((i) => `a${i}`), ...x.rb.map((i) => `b${i}`), ...x.pve.map((p) => `e${p[0]}-${p[1]}`),
         ...(opt.pvp ? x.pvp.map((p) => `v${p[0]}-${p[1]}`) : [])]);
     };
-    items.forEach((x) => x.kind === "ok" && worth(x));
+    items.forEach((x) => x.mates && worth(x));
     const rank = (x) => [x.worth.size, x.row.tier, x.up ? 1 : 0, x.row.mw, x.row.cr, x.row.load, x.row.kills, x.row.pw];
     const ahead = (x, y) => {
       const p = rank(x);
@@ -188,20 +200,24 @@
 
     const table = TABLE[opt.level] || TABLE.normal;
     for (const x of items) {
-      if (x.kind === "unknown") Object.assign(x, { call: "hold", why: "도감에 없는 무기라 판정하지 못함", mark: "도감에 없음" });
-      if (x.kind === "unread") Object.assign(x, { call: "hold", why: "퍽을 읽지 못해 판정하지 못함", mark: "퍽 못 읽음" });
+      const saved = x.row.tag === "favorite" || x.row.tag === "keep";
+      const skip = (mark, why) => Object.assign(x, { call: saved ? "keep" : "hold", why, mark });
+      if (x.kind === "unknown") skip("도감에 없음", "도감에 없는 무기라 판정하지 못함");
+      if (x.kind === "fixed") skip("고정 퍽", "고정 퍽을 직접 바꿔 쓸 수 있어 무작위 조합과 중복 판정에서 제외함");
+      if (x.kind === "ambiguous") skip("칸 확인 필요", `파일만으로는 ${x.unsure.map(i => name(D, i)).join("·")} 퍽이 3번과 4번 중 어느 칸인지 구별할 수 없어 두 칸에 표시함. 게임에서 확인하세요.`);
+      if (x.kind === "unread") skip("퍽 못 읽음", "퍽을 읽지 못해 판정하지 못함");
       if (x.kind !== "ok") continue;
       const g = GROUP[x.grade] || "none";
       let call = table[g][2 - x.level];
       const best = x.ra.length && x.rb.length ? [x.ra.slice().sort((p, q) => x.rec.a.indexOf(p) - x.rec.a.indexOf(q))[0], x.rb.slice().sort((p, q) => x.rec.b.indexOf(p) - x.rec.b.indexOf(q))[0]] : x.pve[0];
-      const label = x.grade ? `${x.grade}등급 무기` : "등급 자료가 없는 옛 무기";
+      const label = x.grade ? `${x.grade}등급 무기` : "이 버전은 등급 자료가 없음";
       if (x.level === 2) x.why = `추천 조합: ${name(D, best[0])} + ${name(D, best[1])}`;
       else if (x.level === 1) x.why = `${x.ra.length ? "3번" : "4번"} 칸만 추천 퍽: ${name(D, (x.ra.length ? x.ra : x.rb)[0])}`;
       else x.why = "추천 퍽이 하나도 없음";
       x.why += `. ${label}`;
       x.mark = ["추천 없음", "한 칸만", "추천 조합"][x.level];
 
-      if (!x.known && table[g][0] !== "junk") {
+      if (!x.known) {
         call = "hold";
         x.why = `이 버전은 추천 자료가 부족해 판정하지 못함. ${label}`;
         x.mark = "자료 부족";
@@ -215,7 +231,7 @@
       x.call = call;
     }
     // 중복과 보호는 모든 무기의 첫 판정이 나온 뒤에 본다
-    const first = new Map(items.map((x) => [x, x.kind === "ok" && x.worth.size && x.call !== "junk" ? x.mates.filter((y) => covers(y, x)).sort((p, q) => (ahead(p, q) ? -1 : 1))[0] : null]));
+    const first = new Map(items.map((x) => [x, x.worth?.size && x.call !== "junk" ? x.mates.filter((y) => covers(y, x)).sort((p, q) => (ahead(p, q) ? -1 : 1))[0] : null]));
     for (const x of items) {
       if (x.kind !== "ok") continue;
       let { call } = x;

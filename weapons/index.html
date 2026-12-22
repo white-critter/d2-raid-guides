@@ -21,13 +21,16 @@
   <link rel="preconnect" href="https://www.bungie.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261222h" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261222h" />
-  <link rel="stylesheet" href="../assets/weapons.css?v=20261222h" />
-  <script src="../assets/gear-links.js?v=20261222h" defer></script>
-  <script src="./data.js?v=20261222h" defer></script>
-  <script src="../assets/weapons-judge.js?v=20261218a" defer></script>
-  <script src="../assets/weapons.js?v=20261222h" defer></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261222j" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261222j" />
+  <script src="../assets/site.js?v=20261222j" defer></script>
+  <script src="../assets/gear-links.js?v=20261222j" defer></script>
+  <script src="./data.js?v=20261222j" defer></script>
+  <script src="../assets/weapons-judge.js?v=20261222j" defer></script>
+  <script src="../assets/roll-finder.js?v=20261222j" defer></script>
+  <script src="../assets/weapons.js?v=20261222j" defer></script>
 </head>
 <body class="dex">
   <a href="#dex-detail" class="skip-link">본문으로 바로가기</a>
@@ -55,7 +58,7 @@
     </div>
   </header>
 
-  <div class="dex-filters" id="filters"></div>
+  <section class="dex-filters" id="filters" aria-label="검색 조건과 정렬"></section>
 
   <main id="main-content" class="dex-main">
     <div class="dex-list-wrap">
@@ -63,7 +66,7 @@
       <ul class="dex-list" id="list"></ul>
     </div>
     <article class="dex-detail" id="dex-detail" tabindex="-1" aria-live="off"></article>
-    <div class="dex-perks" id="perks" hidden></div>
+    <div class="dex-perks" id="perks" tabindex="-1" hidden></div>
     <section class="vault" id="vault" hidden>
       <div class="vault-in">
         <h2 id="vault-title" tabindex="-1">내 무기, 남길지 갈지 정리하기</h2>
@@ -100,7 +103,14 @@
         <li><strong>무기</strong>를 고르면 3번·4번 칸에 나올 수 있는 퍽이 전부 나오고, 추천 퍽은 맨 위에 수치까지 펼쳐져 있습니다.</li>
         <li><strong>퍽</strong> 탭에서는 모든 퍽의 수치를 용도별로 훑어보고, 그 퍽이 붙는 무기로 바로 넘어갈 수 있습니다.</li>
         <li><strong>내 무기 판정</strong> 탭은 DIM에서 받은 무기 파일을 읽어 남길 것과 갈 것을 나눠 줍니다. 사용법은 그 화면에 있습니다.</li>
-        <li>검색창은 무기와 퍽을 함께 찾습니다. 띄어쓰기는 무시하고, 초성만 쳐도 됩니다.</li>
+        <li>무기·퍽 이름과 초성, 무기군, 원소, 획득처를 검색할 수 있습니다. ‘태양 핸드 캐논’처럼 단어를 띄어 쓰면 두 조건을 함께 찾습니다.</li>
+        <li><strong>3·4번 퍽 조합 찾기</strong>에서 한 칸을 고르면 같은 출시 버전의 다른 칸에 있는 퍽만 남습니다. 과거 버전도 포함하므로 상세의 출시와 획득처를 확인하세요.</li>
+        <li>‘재구성 + 미끼와 스위치’처럼 두 이름을 한꺼번에 검색해도 됩니다. 두 순서가 모두 가능하면 따로 표시합니다. 원하는 조합을 누르거나, 첫 조합은 Enter로 여세요.</li>
+        <li>등급과 퍽은 버전마다 다릅니다. 같은 시즌에 나온 무기는 기원 속성이나 숙련자 표기로 구분하세요.</li>
+        <li>추천표에 여러 출시판의 퍽이 함께 실린 경우 <strong>다른 버전의 추천 퍽</strong>을 누르면 해당 퍽이 있는 버전과 칸이 열립니다. 현재 선택한 버전의 판정에는 섞이지 않습니다.</li>
+        <li><a href="?q=쥴+판매+후보">쥴 판매 후보</a>는 번지의 이상한 장비 품목에 등록된 전설 무기입니다. 실제로 판매하는 무기와 퍽은 주마다 달라집니다. ‘쥴 (이지스 시트)’은 추천표에서 확인한 별도 획득 정보입니다.</li>
+        <li>‘고정 퍽’으로 검색하면 <a href="#w=4209476803">전설 크보스토브 7G-02</a>처럼 3·4번 칸에 여러 후보가 고정된 무기만 찾을 수 있습니다. 각 칸에서 쓸 퍽을 하나씩 고르세요.</li>
+        <li>☆을 누르면 해당 버전이나 퍽이 즐겨찾기에 저장됩니다. 목록 첫 화면 또는 통합 검색의 즐겨찾기에서 다시 여세요.</li>
         <li>경이 방어구의 고유 특성과 획득처는 <a href="../exotic-armor/">경이 방어구 도감</a>에서 찾을 수 있습니다.</li>
       </ul>
       <h2>표시 뜻</h2>
@@ -128,6 +138,7 @@
         <li><a href="https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/" target="_blank" rel="noopener noreferrer">Aegis의 Endgame Analysis 시트</a>: PvE 등급·추천 퍽 (무기군마다 갱신일이 다름, <span data-sheet-text></span>)</li>
         <li><a href="https://github.com/Database-Clarity/Live-Clarity-Database" target="_blank" rel="noopener noreferrer">Clarity</a>: 퍽 상세 수치. 한국어 설명은 이 자료와 시트를 대조해 새로 쓴 것입니다.</li>
         <li><a href="https://github.com/48klocs/dim-wish-list-sources" target="_blank" rel="noopener noreferrer">DIM 커뮤니티 추천 목록</a>: PvE·PvP 퍽 조합</li>
+        <li>가면 축제 무기 중 문양이 같은 구판은 light.gg의 아이템 번호별 첫 출시 시즌을 확인했습니다.</li>
       </ul>
     </div>
   </template>

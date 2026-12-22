@@ -140,6 +140,7 @@
     color: #0a0c10;
     text-decoration: none;
   }
+  .bd-outfit { display: inline-block; margin-block-start: 8px; font-size: 1.0625rem; }
 
   .vbtn-ghost {
     border: 1px solid var(--border-strong);

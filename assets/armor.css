@@ -10,8 +10,15 @@
     --filters-h: 100px;
   }
 
+  .arm .topbar-nav {
+    container: armor-bar / inline-size;
+    block-size: auto;
+  }
+
   .arm .topbar-inner {
     max-inline-size: 1720px;
+    block-size: auto;
+    min-block-size: 55px;
     justify-content: flex-start;
     gap: 18px;
   }
@@ -560,20 +567,17 @@
     scroll-padding-top: calc((var(--bar-h) + 12px) * var(--page-scale));
   }
 
-  /* 창을 반으로 붙여 쓸 때: 직업 단추가 화면 밖으로 밀리지 않게 목차를 둘째 줄로 내린다 */
+  /* 첫 이동 때의 예상치. 실제 높이는 armor.js가 글꼴과 창 크기가 바뀔 때마다 잰다. */
   @media (max-width: 900px) {
-    /* 두 줄 바의 대략 높이. armor.js 가 재기 전에 주소로 바로 이동할 때 쓰인다 */
     :root {
       --bar-h: calc(22px + 4.1rem);
     }
+  }
 
-    .arm .topbar-nav {
-      block-size: auto;
-    }
-
+  /* 글자를 키워도 직업 단추가 밀려나기 전에 목차를 둘째 줄로 옮긴다. */
+  @container armor-bar (inline-size < 62rem) {
     .arm .topbar-inner {
       flex-wrap: wrap;
-      block-size: auto;
       gap: 6px 12px;
       padding-block: 8px;
     }
@@ -589,4 +593,110 @@
 @layer components {
   .sets th .gear-links { display: block; margin-top: 8px; font-size: 1rem; }
   .gear-links a, .rec-alt a { display: inline-block; min-block-size: 28px; line-height: 1.66; }
+}
+
+@layer components {
+  .rec h4, .set-actions, .fit-preset, #fit-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fit-preset, .rec h4 { justify-content: space-between; }
+  .rec h4 button { font-size: 1.0625rem; }
+  .set-actions { margin-block-start: 10px; }
+  .set-actions .link-btn { font-size: 1rem; }
+
+  .arm-plan {
+    margin-block: 16px 0;
+    scroll-margin-block-start: 8px;
+    border-color: var(--accent-nav-border);
+    background: var(--bg-rail);
+  }
+  /* 추천 카드가 들어오기 전에 아래 장비 표와 출처가 먼저 보였다가 밀리지 않게 한다. */
+  @media (scripting: enabled) {
+    .arm #recs:empty { min-block-size: calc(100dvb / var(--page-scale)); }
+    .arm-plan:has(+ #recs:empty) summary span { display: none; }
+    .arm-plan:has(+ #recs:empty) summary::after {
+      content: "자료를 불러오는 중입니다.";
+      color: var(--ink-muted);
+      margin-inline-start: 12px;
+      font-size: 1.0625rem;
+      font-weight: 540;
+    }
+  }
+  .arm-plan summary {
+    padding: 13px 20px;
+    color: var(--accent-nav);
+    font-size: 1.1875rem;
+    font-weight: 730;
+  }
+  .arm-plan summary span { margin-inline-start: 12px; font-size: 1.0625rem; font-weight: 540; color: var(--ink-secondary); }
+  .arm-plan .fit-body { display: grid; gap: 14px; padding: 0 20px 18px; }
+  .arm-plan label {
+    display: grid;
+    gap: 5px;
+    font-size: 1.0625rem;
+    font-weight: 660;
+    color: var(--ink-secondary);
+    min-inline-size: 0;
+  }
+  .arm-plan select {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font: 600 1.125rem/1.4 var(--font-ui);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 44px;
+    padding-inline: 10px;
+  }
+  .fit-preset label { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+  .fit-inputs, #fit-pair:not([hidden]), #fit-pieces, #fit-effects {
+    display: grid;
+    gap: 12px;
+  }
+  .fit-inputs { grid-template-columns: minmax(110px, 0.45fr) 1.4fr 1fr 1fr; }
+  #fit-pair:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #fit-stats:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-muted); }
+  #fit-pair label { color: var(--accent-goal); }
+  #fit-info { font-size: 1.125rem; font-weight: 620; }
+  #fit-pieces { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #fit-pieces a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--c, var(--accent-nav));
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    color: var(--ink-primary);
+    padding: 12px;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  #fit-pieces a:hover { background: var(--bg-elevated); }
+  #fit-pieces .fit-exotic { --c: var(--accent-goal); }
+  #fit-pieces [data-group="2"] { --c: #91dbce; }
+  #fit-pieces img, .fit-empty { flex: none; border-radius: 5px; }
+  #fit-pieces small { display: block; color: var(--c, var(--accent-nav)); font-size: 1rem; }
+  .fit-empty {
+    display: grid;
+    place-items: center;
+    inline-size: 58px;
+    block-size: 58px;
+    border: 1px dashed var(--accent-goal-border);
+    font-size: 1.75rem;
+    color: var(--accent-goal);
+  }
+  #fit-effects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fit-effects section { border: 1px solid var(--border-subtle); padding: 16px; border-radius: var(--radius-sm); }
+  #fit-effects h3 { font-size: 1.2rem; margin: 0 0 10px; line-height: 1.45; }
+  .fit-note { font-size: 1rem; color: var(--ink-muted); }
+  @media (max-width: 1230px) {
+    #fit-pieces a { flex-direction: column; text-align: center; gap: 5px; padding: 10px 6px; }
+    .fit-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 }

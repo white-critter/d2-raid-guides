@@ -25,6 +25,11 @@
     padding: 10px clamp(14px, calc(1.5vw / var(--page-scale)), 24px);
   }
 
+  /* 자료를 받는 동안에도 거르기 한 줄과 직업 단추가 들어갈 공간을 둔다. */
+  .dex-filters:empty { min-block-size: calc(20px + 2rem); }
+  .dex :is(.bld-class, .ea-classes):empty { inline-size: min(22rem, 30vi); }
+  .dex-views b:empty { display: inline-block; min-inline-size: 3ch; }
+
   .dex-main {
     display: grid;
     grid-template-columns: minmax(330px, 25%) minmax(0, 1fr);
@@ -281,6 +286,11 @@
     contain-intrinsic-size: auto none auto 62px;
   }
 
+  /* 선택한 행이 두 줄로 접히면 예상 높이와 다르다. 이동 전에 실제 글자 높이를 계산한다. */
+  .dex-list > li:has(> [aria-current]) {
+    content-visibility: visible;
+  }
+
   .dex-item {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) auto;
@@ -388,6 +398,24 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.25;
+  }
+  .wp-name, .wp-actions, .roll-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wp-name { gap: 6px 16px; margin-block-end: 6px; }
+  .wp-name h2 { overflow-wrap: anywhere; }
+  .wp-actions { flex-wrap: nowrap; }
+  .roll-filter [data-roll-open] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
+  .roll-filter [aria-pressed=true] { background: var(--accent-goal-soft); }
+  .roll-warning { color: var(--ink-secondary); }
+  .perk-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 28px;
+    color: var(--accent-nav);
   }
 
   .wp-sub {
@@ -559,9 +587,7 @@
     font-size: 0.96875rem;
     line-height: 1.4;
     color: var(--ink-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   .perk[open] .perk-peek {
@@ -705,7 +731,7 @@
 
   .stats div {
     display: grid;
-    grid-template-columns: 8.2em 2.8em minmax(0, 1fr);
+    grid-template-columns: 8.2em minmax(0, 1fr);
     align-items: center;
     gap: 8px;
   }
@@ -715,6 +741,10 @@
   }
 
   .stats dd {
+    display: grid;
+    grid-template-columns: 2.8em minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
     text-align: end;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -816,7 +846,7 @@
     gap: 4px 9px;
   }
 
-  .pcard h3 {
+  .pcard h2 {
     margin: 0;
     font-size: 1.1875rem;
     font-weight: 800;
@@ -1449,6 +1479,46 @@
     background: var(--bg-elevated);
   }
 
+  /* 두 퍽 이름으로 찾은 후보. 칸 순서가 바뀌면 다른 출시판이므로 따로 표시한다. */
+  .roll-results, .roll-preview, .roll-matches > div {
+    display: grid;
+    gap: 10px;
+    grid-column: 1 / -1;
+    align-items: start;
+  }
+  .roll-results { padding: 4px; justify-items: start; }
+  .dex-perks .roll-results { grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); }
+  .roll-preview { grid-template-columns: repeat(auto-fit, minmax(min(27rem, 100%), 1fr)); }
+  .dex-detail .roll-preview { padding: 14px; }
+  .roll-query {
+    display: grid;
+    inline-size: 100%;
+    gap: 6px;
+    background: var(--bg-rail);
+    border: 1px solid var(--accent-nav-border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    color: var(--ink-primary);
+    text-decoration: none;
+    font-weight: 630;
+  }
+  .roll-query strong { color: var(--accent-goal); margin-block-start: 4px; }
+  .roll-query span, .roll-matches a { display: flex; align-items: center; gap: 10px; }
+  .roll-query img, .roll-matches img { flex: none; }
+  .roll-matches { grid-column: 1 / -1; }
+  .roll-matches h2 { font-size: 1.1875rem; margin: 10px 0; }
+  .roll-matches > div { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+  .roll-matches a {
+    text-decoration: none;
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    color: var(--ink-primary);
+    font-weight: 660;
+  }
+  .roll-matches small { display: block; color: var(--ink-secondary); font-weight: 500; font-size: 1rem; }
+  .roll-query:hover, .roll-matches a:hover { color: var(--accent-nav); background: var(--bg-elevated); }
+
   /* ── 빈 결과 · 도움말 ───────────────────────────────────── */
   .dex-empty {
     padding: 28px 20px;
@@ -1617,3 +1687,58 @@
     }
   }
 }
+
+
+/* 같은 출시 버전에 함께 나오는 퍽만 두 칸으로 좁힌다. */
+dialog.roll-finder[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(240px, 1fr) auto;
+  gap: 14px;
+  inline-size: min(990px, calc(100dvi / var(--page-scale) - 40px));
+  block-size: min(850px, calc(92dvb / var(--page-scale)));
+}
+.roll-finder p { color: var(--ink-secondary); }
+.roll-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-block-size: 0;
+}
+.roll-cols section {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-block-size: 0;
+  gap: 10px 14px;
+  align-items: center;
+}
+.roll-cols h3 { font-size: 1.25rem; }
+.roll-cols .roll-picked { color: var(--accent-goal); white-space: normal; }
+.roll-cols .roll-picked:disabled { color: var(--ink-muted); cursor: default; }
+.roll-cols input, .roll-options { grid-column: 1 / -1; }
+.roll-options {
+  align-self: stretch;
+  min-block-size: 0;
+  padding: 5px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+}
+.roll-options button {
+  inline-size: 100%;
+  padding: 10px 14px;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: start;
+  border-color: transparent;
+  scroll-margin-block: 5px;
+}
+.roll-options small { flex: none; font-size: 1rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.roll-options [aria-pressed=true] { border-color: var(--accent-goal-border); color: var(--accent-goal); }
+.roll-footer, .roll-footer label:not([hidden]) { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.roll-footer input[type=checkbox] { accent-color: var(--accent-nav); inline-size: 20px; block-size: 20px; }
+.roll-footer [role=status] { margin-inline-start: auto; color: var(--accent-nav); font-variant-numeric: tabular-nums; }
+.roll-footer .roll-apply { background: var(--accent-nav); color: var(--on-accent); }
+.roll-footer .roll-apply:disabled { cursor: default; color: var(--ink-muted); background: var(--bg-elevated); }

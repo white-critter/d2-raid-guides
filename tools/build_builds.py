@@ -228,7 +228,11 @@ def build(b):
         if n not in SET or cnt not in (2, 4):
             errs.append(f"방어구 세트 '{n}' {cnt} 없음 → {similar(n, SET)}")
         else:
-            out["set"].append([int(SET[n]), cnt, SETS[SET[n]]["displayProperties"]["name"]])
+            # 세트 표와 같은 이름을 쓴다. 수량 뒤에 ‘세트’를 따로 붙인다.
+            label = SETS[SET[n]]["displayProperties"]["name"].removesuffix(" 세트")
+            out["set"].append([int(SET[n]), cnt, label])
+    if sum(s[1] for s in out["set"]) > 4 or len({s[0] for s in out["set"]}) != len(out["set"]):
+        errs.append("경이를 제외한 네 부위에 맞는지, 중복된 세트가 있는지 확인")
     out["mods"] = []
     for (ko, _), names in zip(PARTS, b.get("mods", [])):
         row = []
