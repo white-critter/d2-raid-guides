@@ -36,8 +36,8 @@ KIND = "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261222c"
-GUIDE_CSS_VER = "20261222f"
+VER = "20261222h"
+GUIDE_CSS_VER = "20261222h"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -387,7 +387,7 @@ class Page:
 
         c = self.d["chests"]
         cards = []
-        for x in c["items"]:
+        for i, x in enumerate(c["items"], 1):
             pics = x.get("media") or []
             pic = ""
             if len(pics) == 1:
@@ -396,10 +396,10 @@ class Page:
                 pic = '\n<div class="chest-card-media-pair">\n' + "\n".join(self.img(y) for y in pics) + "\n</div>"
             elif pics:
                 bad(self.slug, f"상자 카드 그림은 2장까지: {x['h']}")
-            cards.append(f'<article class="sub-card"{anchor(x)}>\n<h3>{self.r(x["h"], "상자")}</h3>\n<p>{self.r(x["text"], "상자")}</p>{pic}\n</article>')
+            cards.append(f'<article class="sub-card"{anchor(x)}>\n<h3 data-complete="chest-{i}">{self.r(x["h"], "상자")}</h3>\n<p>{self.r(x["text"], "상자")}</p>{pic}\n</article>')
         out = [self.head("보물", c["title"], c["lead"], "상자"), '<div class="chest-grid">\n' + "\n\n".join(cards) + "\n</div>"]
-        for e in c.get("extra", []):
-            body = f'<div class="sub-card"{anchor(e)}>\n<h3>{self.r(e["h"], "수집품")}</h3>\n{self.ul(e["items"], "수집품")}\n</div>'
+        for i, e in enumerate(c.get("extra", []), 1):
+            body = f'<div class="sub-card"{anchor(e)}>\n<h3 data-complete="find-{i}">{self.r(e["h"], "수집품")}</h3>\n{self.ul(e["items"], "수집품")}\n</div>'
             out.append(body)
             if e.get("media"):
                 out.append(self.media(e["media"]))
@@ -565,7 +565,7 @@ class Page:
         if self.slug == "equilibrium":
             rule = [
                 "<strong>표준:</strong> 위업을 켜지 않아도 전투마다 주간 5단계 장비를 받을 수 있습니다.",
-                "<strong>사용자 지정:</strong> 위업을 켜면 보상 등급에 따라 전투마다 장비를 반복해서 얻습니다. 2등급부터 5단계 장비가 포함되고, 5등급에서는 5단계 장비 3개를 받습니다.",
+                '<strong>사용자 지정:</strong> 위업을 켜면 보상 등급에 따라 전투마다 장비를 반복해서 얻습니다. 2등급부터 5단계 장비가 포함되고, 5등급에서는 5단계 장비 3개를 받습니다. <a href="../../beginner/#feat-rewards">0~5등급 보상 비교</a>',
             ]
         else:
             rule = [

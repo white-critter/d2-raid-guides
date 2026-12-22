@@ -59,13 +59,22 @@
     .join("");
 
   /* ── 세트 표 ─────────────────────────────────────────────── */
+  const related = s => {
+    const links = window.D2_LINKS;
+    if (!links) return "";
+    const drop = links.sets[s.h];
+    const items = [];
+    if (drop) items.push(`<a href="../${esc(drop[0])}/#sec-loot">보상표</a>`);
+    if (links.buildSets[s.n]) items.push(`<a href="../builds/#q=${encodeURIComponent(s.n)}">관련 빌드</a>`);
+    return items.length ? `<span class="gear-links">${items.join(" · ")}</span>` : "";
+  };
   const cell = (b) =>
     `<td data-n="${b.n}"><div class="bonus-head"><span class="bonus-n">${b.n}세트</span><strong>${esc(b.p)}</strong>${grade(b.g)}<span class="bonus-tags">${b.t.map(esc).join(", ")}</span></div>
       <ul class="fx">${b.x.map((l) => `<li>${fx(l)}</li>`).join("")}</ul><p class="bonus-say">${esc(b.w)}</p>
       <details class="official"><summary>게임 내 설명</summary><p>${esc(b.d)}</p></details></td>`;
   $("sets").innerHTML = D.sets
     .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
-      .map((i) => piece(s, i, 44)).join("")}</span></th>${s.b.map(cell).join("")}</tr>`)
+      .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}</th>${s.b.map(cell).join("")}</tr>`)
     .join("");
 
   /* ── 거르기·정렬 ─────────────────────────────────────────── */

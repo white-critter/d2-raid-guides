@@ -20,9 +20,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="./assets/theme.css?v=20261222b" />
-  <link rel="stylesheet" href="./assets/hub.css?v=20261222d" />
-  <script src="./assets/hub.js?v=20261222d" defer></script>
+  <link rel="stylesheet" href="./assets/theme.css?v=20261222h" />
+  <link rel="stylesheet" href="./assets/hub.css?v=20261222h" />
+  <script src="./assets/guide-index.js?v=20261222h" defer></script>
+  <script src="./assets/hub.js?v=20261222h" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
@@ -33,10 +34,12 @@
         <span class="tag">데스티니 가디언즈</span>
         <h1>레이드·던전·경이 임무 공략</h1>
       </div>
-      <form action="./weapons/" role="search" aria-label="무기·퍽 도감">
-        <label class="visually-hidden" for="dex-q">무기 또는 퍽 이름</label>
-        <input id="dex-q" name="q" type="search" placeholder="무기·퍽 이름" autocomplete="off" enterkeyhint="search" />
+      <form action="./weapons/" role="search" aria-label="공략과 장비 통합 검색">
+        <label class="visually-hidden" for="dex-q">공략, 네임드, 무기, 퍽, 세트, 빌드 검색</label>
+        <input id="dex-q" name="q" type="search" placeholder="공략·네임드·장비·빌드" autocomplete="off" enterkeyhint="search" aria-controls="matches" aria-keyshortcuts="/" />
         <button type="submit"><svg class="symbol search" viewBox="0 0 48 48" aria-hidden="true"><path d="M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20 M30 30 43 43" /></svg>찾기</button>
+        <div id="matches" class="quick-list" hidden></div>
+        <span id="search-status" class="visually-hidden" role="status"></span>
       </form>
       <p class="visually-hidden">레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
     </header>
@@ -93,6 +96,11 @@
         </article>
       </section>
 
+      <div class="recent" hidden>
+        <strong>이어보기</strong>
+        <div id="recent-links"></div>
+        <button type="button" id="clear-recent">최근 기록 지우기</button>
+      </div>
       <div class="section-head">
         <div class="section-head-left">
           <div class="sort-group kind-group" role="group" aria-label="공략 종류">
@@ -108,6 +116,10 @@
             <button type="button" class="sort-btn" data-sort="desc" aria-pressed="false">어려운 순</button>
           </div>
           <button class="sort-btn info-toggle" type="button" aria-pressed="false" aria-controls="raids dungeons missions secrets">설명·보상 보기</button>
+          <details class="favorites">
+            <summary class="sort-btn">즐겨찾기 <span id="favorite-count">0</span></summary>
+            <div class="quick-list" id="favorite-links"></div>
+          </details>
         </div>
         <p class="diff-legend"><span class="diff-legend-label">난이도</span>
           <span class="diff" aria-hidden="true"><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
@@ -242,7 +254,7 @@
       </section>
       </div>
 
-      <div id="dungeons" class="list-panel">
+      <div id="dungeons" class="list-panel" hidden="until-found">
       <section class="grid" aria-label="던전 목록">
         <!-- 던전 카드 시작: tools/build_dungeons.py 가 채움 -->
         <a href="./dungeons/shattered-throne/" class="raid-card active">
@@ -959,9 +971,9 @@
         <h2 class="section-title" id="howto-title">공략 페이지 보는 법</h2>
         <ul class="tips">
           <li><strong>핵심만 보기</strong>상단 버튼을 켜면 구간별 핵심 카드·지도·영상·주의 사항만 남습니다.</li>
-          <li><strong>한눈에 보는 전체 공략</strong>페이지 상단 요약에서 줄을 누르면 해당 구간으로 바로 이동합니다.</li>
+          <li><strong>구간 찾기</strong>검색창에 공략 이름이나 초성을 입력하세요. 공략 안에서는 목차에서 원하는 구간을 바로 고를 수 있습니다.</li>
           <li><strong>지도·영상</strong>그림을 누르면 창 크기에 맞춰 보입니다. 다시 누르거나 Esc를 누르면 본문으로 돌아갑니다. 영상은 해당 구간부터 재생됩니다.</li>
-          <li><strong>진행도 체크</strong>구간·수집·업적·경이 무기 체크 기록은 이 브라우저에 자동 저장됩니다.</li>
+          <li><strong>진행도 체크</strong>구간 제목 옆에서 완료를 표시하세요. 체크리스트와 즐겨찾기, 최근 본 구간은 이 브라우저에 저장됩니다.</li>
         </ul>
       </section>
     </main>

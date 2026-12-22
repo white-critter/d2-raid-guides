@@ -678,3 +678,7 @@
   }
 }
 
+
+@layer components {
+  .wpn-pk button.it, .wpn .it-name { min-height: 28px; }
+}

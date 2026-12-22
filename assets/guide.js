@@ -25,6 +25,7 @@
     initLightbox();
     initTabs();
     initTableScrollHints();
+    initShortcuts();
     initChecklist();
     initNavigation();
   });
@@ -198,7 +199,8 @@
 
     function apply(isOn) {
       // 켜고 끌 때 보고 있던 섹션이 화면 밖으로 밀려나지 않도록 기준 위치를 기억했다가 복원
-      const anchor = encounters.find((sec) => sec.getBoundingClientRect().bottom > 120);
+      const anchor = Array.from(document.querySelectorAll("main > section, footer[id]"))
+        .find((sec) => sec.getBoundingClientRect().bottom > 120);
       const before = anchor ? anchor.getBoundingClientRect().top : 0;
 
       document.body.classList.toggle("focus-mode", isOn);
@@ -568,7 +570,73 @@
   }
 
   /**
-   * 3. 레이드 진행도 체크리스트 (body[data-storage-key])
+   * 3. 가로 목차를 넘기지 않고 구간 선택. 그림은 본문에서 고른 버전을 그대로 연다.
+   */
+  function initShortcuts() {
+    const tabs = document.querySelector(".topbar-tabs");
+    if (!tabs) return;
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "hub-back-link jump-trigger";
+    trigger.textContent = "목차";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    tabs.before(trigger);
+    const dialog = document.createElement("dialog");
+    dialog.className = "guide-menu";
+    dialog.setAttribute("aria-labelledby", "guide-menu-label");
+    dialog.setAttribute("closedby", "any");
+    dialog.innerHTML = '<header><h2 id="guide-menu-label"></h2><form method="dialog"><button class="hub-back-link">닫기</button></form></header><nav aria-label="전체 목차"></nav>';
+    dialog.querySelector("h2").textContent = document.querySelector(".topbar-title").textContent + " 목차";
+    const nav = dialog.querySelector("nav");
+    for (const link of tabs.querySelectorAll("a")) {
+      const section = document.getElementById(link.hash.slice(1));
+      const item = document.createElement("a");
+      item.href = link.hash;
+      const label = document.createElement("span");
+      label.textContent = link.textContent;
+      item.append(label, section?.querySelector("h2")?.textContent || "");
+      nav.append(item);
+    }
+    document.body.append(dialog);
+    trigger.addEventListener("click", () => {
+      const current = tabs.querySelector("[aria-current]")?.hash;
+      for (const a of nav.children) {
+        if (a.hash === current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      }
+      dialog.showModal();
+      (nav.querySelector("[aria-current]") || nav.firstElementChild)?.focus();
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target.closest("a")) dialog.close();
+      else if (event.target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      }
+    });
+
+    for (const section of document.querySelectorAll(".encounter-section")) {
+      const header = section.querySelector(".section-header");
+      const actions = document.createElement("span");
+      actions.className = "section-actions";
+      const figure = section.querySelector(":scope > .diagram-figure");
+      if (figure?.querySelector(".zoom-trigger")) {
+        const open = document.createElement("button");
+        open.type = "button";
+        open.textContent = "그림 보기";
+        open.setAttribute("aria-haspopup", "dialog");
+        open.addEventListener("click", () => {
+          const image = [...figure.querySelectorAll(".zoom-trigger")].find(el => !el.closest("[hidden]"));
+          image?.click();
+        });
+        actions.append(open);
+      }
+      header.append(actions);
+    }
+  }
+
+  /**
+   * 4. 체크리스트가 유일한 진행 기준. 구간 단추는 기존 항목만 제어한다.
    */
   function initChecklist() {
     const checkboxes = Array.from(document.querySelectorAll("input[data-check-id]"));
@@ -594,11 +662,20 @@
       }
     }
 
+    const controls = [];
+    const notice = document.createElement("span");
+    notice.className = "save-notice";
+    notice.setAttribute("role", "status");
+    mainText?.after(notice);
+    let temporary = null;
     function saveState(state) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        temporary = null;
+        notice.textContent = "";
       } catch (_err) {
-        // 프라이빗 모드 등 저장 불가 환경 무시
+        temporary = state;
+        notice.textContent = "이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요.";
       }
     }
 
@@ -614,17 +691,33 @@
       if (sidebarFill) sidebarFill.style.width = `${pct}%`;
       if (sidebarWrap) sidebarWrap.setAttribute("aria-valuenow", String(done));
       if (topbarText) topbarText.textContent = `진행도 ${done}/${total}`;
+      for (const { cb, button, indicators, label } of controls) {
+        if (button.getAttribute("aria-pressed") === String(cb.checked)) continue;
+        button.setAttribute("aria-pressed", String(cb.checked));
+        button.textContent = cb.checked ? "✓ 완료" : label;
+        for (const link of indicators) link.classList.toggle("is-done", cb.checked);
+      }
     }
 
-    const saved = loadState();
+    const collectibles = new Map(Array.from(document.querySelectorAll("[data-complete]"),
+      node => [node.dataset.complete, node]));
     checkboxes.forEach((cb) => {
-      const id = cb.getAttribute("data-check-id");
-      if (id && saved[id] === true) {
-        cb.checked = true;
+      const id = cb.dataset.checkId;
+      const sid = id.startsWith("enc-") && "sec-" + id.slice(4);
+      const actions = sid ? document.getElementById(sid)?.querySelector(".section-actions") : collectibles.get(id);
+      if (actions) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const label = sid ? "구간 완료" : "완료";
+        button.setAttribute("aria-label", cb.closest("label").textContent.trim() + " " + label);
+        button.addEventListener("click", () => cb.click());
+        actions.append(button);
+        const indicators = sid ? document.querySelectorAll(`:is(.overview-list, .guide-menu) a[href="#${sid}"]`) : [];
+        controls.push({ cb, button, indicators, label });
       }
 
       cb.addEventListener("change", () => {
-        const current = loadState();
+        const current = temporary || loadState();
         if (id) {
           current[id] = cb.checked;
           saveState(current);
@@ -645,11 +738,20 @@
       });
     }
 
-    updateProgressUI();
+    function syncChecklist() {
+      const saved = temporary || loadState();
+      for (const cb of checkboxes) cb.checked = saved[cb.dataset.checkId] === true;
+      updateProgressUI();
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY || event.key === null) syncChecklist();
+    });
+    window.addEventListener("pageshow", syncChecklist);
+    syncChecklist();
   }
 
   /**
-   * 4. 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드
+   * 5. 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드
    */
   function initNavigation() {
     const topbarNav = document.querySelector(".topbar-nav, .mobile-nav");
@@ -696,7 +798,45 @@
 
     if (sections.length === 0) return;
 
+    const home = document.querySelector(".hub-back-link[href]");
+    const secrets = new URLSearchParams(location.search).get("from") === "secrets";
+    if (home && secrets) home.hash = "secrets";
+    const slug = home && new URL(".", location.href).pathname.slice(new URL(home.href).pathname.length).replace(/\/$/, "");
+    let pending;
+    let recentTimer;
+    function saveRecent() {
+      if (!pending) return;
+      try {
+        const list = JSON.parse(localStorage.getItem("d2_recent") || "[]");
+        const others = Array.isArray(list) ? list.filter(item => item?.slug !== slug) : [];
+        localStorage.setItem("d2_recent", JSON.stringify([pending, ...others.slice(0, 2)]));
+      } catch { /* 저장이 차단된 경우에도 목차는 동작한다. */ }
+      pending = null;
+    }
+    function remember(sectionId) {
+      if (slug && !document.hidden) {
+        // 긴 자동 스크롤로 지나치는 구간은 저장하지 않는다.
+        clearTimeout(recentTimer);
+        // 신성·소원 종결자처럼 상자 섹션 안에 따로 있는 퀘스트도 원래 위치를 복원한다.
+        const target = document.getElementById(location.hash.slice(1));
+        const inside = target?.closest("section")?.id === sectionId && target?.getBoundingClientRect().bottom > 0;
+        pending = { slug, section: inside ? target.id : sectionId, secrets };
+        recentTimer = setTimeout(saveRecent, 900);
+      }
+    }
+    window.addEventListener("pagehide", saveRecent);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) saveRecent();
+      else remember(activeId);
+    });
+    // 같은 공략을 여러 탭에서 열었다면 실제로 목록으로 돌아온 탭의 구간을 남긴다.
+    home?.addEventListener("click", () => {
+      remember(activeId);
+      saveRecent();
+    });
+
     function setActiveLink(sectionId) {
+      remember(sectionId);
       const href = sectionId ? `#${sectionId}` : null;
       navLinks.forEach((link) => {
         const isActive = link.getAttribute("href") === href;
@@ -713,7 +853,7 @@
               const targetLeft = scroller.scrollLeft + delta * scroller.offsetWidth / scrollerRect.width;
               scroller.scrollTo({
                 left: Math.max(0, targetLeft),
-                behavior: "smooth",
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
               });
             } else {
               const top = link.offsetTop;

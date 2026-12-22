@@ -187,12 +187,19 @@
   const go = (patch, push = false) => {
     S = { ...S, ...patch };
     const rows = drawList();
-    if (rows.length && !rows.some((b) => b.id === S.b)) {
+    if (!rows.length) {
+      S.b = "";
+    } else if (!rows.some((b) => b.id === S.b)) {
       S.b = rows[0].id;
       drawList();
     }
     history[push ? "pushState" : "replaceState"](null, "", toUrl(S));
-    drawDetail();
+    if (rows.length) drawDetail();
+    else {
+      shown = null;
+      document.title = "검색 결과 없음 | 빌드 목록";
+      $("detail").innerHTML = '<p class="bld-none">검색어나 직업·속성·쓰임 조건을 바꿔 보세요.</p>';
+    }
   };
 
   /* ── 설명 풍선 ───────────────────────────────────────────── */

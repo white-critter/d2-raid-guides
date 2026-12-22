@@ -2272,3 +2272,94 @@
     }
   }
 }
+
+@layer components {
+  /* 목차와 구간 동작은 제목 옆에 두고, 설명과 지도에는 원래 폭을 남긴다. */
+  .jump-trigger, .guide-menu button, .section-actions button { cursor: pointer; }
+  .jump-trigger::before { content: "☰"; color: var(--accent-nav); }
+  .guide-menu {
+    color: var(--ink-primary);
+    background: var(--bg-rail);
+    border: 1px solid var(--accent-nav-border);
+    border-radius: var(--radius);
+    width: min(860px, 90vw);
+    max-height: 86dvh;
+    padding: 0 16px 16px;
+    overscroll-behavior: contain;
+    scroll-padding-top: 78px;
+  }
+  .guide-menu::backdrop { background: #060818bb; }
+  .guide-menu header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-rail);
+    padding: 14px 10px;
+  }
+  .guide-menu h2 { font-size: 1.45rem; }
+  .guide-menu a {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    color: var(--ink-secondary);
+    border-top: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    line-height: 1.4;
+    font-size: 1.0625rem;
+  }
+  .guide-menu a span { color: var(--accent-nav); font-weight: 720; }
+  .guide-menu a:is(:hover,:focus-visible,[aria-current]) { background: var(--bg-elevated); }
+  .guide-menu a[aria-current] span { color: var(--accent-goal); }
+  .section-actions {
+    display: flex;
+    gap: 8px;
+    flex: none;
+    min-height: var(--heading-line);
+    align-items: center;
+  }
+  :is(.section-actions, [data-complete]) button {
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: 7px 14px;
+    color: var(--accent-nav);
+    font-weight: 670;
+    background: var(--accent-nav-soft);
+    border: 1px solid var(--accent-nav-border);
+    border-radius: var(--radius-sm);
+  }
+  .section-actions button[aria-pressed] { min-width: 6.4em; }
+  h3[data-complete] {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+  }
+  [data-complete] button {
+    flex: none;
+    min-width: 4.5em;
+    vertical-align: middle;
+    padding: 3px 9px;
+    margin-inline-start: 6px;
+  }
+  :is(.section-actions, [data-complete]) button[aria-pressed=false] { background: transparent; border-color: var(--border-strong); color: var(--ink-secondary); }
+  :is(.section-actions, [data-complete]) button[aria-pressed=true], .overview-list .is-done .overview-num {
+    background: #183636;
+    color: #98e9cd;
+    border-color: #508977;
+  }
+  :is(.section-actions, [data-complete]) button:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
+  .overview-list .is-done .overview-name::after, .guide-menu .is-done span::after {
+    content: "  ✓ 완료";
+    color: #98e9cd;
+    white-space: pre;
+  }
+  .save-notice { color: var(--accent-goal); }
+  .save-notice:empty { display: none; }
+  .section-header h2, .key-goal { text-wrap: balance; }
+  .key-step-desc, .section-lead { text-wrap: pretty; }
+}

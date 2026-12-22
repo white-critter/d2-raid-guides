@@ -67,7 +67,7 @@
   let S = { ...DEFAULTS };
   const readHash = () => {
     const out = { ...DEFAULTS };
-    for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in out) out[k] = v;
+    for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (Object.hasOwn(out, k)) out[k] = v;
     if (!["w", "p", "m"].includes(out.t)) out.t = "w";
     if (!Object.hasOwn(CALLS, out.c)) out.c = DEFAULTS.c;
     return out;
@@ -80,7 +80,7 @@
   const go = (patch, push = false) => {
     S = { ...S, ...patch };
     history[push ? "pushState" : "replaceState"](null, "", toUrl(S));
-    render();
+    render(Object.hasOwn(patch, "q") && !Object.hasOwn(patch, "w"));
   };
 
   /* ── 퍽 설명 조각 ────────────────────────────────────────── */
@@ -123,7 +123,10 @@
   /* ── 찾기 ────────────────────────────────────────────────── */
   const ko = new Intl.Collator("ko");
   const byName = (a, b) => ko.compare(a.n, b.n);
-  const hasPerk = (w, id) => !w.x && w.v.some((v) => v.a.includes(id) || v.b.includes(id) || (v.o || []).includes(id));
+  const matchesVersion = (v, s, perk) =>
+    (!s.el || String(v.el) === s.el) &&
+    (!perk || [v.a, v.b, v.o].some(col => col?.includes(perk.id)));
+  const versionFor = (w, s) => w.v.find(v => matchesVersion(v, s, perkByEn.get(s.p)));
   const picks = (w, id) => !w.x && w.v.some((v) => v.rec && [...(v.rec.a || []), ...(v.rec.b || [])].includes(id));
 
   const findWeapons = (s, queryOnly) => {
@@ -132,11 +135,11 @@
     const keep = (w) =>
       queryOnly ||
       ((!s.ty || w.t === s.ty) &&
-        (!s.el || w.v.some((v) => String(v.el) === s.el)) &&
+        (!perk || !w.x) &&
+        w.v.some(v => matchesVersion(v, s, perk)) &&
         (!s.am || String(w.am) === s.am) &&
         (!s.g || w.best === s.g) &&
-        (!s.k || (s.k === "x") === Boolean(w.x)) &&
-        (!perk || hasPerk(w, perk.id)));
+        (!s.k || (s.k === "x") === Boolean(w.x)));
     const order =
       { n: byName, r: (a, b) => b.newest - a.newest || gradeRank(a.best) - gradeRank(b.best) || byName(a, b) }[s.s] ||
       ((a, b) => gradeRank(a.best) - gradeRank(b.best) || a.rank - b.rank || byName(a, b));
@@ -167,13 +170,13 @@
   let listSig = null;
   const drawList = (list, emptyHtml) => {
     const perk = perkByEn.get(S.p);
-    const sig = `${S.p}|${S.q && !list.length ? S.q : ""}|${list.map((w) => w.v[0].h).join()}`;
+    const sig = `${S.el}|${S.p}|${S.q && !list.length ? S.q : ""}|${list.map((w) => w.v[0].h).join()}`;
     if (sig !== listSig) {
       listSig = sig;
       $("list").innerHTML = list.length
         ? list
             .map((w) => {
-              const v = w.v[0];
+              const v = versionFor(w, S);
               const els = [...new Set(w.v.map((x) => x.el))].map((e) => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
               return `<li><a class="dex-item" href="#w=${v.h}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
                 w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
@@ -264,17 +267,26 @@
       D.eli[v.el], 18, false)}${esc(D.el[v.el])}</span><span>${esc(w.t)}</span>${w.am ? `<span>${esc(D.am[w.am])} 탄약</span>` : ""}<span>${extra}</span></p></div>${
       g ? `<div class="wp-grade">${grade(g, "grade-lg")}<br />PvE 등급<small>${w.x ? "경이" : "같은 무기군"}끼리 비교</small></div>` : ""}</header>`;
   const fact = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const related = (w, v) => {
+    const links = window.D2_LINKS;
+    if (!links) return "";
+    const drop = links.drops[v.h];
+    const guide = !w.x && drop ? fact("드랍", `<a href="../${esc(drop[0])}/#sec-loot">${esc(drop[1])} 보상표</a>`) : "";
+    const builds = links.buildWeapons[w.n] ? fact("세팅", `<a href="../builds/#q=${encodeURIComponent(w.n)}">관련 빌드 보기</a>`) : "";
+    return guide + builds;
+  };
   const NO_SOURCE = "<em>공식 안내 없음</em>";
 
   const told = (d, lines) =>
     lines && lines.length ? `${effects({ x: lines })}<details class="official"><summary>게임 내 설명</summary><p>${esc(d)}</p></details>` : `<p>${esc(d)}</p>`;
   const exoticHtml = (w, v) => {
     const c = w.cx || { p: [], s: [] };
+    const path = window.D2_LINKS?.quests?.[w.n] || (w.guide && w.guide + "/");
     return (
       head(w, v, w.g, "경이") +
       `<dl class="wp-src">${fact("획득처", w.src ? esc(w.src) : NO_SOURCE)}${
-        w.guide ? fact("공략", `<a href="../${esc(w.guide)}/">획득 방법 보기 →</a>`) : ""}${v.s ? fact("출시", esc(v.s)) : ""}${
-        w.rnd ? fact("속성", "일부 칸은 여러 후보 중 하나") : ""}</dl>` +
+        path ? fact("공략", `<a href="../${esc(path)}">획득 방법 보기 →</a>`) : ""}${v.s ? fact("출시", esc(v.s)) : ""}${
+        w.rnd ? fact("속성", "일부 칸은 여러 후보 중 하나") : ""}${related(w, v)}</dl>` +
       `<section><h3>속성</h3>${w.tr
         .map(([n, d, ic, pid, lines]) =>
           `<div class="exo-trait${ic ? "" : " no-icon"}">${img(ic, 44)}<strong>${esc(n)}</strong>${told(d, lines || (pid >= 0 && pid !== null ? [...D.perks[pid].x] : null))}</div>`)
@@ -290,15 +302,16 @@
       `<div class="wp-more">${statBox(v)}</div>`
     );
   };
-  const legendaryHtml = (w, v, vi, own) => {
+  const legendaryHtml = (w, v, own) => {
     const label = (x) => {
       const same = w.v.filter((y) => y.s === x.s).length > 1;
       return [x.s || "시즌 미확인", same && D.el[x.el], x.ad, x.rec && x.rec.g].filter(Boolean).join(" ");
     };
+    const visibleVersions = own ? [] : w.v.filter(x => matchesVersion(x, S, perkByEn.get(S.p)));
     const versions =
-      w.v.length > 1 && !own
-        ? `<div class="wp-versions" role="group" aria-label="출시 버전"><span aria-hidden="true">버전</span>${w.v
-            .map((x, i) => `<button type="button" class="fchip" data-ver="${x.h}" aria-pressed="${i === vi}">${esc(label(x))}</button>`)
+      visibleVersions.length > 1
+        ? `<div class="wp-versions" role="group" aria-label="출시 버전"><span aria-hidden="true">버전</span>${visibleVersions
+            .map(x => `<button type="button" class="fchip" data-ver="${x.h}" aria-pressed="${x === v}">${esc(label(x))}</button>`)
             .join("")}</div>`
         : "";
     return (
@@ -306,7 +319,7 @@
       (own ? own.box : "") +
       versions +
       `<dl class="wp-src">${fact("획득처", (v.src ? esc(v.src) : NO_SOURCE) + (v.old ? " <em>(출시 당시 안내)</em>" : ""))}${
-        v.s ? fact("출시", esc(v.s)) : ""}${v.cr ? fact("제작", "가능") : ""}${(own ? own.up : v.ad) ? fact("상위 버전", esc(own ? own.up : v.ad)) : ""}</dl>` +
+        v.s ? fact("출시", esc(v.s)) : ""}${v.cr ? fact("제작", "가능") : ""}${(own ? own.up : v.ad) ? fact("상위 버전", esc(own ? own.up : v.ad)) : ""}${related(w, v)}</dl>` +
       (D.frames[v.f].d ? `<p class="wp-frame"><strong>${esc(D.frames[v.f].n)}</strong> ${esc(D.frames[v.f].d)}</p>` : "") +
       `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽", own && own.a)}${perkColumn(v, "b", "4번 퍽", own && own.b)}</div>` +
       `<div class="wp-more">${combos(v)}<div class="wp-stack">${parts(v)}${originBox(v)}</div>${statBox(v)}</div>`
@@ -643,7 +656,7 @@
     $("dex-detail").innerHTML = !x
       ? summaryHtml()
       : x.v
-        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, x.vi, { box: mineBox(x), a: x.a, b: x.b, up: x.up })}</div>`
+        ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, { box: mineBox(x), a: x.a, b: x.b, up: x.up })}</div>`
         : `<div class="wp"><h2>${esc(x.row.n)}</h2>${mineBox(x)}<p>도감 자료에 없는 무기입니다. 너무 오래됐거나 이번 자료 이후에 나온 무기일 수 있습니다.</p></div>`;
     if (fresh) $("dex-detail").scrollTop = 0;
     if (x) document.title = `${x.w ? x.w.n : x.row.n} | 내 무기 판정 | 데스티니 가디언즈`;
@@ -656,7 +669,7 @@
     perksSig = null;
     if (S.t === "p") render();
   });
-  function render() {
+  function render(searchChanged = false) {
     body.dataset.view = S.t;
     if ($("q").value !== S.q) $("q").value = S.q;
     for (const a of document.querySelectorAll(".dex-views a")) {
@@ -672,17 +685,27 @@
     $("vault").hidden = S.t !== "m" || Boolean(V);
     if (S.t === "m") renderVault();
     else if (S.t === "w") {
+      // 검색 결과가 바뀌면 목록과 같은 무기·버전을 가리키는 주소와 상세만 남긴다.
+      const selected = byHash.get(S.w);
+      const weapon = selected?.[0];
+      if ((S.q && (searchChanged || (!S.w && detailSig === "empty" && ws.length))) || (S.w && (!ws.includes(weapon) ||
+        !matchesVersion(weapon.v[selected[1]], S, perkByEn.get(S.p))))) {
+        const next = !searchChanged && ws.includes(weapon) ? weapon : ws[0];
+        S.w = next ? String(versionFor(next, S).h) : "";
+        history.replaceState(null, "", toUrl(S));
+      }
       $("status").textContent = `무기 ${ws.length}종${S.s === "g" && !S.ty && !S.q && ws.length ? ". 등급은 같은 무기군끼리만 비교하세요" : ""}`;
       drawList(ws, empty("무기가", "퍽", S.q ? ps.length : 0, "p"));
       const hit = byHash.get(S.w);
-      const sig = hit ? S.w : "help";
+      const sig = hit ? S.w : ws.length ? "help" : "empty";
       if (sig !== detailSig) {
         detailSig = sig;
         if (hit) {
           const [w, vi] = hit;
           const v = w.v[vi];
-          $("dex-detail").innerHTML = `<div class="wp" data-el="${v.el}">${w.x ? exoticHtml(w, v) : legendaryHtml(w, v, vi)}</div>`;
-        } else drawHelp();
+          $("dex-detail").innerHTML = `<div class="wp" data-el="${v.el}">${w.x ? exoticHtml(w, v) : legendaryHtml(w, v)}</div>`;
+        } else if (ws.length) drawHelp();
+        else $("dex-detail").innerHTML = '<p class="dex-empty">검색어나 무기 조건을 바꿔 보세요.</p>';
         $("dex-detail").scrollTop = 0;
       }
       document.title = `${hit ? `${hit[0].n} | ` : ""}무기·퍽 도감 | 데스티니 가디언즈`;
@@ -729,7 +752,7 @@
     else if (d.viewGo) go({ ...DEFAULTS, t: d.viewGo, q: S.q, w: S.w }, true);
     else if (d.view !== S.t) go({ t: d.view, g: "" }, true);
   });
-  $("q").addEventListener("input", () => go({ q: $("q").value }));
+  $("q").addEventListener("input", () => go({ q: $("q").value, ...(S.t === "m" ? { m: "" } : {}) }));
   $("q").addEventListener("keydown", (ev) => {
     if (ev.key !== "Enter" || ev.isComposing || S.t === "p") return;
     const first = document.querySelector(".dex-item");

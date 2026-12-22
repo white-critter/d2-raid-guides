@@ -10,12 +10,14 @@
 검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드 섹션의 .key-card /
 .key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일과 시작 시각,
 그림 전체 보기와 닫기 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
+본문 완료 단추와 체크리스트의 연결, 검색 및 장비 연결 색인 최신 여부,
 <img> width/height 속성 누락·실제 크기와 불일치 (guide.js가 이 속성으로 지연 로딩 이미지의 자리를 미리 잡으므로
 틀리면 그림이 엉뚱한 크기로 보임 — 이미지를 바꿨으면 --fix-dims).
 """
 import json
 import os
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
@@ -215,6 +217,15 @@ def main():
         )
         if totals != {str(audit.checks)}:
             problems.append(f"체크리스트 표기 {sorted(totals)} != 실제 {audit.checks}개")
+        keys = re.findall(r'data-check-id="([^"]+)"', text)
+        if len(keys) != len(set(keys)):
+            problems.append("체크리스트 저장 키 중복")
+        for key in keys:
+            if key.startswith("enc-") and "sec-" + key[4:] not in audit.ids:
+                problems.append(f"구간 완료 단추 대상 없음: {key}")
+        expected = sorted(k for k in keys if k.startswith(("chest-", "find-")))
+        if sorted(re.findall(r'data-complete="([^"]+)"', text)) != expected:
+            problems.append("상자·수집품 완료 단추와 체크리스트 불일치")
         no_dims = len(re.findall(r"<img\b(?![^>]*\bwidth=)[^>]*>", text))
         if no_dims:
             problems.append(f"width/height 속성 없는 img {no_dims}개 → python tools/check_pages.py --fix-dims")
@@ -243,6 +254,9 @@ def main():
     for slug, entries in guides.items():
         failed = True
         print(f"도감에서 연결한 공략을 찾을 수 없음: {slug} {entries}")
+    sys.stdout.flush()
+    if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_index.py"), "--check"]):
+        failed = True
     sys.exit(1 if failed else 0)
 
 

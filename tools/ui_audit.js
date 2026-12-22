@@ -83,6 +83,29 @@
       compare(arrow, middle(arrow) - middle(button));
       compare(button, middle(button) - middle(button.closest(".tool-card")));
     });
+    // 제목 또는 보상 이름이 길어져도 같은 행의 모든 기준선이 맞아야 한다.
+    each(".list-panel:not([hidden]) .grid", (grid) => {
+      const gap = parseFloat(win.getComputedStyle(grid).columnGap) * (grid.currentCSSZoom || 1);
+      let first, prev;
+      for (const card of grid.querySelectorAll(".raid-card")) {
+        const r = rect(card);
+        if (!first || Math.abs(r.top - rect(first).top) > 1) {
+          if (prev) compare(card, r.top - rect(prev).bottom - gap);
+          first = card;
+        } else {
+          compare(card, r.left - rect(prev).right - gap);
+          compare(card, r.height - rect(first).height);
+          for (const selector of [".raid-thumb", "h2", "p", ".chip-row", ".chip-row li:nth-child(3)", ".diff", ".diff-bars", ".diff-num", ".diff-word"]) {
+            const a = first.querySelector(selector), b = card.querySelector(selector);
+            if (!a || !b || !visible(a, win) || !visible(b, win)) continue;
+            compare(b, rect(b).top - rect(a).top);
+            if (selector === ".raid-thumb") compare(b, rect(b).height - rect(a).height);
+          }
+        }
+        prev = card;
+      }
+    });
+    each(".tool-card h2 a .symbol, .hero button .symbol", icon => compare(icon, middle(icon) - middle(icon.parentElement)));
     const back = doc.querySelector(".topbar-inner .hub-back-link");
     if (back) {
       each(".topbar-inner :is(.hub-back-link, .topbar-tabs a, .focus-toggle, .mini-progress-pill, .dex-views a, .fchip, input)", (el) => {
@@ -93,7 +116,7 @@
       const row = label.closest(".section-header, .check-item");
       const scale = label.currentCSSZoom || rect(label).height / label.offsetHeight;
       const firstLine = rect(label).top + parseFloat(win.getComputedStyle(label).lineHeight) * scale / 2;
-      for (const el of row.querySelectorAll(".section-num, #reset-checklist-btn, input[type=checkbox]")) {
+      for (const el of row.querySelectorAll(".section-num, .section-actions button, #reset-checklist-btn, input[type=checkbox]")) {
         if (visible(el, win)) compare(el, middle(el) - firstLine);
       }
     });

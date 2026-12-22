@@ -585,3 +585,8 @@
     }
   }
 }
+
+@layer components {
+  .sets th .gear-links { display: block; margin-top: 8px; font-size: 1rem; }
+  .gear-links a, .rec-alt a { display: inline-block; min-block-size: 28px; line-height: 1.66; }
+}
