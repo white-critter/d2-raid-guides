@@ -4,7 +4,7 @@
  * - 핵심만 보기 모드 (localStorage: d2_guide_focus_mode)
  * - 지연 로딩 이미지 자리 미리 잡기 (width·height 속성 → --w·--ar)
  * - YouTube 타임스탬프 영상 퍼사드 (.video-facade[data-yt-id])
- * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any"> · 창이 그림을 감싸는 크기 · 누른 지점 확대 · 끌어서 이동)
+ * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any"> · F 전체 화면 · 누른 지점 확대 · 끌어서 이동)
  * - 역할별 탭 전환 (WAI-ARIA 키보드 내비게이션 + hidden="until-found" beforematch 동기화)
  * - 진행도 체크리스트 (body[data-storage-key] 기반 localStorage 연동)
  * - 상단 1줄 내비게이션 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드 감지
@@ -361,8 +361,80 @@
     const captionEl = document.getElementById("lightbox-caption");
     const zoomHintEl = document.getElementById("lightbox-zoom-hint");
     const closeBtn = document.getElementById("lightbox-close");
+    const viewer = dialog?.querySelector(".lightbox-viewer");
+    const fullBtn = document.getElementById("lightbox-fullscreen");
 
-    if (!dialog || !stage || !captionEl) return;
+    if (!dialog || !header || !stage || !captionEl || !viewer || !fullBtn || !closeBtn) return;
+
+    // 모달 dialog 자체는 전체 화면으로 전환할 수 없어 안쪽의 그림과 도구 모음을 함께 올린다.
+    // 전체 화면을 허용하지 않는 브라우저나 삽입 창에서도 현재 창은 끝까지 쓴다.
+    let fullView = false;
+    let requestingFullscreen = false;
+    let hideTimer;
+    function showControls() {
+      if (!fullView) return;
+      viewer.classList.remove("is-idle");
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => viewer.classList.add("is-idle"), 2200);
+    }
+
+    function setFullView(active) {
+      if (fullView === active) return;
+      fullView = active;
+      clearTimeout(hideTimer);
+      viewer.classList.remove("is-idle");
+      dialog.classList.toggle("is-fullscreen", active);
+      fullBtn.textContent = active ? "전체 화면 종료" : "전체 화면";
+      fullBtn.title = fullBtn.textContent + " (F)";
+      closeBtn.textContent = active ? "닫기" : "닫기 (Esc)";
+      if (!dialog.open) return;
+      endPan();
+      stage.classList.remove("is-zoomed");
+      const img = stageImage();
+      if (img) img.title = active ? "" : HINT_FIT;
+      stage.scrollTo(0, 0);
+      layoutLightbox();
+      (active ? stage : fullBtn).focus({ preventScroll: true });
+      showControls();
+    }
+
+    function exitFullView() {
+      if (document.fullscreenElement === viewer) document.exitFullscreen().catch(() => {});
+      setFullView(false);
+    }
+
+    function toggleFullView() {
+      if (fullView) return exitFullView();
+      setFullView(true);
+      if (document.fullscreenEnabled && !document.fullscreenElement && !requestingFullscreen) {
+        requestingFullscreen = true;
+        viewer.requestFullscreen()
+          .catch(() => { /* 창 크기 맞춤 유지 */ })
+          .finally(() => { requestingFullscreen = false; });
+      }
+    }
+
+    fullBtn.addEventListener("click", toggleFullView);
+    viewer.addEventListener("fullscreenchange", () => {
+      // Esc 직후 F를 누르면 이전 종료 이벤트가 다음 진입 요청보다 늦게 도착할 수 있다.
+      if (document.fullscreenElement === viewer) {
+        if (!fullView) exitFullView();
+      } else if (!requestingFullscreen) setFullView(false);
+    });
+    dialog.addEventListener("cancel", (event) => {
+      if (!fullView) return;
+      event.preventDefault();
+      exitFullView();
+    });
+    dialog.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+      if (event.code === "KeyF" && !event.repeat) {
+        event.preventDefault();
+        toggleFullView();
+      } else if (event.key === "Tab") showControls();
+    });
+    viewer.addEventListener("pointermove", showControls);
+    viewer.addEventListener("pointerdown", showControls);
 
     function clearLightboxSwitcher() {
       if (!header) return;
@@ -372,7 +444,8 @@
 
     /*
      * 확대 크기 규칙
-     * - 맞춤: 무대(이미지 영역)에 꼭 맞게. 작은 이미지도 무대에 맞춰 키움(최대 원본의 3배).
+     * - 맞춤: 무대(이미지 영역)에 꼭 맞게. 작은 이미지도 무대에 맞춰 키움(일반 창에서 최대 원본의 3배).
+     * - 전체 화면에서는 작은 그림도 화면을 채울 수 있도록 맞춤·확대 배율 상한을 해제.
      * - 확대(이미지 클릭): 맞춤의 2배, 원본이 그보다 크면 원본 크기(최대 원본의 4배). 클릭한 지점을 기준으로 확대.
      * - 확대 중: 마우스로 끌어서 이동, 다시 클릭하면 맞춤으로.
      */
@@ -386,7 +459,7 @@
     // 키보드: Tab으로 이미지 영역에 들어와 Enter·Space로 확대/맞춤, 방향키로 이동
     stage.tabIndex = 0;
     stage.setAttribute("role", "region");
-    stage.setAttribute("aria-label", "확대 이미지 (Enter: 확대·맞춤 전환, 방향키: 이동)");
+    stage.setAttribute("aria-label", "이미지 보기 (F 전체 화면 전환, Enter 확대·맞춤 전환, 방향키 이동)");
 
     function stageImage() {
       const img = stage.querySelector(":scope > img");
@@ -409,12 +482,12 @@
     function fitScale(img) {
       const { w, h } = stageInnerSize();
       if (w <= 0 || h <= 0) return 0;
-      return Math.min(w / img.naturalWidth, h / img.naturalHeight, MAX_FIT_UPSCALE);
+      return Math.min(w / img.naturalWidth, h / img.naturalHeight, fullView ? Infinity : MAX_FIT_UPSCALE);
     }
 
     function zoomScale(img) {
       const fit = fitScale(img);
-      return Math.min(Math.max(1, fit * 2), Math.max(MAX_ZOOM_UPSCALE, fit));
+      return Math.min(Math.max(1, fit * 2), fullView ? Infinity : MAX_ZOOM_UPSCALE);
     }
 
     function applyScale(img, scale) {
@@ -438,7 +511,7 @@
       const fx = clientX == null ? 0.5 : clamp01((clientX - before.left) / before.width);
       const fy = clientY == null ? 0.5 : clamp01((clientY - before.top) / before.height);
       stage.classList.toggle("is-zoomed", zoomed);
-      img.title = zoomed ? HINT_ZOOMED : HINT_FIT;
+      img.title = fullView ? "" : zoomed ? HINT_ZOOMED : HINT_FIT;
       if (!zoomed) {
         fitStageImage();
         return;
@@ -608,6 +681,12 @@
     function layoutLightbox() {
       if (!dialog.open || !header || versions.length === 0) return;
       dialog.classList.remove("is-side");
+      if (fullView) {
+        header.classList.remove("is-stacked");
+        captionEl.style.minBlockSize = "";
+        fitStageImage();
+        return;
+      }
       const scs = getComputedStyle(stage);
       const chromeX = Math.ceil(
         parseFloat(scs.borderLeftWidth) + parseFloat(scs.borderRightWidth) +
@@ -718,7 +797,7 @@
 
     // 그림 카드를 지금 보이는 버전 크기로 (언제나 그림에 꼭 맞음, 머리말보다 좁으면 가운데)
     function sizeStage() {
-      if (!lbLayout) return;
+      if (fullView || !lbLayout) return;
       const { width, chromeX, chromeY, known, fallbackH } = lbLayout;
       const version = versions.find((v) => v.trigger === shownTrigger);
       if (known && version) {
@@ -764,7 +843,7 @@
         if (!sourceImg) return;
         const fullImg = document.createElement("img");
         fullImg.alt = sourceImg.alt || caption;
-        fullImg.title = HINT_FIT;
+        fullImg.title = fullView ? "" : HINT_FIT;
         fullImg.draggable = false;
         fullImg.addEventListener("load", () => {
           // width·height 속성이 실제 크기와 다르면(check_pages.py가 잡지만 혹시 몰라) 실제 크기로 창을 다시 맞춤
@@ -876,15 +955,14 @@
       });
     });
 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => {
-        dialog.close();
-      });
-    }
+    closeBtn.addEventListener("click", () => dialog.close());
 
     dialog.addEventListener("close", () => {
       // close 이벤트는 다음 작업에서 오므로, 그 사이 다시 열렸으면 새 그림을 지우지 않음
       if (dialog.open) return;
+      exitFullView();
+      // 버전 전환으로 처음 누른 단추가 숨겨졌다면 지금 보이는 그림으로 키보드 초점을 돌린다.
+      if (document.activeElement === document.body) shownTrigger?.focus({ preventScroll: true });
       stage.innerHTML = "";
       stage.classList.remove("is-zoomed", "is-panning");
       pan = null;

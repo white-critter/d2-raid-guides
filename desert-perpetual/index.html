@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="../assets/theme.css?v=20261221a" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261221d" />
-  <script src="../assets/guide.js?v=20261213b" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261222a" />
+  <script src="../assets/guide.js?v=20261222a" defer></script>
 </head>
 <body data-storage-key="d2_desert_perpetual_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -127,7 +127,7 @@
  <ul class="bullet-list">
  <li><strong>입장:</strong> 운명의 경계 확장팩 보유. 케플러의 레베카 학장에게서 퀘스트 지도와 영역을 받아 둡니다 (Kyber's Corner · 매니페스트).</li>
  <li><strong>버전 2종:</strong> 영겁의 사막: 일반 / 영겁의 사막 (에픽): 일반. 에픽은 2025-09 업데이트 재와 강철에서 추가됐고 마스터 난이도는 없습니다.</li>
- <li><strong>위업:</strong> 궤도에서 화력팀장이 켜는 난이도 옵션 5종. 많이 켤수록 드랍 장비의 단계가 오릅니다. → <a href="#sec-challenges">위업 &amp; 도전</a></li>
+ <li><strong>위업:</strong> 궤도에서 화력팀장이 켜는 난이도 옵션 5종. 위업마다 보상 등급이 다릅니다. → <a href="#sec-challenges">위업 &amp; 도전</a></li>
  <li><strong>숙련 통합:</strong> 레이드를 한 번 완료하면 끝나는 업적. 이후 이 레이드에서 얻는 모든 장비가 +1단계로 나옵니다 (매니페스트).</li>
  <li><strong>에픽 레이드 부스트:</strong> 에픽의 모든 전투를 완료하면 시뮬런트 송신기에서 사는 장비가 1단계 오릅니다 (매니페스트).</li>
  <li><strong>용사:</strong> 열람한 자료(나무위키 · Destinypedia · gobble.tools · The Game Post) 어디에도 용사 등장 기록이 없습니다. 대신 대대 위업을 켜면 파멸을 두른 전투원이 추가됩니다.</li>
@@ -789,8 +789,8 @@
  <span class="key-step-desc">외부조 준비 확인 뒤 네 번째 눈 → 전멸기 시작</span>
  </li>
  <li>
- <span class="key-step-title">외부조가 전멸기 해제</span>
- <span class="key-step-desc">기둥의 <mark>안 빛나는 눈 자리</mark> 콜 → 내부조는 그 자리 구체, 외부조는 상대 면 눈 2개</span>
+ <span class="key-step-title">외부조가 <mark>꺼진 눈 위치</mark> 콜</span>
+ <span class="key-step-desc">내부는 같은 자리 구체, 외부는 반대 면의 빛나는 눈 2개 사격</span>
  </li>
  <li>
  <span class="key-step-title">남은 눈 → 렌즈 큰 눈</span>
@@ -1228,7 +1228,7 @@
  <ol class="key-steps">
  <li>
  <span class="key-step-title">첫 시간선: 정보 얻기</span>
- <span class="key-step-desc">왜곡 지점(수정)의 레이저가 향한 차원문에 2명 · 파열 직전 보관통 색 확인</span>
+ <span class="key-step-desc">레이저가 가리킨 문에 2명 진입 · 파열 전 보관통 색 확인</span>
  </li>
  <li>
  <span class="key-step-title">다음 시간선: 색 정렬</span>
@@ -1491,7 +1491,9 @@
  </div>
  <ul class="bullet-list">
  <li><strong>극초신성 파멸:</strong> 체력이 일정 이하로 떨어지면 자폭을 준비합니다. 건드렸으면 다 같이 한 번에 잡습니다 (나무위키).</li>
- <li><strong>위업과 보상:</strong> 위업을 켜고 전투를 끝낼수록 장비 단계가 오릅니다. 전투마다 따로 기록되므로 며칠에 걸쳐 채워도 됩니다 (나무위키).</li>
+ <li><strong>표준:</strong> 위업을 켜지 않아도 전투마다 주간 5단계 장비를 받을 수 있습니다.</li>
+ <li><strong>사용자 지정:</strong> 켠 위업의 보상 등급을 합산합니다. 2등급부터 5단계 장비가 포함되며 3등급은 5단계 2개, 5등급은 5단계 3개를 줍니다. 전투를 반복해도 받습니다.</li>
+ <li><strong>위업 업적:</strong> 전투마다 따로 기록되므로 며칠에 걸쳐 채워도 됩니다 (나무위키).</li>
  </ul>
 
  <p class="section-lead">전투 도전 5종 — 한국어 이름은 나무위키 표기, 조건은 Destinypedia와 대조했습니다.</p>
@@ -1649,9 +1651,9 @@
  <li><strong>방황하는 의식 세트 보너스:</strong><br />• <strong>2세트 · 특수 상대성:</strong> 탄약을 획득하면 격납 중인 특수 화기가 예비 탄약으로 재장전됩니다.<br />• <strong>4세트 · 초광속 운동:</strong> 궁극기 피해를 가하면 이동 중 생명력과 보호막이 시간이 지나며 회복됩니다. 추가 궁극기 피해를 가하면 효과의 지속 시간을 초기화합니다.</li>
  <li><strong>장비 조율:</strong> 시뮬런트 송신기에서 이전에 획득한 장비 하나를 고르면 각 전투에서 그 장비의 획득 확률이 오릅니다. 한 번에 하나만 조율할 수 있습니다 (매니페스트).</li>
  <li><strong>물질 변환 회로:</strong> 조율을 여는 아이템. 더 모을수록 조율할 수 있는 장비 범위가 넓어집니다 (매니페스트).</li>
- <li><strong>장비 단계:</strong> 위업을 켜고 완료하면 상위 단계 장비가 나옵니다. 숙련 통합 업적으로 +1단계, 에픽 전 전투 완료로 구매 장비 +1단계 (매니페스트).</li>
+ <li><strong>장비 구매:</strong> 해당 전투를 완료하면 시뮬런트 송신기에서 구매가 열립니다. 현재 선택한 위업에 따라 구매 가능한 최고 단계가 정해집니다. 숙련 통합 업적으로 +1단계, 에픽의 모든 전투를 완료하면 구매 장비 +1단계 (매니페스트).</li>
  <li><strong>프레임 표기:</strong> 일반 무기의 프레임은 Blueberries.gg 인포그래픽, 에픽 무기는 나무위키에 적힌 것을 옮겼습니다.</li>
- <li><strong>추천 레이드:</strong> 영겁의 사막은 주간 추천 레이드 로테이션에 들어 있지 않습니다 (Blueberries.gg 2026-05).</li>
+ <li><strong>반복 파밍:</strong> 위업을 켠 사용자 지정 난이도에서 전투를 반복하세요. <a href="#sec-challenges">위업과 보상 등급 보기</a></li>
  </ul>
  </div>
  </section>
@@ -1731,6 +1733,8 @@
           </div>
         </div>
         <ul class="source-list">
+          <li><strong>번지 9.7.0 업데이트</strong> · <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">레이드 보상과 무기 변경 사항</a></li>
+          <li><strong>번지 소식 2026년 5월 29일</strong> · <a href="https://www.bungie.net/7/ko/News/Article/twid_05_29_2026" target="_blank" rel="noopener noreferrer">표준 난이도 주간 보상과 위업별 반복 보상</a></li>
           <li><strong>velog · ilov1112 「데스티니 2 - 영겁의 사막 공략」 (한국어 손그림 지도 3장 · 에포프테스 구체·기둥 번호 · 이완기 HUD · 상자 실패 화면 · Fallout Plays 영상 바탕):</strong> <a href="https://velog.io/@ilov1112/%EB%8D%B0%EC%8A%A4%ED%8B%B0%EB%8B%88-2-%EC%98%81%EA%B2%81%EC%9D%98-%EC%82%AC%EB%A7%89-%EA%B3%B5%EB%9E%B5" target="_blank" rel="noopener noreferrer">https://velog.io/@ilov1112/데스티니-2-영겁의-사막-공략</a></li>
           <li><strong>나무위키 '영겁의 사막' 미러 (한국어 기믹 · 버프 표기 · 위업 · 도전 · 에픽 레이드 · 수집품):</strong> <a href="https://namu.moe/w/%EC%98%81%EA%B2%81%EC%9D%98%20%EC%82%AC%EB%A7%89" target="_blank" rel="noopener noreferrer">https://namu.moe/w/%EC%98%81%EA%B2%81%EC%9D%98%20%EC%82%AC%EB%A7%89</a></li>
           <li><strong>YouTube · 연이브 (일반 공략 · 2025-07 · 챕터 0:30 / 4:38 / 9:56 / 14:58, 에픽 공략 · 2026-05 · 챕터 0:20 / 5:47 / 11:39 / 19:44):</strong> <a href="https://www.youtube.com/watch?v=Omfu9Kl2-mQ" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Omfu9Kl2-mQ</a> · <a href="https://www.youtube.com/watch?v=cG9yZDqKPM0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=cG9yZDqKPM0</a></li>
@@ -1753,14 +1757,17 @@
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
-    <div class="lightbox-header">
-      <h2 id="lightbox-caption">이미지 확대 보기</h2>
-      <div class="lightbox-actions">
-        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
-        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+    <div class="lightbox-viewer">
+      <div class="lightbox-header">
+        <h2 id="lightbox-caption">이미지 확대 보기</h2>
+        <div class="lightbox-actions">
+          <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">클릭으로 확대·맞춤</span>
+          <button type="button" id="lightbox-fullscreen" title="전체 화면 (F)" aria-keyshortcuts="F">전체 화면</button>
+          <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (Esc)</button>
+        </div>
       </div>
+      <div id="lightbox-stage" class="lightbox-stage"></div>
     </div>
-    <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>
 </body>
 </html>

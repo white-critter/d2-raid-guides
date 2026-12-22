@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../../assets/theme.css?v=20261221a" />
-<link rel="stylesheet" href="../../assets/guide.css?v=20261221d" />
-<script src="../../assets/guide.js?v=20261221a" defer></script>
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222a" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222a" />
+<script src="../../assets/guide.js?v=20261222a" defer></script>
 </head>
 <body data-storage-key="d2_dungeon_prophecy_checklist_v1">
 <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -1216,9 +1216,9 @@
 <div class="sub-card">
 <h3>보상 단계와 파밍 규칙 (업데이트 9.7.0)</h3>
 <ul class="bullet-list">
-<li><strong>추천 던전 (매주 2개):</strong> 일반·마스터 모두 5단계 무기·방어구가 나오고 반복 파밍할 수 있습니다. 항해도 도전과 숨겨진 상자도 5단계지만 주 1회입니다.</li>
-<li><strong>추천이 아닌 주:</strong> 일반은 3단계, 마스터는 5단계 무기·방어구입니다. 어느 던전이든 매주 들어갈 수 있습니다.</li>
-<li><strong>예언은 마스터가 없음:</strong> 위 규칙 가운데 일반 난이도만 해당합니다. 5단계 장비를 노리면 추천 던전으로 뜨는 주에 갑니다.</li>
+<li><strong>이번 주 추천 던전:</strong> 전투에서 5단계 무기와 방어구를 반복해서 얻을 수 있습니다. 항해도 도전과 숨겨진 상자의 5단계 보상은 주 1회입니다.</li>
+<li><strong>추천이 아닌 주:</strong> 일반은 3단계 무기와 방어구가 나옵니다.</li>
+<li><strong>난이도는 하나:</strong> 예언에는 마스터가 없습니다. 5단계 장비를 노리면 추천 던전으로 뜨는 주에 갑니다.</li>
 <li><strong>방어구 두 가지:</strong> 세트 효과가 있는 것은 CODA 세트입니다. 달송곳니-X7 세트는 켈 메아리에게서 먼저 얻어야 다른 상자에서도 나옵니다.</li>
 </ul>
 </div>
@@ -1321,14 +1321,17 @@
 </footer>
 
 <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-viewer">
 <div class="lightbox-header">
 <h2 id="lightbox-caption">이미지 확대 보기</h2>
 <div class="lightbox-actions">
-<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
-<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">클릭으로 확대·맞춤</span>
+<button type="button" id="lightbox-fullscreen" title="전체 화면 (F)" aria-keyshortcuts="F">전체 화면</button>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (Esc)</button>
 </div>
 </div>
 <div id="lightbox-stage" class="lightbox-stage"></div>
+</div>
 </dialog>
 </body>
 </html>

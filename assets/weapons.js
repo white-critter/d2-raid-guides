@@ -272,7 +272,8 @@
     const c = w.cx || { p: [], s: [] };
     return (
       head(w, v, w.g, "경이") +
-      `<dl class="wp-src">${fact("획득처", w.src ? esc(w.src) : NO_SOURCE)}${v.s ? fact("출시", esc(v.s)) : ""}${
+      `<dl class="wp-src">${fact("획득처", w.src ? esc(w.src) : NO_SOURCE)}${
+        w.guide ? fact("공략", `<a href="../${esc(w.guide)}/">획득 방법 보기 →</a>`) : ""}${v.s ? fact("출시", esc(v.s)) : ""}${
         w.rnd ? fact("속성", "일부 칸은 여러 후보 중 하나") : ""}</dl>` +
       `<section><h3>속성</h3>${w.tr
         .map(([n, d, ic, pid, lines]) =>

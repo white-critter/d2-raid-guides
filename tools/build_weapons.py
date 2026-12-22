@@ -615,7 +615,9 @@ catalyst.update({
     "Fafnir": "쥴의 이상한 장비 품목에서 이상한 동전 71개로 구매 (게임 안 표기는 선봉대 작전·갬빗·시련의 장). 이 무기로 700회 처치하면 완성",
     "Ice Breaker": "베스퍼의 주인 던전 비밀 상자 (얼음 파쇄기로 시공 수정 4개를 부숴 번호를 모으는 퍼즐)",
     "Lorentz Driver": "밴시-44의 퀘스트 \"7.2.2 수정\"",
-    "Vexcalibur": "경이 임무 //노드.오버라이드.아발론// 높은 난이도 (자료에 따라 전설 또는 전문가) 완료, 모두 3종",
+    "Vexcalibur": "최고급 작전에서 //노드.오버라이드.아발론// 반복 완료 (마스터 이상 권장, 촉매제 3종)",
+    "Barrow-Dyad": "초현실 첫 완료로 1번 획득. 2~4번은 마스터 이상에서 완료할 때마다 순서대로 획득",
+    "Praxic Blade": "경이 임무 ‘불과 얼음’에서 3종, 평형 던전에서 1종",
     "Whirling Ovation": "영겁의 사막 레이드 (시뮬런트 송신기에서 촉매제를 조율한 뒤 다음 전투 완료)",
 })
 # 게임 기록에는 "레이드 또는 던전", "드레드노트"처럼 넓게만 적힌 것. 이 사이트의 해당 공략 페이지에서 확인한 내용과 같게 쓴다
@@ -648,8 +650,32 @@ EXO_SOURCE = {
     "Gjallarhorn": "퀘스트 \"그리하여 늑대가 비행하리라\" (탐욕의 손아귀 던전)",
     "Heartshadow": "이중성 던전", "Ice Breaker": "베스퍼의 주인 던전",
     "Finality's Auger": "찢어낸 교리 던전", "Heirloom": "평형 던전",
-    "Cull's Shadow": "경이 임무 \"봉헌\"", "Wolfsbane": "경이 임무 \"태양 반사 장치\"",
+    "Riskrunner": "‘희망의 불꽃’ 퀘스트 중 발사 기지의 ‘위험/보상’에서 획득",
+    "Malfeasance": "갬빗 경이 퀘스트 ‘빛 속의 어둠’ (퀘스트용 ‘부패한 자’ 포함)",
+    "Deathbringer": "달 경이 퀘스트 ‘죽음의 교향곡’",
+    "Ergo Sum": "첫 획득은 창백한 심장 ‘필연적 영웅’의 마지막 임무 ‘희망’",
+    "Praxic Blade": "저항자 경이 임무 ‘불과 얼음’",
+    "Deterministic Chaos": "‘끝나지 않은 일’ 퀘스트 중 ‘남은 것’에서 획득",
 }
+
+# 도감 → 획득 공략. 9.7.0 이후 최고급 작전은 수집품에 남은 과거 시즌·보관소 문구보다
+# 임무 원본을 우선한다. 목적지에서 시작하는 퀘스트는 각자 다른 선행 조건을 유지한다.
+guides = {
+    "벡스 신화배격자": "vog", "천의 목소리": "last-wish", "신성": "garden-of-salvation",
+    "내일의 눈": "deep-stone-crypt", "공동의 의무": "vow-of-the-disciple", "악의의 손길": "kings-fall",
+    "조건부 최종성": "root-of-nightmares", "괴사의 균열": "crotas-end", "조화로운 음조": "salvations-edge",
+    "회오리 갈채": "desert-perpetual",
+}
+pinnacle = {}
+for group in ("dungeons", "missions"):
+    for path in glob.glob(os.path.join(HERE, group, "*.json")):
+        guide = load_json(path)
+        reward = guide.get("loot", {}).get("exotic")
+        if not reward:
+            continue
+        guides[reward["name"]] = f'{group}/{guide["slug"]}'
+        if group == "missions" and not guide.get("destination"):
+            pinnacle[reward["name"]] = guide["name"]
 STAT_KO = {h: s["displayProperties"].get("name", "") for h, s in DEF["ko", "Stat"].items()}
 catalyst_fx = {}
 for h, i in EN.items():
@@ -777,6 +803,10 @@ for e in exotics.values():
     for k in ("g", "src", "cs"):
         if e[k]:
             row[k] = e[k]
+    if e["n"] in guides:
+        row["guide"] = guides[e["n"]]
+    if e["n"] in pinnacle:
+        row["src"] = f'최고급 작전 → {pinnacle[e["n"]]}'
     if e["cx"]:
         row["cx"] = {"p": e["cx"][0], "s": e["cx"][1]}
         if EXO_DETAIL.get((e["en"].lower(), "촉매제")):

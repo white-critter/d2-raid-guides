@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="../assets/theme.css?v=20261221a" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261221d" />
-  <script src="../assets/guide.js?v=20261213b" defer></script>
+  <link rel="stylesheet" href="../assets/guide.css?v=20261222a" />
+  <script src="../assets/guide.js?v=20261222a" defer></script>
 </head>
 <body data-storage-key="d2_garden_of_salvation_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -934,7 +934,7 @@
  <ul class="bullet-list">
  <li><strong>확정 심안 (호손 주간 퀘스트 — 심안 신호):</strong> 탑의 수라야 호손에게 주간 퀘스트 심안 신호를 받아 구원의 정원의 모든 전투를 완료하면, 모든 패턴을 모으기 전까지 확정으로 패턴 진척도를 받습니다.</li>
  <li>호손에게서 원하는 심안 무기 1개를 추가로 교환할 수 있습니다(주 1회).</li>
- <li><strong>추천 레이드 (매주 레이드 2개 선정 · 반복 파밍 가능):</strong> 표준 난이도 전투·도전에서 심안 무기 또는 5단계 방어구. 숨겨진 상자는 5단계 방어구(주간 제한). 모든 패턴을 완료했다면 심안 무기 대신 5단계 방어구가 나옵니다.</li>
+ <li><strong>추천 레이드 (매주 레이드 2개 선정 · 반복 파밍 가능):</strong> 표준 난이도 전투·도전에서 심안 무기 또는 5단계 방어구. 숨겨진 상자는 5단계 방어구를 줍니다. 숨겨진 상자와 항해도 도전 보상은 주 1회입니다.</li>
  <li><strong>미추천 레이드 주간:</strong> 표준 난이도는 일정 확률로 심안 무기와 3단계 방어구, 도전 완료 시 심안 무기와 5단계 방어구.</li>
  <li><strong>방어구 세트 보너스 (켄타크 3 장비):</strong> 2세트 네트워크 관리자 — 아군 가까이 있으면 조작성·재장전 속도 향상, 같은 보너스를 가진 아군이 가까이 있으면 생명력 추가. 4세트 네트워크 업로드 — 무기 결정타 시 나와 주위 아군이 근접 공격 에너지 획득.</li>
  <li>호손에게서 정복의 전리품 10개로 레이드 방어구를 집중할 수도 있습니다.</li>
@@ -1134,7 +1134,7 @@
  <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구원의 정원 네임드별 드랍 테이블 인포그래픽 (Blueberries.gg · 에피소드: 망령 리프레시판 · 2026-06 기준 드랍 구성 동일)">
  <img src="./images/loot_table.jpg" alt="데스티니 가디언즈 구원의 정원 네임드별 드랍 테이블 인포그래픽" class="zoomable-img" width="1920" height="1080" />
  </button>
- <figcaption>Blueberries.gg 구원의 정원 드랍 테이블 인포그래픽 (클릭 시 전체 화면 확대)</figcaption>
+ <figcaption>Blueberries.gg 구원의 정원 드랍 테이블 인포그래픽 (클릭해 확대 · F로 전체 화면)</figcaption>
  </figure>
 
  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-table-caption">
@@ -1278,14 +1278,17 @@
 
   <!-- 이미지 확대 라이트박스 모달 -->
   <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
-    <div class="lightbox-header">
-      <h2 id="lightbox-caption">이미지 확대 보기</h2>
-      <div class="lightbox-actions">
-        <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
-        <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+    <div class="lightbox-viewer">
+      <div class="lightbox-header">
+        <h2 id="lightbox-caption">이미지 확대 보기</h2>
+        <div class="lightbox-actions">
+          <span class="lightbox-zoom-hint" id="lightbox-zoom-hint">클릭으로 확대·맞춤</span>
+          <button type="button" id="lightbox-fullscreen" title="전체 화면 (F)" aria-keyshortcuts="F">전체 화면</button>
+          <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (Esc)</button>
+        </div>
       </div>
+      <div id="lightbox-stage" class="lightbox-stage"></div>
     </div>
-    <div id="lightbox-stage" class="lightbox-stage"></div>
   </dialog>
 </body>
 </html>

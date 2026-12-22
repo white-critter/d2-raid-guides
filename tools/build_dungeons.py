@@ -36,8 +36,7 @@ KIND = "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261221c" if MISSION else "20261221a"
-GUIDE_CSS_VER = "20261221d"
+VER = GUIDE_CSS_VER = "20261222a"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -52,9 +51,9 @@ if MISSION:
 # 허브 카드: 난이도 1~10 (던전끼리 비교, 3명 일반 모드), 필요한 팩
 HUB = {
     "shattered-throne": (1, "포세이큰"), "pit-of-heresy": (2, "섀도우킵"), "prophecy": (3, "무료"),
-    "grasp-of-avarice": (4, "30주년"), "duality": (6, "마녀 여왕"), "spire-of-the-watcher": (4, "마녀 여왕"),
-    "ghosts-of-the-deep": (8, "빛의 추락"), "warlords-ruin": (6, "빛의 추락"), "vespers-host": (9, "최후의 형체"),
-    "sundered-doctrine": (9, "최후의 형체"), "equilibrium": (7, "저항자"),
+    "grasp-of-avarice": (4, "30주년"), "duality": (6, "마녀 여왕 던전 열쇠"), "spire-of-the-watcher": (4, "마녀 여왕 던전 열쇠"),
+    "ghosts-of-the-deep": (8, "빛의 추락 던전 열쇠"), "warlords-ruin": (6, "빛의 추락 던전 열쇠"), "vespers-host": (9, "최후의 형체 던전 열쇠"),
+    "sundered-doctrine": (9, "최후의 형체 던전 열쇠"), "equilibrium": (7, "저항자"),
 }
 EL = {1: "물리", 2: "전기", 3: "태양", 4: "공허", 6: "시공", 7: "초월"}
 OK_TAGS = {"strong", "em", "code", "br", "a", "mark"}
@@ -524,10 +523,19 @@ class Page:
             arm.append(f'<a href="../../armor/#s{s["h"]}">방어구 세트 \'{esc(s["n"])}\' 자세히 보기</a>')
         if not sets:
             bad(self.slug, "armor/data.js 에서 세트를 못 찾음")
-        rule = [
-            "<strong>추천 던전 (매주 2개):</strong> 일반·마스터 모두 5단계 무기·방어구가 나오고 반복 파밍할 수 있습니다. 항해도 도전과 숨겨진 상자도 5단계지만 주 1회입니다.",
-            "<strong>추천이 아닌 주:</strong> 일반은 3단계, 마스터는 5단계 무기·방어구입니다. 어느 던전이든 매주 들어갈 수 있습니다.",
-        ] + [self.r(x, "드랍") for x in L.get("notes", [])]
+        if self.slug == "equilibrium":
+            rule = [
+                "<strong>표준:</strong> 위업을 켜지 않아도 전투마다 주간 5단계 장비를 받을 수 있습니다.",
+                "<strong>사용자 지정:</strong> 위업을 켜면 보상 등급에 따라 전투마다 장비를 반복해서 얻습니다. 2등급부터 5단계 장비가 포함되고, 5등급에서는 5단계 장비 3개를 받습니다.",
+            ]
+        else:
+            rule = [
+                "<strong>이번 주 추천 던전:</strong> 전투에서 5단계 무기와 방어구를 반복해서 얻을 수 있습니다. 항해도 도전과 숨겨진 상자의 5단계 보상은 주 1회입니다.",
+                "<strong>추천이 아닌 주:</strong> 일반은 3단계 무기와 방어구가 나옵니다.",
+            ]
+            if self.slug not in ("shattered-throne", "prophecy"):
+                rule.append("<strong>마스터:</strong> 추천 여부와 관계없이 5단계 무기와 방어구가 나옵니다.")
+        rule.extend(self.r(x, "드랍") for x in L.get("notes", []))
         li = lambda xs: '<ul class="bullet-list">\n' + "\n".join(f"<li>{x}</li>" for x in xs) + "\n</ul>"
         out.append(f'<div class="meta-grid">\n<article class="sub-card">\n<h3>추천 속성 (무기 도감 기준)</h3>\n{li(rolls)}\n</article>\n<article class="sub-card">\n<h3>방어구 세트 효과</h3>\n{li(arm)}\n</article>\n</div>')
         out.append(f'<div class="sub-card">\n<h3>보상 단계와 파밍 규칙 (업데이트 9.7.0)</h3>\n{li(rule)}\n</div>')
@@ -686,14 +694,17 @@ class Page:
 {self.sources()}
 
 <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div class="lightbox-viewer">
 <div class="lightbox-header">
 <h2 id="lightbox-caption">이미지 확대 보기</h2>
 <div class="lightbox-actions">
-<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">이미지 클릭: 확대·맞춤</span>
-<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (ESC)</button>
+<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">클릭으로 확대·맞춤</span>
+<button type="button" id="lightbox-fullscreen" title="전체 화면 (F)" aria-keyshortcuts="F">전체 화면</button>
+<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (Esc)</button>
 </div>
 </div>
 <div id="lightbox-stage" class="lightbox-stage"></div>
+</div>
 </dialog>
 </body>
 </html>
