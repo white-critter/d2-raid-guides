@@ -41,7 +41,12 @@ ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
 ]
+SECRET_SLUGS = []
 if MISSION:
+    # 문자열은 별도 생성할 퀘스트, 객체는 기존 공략의 해당 구간으로 가는 바로가기.
+    with open(os.path.join(ROOT, "tools", "secret_quests.json"), encoding="utf-8") as f:
+        SECRET_GUIDES = json.load(f)
+    SECRET_SLUGS = [x for x in SECRET_GUIDES if isinstance(x, str)]
     ORDER = [
         "whisper", "the-corrupted", "zero-hour", "risk-reward", "symphony-of-death",
         "stealing-stasis", "reforging-the-past", "presage", "parasitic-pilgrimage", "vox-obscura",
@@ -140,7 +145,8 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob)$", "", visible)
+        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar)$", "", visible)
+    visible = visible.replace("크보스토브 7G-0X", "크보스토브").replace("필생의 역작 II", "필생의 역작")
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):
         if not OK_LATIN.match(word):
             LATIN.setdefault(slug, {}).setdefault(word, f"{where}: {s[:70]}")
@@ -374,6 +380,9 @@ class Page:
         )
 
     def chests(self):
+        def anchor(item):
+            return f' id="{esc(item["id"])}"' if item.get("id") else ""
+
         c = self.d["chests"]
         cards = []
         for x in c["items"]:
@@ -385,10 +394,10 @@ class Page:
                 pic = '\n<div class="chest-card-media-pair">\n' + "\n".join(self.img(y) for y in pics) + "\n</div>"
             elif pics:
                 bad(self.slug, f"상자 카드 그림은 2장까지: {x['h']}")
-            cards.append(f'<article class="sub-card">\n<h3>{self.r(x["h"], "상자")}</h3>\n<p>{self.r(x["text"], "상자")}</p>{pic}\n</article>')
+            cards.append(f'<article class="sub-card"{anchor(x)}>\n<h3>{self.r(x["h"], "상자")}</h3>\n<p>{self.r(x["text"], "상자")}</p>{pic}\n</article>')
         out = [self.head("보물", c["title"], c["lead"], "상자"), '<div class="chest-grid">\n' + "\n\n".join(cards) + "\n</div>"]
         for e in c.get("extra", []):
-            body = f'<div class="sub-card">\n<h3>{self.r(e["h"], "수집품")}</h3>\n{self.ul(e["items"], "수집품")}\n</div>'
+            body = f'<div class="sub-card"{anchor(e)}>\n<h3>{self.r(e["h"], "수집품")}</h3>\n{self.ul(e["items"], "수집품")}\n</div>'
             out.append(body)
             if e.get("media"):
                 out.append(self.media(e["media"]))
@@ -500,7 +509,8 @@ class Page:
         if L.get("media"):
             out.append(self.media(L["media"]))
         if MISSION:
-            out.append('<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#missions">다른 경이 임무 보기</a></p>')
+            target, label = ("secrets", "숨겨진 경이") if self.slug in SECRET_SLUGS else ("missions", "다른 경이 임무")
+            out.append(f'<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#{target}">{label} 보기</a></p>')
             return '<section id="sec-loot" class="card section-block">\n' + "\n\n".join(out) + "\n</section>"
         rows, seen = [], []
         for enc, guns, armor in L["table"]:
@@ -547,6 +557,8 @@ class Page:
         box = [(f"chest-{i}", plain(x["h"])) for i, x in enumerate(d["chests"]["items"], 1)]
         box += [(f"find-{i}", plain(e["h"])) for i, e in enumerate(d["chests"].get("extra", []), 1)]
         groups.append((d["chests"]["tab"] if MISSION else "숨겨진 상자 &amp; 수집", box))
+        for group in d.get("check_groups", []):
+            groups.append((esc(group["title"]), [(esc(key), label) for key, label in group["items"]]))
         groups.append(("업적", [(f"tri-{self.tri(x['name'])['h']}", x["name"]) for x in d["triumphs"]["cards"]]))
         ex = d["loot"].get("exotic")
         if ex:
@@ -658,7 +670,7 @@ class Page:
 <header class="topbar-nav">
 <div class="topbar-inner">
 <div class="topbar-brand">
-<a href="../../#{GROUP}" class="hub-back-link">← 목록</a>
+<a href="../../#{'secrets' if slug in SECRET_SLUGS else GROUP}" class="hub-back-link">← 목록</a>
 <strong class="topbar-title">{self.name}</strong>
 </div>
 <nav class="topbar-tabs" aria-label="구간 빠른 이동">
@@ -712,48 +724,76 @@ class Page:
         return text
 
 
-def hub_cards():
-    """허브 index.html 의 던전 카드를 JSON 에서 채운다."""
-    cards = []
-    for slug in ORDER:
-        path = os.path.join(SRC, slug + ".json")
-        if not os.path.exists(path):
-            continue
-        d = json.load(open(path, encoding="utf-8"))
-        score, pack = (d["difficulty"], None) if MISSION else HUB[slug]
-        word = "쉬움" if score <= 4 else "보통" if score <= 6 else "어려움" if score <= 8 else "매우 어려움"
-        from PIL import Image
+def hub_card(href, name, image, alt, score, card, chips):
+    from PIL import Image
 
-        with Image.open(os.path.join(OUT, slug, "images", d["hero"]["img"])) as im:
-            w, h = im.size
-        bars = "".join('<i class="on"></i>' if i < score else "<i></i>" for i in range(10))
+    with Image.open(os.path.join(ROOT, image)) as im:
+        w, h = im.size
+    word = "쉬움" if score <= 4 else "보통" if score <= 6 else "어려움" if score <= 8 else "매우 어려움"
+    bars = "".join('<i class="on"></i>' if i < score else "<i></i>" for i in range(10))
+    return f"""        <a href="./{esc(href)}" class="raid-card active">
+          <div class="raid-media">
+            <img src="./{esc(image)}" alt="{esc(alt)}" class="raid-thumb" width="{w}" height="{h}" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>{esc(name)}</h2>
+            <span class="diff" data-score="{score}"><span class="visually-hidden">난이도 10단계 중 {score}단계, </span><span class="diff-bars" aria-hidden="true">{bars}</span><span class="diff-num" aria-hidden="true">{score}<small>/10</small></span><span class="diff-word">{word}</span></span>
+            <p>{esc(card)}</p>
+            <ul class="chip-row">{''.join(chips)}</ul>
+          </div>
+        </a>"""
+
+
+def hub_list(order, secret=False):
+    cards = []
+    for entry in order:
+        if isinstance(entry, dict):
+            # 이미 공략된 퀘스트는 같은 본문과 그림을 공유한다.
+            ref = entry
+            href = ref["path"]
+            directory, _, anchor = href.partition("#")
+            with open(os.path.join(ROOT, directory, "index.html"), encoding="utf-8") as f:
+                if anchor and f'id="{anchor}"' not in f.read():
+                    bad(href, "숨겨진 경이 바로가기 대상 없음")
+            image = directory + "images/" + ref["img"]
+            chips = [f"<li>{esc(x)}</li>" for x in ref["chips"]]
+            cards.append(hub_card(href, ref["name"], image, ref["name"], ref["difficulty"], ref["card"], chips))
+            continue
+        slug = entry
+        with open(os.path.join(SRC, slug + ".json"), encoding="utf-8") as f:
+            d = json.load(f)
+        score, pack = (d["difficulty"], None) if MISSION else HUB[slug]
         ex = d["loot"].get("exotic")
-        if MISSION:
+        if secret:
+            chips = [f"<li>{esc(x)}</li>" for x in (BY_NAME[ex["name"]]["t"], d["focus"], d["destination"])]
+        elif MISSION:
             reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]
             location = d.get("destination", "최고급 작전")
             chips = [f'<li class="exotic">{esc(reward)}</li>', f'<li>{esc(d["focus"])}</li>', f'<li>{esc(location)} · {len(d["sections"])}구간</li>']
         else:
             chips = [f"<li>{len([s for s in d['sections'] if s['num'].endswith('넴')])}네임드</li>", f"<li>{pack}</li>"]
             chips.append(f'<li class="exotic">경이: {esc(ex["name"])}</li>' if ex else "<li>경이 없음</li>")
-        cards.append(f"""        <a href="./{GROUP}/{slug}/" class="raid-card active">
-          <div class="raid-media">
-            <img src="./{GROUP}/{slug}/images/{esc(d['hero']['img'])}" alt="{esc(d['hero']['alt'])}" class="raid-thumb" width="{w}" height="{h}" loading="lazy" />
-          </div>
-          <div class="raid-body">
-            <h2>{d['name']}</h2>
-            <span class="diff" data-score="{score}"><span class="visually-hidden">난이도 10단계 중 {score}단계, </span><span class="diff-bars" aria-hidden="true">{bars}</span><span class="diff-num" aria-hidden="true">{score}<small>/10</small></span><span class="diff-word">{word}</span></span>
-            <p>{esc(d.get('card') or d['blurb'])}</p>
-            <ul class="chip-row">{''.join(chips)}</ul>
-          </div>
-        </a>""")
+        href = f"{GROUP}/{slug}/"
+        image = href + "images/" + d["hero"]["img"]
         if not d.get("card"):
             bad(slug, "허브 카드 소개(card) 없음")
+        cards.append(hub_card(href, d["name"], image, d["hero"]["alt"], score, d.get("card") or d["blurb"], chips))
+    return "\n\n".join(cards)
+
+
+def hub_cards():
+    """허브의 던전 또는 경이 임무와 숨겨진 경이 목록을 채운다."""
     path = os.path.join(ROOT, "index.html")
     text = open(path, encoding="utf-8").read()
-    a, b = f"<!-- {KIND} 카드 시작: tools/build_dungeons.py 가 채움 -->\n", f"        <!-- {KIND} 카드 끝 -->"
-    i, j = text.index(a) + len(a), text.index(b)
+    lists = [(KIND, hub_list(ORDER))]
+    if MISSION:
+        lists.append(("숨겨진 경이", hub_list(SECRET_GUIDES, secret=True)))
+    for kind, cards in lists:
+        a, b = f"<!-- {kind} 카드 시작: tools/build_dungeons.py 가 채움 -->\n", f"        <!-- {kind} 카드 끝 -->"
+        i, j = text.index(a) + len(a), text.index(b)
+        text = text[:i] + cards + "\n" + text[j:]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text[:i] + "\n\n".join(cards) + "\n" + text[j:])
+        f.write(text)
     # 분류 폴더 주소로 들어오면 해당 목록으로 보낸다
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(
@@ -821,7 +861,7 @@ def main():
     if "--triumphs" in sys.argv:
         refresh_triumphs()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    slugs = args or ORDER
+    slugs = args or ORDER + SECRET_SLUGS
     for slug in slugs:
         d = json.load(open(os.path.join(SRC, slug + ".json"), encoding="utf-8"))
         if d.get("slug") != slug:
@@ -839,8 +879,11 @@ def main():
             with open(os.path.join(page.dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
         print(f"{slug}: {len(text) // 1024}KB · 구간 {len(d['sections'])} · 그림 {len(page.imgs) - len(page.yts)} · 영상 {len(page.yts)} · 체크 {page.total}")
-    if not args and "--check" not in sys.argv:
-        hub_cards()
+    if not args:
+        if "--check" not in sys.argv:
+            hub_cards()
+        elif MISSION:
+            hub_list(SECRET_GUIDES, secret=True)
     for slug, words in LATIN.items():
         print(f"[{slug}] 화면에 보이는 영문 {len(words)}개 (정식 한국어 이름이 있으면 바꾸기):")
         for w, at in words.items():

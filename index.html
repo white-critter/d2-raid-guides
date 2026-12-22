@@ -6,12 +6,12 @@
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
   <title>데스티니 가디언즈 레이드·던전·경이 임무 공략</title>
-  <meta name="description" content="레이드·던전·경이 임무를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <meta name="description" content="레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta name="theme-color" content="#0c1021" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
   <meta property="og:title" content="데스티니 가디언즈 레이드·던전·경이 임무 공략" />
-  <meta property="og:description" content="레이드·던전·경이 임무를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <meta property="og:description" content="레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/vog/images/hero_vog.jpg" />
   <link rel="icon" href="./assets/orbit.svg" type="image/svg+xml" />
@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="./assets/theme.css?v=20261222b" />
-  <link rel="stylesheet" href="./assets/hub.css?v=20261222c" />
-  <script src="./assets/hub.js?v=20261221c" defer></script>
+  <link rel="stylesheet" href="./assets/hub.css?v=20261222d" />
+  <script src="./assets/hub.js?v=20261222d" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
@@ -38,7 +38,7 @@
         <input id="dex-q" name="q" type="search" placeholder="무기·퍽 이름" autocomplete="off" enterkeyhint="search" />
         <button type="submit"><svg class="symbol search" viewBox="0 0 48 48" aria-hidden="true"><path d="M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20 M30 30 43 43" /></svg>찾기</button>
       </form>
-      <p class="visually-hidden">레이드·던전·경이 임무를 하는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
+      <p class="visually-hidden">레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 공략집입니다. 네임드마다 핵심 기믹과 전멸 조건을 맨 위에 모았고, 용어는 한국판 인게임 표기를 따릅니다.</p>
     </header>
 
     <main id="main-content" tabindex="-1" class="hub-main">
@@ -99,6 +99,7 @@
             <button type="button" class="sort-btn" data-kind="raids" aria-pressed="true">레이드</button>
             <button type="button" class="sort-btn" data-kind="dungeons" aria-pressed="false">던전</button>
             <button type="button" class="sort-btn" data-kind="missions" aria-pressed="false">경이 임무</button>
+            <button type="button" class="sort-btn" data-kind="secrets" aria-pressed="false">숨겨진 경이</button>
           </div>
           <h2 class="visually-hidden" id="grid-sort-title">레이드 공략 (출시 순)</h2>
           <div class="sort-group" role="group" aria-label="정렬 기준">
@@ -106,7 +107,7 @@
             <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">쉬운 순</button>
             <button type="button" class="sort-btn" data-sort="desc" aria-pressed="false">어려운 순</button>
           </div>
-          <button class="sort-btn info-toggle" type="button" aria-pressed="false" aria-controls="raids dungeons missions">설명·보상 보기</button>
+          <button class="sort-btn info-toggle" type="button" aria-pressed="false" aria-controls="raids dungeons missions secrets">설명·보상 보기</button>
         </div>
         <p class="diff-legend"><span class="diff-legend-label">난이도</span>
           <span class="diff" aria-hidden="true"><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
@@ -657,6 +658,95 @@
           </div>
         </a>
         <!-- 경이 임무 카드 끝 -->
+      </section>
+      </div>
+      <div id="secrets" class="list-panel" hidden="until-found">
+      <section class="grid" aria-label="숨겨진 경이 퀘스트 목록">
+        <!-- 숨겨진 경이 카드 시작: tools/build_dungeons.py 가 채움 -->
+        <a href="./dungeons/shattered-throne/#sec-wish-ender" class="raid-card active">
+          <div class="raid-media">
+            <img src="./dungeons/shattered-throne/images/wish_ender.webp" alt="소원 종결자" class="raid-thumb" width="1400" height="788" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>소원 종결자</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>조각난 왕관에서 구슬을 옮겨 숨은 적 셋을 불러내고 슈어 아이도 석상에서 활을 받습니다.</p>
+            <ul class="chip-row"><li>전투 활</li><li>사냥꾼의 유품</li><li>조각난 왕관</li></ul>
+          </div>
+        </a>
+
+        <a href="./garden-of-salvation/#sec-divinity" class="raid-card active">
+          <div class="raid-media">
+            <img src="./garden-of-salvation/images/divinity.jpg" alt="신성" class="raid-thumb" width="1600" height="900" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>신성</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>달에서 신성한 파편을 얻고 네소스의 오라클을 조사하세요. 구원의 정원에서 여섯 명이 연결 퍼즐을 풉니다.</p>
+            <ul class="chip-row"><li>추적 소총</li><li>신성한 파편</li><li>구원의 정원</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/xenophage/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./missions/xenophage/images/weapon.jpg" alt="제노파지 경이 기관총" class="raid-thumb" width="1920" height="1051" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>제노파지</h2>
+            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>석상 넷을 켜서 여정을 시작합니다. 빛의 닻과 잊혀진 구역을 돌고 이단의 구덩이에서 볼마르를 처치하세요.</p>
+            <ul class="chip-row"><li>기관총</li><li>등잔과 문자판</li><li>달</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/forerunner/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./missions/forerunner/images/weapon.jpg" alt="선구자 경이 보조 무기" class="raid-thumb" width="1920" height="1080" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>선구자</h2>
+            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>쥴과 별의 말의 의뢰를 해결한 뒤 설원에서 이상한 열쇠를 사용합니다. 얼음 동굴 꼭대기의 캡슐을 열어 선구자를 복원하세요.</p>
+            <ul class="chip-row"><li>보조 무기</li><li>이상한 열쇠</li><li>영원</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/khvostov/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./missions/khvostov/images/weapon.jpg" alt="크보스토브 7G-0X 경이 자동 소총" class="raid-thumb" width="1920" height="1080" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>크보스토브 7G-0X</h2>
+            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>지역 상자와 낭종에서 암호 조각 15개를 모아 전설 무기를 얻고, 여행자의 환영과 전복 보스로 빛의 티끌 17개를 모아 경이 상자를 엽니다.</p>
+            <ul class="chip-row"><li>자동 소총</li><li>조각 15 · 티끌 17</li><li>창백한 심장</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/dual-destiny/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./missions/dual-destiny/images/hero.jpg" alt="경이 직업 방어구" class="raid-thumb" width="1920" height="1080" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>경이 직업 방어구</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>전복을 끝낸 뒤 숨어 있는 마법사를 찾습니다. 두 명이 문양과 시계판을 서로 읽어 주는 임무입니다.</p>
+            <ul class="chip-row"><li>직업 방어구</li><li>2인 전용</li><li>두 개의 운명</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/oblation/" class="raid-card active">
+          <div class="raid-media">
+            <img src="./missions/oblation/images/weapon.jpg" alt="컬의 그림자" class="raid-thumb" width="1920" height="1080" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>컬의 그림자</h2>
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>진홍빛 요새의 문양을 쏘고 달에서 기갑단 시신을 따라 봉인 네 개를 푸세요. 혈통의 마지막 보스 처치 후 무기를 얻습니다.</p>
+            <ul class="chip-row"><li>융합 소총</li><li>달의 봉인 4개</li><li>봉헌</li></ul>
+          </div>
+        </a>
+        <!-- 숨겨진 경이 카드 끝 -->
       </section>
       </div>
       </div>

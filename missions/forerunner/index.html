@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/forerunner.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>선구자 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="선구자 획득 공략. 쥴과 별의 말의 의뢰를 해결한 뒤 설원에서 이상한 열쇠를 사용합니다. 얼음 동굴 꼭대기의 캡슐을 열어 선구자를 복원하세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="선구자 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="선구자 획득 공략. 쥴과 별의 말의 의뢰를 해결한 뒤 설원에서 이상한 열쇠를 사용합니다. 얼음 동굴 꼭대기의 캡슐을 열어 선구자를 복원하세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/forerunner/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/forerunner/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_forerunner_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">선구자</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">평판 4등급</a>
+<a href="#sec-step-2">바위·캡슐</a>
+<a href="#sec-step-3">촉매제</a>
+<a href="#sec-chests">동굴 길찾기</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="선구자 경이 보조 무기 · 번지">
+<img src="./images/weapon.jpg" alt="선구자 경이 보조 무기" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">무료 · 경이 퀘스트</span>
+</div>
+<h1>선구자 경이 퀘스트 공략</h1>
+<p class="hero-desc">쥴과 별의 말의 의뢰를 해결한 뒤 설원에서 이상한 열쇠를 사용합니다. 얼음 동굴 꼭대기의 캡슐을 열어 선구자를 복원하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>탐색 1~3명 · 도전 6명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>영원</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>선구자</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘필생의 역작’ 퀘스트를 추적하세요. 목표 보상은 경이 보조 무기 ‘선구자’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>영원의 도전을 한 번 완료해 보물 열쇠를 챙기세요. 항해도에서 영원 → 쥴의 보물 무더기로 이동합니다.</li>
+<li>처음이라면 ‘도전하는 자가 전리품을 차지한다’를 진행하세요. 쥴 앞 상자를 열고 다시 대화해 필생의 역작을 받습니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>보물 무더기 안에서 이동할 때는 혼자 진행할 수 있습니다. 영원의 도전은 6인 활동입니다.</li>
+<li>별의 말 현상금 조건에 맞는 무기를 챙기세요. 얼음 동굴에서는 공중에서 방향을 조절하기 쉬운 점프가 편합니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">선구자 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">이상한 동전</th>
+<td>필생의 역작 첫 단계에서 7개 수집</td>
+<td>별의 말에게 가져가 현상금 확인</td>
+</tr>
+<tr>
+<th scope="row">이상한 호의</th>
+<td>쥴의 보물 무더기에서 확인하는 평판</td>
+<td>4등급은 열쇠, 16등급은 촉매제 퀘스트</td>
+</tr>
+<tr>
+<th scope="row">이상한 열쇠</th>
+<td>설원 오른쪽 바위의 작은 직사각형 돌에서 사용</td>
+<td>반대편 동굴로 이어지는 길이 열림</td>
+</tr>
+<tr>
+<th scope="row">이상한 물체</th>
+<td>얼음 동굴 위쪽의 캡슐을 조사</td>
+<td>탑의 밴시-44에게 전달</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>필생의 역작과 별의 말 현상금</h2>
+<p class="section-lead">보물 상자용 열쇠와 바위에서 쓸 이상한 열쇠는 서로 다릅니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">현상금을 마치고 이상한 호의 <mark>4등급</mark>에서 열쇠를 받습니다.</p>
+<p class="key-roles">각자 퀘스트 추적 · 영원의 도전은 6인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">동전 모으기</span>
+<span class="key-step-desc">이상한 동전 7개를 별의 말에게 가져가기</span>
+</li>
+<li>
+<span class="key-step-title">현상금 완료</span>
+<span class="key-step-desc">한 판에 조건을 모두 채워 총 3회 진행</span>
+</li>
+<li>
+<span class="key-step-title">평판 올리기</span>
+<span class="key-step-desc">영원의 도전으로 이상한 호의 4등급</span>
+</li>
+<li>
+<span class="key-step-title">열쇠 받기</span>
+<span class="key-step-desc">쥴의 보상에서 받고 다시 대화</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>한 판 안에 현상금 조건을 못 채우면 해당 진행도가 초기화됩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>개인 처치 남음 · 점수 충족 · 열쇠 받음</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">쥴과 별의 말의 목표</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="쥴과 별의 말의 목표 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-1-v1" aria-selected="true" tabindex="0">현상금 조건</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-1-v2" aria-selected="false" tabindex="-1">현상금 선택</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-1-v3" aria-selected="false" tabindex="-1">열쇠 보상</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="처치 수와 점수 등 모든 조건을 한 판에 채웁니다 · 인간나그네">
+<img src="./images/bounty-1.webp" alt="처치 수와 점수 등 모든 조건을 한 판에 채웁니다" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>처치 수와 점수 등 모든 조건을 한 판에 채웁니다 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="별의 말이 제공하는 현상금 중 하나를 선택합니다 · Shacknews">
+<img src="./images/bounty-2.jpg" alt="별의 말이 제공하는 현상금 중 하나를 선택합니다" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>별의 말이 제공하는 현상금 중 하나를 선택합니다 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="쥴의 이상한 호의 등급 보상에서 이상한 열쇠를 받습니다 · 인간나그네">
+<img src="./images/bounty-3.webp" alt="쥴의 이상한 호의 등급 보상에서 이상한 열쇠를 받습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>쥴의 이상한 호의 등급 보상에서 이상한 열쇠를 받습니다 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="7_R1Fr0fxFY" data-yt-start="19" data-caption="보물 상자와 선행 퀘스트 (비겜홀리(vg홀리))">
+<img src="./images/yt_7_R1Fr0fxFY.jpg" alt="보물 상자와 선행 퀘스트 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:19부터</span>
+</button>
+<figcaption>보물 상자와 선행 퀘스트 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=7_R1Fr0fxFY&amp;t=19s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="7_R1Fr0fxFY" data-yt-start="63" data-caption="별의 말 현상금 조건과 진행도 (비겜홀리(vg홀리))">
+<img src="./images/yt_7_R1Fr0fxFY.jpg" alt="별의 말 현상금 조건과 진행도 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:03부터</span>
+</button>
+<figcaption>별의 말 현상금 조건과 진행도 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=7_R1Fr0fxFY&amp;t=63s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="7_R1Fr0fxFY" data-yt-start="119" data-caption="열쇠를 받은 뒤 쥴과 다시 대화하기 (비겜홀리(vg홀리))">
+<img src="./images/yt_7_R1Fr0fxFY.jpg" alt="열쇠를 받은 뒤 쥴과 다시 대화하기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:59부터</span>
+</button>
+<figcaption>열쇠를 받은 뒤 쥴과 다시 대화하기 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=7_R1Fr0fxFY&amp;t=119s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>필생의 역작을 추적하고 이상한 동전 7개를 모으세요. 보물 무더기에서 쥴 옆에 있는 별의 말에게 갑니다.</li>
+<li>현상금은 한 번에 하나씩 받습니다. 지정된 방식의 적 처치와 화력팀 점수 등 모든 조건을 같은 판에 채우세요. 완료 보상을 받은 뒤 다음 현상금을 고릅니다. 난도가 높은 현상금은 진행도를 더 줍니다.</li>
+<li>진행도가 3에 도달하면 쥴에게 갑니다. 이상한 호의 4등급에 도달해 이상한 열쇠를 받고 쥴과 다시 대화해 열쇠 사용 단계까지 넘기세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>화력팀 점수와 개인 처치 수를 따로 보세요. 처치가 부족한 사람에게 다음 적 무리를 양보합니다.</li>
+<li>혼자라면 자동 상대 찾기가 되는 영원의 도전에서 쉬운 현상금부터 끝내세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>평판은 영원의 쥴에게서 확인하세요. 열쇠를 이미 받았다면 다시 구매할 필요 없이 퀘스트 단계를 확인합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>설원에서 열쇠 사용 후 캡슐 찾기</h2>
+<p class="section-lead">영원의 도전을 새로 시작하지 말고 보물 무더기 안의 보라색 차원문을 이용합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">설원 오른쪽에서 <mark>돌출된 돌과 먼 구조물</mark>을 겹치세요.</p>
+<p class="key-roles">각자 상호작용 · 먼저 도착한 사람은 발판 안내</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">설원으로 나가기</span>
+<span class="key-step-desc">보물 무더기 안 보라색 차원문 통과</span>
+</li>
+<li>
+<span class="key-step-title">열쇠 사용</span>
+<span class="key-step-desc">오른쪽 바위에서 시점과 위치 조정</span>
+</li>
+<li>
+<span class="key-step-title">동굴 오르기</span>
+<span class="key-step-desc">건너편 틈 → 회전 구체 → 움직이는 벽</span>
+</li>
+<li>
+<span class="key-step-title">캡슐 열기</span>
+<span class="key-step-desc">이상한 물체를 탑의 밴시-44에게 전달</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>발판이 들어갈 때 뛰면 아래로 떨어집니다. 튀어나올 때 올라타세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>오른쪽 돌 · 사용 표시 · 위쪽 캡슐</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">설원에서 찾을 세 곳</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="설원에서 찾을 세 곳 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-2-v1" aria-selected="true" tabindex="0">바위 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-2-v2" aria-selected="false" tabindex="-1">열쇠 사용</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-2-v3" aria-selected="false" tabindex="-1">동굴 입구</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="설원에 들어선 자리에서 오른쪽의 표시된 바위로 갑니다 · Shacknews">
+<img src="./images/key-1.jpg" alt="설원에 들어선 자리에서 오른쪽의 표시된 바위로 갑니다" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>설원에 들어선 자리에서 오른쪽의 표시된 바위로 갑니다 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조준경 안의 직사각형 돌 옆에서 건너편을 봅니다 · Shacknews">
+<img src="./images/key-2.jpg" alt="조준경 안의 직사각형 돌 옆에서 건너편을 봅니다" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>조준경 안의 직사각형 돌 옆에서 건너편을 봅니다 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들판 반대편 얼음벽의 좁은 틈 · Shacknews">
+<img src="./images/key-3.jpg" alt="들판 반대편 얼음벽의 좁은 틈" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>들판 반대편 얼음벽의 좁은 틈 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">벽 위의 동굴</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="벽 위의 동굴 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-3-v1" aria-selected="true" tabindex="0">발판</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-3-v2" aria-selected="false" tabindex="-1">캡슐</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="삼각형처럼 튀어나오는 흰색 벽 발판을 밟습니다 · 인간나그네">
+<img src="./images/key-4.webp" alt="삼각형처럼 튀어나오는 흰색 벽 발판을 밟습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>삼각형처럼 튀어나오는 흰색 벽 발판을 밟습니다 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위쪽 동굴에 열린 캡슐에서 이상한 물체를 찾습니다 · 인간나그네">
+<img src="./images/key-5.webp" alt="위쪽 동굴에 열린 캡슐에서 이상한 물체를 찾습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>위쪽 동굴에 열린 캡슐에서 이상한 물체를 찾습니다 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="7_R1Fr0fxFY" data-yt-start="137" data-caption="바위에 서는 위치부터 캡슐까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_7_R1Fr0fxFY.jpg" alt="바위에 서는 위치부터 캡슐까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:17부터</span>
+</button>
+<figcaption>바위에 서는 위치부터 캡슐까지 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=7_R1Fr0fxFY&amp;t=137s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="7_R1Fr0fxFY" data-yt-start="250" data-caption="밴시-44에게 보조 무기 받기 (비겜홀리(vg홀리))">
+<img src="./images/yt_7_R1Fr0fxFY.jpg" alt="밴시-44에게 보조 무기 받기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:10부터</span>
+</button>
+<figcaption>밴시-44에게 보조 무기 받기 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=7_R1Fr0fxFY&amp;t=250s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>눈밭에 도착한 방향 그대로 오른쪽을 보세요. 낮은 바위 더미에서 매끈한 직사각형 돌 옆에 서고 들판 건너편을 바라봅니다. 그 돌과 공중 구조물이 한 문양이 되도록 조금씩 움직이세요.</li>
+<li>상호작용 표시가 뜨면 이상한 열쇠를 사용합니다. 목표 표시를 따라 설원을 가로질러 얼음벽의 좁은 틈으로 들어가세요.</li>
+<li>회전하는 구체 사이를 지나 작은 벽 턱을 차례로 밟고 올라갑니다. 막다른 곳에서는 벽에서 번갈아 나오는 발판을 타고 위로 올라가세요.</li>
+<li>끝방의 캡슐을 열고 이상한 물체를 챙겨 탑의 총제작자 밴시-44에게 가져갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>먼저 도착했다면 다음 발판을 밟을 타이밍을 불러 주세요. 열쇠 사용과 캡슐 조사는 각자 확인합니다.</li>
+<li>혼자라면 몸을 돌려 카메라로 벽 위쪽을 보세요. 움직이는 발판이 다시 나올 때까지 고정 턱에서 기다립니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>표시가 안 뜨면 쥴과 대화한 뒤인지 먼저 확인하세요. 조준만 돌리지 말고 캐릭터 위치도 좌우로 옮겨 보세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>필생의 역작 II와 촉매제</h2>
+<p class="section-lead">선구자를 얻은 뒤 영원의 도전으로 돌아갑니다. 여기부터는 촉매제를 원하는 경우에만 진행하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">이상한 호의 <mark>16등급</mark>에서 카드를 받고 목표 점수를 달성합니다.</p>
+<p class="key-roles">각자 카드 수령 · 화력팀이 합산 점수 확보</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">카드 받기</span>
+<span class="key-step-desc">쥴에게 이상한 액세스 카드 수령</span>
+</li>
+<li>
+<span class="key-step-title">점수 확인</span>
+<span class="key-step-desc">필생의 역작 II 추적 후 한 판 완주</span>
+</li>
+<li>
+<span class="key-step-title">부품 전달</span>
+<span class="key-step-desc">탑의 밴시-44에게 돌아가기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>목표 점수에 못 미친 판의 점수는 다음 판에 합산되지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>카드 수령 · 점수 확인 · 부품 획득</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">이상한 액세스 카드와 요청 점수</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="이상한 액세스 카드와 요청 점수 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-4-v1" aria-selected="true" tabindex="0">보상</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-4-v2" aria-selected="false" tabindex="-1">목표 점수</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-forerunner-4-v3" aria-selected="false" tabindex="-1">부품 반납</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="쥴이 주는 이상한 액세스 카드 · 인간나그네">
+<img src="./images/rank-1.webp" alt="쥴이 주는 이상한 액세스 카드" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>쥴이 주는 이상한 액세스 카드 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="촬영 당시의 필생의 역작 II 화면. 실제 목표는 현재 퀘스트에서 확인하세요 · 인간나그네">
+<img src="./images/rank-2.webp" alt="촬영 당시의 필생의 역작 II 화면. 실제 목표는 현재 퀘스트에서 확인하세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>촬영 당시의 필생의 역작 II 화면. 실제 목표는 현재 퀘스트에서 확인하세요 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-forerunner-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탑에서 밴시-44에게 부품을 가져갑니다 · 인간나그네">
+<img src="./images/rank-3.webp" alt="탑에서 밴시-44에게 부품을 가져갑니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>탑에서 밴시-44에게 부품을 가져갑니다 · 인간나그네 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="xK8PH1YOq3o" data-yt-start="251" data-caption="평판 보상과 촉매제 퀘스트 (인간나그네)">
+<img src="./images/yt_xK8PH1YOq3o.jpg" alt="평판 보상과 촉매제 퀘스트 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:11부터</span>
+</button>
+<figcaption>평판 보상과 촉매제 퀘스트 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=xK8PH1YOq3o&amp;t=251s" target="_blank" rel="noopener">YouTube에서 열기</a> (인간나그네)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>이상한 호의 16등급 보상인 이상한 액세스 카드를 직접 받으면 필생의 역작 II가 열립니다.</li>
+<li>영상에서는 한 판 225,000점을 요구합니다. 현재 퀘스트 화면에 표시된 목표 점수를 기준으로 진행하세요. 정예 적과 추가로 등장하는 적을 잡으며 점수를 모읍니다.</li>
+<li>완료 후 이상한 무기 부품을 얻었는지 확인하고 밴시-44에게 전달합니다. 선구자로 전투원을 처치해 촉매제 목표를 채우세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>팀을 꾸렸다면 점수 확보가 쉬운 높은 난이도에서 도전하세요. 마지막 적을 잡기 전에 점수를 확인합니다.</li>
+<li>혼자라면 자동 상대 찾기에서 적을 최대한 잡으세요. 추가 라운드가 열리면 점수를 더 모을 기회입니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>카드를 받기 전 기록한 점수로는 퀘스트가 진행되지 않습니다. 쥴의 등급 보상부터 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>동굴 길찾기 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">열쇠를 사용하면 목표 표시를 따라 동굴까지 이동합니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>보물 무더기 · 차원문</h3>
+<p>쥴이 있는 방에서 보라색으로 빛나는 원형 통로로 가세요. 눈밭으로 나갑니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="설원으로 이어지는 통로 · 인간나그네">
+<img src="./images/find-1.webp" alt="설원으로 이어지는 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>얼음벽 · 작은 턱</h3>
+<p>어두운 구간을 지난 뒤 벽에서 튀어나온 작은 턱을 밟고 옆으로 이동하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다음 발판으로 이어지는 좁은 벽 턱 · 인간나그네">
+<img src="./images/find-2.webp" alt="다음 발판으로 이어지는 좁은 벽 턱" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>마지막 방 · 캡슐</h3>
+<p>마지막 점프를 마치고 밝은 동굴 바닥을 살핍니다. 열린 캡슐에서 퀘스트 물체를 확인하세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발판 구간을 지나 도착하는 동굴 · 인간나그네">
+<img src="./images/find-3.webp" alt="발판 구간을 지나 도착하는 동굴" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이상한 물체를 얻는 캡슐 · 인간나그네">
+<img src="./images/find-4.webp" alt="이상한 물체를 얻는 캡슐" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="xK8PH1YOq3o" data-yt-start="160" data-caption="필생의 역작과 얼음 동굴에서 캡슐 찾기 (인간나그네)">
+<img src="./images/yt_xK8PH1YOq3o.jpg" alt="필생의 역작과 얼음 동굴에서 캡슐 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:40부터</span>
+</button>
+<figcaption>필생의 역작과 얼음 동굴에서 캡슐 찾기 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=xK8PH1YOq3o&amp;t=160s" target="_blank" rel="noopener">YouTube에서 열기</a> (인간나그네)</figcaption>
+</figure>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>초월우주의 상품</h3>
+</div>
+<p><strong>조건:</strong> 경이 보조 무기 선구자를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 캡슐 조사 뒤 탑에 들러 무기까지 받으세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>선구자 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 이 무기로 전투원을 처치하여 이 업그레이드를 잠금 해제하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 촉매제를 받은 뒤 선구자로 전투원을 처치합니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘선구자’ 획득과 강화</h2>
+<p class="section-lead">필생의 역작은 무기, 필생의 역작 II는 촉매제 보상입니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="선구자 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="선구자 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>선구자 (물리 경이 보조 무기)</h3>
+<p>얼음 동굴에서 얻은 이상한 물체를 밴시-44에게 전달합니다.</p>
+<ul class="bullet-list">
+<li>이상한 호의 16등급에서 이상한 액세스 카드를 받고 필생의 역작 II를 완료하세요.</li>
+<li><strong>완전 정지:</strong> 사거리가 증가한 대구경 탄환을 사용하는 대형 보조 무기입니다. 빠른 발사 속도로 탄환을 완전 자동 발사합니다. 방어막이 없는 대상에게 주는 정밀 피해가 증가합니다.</li>
+<li><strong>침착한 대응:</strong> 방아쇠를 짧게 누르면 이 무기의 반동이 감소하고 정확도가 향상됩니다.</li>
+<li><strong>촉매제 효과 바위:</strong> 결정타를 기록한 후 몇 초 내 [대체 무기 동작]: 예비 탄약 일부를 소모하여 다음에 투척하는 수류탄을 파편 수류탄으로 변환합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2179048386">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>선구자 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 필생의 역작과 별의 말 현상금</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 설원에서 열쇠 사용 후 캡슐 찾기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 필생의 역작 II와 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>동굴 길찾기 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>보물 무더기 · 차원문</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>얼음벽 · 작은 턱</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>마지막 방 · 캡슐</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3193814626" /><span>초월우주의 상품</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3574136388" /><span>선구자 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;선구자&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 이상한 열쇠를 쓰는 지점과 동굴 입구:</strong> <a href="https://www.shacknews.com/article/127990/how-to-get-forerunner-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/127990/how-to-get-forerunner-destiny-2</a></li>
+<li><strong>Shacknews · 이상한 액세스 카드와 촉매제:</strong> <a href="https://www.shacknews.com/article/133886/forerunner-exotic-catalyst-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/133886/forerunner-exotic-catalyst-destiny-2</a></li>
+<li><strong>GamesRadar+ · 별의 말 현상금과 얼음 동굴 동선:</strong> <a href="https://www.gamesradar.com/destiny-2-halo-magnum-forerunner-exotic/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/destiny-2-halo-magnum-forerunner-exotic/</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

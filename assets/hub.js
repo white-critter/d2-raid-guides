@@ -36,7 +36,7 @@ const head = document.querySelector(".section-head");
 const title = document.getElementById("grid-sort-title");
 const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
 const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
-const names = { raids: "레이드", dungeons: "던전", missions: "경이 임무" };
+const names = { raids: "레이드", dungeons: "던전", missions: "경이 임무", secrets: "숨겨진 경이" };
 const orders = { release: "출시 순", asc: "쉬운 순", desc: "어려운 순" };
 const panels = Object.keys(names).map((id) => {
   const el = document.getElementById(id);

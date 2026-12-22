@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/khvostov.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>크보스토브 7G-0X 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="크보스토브 7G-0X 획득 공략. 지역 상자와 낭종에서 암호 조각 15개를 모아 전설 무기를 얻고, 여행자의 환영과 전복 보스로 빛의 티끌 17개를 모아 경이 상자를 엽니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="크보스토브 7G-0X 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="크보스토브 7G-0X 획득 공략. 지역 상자와 낭종에서 암호 조각 15개를 모아 전설 무기를 얻고, 여행자의 환영과 전복 보스로 빛의 티끌 17개를 모아 경이 상자를 엽니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/khvostov/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/khvostov/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_khvostov_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">크보스토브 7G-0X</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">지역 상자</a>
+<a href="#sec-step-2">낭종</a>
+<a href="#sec-step-3">전설 상자</a>
+<a href="#sec-step-4">티끌 17개</a>
+<a href="#sec-step-5">경이 상자</a>
+<a href="#sec-chests">수집 23곳</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/48</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="크보스토브 7G-0X 경이 자동 소총 · 번지">
+<img src="./images/weapon.jpg" alt="크보스토브 7G-0X 경이 자동 소총" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최후의 형체 · 경이 퀘스트</span>
+</div>
+<h1>크보스토브 7G-0X 경이 퀘스트 공략</h1>
+<p class="hero-desc">지역 상자와 낭종에서 암호 조각 15개를 모아 전설 무기를 얻고, 여행자의 환영과 전복 보스로 빛의 티끌 17개를 모아 경이 상자를 엽니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>5구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>창백한 심장</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>크보스토브 7G-0X</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">전설과 경이의 이름이 같습니다. 먼저 분열지에서 전설을 얻고 잃어버린 도시에서 경이를 받으세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>최후의 형체 캠페인을 마치고 잃어버린 도시에서 필연적 영웅의 <a href="../hope/#sec-step-1">여왕들 제1부</a>를 진행하세요. 미카-10의 정양 퀘스트를 따라가면 홀로 어둠 속에서를 받을 수 있습니다.</li>
+<li>홀로 어둠 속에서를 반복해 낭종 여섯 곳을 여세요. 이미 열었다면 지도에서 낭종을 추적합니다. 지역 상자와 전복은 낭종을 여는 도중에도 진행할 수 있습니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li><a href="#regions">지역 상자 9곳</a> · <a href="#cysts">낭종 잔해 6곳</a> · <a href="#visions">여행자의 환영 8곳</a> 사진을 펼쳐 보세요. 각 카드에서 해당 위치의 영상으로도 이동할 수 있습니다.</li>
+<li>전복 보스는 쓰러뜨린 직후 티끌을 챙겼을 때 <a href="#sec-checklist">체크리스트</a>에 표시하세요. 같은 보스를 반복 처치해도 두 번째 티끌은 주지 않습니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">크보스토브 7G-0X 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">잃어버린 암호 코드 조각</th>
+<td>지역 상자 9개와 낭종 잔해 더미 6개</td>
+<td>15개를 모으면 잃어버린 암호 코드로 합쳐짐</td>
+</tr>
+<tr>
+<th scope="row">잃어버린 암호 코드</th>
+<td>교착에서 분열지로 들어가 금색 상자 열기</td>
+<td>전설 크보스토브 7G-0X 획득</td>
+</tr>
+<tr>
+<th scope="row">빛의 티끌</th>
+<td>여행자의 환영 8개와 전복 보스 9명</td>
+<td>각각 1개씩 총 17개</td>
+</tr>
+<tr>
+<th scope="row">태고의 빛 티끌</th>
+<td>빛의 티끌 17개가 하나로 합쳐짐</td>
+<td>잃어버린 도시의 마지막 상자를 여는 열쇠</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>지역 상자 9개에서 암호 조각 모으기</h2>
+<p class="section-lead">세 지역의 지도에서 십자가처럼 생긴 상자 표식을 찾으세요. 각 지역에 세 개씩 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">착륙·개화·교착의 <mark>금색 상자 9개</mark>를 엽니다.</p>
+<p class="key-roles">각자 개봉 · 길을 아는 사람이 다음 위치 안내</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">착륙 3곳</span>
+<span class="key-step-desc">폭포 뒤 방 → 동굴 구덩이 → 다리 아래</span>
+</li>
+<li>
+<span class="key-step-title">개화 3곳</span>
+<span class="key-step-desc">큰 나무 → 바위 뒤 → 미로 위</span>
+</li>
+<li>
+<span class="key-step-title">교착 3곳</span>
+<span class="key-step-desc">흰 건물 → 벽 틈 → 협곡의 턱</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>낙사해도 이미 연 상자는 유지됩니다. 내려갈 턱을 미리 보세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>폭포 뒤 · 미로 위 · 협곡 아래</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">지역별 상자 지도</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="지역별 상자 지도 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-1-v1" aria-selected="true" tabindex="0">착륙</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-1-v2" aria-selected="false" tabindex="-1">개화</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-1-v3" aria-selected="false" tabindex="-1">교착</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="착륙의 지역 상자와 순간이동 지점 · 시루s">
+<img src="./images/region-1.webp" alt="착륙의 지역 상자와 순간이동 지점" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>착륙의 지역 상자와 순간이동 지점 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="개화에서 나무와 바위 미로를 찾습니다 · 시루s">
+<img src="./images/region-2.webp" alt="개화에서 나무와 바위 미로를 찾습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>개화에서 나무와 바위 미로를 찾습니다 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="교착의 흰 건물과 협곡으로 이어지는 길 · 시루s">
+<img src="./images/region-3.webp" alt="교착의 흰 건물과 협곡으로 이어지는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>교착의 흰 건물과 협곡으로 이어지는 길 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="JdiwQy-P49E" data-yt-start="224" data-caption="착륙 상자 세 곳 (시루s [Siru_s])">
+<img src="./images/yt_JdiwQy-P49E.jpg" alt="착륙 상자 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:44부터</span>
+</button>
+<figcaption>착륙 상자 세 곳 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=224s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="JdiwQy-P49E" data-yt-start="333" data-caption="개화 상자 세 곳 (시루s [Siru_s])">
+<img src="./images/yt_JdiwQy-P49E.jpg" alt="개화 상자 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:33부터</span>
+</button>
+<figcaption>개화 상자 세 곳 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=333s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="JdiwQy-P49E" data-yt-start="405" data-caption="교착 상자 세 곳 (시루s [Siru_s])">
+<img src="./images/yt_JdiwQy-P49E.jpg" alt="교착 상자 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:45부터</span>
+</button>
+<figcaption>교착 상자 세 곳 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=405s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>먼저 <a href="#regions">지역 상자 사진 9장</a>의 지형과 지도 표식을 비교하세요. 상자는 높이가 다른 곳에 숨겨져 있습니다.</li>
+<li>착륙의 폭포 두 곳은 서로 다릅니다. 첫 번째는 폭포 뒤 건물 안, 세 번째는 동쪽 다리 바로 아래입니다. 개화는 나무 위와 바위 사이를 모두 보세요.</li>
+<li>교착 북동쪽의 흰 건물에서는 옆의 고리도 확인하세요. 일곱 번째 여행자의 환영이 있습니다. 모두 열었는지는 금박 보물 업적으로 확인할 수 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>먼저 찾은 사람이 상자 위에 서 있으면 높이를 맞추기 쉽습니다.</li>
+<li>혼자라면 이미 지도에서 사라진 표식은 건너뛰고 남은 것만 확인하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>일반 필드 상자와 전복 보상 상자는 암호 조각을 주지 않습니다. 금색 지역 상자를 열었는지 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>낭종 6곳의 잔해 더미</h2>
+<p class="section-lead">홀로 어둠 속에서를 추적해 다친 고스트를 찾고, 지정된 지역의 전복 상자를 열어 흰 새를 따라가세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">낭종 여섯 종류에서 <mark>잔해 더미를 한 번씩</mark> 조사합니다.</p>
+<p class="key-roles">각자 잔해 확인 · 1명은 다음 새 위치 안내</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">낭종 열기</span>
+<span class="key-step-desc">미카-10의 의뢰를 반복해 여섯 곳 개방</span>
+</li>
+<li>
+<span class="key-step-title">종류 확인</span>
+<span class="key-step-desc">같은 입구의 흰 새로 다른 낭종 선택</span>
+</li>
+<li>
+<span class="key-step-title">잔해 조사</span>
+<span class="key-step-desc">보상 상자와 별도로 직접 상호작용</span>
+</li>
+<li>
+<span class="key-step-title">암호 확인</span>
+<span class="key-step-desc">상자 9개와 합쳐 총 15개</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>낭종을 완료해도 잔해를 지나치면 조각이 들어오지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>새 전환 · 잔해 획득 · 학살자 환영</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">길을 열고 잔해 구별하기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="길을 열고 잔해 구별하기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-2-v1" aria-selected="true" tabindex="0">검 춤사위</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-2-v2" aria-selected="false" tabindex="-1">잔해 더미</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-2-v3" aria-selected="false" tabindex="-1">학살자</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="검을 든 채 수정을 깨며 동굴 안으로 이동합니다 · 시루s">
+<img src="./images/cyst-1.webp" alt="검을 든 채 수정을 깨며 동굴 안으로 이동합니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>검을 든 채 수정을 깨며 동굴 안으로 이동합니다 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바닥의 부서진 장비 가까이에서 상호작용합니다 · 시루s">
+<img src="./images/cyst-2.webp" alt="바닥의 부서진 장비 가까이에서 상호작용합니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>바닥의 부서진 장비 가까이에서 상호작용합니다 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="뿌리 바로 옆에 묻힌 잔해도 확인하세요 · 시루s">
+<img src="./images/cyst-3.webp" alt="뿌리 바로 옆에 묻힌 잔해도 확인하세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>뿌리 바로 옆에 묻힌 잔해도 확인하세요 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="JdiwQy-P49E" data-yt-start="73" data-caption="시루s의 낭종 여섯 곳 순서 (시루s [Siru_s])">
+<img src="./images/yt_JdiwQy-P49E.jpg" alt="시루s의 낭종 여섯 곳 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:13부터</span>
+</button>
+<figcaption>시루s의 낭종 여섯 곳 순서 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=73s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="h_378vuTFdo" data-yt-start="16" data-caption="비겜홀리의 낭종별 진입로와 잔해 (비겜홀리(vg홀리))">
+<img src="./images/yt_h_378vuTFdo.jpg" alt="비겜홀리의 낭종별 진입로와 잔해 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:16부터</span>
+</button>
+<figcaption>비겜홀리의 낭종별 진입로와 잔해 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=h_378vuTFdo&amp;t=16s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>새가 멈춘 봉인 앞에서는 문에 표시된 것과 같은 문양을 주변에서 찾아 쏘세요. 낭종을 끝내고 미카-10에게 돌아가 다음 의뢰를 받습니다.</li>
+<li>두 종류를 모두 열었다면 가는 길에 빛나는 새와 상호작용해 전환할 수 있습니다. 착륙은 검 춤사위와 나방에 잠식된 동굴, 개화는 강렬한 빛과 학살자, 교착은 공중전 고수와 숨 막히는 어둠이 한 쌍입니다.</li>
+<li><a href="#cysts">낭종별 잔해 사진 6장</a>을 비교해 고철 더미를 조사하세요. 검 춤사위와 나방에 잠식된 동굴은 보스에게 가기 전에 챙깁니다. 학살자에서는 여행자의 환영도 같이 얻을 수 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>화력팀장은 목적지의 낭종 이름을 읽고 모두 도착한 뒤 진행하세요.</li>
+<li>혼자라면 퀘스트를 처음 깨는 동안 잔해도 챙기세요. 놓친 곳은 나중에 지도에서 다시 추적할 수 있습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>낭종 완료 업적과 잔해 수집 업적이 따로 있습니다. 조각이 모자라면 누군가에게는 쓰레기지만… 업적을 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>분열지에서 전설 무기 꺼내기</h2>
+<p class="section-lead">조각 15개가 합쳐진 뒤 교착에서 출발합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">발사 기지 장벽 안으로 들어가 <mark>화물 위 금색 상자</mark>를 엽니다.</p>
+<p class="key-roles">각자 암호 확인 · 한 명이 계단 입구 표시</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">암호 확인</span>
+<span class="key-step-desc">소지품에서 잃어버린 암호 코드 찾기</span>
+</li>
+<li>
+<span class="key-step-title">장벽 진입</span>
+<span class="key-step-desc">교착에서 분열지로 가는 통로 선택</span>
+</li>
+<li>
+<span class="key-step-title">전설 획득</span>
+<span class="key-step-desc">계단을 올라 금색 상자 열기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>암호가 완성되지 않으면 상자를 열 수 없습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>조각 15 · 장벽 안 · 기본 모델</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">교착에서 분열지로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="교착에서 분열지로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-3-v1" aria-selected="true" tabindex="0">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-3-v2" aria-selected="false" tabindex="-1">입구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-3-v3" aria-selected="false" tabindex="-1">전설 상자</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="교착에서 시작해 장벽 안으로 이동합니다 · 시루s">
+<img src="./images/legend-1.webp" alt="교착에서 시작해 장벽 안으로 이동합니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>교착에서 시작해 장벽 안으로 이동합니다 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="장벽 하단의 어두운 통로 입구 · 시루s">
+<img src="./images/legend-2.webp" alt="장벽 하단의 어두운 통로 입구" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>장벽 하단의 어두운 통로 입구 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="장벽 안에서 암호 코드를 사용하는 상자 · 시루s">
+<img src="./images/legend-3.webp" alt="장벽 안에서 암호 코드를 사용하는 상자" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>장벽 안에서 암호 코드를 사용하는 상자 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="sfv5arftUW0" data-yt-start="33" data-caption="교착에서 전설 상자까지 (시루s [Siru_s])">
+<img src="./images/yt_sfv5arftUW0.jpg" alt="교착에서 전설 상자까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:33부터</span>
+</button>
+<figcaption>교착에서 전설 상자까지 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=sfv5arftUW0&amp;t=33s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="h_378vuTFdo" data-yt-start="220" data-caption="장벽 안 계단과 상자 위치 (비겜홀리(vg홀리))">
+<img src="./images/yt_h_378vuTFdo.jpg" alt="장벽 안 계단과 상자 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:40부터</span>
+</button>
+<figcaption>장벽 안 계단과 상자 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=h_378vuTFdo&amp;t=220s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>교착에서 녹슨 장벽 쪽으로 가세요. 벽 아래 뚫린 입구로 들어가 계단을 오르고 푸른 조명이 보이는 통로를 따라갑니다.</li>
+<li>큰 금속 상자 위에 놓인 금색 궤짝을 열면 전설 자동 소총과 기본 모델 업적을 받습니다. 여기서 얻은 무기의 바탕색은 보라색입니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>먼저 찾은 사람이 장벽 입구에 서서 위치를 알려 주세요.</li>
+<li>혼자라면 계단을 지난 뒤 화물 상자 위쪽을 확인하세요. 전설 상자는 설산에 오르기 전에 나옵니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>이곳에서 얻는 전설과 마지막에 얻는 경이는 이름이 똑같습니다. 기본 모델 업적을 받았다면 티끌과 환영을 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-4" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">4단계</span>
+<div>
+<h2>여행자의 환영 8개와 전복 보스 9명</h2>
+<p class="section-lead">암호 조각과 별개로 모읍니다. 지역 상자나 낭종을 도는 도중에 얻어도 됩니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">환영 여덟 개와 보스 아홉 명으로 <mark>빛의 티끌 17개</mark>를 모읍니다.</p>
+<p class="key-roles">전복 이벤트 분담 · 보스가 쓰러진 곳에 모이기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">환영 8개 찾기</span>
+<span class="key-step-desc">작은 흰 구체를 찾아 직접 수집</span>
+</li>
+<li>
+<span class="key-step-title">전복 3단계 완료</span>
+<span class="key-step-desc">해당 지역의 마지막 보스 등장</span>
+</li>
+<li>
+<span class="key-step-title">보스별 티끌 회수</span>
+<span class="key-step-desc">지역마다 서로 다른 세 명씩 확인</span>
+</li>
+<li>
+<span class="key-step-title">소지품 확인</span>
+<span class="key-step-desc">태고의 빛 티끌로 바뀌면 완료</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>같은 보스를 반복해도 새 티끌을 얻지 못합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>환영 8 · 보스 이름 확인 · 티끌 수거</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">티끌의 두 출처</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="티끌의 두 출처 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-4-v1" aria-selected="true" tabindex="0">필요 개수</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-4-v2" aria-selected="false" tabindex="-1">여행자의 환영</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-4-v3" aria-selected="false" tabindex="-1">전복 보스</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전복 보스 9명과 여행자의 환영 8개 · 시루s">
+<img src="./images/motes-1.webp" alt="전복 보스 9명과 여행자의 환영 8개" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>전복 보스 9명과 여행자의 환영 8개 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바닥과 절벽에서 이런 흰 구체를 찾습니다 · 시루s">
+<img src="./images/motes-2.webp" alt="바닥과 절벽에서 이런 흰 구체를 찾습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>바닥과 절벽에서 이런 흰 구체를 찾습니다 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전복 마지막 단계의 보스를 처치한 자리에서 티끌을 챙기세요 · 시루s">
+<img src="./images/motes-3.webp" alt="전복 마지막 단계의 보스를 처치한 자리에서 티끌을 챙기세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>전복 마지막 단계의 보스를 처치한 자리에서 티끌을 챙기세요 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="qyvdl4PwXFM" data-yt-start="76" data-caption="잃어버린 도시에서 환영 수집 시작 (시루s [Siru_s])">
+<img src="./images/yt_qyvdl4PwXFM.jpg" alt="잃어버린 도시에서 환영 수집 시작 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:16부터</span>
+</button>
+<figcaption>잃어버린 도시에서 환영 수집 시작 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=76s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="qyvdl4PwXFM" data-yt-start="289" data-caption="학살자 깊은 곳의 환영 (시루s [Siru_s])">
+<img src="./images/yt_qyvdl4PwXFM.jpg" alt="학살자 깊은 곳의 환영 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:49부터</span>
+</button>
+<figcaption>학살자 깊은 곳의 환영 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=289s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="d1xeZRQv5yc" data-yt-start="0" data-caption="전복 진행과 보스 업적 확인 (시루s [Siru_s])">
+<img src="./images/yt_d1xeZRQv5yc.jpg" alt="전복 진행과 보스 업적 확인 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>전복 진행과 보스 업적 확인 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=d1xeZRQv5yc" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="4단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-4-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-4-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><a href="#visions">환영 8곳의 지도와 사진</a>을 보며 작은 여행자 모양 구체를 수집하세요. 은둔의 환영은 학살자 낭종을 선택해야 합니다.</li>
+<li>착륙·개화·교착에서 이벤트를 끝내고 적과 상자를 찾아 전복 1~3단계를 모두 채우세요. 그 뒤에 나오는 마지막 보스를 잡고 쓰러진 자리 주변의 빛의 티끌까지 확인하세요.</li>
+<li>착륙은 이르 오크마르·놀라크·마루크, 개화는 복셀로스·콜론·코프틱스, 교착은 루나·라스카·악사에니아입니다. <a href="#sec-checklist">체크리스트에 보스별로 표시</a>하세요.</li>
+<li>열일곱 번째를 얻으면 기존 티끌 더미가 사라지고 태고의 빛 티끌이 됩니다. 소지품에 이미 있다면 마지막 방으로 이동하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>이벤트를 나눠 진행하되 마지막 보스가 나오면 모여서 이름을 확인하세요.</li>
+<li>혼자라면 미카-10이 전복 상자를 요구할 때 해당 지역의 보스전까지 함께 마치세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>업적에 처치 기록이 있어도 티끌을 주웠는지 따로 보세요. 환영을 모두 모았는데 부족하면 회수 여부가 불확실한 보스부터 다시 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-5" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">5단계</span>
+<div>
+<h2>잃어버린 도시에서 경이 상자 열기</h2>
+<p class="section-lead">창백한 심장의 잃어버린 도시로 돌아가 옛 탑의 단상이 늘어선 방을 찾습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">받침대 여덟 곳에 환영을 놓고 <mark>태고의 빛 티끌</mark>로 상자를 엽니다.</p>
+<p class="key-roles">각자 환영 배치 · 비어 있는 자리 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">옛 탑으로 이동</span>
+<span class="key-step-desc">고스트 근처에서 옆 통로로 들어가기</span>
+</li>
+<li>
+<span class="key-step-title">환영 놓기</span>
+<span class="key-step-desc">받침대 여덟 곳을 돌며 각각 상호작용</span>
+</li>
+<li>
+<span class="key-step-title">상자 열기</span>
+<span class="key-step-desc">방 안 물가의 금색 상자를 열고 경이 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>받침대가 하나라도 비면 경이 상자가 나타나지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>빈자리 확인 · 상자 생성 · 경이 획득</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">옛 탑의 마지막 방</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="옛 탑의 마지막 방 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-5-v1" aria-selected="true" tabindex="0">진입로</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-5-v2" aria-selected="false" tabindex="-1">받침대</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-khvostov-5-v3" aria-selected="false" tabindex="-1">경이 상자</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="옛 탑의 옆 통로를 따라 안으로 들어갑니다 · Shacknews">
+<img src="./images/exotic-1.jpg" alt="옛 탑의 옆 통로를 따라 안으로 들어갑니다" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>옛 탑의 옆 통로를 따라 안으로 들어갑니다 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="가장자리의 빈 받침대에 여행자의 환영을 놓으세요 · 시루s">
+<img src="./images/exotic-2.webp" alt="가장자리의 빈 받침대에 여행자의 환영을 놓으세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>가장자리의 빈 받침대에 여행자의 환영을 놓으세요 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-khvostov-5-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="물이 고인 방에 나타난 금색 상자 · 시루s">
+<img src="./images/exotic-3.webp" alt="물이 고인 방에 나타난 금색 상자" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>물이 고인 방에 나타난 금색 상자 · 시루s (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="sfv5arftUW0" data-yt-start="103" data-caption="옛 탑에서 환영 놓고 경이 무기 받기 (시루s [Siru_s])">
+<img src="./images/yt_sfv5arftUW0.jpg" alt="옛 탑에서 환영 놓고 경이 무기 받기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:43부터</span>
+</button>
+<figcaption>옛 탑에서 환영 놓고 경이 무기 받기 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=sfv5arftUW0&amp;t=103s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="5단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-5-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-5-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-5-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>고스트가 있는 곳에서 옛 탑의 왼쪽 통로를 따라가세요. 바닥에 물이 고이고 꽃이 핀 방에 낮은 사각 받침대가 줄지어 있습니다.</li>
+<li>여행자의 환영을 하나씩 올립니다. 모두 놓고 나타난 금색 상자에서 태고의 빛 티끌을 사용하세요. 최고의 친구 업적과 노란색 경이 무기를 확인합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-5-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>이미 끝낸 사람은 통로 입구를 표시해 주세요. 획득할 사람은 비어 있는 단상을 하나씩 확인합니다.</li>
+<li>혼자라면 벽을 따라 한 바퀴 돌며 환영이 떠 있지 않은 자리를 채우세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>상자만 보이고 열리지 않으면 기본 모델 업적과 태고의 빛 티끌을 확인하세요. 둘 다 있다면 상자 옆과 뒤로 돌아 상호작용 지점을 바꿔 보세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>지역 상자 9곳 · 낭종 잔해 6곳 · 여행자의 환영 8곳</h2>
+<p class="section-lead">각 카드의 그림을 눌러 확대하세요. 번호는 시루s 영상의 순서입니다. 전복 보스 9명은 아래 체크리스트에 따로 있습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card" id="regions">
+<h3>상자 1 · 착륙 폭포 뒤 방</h3>
+<p>큰 폭포를 마주 보고 왼쪽 나무를 타고 올라갑니다. 절벽 위 건물의 뚫린 구멍 안으로 들어가세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=224s">영상 3:44</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 1 · 착륙 폭포 뒤 방 진행 화면 · 시루s">
+<img src="./images/find-1.webp" alt="상자 1 · 착륙 폭포 뒤 방 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 1 · 착륙 폭포 뒤 방 찾는 위치 · Shacknews">
+<img src="./images/find-2.jpg" alt="상자 1 · 착륙 폭포 뒤 방 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 2 · 착륙 동굴 바닥 턱</h3>
+<p>독수리 모양 산 아래 동굴에서 깊은 구멍을 내려다보세요. 바닥까지 떨어지기 전에 벽에 난 턱으로 꺾습니다. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=264s">영상 4:24</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 2 · 착륙 동굴 바닥 턱 진행 화면 · 시루s">
+<img src="./images/find-3.webp" alt="상자 2 · 착륙 동굴 바닥 턱 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 2 · 착륙 동굴 바닥 턱 찾는 위치 · Shacknews">
+<img src="./images/find-4.jpg" alt="상자 2 · 착륙 동굴 바닥 턱 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 3 · 착륙 다리 밑</h3>
+<p>동쪽 다리에서 옆으로 몸을 빼고 아래를 보세요. 폭포 뒤 벽과 다리 사이에 착지합니다. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=297s">영상 4:57</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 3 · 착륙 다리 밑 진행 화면 · 시루s">
+<img src="./images/find-5.webp" alt="상자 3 · 착륙 다리 밑 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 3 · 착륙 다리 밑 찾는 위치 · Shacknews">
+<img src="./images/find-6.jpg" alt="상자 3 · 착륙 다리 밑 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 4 · 개화 나무 위</h3>
+<p>척결 시작 지점의 빛기둥 위로 뻗은 나무에 올라갑니다. 잎 사이 굵은 가지를 보세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=333s">영상 5:33</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 4 · 개화 나무 위 진행 화면 · 시루s">
+<img src="./images/find-7.webp" alt="상자 4 · 개화 나무 위 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 4 · 개화 나무 위 찾는 위치 · Shacknews">
+<img src="./images/find-8.jpg" alt="상자 4 · 개화 나무 위 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 5 · 개화 바위 뒤</h3>
+<p>지역 가장자리 절벽으로 가세요. 큰 바위와 바위 사이의 풀밭에 놓여 있습니다. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=359s">영상 5:59</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 5 · 개화 바위 뒤 진행 화면 · 시루s">
+<img src="./images/find-9.webp" alt="상자 5 · 개화 바위 뒤 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 5 · 개화 바위 뒤 찾는 위치 · Shacknews">
+<img src="./images/find-10.jpg" alt="상자 5 · 개화 바위 뒤 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 6 · 개화 바위 미로</h3>
+<p>좁은 바위 미로에 들어가 높은 바위턱으로 올라가세요. 맞은편의 작은 홈을 살핍니다. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=376s">영상 6:16</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 6 · 개화 바위 미로 진행 화면 · 시루s">
+<img src="./images/find-11.webp" alt="상자 6 · 개화 바위 미로 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 6 · 개화 바위 미로 찾는 위치 · Shacknews">
+<img src="./images/find-12.jpg" alt="상자 6 · 개화 바위 미로 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 7 · 교착 흰 건물</h3>
+<p>북동쪽 흰 계단식 구조물을 올라가세요. 꼭대기 기둥 옆에서 찾습니다. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=405s">영상 6:45</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 7 · 교착 흰 건물 진행 화면 · 시루s">
+<img src="./images/find-13.webp" alt="상자 7 · 교착 흰 건물 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 7 · 교착 흰 건물 찾는 위치 · Shacknews">
+<img src="./images/find-14.jpg" alt="상자 7 · 교착 흰 건물 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 8 · 교착 벽 틈</h3>
+<p>잊혀진 구역 표시 옆에서 오른쪽 통로로 들어갑니다. 바위벽 옆 좁은 구멍을 찾으세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=436s">영상 7:16</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 8 · 교착 벽 틈 진행 화면 · 시루s">
+<img src="./images/find-15.webp" alt="상자 8 · 교착 벽 틈 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 8 · 교착 벽 틈 찾는 위치 · Shacknews">
+<img src="./images/find-16.jpg" alt="상자 8 · 교착 벽 틈 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>상자 9 · 교착 협곡</h3>
+<p>협곡 위에서 아래를 살펴 벽 중간에 가로로 파인 부분을 찾습니다. 돌출된 발판을 밟고 내려가세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=459s">영상 7:39</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 9 · 교착 협곡 진행 화면 · 시루s">
+<img src="./images/find-17.webp" alt="상자 9 · 교착 협곡 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 9 · 교착 협곡 찾는 위치 · Shacknews">
+<img src="./images/find-18.jpg" alt="상자 9 · 교착 협곡 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card" id="cysts">
+<h3>잔해 1 · 검 춤사위</h3>
+<p>착륙 → 굴절. 오우거와 수정 세 개가 있는 두 번째 큰 방에서 아래로 내려갑니다. 검으로 입구를 막은 껍질을 깨세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=73s">영상 1:13</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 1 · 검 춤사위 진행 화면 · 시루s">
+<img src="./images/find-19.webp" alt="잔해 1 · 검 춤사위 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 1 · 검 춤사위 찾는 위치 · Shacknews">
+<img src="./images/find-20.jpg" alt="잔해 1 · 검 춤사위 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>잔해 2 · 강렬한 빛</h3>
+<p>개화 → 은둔. 보스를 잡고 네모난 돌이 있는 보랏빛 동굴로 들어가자마자 왼쪽을 살피세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=126s">영상 2:06</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 2 · 강렬한 빛 진행 화면 · 시루s">
+<img src="./images/find-21.webp" alt="잔해 2 · 강렬한 빛 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 2 · 강렬한 빛 찾는 위치 · Shacknews">
+<img src="./images/find-22.jpg" alt="잔해 2 · 강렬한 빛 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>잔해 3 · 공중전 고수</h3>
+<p>교착 → 분열지. 마법사를 잡고 용암에 반쯤 잠긴 보라색 돌을 밟아 건넙니다. 다음 비탈 직전 오른쪽에 있습니다. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=143s">영상 2:23</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 3 · 공중전 고수 진행 화면 · 시루s">
+<img src="./images/find-23.webp" alt="잔해 3 · 공중전 고수 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 3 · 공중전 고수 찾는 위치 · Shacknews">
+<img src="./images/find-24.jpg" alt="잔해 3 · 공중전 고수 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>잔해 4 · 나방에 잠식된 동굴</h3>
+<p>착륙 → 굴절. 첫 오우거가 서 있던 단상 바로 아래로 내려가 작은 굴을 조사하세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=174s">영상 2:54</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 4 · 나방에 잠식된 동굴 진행 화면 · 시루s">
+<img src="./images/find-25.webp" alt="잔해 4 · 나방에 잠식된 동굴 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 4 · 나방에 잠식된 동굴 찾는 위치 · Shacknews">
+<img src="./images/find-26.jpg" alt="잔해 4 · 나방에 잠식된 동굴 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>잔해 5 · 학살자</h3>
+<p>개화 → 은둔. 보스방에서 나무뿌리 뒤의 굴로 들어갑니다. 두 번째 뿌리 뒤 바닥에서 잔해를 줍고 위쪽 구멍에서 환영도 찾으세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=189s">영상 3:09</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 5 · 학살자 진행 화면 · 시루s">
+<img src="./images/find-27.webp" alt="잔해 5 · 학살자 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 5 · 학살자 찾는 위치 · Shacknews">
+<img src="./images/find-28.jpg" alt="잔해 5 · 학살자 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>잔해 6 · 숨 막히는 어둠</h3>
+<p>교착 → 분열지. 보스 처치 후 중앙에서 천장에 기울어진 보라색 구조물을 봅니다. 그 아래 굴을 지나 틈으로 내려가 오른쪽 안쪽을 확인하세요. <a href="https://www.youtube.com/watch?v=JdiwQy-P49E&amp;t=207s">영상 3:27</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 6 · 숨 막히는 어둠 진행 화면 · 시루s">
+<img src="./images/find-29.webp" alt="잔해 6 · 숨 막히는 어둠 진행 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="잔해 6 · 숨 막히는 어둠 찾는 위치 · Shacknews">
+<img src="./images/find-30.jpg" alt="잔해 6 · 숨 막히는 어둠 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card" id="visions">
+<h3>환영 1 · 잃어버린 도시</h3>
+<p>미카-10 아래 통로를 따라 옥상으로 갑니다. 오른쪽의 빨간 표시가 있는 매달린 발판을 밟고 건너가 맞은편 폭포를 보세요. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=76s">영상 1:16</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 1 · 잃어버린 도시 지도 · Gamerpillar">
+<img src="./images/find-31.webp" alt="환영 1 · 잃어버린 도시 지도" class="zoomable-img" loading="lazy" width="1024" height="568" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 1 · 잃어버린 도시 찾는 위치 · Shacknews">
+<img src="./images/find-32.jpg" alt="환영 1 · 잃어버린 도시 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 2 · 착륙</h3>
+<p>순간이동 직후 왼쪽 낭떠러지를 내려다보세요. 발아래 폭포 밑 바위에 흰 구체가 있습니다. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=141s">영상 2:21</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 2 · 착륙 지도 · Gamerpillar">
+<img src="./images/find-33.webp" alt="환영 2 · 착륙 지도" class="zoomable-img" loading="lazy" width="1024" height="561" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 2 · 착륙 찾는 위치 · 시루s">
+<img src="./images/find-34.webp" alt="환영 2 · 착륙 찾는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 3 · 굴절</h3>
+<p>착륙에서 굴절의 굽은 동굴을 통과하세요. 왼쪽에 오우거가 있고 정면에 폭포가 보이는 곳에서 절벽 아래 턱으로 내려갑니다. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=153s">영상 2:33</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 3 · 굴절 지도 · Gamerpillar">
+<img src="./images/find-35.webp" alt="환영 3 · 굴절 지도" class="zoomable-img" loading="lazy" width="1024" height="564" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 3 · 굴절 찾는 위치 · Shacknews">
+<img src="./images/find-36.jpg" alt="환영 3 · 굴절 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 4 · 개화</h3>
+<p>분열지로 가는 동굴 입구를 바라보고 오른쪽의 큰 나무를 오릅니다. 굵은 가지가 갈라지는 곳에 있습니다. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=247s">영상 4:07</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 4 · 개화 지도 · Gamerpillar">
+<img src="./images/find-37.webp" alt="환영 4 · 개화 지도" class="zoomable-img" loading="lazy" width="1024" height="564" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 4 · 개화 찾는 위치 · Shacknews">
+<img src="./images/find-38.jpg" alt="환영 4 · 개화 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 5 · 은둔</h3>
+<p>학살자 보스방 뒤쪽 뿌리 사이로 갑니다. 잔해 더미가 있는 굴에서 위를 봐야 합니다. 벽 위쪽 구멍으로 올라가세요. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=289s">영상 4:49</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 5 · 은둔 지도 · Gamerpillar">
+<img src="./images/find-39.webp" alt="환영 5 · 은둔 지도" class="zoomable-img" loading="lazy" width="1024" height="525" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 5 · 은둔 찾는 위치 · Shacknews">
+<img src="./images/find-40.jpg" alt="환영 5 · 은둔 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 6 · 분열지</h3>
+<p>눈 덮인 산 정상을 향해 올라가세요. 다시 산속으로 들어가는 건물 앞에서 왼쪽 위성 접시 뒷면을 확인하세요. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=384s">영상 6:24</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 6 · 분열지 지도 · Gamerpillar">
+<img src="./images/find-41.webp" alt="환영 6 · 분열지 지도" class="zoomable-img" loading="lazy" width="1024" height="553" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 6 · 분열지 찾는 위치 · 시루s">
+<img src="./images/find-42.webp" alt="환영 6 · 분열지 찾는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 7 · 교착</h3>
+<p>북동쪽 흰 계단식 구조물을 올라가세요. 정상의 큰 고리 안에 떠 있습니다. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=648s">영상 10:48</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 7 · 교착 지도 · Gamerpillar">
+<img src="./images/find-43.webp" alt="환영 7 · 교착 지도" class="zoomable-img" loading="lazy" width="1024" height="582" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 7 · 교착 찾는 위치 · 시루s">
+<img src="./images/find-44.webp" alt="환영 7 · 교착 찾는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>환영 8 · 위반</h3>
+<p>모래폭풍 속 건물에서 위층 발코니로 올라가 오른쪽 문을 지납니다. 검은 기둥 네 개가 선 방 왼쪽의 나무 뒤를 확인하세요. <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=675s">영상 11:15</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 8 · 위반 지도 · Gamerpillar">
+<img src="./images/find-45.webp" alt="환영 8 · 위반 지도" class="zoomable-img" loading="lazy" width="1024" height="585" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환영 8 · 위반 찾는 위치 · Shacknews">
+<img src="./images/find-46.jpg" alt="환영 8 · 위반 찾는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="qyvdl4PwXFM" data-yt-start="384" data-caption="분열지 설산 정상으로 오르는 긴 동선 (시루s [Siru_s])">
+<img src="./images/yt_qyvdl4PwXFM.jpg" alt="분열지 설산 정상으로 오르는 긴 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:24부터</span>
+</button>
+<figcaption>분열지 설산 정상으로 오르는 긴 동선 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=384s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="qyvdl4PwXFM" data-yt-start="675" data-caption="위반의 모래폭풍 속 통로 (시루s [Siru_s])">
+<img src="./images/yt_qyvdl4PwXFM.jpg" alt="위반의 모래폭풍 속 통로 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">11:15부터</span>
+</button>
+<figcaption>위반의 모래폭풍 속 통로 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=qyvdl4PwXFM&amp;t=675s" target="_blank" rel="noopener">YouTube에서 열기</a> (시루s [Siru_s])</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>최고의 친구</h3>
+</div>
+<p><strong>조건:</strong> 경이 무기 크보스토브 7G-0X를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 태고의 빛 티끌을 지닌 채 옛 탑의 금색 상자를 엽니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>크보스토브 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제의 무기로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 선봉대 작전, 갬빗, 시련의 장에서 얻고 이 무기로 적을 처치합니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">지역 상자</span>
+<h3>금박 보물</h3>
+</div>
+<p><strong>조건:</strong> 모든 지역 상자를 찾으세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 세 지역에서 지도에 남은 상자 표식을 지우세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">잔해 더미</span>
+<h3>누군가에게는 쓰레기지만…</h3>
+</div>
+<p><strong>조건:</strong> 낭종 내부에서 잔해 더미를 모두 찾으세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 각 낭종에서 잔해를 직접 조사했는지 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">전설 무기</span>
+<h3>기본 모델</h3>
+</div>
+<p><strong>조건:</strong> 전설 무기 크보스토브 7G-0X를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 교착에서 분열지 장벽으로 들어가세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">여행자의 환영</span>
+<h3>환상</h3>
+</div>
+<p><strong>조건:</strong> 여행자의 모든 환영을 수집하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 학살자의 나무뿌리 위쪽까지 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">전복 · 착륙</span>
+<h3>탑 방어병</h3>
+</div>
+<p><strong>조건:</strong> 착륙에서 보스 셋을 모두 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 이르 오크마르 · 놀라크 · 마루크 처치 후 각자 티끌까지 챙깁니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">전복 · 개화</span>
+<h3>분지 싸움꾼</h3>
+</div>
+<p><strong>조건:</strong> 개화에서 보스 셋을 모두 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 복셀로스 · 콜론 · 코프틱스 처치 후 각자 티끌까지 챙깁니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">전복 · 교착</span>
+<h3>황무지 전사</h3>
+</div>
+<p><strong>조건:</strong> 교착에서 보스 셋을 모두 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 루나 · 라스카 · 악사에니아 처치 후 각자 티끌까지 챙깁니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘크보스토브 7G-0X’ 획득과 강화</h2>
+<p class="section-lead">두 상자에서 하나씩 받습니다. 경이 무기는 마지막에 잃어버린 도시에서 얻습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="크보스토브 7G-0X 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="크보스토브 7G-0X 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>크보스토브 7G-0X (물리 경이 자동 소총)</h3>
+<p>암호 조각 15개로 분열지에서 전설 무기를 얻습니다. 환영 8개를 배치하고 태고의 빛 티끌로 경이 상자를 여세요.</p>
+<ul class="bullet-list">
+<li>전설과 경이의 획득 여부는 각각 기본 모델과 최고의 친구 업적으로 구별하세요.</li>
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li><strong>옳은 선택:</strong> 이 무기로 일곱 번째 탄환을 발사할 때마다 근처 대상으로 튕깁니다.</li>
+<li><strong>눈을 뜨세요, 수호자:</strong> 힘의 보주를 획득하면 이 무기의 다음 도탄 사격 몇 발이 더 많은 피해를 입히고 대상 사이에서 더 많이 튕깁니다.</li>
+<li><strong>촉매제 효과 소모 보주:</strong> 지속 피해를 주면 힘의 보주가 생성됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=4129629253">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>크보스토브 7G-0X 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 48 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (5)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 지역 상자 9개에서 암호 조각 모으기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 낭종 6곳의 잔해 더미</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 분열지에서 전설 무기 꺼내기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-4" /><span>4단계 · 여행자의 환영 8개와 전복 보스 9명</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-5" /><span>5단계 · 잃어버린 도시에서 경이 상자 열기</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>수집 23곳 (23)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>상자 1 · 착륙 폭포 뒤 방</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>상자 2 · 착륙 동굴 바닥 턱</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>상자 3 · 착륙 다리 밑</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>상자 4 · 개화 나무 위</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>상자 5 · 개화 바위 뒤</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>상자 6 · 개화 바위 미로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-7" /><span>상자 7 · 교착 흰 건물</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-8" /><span>상자 8 · 교착 벽 틈</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-9" /><span>상자 9 · 교착 협곡</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-10" /><span>잔해 1 · 검 춤사위</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-11" /><span>잔해 2 · 강렬한 빛</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-12" /><span>잔해 3 · 공중전 고수</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-13" /><span>잔해 4 · 나방에 잠식된 동굴</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-14" /><span>잔해 5 · 학살자</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-15" /><span>잔해 6 · 숨 막히는 어둠</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-16" /><span>환영 1 · 잃어버린 도시</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-17" /><span>환영 2 · 착륙</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-18" /><span>환영 3 · 굴절</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-19" /><span>환영 4 · 개화</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-20" /><span>환영 5 · 은둔</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-21" /><span>환영 6 · 분열지</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-22" /><span>환영 7 · 교착</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-23" /><span>환영 8 · 위반</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>전복 보스 · 빛의 티끌 회수 (9)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="boss-2582316948-1" /><span>착륙 · 이르 오크마르</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-2582316948-2" /><span>착륙 · 놀라크</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-2582316948-3" /><span>착륙 · 마루크</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-65210472-1" /><span>개화 · 복셀로스</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-65210472-2" /><span>개화 · 콜론</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-65210472-3" /><span>개화 · 코프틱스</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-774695012-1" /><span>교착 · 루나</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-774695012-2" /><span>교착 · 라스카</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="boss-774695012-3" /><span>교착 · 악사에니아</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (9)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2978537856" /><span>최고의 친구</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1122225175" /><span>크보스토브 촉매제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4196481697" /><span>금박 보물</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-442463428" /><span>누군가에게는 쓰레기지만…</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2015263027" /><span>기본 모델</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1733260152" /><span>환상</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2582316948" /><span>탑 방어병</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-65210472" /><span>분지 싸움꾼</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-774695012" /><span>황무지 전사</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;크보스토브 7G-0X&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 암호 코드와 티끌, 두 상자 위치:</strong> <a href="https://www.shacknews.com/article/140289/unlock-khvostov-7g-0x-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/140289/unlock-khvostov-7g-0x-destiny-2</a></li>
+<li><strong>GamesRadar+ · 지역 상자와 낭종 속 잔해:</strong> <a href="https://www.gamesradar.com/games/destiny/destiny-2-lost-encryption-bits/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/games/destiny/destiny-2-lost-encryption-bits/</a></li>
+<li><strong>GamesRadar+ · 전설과 경이 등급의 획득 조건:</strong> <a href="https://www.gamesradar.com/games/destiny/destiny-2-khvostov/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/games/destiny/destiny-2-khvostov/</a></li>
+<li><strong>Gamerpillar · 여행자의 환영 8곳 지도:</strong> <a href="https://gamerpillar.com/destiny-2-all-8-visions-of-the-traveler-location-visionary-triumph-guide/" target="_blank" rel="noopener noreferrer">https://gamerpillar.com/destiny-2-all-8-visions-of-the-traveler-location-visionary-triumph-guide/</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/xenophage.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>제노파지 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="제노파지 획득 공략. 석상 넷을 켜서 여정을 시작합니다. 빛의 닻과 잊혀진 구역을 돌고 이단의 구덩이에서 볼마르를 처치하세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="제노파지 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="제노파지 획득 공략. 석상 넷을 켜서 여정을 시작합니다. 빛의 닻과 잊혀진 구역을 돌고 이단의 구덩이에서 볼마르를 처치하세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/xenophage/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/xenophage/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_xenophage_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">제노파지</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">석상·등잔</a>
+<a href="#sec-step-2">문자판 4곳</a>
+<a href="#sec-step-3">비밀문</a>
+<a href="#sec-step-4">볼마르</a>
+<a href="#sec-chests">등잔 6곳</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/14</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="제노파지 경이 기관총 · 번지">
+<img src="./images/weapon.jpg" alt="제노파지 경이 기관총" class="zoomable-img" fetchpriority="high" width="1920" height="1051" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">섀도우킵 팩 · 경이 퀘스트</span>
+</div>
+<h1>제노파지 경이 퀘스트 공략</h1>
+<p class="hero-desc">석상 넷을 켜서 여정을 시작합니다. 빛의 닻과 잊혀진 구역을 돌고 이단의 구덩이에서 볼마르를 처치하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>4구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>달</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>제노파지</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘여정’ 퀘스트를 추적하세요. 목표 보상은 경이 기관총 ‘제노파지’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>달의 안식처에서 에리스 몬 옆 차원문이 열렸으면 통과합니다. 닫혀 있으면 슬픔의 안식처에서 진홍빛 요새 정문으로 진입하세요.</li>
+<li>첫 갈림길에서 왼쪽 녹색 통로로 들어갑니다. 영속의 심연에 진입하면 오른쪽 벽 위의 뚫린 통로로 뛰어올라 피라미드가 보이는 난간을 찾으세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>문자판에는 한 발씩 나가는 무기를 준비합니다. 폭발이나 도탄으로 옆 칸까지 맞히지 않게 주의하세요.</li>
+<li>후반에는 <a href="../../dungeons/pit-of-heresy/">이단의 구덩이</a>에 들어갑니다. 일반 난이도에서 물리 무기 하나와 서로 다른 속성의 에너지 무기, 파워 무기를 준비하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">제노파지 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">석상</th>
+<td>피라미드가 보이는 방에 네 개</td>
+<td>모두 켜지면 중앙에 퀘스트 상자 출현</td>
+</tr>
+<tr>
+<th scope="row">불꽃</th>
+<td>빛의 닻에서 들어 올려 등잔에 사용</td>
+<td>첫 점화부터 횃불 운반자 시간이 흐르고 다음 등잔을 켤 때마다 갱신</td>
+</tr>
+<tr>
+<th scope="row">문자판</th>
+<td>달의 잊혀진 구역 보상 상자를 지난 출구</td>
+<td>위에 표시된 목표 문양으로 아홉 칸 통일</td>
+</tr>
+<tr>
+<th scope="row">공포</th>
+<td>볼마르 방에서 화면의 효과 확인</td>
+<td>불꽃을 넣을 구석과 공격 속성을 결정</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>여정 시작과 빛의 닻 등잔 6곳</h2>
+<p class="section-lead">석상을 건드리기 전에 입구를 등지고 피라미드를 바라보세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">석상 상자에서 여정을 받고 <mark>등잔 여섯 곳</mark>을 순서대로 켭니다.</p>
+<p class="key-roles">1명 조작 · 나머지는 다음 등잔 안내</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">석상 켜기</span>
+<span class="key-step-desc">오른쪽 앞 → 왼쪽 안 → 오른쪽 안 → 왼쪽 앞</span>
+</li>
+<li>
+<span class="key-step-title">여정 받기</span>
+<span class="key-step-desc">방 가운데 생긴 상자를 직접 열기</span>
+</li>
+<li>
+<span class="key-step-title">등잔 6곳 켜기</span>
+<span class="key-step-desc">빛의 닻 몰락자 야영지에서 출발</span>
+</li>
+<li>
+<span class="key-step-title">불꽃 반납</span>
+<span class="key-step-desc">출발 지점 근처 군체 기둥에 넣기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>제한 시간이 끝나면 불꽃을 다시 들어야 합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>석상 초기화 · 다음 등잔 · 기둥 반납</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">영속의 심연에서 여정 받기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="영속의 심연에서 여정 받기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-1-v1" aria-selected="true" tabindex="0">석상 순서</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-1-v2" aria-selected="false" tabindex="-1">진입로</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-1-v3" aria-selected="false" tabindex="-1">퀘스트 상자</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래가 입구, 위가 피라미드 방향입니다 · 비겜홀리">
+<img src="./images/light-1.webp" alt="아래가 입구, 위가 피라미드 방향입니다" class="zoomable-img" width="1312" height="1058" />
+</button>
+<figcaption>아래가 입구, 위가 피라미드 방향입니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="요새 내부 왼쪽 길로 들어갑니다 · 고미베어">
+<img src="./images/light-2.webp" alt="요새 내부 왼쪽 길로 들어갑니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>요새 내부 왼쪽 길로 들어갑니다 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="석상 네 개가 모두 켜진 뒤 난간을 등지고 가운데 상자를 엽니다 · 고미베어">
+<img src="./images/light-3.webp" alt="석상 네 개가 모두 켜진 뒤 난간을 등지고 가운데 상자를 엽니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>석상 네 개가 모두 켜진 뒤 난간을 등지고 가운데 상자를 엽니다 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">빛의 닻에서 한 바퀴</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="빛의 닻에서 한 바퀴 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-2-v1" aria-selected="true" tabindex="0">출발</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-2-v2" aria-selected="false" tabindex="-1">옥상</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-2-v3" aria-selected="false" tabindex="-1">반납</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="몰락자 건물 안 불꽃과 첫 그릇 · 고미베어">
+<img src="./images/light-4.webp" alt="몰락자 건물 안 불꽃과 첫 그릇" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>몰락자 건물 안 불꽃과 첫 그릇 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 그릇이 있는 둥근 지붕 · 고미베어">
+<img src="./images/light-5.webp" alt="마지막 그릇이 있는 둥근 지붕" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>마지막 그릇이 있는 둥근 지붕 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="불꽃을 넣을 군체 기둥 · 고미베어">
+<img src="./images/light-6.webp" alt="불꽃을 넣을 군체 기둥" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>불꽃을 넣을 군체 기둥 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="45" data-caption="영속의 심연과 석상 순서 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="영속의 심연과 석상 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:45부터</span>
+</button>
+<figcaption>영속의 심연과 석상 순서 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=45s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="87" data-caption="등잔 6곳과 마지막 기둥 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="등잔 6곳과 마지막 기둥 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:27부터</span>
+</button>
+<figcaption>등잔 6곳과 마지막 기둥 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=87s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>입구 가까이가 앞, 피라미드 쪽이 안입니다. 그림의 1~4번 순서로 상호작용한 뒤 상자에서 <strong>여정</strong>을 받으세요.</li>
+<li>안식처에서 빛의 닻으로 들어가 왼쪽 몰락자 야영지를 찾습니다. 앞쪽 낮은 건물 안에서 빛나는 불꽃을 들고 바로 옆 그릇부터 켜세요. 화면의 횃불 운반자 시간을 보면서 다음 그릇으로 갑니다.</li>
+<li><a href="#sec-chests">등잔 여섯 곳의 번호 사진</a>을 보면서 한 바퀴 돕니다. 마지막에는 처음 불꽃을 집은 건물 근처로 돌아와 표시가 뜨는 작은 군체 기둥에 넣으세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 석상과 등잔을 담당하고 나머지는 이동할 방향에 먼저 서 줍니다.</li>
+<li>혼자라면 불꽃을 들기 전에 무너진 구조물과 중앙 탑으로 올라갈 위치를 확인하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>하나라도 켜진 상태에서 정답을 다시 입력하면 결과가 달라집니다. 같은 지역에 다시 들어가 초기 상태를 확인하세요.</li>
+<li>여섯 번째 등잔에서 바로 떠나지 마세요. 기둥에 넣고 다음 목표를 확인해야 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>달의 잊혀진 구역 네 곳에서 길 조각 찾기</h2>
+<p class="section-lead">번호는 전화기처럼 맨 윗줄 왼쪽부터 1·2·3, 가운데 4·5·6, 아래 7·8·9입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">출구의 문자판을 풀고 <mark>조각 상자 네 개</mark>를 엽니다.</p>
+<p class="key-roles">1명만 사격 · 다른 사람은 번호 읽기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">K1 병참</span>
+<span class="key-step-desc">궁수의 시위 → 1 7 5 6</span>
+</li>
+<li>
+<span class="key-step-title">K1 교감 지구</span>
+<span class="key-step-desc">빛의 닻 → 7 9 2 2</span>
+</li>
+<li>
+<span class="key-step-title">K1 작업자 숙소</span>
+<span class="key-step-desc">지옥문 → 3 4 5 8 9 9 8 8</span>
+</li>
+<li>
+<span class="key-step-title">K1 계시</span>
+<span class="key-step-desc">슬픔의 안식처 → 6 4 5 5 4 2 8 5</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>오입력하면 초기 상태용 순서를 그대로 쓸 수 없습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>위 왼쪽 1 · 중앙 5 · 상자 확인</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구역별 입력 순서와 1~9번 배치. 위의 목표 문양에는 쏘지 않습니다 · 비겜홀리">
+<img src="./images/runes-1.webp" alt="구역별 입력 순서와 1~9번 배치. 위의 목표 문양에는 쏘지 않습니다" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+<figcaption>구역별 입력 순서와 1~9번 배치. 위의 목표 문양에는 쏘지 않습니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보상 상자 뒤쪽의 낮은 출구를 지나 벽을 확인하세요 · 고미베어">
+<img src="./images/runes-2.webp" alt="보상 상자 뒤쪽의 낮은 출구를 지나 벽을 확인하세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>보상 상자 뒤쪽의 낮은 출구를 지나 벽을 확인하세요 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="211" data-caption="K1 병참 문자판과 출구 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="K1 병참 문자판과 출구 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:31부터</span>
+</button>
+<figcaption>K1 병참 문자판과 출구 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=211s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="238" data-caption="K1 작업자 숙소 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="K1 작업자 숙소 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:58부터</span>
+</button>
+<figcaption>K1 작업자 숙소 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=238s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="266" data-caption="K1 교감 지구 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="K1 교감 지구 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:26부터</span>
+</button>
+<figcaption>K1 교감 지구 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=266s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="294" data-caption="K1 계시 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="K1 계시 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:54부터</span>
+</button>
+<figcaption>K1 계시 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=294s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>네 구역은 편한 순서대로 돕니다. 각각 보스를 잡고 보상 상자를 연 다음 출구 통로의 벽을 보세요.</li>
+<li>위에 떨어져 있는 한 글자가 정답입니다. 아래 아홉 칸 중 하나를 쏘면 그 칸과 같은 줄, 같은 열이 바뀝니다. 한 번 바뀐 것을 보고 다음 번호를 쏘세요.</li>
+<li>아홉 문자가 같아지면 새 상자를 열어 조각을 챙기세요. 네 조각을 모으면 이단의 구덩이로 이동합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 사람이 번호를 하나씩 읽고 사수가 바뀐 것을 확인해 답합니다.</li>
+<li>혼자라면 문자판 사진을 띄워 둡니다. 연속된 같은 숫자도 한 번씩 끊어서 쏘세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>영상과 다른 순서로도 풀 수 있습니다. 위 번호표와 핵심 카드의 순서를 한 세트로 사용하세요.</li>
+<li>잘못 쐈다면 구역을 나갔다 다시 들어가 새 문자판에서 시작하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>이단의 구덩이에서 숨은 방 열기</h2>
+<p class="section-lead">던전 첫 전투를 마치고 문의 벽에서 일반 경로를 벗어납니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">위쪽 문자를 켜고 <mark>빨간 문 양옆</mark>에 불을 붙이세요.</p>
+<p class="key-roles">1명 불꽃 운반 · 나머지는 오우거 감시</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">문 찾기</span>
+<span class="key-step-desc">문의 벽 왼쪽 위 사슬 없는 문</span>
+</li>
+<li>
+<span class="key-step-title">문자 켜기</span>
+<span class="key-step-desc">안쪽 벽 조사 후 절망의 터널로</span>
+</li>
+<li>
+<span class="key-step-title">절벽 내려가기</span>
+<span class="key-step-desc">왼쪽 길 아래 턱에서 발판 부르기</span>
+</li>
+<li>
+<span class="key-step-title">불꽃 옮기기</span>
+<span class="key-step-desc">오른쪽 길 빨간 문 양옆에 사용</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>무적 오우거의 시선에 오래 노출되면 운반자가 쓰러집니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 아래 · 발판 떴다 · 빨간 문</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">문의 벽에서 절벽까지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="문의 벽에서 절벽까지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-3-v1" aria-selected="true" tabindex="0">문의 벽</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-3-v2" aria-selected="false" tabindex="-1">절벽</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-3-v3" aria-selected="false" tabindex="-1">발판</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽 위에서 사슬 표시가 없는 문을 찾습니다 · 고미베어">
+<img src="./images/path-1.webp" alt="왼쪽 위에서 사슬 표시가 없는 문을 찾습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>왼쪽 위에서 사슬 표시가 없는 문을 찾습니다 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽 길 절벽 아래의 좁은 턱 · 고미베어">
+<img src="./images/path-2.webp" alt="왼쪽 길 절벽 아래의 좁은 턱" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>왼쪽 길 절벽 아래의 좁은 턱 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문자를 조사하고 불꽃까지 건너갑니다 · 고미베어">
+<img src="./images/path-3.webp" alt="문자를 조사하고 불꽃까지 건너갑니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>문자를 조사하고 불꽃까지 건너갑니다 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">오우거를 피해 건너가기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="오우거를 피해 건너가기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-4-v1" aria-selected="true" tabindex="0">터널 지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-4-v2" aria-selected="false" tabindex="-1">빨간 문</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="빨간 점이 시작점입니다. 왼쪽에서 오른쪽으로 파란 옆굴을 이용하세요 · 비겜홀리">
+<img src="./images/path-4.webp" alt="빨간 점이 시작점입니다. 왼쪽에서 오른쪽으로 파란 옆굴을 이용하세요" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>빨간 점이 시작점입니다. 왼쪽에서 오른쪽으로 파란 옆굴을 이용하세요 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="문 옆의 화로 두 곳이 반납 지점입니다 · 고미베어">
+<img src="./images/path-5.webp" alt="문 옆의 화로 두 곳이 반납 지점입니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>문 옆의 화로 두 곳이 반납 지점입니다 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="326" data-caption="사슬이 없는 문과 벽 문자 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="사슬이 없는 문과 벽 문자 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:26부터</span>
+</button>
+<figcaption>사슬이 없는 문과 벽 문자 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=326s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="364" data-caption="절벽 아래에서 불꽃 들기 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="절벽 아래에서 불꽃 들기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:04부터</span>
+</button>
+<figcaption>절벽 아래에서 불꽃 들기 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=364s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="467" data-caption="불꽃을 옮길 문 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="불꽃을 옮길 문 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:47부터</span>
+</button>
+<figcaption>불꽃을 옮길 문 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=467s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="DjAK2vxLONE" data-yt-start="488" data-caption="혼자서 터널 통과하기 (Esoterickk)">
+<img src="./images/yt_DjAK2vxLONE.jpg" alt="혼자서 터널 통과하기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:08부터</span>
+</button>
+<figcaption>혼자서 터널 통과하기 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=DjAK2vxLONE&amp;t=488s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><a href="../../dungeons/pit-of-heresy/#sec-1">네크로폴리스</a>를 마치고 문이 빽빽한 벽에 도착하면 왼쪽 위를 봅니다. 사슬 문양이 없는 문으로 점프해 안쪽 문자를 켜세요.</li>
+<li><a href="../../dungeons/pit-of-heresy/#sec-tunnels">절망의 터널 지도</a>에서 시작점을 아래로 두고 맨 왼쪽 길의 낭떠러지를 찾으세요. 아래로 한 단 내려가 바닥 문자를 켜면 허공에 발판이 떠오릅니다.</li>
+<li>끝에서 불꽃을 들고 건너와 옆굴로 반대편까지 이동하세요. 맨 오른쪽 길의 빨간 문 왼쪽과 오른쪽 화로에 각각 사용합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>앞사람이 오우거가 없는 길을 부르고 운반자는 뒤따라갑니다.</li>
+<li>혼자라면 터널의 일반 목표를 먼저 끝내 오우거가 사라진 뒤 되돌아오면 안전합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>사슬이 있는 문 앞에 서면 밀려나 추락합니다. 발판 옆쪽에서 다음 문을 고르세요.</li>
+<li>오우거를 잡으려 하지 말고 가까운 옆굴에서 시선이 풀리길 기다리세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-4" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">4단계</span>
+<div>
+<h2>유혹을 받은 자 볼마르</h2>
+<p class="section-lead">전투실 입구를 등지고 보스 쪽을 봅니다. 앞은 입구 가까이, 안은 반대쪽입니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">공포와 같은 구석에 불꽃을 넣고 <mark>같은 속성</mark>으로 공격합니다.</p>
+<p class="key-roles">1명 운반 · 나머지는 잡몹 정리와 공격 준비</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">공포 확인</span>
+<span class="key-step-desc">첫 방에서 내 효과와 대응 문양 보기</span>
+</li>
+<li>
+<span class="key-step-title">불꽃 들기</span>
+<span class="key-step-desc">전투실 중앙에서 집어 들기</span>
+</li>
+<li>
+<span class="key-step-title">구석에 넣기</span>
+<span class="key-step-desc">그림에서 속성과 위아래 층 확인</span>
+</li>
+<li>
+<span class="key-step-title">속성 맞춰 공격</span>
+<span class="key-step-desc">시간이 끝나면 새 공포 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>속성이나 층을 틀리면 피해를 줄 시간을 놓칩니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>반납 후 약 25초 동안 일치하는 속성으로 공격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 안 공허 · 오른쪽 안 태양 · 왼쪽 앞 전기 · 오른쪽 앞 물리</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">볼마르 반납 위치와 공포 효과</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="볼마르 반납 위치와 공포 효과 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-5-v1" aria-selected="true" tabindex="0">속성 배치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-xenophage-5-v2" aria-selected="false" tabindex="-1">중앙 불꽃</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="입구가 아래입니다. 흰색 글씨의 층과 색을 함께 확인하세요 · 비겜홀리">
+<img src="./images/volmar-1.webp" alt="입구가 아래입니다. 흰색 글씨의 층과 색을 함께 확인하세요" class="zoomable-img" loading="lazy" width="1159" height="883" />
+</button>
+<figcaption>입구가 아래입니다. 흰색 글씨의 층과 색을 함께 확인하세요 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-xenophage-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="화면 왼쪽의 공포를 읽은 후 중앙 불꽃을 가지러 갑니다 · 고미베어">
+<img src="./images/volmar-2.webp" alt="화면 왼쪽의 공포를 읽은 후 중앙 불꽃을 가지러 갑니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>화면 왼쪽의 공포를 읽은 후 중앙 불꽃을 가지러 갑니다 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="NIb9seuVI0s" data-yt-start="495" data-caption="공포 종류에 따라 반납하고 공격하기 (고미베어)">
+<img src="./images/yt_NIb9seuVI0s.jpg" alt="공포 종류에 따라 반납하고 공격하기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:15부터</span>
+</button>
+<figcaption>공포 종류에 따라 반납하고 공격하기 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=NIb9seuVI0s&amp;t=495s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="DjAK2vxLONE" data-yt-start="630" data-caption="볼마르 솔로 처치 (Esoterickk)">
+<img src="./images/yt_DjAK2vxLONE.jpg" alt="볼마르 솔로 처치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:30부터</span>
+</button>
+<figcaption>볼마르 솔로 처치 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=DjAK2vxLONE&amp;t=630s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="4단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-4-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-4-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>입구 방의 네 모서리에서 속성을 나타내는 색과 문양을 확인하세요. 전투실에서는 중앙 불꽃을 들고 현재 공포에 맞는 문양을 찾아갑니다.</li>
+<li><strong>위층</strong>은 왼쪽 안이 공허, 오른쪽 앞이 물리입니다. <strong>아래층</strong>은 왼쪽 앞이 전기, 오른쪽 안이 태양입니다.</li>
+<li>반납하면 효과가 바뀝니다. 해당 속성의 무기로 공격하고 면역이 뜨면 새 효과를 읽으세요. 볼마르가 쓰러지면 달의 에리스 몬에게 돌아가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>운반자가 속성과 위치를 함께 부릅니다. 각자 화면에 뜬 공격 가능 효과를 확인하고 맞춰 공격하세요.</li>
+<li>혼자라면 잡몹을 먼저 줄이고 탄약과 무기를 맞춘 다음 불꽃을 집으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>물리일 때는 무기 칸보다 피해 유형을 보세요. 시공과 초월은 물리 피해가 아닙니다.</li>
+<li>제노파지 본체는 볼마르 처치 후 에리스 몬이 줍니다. 줄마크는 촉매제를 노릴 때 잡습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>등잔 6곳 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">빛의 닻에서 이동할 순서입니다. 처음 그릇부터 시간을 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>등잔 1 · 불꽃 옆</h3>
+<p>불꽃을 집은 방에서 나가지 말고 벽의 장비 옆 그릇을 켭니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="등잔 1 · 불꽃 옆의 불꽃 위치 · GamesRadar+">
+<img src="./images/find-1.jpg" alt="등잔 1 · 불꽃 옆의 불꽃 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>등잔 2 · 무너진 구조물</h3>
+<p>북쪽으로 이동해 기울어진 구조물을 타고 올라가세요. 위쪽 철제 틀 옆에 있습니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="등잔 2 · 무너진 구조물의 불꽃 위치 · GamesRadar+">
+<img src="./images/find-2.jpg" alt="등잔 2 · 무너진 구조물의 불꽃 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>등잔 3 · 절벽 쪽 노란 건물</h3>
+<p>불꽃을 얻은 곳에서 동쪽 절벽에 붙은 작은 노란 건물로 들어갑니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="등잔 3 · 절벽 쪽 노란 건물의 불꽃 위치 · GamesRadar+">
+<img src="./images/find-3.jpg" alt="등잔 3 · 절벽 쪽 노란 건물의 불꽃 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>등잔 4 · 중앙 탑</h3>
+<p>몰락자 야영지 중앙의 탑으로 돌아갑니다. 안쪽 골조를 타고 올라가 철제 보 위를 보세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="등잔 4 · 중앙 탑의 불꽃 위치 · GamesRadar+">
+<img src="./images/find-4.jpg" alt="등잔 4 · 중앙 탑의 불꽃 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>등잔 5 · 맞은편 노란 건물</h3>
+<p>세 번째 건물의 반대쪽으로 이동해 낮은 노란 건물 입구의 단말기 옆을 보세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="등잔 5 · 맞은편 노란 건물의 불꽃 위치 · GamesRadar+">
+<img src="./images/find-5.jpg" alt="등잔 5 · 맞은편 노란 건물의 불꽃 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>등잔 6 · 둥근 지붕</h3>
+<p>빛의 닻 중앙 원형 건물 지붕에 올라갑니다. 점화 후 출발지 근처 군체 기둥으로 돌아가세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="등잔 6 · 둥근 지붕의 불꽃 위치 · GamesRadar+">
+<img src="./images/find-6.jpg" alt="등잔 6 · 둥근 지붕의 불꽃 위치" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+</div>
+</article>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="h3ZUJoYaJFE" data-yt-start="0" data-caption="석상부터 볼마르까지 번호표와 함께 보기 (비겜홀리(vg홀리))">
+<img src="./images/yt_h3ZUJoYaJFE.jpg" alt="석상부터 볼마르까지 번호표와 함께 보기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>석상부터 볼마르까지 번호표와 함께 보기 · 2019년 영상 · <a href="https://www.youtube.com/watch?v=h3ZUJoYaJFE" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>변형</h3>
+</div>
+<p><strong>조건:</strong> 단서를 따라 추적하여 경이 기관총 제노파지를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 볼마르를 잡고 마지막으로 에리스 몬과 대화합니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>제노파지 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제의 무기로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 이단의 구덩이 최종 보스에게서 얻은 뒤 제노파지로 적을 처치하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘제노파지’ 획득과 강화</h2>
+<p class="section-lead">볼마르 처치 후 에리스 몬에게 여정을 완료하세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="제노파지 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="제노파지 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1051" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>제노파지 (태양 경이 기관총)</h3>
+<p>여정을 끝내고 에리스 몬에게서 받습니다.</p>
+<ul class="bullet-list">
+<li>촉매제를 노리면 <a href="../../dungeons/pit-of-heresy/#sec-3">고통의 도구 줄마크</a>까지 진행하세요.</li>
+<li>촉매제 획득처 · 이단의 구덩이 던전 줄마크 (확률 드랍).</li>
+<li><strong>발열원 탄약:</strong> 고위력 폭발성 탄약을 발사합니다.</li>
+<li><strong>사거리 확보 장치:</strong> 이 무기로 조준 사격 시 유효 사거리와 확대 배율이 증가합니다. 로켓 발사기나 유탄 발사기, 활로 조준 사격 시 투사체의 속도가 증가합니다.</li>
+<li><strong>촉매제 효과 연쇄 반응:</strong> 이 무기로 결정타를 기록할 때마다 원소 피해를 주는 폭발을 일으킵니다.</li>
+<li><strong>촉매제 효과 광란:</strong> 이 무기로 적을 처치하면 일시적으로 공격력이 증가합니다. 3번 중첩됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1395261499">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>제노파지 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 14 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 여정 시작과 빛의 닻 등잔 6곳</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 달의 잊혀진 구역 네 곳에서 길 조각 찾기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 이단의 구덩이에서 숨은 방 열기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-4" /><span>4단계 · 유혹을 받은 자 볼마르</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>등잔 6곳 (6)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>등잔 1 · 불꽃 옆</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>등잔 2 · 무너진 구조물</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>등잔 3 · 절벽 쪽 노란 건물</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>등잔 4 · 중앙 탑</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>등잔 5 · 맞은편 노란 건물</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>등잔 6 · 둥근 지붕</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-533149631" /><span>변형</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-245022904" /><span>제노파지 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;제노파지&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 여정 단계와 볼마르 속성:</strong> <a href="https://www.shacknews.com/article/114700/xenophage-exotic-machine-gun-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/114700/xenophage-exotic-machine-gun-destiny-2</a></li>
+<li><strong>GamesRadar+ · 빛의 닻 등잔 6곳과 문자판:</strong> <a href="https://www.gamesradar.com/destiny-2-xenophage/" target="_blank" rel="noopener noreferrer">https://www.gamesradar.com/destiny-2-xenophage/</a></li>
+<li><strong>Shacknews · 제노파지 촉매제 획득처:</strong> <a href="https://www.shacknews.com/article/149706/how-to-get-the-xenophage-exotic-catalyst-in-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/149706/how-to-get-the-xenophage-exotic-catalyst-in-destiny-2</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

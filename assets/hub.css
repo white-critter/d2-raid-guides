@@ -484,6 +484,13 @@ footer a:hover { text-decoration: underline; }
     mask-image: linear-gradient(black 43%, #0006 74%, transparent 100%);
   }
   .raid-thumb { object-position: 50% 36%; }
+  /* 무기 전신이 보이도록 원본 가로세로 비율을 유지한다. */
+  #secrets .raid-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(black 60%, transparent);
+  }
+  #secrets .raid-body { margin-top: -30px; }
   .raid-body {
     display: flex;
     flex-direction: column;
