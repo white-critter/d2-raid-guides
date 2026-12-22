@@ -940,8 +940,8 @@
   }
 
   :is(.chest-card-media, .chest-card-media-pair, .red-border-media, .catalyst-media) .zoom-trigger::after {
-    content: "확대";
-    content: "확대" / "";
+    content: "전체 보기";
+    content: "전체 보기" / "";
     position: absolute;
     inset-inline-end: 8px;
     inset-block-end: 8px;
@@ -1230,12 +1230,12 @@
     white-space: nowrap;
   }
 
-  /* 본문에서는 버전 이름을 모두 보여 준다. 확대 창은 별도로 폭을 잰다. */
-  .img-switcher-bar .img-switcher-tabs {
+  /* 본문과 전체 보기에서 버전 이름을 모두 보여 준다. */
+  :is(.img-switcher-bar, .lightbox-header) .img-switcher-tabs {
     flex-wrap: wrap;
   }
 
-  .img-switcher-bar .img-switcher-tab {
+  :is(.img-switcher-bar, .lightbox-header) .img-switcher-tab {
     flex: 1 0 auto;
     max-inline-size: 100%;
     white-space: normal;
@@ -1713,291 +1713,121 @@
   /* ========================================================================
      라이트박스 모달 (<dialog id="lightbox" closedby="any">)
      ======================================================================== */
-  /* 창 = 투명한 틀 안에 머리말 카드(위) + 그림 카드(아래). 크기·위치는 guide.js가 그림에 맞춰 정함.
-     --lb-w: 머리말 카드 폭(모든 버전을 담는 폭) · --lb-top: 위쪽 끝(가장 큰 버전 기준 가운데) — 열 때 한 번 정하므로
-     창 안에서 버전을 바꿔도 탭·닫기 버튼이 움직이지 않음. 그림 카드(.lightbox-stage)는 지금 보이는 버전에 꼭 맞춤.
-     최대 크기(폭 min(94vw, 1380px) · 높이 90dvb)는 guide.js의 LB_MAX_*와 같은 값으로 맞춰 둠. */
-  dialog#lightbox {
-    /* 그림 맞춤·확대와 전체 화면은 실제 화면 크기와 포인터 좌표를 그대로 쓴다. */
-    zoom: calc(1 / var(--page-scale));
-    inline-size: var(--lb-w, min(94vw, 1380px));
-    max-inline-size: min(94vw, 1380px);
-    block-size: fit-content;
-    max-block-size: 90dvb;
-    margin-block-start: var(--lb-top, auto);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink-primary);
-    overflow: visible;
-  }
-
-  dialog#lightbox:modal {
-    overscroll-behavior: contain;
-  }
-
-  dialog#lightbox::backdrop {
-    background-color: rgba(6, 7, 10, 0.88);
-    backdrop-filter: blur(4px);
+  /* 그림을 보는 동안 뒤쪽 공략의 스크롤 위치를 유지한다. */
+  html:has(#lightbox[open]) {
     overflow: hidden;
-    overscroll-behavior: contain;
   }
 
-  dialog#lightbox[open] {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .lightbox-viewer {
-    display: contents;
-  }
-
-  .lightbox-header {
-    container: lightbox-head / inline-size;
-    flex: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px 16px;
-    padding: 14px 20px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-  }
-
-  .lightbox-header:has(.lightbox-switcher) .lightbox-switcher {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    max-inline-size: 100%;
-  }
-
-  .lightbox-header:has(.lightbox-switcher) .lightbox-actions,
-  .lightbox-header:has(.lightbox-switcher) .lightbox-close-btn:not(.lightbox-actions *) {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .lightbox-header:has(.lightbox-switcher) :is(h2, h3) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  /* 버전 탭이 없는 머리말: 캡션이 여러 줄이면 닫기 버튼을 위쪽에 둠 (한 줄이면 버튼이 줄 높이를 정하므로 지금과 같음) */
-  .lightbox-header:not(:has(.lightbox-switcher)) :is(.lightbox-actions, .lightbox-close-btn:not(.lightbox-actions *)) {
-    align-self: start;
-  }
-
-  /* 버전 탭이 없고 캡션이 3줄 이상으로 꺾이는 좁은 머리말(guide.js stackHeadIfCramped):
-     1행 = 확대 안내(왼쪽) + 닫기(오른쪽), 2행 = 캡션 전체 폭 */
-  .lightbox-header.is-stacked .lightbox-actions {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-content: space-between;
-  }
-
-  .lightbox-header.is-stacked .lightbox-close-btn {
-    margin-inline-start: auto;
-  }
-
-  .lightbox-header.is-stacked :is(h2, h3) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  /* 세로로 긴 단독 그림(guide.js layoutLightbox): 설명 카드를 그림 오른쪽에 둠. 380px = guide.js LB_SIDE_W */
-  dialog#lightbox.is-side[open] {
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-
-  dialog#lightbox.is-side .lightbox-header {
-    inline-size: 380px;
-  }
-
-  dialog#lightbox.is-side .lightbox-stage {
-    flex: none;
-    align-self: flex-start;
-    margin-block-start: 0;
-  }
-
-  .lightbox-header :is(h2, h3) {
-    margin: 0;
-    text-wrap: pretty;
-    min-inline-size: 0;
-    font-size: 1.09375rem;
-    line-height: 1.45;
-    font-weight: 600;
-    color: var(--ink-secondary);
-  }
-
-  .lightbox-switcher {
-    flex: 0 0 auto;
-    flex-wrap: wrap;
-  }
-
-  .lightbox-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex: none;
-  }
-
-  .lightbox-zoom-hint {
-    font-size: 0.90625rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-    white-space: nowrap;
-  }
-
-  @container lightbox-head (width < 460px) {
-    .lightbox-zoom-hint {
-      display: none;
-    }
-  }
-
-  .lightbox-actions button {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
-    color: var(--ink-primary);
-    border-radius: var(--radius-sm);
-    padding: 8px 14px;
-    font-size: 1rem;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-
-  .lightbox-actions button:hover {
-    border-color: var(--accent-nav);
-    color: var(--accent-nav);
-  }
-
-  #lightbox-fullscreen {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--accent-nav-soft);
-    border-color: var(--accent-nav-border);
-    color: var(--accent-nav);
-  }
-
-  #lightbox-fullscreen:hover {
-    background: var(--accent-nav);
-    color: var(--on-accent);
-  }
-
-  #lightbox-fullscreen::before {
-    content: "";
-    inline-size: 1em;
-    block-size: 1em;
-    border: 2px solid;
-    mask: linear-gradient(to right, black 32%, transparent 32% 68%, black 68%),
-          linear-gradient(black 32%, transparent 32% 68%, black 68%);
-    mask-composite: intersect;
-  }
-
-  /* 전체 화면에서는 도구 모음이 지도 높이를 차지하지 않는다. */
-  dialog#lightbox.is-fullscreen {
+  dialog#lightbox {
+    /* 본문 90% 배율과 관계없이 현재 창 전체에 그림을 맞춘다. */
+    zoom: calc(1 / var(--page-scale));
+    position: fixed;
     inset: 0;
-    margin: 0;
     inline-size: 100%;
     block-size: 100%;
     max-inline-size: none;
     max-block-size: none;
-  }
-
-  .is-fullscreen .lightbox-viewer {
-    display: block;
-    position: relative;
-    inline-size: 100%;
-    block-size: 100%;
-    background: black;
-  }
-
-  .is-fullscreen .lightbox-header {
-    position: absolute;
-    z-index: 1;
-    inset-block-start: 12px;
-    inset-inline: 12px;
-    margin: auto;
-    max-inline-size: 1380px;
-    padding: 10px 14px;
-    background: color-mix(in srgb, var(--bg-rail) 95%, transparent);
-  }
-
-  .lightbox-viewer.is-idle .lightbox-header:not(:has(:focus-visible)) {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .is-fullscreen .lightbox-stage {
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 0;
-    box-shadow: none;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    color: var(--ink-primary);
+    background: #080a10;
+  }
+
+  dialog#lightbox::backdrop {
+    background: #080a10;
+  }
+
+  .lightbox-viewer, .lightbox-stage, .lightbox-stage > :is(img, svg) {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
-    background: black;
   }
 
   .lightbox-stage {
-    flex: 0 1 auto;
-    align-self: center;
-    inline-size: var(--lb-stage-w, 100%);
-    max-inline-size: 100%;
-    block-size: var(--lb-stage-h, auto);
-    min-block-size: 0;
-    margin-block-start: 10px;
-    padding: 18px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--bg-rail);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    overflow: auto;
-    overscroll-behavior: contain;
-    display: flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: zoom-out;
+    user-select: none;
+    touch-action: manipulation;
   }
 
   .lightbox-stage:focus-visible {
     outline: 2px solid var(--accent-nav);
-    outline-offset: -4px;
+    outline-offset: -3px;
   }
 
-  /* 가운데 정렬은 margin: auto — 확대해서 무대보다 커지면 여백이 0이 되어 왼쪽·위가 잘리지 않음 */
-  .lightbox-stage > img,
-  .lightbox-stage > svg {
+  .lightbox-stage > img {
+    object-fit: contain;
+  }
+
+  /* 그림 위에 얹되 버전 탭과 닫기 단추 외에는 클릭을 가로채지 않는다. */
+  .lightbox-header {
+    position: absolute;
+    inset: 16px 18px auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    pointer-events: none;
+  }
+
+  .lightbox-switcher, .lightbox-close-btn, #lightbox-caption {
+    background: rgb(12 16 33 / 94%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 3px 14px rgb(0 0 0 / 25%);
+  }
+
+  .lightbox-switcher, .lightbox-close-btn {
+    pointer-events: auto;
+  }
+
+  .lightbox-close-btn {
     flex: none;
-    margin: auto;
-    max-inline-size: 100%;
-    max-block-size: 100%;
-    inline-size: auto;
-    block-size: auto;
-    cursor: zoom-in;
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    color: var(--ink-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
   }
 
-  /* guide.js가 무대 크기로 계산한 크기를 그대로 씀 (작은 이미지는 화면에 맞춰 키움) */
-  .lightbox-stage > img.is-sized {
-    max-inline-size: none;
-    max-block-size: none;
+  .lightbox-close-btn kbd {
+    font: 0.875rem var(--font-mono);
+    color: var(--ink-secondary);
   }
 
-  .lightbox-stage.is-zoomed {
-    user-select: none;
+  .lightbox-close-btn:hover {
+    border-color: var(--accent-nav);
+    color: var(--accent-nav);
   }
 
-  .lightbox-stage.is-zoomed > img {
-    cursor: grab;
+  #lightbox-caption {
+    position: absolute;
+    inset: auto 18px 16px;
+    margin-inline: auto;
+    inline-size: fit-content;
+    max-inline-size: min(100% - 36px, 1050px);
+    padding: 9px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.55;
+    text-align: center;
+    pointer-events: none;
+    text-wrap: pretty;
   }
 
-  .lightbox-stage.is-panning,
-  .lightbox-stage.is-panning > img {
-    cursor: grabbing;
+  #lightbox.is-idle:not(:has(.lightbox-header :is(:hover, :focus-visible))) {
+    :is(.lightbox-header, #lightbox-caption) { opacity: 0; }
+    :is(.lightbox-switcher, .lightbox-close-btn) { pointer-events: none; }
   }
 
   .section-expand-btn {

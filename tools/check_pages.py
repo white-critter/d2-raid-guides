@@ -9,7 +9,7 @@
 
 검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드 섹션의 .key-card /
 .key-fact-wipe 유무, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일과 시작 시각,
-이미지 확대 창과 전체 화면 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
+그림 전체 보기와 닫기 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
 <img> width/height 속성 누락·실제 크기와 불일치 (guide.js가 이 속성으로 지연 로딩 이미지의 자리를 미리 잡으므로
 틀리면 그림이 엉뚱한 크기로 보임 — 이미지를 바꿨으면 --fix-dims).
 """
@@ -40,7 +40,6 @@ class Audit(HTMLParser):
         self.cur_depth = 0
         self.yt = []
         self.video = None
-        self.viewer = False
         self.zoom = 0
 
     def handle_starttag(self, tag, attrs):
@@ -64,8 +63,8 @@ class Audit(HTMLParser):
             if self.video != target:
                 self.errors.append(f"영상 단추 {self.video}와 링크 {target} 불일치")
             self.video = None
-        if "lightbox-viewer" in cls:
-            self.viewer = True
+        if a.get("id") in ("lightbox-stage", "lightbox-close") and tag != "button":
+            self.errors.append(f"전체 보기 #{a['id']}는 그림을 닫을 수 있는 단추여야 함")
         if "zoom-trigger" in cls:
             self.zoom += 1
         if tag == "section" and "encounter-section" in cls:
@@ -175,11 +174,9 @@ def main():
         if audit.stack:
             problems.append(f"닫히지 않은 태그: {audit.stack}")
         if audit.zoom:
-            if not audit.viewer:
-                problems.append("전체 화면 컨테이너 .lightbox-viewer 누락")
-            for name in ("lightbox", "lightbox-caption", "lightbox-stage", "lightbox-close", "lightbox-fullscreen"):
+            for name in ("lightbox", "lightbox-viewer", "lightbox-caption", "lightbox-stage", "lightbox-close"):
                 if name not in audit.ids:
-                    problems.append(f"확대 창 #{name} 누락")
+                    problems.append(f"그림 전체 보기 #{name} 누락")
         for name, key in guides.pop(slug, []):
             if f'weapons/#w={key}"' not in text:
                 problems.append(f"도감의 획득 공략에 해당 무기 링크가 없음: {name} ({key})")

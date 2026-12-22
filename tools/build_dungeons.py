@@ -36,7 +36,7 @@ KIND = "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = GUIDE_CSS_VER = "20261222b"
+VER = GUIDE_CSS_VER = "20261222c"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -186,7 +186,7 @@ class Page:
             return im.size
 
     def img(self, m, eager=False):
-        """확대되는 그림 단추. m = {img, alt, cap, zoom?}"""
+        """그림 전체 보기 단추. m = {img, alt, cap, zoom?}"""
         for k in ("img", "alt", "cap"):
             if not m.get(k):
                 bad(self.slug, f"그림 정보 {k} 빠짐: {json.dumps(m, ensure_ascii=False)[:80]}")
@@ -203,7 +203,7 @@ class Page:
         )
 
     def cap(self, m):
-        return f'<figcaption>{self.r(m.get("cap", ""), "그림 설명")} (클릭 시 확대)</figcaption>'
+        return f'<figcaption>{self.r(m.get("cap", ""), "그림 설명")} (클릭하면 전체 보기)</figcaption>'
 
     def video(self, v):
         yid, start = v["id"], int(v.get("start") or 0)
@@ -674,7 +674,7 @@ class Page:
 <section class="hero-card">
 <div class="hero-media">
 {hero}
-<span class="zoom-hint">클릭하여 확대</span>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
 </div>
 <div class="hero-body">
 <div class="badge-row">
@@ -694,17 +694,13 @@ class Page:
 {self.sources()}
 
 <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
-<div class="lightbox-viewer">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
 <div class="lightbox-header">
-<h2 id="lightbox-caption">이미지 확대 보기</h2>
-<div class="lightbox-actions">
-<span class="lightbox-zoom-hint" id="lightbox-zoom-hint">클릭으로 확대·맞춤</span>
-<button type="button" id="lightbox-fullscreen" title="전체 화면 (F)" aria-keyshortcuts="F">전체 화면</button>
-<button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="확대 창 닫기" autofocus>닫기 (Esc)</button>
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
 </div>
-</div>
-<div id="lightbox-stage" class="lightbox-stage"></div>
-</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
 </dialog>
 </body>
 </html>

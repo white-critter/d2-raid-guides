@@ -4,7 +4,7 @@
  * - 핵심만 보기 모드 (localStorage: d2_guide_focus_mode)
  * - 지연 로딩 이미지 자리 미리 잡기 (width·height 속성 → --w·--ar)
  * - YouTube 타임스탬프 영상 퍼사드 (.video-facade[data-yt-id])
- * - 공략 이미지 스위처 ([data-img-switcher]) 및 라이트박스 (<dialog closedby="any"> · F 전체 화면 · 누른 지점 확대 · 끌어서 이동)
+ * - 공략 이미지 스위처 ([data-img-switcher]) 및 현재 창 안에서 그림 전체 보기 (다시 클릭하거나 Esc로 닫기)
  * - 역할별 탭 전환 (WAI-ARIA 키보드 내비게이션 + hidden="until-found" beforematch 동기화)
  * - 진행도 체크리스트 (body[data-storage-key] 기반 localStorage 연동)
  * - 상단 1줄 내비게이션 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드 감지
@@ -293,6 +293,17 @@
   /**
    * 0. 공략 이미지 스위처 (탭 2~3개) ([data-img-switcher])
    */
+  function imageVersionKey(event, index, count) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return null;
+    switch (event.key) {
+      case "ArrowRight": return (index + 1) % count;
+      case "ArrowLeft": return (index + count - 1) % count;
+      case "Home": return 0;
+      case "End": return count - 1;
+      default: return null;
+    }
+  }
+
   function initImageSwitchers() {
     document.querySelectorAll("[data-img-switcher]").forEach((switcher) => {
       const tabs = Array.from(switcher.querySelectorAll('.img-switcher-tabs > [role="tab"]'));
@@ -331,17 +342,7 @@
         });
 
         tab.addEventListener("keydown", (event) => {
-          let nextIndex = null;
-          if (event.key === "ArrowRight") {
-            nextIndex = (index + 1) % tabs.length;
-          } else if (event.key === "ArrowLeft") {
-            nextIndex = (index - 1 + tabs.length) % tabs.length;
-          } else if (event.key === "Home") {
-            nextIndex = 0;
-          } else if (event.key === "End") {
-            nextIndex = tabs.length - 1;
-          }
-
+          const nextIndex = imageVersionKey(event, index, tabs.length);
           if (nextIndex !== null) {
             event.preventDefault();
             selectVersion(nextIndex, true);
@@ -352,645 +353,127 @@
   }
 
   /**
-   * 1. 이미지 및 인라인 SVG 전술 도식 라이트박스
+   * 1. 그림 전체 보기. 현재 탭 안에서 열고, 그림이나 여백을 다시 누르면 닫는다.
    */
   function initLightbox() {
     const dialog = document.getElementById("lightbox");
-    const header = dialog ? dialog.querySelector(".lightbox-header") : null;
-    const stage = document.getElementById("lightbox-stage");
-    const captionEl = document.getElementById("lightbox-caption");
-    const zoomHintEl = document.getElementById("lightbox-zoom-hint");
-    const closeBtn = document.getElementById("lightbox-close");
+    const header = dialog?.querySelector(".lightbox-header");
     const viewer = dialog?.querySelector(".lightbox-viewer");
-    const fullBtn = document.getElementById("lightbox-fullscreen");
+    const stage = document.getElementById("lightbox-stage");
+    const caption = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("lightbox-close");
+    if (!dialog || !header || !viewer || !stage || !caption || !closeBtn) return;
 
-    if (!dialog || !header || !stage || !captionEl || !viewer || !fullBtn || !closeBtn) return;
-
-    // 모달 dialog 자체는 전체 화면으로 전환할 수 없어 안쪽의 그림과 도구 모음을 함께 올린다.
-    // 전체 화면을 허용하지 않는 브라우저나 삽입 창에서도 현재 창은 끝까지 쓴다.
-    let fullView = false;
-    let requestingFullscreen = false;
+    let shownTrigger;
     let hideTimer;
     function showControls() {
-      if (!fullView) return;
-      viewer.classList.remove("is-idle");
       clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => viewer.classList.add("is-idle"), 2200);
+      dialog.classList.remove("is-idle");
+      hideTimer = setTimeout(() => dialog.classList.add("is-idle"), 2200);
     }
 
-    function setFullView(active) {
-      if (fullView === active) return;
-      fullView = active;
-      clearTimeout(hideTimer);
-      viewer.classList.remove("is-idle");
-      dialog.classList.toggle("is-fullscreen", active);
-      fullBtn.textContent = active ? "전체 화면 종료" : "전체 화면";
-      fullBtn.title = fullBtn.textContent + " (F)";
-      closeBtn.textContent = active ? "닫기" : "닫기 (Esc)";
-      if (!dialog.open) return;
-      endPan();
-      stage.classList.remove("is-zoomed");
-      const img = stageImage();
-      if (img) img.title = active ? "" : HINT_FIT;
-      stage.scrollTo(0, 0);
-      layoutLightbox();
-      (active ? stage : fullBtn).focus({ preventScroll: true });
+    function showImage(trigger) {
+      const source = trigger.querySelector("img, svg");
+      if (!source) return;
+      shownTrigger = trigger;
+      caption.textContent = trigger.dataset.caption || source.alt || "그림 전체 보기";
+      if (source.tagName === "IMG") {
+        const image = new Image();
+        image.alt = source.alt || caption.textContent;
+        image.draggable = false;
+        image.src = source.currentSrc || source.src;
+        stage.replaceChildren(image);
+      } else {
+        const diagram = source.cloneNode(true);
+        diagram.removeAttribute("class");
+        stage.replaceChildren(diagram);
+      }
       showControls();
     }
 
-    function exitFullView() {
-      if (document.fullscreenElement === viewer) document.exitFullscreen().catch(() => {});
-      setFullView(false);
+    function clearVersions() {
+      header.querySelector(".lightbox-switcher")?.remove();
+      viewer.removeAttribute("role");
+      viewer.removeAttribute("aria-labelledby");
     }
 
-    function toggleFullView() {
-      if (fullView) return exitFullView();
-      setFullView(true);
-      if (document.fullscreenEnabled && !document.fullscreenElement && !requestingFullscreen) {
-        requestingFullscreen = true;
-        viewer.requestFullscreen()
-          .catch(() => { /* 창 크기 맞춤 유지 */ })
-          .finally(() => { requestingFullscreen = false; });
-      }
-    }
+    function mountVersions(switcher) {
+      clearVersions();
+      if (!switcher) return;
+      const sourceTabs = [...switcher.querySelectorAll('.img-switcher-tabs > [role="tab"]')];
+      const panels = [...switcher.querySelectorAll(':scope > [role="tabpanel"]')];
+      if (sourceTabs.length < 2 || sourceTabs.length !== panels.length) return;
 
-    fullBtn.addEventListener("click", toggleFullView);
-    viewer.addEventListener("fullscreenchange", () => {
-      // Esc 직후 F를 누르면 이전 종료 이벤트가 다음 진입 요청보다 늦게 도착할 수 있다.
-      if (document.fullscreenElement === viewer) {
-        if (!fullView) exitFullView();
-      } else if (!requestingFullscreen) setFullView(false);
-    });
-    dialog.addEventListener("cancel", (event) => {
-      if (!fullView) return;
-      event.preventDefault();
-      exitFullView();
-    });
-    dialog.addEventListener("keydown", (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-      if (event.code === "KeyF" && !event.repeat) {
-        event.preventDefault();
-        toggleFullView();
-      } else if (event.key === "Tab") showControls();
-    });
-    viewer.addEventListener("pointermove", showControls);
-    viewer.addEventListener("pointerdown", showControls);
-
-    function clearLightboxSwitcher() {
-      if (!header) return;
-      const existing = header.querySelector(".lightbox-switcher");
-      if (existing) existing.remove();
-    }
-
-    /*
-     * 확대 크기 규칙
-     * - 맞춤: 무대(이미지 영역)에 꼭 맞게. 작은 이미지도 무대에 맞춰 키움(일반 창에서 최대 원본의 3배).
-     * - 전체 화면에서는 작은 그림도 화면을 채울 수 있도록 맞춤·확대 배율 상한을 해제.
-     * - 확대(이미지 클릭): 맞춤의 2배, 원본이 그보다 크면 원본 크기(최대 원본의 4배). 클릭한 지점을 기준으로 확대.
-     * - 확대 중: 마우스로 끌어서 이동, 다시 클릭하면 맞춤으로.
-     */
-    const MAX_FIT_UPSCALE = 3;
-    const MAX_ZOOM_UPSCALE = 4;
-    const HINT_FIT = "클릭: 확대";
-    const HINT_ZOOMED = "클릭: 화면에 맞춤 · 끌어서 이동";
-    let pan = null;
-    let dragMoved = false;
-
-    // 키보드: Tab으로 이미지 영역에 들어와 Enter·Space로 확대/맞춤, 방향키로 이동
-    stage.tabIndex = 0;
-    stage.setAttribute("role", "region");
-    stage.setAttribute("aria-label", "이미지 보기 (F 전체 화면 전환, Enter 확대·맞춤 전환, 방향키 이동)");
-
-    function stageImage() {
-      const img = stage.querySelector(":scope > img");
-      return img && img.naturalWidth ? img : null;
-    }
-
-    function stageInnerSize() {
-      const rect = stage.getBoundingClientRect();
-      const cs = getComputedStyle(stage);
-      return {
-        w:
-          rect.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) -
-          parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth),
-        h:
-          rect.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) -
-          parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth),
-      };
-    }
-
-    function fitScale(img) {
-      const { w, h } = stageInnerSize();
-      if (w <= 0 || h <= 0) return 0;
-      return Math.min(w / img.naturalWidth, h / img.naturalHeight, fullView ? Infinity : MAX_FIT_UPSCALE);
-    }
-
-    function zoomScale(img) {
-      const fit = fitScale(img);
-      return Math.min(Math.max(1, fit * 2), fullView ? Infinity : MAX_ZOOM_UPSCALE);
-    }
-
-    function applyScale(img, scale) {
-      img.style.inlineSize = `${Math.max(1, Math.floor(img.naturalWidth * scale))}px`;
-      img.style.blockSize = `${Math.max(1, Math.floor(img.naturalHeight * scale))}px`;
-      img.classList.add("is-sized");
-    }
-
-    function fitStageImage() {
-      const img = stageImage();
-      if (!img || stage.classList.contains("is-zoomed")) return;
-      const scale = fitScale(img);
-      if (scale > 0) applyScale(img, scale);
-    }
-
-    function setZoom(zoomed, clientX, clientY) {
-      const img = stageImage();
-      if (!img) return;
-      const before = img.getBoundingClientRect();
-      const clamp01 = (v) => Math.min(1, Math.max(0, v));
-      const fx = clientX == null ? 0.5 : clamp01((clientX - before.left) / before.width);
-      const fy = clientY == null ? 0.5 : clamp01((clientY - before.top) / before.height);
-      stage.classList.toggle("is-zoomed", zoomed);
-      img.title = fullView ? "" : zoomed ? HINT_ZOOMED : HINT_FIT;
-      if (!zoomed) {
-        fitStageImage();
-        return;
-      }
-      applyScale(img, zoomScale(img));
-      // 클릭한 지점이 확대 뒤에도 마우스 아래에 오도록 스크롤
-      const box = stage.getBoundingClientRect();
-      const after = img.getBoundingClientRect();
-      const anchorX = clientX == null ? box.left + box.width / 2 : clientX;
-      const anchorY = clientY == null ? box.top + box.height / 2 : clientY;
-      stage.scrollLeft += after.left + fx * after.width - anchorX;
-      stage.scrollTop += after.top + fy * after.height - anchorY;
-    }
-
-    function onStageScrollbar(event) {
-      return event.target === stage && (event.offsetX >= stage.clientWidth || event.offsetY >= stage.clientHeight);
-    }
-
-    stage.addEventListener("click", (event) => {
-      if (dragMoved) {
-        dragMoved = false;
-        return;
-      }
-      if (onStageScrollbar(event)) return;
-      const img = stageImage();
-      if (!img) return;
-      const zoomed = stage.classList.contains("is-zoomed");
-      if (!zoomed && event.target !== img) return;
-      setZoom(!zoomed, event.clientX, event.clientY);
-    });
-
-    stage.addEventListener("keydown", (event) => {
-      if (event.target !== stage || (event.key !== "Enter" && event.key !== " ")) return;
-      if (!stageImage()) return;
-      event.preventDefault();
-      setZoom(!stage.classList.contains("is-zoomed"));
-    });
-
-    // 확대 중 마우스로 끌어서 이동 (터치는 브라우저 기본 스크롤 사용)
-    stage.addEventListener("pointerdown", (event) => {
-      dragMoved = false;
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
-      if (!stage.classList.contains("is-zoomed") || onStageScrollbar(event)) return;
-      pan = { id: event.pointerId, x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
-    });
-
-    stage.addEventListener("pointermove", (event) => {
-      if (!pan || event.pointerId !== pan.id) return;
-      const dx = event.clientX - pan.x;
-      const dy = event.clientY - pan.y;
-      if (!dragMoved) {
-        if (Math.abs(dx) + Math.abs(dy) < 5) return;
-        dragMoved = true;
-        stage.classList.add("is-panning");
-        stage.setPointerCapture(pan.id);
-      }
-      stage.scrollLeft = pan.left - dx;
-      stage.scrollTop = pan.top - dy;
-    });
-
-    function endPan() {
-      pan = null;
-      stage.classList.remove("is-panning");
-    }
-
-    stage.addEventListener("pointerup", endPan);
-    stage.addEventListener("pointercancel", endPan);
-    stage.addEventListener("lostpointercapture", endPan);
-
-    // 이미지 영역 크기가 바뀌면 다시 맞춤
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(() => fitStageImage()).observe(stage);
-    }
-
-    /*
-     * 창 구성 — 머리말 카드(버전 탭·캡션·닫기) 위, 그림 카드 아래. 둘 다 그림 크기에 맞춰 줄여 빈 여백이 생기지 않게 함.
-     * - 최대 크기는 예전과 같음: 폭 min(94vw, 1380px), 높이 90dvb (guide.css dialog#lightbox의 max-*와 같은 값)
-     * - 머리말 카드: 열 때 모든 버전을 담는 폭·위치로 한 번 정하고, 캡션 줄도 가장 긴 캡션만큼 잡아 둔다.
-     *   그래서 창 안에서 버전을 바꿔도 탭·닫기 버튼이 1px도 움직이지 않는다 (AGENT_NOTES 10절 피드백).
-     * - 그림 카드: 언제나 지금 보이는 버전에 꼭 맞게(최소 폭 없음). 모양이 다른 버전(세로로 긴 한국어 지도 ↔ 가로로 긴
-     *   영문 지도)으로 바꿔도, 세로로 아주 긴 그림이어도 빈 틀이 남지 않는다. 머리말보다 좁으면 가운데에 놓인다.
-     *   그림 카드 옆·아래 빈 곳은 투명해서 배경이 보이고, 누르면 닫힌다.
-     * - 머리말 카드는 캡션이 너무 잘게 줄바꿈되지 않게 기본 최소 폭(560px)을 두되, 그림이 그보다 좁으면
-     *   캡션 줄 수가 늘지 않는 한 그림 폭까지 좁혀 두 카드의 가장자리를 맞춘다.
-     * - 크기를 모르는 그림이면 예전처럼 최대 크기로 연다.
-     */
-    const LB_MAX_W = 1380;
-    const LB_MAX_W_RATIO = 0.94;
-    const LB_MAX_H_RATIO = 0.9;
-    const LB_HEAD_MIN_W = 560;
-    const LB_SIDE_W = 380; // 설명 카드를 그림 옆에 둘 때의 폭 (guide.css dialog#lightbox.is-side와 같은 값)
-    let versions = [];
-    let shownTrigger = null;
-    let lbLayout = null;
-
-    function versionOf(trigger) {
-      const img = trigger.querySelector("img");
-      const w = img ? img.naturalWidth || parseInt(img.getAttribute("width"), 10) : 0;
-      const h = img ? img.naturalHeight || parseInt(img.getAttribute("height"), 10) : 0;
-      return {
-        trigger,
-        w: w > 0 ? w : 0,
-        h: h > 0 ? h : 0,
-        fitW: 0,
-        fitH: 0,
-        caption: trigger.getAttribute("data-caption") || "확대 보기",
-      };
-    }
-
-    function collectVersions(trigger, switcher) {
-      const list = [];
-      if (switcher && header && header.querySelector(".lightbox-switcher")) {
-        switcher.querySelectorAll(':scope > [role="tabpanel"]').forEach((panel) => {
-          const panelTrigger = panel.querySelector(".zoom-trigger");
-          if (panelTrigger) list.push(panelTrigger);
+      const list = document.createElement("div");
+      list.className = "img-switcher-tabs lightbox-switcher";
+      list.setAttribute("role", "tablist");
+      list.setAttribute("aria-label", "그림 버전");
+      viewer.setAttribute("role", "tabpanel");
+      const tabs = sourceTabs.map((source, index) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "img-switcher-tab";
+        tab.id = "lightbox-version-" + index;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", viewer.id);
+        tab.textContent = source.textContent.trim();
+        tab.addEventListener("click", () => {
+          const trigger = panels[index].querySelector(".zoom-trigger");
+          if (!trigger) return;
+          switcher._selectVersion(index, false);
+          selectTab(index);
+          showImage(trigger);
         });
-      }
-      if (!list.includes(trigger)) list.push(trigger);
-      return list.map(versionOf);
-    }
-
-    // 캡션 줄 높이를 버전들 중 가장 긴 캡션에 맞춰 잡아 두고, 그때의 머리말 높이를 돌려줌
-    // (버전을 바꿔도 그림 카드의 위쪽 끝이 그대로라 두 지도를 번갈아 비교하기 쉬움)
-    function reserveCaption() {
-      captionEl.style.minBlockSize = "";
-      if (versions.length > 1) {
-        const shown = captionEl.textContent;
-        let tallest = 0;
-        new Set(versions.map((v) => v.caption)).forEach((text) => {
-          captionEl.textContent = text;
-          tallest = Math.max(tallest, captionEl.getBoundingClientRect().height);
-        });
-        captionEl.textContent = shown;
-        captionEl.style.minBlockSize = `${Math.ceil(tallest)}px`;
-      }
-      return header.getBoundingClientRect().height;
-    }
-
-    // 머리말 1행(버전 탭 + 닫기 버튼)이 한 줄에 들어가는 최소 폭
-    function headerMinWidth() {
-      const cs = getComputedStyle(header);
-      const tabs = header.querySelector(".lightbox-switcher");
-      const actions = header.querySelector(".lightbox-actions");
-      // 쌓기 배치(is-stacked)에서는 actions가 머리말 전체 폭으로 늘어나므로, 상자 폭이 아니라 내용 폭을 잼
-      let closeW = closeBtn ? closeBtn.getBoundingClientRect().width : 0;
-      if (actions) {
-        const items = Array.from(actions.children).filter((el) => !el.hidden);
-        const itemGap = parseFloat(getComputedStyle(actions).columnGap) || 0;
-        closeW = items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) + itemGap * Math.max(0, items.length - 1);
-      }
-      const tabsW = tabs ? tabs.scrollWidth + (parseFloat(cs.columnGap) || 0) : 0;
-      return (
-        parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
-        parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) + tabsW + closeW
-      );
-    }
-
-    // 버전 탭이 없는 머리말은 캡션과 닫기 버튼이 한 줄에 나란히 놓임. 좁은 머리말에서 캡션이 3줄 이상으로
-    // 잘게 꺾이면(세로로 긴 그림 + 긴 캡션) 버튼 줄을 위로 올리고 캡션이 아래에서 전체 폭을 쓰게 함
-    function stackHeadIfCramped() {
-      header.classList.remove("is-stacked");
-      if (header.querySelector(".lightbox-switcher")) return;
-      const lineH = parseFloat(getComputedStyle(captionEl).lineHeight) || 24;
-      if (captionEl.getBoundingClientRect().height > lineH * 2 + 1) header.classList.add("is-stacked");
-    }
-
-    function layoutLightbox() {
-      if (!dialog.open || !header || versions.length === 0) return;
-      dialog.classList.remove("is-side");
-      if (fullView) {
-        header.classList.remove("is-stacked");
-        captionEl.style.minBlockSize = "";
-        fitStageImage();
-        return;
-      }
-      const scs = getComputedStyle(stage);
-      const chromeX = Math.ceil(
-        parseFloat(scs.borderLeftWidth) + parseFloat(scs.borderRightWidth) +
-          parseFloat(scs.paddingLeft) + parseFloat(scs.paddingRight)
-      );
-      const chromeY = Math.ceil(
-        parseFloat(scs.borderTopWidth) + parseFloat(scs.borderBottomWidth) +
-          parseFloat(scs.paddingTop) + parseFloat(scs.paddingBottom)
-      );
-      const gap = parseFloat(scs.marginTop) || 0;
-      const maxW = Math.floor(Math.min(window.innerWidth * LB_MAX_W_RATIO, LB_MAX_W));
-      const maxH = Math.floor(window.innerHeight * LB_MAX_H_RATIO);
-      const known = versions.every((v) => v.w > 0 && v.h > 0);
-
-      // 머리말 높이가 headH일 때 버전마다 맞춤 크기를 구하고, 모든 버전을 담는 그림 카드 폭을 돌려줌
-      // (올림으로 잡아야 맞춤 계산(fitStageImage)이 같은 배율을 다시 얻음 — 내림이면 아주 넓은 그림 좌우에 3~4px 틈이 생김)
-      const fitAll = (headH) => {
-        const availW = maxW - chromeX;
-        const availH = Math.floor(maxH - headH - gap - chromeY);
-        let unionW = 0;
-        versions.forEach((v) => {
-          const s = Math.max(0, Math.min(availW / v.w, availH / v.h, MAX_FIT_UPSCALE));
-          v.fitW = Math.ceil(v.w * s - 1e-6);
-          v.fitH = Math.ceil(v.h * s - 1e-6);
-          unionW = Math.max(unionW, v.fitW);
-        });
-        return unionW + chromeX;
-      };
-      // 머리말 카드를 폭 w로 놓고 그때의 높이를 잼
-      const measureHead = (w) => {
-        dialog.style.setProperty("--lb-w", `${w}px`);
-        stackHeadIfCramped();
-        return reserveCaption();
-      };
-
-      let width = maxW;
-      let headH = measureHead(width);
-      if (known) {
-        const headMinW = Math.min(maxW, Math.max(LB_HEAD_MIN_W, Math.ceil(headerMinWidth())));
-        let cardW = fitAll(headH);
-        // 폭이 줄면 캡션이 더 줄바꿈될 수 있어, 폭이 더 줄지 않을 때까지 몇 번 다시 잼
-        // (매번 잰 폭의 머리말 높이로 맞춤 크기를 다시 구하므로, 중간에 멈춰도 그림은 머리말 폭 안에 들어감)
-        for (let pass = 0; pass < 4; pass += 1) {
-          const nextW = Math.min(maxW, Math.max(headMinW, cardW));
-          if (nextW === width) break;
-          width = nextW;
-          headH = measureHead(width);
-          cardW = fitAll(headH);
-        }
-        // 기본 최소 폭 때문에 머리말이 그림 카드보다 넓으면 그림 폭까지 좁혀 본다 — 두 카드의 가장자리가 맞음.
-        // 캡션 줄 수가 늘면(머리말이 높아지면 그림이 작아지므로) 넓은 머리말을 그대로 두고 그림 카드만 가운데에 놓음
-        if (cardW < width && cardW >= Math.ceil(headerMinWidth())) {
-          if (measureHead(cardW) <= headH + 0.5) width = cardW;
-          else measureHead(width);
-        }
-      }
-
-      // 세로로 긴 단독 그림(가로 화면): 위에 머리말을 두면 머리말 높이만큼 그림이 작아짐(긴 캡션이면 더)
-      // → 그림이 10% 이상 커질 때 설명 카드를 그림 오른쪽에 두고 그림은 화면 높이를 다 씀. 버전 묶음은 탭 위치를 지켜야 해서 제외.
-      if (known && versions.length === 1 && !header.querySelector(".lightbox-switcher")) {
-        const v = versions[0];
-        const sideS = Math.max(0, Math.min((maxW - LB_SIDE_W - gap - chromeX) / v.w, (maxH - chromeY) / v.h, MAX_FIT_UPSCALE));
-        const sideW = Math.ceil(v.w * sideS - 1e-6);
-        const sideH = Math.ceil(v.h * sideS - 1e-6);
-        if (v.h > v.w * 1.2 && sideH >= v.fitH * 1.1 && sideH >= LB_SIDE_W) {
-          v.fitW = sideW;
-          v.fitH = sideH;
-          dialog.classList.add("is-side");
-          header.classList.add("is-stacked");
-          const total = sideW + chromeX + gap + LB_SIDE_W;
-          const sideTop = Math.max(0, Math.floor((window.innerHeight - (sideH + chromeY)) / 2));
-          dialog.style.setProperty("--lb-w", `${total}px`);
-          dialog.style.setProperty("--lb-top", `${sideTop}px`);
-          lbLayout = { width: total, chromeX, chromeY, known, fallbackH: 0 };
-          sizeStage();
-          return;
-        }
-      }
-
-      // 단독 그림인데 아직 머리말이 그림 카드보다 넓으면(좁은 창 + 세로로 긴 그림 + 긴 캡션), 캡션 줄이 늘더라도
-      // 그림이 8% 넘게 작아지지 않는 한 머리말을 그림 폭에 맞춤 — 두 카드 가장자리가 어긋나 보이지 않게
-      if (known && versions.length === 1 && versions[0].fitW + chromeX < width) {
-        const before = { width, fitH: versions[0].fitH };
-        const minW = Math.ceil(headerMinWidth());
-        for (let pass = 0; pass < 6; pass += 1) {
-          const nextW = Math.max(minW, versions[0].fitW + chromeX);
-          if (nextW === width) break;
-          width = nextW;
-          headH = measureHead(width);
-          fitAll(headH);
-        }
-        if (versions[0].fitW + chromeX !== width || versions[0].fitH < before.fitH * 0.92) {
-          width = before.width;
-          headH = measureHead(width);
-          fitAll(headH);
-        }
-      }
-
-      // 가장 큰 버전 기준으로 가운데에 놓고 위쪽 끝을 고정 → 버전을 바꾸면 그림 카드 아래쪽만 늘거나 줄어듦
-      const fallbackH = Math.max(0, Math.floor(maxH - headH - gap));
-      const tallest = known ? Math.max(...versions.map((v) => v.fitH + chromeY)) : fallbackH;
-      const top = Math.max(0, Math.floor((window.innerHeight - (headH + gap + tallest)) / 2));
-      dialog.style.setProperty("--lb-w", `${width}px`);
-      dialog.style.setProperty("--lb-top", `${top}px`);
-      lbLayout = { width, chromeX, chromeY, known, fallbackH };
-      sizeStage();
-    }
-
-    // 그림 카드를 지금 보이는 버전 크기로 (언제나 그림에 꼭 맞음, 머리말보다 좁으면 가운데)
-    function sizeStage() {
-      if (fullView || !lbLayout) return;
-      const { width, chromeX, chromeY, known, fallbackH } = lbLayout;
-      const version = versions.find((v) => v.trigger === shownTrigger);
-      if (known && version) {
-        stage.style.setProperty("--lb-stage-w", `${Math.min(width, version.fitW + chromeX)}px`);
-        stage.style.setProperty("--lb-stage-h", `${version.fitH + chromeY}px`);
-      } else {
-        stage.style.setProperty("--lb-stage-w", `${width}px`);
-        stage.style.setProperty("--lb-stage-h", `${fallbackH}px`);
-      }
-      fitStageImage();
-    }
-
-    window.addEventListener("resize", () => {
-      if (dialog.open) layoutLightbox();
-    });
-
-    // 웹 글꼴이 늦게 뜨면 캡션 줄바꿈이 달라져 머리말 높이가 바뀜 → 열려 있으면 다시 맞춤
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (dialog.open) layoutLightbox();
-      });
-      if (document.fonts.addEventListener) {
-        document.fonts.addEventListener("loadingdone", () => {
-          if (dialog.open) layoutLightbox();
-        });
-      }
-    }
-
-    function renderTriggerToStage(trigger) {
-      const zoomType = trigger.getAttribute("data-zoom-type");
-      const caption = trigger.getAttribute("data-caption") || "확대 보기";
-      captionEl.textContent = caption;
-      if (zoomHintEl) zoomHintEl.hidden = zoomType !== "img";
-      shownTrigger = trigger;
-      stage.innerHTML = "";
-      stage.classList.remove("is-zoomed", "is-panning");
-      stage.scrollTo(0, 0);
-      pan = null;
-      sizeStage();
-
-      if (zoomType === "img") {
-        const sourceImg = trigger.querySelector("img");
-        if (!sourceImg) return;
-        const fullImg = document.createElement("img");
-        fullImg.alt = sourceImg.alt || caption;
-        fullImg.title = fullView ? "" : HINT_FIT;
-        fullImg.draggable = false;
-        fullImg.addEventListener("load", () => {
-          // width·height 속성이 실제 크기와 다르면(check_pages.py가 잡지만 혹시 몰라) 실제 크기로 창을 다시 맞춤
-          const version = versions.find((v) => v.trigger === trigger);
-          if (version && (version.w !== fullImg.naturalWidth || version.h !== fullImg.naturalHeight)) {
-            version.w = fullImg.naturalWidth;
-            version.h = fullImg.naturalHeight;
-            layoutLightbox();
-          } else {
-            fitStageImage();
-          }
-        });
-        fullImg.src = sourceImg.currentSrc || sourceImg.src;
-        stage.appendChild(fullImg);
-        if (fullImg.complete) fitStageImage();
-      } else if (zoomType === "svg") {
-        const sourceSvg = trigger.querySelector("svg");
-        if (!sourceSvg) return;
-        const clonedSvg = sourceSvg.cloneNode(true);
-        clonedSvg.removeAttribute("class");
-        clonedSvg.setAttribute("aria-label", caption);
-        stage.appendChild(clonedSvg);
-      }
-    }
-
-    function mountLightboxSwitcher(switcher) {
-      clearLightboxSwitcher();
-      if (!header || !switcher) return;
-
-      const sourceTabs = Array.from(switcher.querySelectorAll('.img-switcher-tabs > [role="tab"]'));
-      const sourcePanels = Array.from(switcher.querySelectorAll(':scope > [role="tabpanel"]'));
-      if (sourceTabs.length < 2 || sourcePanels.length < 2) return;
-
-      const wrapper = document.createElement("div");
-      wrapper.className = "img-switcher-tabs lightbox-switcher";
-      wrapper.setAttribute("role", "tablist");
-      wrapper.setAttribute("aria-label", "확대 이미지 버전 전환");
-
-      let activeIdx = Number(switcher.dataset.activeIndex || "0");
-      if (Number.isNaN(activeIdx) || activeIdx < 0 || activeIdx >= sourceTabs.length) {
-        activeIdx = 0;
-      }
-
-      const lbButtons = sourceTabs.map((srcTab, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "img-switcher-tab";
-        btn.setAttribute("role", "tab");
-        btn.textContent = srcTab.textContent.trim();
-        btn.setAttribute("aria-selected", index === activeIdx ? "true" : "false");
-        btn.setAttribute("tabindex", index === activeIdx ? "0" : "-1");
-
-        function activate(moveFocus) {
-          lbButtons.forEach((b, i) => {
-            const sel = i === index;
-            b.setAttribute("aria-selected", sel ? "true" : "false");
-            b.setAttribute("tabindex", sel ? "0" : "-1");
-          });
-          if (typeof switcher._selectVersion === "function") {
-            switcher._selectVersion(index, false);
-          }
-          const panel = sourcePanels[index];
-          const panelTrigger = panel ? panel.querySelector(".zoom-trigger") : null;
-          if (panelTrigger) {
-            renderTriggerToStage(panelTrigger);
-          }
-          if (moveFocus) {
-            btn.focus();
-          }
-        }
-
-        btn.addEventListener("click", () => activate(false));
-        btn.addEventListener("keydown", (event) => {
-          let nextIndex = null;
-          if (event.key === "ArrowRight") nextIndex = (index + 1) % lbButtons.length;
-          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + lbButtons.length) % lbButtons.length;
-          else if (event.key === "Home") nextIndex = 0;
-          else if (event.key === "End") nextIndex = lbButtons.length - 1;
-          if (nextIndex !== null) {
-            event.preventDefault();
-            lbButtons[nextIndex].click();
-            lbButtons[nextIndex].focus();
-          }
-        });
-
-        wrapper.appendChild(btn);
-        return btn;
+        list.append(tab);
+        return tab;
       });
 
-      const actions = header.querySelector(".lightbox-actions");
-      if (actions && actions.parentElement === header) {
-        header.insertBefore(wrapper, actions);
-      } else if (closeBtn && closeBtn.parentElement === header) {
-        header.insertBefore(wrapper, closeBtn);
-      } else {
-        header.appendChild(wrapper);
+      function selectTab(index) {
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+        });
+        viewer.setAttribute("aria-labelledby", tabs[index].id);
       }
+      selectTab(Number(switcher.dataset.activeIndex));
+      header.prepend(list);
     }
 
     document.querySelectorAll(".zoom-trigger").forEach((trigger) => {
+      trigger.setAttribute("aria-haspopup", "dialog");
       trigger.addEventListener("click", () => {
-        const switcher = trigger.closest("[data-img-switcher]");
-        renderTriggerToStage(trigger);
-        mountLightboxSwitcher(switcher);
-        versions = collectVersions(trigger, switcher);
+        showImage(trigger);
+        mountVersions(trigger.closest("[data-img-switcher]"));
         dialog.showModal();
-        // 화면에 그리기 전에 같은 작업 안에서 크기를 정하므로 큰 창이 잠깐 보였다 줄어드는 일은 없음
-        layoutLightbox();
       });
     });
 
+    stage.addEventListener("click", () => dialog.close());
     closeBtn.addEventListener("click", () => dialog.close());
-
-    dialog.addEventListener("close", () => {
-      // close 이벤트는 다음 작업에서 오므로, 그 사이 다시 열렸으면 새 그림을 지우지 않음
-      if (dialog.open) return;
-      exitFullView();
-      // 버전 전환으로 처음 누른 단추가 숨겨졌다면 지금 보이는 그림으로 키보드 초점을 돌린다.
-      if (document.activeElement === document.body) shownTrigger?.focus({ preventScroll: true });
-      stage.innerHTML = "";
-      stage.classList.remove("is-zoomed", "is-panning");
-      pan = null;
-      dragMoved = false;
-      versions = [];
-      shownTrigger = null;
-      lbLayout = null;
-      dialog.style.removeProperty("--lb-w");
-      dialog.style.removeProperty("--lb-top");
-      stage.style.removeProperty("--lb-stage-w");
-      stage.style.removeProperty("--lb-stage-h");
-      captionEl.style.minBlockSize = "";
-      if (header) header.classList.remove("is-stacked");
-      dialog.classList.remove("is-side");
-      clearLightboxSwitcher();
+    dialog.addEventListener("pointermove", showControls);
+    dialog.addEventListener("keydown", (event) => {
+      showControls();
+      const tabs = [...header.querySelectorAll('[role="tab"]')];
+      if (!tabs.length) return;
+      const current = tabs.findIndex((tab) => tab.tabIndex === 0);
+      const next = imageVersionKey(event, current, tabs.length);
+      if (next === null) return;
+      event.preventDefault();
+      tabs[next].click();
+      if (event.target !== stage) tabs[next].focus();
     });
 
-    // 머리말·그림 카드 바깥(투명한 빈 곳·배경)을 누르면 닫음.
-    // closedby="any" 미지원 브라우저(예: Safari)의 배경 클릭 폴백도 겸함. 두 카드 사이 좁은 틈은 잘못 누르기 쉬워 제외.
-    dialog.addEventListener("click", (event) => {
-      if (event.target !== dialog || !header) return;
-      const h = header.getBoundingClientRect();
-      const s = stage.getBoundingClientRect();
-      const inGap =
-        event.clientY >= h.bottom && event.clientY <= s.top &&
-        event.clientX >= Math.min(h.left, s.left) && event.clientX <= Math.max(h.right, s.right);
-      if (inGap) return;
-      dialog.close();
+    dialog.addEventListener("close", () => {
+      // close 이벤트가 오기 전에 새 그림을 연 경우에는 그 그림을 그대로 둔다.
+      if (dialog.open) return;
+      clearTimeout(hideTimer);
+      // 버전을 바꿔 처음 누른 그림이 숨겨진 경우 현재 그림으로 초점을 돌린다.
+      if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
+        shownTrigger?.focus({ preventScroll: true });
+      }
+      stage.replaceChildren();
+      shownTrigger = null;
+      clearVersions();
     });
   }
 
