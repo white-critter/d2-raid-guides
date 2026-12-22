@@ -188,19 +188,19 @@
    "id": "sec-2", "num": "2넴", "tab": "2넴 자물쇠", "title": "생명의 자물쇠: 원판 4개 맞추기",
    "lead": "벽에 붙은 눈 4개가 보스입니다. 원판 4개의 문양이 하나씩 읽히고, 읽힌 문양대로 일이 벌어집니다.",
    "key": {
-    "goal": "원판 3개는 중단, <mark>맨 왼쪽 원판은 살생</mark>으로 맞춰 딜 열기",
+    "goal": "왼쪽부터 <mark>살생 · 중단 · 중단 · 중단</mark>으로 맞추기",
     "roles": "지도자 처치와 원판 1~2명 · 나머지는 잡몹",
     "steps": [
      ["지도자 처치", "군체 마법사가 지식을 떨어뜨림. 최대 3개"],
      ["원판 돌리기", "넣은 지식 수만큼 이동. 위 조각은 방향 전환"],
-     ["중단으로 채우기", "보스 빛이 비추기 전에 빨간 네모로"],
-     ["왼쪽 끝에 살생", "읽히는 순간 딜 시작. 이 자리가 가장 김"],
+     ["중단으로 채우기", "오른쪽 세 원판을 빨간 네모로 맞추기"],
+     ["왼쪽 끝에 살생", "나머지 세 원판이 아직 중단인지 확인 후 넣기"],
      ["뜬 눈에 딜", "눈 4개가 체력 공유. 감으면 옆 눈으로"]
     ],
     "wipe": "일반 난이도에 알려진 제한 시간은 없음. 가장 위험한 건 군체가 부르는 <mark>오우거 2마리</mark>",
     "dps": "정밀보다 폭발·점화 피해. 무정부는 눈 4개에 모두 붙이기",
     "champ": "마스터에서만 기억으로 나오는 기사가 보호막 용사",
-    "call": "왼쪽부터 1번 · 2번 · 3번 · 4번"
+    "call": "보스를 바라보고 왼쪽부터 1번 · 2번 · 3번 · 4번"
    },
    "media": [
     {"img": "lockset_arena.webp", "alt": "정면 벽에 눈 네 개가 빛나는 생명의 자물쇠 전투장", "cap": "전투장 전경 · 벽에 붙은 눈 4개가 생명의 자물쇠"},
@@ -213,10 +213,10 @@
    ],
    "tabs": [
     ["진행 순서", [
-     "<strong>읽히는 때:</strong> 화면 위 자물쇠 진행도가 4분의 1씩 찰 때마다 보스가 원판 하나를 비추고 문양을 읽습니다.",
-     "<strong>다음 원판 찾기:</strong> 화면 위 ‘자물쇠 진행 상황’은 한 바퀴에 네 칸입니다. 지금 보스의 빛이 닿는 원판을 먼저 확인하세요. 빈칸도 차례가 지나가므로 적이 나온 횟수로 세면 순서를 놓칩니다.",
-     "<strong>배치 섞임:</strong> 원판 하나가 읽히면 남은 원판의 문양 배치가 바뀝니다. 지식을 한 번이라도 넣은 원판은 그대로입니다.",
-     "<strong>한 칸 밀림:</strong> 맞춰 둔 원판도 조금 뒤 한 칸 돌아갑니다. 살생을 넣기 전에 중단 3개를 다시 확인합니다."
+     "<strong>원판 읽기:</strong> 화면 위 ‘자물쇠 진행 상황’은 네 칸입니다. 한 칸마다 보스의 빛이 닿는 원판에서 지금 빛나는 문양이 발동합니다. 빈칸도 한 차례로 셉니다.",
+     "<strong>벽에 기록된 문양:</strong> 입구에서 보스를 바라보면 벽의 큰 표시판은 오른쪽부터 채워집니다. 표시판에 중단이 떠 있어도 해당 원판은 다른 문양으로 바뀔 수 있습니다.",
+     "<strong>자동 회전:</strong> 이번 차례에 지식을 넣지 않은 원판은 읽힌 뒤 화살표 방향으로 한 칸 움직일 수 있습니다. 앞서 지식을 넣었어도 다음 차례에는 다시 살펴보세요.",
+     "<strong>딜 준비:</strong> 오른쪽 세 원판에서 중단이 밀려났다면 먼저 되돌리세요. 마지막으로 맨 왼쪽 원판을 살생에 맞추고, 보스가 읽으면 열린 눈을 쏩니다."
     ]],
     ["문양 효과", [
      "<strong>살생:</strong> 바로 딜이 열립니다. 왼쪽 원판일수록 오래갑니다.",
@@ -231,13 +231,13 @@
      "<strong>태양 워록:</strong> 여명의 합창으로 왼쪽 끝 눈부터 점화를 이어 붙이는 방법이 2026년 7월에 널리 알려졌습니다."
     ]],
     ["솔로 팁", [
-     "<strong>첫 원판은 기억:</strong> 처음 읽히는 기억은 그대로 둡니다. 지도자가 늘어 지식을 빨리 모읍니다.",
+     "<strong>지식이 부족하면:</strong> 초반에 기억이 보이면 한 번 읽히게 둡니다. 지도자가 늘어 지식을 빨리 모을 수 있습니다.",
      "<strong>지식 아끼기:</strong> 바닥의 지식은 사라지지 않습니다. 원판을 보고 필요한 만큼만 줍습니다.",
      "<strong>욕심 줄이기:</strong> 원판이 꼬이면 살생을 미루고 중단부터 다시 채웁니다."
     ]]
    ],
    "danger": [
-    "<strong>이른 살생:</strong> 먼저 읽히는 원판에 살생이 걸리면 딜 시간이 짧아집니다.",
+    "<strong>살생 위치:</strong> 맨 오른쪽 원판에 살생을 맞추면 딜 시간이 가장 짧습니다. 긴 딜을 노릴 때는 맨 왼쪽을 쓰세요.",
     "<strong>군체 방치:</strong> 오우거가 나오면 원판을 돌릴 틈이 없습니다. 군체가 켜진 원판부터 돌립니다.",
     "<strong>지식 과다:</strong> 3개를 들고 있으면 한 칸만 옮길 수 없습니다. 필요한 수만 줍습니다."
    ]
@@ -450,7 +450,7 @@
   ]
  },
  "doubt": [
-  "<strong>2넴 원판 순서:</strong> 왼쪽부터 1~4번으로 셀 때 고미베어의 설명 그림은 1 → 2 → 3 → 4, 나무위키는 2 → 4 → 3 → 1입니다. 네 원판과 진행도가 한꺼번에 보이는 연속 장면을 확인하지 못해 고정 순서로 안내하지 않습니다.",
+  "<strong>2넴 원판 순서:</strong> 왼쪽부터 1~4번으로 셀 때 고미베어의 설명 그림은 1 → 2 → 3 → 4, 나무위키는 2 → 4 → 3 → 1입니다. 벽의 표시판이 오른쪽부터 채워지는 순서와 원판을 비추는 순서는 구분해야 합니다. 원판 번호만으로 다음 차례를 예측하기 어려우므로 실제 빛을 확인하세요.",
   "<strong>구간별 무기:</strong> 2넴은 Blueberries.gg(2026년 7월)와 Vaexil이 표와 같고, 고미베어 영상 설명과 Kyber's Corner는 무가치 대신 무애정으로 적었습니다. 3넴에서 무애정이 나오는지도 갈려 Vaexil은 나온다고, Blueberries.gg는 안 나온다고 적었습니다.",
   "<strong>제한 시간 전멸:</strong> 콘테스트 모드의 제한 시간만 확인했습니다. 일반과 마스터에 있다는 자료는 찾지 못했습니다.",
   "<strong>경이 확률 업적:</strong> 몇 %씩 오르는지는 공식 수치가 없습니다."
@@ -464,6 +464,8 @@
   ["비겜홀리 · 벌레 9개 위치와 촉매제 영상", "https://www.youtube.com/watch?v=vDVOnEtfG2c"],
   ["헤이든 · 2026년 솔로 무결점 영상", "https://www.youtube.com/watch?v=ZMO1M4Y4_YU"],
   ["나무위키 · 데스티니 가디언즈 던전 (기믹 · 한국어 화면 문구)", "https://namu.wiki/w/데스티니%20가디언즈/던전"],
+  ["Total Apex Entertainment · 2넴 원판 자동 회전과 살생 위치별 딜 시간 (2026년)", "https://totalapexentertainment.com/destiny-2-sd-guide/"],
+  ["Destiny 2 Wiki · 생명의 자물쇠 원판과 벽 표시판의 차이", "https://www.destiny.wiki/wiki/Zoetic_Lockset"],
   ["The Game Post · 던전 공략과 사진", "https://thegamepost.com/destiny-2-sundered-doctrine-dungeon-guide/"],
   ["The Game Post · 숨겨진 상자 위치와 사진", "https://thegamepost.com/destiny-2-sundered-doctrine-dungeon-all-secret-chest-locations/"],
   ["The Game Post · 벌레 9마리와 퀘스트", "https://thegamepost.com/destiny-2-sundered-doctrine-the-drowning-labyrinth-quest/"],
@@ -475,7 +477,7 @@
   ["Kyber's Corner · 퀘스트 단계와 장비 집중 짝", "https://kyberscorner.com/destiny-2-sundered-doctrine-dungeon/"],
   ["JoshUndefined · 1넴 렌즈 경로 찾기 도구", "https://joshundefined.github.io/sd-encounter1/"],
   ["Blueberries.gg · 드랍표", "https://www.blueberries.gg/weapons/sundered-doctrine-loot-table/"],
-  ["Vaexil · 2026년 던전 가이드 (렌즈 규칙 · 구간별 무기)", "https://destiny2.vaexil.tv/guides/dungeons/sundered-doctrine"],
+  ["Vaexil · 2026년 던전 가이드 (렌즈 규칙 · 2넴 원판과 표시판 · 구간별 무기)", "https://destiny2.vaexil.tv/guides/dungeons/sundered-doctrine"],
   ["360GameTV · 던전 인형 위치 영상 (영문)", "https://www.youtube.com/watch?v=-zyWRMkzeIs"]
  ]
 }
