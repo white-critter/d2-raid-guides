@@ -1,0 +1,65 @@
+# 공략별 영상 대조 기록
+
+2026년 12월 22일 기준. 검토를 시작한 커밋은 `32e42cf`입니다. 레이드 10쪽, 던전 11쪽, 임무와 별도 경이 공략 39쪽, 뉴비 가이드 1쪽의 본문·카드·그림 설명·출처 주석을 검색하고, 생성 원본의 확인 보류 항목과 [기존 검수 기록](../AGENT_NOTES.md)을 대조했습니다. 다른 공략으로 이동하는 허브 바로가기는 중복 집계하지 않았습니다.
+
+이 표는 **의견이 갈리거나 미확정으로 표시된 설명**을 점검한 기록입니다. 영상으로 확인한 경우에는 관찰한 장면을 적었습니다. 나머지는 현재 근거로 판단할 수 있는 범위와 아직 필요한 증거를 적었습니다. 출처에 실린 모든 영상을 전편 시청한 것은 아닙니다.
+
+## 플레이 화면에서 확인한 사항
+
+시각은 영상 속 장면을 다시 찾기 위한 관찰 기록입니다. 재생 위치를 추측해서 링크에 넣지 않았습니다.
+
+| 공략 | 확인한 장면 | 판정 |
+|---|---|---|
+| [크로타의 최후](../crotas-end/index.html#sec-hall) | [ZebraScourge](https://www.youtube.com/watch?v=JMJmoVpYiro) 1:31:56 성배 보유 → 1:33:19 전멸 → 1:33:39 시작 제단. 같은 기록 1:36:21 제한 시간 만료 → 1:36:25 목표 전환 → 1:38:03 합류 카운트 → 1:38:40 전멸 결과 → 1:38:58 부활. [After Aqua](https://www.youtube.com/watch?v=wGfiT4hgzs0) 44:00 닫힌 문 → 44:06~44:15 목표 전환과 바닥 개방 → 53:56 전멸 결과 → 54:17 부활 | 반납 전에는 장막 통로 입구, 이르 유트 전투를 시작한 뒤에는 3넴 입구에서 부활했습니다. |
+| 같은 통로에서 반납 직후 | [OldManSim](https://www.youtube.com/watch?v=siG52sDPUxQ) 3:03:01~3:03:24 새 목표가 뜨고 바닥이 열린 뒤 제단에 머무르다 내려감 | 새 목표가 뜨는 순간과 부활 지점이 저장되는 순간이 같은지는 알 수 없습니다. 아무도 내려가지 않은 상태에서 전원이 사망하고 부활하는 기록이 필요합니다. |
+| [평형](../dungeons/equilibrium/index.html#sec-1) | [고미베어](https://www.youtube.com/watch?v=QQPRGx9sq_0) 1:46·1:51·1:56·2:02·2:08·2:11·2:16 전후로 게이지가 차는 일곱 단계. [Esoterickk](https://www.youtube.com/watch?v=ccCaSgnc7O4) 2:25~2:50, [msn D2](https://www.youtube.com/watch?v=e_GH9kJi830) 1:44~2:15도 동일 | 빈 상태에서 일곱 번째 웅덩이를 지나면 그림자 입문자로 전환됩니다. 정글에 존재하는 웅덩이 총수와 구별했습니다. |
+| [평형 큰 공동](../dungeons/equilibrium/index.html#sec-malphas) | 고미베어 15:23~15:25, msn D2 17:10~17:12의 패널과 버프 표시 | 그림자 견습생으로 열 수 있습니다. 입문자로도 열리는지는 미확인입니다. |
+| [심해의 유령](../dungeons/ghosts-of-the-deep/index.html#sec-3) | [Esoterickk](https://www.youtube.com/watch?v=4uEC9UJFfis) 27:14 왼손 → 27:38 심장 → 28:29 머리에서 볼로그 처치 알림. 29:09 기사의 흔적 0:59. [비겜홀리](https://www.youtube.com/watch?v=Am9k7yhf9FE) 5:23~5:25 시종의 흔적 0:59~0:58 | 심장을 두 번째로 처리할 수 있습니다. 부위 문양을 띄우는 단계와 흔적을 넣는 단계는 별개입니다. 3넴의 흔적은 60초입니다. |
+| [이중성](../dungeons/duality/index.html#sec-2) | [출시 당시 금고](https://www.youtube.com/watch?v=hrY0uS8Hv-4) 1:16~1:17에 0:14 → 0:29, [2026년 금고](https://www.youtube.com/watch?v=JjuyqsXCJ3E) 12:05~12:07에 0:33 → 0:46. 별개의 두 플레이 모두 Esoterickk의 기록 | 정답 백인대장 처치 때 약 15초가 늘어납니다. 오답에 같은 값을 적용하지 않았습니다. |
+| [탐욕의 손아귀](../dungeons/grasp-of-avarice/index.html#sec-facility) | [Swoleguy](https://www.youtube.com/watch?v=Bvf4Qi6gVP4) 5:43~6:57, [Chablo 91](https://www.youtube.com/watch?v=b57SKKiHzSg) 10:44~11:04. 01 내부 스위치를 켜고 02로 건너가 반달 처치 | 03을 거쳐 01 안쪽 스위치를 켠 뒤 02에서 대포를 얻고 04를 엽니다. |
+| [몰락자 방어막](../dungeons/grasp-of-avarice/index.html#sec-2) | [헤이든](https://www.youtube.com/watch?v=TUVpWsn6y8g) 18:52~29:13, [GlacierRays](https://www.youtube.com/watch?v=_CRukH12dyM) 8:12~15:05 하단 방어막과 중력 대포 | 방어막이 네 번에 걸쳐 1/4씩 줄어듭니다. 발사 실패나 섬 사이 이동은 세지 않습니다. 반납한 엔그램 총수는 읽기 어려워 구간별 목표치와 성공 신호를 함께 적었습니다. |
+| [예언](../dungeons/prophecy/index.html#sec-entrance) | [angel:3](https://www.youtube.com/watch?v=oHwSWMgJU14) 0:07~0:30 첫 방에서 위 통로를 지나 전투장으로 이동 | 2026년 8월에도 우회 성공 사례가 있습니다. 특정 황금 구체를 딛는 방식이나 모든 직업의 성공을 보장하지 않습니다. |
+| [전쟁군주의 폐허](../dungeons/warlords-ruin/index.html#sec-3) | [헤이든](https://www.youtube.com/watch?v=Lfeh2Y-8O_0) 35:00 오염 14초 → 35:10~35:12 근접 공격 후 이탈, 오염 표시 사라짐. [비겜홀리](https://www.youtube.com/watch?v=pIv4x5HrLJk) 7:04~7:22의 재전이 설명과 대조 | 0초 표시를 기다릴 필요가 없습니다. 0초 뒤 3초간 안전하다는 단정을 삭제했습니다. |
+| [찢어낸 교리](../dungeons/sundered-doctrine/index.html#sec-2) | [고미베어](https://www.youtube.com/watch?v=hLKQowPKMlA) 3:27~4:09는 설명 그림. [헤이든](https://www.youtube.com/watch?v=ZMO1M4Y4_YU) 22:00~23:22는 시점이 회전해 원판 네 개의 고정 순서까지 비교하기 어려움 | 네 칸 진행도와 실제 빛을 우선합니다. 제작자별 번호를 통일된 순서로 단정하지 않았습니다. |
+| [악몽의 뿌리](../root-of-nightmares/index.html#sec-chasm) | [RocketGames](https://www.youtube.com/watch?v=DyG-e46U2cI) 2:17 전후, [Slimy Lizard](https://www.youtube.com/watch?v=0C6Qo37yHzY) 1:13 전후 어둠의 피난처 타이머 | 2025년 이동 구간과 2026년 네자렉 전투에서 약 15초 설명과 일치합니다. |
+| [과거 다시 빚기](../missions/reforging-the-past/index.html#sec-loot) | [TriiGz](https://www.youtube.com/watch?v=zJZJwYN7qPE) 0:25 경이 지급품, 0:36~0:46 획득 설명과 한탄 촉매제 보유 화면. [xHOUNDISHx](https://www.youtube.com/watch?v=Kf90PnO6eNc) 4:06 활동별 안내 | 보유 화면은 획득 순간을 보여 주지 않습니다. 경이 명령으로 받았다는 제보를 도감과 공략에 반영했습니다. |
+
+## 남은 쟁점과 범위
+
+### 레이드와 뉴비 가이드
+
+- 크로타의 최후와 [구원의 경계](../salvations-edge/index.html#sec-loot)는 [만신전 일곱 전투](https://www.youtube.com/watch?v=o4dvWYK21aE)의 챕터와 [활동별 명단](https://vaexil.tv/destiny2/guides/raids/pantheon)을 대조했습니다. 크로타와 목격자는 이번 명단에 없습니다. 전용 호손 퀘스트와 한국어 심안 퍼즐 알림, 저장소 좌우는 별도 문제입니다.
+- [영겁의 사막](../desert-perpetual/index.html#sec-challenges)의 ‘세 번째 미상’은 번지의 문양 이름입니다. 네 번째 장치의 한국어 알림 문구는 별도로 남습니다.
+- [유리 금고](../vog/index.html)의 문지기 도전은 두 차원 처치 시각과 성공 판정이 함께 필요합니다. [딥스톤 무덤](../deep-stone-crypt/index.html)은 에어로크 재사용, 가짜 사격, 증강 보유 중 사망과 한국어 알림을 구분해야 합니다.
+- [왕의 몰락](../kings-fall/index.html)은 전쟁 사제 비석 세 개를 한 개씩 쓰는 기준입니다. [마지막 소원](../last-wish/index.html)은 칼리 공격 수, 여왕의 길 구슬 상한, 리븐 우회 도전과 비추천 주 열쇠 반복 지급이 남습니다.
+- [구원의 정원](../garden-of-salvation/index.html#sec-divinity)의 신성 마지막 경로 7회와 완료 알림은 이전 검수 기록 43절을 유지합니다. 마지막 전투 희생당 티끌 차감은 별도로 확인해야 합니다. [신봉자의 서약](../vow-of-the-disciple/index.html)은 3넴 오답 차감, 일반과 숙련자 가격, 마스터 촉매제 보장 여부가 남습니다.
+- 악몽의 뿌리의 시간 연장 상한과 버프 한 번에 연결할 수 있는 최대 수, 박해자 상태 이상, 심안 방 오입력, 최신 심안 가격과 마스터 촉매제 확률은 성공 영상만으로 판정하지 않았습니다.
+- [뉴비 가이드](../beginner/index.html#sec-sources)의 해왕성 왜곡과 이용 조건은 목적지 화면 및 계정별 권한 확인이 필요합니다. 판매 가격은 상점과 시기에 따라 달라집니다.
+
+### 던전 11쪽
+
+아래는 검수 뒤 각 공략 출처란에 남은 주제입니다. 지도 별칭과 명칭 차이도 포함하며, 항목 수가 오류 수를 뜻하지 않습니다.
+
+- [이중성](../dungeons/duality/index.html#sec-sources) — 향락주의자 · 고정 승률 · 카이아틀 방어구 · 금고 오답 · 갈란의 그림자 · 경이 확률 업적
+- [평형](../dungeons/equilibrium/index.html#sec-sources) — 1넴 견습생 수 · 다가오는 그림자 · 드랍표 · 숨겨진 상자 횟수 · 큰 공동 패널 · 제한 시간 전멸 · 가보 촉매제
+- [심해의 유령](../dungeons/ghosts-of-the-deep/index.html#sec-sources) — 녹색 바닥 버프 이름 · 지도 장소 이름 · 촉매제 완성 조건
+- [탐욕의 손아귀](../dungeons/grasp-of-avarice/index.html#sec-sources) — 반납 개수 · 8번 메시지 · 3넴 가슴 방어구 · 걀라르호른 퀘스트
+- [이단의 구덩이](../dungeons/pit-of-heresy/index.html#sec-sources) — 고통의 저주 최대 중첩 · 고통의 방 전멸 조건 · 제노파지 촉매제 확률 · 예감
+- [예언](../dungeons/prophecy/index.html#sec-sources) — 달송곳니-X7 세트의 단계 · 입구의 황금 구체 · 천장의 톨란드 · 단지 3·4번
+- [조각난 왕관](../dungeons/shattered-throne/index.html#sec-sources) — 마스터 난이도 · 인장 4개를 다 쓰면 · 소원 종결자 퀘스트 받는 곳 · 소원 종결자 촉매제 확률
+- [감시자의 첨탑](../dungeons/spire-of-the-watcher/index.html#sec-sources) — 일곱 번째 세라프 카빈·리볼버 · 경이 확률 업적
+- [찢어낸 교리](../dungeons/sundered-doctrine/index.html#sec-sources) — 2넴 원판 순서 · 구간별 무기 · 제한 시간 전멸 · 경이 확률 업적
+- [베스퍼의 주인](../dungeons/vespers-host/index.html#sec-sources) — 1넴 방 지도의 주황 원 · 퀘스트 단계 버그 · 2넴 딜 대상 · 거미 위치 · 가짜 꼭두각시 · 장비 코드 횟수 · 경이 확률 업적
+- [전쟁군주의 폐허](../dungeons/warlords-ruin/index.html#sec-sources) — 톱니가 처음 도는 방향 · 마지막 딜 시간 제한 · 라틸 딜 시간 · 저주 만료 시점 · 3넴 방어구 · 경이 확률 업적
+
+### 경이 임무와 숨겨진 경이 39쪽
+
+- [석궁](../missions/arbalest/index.html), [멋진 모습](../missions/sweet-business/index.html), [샤페론](../missions/the-chaperone/index.html), [아이코라의 경이 방어구](../missions/subclass-mastery/index.html)의 보관소 의뢰는 수락·포기·완료 이력에 따라 보이는지 확인해야 합니다. 다른 플레이어의 화면만으로 신규 계정에 일괄 지급된다고 판단할 수 없습니다.
+- [아발론](../missions/avalon/index.html)의 촉매제 최저 난이도는 미확인입니다. [Verno의 영상](https://www.youtube.com/watch?v=1bcUINpdVdI) 0:20에 표시된 난이도와 0:39의 켈의 몰락 보상 설명만으로 아발론의 지급 조건을 정할 수 없습니다.
+- [앙코르](../missions/encore/index.html)는 현재 일곱 방이 모두 열리는지, [켈의 몰락](../missions/kells-fall/index.html)은 오르간 비밀 방과 보상이 유지되는지 현행 최고급 작전에서 전체 경로 확인이 필요합니다.
+- [개시 시간](../missions/zero-hour/index.html)의 불바닥은 [Swoleguy의 플레이](https://www.youtube.com/watch?v=j_NaImGmmMQ) 10:40 전후처럼 개별 성공 경로를 확인해도 모든 난이도와 속성 조합의 규칙을 정하기 어렵습니다.
+- 과거 다시 빚기의 한탄 촉매제는 위 표에 정리했습니다. 경이 지급품을 받고 촉매제가 뜨는 장면까지 이어지는 기록은 찾지 못했습니다.
+
+다음 30쪽은 본문과 기존 검수 기록을 대조했을 때 이번에 추가로 고칠 명시적인 미확정·상충 문구가 없었습니다. 모든 기믹이나 드랍을 영상으로 재현한 범위는 아닙니다.
+
+[구름강타](../missions/cloudstrike/index.html) · [기생충 순례](../missions/parasitic-pilgrimage/index.html) · [남은 것](../missions/what-remains/index.html) · [두 개의 운명](../missions/dual-destiny/index.html) · [마지막 경고](../missions/final-warning/index.html) · [매서운 추위](../missions/winterbite/index.html) · [몬테카를로](../missions/monte-carlo/index.html) · [변덕스러운 폭풍](../missions/quicksilver-storm/index.html) · [봉헌](../missions/oblation/index.html) · [부패한 자](../missions/the-corrupted/index.html) · [불과 얼음](../missions/fire-and-ice/index.html) · [비운](../missions/starcrossed/index.html) · [선구자](../missions/forerunner/index.html) · [설명할 시간 없어](../missions/no-time-to-explain/index.html) · [소우주](../missions/microcosm/index.html) · [속삭임](../missions/whisper/index.html) · [시공 훔치기](../missions/stealing-stasis/index.html) · [어슴푸레한 목소리](../missions/vox-obscura/index.html) · [예지](../missions/presage/index.html) · [와일드카드](../missions/wild-card/index.html) · [위험/보상](../missions/risk-reward/index.html) · [작전: 세라프의 방어](../missions/seraph-shield/index.html) · [제노파지](../missions/xenophage/index.html) · [죽음의 교향곡](../missions/symphony-of-death/index.html) · [중력자 스파이크](../missions/graviton-spike/index.html) · [직업별 경이 월도 3종](../missions/exotic-glaives/index.html) · [초현실](../missions/derealize/index.html) · [크보스토브 7G-0X](../missions/khvostov/index.html) · [태양 반사 장치](../missions/heliostat/index.html) · [희망](../missions/hope/index.html)
