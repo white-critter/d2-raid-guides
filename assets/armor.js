@@ -119,8 +119,8 @@
     $("empty").hidden = shown > 0;
     $("status").textContent = `${shown}종, ${S.o === "g" ? `${S.n ? `${S.n}세트 ` : ""}등급순` : "이름순"}`;
     $("chips").innerHTML = FILTERS.map(
-      ([k, label, list]) => `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span>${list
-        .map(([v, t]) => `<button type="button" class="fchip" data-f="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${t}</button>`).join("")}</div>`).join("");
+      ([k, label, list]) => `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span><div class="fgroup-items">${list
+        .map(([v, t]) => `<button type="button" class="fchip" data-f="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${t}</button>`).join("")}</div></div>`).join("");
     if ($("q").value !== S.q) $("q").value = S.q;
     const u = new URLSearchParams(Object.entries(S).filter(([k, v]) => v !== DEFAULTS[k]));
     history.replaceState(null, "", `${location.pathname}${u.size ? `?${u}` : ""}${location.hash}`);

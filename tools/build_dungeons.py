@@ -36,7 +36,8 @@ KIND = "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = GUIDE_CSS_VER = "20261222c"
+VER = "20261222c"
+GUIDE_CSS_VER = "20261222f"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",

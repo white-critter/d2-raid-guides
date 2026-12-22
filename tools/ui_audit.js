@@ -1,5 +1,6 @@
 /* 화면 검수 도구: 한 페이지를 지정한 크기의 iframe에 띄워 눈으로 놓치기 쉬운 문제를 센다.
    가로 넘침, 14px 미만 글자, 대비 4.5 미만, 잘린 글과 탭, 한두 글자씩 꺾이는 좁은 칸, 화면 밖으로 나간 요소.
+   misaligned에는 1px 넘게 어긋난 단추·글자·아이콘이 나온다.
    encounters에는 첫 그림의 표시 크기와 좌우 높이 차이를 기록한다. 차이가 큰 구간은 화면을 직접 확인한다.
 
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
@@ -63,6 +64,61 @@
   function add(map, key, sample) {
     const o = map[key] || (map[key] = { n: 0, ex: sample });
     o.n++;
+  }
+
+  // 화면 좌표에서 비교한다. 본문 배율과 소수점 반올림을 고려해 1px 이하는 넘긴다.
+  function alignment(win) {
+    const doc = win.document;
+    const issues = [];
+    const rect = (el) => el.getBoundingClientRect();
+    const middle = (el) => rect(el).top + rect(el).height / 2;
+    function compare(el, diff) {
+      if (Math.abs(diff) > 1) issues.push({ element: sig(el), px: Math.round(diff * 10) / 10 });
+    }
+    function each(selector, test) {
+      for (const el of doc.querySelectorAll(selector)) if (visible(el, win)) test(el);
+    }
+    each(".tool-card button .down path", (arrow) => {
+      const button = arrow.closest("button");
+      compare(arrow, middle(arrow) - middle(button));
+      compare(button, middle(button) - middle(button.closest(".tool-card")));
+    });
+    const back = doc.querySelector(".topbar-inner .hub-back-link");
+    if (back) {
+      each(".topbar-inner :is(.hub-back-link, .topbar-tabs a, .focus-toggle, .mini-progress-pill, .dex-views a, .fchip, input)", (el) => {
+        compare(el, rect(el).height - rect(back).height);
+      });
+    }
+    each(".section-header h2, .check-item > span", (label) => {
+      const row = label.closest(".section-header, .check-item");
+      const scale = label.currentCSSZoom || rect(label).height / label.offsetHeight;
+      const firstLine = rect(label).top + parseFloat(win.getComputedStyle(label).lineHeight) * scale / 2;
+      for (const el of row.querySelectorAll(".section-num, #reset-checklist-btn, input[type=checkbox]")) {
+        if (visible(el, win)) compare(el, middle(el) - firstLine);
+      }
+    });
+    each(".stat-pill + .stat-pill", (card) => {
+      const prev = card.previousElementSibling;
+      if (Math.abs(rect(prev).top - rect(card).top) > 1) return;
+      for (const selector of [".stat-label", "strong"]) {
+        const a = card.querySelector(selector), b = prev.querySelector(selector);
+        if (a && b) compare(a, rect(a).top - rect(b).top);
+      }
+    });
+    each(".fgroup-label", (label) => {
+      const first = label.parentElement.querySelector(".fchip");
+      if (first) compare(label, middle(label) - middle(first));
+    });
+    each(".wear-row, .bd-ab, .bd-mod, .bd-art", (row) => compare(row, row.scrollWidth - row.clientWidth));
+    each(".wear-row > *", (icon) => compare(icon, rect(icon).height - rect(icon).width));
+    each(".bd-ab li", (item) => {
+      const category = item.querySelector("small"), name = item.querySelector(".it > span");
+      if (!category || !name) return;
+      const range = doc.createRange();
+      range.selectNodeContents(name);
+      compare(name, Math.max(0, rect(category).bottom - range.getBoundingClientRect().top));
+    });
+    return issues;
   }
 
   function audit(win) {
@@ -161,6 +217,7 @@
     out.offscreen = top(offscreen);
     out.tap = top(tap);
     out.tight = top(tight, 6);
+    out.misaligned = alignment(win);
     return out;
   }
 

@@ -74,8 +74,8 @@
     ${img(b.pic, 48)}<strong>${esc(b.n)}</strong><small><span class="el">${el(b)[0]}</span> ${S.c ? "" : `${CLASSES[b.c]}, `}${esc(b.use.join(", "))}</small>
     <span class="bld-up" title="갤러리 추천 수">추천 ${b.up}</span></a></li>`;
   const chips = ([k, label, list]) =>
-    `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span>${list
-      .map(([v, t]) => `<button type="button" class="fchip" data-f="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${k === "el" && v ? elIcon(v, 18) : ""}${t}</button>`).join("")}</div>`;
+    `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span><div class="fgroup-items">${list
+      .map(([v, t]) => `<button type="button" class="fchip" data-f="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${k === "el" && v ? elIcon(v, 18) : ""}${t}</button>`).join("")}</div></div>`;
   const drawList = () => {
     const rows = D.builds.filter((b) => matches(b, S)).sort((a, b) => (S.o === "up" ? b.up - a.up : 0) || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
     $("classes").innerHTML = [["", "전체"], ...CLASSES.map((n, i) => [String(i), n])]
@@ -92,10 +92,10 @@
 
   /* ── 상세 ────────────────────────────────────────────────── */
   // 누르면 게임 설명이 뜨는 아이콘. 설명이 없으면 그냥 글자로 둔다
-  const tipBtn = (h, size, cls = "") => {
+  const tipBtn = (h, size, label = "") => {
     const [n, ic, d] = D.items[h];
-    const inner = `${img(ic, size)}<span>${esc(n)}</span>`;
-    return d ? `<button type="button" class="it ${cls}" data-tip="${h}" aria-expanded="false">${inner}</button>` : `<span class="it ${cls}">${inner}</span>`;
+    const inner = `${img(ic, size)}${label ? `<small>${esc(label)}</small>` : ""}<span>${esc(n)}</span>`;
+    return d ? `<button type="button" class="it" data-tip="${h}" aria-expanded="false">${inner}</button>` : `<span class="it">${inner}</span>`;
   };
   const card = (h, extra = "") => {
     const [n, ic, d] = D.items[h];
@@ -160,7 +160,7 @@
           ${b.st.length ? `<ul class="bd-st" aria-label="능력치 목표">${b.st.map(([i, v]) => `<li>${img(D.stats[i][2], 22)}${D.stats[i][1]} <b>${v}</b></li>`).join("")}</ul>` : ""}</section>
       </div>
       <section class="bd-subc" aria-labelledby="h-sub"><h3 id="h-sub">하위직업</h3>
-        <ul class="bd-ab">${b.sup ? `<li class="is-sup">${tipBtn(b.sup, 60)}<small>궁극기</small></li>` : ""}${b.ab.map((h, i) => (h ? `<li>${tipBtn(h, 60)}<small>${abil[i]}</small></li>` : "")).join("")}</ul>
+        <ul class="bd-ab">${b.sup ? `<li class="is-sup">${tipBtn(b.sup, 60, "궁극기")}</li>` : ""}${b.ab.map((h, i) => (h ? `<li>${tipBtn(h, 60, abil[i])}</li>` : "")).join("")}</ul>
         <div class="bd-ef"><div><h4>상</h4><ul>${b.as.map((h) => card(h)).join("")}</ul></div><div><h4>조각</h4><ul class="is-fr">${b.fr.map((h) => card(h)).join("")}</ul></div></div></section>
       <div class="bd-low">${b.mods.some((m) => m.length) ? `<section aria-labelledby="h-mod"><h3 id="h-mod">방어구 개조 부품</h3><ul class="bd-mod">${b.mods.map((m, i) => `<li><h4>${PARTS[i]}</h4>${m.map((h) => tipBtn(h, 40)).join("") || "<p>글에 없음</p>"}</li>`).join("")}</ul></section>` : ""}
         ${b.art ? `<section aria-labelledby="h-art"><h3 id="h-art">유물 <span>${esc(name(b.art.h))}</span></h3><div class="bd-art">${img(D.items[b.art.h][1], 60)}<div>${Object.values(b.art.pk).map((h) => tipBtn(h, 40)).join("") || '<p class="bd-empty">특성은 글에 없습니다.</p>'}</div></div></section>` : ""}</div>

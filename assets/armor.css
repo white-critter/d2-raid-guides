@@ -120,6 +120,11 @@
 
   .wear {
     --c: var(--accent-nav);
+    display: flex;
+    flex-direction: column;
+    /* 세트 안의 간격을 뺀 나머지 폭을 다섯 장비가 똑같이 나눠 쓴다. */
+    flex: var(--n) 1 calc((var(--n) - 1) * 4px);
+    max-inline-size: calc(var(--n) * 70px - 4px);
     min-inline-size: 0;
   }
 
@@ -132,15 +137,17 @@
   }
 
   .wear-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     gap: 4px;
     padding-block-end: 6px;
     border-block-end: 3px solid var(--c);
   }
 
   .wear-row > * {
-    inline-size: 66px;
-    block-size: 66px;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
     border-radius: 4px;
     background: var(--bg-elevated);
   }
@@ -151,7 +158,9 @@
   }
 
   .wear p {
-    max-inline-size: calc(var(--n) * 70px);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     margin: 6px 0 0;
     font-size: 1.0625rem;
     font-weight: 700;
@@ -162,8 +171,17 @@
     color: var(--c);
   }
 
+  .wear p a, .rec-alt li a {
+    display: flex;
+    align-items: center;
+    min-block-size: 28px;
+  }
+
   .wear-n {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: auto;
     color: var(--ink-secondary);
   }
 
@@ -274,6 +292,7 @@
 
   /* ── 세트 표 ────────────────────────────────────────────── */
   .arm-filters {
+    --filter-height: max(34px, 2.125rem);
     position: sticky;
     inset-block-start: var(--bar-h);
     z-index: 5;
@@ -288,14 +307,17 @@
   }
 
   .arm-search input {
+    display: block;
     inline-size: 100%;
-    padding: 6px 12px;
+    block-size: var(--filter-height);
+    padding: 0 12px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     background: var(--bg-surface);
     color: var(--ink-primary);
     font: inherit;
     font-size: 1rem;
+    line-height: 1.35;
   }
 
   .arm-search input::placeholder {
@@ -314,8 +336,10 @@
   }
 
   #status {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--filter-height);
     margin: 0;
-    padding-block-start: 3px;
     font-size: 1rem;
     color: var(--ink-muted);
     white-space: nowrap;

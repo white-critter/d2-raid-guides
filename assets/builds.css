@@ -48,6 +48,7 @@
 
   /* ── 상세 ───────────────────────────────────────────────── */
   .bd {
+    container: build / inline-size;
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -129,6 +130,12 @@
     gap: 8px;
   }
 
+  .bd-act .vbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .bd-act a:hover {
     color: #0a0c10;
     text-decoration: none;
@@ -179,7 +186,7 @@
   .bd-how li::before {
     content: counter(step);
     position: absolute;
-    inset: 1px auto auto 0;
+    inset: calc((1.125rem * 1.55 - 26px) / 2) auto auto 0;
     display: grid;
     place-items: center;
     inline-size: 26px;
@@ -308,7 +315,10 @@
   }
 
   .wpn div > :is(a, .it-name) {
-    display: inline;
+    display: flex;
+    align-items: center;
+    min-block-size: 28px;
+    inline-size: fit-content;
     padding: 0;
     border: 0;
     background: none;
@@ -405,6 +415,7 @@
   }
 
   .wpn-pk .it {
+    min-block-size: 28px;
     gap: 4px;
     font-size: 1rem;
     color: var(--ink-secondary);
@@ -453,29 +464,25 @@
     border-block-end: 1px solid var(--border-subtle);
   }
 
-  .bd-ab li {
-    position: relative;
-  }
-
   .bd-ab small {
-    position: absolute;
-    inset: 4px auto auto 70px;
+    align-self: end;
     font-size: 0.9375rem;
+    font-weight: 400;
     line-height: 1.4;
     color: var(--ink-muted);
   }
 
   .bd-ab .it {
-    gap: 10px;
-    min-block-size: 60px;
-    padding-block-start: 0;
-  }
-
-  .bd-ab .it > span {
-    padding-block-start: 20px;
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: minmax(26px, auto) 1fr;
+    align-items: start;
+    gap: 3px 10px;
+    max-inline-size: 100%;
   }
 
   .bd-ab img {
+    grid-row: 1 / 3;
     background: color-mix(in srgb, var(--el) 22%, var(--bg-elevated));
   }
 
@@ -553,6 +560,15 @@
 
   .bd-mod .it {
     font-size: 1rem;
+  }
+
+  .bd-mod .it, .bd-art .it {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bd-mod .it img, .bd-art .it img {
+    align-self: start;
   }
 
   .bd-art {
@@ -634,23 +650,31 @@
       margin-block-start: 8px;
     }
 
-    .bd-top,
-    .bd-low {
+    .bd-top {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .bd-ab {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .bd-ef,
     .bd-src ul {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
 
-    .bd-mod {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  /* 목록을 제외한 상세 칸의 실제 너비에 맞춘다. */
+  @container build (width < 1100px) {
+    .bd-low { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @container build (width < 960px) {
+    .bd-ab { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @container build (width < 780px) {
+    .bd-mod { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @container build (width < 590px) {
+    .bd-ab, .bd-mod { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
 

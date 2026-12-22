@@ -58,6 +58,12 @@
     margin: 0;
   }
 
+  .topbar-inner :is(.dex-search input, .dex-views a, .fchip) {
+    block-size: var(--control-height);
+    padding-block: 0;
+    line-height: 1.35;
+  }
+
   .dex-views {
     display: flex;
     gap: 4px;
@@ -66,6 +72,9 @@
 
   .dex-views a {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
     padding: 6px 14px;
     border-radius: var(--radius-sm);
     font-size: 1.0625rem;
@@ -110,6 +119,7 @@
   }
 
   .dex-search input {
+    display: block;
     inline-size: 100%;
     padding: 7px 14px;
     border-radius: var(--radius-sm);
@@ -135,7 +145,24 @@
     min-inline-size: 0;
   }
 
+  /* 여러 줄인 필터도 둘째 줄부터 첫 단추의 왼쪽에 맞춘다. */
+  .fgroup:has(> .fgroup-items) {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  .fgroup-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: inherit;
+    min-inline-size: 0;
+  }
+
   .fgroup-label {
+    display: flex;
+    align-items: center;
+    flex: none;
+    min-block-size: var(--filter-height, max(32px, 2rem));
     margin-inline-end: 6px;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -155,6 +182,11 @@
     font-weight: 600;
     line-height: 1.55;
     cursor: pointer;
+  }
+
+  .fgroup-items .fchip {
+    min-block-size: var(--filter-height, max(32px, 2rem));
+    padding-block: 0;
   }
 
   .fchip:hover {
@@ -599,6 +631,7 @@
   }
 
   .link-btn {
+    min-block-size: 28px;
     padding: 0;
     border: 0;
     background: none;
@@ -773,6 +806,7 @@
   .pcard > img {
     inline-size: 42px;
     block-size: 42px;
+    align-self: center;
   }
 
   .pcard header {

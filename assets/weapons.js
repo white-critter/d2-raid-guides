@@ -96,10 +96,10 @@
 
   /* ── 거르기 줄 ───────────────────────────────────────────── */
   const chips = (name, label, list) =>
-    `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span>${list
+    `<div class="fgroup" role="group" aria-label="${label}"><span class="fgroup-label" aria-hidden="true">${label}</span><div class="fgroup-items">${list
       .map(([v, text, icon]) =>
         `<button type="button" class="fchip" data-f="${name}" data-v="${esc(v)}" aria-pressed="${S[name] === v}">${icon ? img(icon, 16, false) : ""}${esc(text)}</button>`)
-      .join("")}</div>`;
+      .join("")}</div></div>`;
   const drawFilters = () => {
     if (S.t === "m") return drawVaultBar();
     const all = ["", "전체"];
@@ -500,8 +500,8 @@
       `<div class="fgroup calls" role="group" aria-label="판정">${Object.entries(CALLS)
         .map(([c, t]) => `<button type="button" class="fchip call-tab" data-c="${c}" data-verdict="${c}" aria-pressed="${S.c === c}">${t} <b>${n(c)}</b></button>`)
         .join("")}</div>` +
-      `<div class="fgroup" role="group" aria-label="판정 기준"><span class="fgroup-label" aria-hidden="true">기준</span>${LEVELS.map(
-        ([k, t]) => `<button type="button" class="fchip" data-level="${k}" aria-pressed="${V.level === k}">${t}</button>`).join("")}</div>` +
+      `<div class="fgroup" role="group" aria-label="판정 기준"><span class="fgroup-label" aria-hidden="true">기준</span><div class="fgroup-items">${LEVELS.map(
+        ([k, t]) => `<button type="button" class="fchip" data-level="${k}" aria-pressed="${V.level === k}">${t}</button>`).join("")}</div></div>` +
       `<button type="button" class="fchip" data-vault="pvp" aria-pressed="${Boolean(V.pvp)}">PvP 조합도 챙기기</button>` +
       `<button type="button" class="fchip fchip-go" data-vault="home" aria-pressed="${!S.m}">사용법·DIM에 옮기기</button>`;
   };
