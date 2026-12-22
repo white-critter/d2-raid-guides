@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/final-warning.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>마지막 경고 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="마지막 경고 획득 공략. 한 직업의 초월을 모두 열면 포카 연못에 마지막 초월이 나타납니다. 베일 분광계를 찾아 5분 30초 안에 훈련을 끝내세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="마지막 경고 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="마지막 경고 획득 공략. 한 직업의 초월을 모두 열면 포카 연못에 마지막 초월이 나타납니다. 베일 분광계를 찾아 5분 30초 안에 훈련을 끝내세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/final-warning/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/final-warning/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_final_warning_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">마지막 경고</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">초월 해제</a>
+<a href="#sec-step-2">분광계</a>
+<a href="#sec-step-3">시간 시험</a>
+<a href="#sec-chests">길찾기</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/11</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 경고 경이 보조 무기 · 번지">
+<img src="./images/weapon.jpg" alt="마지막 경고 경이 보조 무기" class="zoomable-img" fetchpriority="high" width="1902" height="989" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">빛의 추락 · 경이 퀘스트</span>
+</div>
+<h1>마지막 경고 경이 퀘스트 공략</h1>
+<p class="hero-desc">한 직업의 초월을 모두 열면 포카 연못에 마지막 초월이 나타납니다. 베일 분광계를 찾아 5분 30초 안에 훈련을 끝내세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>네오무나</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>마지막 경고</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘마지막 초월’ 퀘스트를 추적하세요. 목표 보상은 경이 보조 무기 ‘마지막 경고’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>빛의 추락 캠페인을 마치고 영웅의 전당에 있는 포카 연못으로 갑니다. 님부스가 있는 질주자의 관문에서 뒤쪽 실내로 들어가세요.</li>
+<li>한 직업에 필요한 초월 업그레이드를 모두 연 뒤 포카 연못에서 마지막 초월을 받고 님부스를 찾아갑니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>초월 명상은 초월 능력으로 적을 처치하거나 네오무나에서 활동하며 모으세요. 벡스 침입 지역에서 <a href="../winterbite/">매서운 추위</a> 선행 단계도 함께 진행할 수 있습니다.</li>
+<li>정밀 공격을 넣기 쉬운 무기와 마지막 보스에 쓸 파워 무기를 준비하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">마지막 경고 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">포카 연못</th>
+<td>영웅의 전당에서 초월 업그레이드 확인</td>
+<td>마지막 초월의 시작과 최종 보상 장소</td>
+</tr>
+<tr>
+<th scope="row">초월 접목 장치</th>
+<td>산들바람 집결지에서 베일 격납고로 진입</td>
+<td>약탈자들이 떨어뜨리는 명령 확인</td>
+</tr>
+<tr>
+<th scope="row">베일 분광계</th>
+<td>티폰 임페라토르 안의 고문관 처치</td>
+<td>포카 연못에 가져가 시간 시험 열기</td>
+</tr>
+<tr>
+<th scope="row">곤두박질: 시간 시험</th>
+<td>리밍 항구의 라디오존데 옆에서 시작</td>
+<td>5분 30초 안에 마지막 보스까지 처치</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>포카 연못에서 마지막 초월 받기</h2>
+<p class="section-lead">한 캐릭터에서 초월 하위직업 화면과 포카 연못의 잠금을 대조하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">한 직업에서 <mark>모든 초월 업그레이드</mark>를 열고 퀘스트를 받습니다.</p>
+<p class="key-roles">각자 해제 · 명상 수집은 함께 진행 가능</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">초월 명상 모으기</span>
+<span class="key-step-desc">초월 능력 처치와 네오무나 활동</span>
+</li>
+<li>
+<span class="key-step-title">연못에서 해제</span>
+<span class="key-step-desc">수류탄·상·조각의 남은 잠금 확인</span>
+</li>
+<li>
+<span class="key-step-title">퀘스트 받기</span>
+<span class="key-step-desc">마지막 초월을 추적하고 님부스 방문</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>다른 직업에서 구매한 항목은 현재 직업의 빈칸을 채워 주지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>남은 조각 · 연못 확인 · 님부스</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">포카 연못과 초월</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="포카 연못과 초월 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-1-v1" aria-selected="true" tabindex="0">초월 목록</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-1-v2" aria-selected="false" tabindex="-1">퀘스트</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-1-v3" aria-selected="false" tabindex="-1">님부스</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="업그레이드 화면에서 남은 항목을 확인합니다 · 비겜홀리">
+<img src="./images/strand-1.webp" alt="업그레이드 화면에서 남은 항목을 확인합니다" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>업그레이드 화면에서 남은 항목을 확인합니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="포카 연못에서 마지막 초월을 받습니다 · 비겜홀리">
+<img src="./images/strand-2.webp" alt="포카 연못에서 마지막 초월을 받습니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>포카 연못에서 마지막 초월을 받습니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바깥으로 나가 님부스에게 첫 단계를 진행합니다 · 비겜홀리">
+<img src="./images/strand-3.webp" alt="바깥으로 나가 님부스에게 첫 단계를 진행합니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>바깥으로 나가 님부스에게 첫 단계를 진행합니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="klaaXxGlfkE" data-yt-start="54" data-caption="잠금 조건과 포카 연못 위치 (비겜홀리(vg홀리))">
+<img src="./images/yt_klaaXxGlfkE.jpg" alt="잠금 조건과 포카 연못 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:54부터</span>
+</button>
+<figcaption>잠금 조건과 포카 연못 위치 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=klaaXxGlfkE&amp;t=54s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>캠페인 뒤 포카 연못을 열고 초월 수류탄과 상, 조각을 한 직업에 집중해 여세요. 구입할 수 없는 항목은 상세 화면의 선행 조건을 따릅니다.</li>
+<li>필라멘트 숙련 업적을 확인하고 연못에서 마지막 초월을 받으세요. 밖으로 나가 님부스와 대화하면 탐색 목표가 열립니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>팀원별로 포카 연못에서 퀘스트를 수락했는지 확인합니다.</li>
+<li>혼자라면 네오무나의 공개 이벤트와 정찰을 함께 진행하며 명상을 모으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>활성화한 조각 수와 잠금을 푼 조각 수는 다릅니다. 장착 칸 밖의 목록도 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>베일 격납고에서 티폰 임페라토르까지</h2>
+<p class="section-lead">베일 격납고에는 산들바람 집결지에서 걸어 들어갑니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">약탈자의 명령을 읽고 <mark>고문관의 베일 분광계</mark>를 회수합니다.</p>
+<p class="key-roles">1명 길 안내 · 나머지는 기갑단과 고문관 견제</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">격납고 진입</span>
+<span class="key-step-desc">산들바람 집결지 → 에시 터미널</span>
+</li>
+<li>
+<span class="key-step-title">명령 회수</span>
+<span class="key-step-desc">격납고 앞마당 그림자 군단 약탈자 처치</span>
+</li>
+<li>
+<span class="key-step-title">함선 진입</span>
+<span class="key-step-desc">아힘사 공원 큰 경사로 → 함선 아래층</span>
+</li>
+<li>
+<span class="key-step-title">고문관 처치</span>
+<span class="key-step-desc">어깨와 가슴을 쏘고 포카 연못 복귀</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>격납고 임무를 직접 실행하면 자유 탐험의 약탈자를 놓칩니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>어깨를 깬 뒤 가슴에 정밀 사격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>명령 획득 · 함선 안 · 어깨 두 곳</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">베일 격납고 길 찾기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="베일 격납고 길 찾기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-2-v1" aria-selected="true" tabindex="0">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-2-v2" aria-selected="false" tabindex="-1">실내 길</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-2-v3" aria-selected="false" tabindex="-1">약탈자</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지도에서 베일 격납고의 탐색 위치를 확인합니다 · 비겜홀리">
+<img src="./images/device-1.webp" alt="지도에서 베일 격납고의 탐색 위치를 확인합니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>지도에서 베일 격납고의 탐색 위치를 확인합니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="에시 터미널의 초록색 통로 · 비겜홀리">
+<img src="./images/device-2.webp" alt="에시 터미널의 초록색 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>에시 터미널의 초록색 통로 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="야외 전투 구역에서 그림자 군단을 잡습니다 · Shacknews">
+<img src="./images/device-3.jpg" alt="야외 전투 구역에서 그림자 군단을 잡습니다" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>야외 전투 구역에서 그림자 군단을 잡습니다 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">티폰 임페라토르</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="티폰 임페라토르 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-3-v1" aria-selected="true" tabindex="0">함선 지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-3-v2" aria-selected="false" tabindex="-1">아래층</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-3-v3" aria-selected="false" tabindex="-1">고문관</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퀘스트 표시가 옮겨 간 아힘사 공원 · 비겜홀리">
+<img src="./images/device-4.webp" alt="퀘스트 표시가 옮겨 간 아힘사 공원" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>퀘스트 표시가 옮겨 간 아힘사 공원 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래쪽의 금빛 발판에 착지하세요 · 비겜홀리">
+<img src="./images/device-5.webp" alt="아래쪽의 금빛 발판에 착지하세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>아래쪽의 금빛 발판에 착지하세요 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="베일 분광계를 지닌 고문관의 약점부터 노립니다 · 비겜홀리">
+<img src="./images/device-6.webp" alt="베일 분광계를 지닌 고문관의 약점부터 노립니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>베일 분광계를 지닌 고문관의 약점부터 노립니다 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="klaaXxGlfkE" data-yt-start="107" data-caption="산들바람 집결지에서 격납고까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_klaaXxGlfkE.jpg" alt="산들바람 집결지에서 격납고까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:47부터</span>
+</button>
+<figcaption>산들바람 집결지에서 격납고까지 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=klaaXxGlfkE&amp;t=107s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="klaaXxGlfkE" data-yt-start="182" data-caption="티폰 임페라토르와 고문관 (비겜홀리(vg홀리))">
+<img src="./images/yt_klaaXxGlfkE.jpg" alt="티폰 임페라토르와 고문관 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:02부터</span>
+</button>
+<figcaption>티폰 임페라토르와 고문관 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=klaaXxGlfkE&amp;t=182s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>초월 접목 장치를 추적하고 에시 터미널 쪽의 실내 통로를 지나세요. 베일 격납고 앞의 넓은 전투 구역에서 그림자 군단을 처치하고 떨어진 명령을 챙깁니다.</li>
+<li>목표가 바뀌면 아힘사 공원에서 금빛 함선으로 난 경사로를 오릅니다. 안쪽 갈림길에서 표시를 따라 보라색 낭떠러지를 건너 아래쪽 전투실로 내려가세요.</li>
+<li>고문관의 빛나는 어깨 두 곳을 깨고 드러난 가슴을 집중 공격하세요. 분광계를 얻은 뒤 포카 연못에 들러야 시간 시험 목표로 넘어갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>표적이 된 사람이 뒤로 물러나고 다른 사람이 정면의 약점을 쏘면 안전합니다.</li>
+<li>혼자라면 단차를 넘어 거리를 벌리세요. 낭떠러지 가장자리에서 돌진을 맞지 않게 주의합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>명령을 얻기 전에 함선에 들어가면 퀘스트 대상이 보이지 않습니다. 추적 목표를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>곤두박질 시간 시험</h2>
+<p class="section-lead">포카 연못과 대화한 뒤 네오무나 지도에서 곤두박질: 시간 시험을 선택하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">출발부터 보스 처치까지 <mark>5분 30초 안</mark>에 마치세요.</p>
+<p class="key-roles">1명 선두 · 나머지는 뒤에 남은 벡스 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">훈련 시작</span>
+<span class="key-step-desc">리밍 항구 라디오존데 옆 활동 선택</span>
+</li>
+<li>
+<span class="key-step-title">장벽 열기</span>
+<span class="key-step-desc">갈고리로 이동해 표시된 벡스 처치</span>
+</li>
+<li>
+<span class="key-step-title">보스 집중</span>
+<span class="key-step-desc">회전 장벽과 같은 방향으로 이동하며 공격</span>
+</li>
+<li>
+<span class="key-step-title">연못에 보고</span>
+<span class="key-step-desc">마지막 초월의 완료 표시를 확인하고 복귀</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>6분 이내 업적을 얻어도 5분 30초를 넘으면 퀘스트가 남습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>마지막 벡스 보스 등장 즉시 집중 공격</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>앞문 열림 · 회전벽 · 시간 확인</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">라디오존데의 훈련장</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="라디오존데의 훈련장 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-4-v1" aria-selected="true" tabindex="0">시작 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-4-v2" aria-selected="false" tabindex="-1">이동</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-final-warning-4-v3" aria-selected="false" tabindex="-1">최종 표적</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지도에서 시간 시험을 직접 선택하세요 · Shacknews">
+<img src="./images/trial-1.jpg" alt="지도에서 시간 시험을 직접 선택하세요" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>지도에서 시간 시험을 직접 선택하세요 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="푸른 구조물 사이를 갈고리로 건너갑니다 · 테이">
+<img src="./images/trial-2.webp" alt="푸른 구조물 사이를 갈고리로 건너갑니다" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>푸른 구조물 사이를 갈고리로 건너갑니다 · 테이 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-final-warning-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 방 중앙에 나온 보스에게 화력을 모으세요 · 테이">
+<img src="./images/trial-3.webp" alt="마지막 방 중앙에 나온 보스에게 화력을 모으세요" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>마지막 방 중앙에 나온 보스에게 화력을 모으세요 · 테이 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="klaaXxGlfkE" data-yt-start="295" data-caption="시간 시험 조건과 완료 후 연못 방문 (비겜홀리(vg홀리))">
+<img src="./images/yt_klaaXxGlfkE.jpg" alt="시간 시험 조건과 완료 후 연못 방문 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:55부터</span>
+</button>
+<figcaption>시간 시험 조건과 완료 후 연못 방문 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=klaaXxGlfkE&amp;t=295s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lpvqXrxhOOQ" data-yt-start="0" data-caption="곤두박질 시간 시험 실제 이동 동선 (테이)">
+<img src="./images/yt_lpvqXrxhOOQ.jpg" alt="곤두박질 시간 시험 실제 이동 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>곤두박질 시간 시험 실제 이동 동선 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=lpvqXrxhOOQ" target="_blank" rel="noopener">YouTube에서 열기</a> (테이)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>초월 갈고리를 이동 지점에 걸고 몸이 앞으로 나갈 때 놓으세요. 통로가 막히면 지나친 벡스를 확인합니다.</li>
+<li>마지막 방에서는 회전 장벽 앞에 서서 같은 방향으로 돌며 벡스를 정리합니다. 보스가 나타나면 남겨 둔 궁극기와 파워 탄약을 사용합니다.</li>
+<li>기록과 퀘스트 단계를 확인하고 포카 연못으로 돌아가 마지막 경고를 받습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>선두는 다음 문을 확인하고 뒤쪽은 흩어진 벡스를 마무리하세요.</li>
+<li>혼자라면 기록을 줄이는 지름길보다 발판에 확실히 착지하면서 다음 표적을 먼저 보는 편이 좋습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>일반 캠페인의 곤두박질과 시간 시험을 구분하세요. 시간 시험 업적의 기준도 퀘스트와 다릅니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>길찾기 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">아래 지형에서 다음 발판이나 출구를 먼저 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>격납고 · 실외 출구</h3>
+<p>초록색 통로에서 보라색 바깥으로 나가 기갑단이 있는 마당까지 전진합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="격납고 쪽 건물 외벽의 길 · 비겜홀리">
+<img src="./images/find-1.webp" alt="격납고 쪽 건물 외벽의 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>함선 · 긴 다리</h3>
+<p>금색 내부 통로에서 건너편 적이 보이는 쪽으로 이동하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="티폰 임페라토르의 금색 길 · 비겜홀리">
+<img src="./images/find-2.webp" alt="티폰 임페라토르의 금색 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>훈련장 · 마지막 방</h3>
+<p>붉은 장벽을 피해 기둥을 끼고 이동하며 벡스를 처리합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="회전 장벽이 있는 훈련장 내부 · 테이">
+<img src="./images/find-3.webp" alt="회전 장벽이 있는 훈련장 내부" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">초월</span>
+<h3>필라멘트 숙련</h3>
+</div>
+<p><strong>조건:</strong> 하나의 직업에서 모든 초월 업그레이드를 잠금 해제하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 한 직업의 초월 잠금을 모두 해제하면 시작할 수 있습니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>마지막 경고 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 마지막 경고로 대상을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 마지막 경고를 들고 표식을 붙인 대상부터 처치하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">시간 시험</span>
+<h3>곤두박질 시간 시험 임무: 동</h3>
+</div>
+<p><strong>조건:</strong> "곤두박질: 시간 시험" 임무를 6분 안에 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 동 등급은 6분, 이 퀘스트는 5분 30초입니다. 기록이 5분 31초라면 다시 시도하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘마지막 경고’ 획득과 강화</h2>
+<p class="section-lead">훈련을 끝낸 뒤 영웅의 전당에서 직접 무기를 받습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 경고 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="마지막 경고 무기 외형" class="zoomable-img" loading="lazy" width="1902" height="989" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>마지막 경고 (초월 경이 보조 무기)</h3>
+<p>마지막 초월을 완료하고 포카 연못에서 수령하세요.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 공격전, 갬빗 및 시련의 장.</li>
+<li><strong>일제사격:</strong> 방아쇠를 계속 당기고 있으면 사거리 내의 표적이 표시되고 여러 개의 총알을 장전하며, 놓으면 안정성이 향상된 총알들이 연속 발사됩니다. 표시된 대상에 완전히 장전된 총알을 명중시키면 해당 대상이 해체됩니다.</li>
+<li><strong>차악 선택:</strong> 비조준 사격: 투사체가 표식이 남겨진 대상을 추적하며, 충돌 시 몸통 사격 피해가 증가합니다.
+조준 사격: 투사체의 속도가 크게 증가하며, 표식이 남겨진 대상에 정밀 결정타를 기록 시 추가적으로 피해를 줍니다.</li>
+<li><strong>촉매제 효과 끈 이론:</strong> 표시된 대상을 맞추면 피해량이 증가하고 탄창에 탄약을 돌려받을 확률이 증가합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=3121540812">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>마지막 경고 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 11 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 포카 연못에서 마지막 초월 받기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 베일 격납고에서 티폰 임페라토르까지</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 곤두박질 시간 시험</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>길찾기 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>격납고 · 실외 출구</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>함선 · 긴 다리</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>훈련장 · 마지막 방</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3825267179" /><span>필라멘트 숙련</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1450844310" /><span>마지막 경고 촉매제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1455560726" /><span>곤두박질 시간 시험 임무: 동</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;마지막 경고&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 초월 업그레이드와 베일 분광계:</strong> <a href="https://www.shacknews.com/article/139691/final-warning-quest-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/139691/final-warning-quest-destiny-2</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

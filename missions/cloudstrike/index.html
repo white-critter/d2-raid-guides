@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/cloudstrike.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>구름강타 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="구름강타 획득 공략. 바릭스의 파괴 공작으로 난이도 선택이 가능한 제국 사냥을 여세요. 구름강타는 해당 사냥 완료 시 확률로 나옵니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="구름강타 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="구름강타 획득 공략. 바릭스의 파괴 공작으로 난이도 선택이 가능한 제국 사냥을 여세요. 구름강타는 해당 사냥 완료 시 확률로 나옵니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/cloudstrike/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/cloudstrike/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_cloudstrike_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">구름강타</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">선행 의뢰</a>
+<a href="#sec-step-2">탐험가</a>
+<a href="#sec-step-3">확률 보상</a>
+<a href="#sec-chests">개방 조건</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/10</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경이 저격총 구름강타 · 번지">
+<img src="./images/weapon.jpg" alt="경이 저격총 구름강타" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">빛의 저편 · 경이 퀘스트</span>
+</div>
+<h1>구름강타 경이 퀘스트 공략</h1>
+<p class="hero-desc">바릭스의 파괴 공작으로 난이도 선택이 가능한 제국 사냥을 여세요. 구름강타는 해당 사냥 완료 시 확률로 나옵니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>유로파</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>구름강타</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">유로파 탐험가 II까지 완료하면 경이 저격총 구름강타에 도전할 수 있습니다. 한 번에 나오지 않을 수 있습니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>유로파 지도에서 제국 사냥의 난이도를 바꿀 수 있다면 마지막 구간으로 바로 가세요.</li>
+<li>처음이라면 빛의 저편 캠페인을 끝내고 카론의 건널목에서 바릭스와 대화하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>파괴 공작을 구입할 재료와 무기 칸별로 한 자루씩 준비하세요.</li>
+<li>주간 사냥과 난이도에 따라 조정 옵션이 다릅니다. 용사 종류는 출발 직전에 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">구름강타 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">파괴 공작</th>
+<td>바릭스</td>
+<td>목표를 달성해 유로파 활동과 혜택 개방</td>
+</tr>
+<tr>
+<th scope="row">일식 지역</th>
+<td>유로파 지도</td>
+<td>금색 표시와 유성 흔적이 있는 지역</td>
+</tr>
+<tr>
+<th scope="row">제국 사냥</th>
+<td>유로파 지도</td>
+<td>난이도와 보상에 구름강타가 표시되는지 확인</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>캠페인 이후 · 바릭스와 엑소 스트레인저</h2>
+<p class="section-lead">카론의 건널목을 거점으로 두 사람의 후속 퀘스트를 진행합니다. 이미 끝낸 단계는 건너뛰세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">유로파 후속 의뢰를 끝내 <mark>파괴 공작</mark>을 여세요.</p>
+<p class="key-roles">각자 의뢰 수령 · 임무와 공개 이벤트는 함께</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">유로파 탈환</span>
+<span class="key-step-desc">구원 파괴 공작 완료</span>
+</li>
+<li>
+<span class="key-step-title">제국의 몰락</span>
+<span class="key-step-desc">파괴 공작 2개와 여파 완료</span>
+</li>
+<li>
+<span class="key-step-title">어둠의 여사제</span>
+<span class="key-step-desc">소형선 보호 후 사냥 완료</span>
+</li>
+<li>
+<span class="key-step-title">엑소 도전</span>
+<span class="key-step-desc">브레이 엑소과학에서 시작</span>
+</li>
+<li>
+<span class="key-step-title">일식 지역</span>
+<span class="key-step-desc">정찰과 공개 이벤트 진행</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>파괴 공작 두 개는 구입 후 완료까지 해야 합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>바릭스 · 소형선 · 일식</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">유로파에서 시작하기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="유로파에서 시작하기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-1-v1" aria-selected="true" tabindex="0">선행 순서</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-1-v2" aria-selected="false" tabindex="-1">유로파</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="캠페인 이후 진행할 의뢰 순서 · 비겜홀리">
+<img src="./images/campaign-1.webp" alt="캠페인 이후 진행할 의뢰 순서" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>캠페인 이후 진행할 의뢰 순서 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="남쪽 카론의 건널목에서 서쪽 브레이 엑소과학으로 가는 길 · Shacknews">
+<img src="./images/campaign-2.jpg" alt="남쪽 카론의 건널목에서 서쪽 브레이 엑소과학으로 가는 길" class="zoomable-img" loading="lazy" width="1897" height="1700" />
+</button>
+<figcaption>남쪽 카론의 건널목에서 서쪽 브레이 엑소과학으로 가는 길 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="옛 비밀, 새로운 도전을 받는 화면 · Shacknews">
+<img src="./images/campaign-3.jpg" alt="옛 비밀, 새로운 도전을 받는 화면" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>옛 비밀, 새로운 도전을 받는 화면 · Shacknews (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="iiBIN5aNKt0" data-yt-start="0" data-caption="선행 퀘스트 순서와 제국 사냥 찾기 (비겜홀리(vg홀리))">
+<img src="./images/yt_iiBIN5aNKt0.jpg" alt="선행 퀘스트 순서와 제국 사냥 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>선행 퀘스트 순서와 제국 사냥 찾기 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=iiBIN5aNKt0" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>바릭스에게 유로파 탈환을 받고 구원 파괴 공작을 완료합니다. 제국의 몰락에서는 바릭스의 파괴 공작 두 개를 구입해 끝낸 후 돌아와 여파를 진행하세요.</li>
+<li>어둠의 여사제를 추적합니다. 카드모스 마루에서 현재 표시되는 조건으로 몰락자를 처치하고 탈출하는 소형선을 지키세요. 이어서 사냥을 끝내고 바릭스에게 보고합니다.</li>
+<li>옛 비밀, 새로운 도전을 받아 브레이 엑소과학에서 엑소 도전을 완료하세요. 카론의 건널목의 엑소 스트레인저에게 돌아갑니다.</li>
+<li>‘거센 비가 내린다.’를 받으면 지도에서 이번 주 일식 지역을 확인하세요. 그 안에서 구원의 가문을 처치하고 정찰과 공개 이벤트를 완료한 뒤 엑소 스트레인저에게 보고하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>필드에서 혼자 진행할 때는 공개 이벤트가 시작되기 전 근처 정찰을 먼저 받으세요.</li>
+<li>함께하면 한 명이 소형선 주변을 맡고 나머지가 접근하는 적을 먼저 정리합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>카드모스 마루에서 요구되는 처치 조건은 추적한 사냥마다 다릅니다.</li>
+<li>공개 이벤트를 끝내도 진행되지 않으면 지금 서 있는 지역에 일식 표시가 있는지 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>파괴 공작 · 유로파 탐험가 두 단계</h2>
+<p class="section-lead">파괴 공작 목록의 첫째 줄에서 시작해 둘째 줄까지 완료하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>유로파 탐험가 II</mark>를 완료해 지도에 사냥을 띄우세요.</p>
+<p class="key-roles">무기별 처치는 각자 · 사냥에서는 강한 적 우선</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">첫째 줄</span>
+<span class="key-step-desc">유로파에서 세 무기 칸으로 처치</span>
+</li>
+<li>
+<span class="key-step-title">둘째 줄</span>
+<span class="key-step-desc">제국 사냥에서 강력한 적 처치</span>
+</li>
+<li>
+<span class="key-step-title">완료 보고</span>
+<span class="key-step-desc">바릭스에게 돌아가 지도 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>일반 필드의 강력한 적은 두 번째 목표에 포함되지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>세 칸 · 강한 적 · 보고</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">파괴 공작 목록</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="파괴 공작 목록 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-2-v1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-2-v2" aria-selected="false" tabindex="-1">두 번째 줄</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="유로파 탐험가의 무기와 사냥 처치 조건 · 비겜홀리">
+<img src="./images/sabotage-1.webp" alt="유로파 탐험가의 무기와 사냥 처치 조건" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>유로파 탐험가의 무기와 사냥 처치 조건 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바릭스에게 받을 유로파 탐험가 두 번째 단계 · Shacknews">
+<img src="./images/sabotage-2.jpg" alt="바릭스에게 받을 유로파 탐험가 두 번째 단계" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>바릭스에게 받을 유로파 탐험가 두 번째 단계 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="사냥 도중 강한 적을 먼저 상대하는 모습 · Sir Wizard">
+<img src="./images/sabotage-3.webp" alt="사냥 도중 강한 적을 먼저 상대하는 모습" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>사냥 도중 강한 적을 먼저 상대하는 모습 · Sir Wizard (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="GCbYRTVeOk4" data-yt-start="0" data-caption="바릭스 메뉴에서 사냥을 여는 과정 (Sir Wizard)">
+<img src="./images/yt_GCbYRTVeOk4.jpg" alt="바릭스 메뉴에서 사냥을 여는 과정 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>바릭스 메뉴에서 사냥을 여는 과정 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=GCbYRTVeOk4" target="_blank" rel="noopener">YouTube에서 열기</a> (Sir Wizard)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>바릭스의 파괴 공작에서 유로파 탐험가 I을 선택합니다. 유로파에서 물리, 에너지, 파워 무기를 바꿔 가며 각 처치 목표를 채우고 바릭스에게 돌아가세요.</li>
+<li>유로파 탐험가 II를 받은 뒤 바릭스가 주는 제국 사냥 의뢰를 진행합니다. 현장 준비 단계를 거쳐 사냥에 들어가 주황색과 노란색 체력 막대가 있는 적을 우선 처치하세요.</li>
+<li>필요하면 사냥을 더 진행하세요. 처치 목표를 채우고 바릭스에게 보고하면 유로파 지도에서 난이도를 선택하는 사냥이 열립니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>혼자라면 탄약이 많은 파워 무기로 먼저 채우세요. 물리와 에너지는 무기 장비 칸을 확인하세요.</li>
+<li>화력팀에서는 중간의 강력한 적을 지나치지 말고 모두 공격에 참여하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>첫째 줄을 끝낸 뒤 바릭스에게 보고하지 않으면 다음 단계가 잠겨 있을 수 있습니다.</li>
+<li>목록에 정보가 더 필요하다고 나오면 두 사람의 후속 의뢰와 탑 보관소에 남은 유로파 퀘스트를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>지도에서 제국 사냥 반복</h2>
+<p class="section-lead">주간 제국 사냥은 전사, 기술사관, 어둠의 여사제 중 하나입니다. 지도에서 현재 활성화된 사냥을 확인합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>구름강타가 보상에 있는 사냥</mark>을 반복하세요.</p>
+<p class="key-roles">혼자 또는 화력팀 · 보스 처치 후 완료까지 대기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">지도 열기</span>
+<span class="key-step-desc">이번 주 제국 사냥 선택</span>
+</li>
+<li>
+<span class="key-step-title">보상 확인</span>
+<span class="key-step-desc">구름강타가 뜨는 난이도 선택</span>
+</li>
+<li>
+<span class="key-step-title">완료 반복</span>
+<span class="key-step-desc">보스 처치 후 보상 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>퀘스트를 끝내도 무기가 확정 지급되지는 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>난이도 · 보상 · 재시작</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">주간 활동 선택</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="주간 활동 선택 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-3-v1" aria-selected="true" tabindex="0">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-3-v2" aria-selected="false" tabindex="-1">활동</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-cloudstrike-3-v3" aria-selected="false" tabindex="-1">기술사관 예시</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="유로파 지도에서 제국 사냥을 고르는 위치 · 비겜홀리">
+<img src="./images/hunt-1.webp" alt="유로파 지도에서 제국 사냥을 고르는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>유로파 지도에서 제국 사냥을 고르는 위치 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="제국 사냥의 난이도와 보상을 살펴보는 화면 · 비겜홀리">
+<img src="./images/hunt-2.webp" alt="제국 사냥의 난이도와 보상을 살펴보는 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>제국 사냥의 난이도와 보상을 살펴보는 화면 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-cloudstrike-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이미 구름강타를 획득한 계정의 기술사관 선택 화면 · Shacknews">
+<img src="./images/hunt-3.jpg" alt="이미 구름강타를 획득한 계정의 기술사관 선택 화면" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>이미 구름강타를 획득한 계정의 기술사관 선택 화면 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="iiBIN5aNKt0" data-yt-start="0" data-caption="지도에서 고를 제국 사냥과 보상 (비겜홀리(vg홀리))">
+<img src="./images/yt_iiBIN5aNKt0.jpg" alt="지도에서 고를 제국 사냥과 보상 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>지도에서 고를 제국 사냥과 보상 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=iiBIN5aNKt0" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>유로파 지도에서 이번 주 제국 사냥을 선택하세요. 난이도 선택 메뉴를 열어 구름강타가 보상에 있는지 확인합니다.</li>
+<li>보상에 표시된 난이도 중 빠르고 안정적으로 깰 수 있는 것을 선택하세요. 입장 지점부터 목표 표식을 따라가 길을 막은 적을 처치합니다.</li>
+<li>최종 보스가 쓰러져도 활동 완료와 전리품이 뜰 때까지 기다립니다. 무기를 얻지 못했다면 같은 지도 활동을 다시 시작하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>여럿이면 출발 전에 같은 난이도에 합의하세요. 지정된 적과 보스에게 화력을 모아 시간을 줄입니다.</li>
+<li>혼자라면 난이도별 화력팀 구성 방식과 부활 제한도 확인하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>바릭스에게 받는 준비 퀘스트는 사냥을 여는 데 사용합니다. 무기를 노릴 때는 지도에서 보상 목록을 확인하세요.</li>
+<li>이전 영상과 현재 난이도 이름이 다를 수 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>개방 조건 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">사냥이 보이지 않으면 완료하지 않은 단계를 확인하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>카론의 건널목 · 파괴 공작</h3>
+<p>바릭스의 파괴 공작을 열고 유로파 탐험가 두 번째 칸까지 완료했는지 봅니다. 세 번째 칸까지 끝낼 필요는 없습니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바릭스의 파괴 공작 메뉴 · Sir Wizard">
+<img src="./images/find-1.webp" alt="바릭스의 파괴 공작 메뉴" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>일식 지역 · 금색 표식</h3>
+<p>카론의 건널목에서 엑소 스트레인저에게 ‘거센 비가 내린다.’를 받습니다. 지도에서 지역 이름 뒤에 금색 표시가 있는 곳을 확인하세요. 일식 지역은 매주 바뀝니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="엑소 스트레인저에게 거센 비가 내린다를 받는 위치 · Shacknews">
+<img src="./images/find-2.jpg" alt="엑소 스트레인저의 후속 의뢰 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="화면 위쪽 아스테리온 심연의 금색 표시 예시 · Sir Wizard">
+<img src="./images/find-3.webp" alt="지역 이름 뒤의 금색 표식" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>엑소 도전 · 다른 퀘스트와 함께</h3>
+<p>엑소 도전은 <a href="../reforging-the-past/">한탄 획득 공략</a>에도 나옵니다. 해당 단계를 함께 진행 중이라면 두 퀘스트의 목표를 확인한 뒤 출발하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="남쪽 카론의 건널목에서 서쪽 브레이 엑소과학으로 가는 길 · Shacknews">
+<img src="./images/campaign-2.jpg" alt="남쪽 카론의 건널목에서 서쪽 브레이 엑소과학으로 가는 길" class="zoomable-img" loading="lazy" width="1897" height="1700" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">제국 사냥</span>
+<h3>유로파 사냥 파티</h3>
+</div>
+<p><strong>조건:</strong> 제국 사냥을 완료하세요. 높은 난도의 사냥은 진척도가 추가로 올라갑니다.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 업적을 목표로 한다면 높은 난이도의 추가 진척도를 활용하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>구름강타 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 구름강타로 전투원을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 적이 모인 곳에서 정밀 결정타로 연쇄 공격을 일으키세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘구름강타’ 획득과 강화</h2>
+<p class="section-lead">구름강타는 난이도를 고를 수 있는 제국 사냥의 확률 보상입니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구름강타 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="구름강타 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>구름강타 (전기 경이 저격총)</h3>
+<p>유로파 탐험가 II를 끝낸 뒤 지도에서 보상이 표시되는 제국 사냥을 완료하세요.</p>
+<ul class="bullet-list">
+<li>업적의 추가 진척도는 무기 획득 확률과 별개입니다.</li>
+<li>촉매제 획득처 · 공격전, 갬빗 및 시련의 장.</li>
+<li><strong>필멸의 양극성:</strong> 정밀 결정타 기록 시 대상의 위치에 번개가 발생하고, 적당량의 전광 충전이 부여됩니다.</li>
+<li><strong>폭풍인도자:</strong> 빠르게 공격을 정밀 적중시키면 공격 지점에 번개 폭풍이 생성되고 전광 충전이 부여됩니다.</li>
+<li><strong>촉매제 효과 삼중 사격:</strong> 빠르게 정밀 공격을 적중시키면 탄약 1발을 탄창에 반환합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2603483885">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>구름강타 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 10 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 캠페인 이후 · 바릭스와 엑소 스트레인저</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 파괴 공작 · 유로파 탐험가 두 단계</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 지도에서 제국 사냥 반복</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>개방 조건 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>카론의 건널목 · 파괴 공작</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>일식 지역 · 금색 표식</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>엑소 도전 · 다른 퀘스트와 함께</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1220421736" /><span>유로파 사냥 파티</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1226048594" /><span>구름강타 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;구름강타&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 유로파 탐험가와 제국 사냥 개방:</strong> <a href="https://www.shacknews.com/article/139917/unlock-cloudstrike-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/139917/unlock-cloudstrike-destiny-2</a></li>
+<li><strong>ProGameTalk · 구름강타 획득 방식:</strong> <a href="https://progametalk.com/destiny-2/how-to-get-cloudstrike/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/how-to-get-cloudstrike/</a></li>
+<li><strong>Shacknews · 유로파 전체 지도:</strong> <a href="https://www.shacknews.com/article/120514/destiny-2s-europa-map-has-been-revealed" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/120514/destiny-2s-europa-map-has-been-revealed</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

@@ -145,8 +145,9 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar)$", "", visible)
+        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming)$", "", visible)
     visible = visible.replace("크보스토브 7G-0X", "크보스토브").replace("필생의 역작 II", "필생의 역작")
+    visible = re.sub(r"유로파 탐험가 II?(?![a-zA-Z])", "유로파 탐험가", visible)
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):
         if not OK_LATIN.match(word):
             LATIN.setdefault(slug, {}).setdefault(word, f"{where}: {s[:70]}")
@@ -485,21 +486,24 @@ class Page:
         L = self.d["loot"]
         ex = L.get("exotic")
         out = []
-        if ex:
-            hit = weapon(self.slug, self.name, ex["name"])
-            kind = f"{EL.get(hit[1].get('el'), '')} 경이 {hit[0]['t']}" if hit else "경이 무기"
-            title = f"경이 {hit[0]['t'] if hit else '무기'} '{ex['name']}' · 촉매제 &amp; 드랍 테이블" if ex.get("catalyst", True) else f"경이 '{ex['name']}' &amp; 드랍 테이블"
-        else:
-            title = "드랍 테이블 &amp; 추천 속성"
+        items = [ex] if ex else L.get("exotics", [])
+        rewards = [(item, weapon(self.slug, self.name, item["name"])) for item in items]
+        title = "드랍 테이블 &amp; 추천 속성"
         if L.get("class_items"):
             title = "경이 직업 방어구 3종"
+        elif L.get("exotics"):
+            title = f"{self.name} 획득과 강화"
         elif MISSION:
             title = f"경이 무기 ‘{esc(ex['name'])}’ 획득과 강화"
+        elif ex:
+            hit = rewards[0][1]
+            title = f"경이 {hit[0]['t'] if hit else '무기'} '{ex['name']}' · 촉매제 &amp; 드랍 테이블" if ex.get("catalyst", True) else f"경이 '{ex['name']}' &amp; 드랍 테이블"
         out.append(self.head("드랍", title, L["lead"], "드랍"))
         if L.get("class_items"):
             out.append(self.switcher({"switch": "직업별 보상", "items": L["class_items"]}))
             out.append(self.ul(L["items"], "경이"))
-        if ex:
+        for ex, hit in rewards:
+            kind = f"{EL.get(hit[1].get('el'), '')} 경이 {hit[0]['t']}" if hit else "경이 무기"
             link = f'../../weapons/#w={hit[1]["h"]}' if hit else "../../weapons/"
             out.append(
                 f'<div class="catalyst-panel">\n<div class="catalyst-media">\n{self.img(ex["media"])}\n</div>\n<div class="catalyst-info">\n'
@@ -568,6 +572,10 @@ class Page:
             elif ex.get("catalyst", True):
                 own.append(("catalyst", f"'{ex['name']}' 촉매제 획득"))
             groups.append(("경이 무기", own))
+        elif d["loot"].get("exotics"):
+            groups.append(("경이 무기", [
+                (f"exotic-{item['id']}", item["name"] + " 획득") for item in d["loot"]["exotics"]
+            ]))
         elif d["loot"].get("class_items"):
             groups.append(("경이 직업 방어구", [
                 (f"class-{x['hash']}", x["tab"] + " 획득") for x in d["loot"]["class_items"]
@@ -765,6 +773,8 @@ def hub_list(order, secret=False):
         score, pack = (d["difficulty"], None) if MISSION else HUB[slug]
         ex = d["loot"].get("exotic")
         if secret:
+            if not ex:
+                ex = d["loot"]["exotics"][0]
             chips = [f"<li>{esc(x)}</li>" for x in (BY_NAME[ex["name"]]["t"], d["focus"], d["destination"])]
         elif MISSION:
             reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/graviton-spike.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>중력자 스파이크 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="중력자 스파이크 획득 공략. 로제타 장치 세 곳을 찾아 무기 조각 네 개를 모으세요. 추출기에서 무기를 조립한 뒤 고유 속성과 촉매제 네 종류를 찾습니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="중력자 스파이크 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="중력자 스파이크 획득 공략. 로제타 장치 세 곳을 찾아 무기 조각 네 개를 모으세요. 추출기에서 무기를 조립한 뒤 고유 속성과 촉매제 네 종류를 찾습니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/graviton-spike/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/graviton-spike/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_graviton_spike_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">중력자 스파이크</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">조각 1</a>
+<a href="#sec-step-2">조각 2</a>
+<a href="#sec-step-3">조각 3</a>
+<a href="#sec-step-4">조각 4</a>
+<a href="#sec-step-5">추출기</a>
+<a href="#sec-step-6">강화 방법</a>
+<a href="#sec-chests">강화 15곳</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/32</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경이 핸드 캐논 중력자 스파이크 · 번지">
+<img src="./images/weapon.jpg" alt="경이 핸드 캐논 중력자 스파이크" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">운명의 경계 · 경이 퀘스트</span>
+</div>
+<h1>중력자 스파이크 경이 퀘스트 공략</h1>
+<p class="hero-desc">로제타 장치 세 곳을 찾아 무기 조각 네 개를 모으세요. 추출기에서 무기를 조립한 뒤 고유 속성과 촉매제 네 종류를 찾습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>6구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>케플러</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>중력자 스파이크</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘시대를 초월한 중력자’ 퀘스트를 추적하세요. 목표 보상은 경이 핸드 캐논 ‘중력자 스파이크’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>운명의 경계 캠페인을 끝낸 뒤 케플러의 칼데라로 이동하세요. 상대성의 제단 근처에 있는 로디와 교수에게 차례로 말합니다.</li>
+<li>‘시대를 초월한 중력자’ 15단계 중 3·6·9단계는 위치 측량, 4·7·10·13단계는 무기 조각 회수입니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>물질섬광으로 변해 좁은 관을 통과하고 전력을 공급하세요. 물질변형으로 금속판과 돌을 치울 수 있습니다.</li>
+<li>강화 수집품은 무기를 얻은 뒤 찾습니다. 난이도를 바꾸면 지점에 다시 착륙해 적용하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">중력자 스파이크 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">로제타 장치</th>
+<td>위치 측량</td>
+<td>경비를 없애고 단말기를 조작해야 수색 구역이 열림</td>
+</tr>
+<tr>
+<th scope="row">물질섬광</th>
+<td>좁은 관과 전원</td>
+<td>구체로 변해 틈을 지나고 방전으로 전원 충전</td>
+</tr>
+<tr>
+<th scope="row">물질변형</th>
+<td>막힌 입구</td>
+<td>능력을 얻은 뒤 시간 안에 장애물에 사용</td>
+</tr>
+<tr>
+<th scope="row">이동 장치</th>
+<td>레이저 장벽</td>
+<td>건너편 표적을 쏜 뒤 연결된 발판으로 이동</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>외곽의 초원 · 서버실 밖 충전 장치</h2>
+<p class="section-lead">1~5단계입니다. 지도에 뜨는 측량 지점과 무기 조각이 놓인 방은 서로 떨어져 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">서버실을 빠져나와 <mark>오른쪽 아래 전원</mark>부터 충전하세요.</p>
+<p class="key-roles">한 명은 미노타우르 처리 · 각자 조각 회수</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">로디와 교수</span>
+<span class="key-step-desc">칼데라에서 두 사람 방문</span>
+</li>
+<li>
+<span class="key-step-title">측량</span>
+<span class="key-step-desc">서고 서쪽의 경비를 잡고 단말기 사용</span>
+</li>
+<li>
+<span class="key-step-title">서버실 통과</span>
+<span class="key-step-desc">남서쪽의 붉은 복도에서 왼쪽</span>
+</li>
+<li>
+<span class="key-step-title">전원 충전</span>
+<span class="key-step-desc">야외와 착지점, 관 끝 문을 차례로</span>
+</li>
+<li>
+<span class="key-step-title">교수 복귀</span>
+<span class="key-step-desc">첫 조각을 들고 칼데라로</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>측량 전에 조각 위치로 가면 목표가 열리지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>단말기 · 우하단 · 관 끝</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">측량과 수색 구역</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="측량과 수색 구역 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-1-v1" aria-selected="true" tabindex="0">한국어 지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-1-v2" aria-selected="false" tabindex="-1">측량</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-1-v3" aria-selected="false" tabindex="-1">수색</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="서고를 기준으로 찾을 외곽의 초원 측량 지점 · 고미베어">
+<img src="./images/outer-1.webp" alt="서고를 기준으로 찾을 외곽의 초원 측량 지점" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>서고를 기준으로 찾을 외곽의 초원 측량 지점 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 로제타 장치가 있는 곳 · Shacknews">
+<img src="./images/outer-2.jpg" alt="첫 로제타 장치가 있는 곳" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>첫 로제타 장치가 있는 곳 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="측량 후 남서쪽에 표시된 수색 범위 · Shacknews">
+<img src="./images/outer-3.jpg" alt="측량 후 남서쪽에 표시된 수색 범위" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>측량 후 남서쪽에 표시된 수색 범위 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">첫 조각까지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="첫 조각까지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-2-v1" aria-selected="true" tabindex="0">서버실</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-2-v2" aria-selected="false" tabindex="-1">관 끝</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-2-v3" aria-selected="false" tabindex="-1">조각</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="선반이 늘어선 서버실 끝에서 야외로 나가는 길 · 고미베어">
+<img src="./images/outer-4.webp" alt="선반이 늘어선 서버실 끝에서 야외로 나가는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>선반이 늘어선 서버실 끝에서 야외로 나가는 길 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="물질섬광으로 마지막 문의 전원을 충전하는 자리 · 고미베어">
+<img src="./images/outer-5.webp" alt="물질섬광으로 마지막 문의 전원을 충전하는 자리" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>물질섬광으로 마지막 문의 전원을 충전하는 자리 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="열린 방 안의 첫 무기 조각 · Shacknews">
+<img src="./images/outer-6.jpg" alt="열린 방 안의 첫 무기 조각" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>열린 방 안의 첫 무기 조각 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="24" data-caption="외곽의 초원에서 측량 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="외곽의 초원에서 측량 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:24부터</span>
+</button>
+<figcaption>외곽의 초원에서 측량 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=24s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="60" data-caption="첫 번째 조각까지 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="첫 번째 조각까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:00부터</span>
+</button>
+<figcaption>첫 번째 조각까지 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=60s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wr6iWW_p8Lo" data-yt-start="307" data-caption="서버실부터 전원을 잇는 전체 동선 (비겜홀리(vg홀리))">
+<img src="./images/yt_wr6iWW_p8Lo.jpg" alt="서버실부터 전원을 잇는 전체 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:07부터</span>
+</button>
+<figcaption>서버실부터 전원을 잇는 전체 동선 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=wr6iWW_p8Lo&amp;t=307s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>칼데라의 상대성의 제단에서 로디와 교수에게 말한 뒤 서고에 착륙합니다. 서쪽으로 이동해 왼쪽 절벽으로 올라가세요. 노란 체력 막대가 있는 미노타우르를 처치하고 머리 위 단의 로제타 장치로 측량합니다.</li>
+<li>남서쪽 수색 구역으로 가서 물질섬광으로 관을 타고 올라갑니다. 대형 섕크를 지나 왼쪽 문으로 들어가 붉은 복도에서도 왼쪽을 따라 서버실을 가로지르세요.</li>
+<li>밖으로 나오자마자 오른쪽 아래를 보세요. 물질섬광으로 전원을 채우고 그 오른쪽 발사대를 탑니다. 착지한 곳의 전원도 충전하세요.</li>
+<li>좁은 관을 끝까지 따라가 작은 문의 전원을 채웁니다. 안쪽 바닥의 무기 조각을 챙긴 뒤 칼데라의 교수에게 돌아갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 미노타우르를 잡는 동안 다른 사람은 위쪽 단말기 위치를 확인하세요. 전원이 꺼지면 뒤쪽 사람이 다시 충전합니다.</li>
+<li>혼자라면 관에 들어가기 전에 주변 섕크를 정리하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>서버실을 나온 뒤 그대로 건너뛰면 첫 전원이 시야 아래로 사라집니다.</li>
+<li>한 명이 조각을 챙겼어도 각자 목표가 교수와 대화로 바뀌었는지 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>협곡 · 항성 함몰지의 금속판</h2>
+<p class="section-lead">6~8단계입니다. 먼저 막힌 통로를 확인해 두면 물질변형이 끝나기 전에 돌아오기 쉽습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>물질변형을 들고 돌아와</mark> 통로 중간의 금속판을 여세요.</p>
+<p class="key-roles">입구 표시 한 명 · 물질변형 한 명 · 혼자면 길부터 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">측량</span>
+<span class="key-step-desc">히드라 방 왼쪽 경비와 단말기</span>
+</li>
+<li>
+<span class="key-step-title">막힌 곳 확인</span>
+<span class="key-step-desc">왼쪽 관 중간의 샛길 기억</span>
+</li>
+<li>
+<span class="key-step-title">능력 획득</span>
+<span class="key-step-desc">파란 통 뒤 차원문에서 오른쪽</span>
+</li>
+<li>
+<span class="key-step-title">판 열기</span>
+<span class="key-step-desc">관으로 복귀해 변신 해제 후 사용</span>
+</li>
+<li>
+<span class="key-step-title">로디 복귀</span>
+<span class="key-step-desc">두 번째 조각을 챙겨 칼데라로</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>물질변형 시간이 끝나면 파란 통 뒤로 돌아가세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 틈 · 파란 통 · 판 열림</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">협곡 측량과 입구</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="협곡 측량과 입구 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-3-v1" aria-selected="true" tabindex="0">측량</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-3-v2" aria-selected="false" tabindex="-1">수색</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-3-v3" aria-selected="false" tabindex="-1">차원문</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="동화 지역권에서 접근하는 협곡 측량 위치 · Shacknews">
+<img src="./images/gorge-1.jpg" alt="동화 지역권에서 접근하는 협곡 측량 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>동화 지역권에서 접근하는 협곡 측량 위치 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="항성 함몰지의 두 번째 수색 구역 · Shacknews">
+<img src="./images/gorge-2.jpg" alt="항성 함몰지의 두 번째 수색 구역" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>항성 함몰지의 두 번째 수색 구역 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 통 뒤로 들어가는 입구 표시 · Shacknews">
+<img src="./images/gorge-3.jpg" alt="파란 통 뒤로 들어가는 입구 표시" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>파란 통 뒤로 들어가는 입구 표시 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">금속판 열기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="금속판 열기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-4-v1" aria-selected="true" tabindex="0">통로</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-4-v2" aria-selected="false" tabindex="-1">물질변형</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-4-v3" aria-selected="false" tabindex="-1">조각</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 번째 조각으로 가는 작은 통로 · 고미베어">
+<img src="./images/gorge-4.webp" alt="두 번째 조각으로 가는 작은 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>두 번째 조각으로 가는 작은 통로 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="차원문 너머에서 얻을 녹색 물질변형 · 고미베어">
+<img src="./images/gorge-5.webp" alt="차원문 너머에서 얻을 녹색 물질변형" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>차원문 너머에서 얻을 녹색 물질변형 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="금속판을 치운 뒤 보이는 두 번째 조각 · 고미베어">
+<img src="./images/gorge-6.webp" alt="금속판을 치운 뒤 보이는 두 번째 조각" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>금속판을 치운 뒤 보이는 두 번째 조각 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="136" data-caption="협곡 측량 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="협곡 측량 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:16부터</span>
+</button>
+<figcaption>협곡 측량 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=136s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="182" data-caption="통로를 왕복해 금속판 열기 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="통로를 왕복해 금속판 열기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:02부터</span>
+</button>
+<figcaption>통로를 왕복해 금속판 열기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=182s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wr6iWW_p8Lo" data-yt-start="890" data-caption="물질변형을 가져오는 전체 경로 (비겜홀리(vg홀리))">
+<img src="./images/yt_wr6iWW_p8Lo.jpg" alt="물질변형을 가져오는 전체 경로 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">14:50부터</span>
+</button>
+<figcaption>물질변형을 가져오는 전체 경로 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=wr6iWW_p8Lo&amp;t=890s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>동화 지역권에 착륙해 남서쪽 동굴로 들어갑니다. 고블린과 히드라가 있는 넓은 방에서 왼쪽으로 돌고 경비를 처치하세요. 부서진 원형 구조물 왼쪽의 로제타 장치를 씁니다.</li>
+<li>항성 함몰지로 내려가 컨테이너와 차량이 커다란 균류에 덮인 방을 찾습니다. 왼쪽 복도의 물질섬광 통로로 들어가 중간 왼쪽으로 빠지면 금속판이 보입니다.</li>
+<li>큰 방으로 돌아가 파란 통 뒤 차원문을 통과하세요. 오른쪽 길을 따라 물질변형을 얻고 곧바로 같은 관으로 돌아옵니다.</li>
+<li>샛길에서 물질섬광을 풀고 금속판에 물질변형을 사용하세요. 두 번째 조각을 집고 칼데라에서 로디를 만납니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>입구에 한 명이 남아 있으면 이름표를 보고 빠르게 돌아올 수 있습니다.</li>
+<li>혼자라면 먼저 통로를 왕복해 보세요. 적을 정리한 뒤 능력을 집으면 여유가 생깁니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>파란 통 뒤 차원문과 금속판으로 가는 관은 서로 다른 입구입니다.</li>
+<li>구체 상태로 판에 부딪히지 말고 변신을 푼 뒤 물질변형을 사용하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>추방의 협정지 · 전조의 성소</h2>
+<p class="section-lead">9~11단계입니다. 로제타 장치를 쓰고 다시 몰락자 구조물이 있던 방으로 돌아옵니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">측량을 끝내고 <mark>방 왼쪽 뒤의 차량</mark>을 통과하세요.</p>
+<p class="key-roles">경비 처리 후 단말기와 조각은 각자 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">성소 진입</span>
+<span class="key-step-desc">부속 대지 경계 동쪽 붉은 관 아래</span>
+</li>
+<li>
+<span class="key-step-title">차원문</span>
+<span class="key-step-desc">대형 섕크가 지키는 통로 중간</span>
+</li>
+<li>
+<span class="key-step-title">측량</span>
+<span class="key-step-desc">아래층 경비를 잡고 왼쪽 단말기</span>
+</li>
+<li>
+<span class="key-step-title">차량 통과</span>
+<span class="key-step-desc">첫 방 왼쪽 뒤로 복귀해 조각 수집</span>
+</li>
+<li>
+<span class="key-step-title">교수 복귀</span>
+<span class="key-step-desc">벡스 데이터 수집 단계 열기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>단말기 옆에서 조각을 찾으면 길을 잃습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>붉은 관 · 아래층 · 차량</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">전조의 성소</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="전조의 성소 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-5-v1" aria-selected="true" tabindex="0">한국어 지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-5-v2" aria-selected="false" tabindex="-1">측량</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-5-v3" aria-selected="false" tabindex="-1">차원문</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="부속 대지 경계에서 동쪽으로 갈 방향 · 고미베어">
+<img src="./images/accord-1.webp" alt="부속 대지 경계에서 동쪽으로 갈 방향" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>부속 대지 경계에서 동쪽으로 갈 방향 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전조의 성소의 측량 목표 위치 · Shacknews">
+<img src="./images/accord-2.jpg" alt="전조의 성소의 측량 목표 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>전조의 성소의 측량 목표 위치 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-5-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="통로 옆의 물질섬광 차원문 표시 · Shacknews">
+<img src="./images/accord-3.jpg" alt="통로 옆의 물질섬광 차원문 표시" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>통로 옆의 물질섬광 차원문 표시 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">다시 첫 방으로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="다시 첫 방으로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-6-v1" aria-selected="true" tabindex="0">조각 지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-6-v2" aria-selected="false" tabindex="-1">통로</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-6-v3" aria-selected="false" tabindex="-1">조각</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-6-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="세 번째 조각의 수색 범위 · Shacknews">
+<img src="./images/accord-4.jpg" alt="세 번째 조각의 수색 범위" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>세 번째 조각의 수색 범위 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-6-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="몰락자 구조물이 있는 방에서 터널을 따라가는 길 · 고미베어">
+<img src="./images/accord-5.webp" alt="몰락자 구조물이 있는 방에서 터널을 따라가는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>몰락자 구조물이 있는 방에서 터널을 따라가는 길 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-6-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="터널 끝 바닥에 놓인 조각 · 고미베어">
+<img src="./images/accord-6.webp" alt="터널 끝 바닥에 놓인 조각" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>터널 끝 바닥에 놓인 조각 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="243" data-caption="추방의 협정지 측량 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="추방의 협정지 측량 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:03부터</span>
+</button>
+<figcaption>추방의 협정지 측량 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=243s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="288" data-caption="되돌아와 세 번째 조각 찾기 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="되돌아와 세 번째 조각 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">4:48부터</span>
+</button>
+<figcaption>되돌아와 세 번째 조각 찾기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=288s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>부속 대지 경계에서 동쪽으로 갑니다. 첫 갈림길에서 붉게 빛나는 관 아래 왼쪽 길로 내려가 몰락자 구조물이 있는 방에 들어갑니다. 왼쪽 벽을 따르세요.</li>
+<li>대형 섕크가 지키는 통로 중간의 물질섬광 차원문으로 들어가 아래로 떨어집니다. 닫힌 곳은 통로 끝 전원부터 충전하세요. 대장과 로제타 장치를 지키는 적을 처치하고 방 왼쪽 단말기를 조사합니다.</li>
+<li>차원문으로 되돌아가거나 부속 대지 경계에 다시 착륙해 처음의 방으로 가세요. 들어온 쪽을 기준으로 왼쪽 뒤 차량을 통과합니다. 짧은 터널 끝에서 조각을 챙기고 교수에게 돌아갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>처음 들어온 쪽에서 본 왼쪽 뒤를 기준으로 방향을 맞추세요. 단말기를 사용한 사람은 현재 목표를 알려 주세요.</li>
+<li>혼자 길을 잃었다면 측량을 마친 걸 확인하고 부속 대지 경계에서 다시 출발하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>차원문을 타고 내려가는 길은 측량용입니다. 조각은 차량을 지나는 길 끝에 있습니다.</li>
+<li>교수에게 보고해야 데이터가 떨어집니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-4" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">4단계</span>
+<div>
+<h2>벡스 데이터와 중앙 학술원</h2>
+<p class="section-lead">12~14단계입니다. 마지막 조각은 레이저 문 너머에 있습니다. 맞은편 크레인에서 이동 장치를 가져오세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>크레인에 매달린 우리</mark>를 열고 이동 장치를 가져오세요.</p>
+<p class="key-roles">데이터는 각자 · 방해 장치와 적은 나눠서 정리</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">데이터 수집</span>
+<span class="key-step-desc">벡스를 잡고 바닥의 조각 줍기</span>
+</li>
+<li>
+<span class="key-step-title">학술원 진입</span>
+<span class="key-step-desc">방해 장치 3개 파괴 후 단말기</span>
+</li>
+<li>
+<span class="key-step-title">우리 열기</span>
+<span class="key-step-desc">크레인 맞은편 관에서 물질변형</span>
+</li>
+<li>
+<span class="key-step-title">레이저 통과</span>
+<span class="key-step-desc">이동 장치로 건너편 표적 연결</span>
+</li>
+<li>
+<span class="key-step-title">로디 복귀</span>
+<span class="key-step-desc">네 번째 무기 조각 전달</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>처치만 하고 데이터 조각을 놓치면 수치가 차지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>데이터 · 크레인 · 레이저</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">벡스에서 중앙 학술원으로</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="벡스에서 중앙 학술원으로 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-7-v1" aria-selected="true" tabindex="0">데이터</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-7-v2" aria-selected="false" tabindex="-1">수색 지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-7-v3" aria-selected="false" tabindex="-1">진입</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-7-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="벡스 처치 뒤 조각을 주울 전투 구역 · 고미베어">
+<img src="./images/campus-1.webp" alt="벡스 처치 뒤 조각을 주울 전투 구역" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>벡스 처치 뒤 조각을 주울 전투 구역 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-7-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 학술원 수색 위치 · Shacknews">
+<img src="./images/campus-2.jpg" alt="중앙 학술원 수색 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>중앙 학술원 수색 위치 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-7-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="붉은 벽이 보이는 학술원 내부 · 고미베어">
+<img src="./images/campus-3.webp" alt="붉은 벽이 보이는 학술원 내부" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>붉은 벽이 보이는 학술원 내부 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">이동 장치 회수</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="이동 장치 회수 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-8-v1" aria-selected="true" tabindex="0">관 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-8-v2" aria-selected="false" tabindex="-1">크레인</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-8-v3" aria-selected="false" tabindex="-1">조각</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-8-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="작업장 북서쪽 물질변형 위치 · Shacknews">
+<img src="./images/campus-4.jpg" alt="작업장 북서쪽 물질변형 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>작업장 북서쪽 물질변형 위치 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-8-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="크레인에 매달린 우리 안의 이동 장치 · 고미베어">
+<img src="./images/campus-5.webp" alt="크레인에 매달린 우리 안의 이동 장치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>크레인에 매달린 우리 안의 이동 장치 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-8-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="레이저 반대편 발판에서 무기 조각을 조사하는 위치 · Shacknews">
+<img src="./images/campus-6.jpg" alt="레이저 반대편 발판에서 무기 조각을 조사하는 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>레이저 반대편 발판에서 무기 조각을 조사하는 위치 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="322" data-caption="벡스 데이터 줍기 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="벡스 데이터 줍기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:22부터</span>
+</button>
+<figcaption>벡스 데이터 줍기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=322s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="334" data-caption="네 번째 조각으로 이동 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="네 번째 조각으로 이동 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:34부터</span>
+</button>
+<figcaption>네 번째 조각으로 이동 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=334s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wr6iWW_p8Lo" data-yt-start="1437" data-caption="중앙 학술원의 전체 동선 (비겜홀리(vg홀리))">
+<img src="./images/yt_wr6iWW_p8Lo.jpg" alt="중앙 학술원의 전체 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">23:57부터</span>
+</button>
+<figcaption>중앙 학술원의 전체 동선 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=wr6iWW_p8Lo&amp;t=1437s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="4단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-4-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-4-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>칼데라 동쪽에서 벡스를 처치하고 떨어진 데이터 조각을 주우세요. 강력한 벡스가 더 많이 줍니다. 수집을 끝내면 아이오니언 캠퍼스의 중앙 학술원으로 갑니다.</li>
+<li>입구 주변의 방해 장치 세 개를 부수고 로제타 단말기를 켜세요. 열린 문 아래 작은 방에서 레이저 문을 확인하고 맞은편 복도로 들어갑니다.</li>
+<li>중앙에 크레인이 있는 작업장에 도착하면 크레인 맞은편 북서쪽 관 안에서 물질변형을 얻으세요. 매달린 우리를 열고 이동 장치를 가져옵니다.</li>
+<li>레이저 문으로 돌아가 건너편 표적을 쏘고 연결된 발판을 밟으세요. 안쪽 네 번째 조각을 챙겨 로디에게 돌아갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-4-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 크레인을 보는 동안 나머지는 관 입구와 돌아갈 문을 찾아 둡니다. 조각은 직접 집으세요.</li>
+<li>혼자라면 방해 장치부터 찾고 전투를 마친 다음 물질변형을 챙기세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>레이저 문 앞에서 이동 장치를 구할 수 없습니다. 반대편 작업장으로 가세요.</li>
+<li>마지막 조각만 집고 추출기를 시작하면 로디와 대화하는 단계가 남습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-5" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">5단계</span>
+<div>
+<h2>추출기 한 라운드와 무기 형성</h2>
+<p class="section-lead">마지막 15단계입니다. 케플러 지도 중앙에서 추출기가 열리는 시간을 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">추출기에서 <mark>한 라운드의 보상 상자</mark>를 여세요.</p>
+<p class="key-roles">채굴 구역 방어 · 보스 등장 시 화력 집중</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">추출기 입장</span>
+<span class="key-step-desc">로디와 대화 후 열린 시간에 시작</span>
+</li>
+<li>
+<span class="key-step-title">라운드 완료</span>
+<span class="key-step-desc">채굴 구역을 지키고 보스 처치</span>
+</li>
+<li>
+<span class="key-step-title">보상 상자</span>
+<span class="key-step-desc">무기를 얻고 심안 공명 추출</span>
+</li>
+<li>
+<span class="key-step-title">성물 형성</span>
+<span class="key-step-desc">화성에서 제작한 뒤 강화 수집 시작</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>라운드 보상을 열기 전에 떠나지 마세요.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>보스가 등장하면 채굴 구역에서 화력을 모으세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>채굴 · 보스 · 상자</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">추출기에서 무기 획득</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="추출기에서 무기 획득 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-9-v1" aria-selected="true" tabindex="0">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-9-v2" aria-selected="false" tabindex="-1">전투</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-9-v3" aria-selected="false" tabindex="-1">보상</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-9-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="케플러 지도 중앙의 추출기 활동 · 고미베어">
+<img src="./images/sieve-1.webp" alt="케플러 지도 중앙의 추출기 활동" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>케플러 지도 중앙의 추출기 활동 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-9-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="추출기 한 라운드 진행 · 고미베어">
+<img src="./images/sieve-2.webp" alt="추출기 한 라운드 진행" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>추출기 한 라운드 진행 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-9-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="라운드가 끝난 뒤 열 상자 · Shacknews">
+<img src="./images/sieve-3.jpg" alt="라운드가 끝난 뒤 열 상자" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>라운드가 끝난 뒤 열 상자 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="396" data-caption="추출기 시작과 무기 획득 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="추출기 시작과 무기 획득 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">6:36부터</span>
+</button>
+<figcaption>추출기 시작과 무기 획득 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=396s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="wr6iWW_p8Lo" data-yt-start="1746" data-caption="한 라운드 전체 전투와 보상 (비겜홀리(vg홀리))">
+<img src="./images/yt_wr6iWW_p8Lo.jpg" alt="한 라운드 전체 전투와 보상 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">29:06부터</span>
+</button>
+<figcaption>한 라운드 전체 전투와 보상 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=wr6iWW_p8Lo&amp;t=1746s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="5단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-5-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-5-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-5-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>퀘스트가 무기 조립 단계인지 확인하고 케플러 지도 중앙의 추출기로 들어갑니다. 잠겨 있으면 지도에 표시되는 다음 개방 시간을 확인하세요.</li>
+<li>표시된 채굴 장치를 지키며 적을 정리하고 보스가 나오면 함께 처치하세요. 한 라운드를 마치고 보상 상자를 열면 무기를 얻습니다.</li>
+<li>심안 공명을 추출해 패턴을 해제하고 화성 거주지의 성물에서 중력자 스파이크를 형성합니다. 이후에는 이 무기로 아래 퍼즐을 풉니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-5-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>채굴 장치 근처에서 적이 밀고 들어오는 방향을 나눠 맡으세요. 보스가 보이면 한 대상에 화력을 집중하세요.</li>
+<li>혼자 입장했다면 다른 수호자가 있는 채굴 장치의 표식을 따라가세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>무기 칸이 가득 찼다면 탑의 우편 담당자를 확인하세요.</li>
+<li>고유 속성과 촉매제는 케플러에서 따로 모읍니다. 추출기를 반복할 필요는 없습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-6" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">6단계</span>
+<div>
+<h2>강화 공통 퍼즐 · 꽃봉오리와 회전날</h2>
+<p class="section-lead">시간 조작 세 곳은 모든 난이도에서 찾습니다. 신속 발사와 연명은 대영웅 이상, 통달의 참선과 일시적 정렬은 신화에서 찾으세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">중력자 스파이크로 <mark>전기 → 시공</mark> 순서로 쏘세요.</p>
+<p class="key-roles">한 명은 회전날 정지 · 나머지는 입구 대기 후 교대</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">난이도 확인</span>
+<span class="key-step-desc">케플러 지도에서 바꾸고 재입장</span>
+</li>
+<li>
+<span class="key-step-title">전기 사격</span>
+<span class="key-step-desc">푸른 꽃봉오리를 펼치기</span>
+</li>
+<li>
+<span class="key-step-title">시공 사격</span>
+<span class="key-step-desc">모드를 바꿔 안의 수정 파괴</span>
+</li>
+<li>
+<span class="key-step-title">회전날 통과</span>
+<span class="key-step-desc">느려지면 물질섬광으로 지나가기</span>
+</li>
+<li>
+<span class="key-step-title">수집품 회수</span>
+<span class="key-step-desc">바닥 물체를 줍고 항목별로 기록</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>회전날이 다시 빨라지면 처음부터 쏘세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>전기 · 시공 · 통과</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">난이도와 퍼즐</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="난이도와 퍼즐 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-10-v1" aria-selected="true" tabindex="0">난이도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-10-v2" aria-selected="false" tabindex="-1">꽃봉오리</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-graviton-spike-10-v3" aria-selected="false" tabindex="-1">수집품</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-10-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="케플러 지도에서 세계 단계 선택 · 고미베어">
+<img src="./images/puzzle-1.webp" alt="케플러 지도에서 세계 단계 선택" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>케플러 지도에서 세계 단계 선택 · 고미베어 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-10-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전기 모드로 먼저 쏠 꽃봉오리 · Shacknews">
+<img src="./images/puzzle-2.jpg" alt="전기 모드로 먼저 쏠 꽃봉오리" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>전기 모드로 먼저 쏠 꽃봉오리 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-graviton-spike-10-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="회전날 너머에서 주울 물체 예시 · Shacknews">
+<img src="./images/puzzle-3.jpg" alt="회전날 너머에서 주울 물체 예시" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>회전날 너머에서 주울 물체 예시 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lIAloDfWHBk" data-yt-start="432" data-caption="난이도와 지역 순서로 도는 방법 (고미베어)">
+<img src="./images/yt_lIAloDfWHBk.jpg" alt="난이도와 지역 순서로 도는 방법 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">7:12부터</span>
+</button>
+<figcaption>난이도와 지역 순서로 도는 방법 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=432s" target="_blank" rel="noopener">YouTube에서 열기</a> (고미베어)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="HDoU2PRiqus" data-yt-start="0" data-caption="속성별로 정리한 수집 경로 (비겜홀리(vg홀리))">
+<img src="./images/yt_HDoU2PRiqus.jpg" alt="속성별로 정리한 수집 경로 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>속성별로 정리한 수집 경로 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="6단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-6-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-6-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-6-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>케플러 지도에서 난이도를 선택하고 다시 출발하세요. 찾으려는 난이도가 잠겼다면 지도에 뜨는 개방 조건부터 확인합니다.</li>
+<li>닫힌 푸른 꽃봉오리에 중력자 스파이크의 전기 모드를 쏘세요. 열리면 재장전 키를 길게 눌러 시공 모드로 바꾸고 안쪽 수정을 깨세요.</li>
+<li>회전날이 느려진 짧은 틈에 물질섬광으로 통과합니다. 장소에 따라 관을 통과하는 대신 퓨즈나 이동 장치 표적을 쏩니다. 뒤쪽 물체를 직접 챙기세요.</li>
+<li>같은 개조 부품의 조각 세 개를 모으면 성물의 재형성 메뉴에서 적용합니다. 여러 종류를 모아도 한 번에 한 가지를 고릅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-6-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>사진의 지역과 방향을 먼저 확인하고 입구 가까이에서 사격하세요. 통과한 사람이 안쪽에서 다음 길을 찾아 줍니다.</li>
+<li>혼자라면 무기를 미리 재장전하고 관 입구에서 두 사격을 이어 가세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>꽃봉오리가 없다면 난이도와 이미 수집한 항목을 확인하세요.</li>
+<li>아래 번호는 고미베어 영상 기준입니다. 비겜홀리의 영상은 순서가 달라서 같은 장소로 연결해 두었습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>강화 15곳 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">사진 속 고미베어의 번호에 맞췄습니다. 각 지점에 두 영상의 해당 구간을 연결했습니다. 시간 조작 세 곳과 개조 부품 네 종류의 조각을 세 개씩 모으세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>시간 조작 1 · 부속 대지 경계</h3>
+<p>동쪽 벽의 매달린 상자와 레이저를 찾습니다. 반대편 높은 턱에서 물질변형을 가져오세요. 수정을 깨고 레이저 왼쪽 금속판을 움직인 뒤 회전날을 통과합니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=828s">고미베어 13:48</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=226s">비겜홀리 3:46</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="부속 대지 경계의 관과 꽃봉오리 · 고미베어">
+<img src="./images/find-5.webp" alt="부속 대지 경계의 관과 꽃봉오리" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="맞은편 위쪽의 물질변형 위치 · Shacknews">
+<img src="./images/find-6.jpg" alt="맞은편 위쪽의 물질변형 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>시간 조작 2 · 동화 지역권 → 항성 함몰지</h3>
+<p>착륙 지점 오른쪽의 차량을 지나 남쪽으로 들어갑니다. 절벽을 건너 오른쪽 관을 통과하세요. 넓은 방 서쪽의 레이저가 있는 붉고 흰 건물 오른쪽 문에 들어가 위쪽 길을 따릅니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1040s">고미베어 17:20</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=97s">비겜홀리 1:37</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="항성 함몰지 안쪽의 원형 통로 · 고미베어">
+<img src="./images/find-3.webp" alt="항성 함몰지 안쪽의 원형 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="건물 근처의 진입 방향 · Shacknews">
+<img src="./images/find-4.jpg" alt="건물 근처의 진입 방향" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>시간 조작 3 · 칼데라</h3>
+<p>상대성의 제단에서 등을 돌리고 교수 너머 왼쪽 아래로 내려갑니다. 뒤돌아 철제 처마 밑 관으로 들어가세요. 상자 위 관을 지나 오른쪽 위 깨진 철망을 통과합니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1194s">고미베어 19:54</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=21s">비겜홀리 0:21</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="처마 아래 물질섬광 통로 · 고미베어">
+<img src="./images/find-1.webp" alt="처마 아래 물질섬광 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다음 통로로 이어지는 깨진 철망 · Shacknews">
+<img src="./images/find-2.jpg" alt="다음 통로로 이어지는 깨진 철망" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>신속 발사 1 · 대영웅 · 서고</h3>
+<p>외곽의 초원에서 서비터와 싸웠던 넓은 방으로 갑니다. 왼쪽 벽의 식물 사이와 검은 관을 타고 오른 지붕에서 방해 장치를 부수세요. 단말기와 안쪽 꽃봉오리로 돌아갑니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=491s">고미베어 8:11</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=322s">비겜홀리 5:22</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방해 장치를 없앤 뒤 꽃봉오리 사격 · 고미베어">
+<img src="./images/find-7.webp" alt="방해 장치를 없앤 뒤 꽃봉오리 사격" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 번째 방해 장치로 오르는 검은 관 · Shacknews">
+<img src="./images/find-8.jpg" alt="두 번째 방해 장치로 오르는 검은 관" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>신속 발사 2 · 대영웅 · 전조의 성소</h3>
+<p>부속 대지 경계 동쪽 붉은 관을 지나 오른쪽 끝 차원문으로 들어갑니다. 수정을 깨 톱니가 느려지면 뒤쪽 퓨즈 세 개를 쏘세요. 이동 장치를 집어 높은 배관 위 표적과 아래 발판을 연결합니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=765s">고미베어 12:45</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=497s">비겜홀리 8:17</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="퓨즈와 이동 장치가 있는 방 · 고미베어">
+<img src="./images/find-9.webp" alt="퓨즈와 이동 장치가 있는 방" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="회전하는 톱니 뒤 퓨즈 세 곳 · Shacknews">
+<img src="./images/find-10.jpg" alt="회전하는 톱니 뒤 퓨즈 세 곳" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>신속 발사 3 · 대영웅 · 특이성</h3>
+<p>칼데라에서 특이성으로 가는 길에 이동 장치 퍼즐을 넘고 물질변형으로 오른쪽 방을 여세요. 끝 벽의 꽃봉오리 오른쪽 아래에 통로가 숨어 있습니다. 근처에서 연명 조각도 챙기세요. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1686s">고미베어 28:06</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=763s">비겜홀리 12:43</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="특이성의 숨은 통로 안쪽 · 고미베어">
+<img src="./images/find-11.webp" alt="특이성의 숨은 통로 안쪽" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="끝 벽에서 아래를 내려다본 모습 · Shacknews">
+<img src="./images/find-12.jpg" alt="끝 벽에서 아래를 내려다본 모습" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>연명 1 · 대영웅 · 외곽 황무지</h3>
+<p>외곽의 초원 북서쪽 발전소에서 이동 장치와 물질변형을 챙기세요. 돌을 치워 표적을 쏘고 단말기 옆 발판으로 우리에 들어갑니다. 물질섬광으로 벡스 장치에 전력을 넣고 맞은편 꽃봉오리를 쏘세요. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=579s">고미베어 9:39</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=957s">비겜홀리 15:57</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발전소의 꽃봉오리 쪽으로 가는 길 · 고미베어">
+<img src="./images/find-17.webp" alt="발전소의 꽃봉오리 쪽으로 가는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전원을 채워야 하는 벡스 장치의 우리 · Shacknews">
+<img src="./images/find-18.jpg" alt="전원을 채워야 하는 벡스 장치의 우리" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>연명 2 · 대영웅 · 부속 대지 경계</h3>
+<p>착륙 지점의 차원문과 다음 방 왼쪽 차원문을 지나 뒤돌아 차량을 탑니다. 선로 왼쪽 아래로 이동하세요. 절벽 끝 왼쪽 작은 발판에서 이동 장치를 가져와 회전날을 늦추고 레이저 너머를 쏩니다. 기둥 오른쪽 순간이동 발판으로 돌아가세요. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=899s">고미베어 14:59</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=829s">비겜홀리 13:49</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바위 옆 기둥과 발판이 있는 구역 · 고미베어">
+<img src="./images/find-15.webp" alt="바위 옆 기둥과 발판이 있는 구역" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이동 장치를 찾을 절벽 쪽 돌출부 · Shacknews">
+<img src="./images/find-16.jpg" alt="이동 장치를 찾을 절벽 쪽 돌출부" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>연명 3 · 대영웅 · 특이성</h3>
+<p>큰 미노타우르가 있던 방을 지나 다음 방에서 내려가지 말고 위를 봅니다. 큰 균류 위 발판에 올라 뒤로 돌고 작은 발판과 구멍을 지나세요. 회전날을 통과해 왼쪽 방으로 갑니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1643s">고미베어 27:23</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=618s">비겜홀리 10:18</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수정을 깨고 회전날로 들어가는 곳 · 고미베어">
+<img src="./images/find-13.webp" alt="수정을 깨고 회전날로 들어가는 곳" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="돌 회전날 너머의 조각 · Shacknews">
+<img src="./images/find-14.jpg" alt="돌 회전날 너머의 조각" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>통달의 참선 1 · 신화 · 중앙 학술원</h3>
+<p>아이오니언 캠퍼스 첫 구역 끝 차원문에서 왼쪽 계단과 오른쪽 터널을 따르세요. 녹색 안개가 있는 틈 너머 첫 회전날을 멈춰 물질변형을 얻습니다. 큰 하피가 있던 방 왼쪽에서 두 번째 회전날 뒤 돌을 치우고 오른쪽을 확인하세요. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=713s">고미베어 11:53</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1379s">비겜홀리 22:59</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 회전날을 지나 물질변형을 얻는 구간 · 고미베어">
+<img src="./images/find-21.webp" alt="첫 회전날을 지나 물질변형을 얻는 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 번째 꽃봉오리와 물질변형을 쓸 입구 · 고미베어">
+<img src="./images/find-22.webp" alt="두 번째 꽃봉오리와 물질변형을 쓸 입구" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>통달의 참선 2 · 신화 · 칼데라</h3>
+<p>계단 아래에서 오른쪽으로 돌아 신호 탐지 장치 쪽의 회전날을 넘습니다. 문 네 개가 있는 방입니다. 키패드로 문을 하나씩 열고 강한 적을 정리한 뒤 방해 장치를 없애 단말기를 사용하세요. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1226s">고미베어 20:26</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1193s">비겜홀리 19:53</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="여러 문이 있는 작은 방 · 고미베어">
+<img src="./images/find-19.webp" alt="여러 문이 있는 작은 방" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="각 문 앞의 조작부와 통로 · 고미베어">
+<img src="./images/find-20.webp" alt="각 문 앞의 조작부와 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>통달의 참선 3 · 신화 · 특이성</h3>
+<p>첫 전투 구역 왼쪽에서 물질변형으로 바닥을 만듭니다. 관을 지난 뒤 오른쪽 경사로 위 벽의 터널로 들어가세요. 바닥 회전날을 멈추고 내려가 강한 반달을 처치한 뒤 보호막 뒤를 조사하세요. 함께 가면 부활을 도울 수 있습니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1451s">고미베어 24:11</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1472s">비겜홀리 24:32</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바닥의 회전날과 그 아래 전투 공간 · 고미베어">
+<img src="./images/find-23.webp" alt="바닥의 회전날과 그 아래 전투 공간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="반달과의 전투 뒤 살펴볼 방 · 고미베어">
+<img src="./images/find-24.webp" alt="반달과의 전투 뒤 살펴볼 방" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>일시적 정렬 1 · 신화 · 동화 지역권</h3>
+<p>협곡에서 갈림길마다 오른쪽을 따라 북쪽 큰 방까지 가세요. 천장의 밝은 돌 발판에 오른 뒤 어두운 돌 뒤편에서 이동 장치를 구합니다. 꽃봉오리 아래 방의 회전날 틈으로 표적을 쏘고 밝은 발판으로 돌아가세요. 도착한 방 뒤쪽 구석에 조각이 있습니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=962s">고미베어 16:02</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1900s">비겜홀리 31:40</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이동 장치를 들고 회전날을 겨냥할 위치 · 고미베어">
+<img src="./images/find-29.webp" alt="이동 장치를 들고 회전날을 겨냥할 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="천장에 매달린 돌 위의 순간이동 발판 · Shacknews">
+<img src="./images/find-30.jpg" alt="천장에 매달린 돌 위의 순간이동 발판" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>일시적 정렬 2 · 신화 · 칼데라</h3>
+<p>착륙 지점에서 왼쪽 멀리 보이는 회전날로 갑니다. 앞쪽 꽃봉오리를 열고 회전날 너머 물질섬광 통로를 끝까지 따라가세요. 컴퓨터가 놓인 방의 단말기 위를 확인합니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1114s">고미베어 18:34</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1760s">비겜홀리 29:20</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="컴퓨터 방으로 이어지는 철망 통로 · 고미베어">
+<img src="./images/find-27.webp" alt="컴퓨터 방으로 이어지는 철망 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="단말기 위의 수집품 위치 · Shacknews">
+<img src="./images/find-28.jpg" alt="단말기 위의 수집품 위치" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>일시적 정렬 3 · 신화 · 특이성</h3>
+<p>통달의 참선 3과 같은 갈림길에서 이번에는 왼쪽 넓은 방으로 갑니다. 벽을 타고 건너 레이저 위 끝에서 아래 발판에 내려가세요. 큰 기둥 뒤 단말기를 켜고 맞은편 배관 옆 꽃봉오리로 돌아갑니다. <a href="https://www.youtube.com/watch?v=lIAloDfWHBk&amp;t=1552s">고미베어 25:52</a> · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1651s">비겜홀리 27:31</a></p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="배관 쪽 입구 · 고미베어">
+<img src="./images/find-25.webp" alt="배관 쪽 입구" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="통로를 여는 기둥 뒤 몰락자 단말기 · Shacknews">
+<img src="./images/find-26.jpg" alt="통로를 여는 기둥 뒤 몰락자 단말기" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="HDoU2PRiqus" data-yt-start="21" data-caption="고유 속성 세 곳 (비겜홀리(vg홀리))">
+<img src="./images/yt_HDoU2PRiqus.jpg" alt="고유 속성 세 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:21부터</span>
+</button>
+<figcaption>고유 속성 세 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=21s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="HDoU2PRiqus" data-yt-start="322" data-caption="대영웅에서 찾는 조각 여섯 곳 (비겜홀리(vg홀리))">
+<img src="./images/yt_HDoU2PRiqus.jpg" alt="대영웅에서 찾는 조각 여섯 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:22부터</span>
+</button>
+<figcaption>대영웅에서 찾는 조각 여섯 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=322s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="HDoU2PRiqus" data-yt-start="1193" data-caption="신화에서 찾는 조각 여섯 곳 (비겜홀리(vg홀리))">
+<img src="./images/yt_HDoU2PRiqus.jpg" alt="신화에서 찾는 조각 여섯 곳 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">19:53부터</span>
+</button>
+<figcaption>신화에서 찾는 조각 여섯 곳 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=HDoU2PRiqus&amp;t=1193s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">획득</span>
+<h3>중력자 프로젝트</h3>
+</div>
+<p><strong>조건:</strong> 경이 무기 중력자 스파이크를 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 로디에게 마지막으로 보고하고 추출기 상자까지 여세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>중력자 스파이크 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 형성 또는 재형성을 통해, 중력자 스파이크에 촉매제를 적용하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 개조 부품 하나의 조각 세 개를 모은 다음 성물에서 적용하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">강화</span>
+<h3>중력학 박사</h3>
+</div>
+<p><strong>조건:</strong> 케플러 전역의 미스터리에 숨겨진 중력자 스파이크 속성을 획득하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 속성마다 세 곳씩 지역별 체크를 확인하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">패턴</span>
+<h3>중력자 스파이크</h3>
+</div>
+<p><strong>조건:</strong> 이 무기에서 심안 공명 추출을 완료하면 패턴을 잠금 해제할 수 있습니다.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 추출기 보상에서 심안 공명을 추출하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘중력자 스파이크’ 획득과 강화</h2>
+<p class="section-lead">추출기에서 얻은 무기의 심안 공명을 추출해 형성하고, 케플러에서 찾은 속성은 성물에서 재형성해 적용하세요.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중력자 스파이크 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="중력자 스파이크 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>중력자 스파이크 (전기 경이 핸드 캐논)</h3>
+<p>무기 조각 네 개를 모아 로디에게 보고하고 추출기 한 라운드의 보상 상자를 여세요.</p>
+<ul class="bullet-list">
+<li>신속 발사 · 빠른 정밀 공격으로 안정성과 재장전 속도가 증가합니다.</li>
+<li>연명 · 처치하면 예비 탄약 일부가 탄창에 들어옵니다.</li>
+<li>통달의 참선 · 결정타 후 전기 모드는 안정성과 조작성, 시공 모드는 사거리와 조준 지원이 증가합니다. 통달 중에는 두 효과를 함께 얻습니다.</li>
+<li>일시적 정렬 · 두 모드가 모두 과충전되면 피해가 증가합니다.</li>
+<li><strong>시간 조작:</strong> [대체 무기 동작] : 발사 속도가 빠른 전기 모드 또는 발사 속도가 느린 시공 모드로 변경합니다. 결정타 및 정밀 공격 기록 시 반대 모드가 과충전되어 추가 효과를 이용할 수 있습니다.</li>
+<li><strong>시간 이상 현상:</strong> 과충전 상태일 때, 각 전환 모드에서 결정타 또는 정밀 타격 시 과충전을 일부 소모하여 추가 효과를 발동합니다.
+전기 모드: 번개가 강타합니다.
+시공 모드: 폭발과 함께 시공 수정이 생성됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=648595258">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>중력자 스파이크 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 32 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (6)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 외곽의 초원 · 서버실 밖 충전 장치</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 협곡 · 항성 함몰지의 금속판</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 추방의 협정지 · 전조의 성소</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-4" /><span>4단계 · 벡스 데이터와 중앙 학술원</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-5" /><span>5단계 · 추출기 한 라운드와 무기 형성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-6" /><span>6단계 · 강화 공통 퍼즐 · 꽃봉오리와 회전날</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>강화 15곳 (15)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>시간 조작 1 · 부속 대지 경계</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>시간 조작 2 · 동화 지역권 → 항성 함몰지</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>시간 조작 3 · 칼데라</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>신속 발사 1 · 대영웅 · 서고</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>신속 발사 2 · 대영웅 · 전조의 성소</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>신속 발사 3 · 대영웅 · 특이성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-7" /><span>연명 1 · 대영웅 · 외곽 황무지</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-8" /><span>연명 2 · 대영웅 · 부속 대지 경계</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-9" /><span>연명 3 · 대영웅 · 특이성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-10" /><span>통달의 참선 1 · 신화 · 중앙 학술원</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-11" /><span>통달의 참선 2 · 신화 · 칼데라</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-12" /><span>통달의 참선 3 · 신화 · 특이성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-13" /><span>일시적 정렬 1 · 신화 · 동화 지역권</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-14" /><span>일시적 정렬 2 · 신화 · 칼데라</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-15" /><span>일시적 정렬 3 · 신화 · 특이성</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2687609050" /><span>중력자 프로젝트</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-4235016462" /><span>중력자 스파이크 촉매제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2580840552" /><span>중력학 박사</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3724646169" /><span>중력자 스파이크</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (7)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;중력자 스파이크&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>중력자 스파이크 형성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-2" /><span>시간 조작 강화</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-3" /><span>신속 발사</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-4" /><span>연명</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-5" /><span>통달의 참선</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-6" /><span>일시적 정렬</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 측량 세 곳과 무기 조각 네 개:</strong> <a href="https://www.shacknews.com/article/145149/how-to-get-the-graviton-spike-exotic-hand-cannon-in-destiny-2-the-edge-of-fate" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/145149/how-to-get-the-graviton-spike-exotic-hand-cannon-in-destiny-2-the-edge-of-fate</a></li>
+<li><strong>Shacknews · 시간 조작과 개조 부품 퍼즐:</strong> <a href="https://www.shacknews.com/article/145201/graviton-spike-exotic-catalyst-locations-destiny-2-the-edge-of-fate" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/145201/graviton-spike-exotic-catalyst-locations-destiny-2-the-edge-of-fate</a></li>
+<li><strong>PC Gamer · 케플러 난이도와 강화 위치:</strong> <a href="https://www.pcgamer.com/games/fps/destiny-2-graviton-spike-intrinsics-catalyst/" target="_blank" rel="noopener noreferrer">https://www.pcgamer.com/games/fps/destiny-2-graviton-spike-intrinsics-catalyst/</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

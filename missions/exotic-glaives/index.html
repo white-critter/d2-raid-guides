@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/exotic-glaives.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>직업별 경이 월도 3종 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="직업별 경이 월도 3종 획득 공략. 증거 게시판의 보고 여섯 개를 끝내고 여왕의 안뜰에 미끼를 놓으세요. 첫 월도를 만든 뒤 다른 직업의 패턴도 열 수 있습니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="직업별 경이 월도 3종 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="직업별 경이 월도 3종 획득 공략. 증거 게시판의 보고 여섯 개를 끝내고 여왕의 안뜰에 미끼를 놓으세요. 첫 월도를 만든 뒤 다른 직업의 패턴도 열 수 있습니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/exotic-glaives/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/exotic-glaives/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222c" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_exotic_glaives_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">직업별 경이 월도 3종</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">게시판</a>
+<a href="#sec-step-2">역-미끼</a>
+<a href="#sec-step-3">월도 형성</a>
+<a href="#sec-chests">선행 보고 6개</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/16</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="워록의 경이 월도 의도의 날 · 번지">
+<img src="./images/weapon.jpg" alt="워록의 경이 월도 의도의 날" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">마녀 여왕 · 경이 퀘스트</span>
+</div>
+<h1>직업별 경이 월도 3종 경이 퀘스트 공략</h1>
+<p class="hero-desc">증거 게시판의 보고 여섯 개를 끝내고 여왕의 안뜰에 미끼를 놓으세요. 첫 월도를 만든 뒤 다른 직업의 패턴도 열 수 있습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>왕좌 세계</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>직업별 경이 월도</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">거주지에서 ‘보고: 역-미끼’까지 진행하면 첫 직업의 경이 월도 패턴을 얻습니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>마녀 여왕 캠페인을 진행하며 화성의 거주지에서 ‘구체적인 증거’를 받습니다. 이미 마쳤다면 증거 게시판부터 확인하세요.</li>
+<li>캠페인을 끝내고 핀치 평판을 올려 주간 임무를 여세요. 원천과 보존도 진행합니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>처음 만들 월도를 정하고 해당 직업으로 마지막 보고를 진행하세요.</li>
+<li>보고서에 필요한 무기 패턴은 수집품에서 확인하세요. 강화 재형성에 쓸 재료도 남겨 두세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">직업별 경이 월도 3종 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">증거 게시판</th>
+<td>거주지</td>
+<td>보고를 받고 증거를 붙인 뒤 다시 검토</td>
+</tr>
+<tr>
+<th scope="row">심안</th>
+<td>제단과 안뜰</td>
+<td>숨은 발판이나 맞춰 볼 그림을 드러냄</td>
+</tr>
+<tr>
+<th scope="row">성물</th>
+<td>화성</td>
+<td>패턴을 연 무기를 형성하거나 재형성</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>구체적인 증거와 선행 보고 여섯 개</h2>
+<p class="section-lead">보고마다 마지막에 증거를 붙이고 검토해야 다음 의뢰로 넘어갑니다. 아래 보고 목록에서 남은 일만 골라 보세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">진창에서 표본을 찾아 <mark>증거 게시판</mark>을 여세요.</p>
+<p class="key-roles">각자 보고 수령 · 조사와 전투는 함께</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">파편 전달</span>
+<span class="key-step-desc">거주지에서 은신자에게 전달</span>
+</li>
+<li>
+<span class="key-step-title">표본 조사</span>
+<span class="key-step-desc">진창에서 군체 매복 격퇴</span>
+</li>
+<li>
+<span class="key-step-title">증거 검토</span>
+<span class="key-step-desc">게시판에 붙이고 다시 조사</span>
+</li>
+<li>
+<span class="key-step-title">보고 여섯 개</span>
+<span class="key-step-desc">각 목표를 끝내고 돌아와 검토</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>증거를 붙이기만 하면 보고가 끝나지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>표본 · 매복 · 검토</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">게시판 확인</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="게시판 확인 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-1-v1" aria-selected="true" tabindex="0">보고 목록</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-1-v2" aria-selected="false" tabindex="-1">첫 의뢰</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거주지에서 보고를 확인하는 증거 게시판 · 비겜홀리">
+<img src="./images/board-1.webp" alt="거주지에서 보고를 확인하는 증거 게시판" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>거주지에서 보고를 확인하는 증거 게시판 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="구체적인 증거를 받을 때 보이는 화면 · Profane Gaming">
+<img src="./images/board-2.webp" alt="구체적인 증거를 받을 때 보이는 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>구체적인 증거를 받을 때 보이는 화면 · Profane Gaming (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="성물-데이터에서 우선 형성할 왕좌 세계 무기 · 비겜홀리">
+<img src="./images/board-3.webp" alt="성물-데이터에서 우선 형성할 왕좌 세계 무기" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>성물-데이터에서 우선 형성할 왕좌 세계 무기 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="rCbaTgGekDs" data-yt-start="16" data-caption="먼저 끝낼 보고 여섯 개 (비겜홀리(vg홀리))">
+<img src="./images/yt_rCbaTgGekDs.jpg" alt="먼저 끝낼 보고 여섯 개 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:16부터</span>
+</button>
+<figcaption>먼저 끝낼 보고 여섯 개 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=rCbaTgGekDs&amp;t=16s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8aNXXarZNhg" data-yt-start="60" data-caption="구체적인 증거부터 보고별 동선 (Profane Gaming)">
+<img src="./images/yt_8aNXXarZNhg.jpg" alt="구체적인 증거부터 보고별 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:00부터</span>
+</button>
+<figcaption>구체적인 증거부터 보고별 동선 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=8aNXXarZNhg&amp;t=60s" target="_blank" rel="noopener">YouTube에서 열기</a> (Profane Gaming)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>거주지에서 은신자에게 파편을 넘겨 ‘구체적인 증거’를 추적합니다. 진창의 표시된 지점을 조사하고 몰려오는 군체를 처치하세요.</li>
+<li>거주지의 증거 게시판에 단서를 올린 뒤 다시 상호작용해 내용을 읽습니다. 새로 나타난 보고를 받으세요.</li>
+<li>보고 여섯 개의 조건은 아래에 따로 모았습니다. 무기 형성과 주간 임무가 남는 경우가 많으니 필요한 활동부터 열어 두세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>각자 게시판에서 받을 수 있는 보고를 맞춰 보세요. 원천에 갈 때는 필요한 무기와 공격·방어 차례를 함께 확인합니다.</li>
+<li>주간 임무에 들어갈 때는 출발 화면에 표시된 용사를 기절시킬 수 있게 준비하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>핀치의 평판 보상에서 주간 임무를 열지 않았다면 걸음-되짚기가 막힙니다.</li>
+<li>보존은 왕좌 세계에서 따로 시작합니다. 신봉자의 서약에 들어갈 필요가 없습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>보고: 역-미끼 · 여왕의 안뜰 매복</h2>
+<p class="section-lead">마지막 보고를 받고 옆 탁자에서 오스뮴 파편을 집어 왕좌 세계로 돌아갑니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">미끼를 놓고 <mark>심안으로 연 관측 지점</mark>에서 기다리세요.</p>
+<p class="key-roles">한 명은 미끼 확인 · 나머지는 뒤에서 대기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">파편 수령</span>
+<span class="key-step-desc">게시판 옆 탁자 조사</span>
+</li>
+<li>
+<span class="key-step-title">미끼 설치</span>
+<span class="key-step-desc">안뜰의 그릇에 놓기</span>
+</li>
+<li>
+<span class="key-step-title">숨어서 관찰</span>
+<span class="key-step-desc">심안으로 올라가 대상 확인</span>
+</li>
+<li>
+<span class="key-step-title">단서 회수</span>
+<span class="key-step-desc">군체를 처치하고 파편과 룬 조사</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>미끼 앞에 머물면 매복이 진행되지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>그릇 · 위로 · 회수</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">파편을 놓는 곳</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="파편을 놓는 곳 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-2-v1" aria-selected="true" tabindex="0">탁자</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-2-v2" aria-selected="false" tabindex="-1">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-2-v3" aria-selected="false" tabindex="-1">그릇</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거주지에서 챙길 오스뮴 파편 · 비겜홀리">
+<img src="./images/bait-1.webp" alt="거주지에서 챙길 오스뮴 파편" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>거주지에서 챙길 오스뮴 파편 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="여왕의 안뜰로 가는 추적 표식 · 비겜홀리">
+<img src="./images/bait-2.webp" alt="여왕의 안뜰로 가는 추적 표식" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>여왕의 안뜰로 가는 추적 표식 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="미끼를 내려놓는 자리 · 비겜홀리">
+<img src="./images/bait-3.webp" alt="미끼를 내려놓는 자리" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>미끼를 내려놓는 자리 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">매복과 회수</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="매복과 회수 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-3-v1" aria-selected="true" tabindex="0">심안</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-3-v2" aria-selected="false" tabindex="-1">시야</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-3-v3" aria-selected="false" tabindex="-1">회수</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="관측 지점으로 오르기 전 심안을 쓰는 곳 · 비겜홀리">
+<img src="./images/bait-4.webp" alt="관측 지점으로 오르기 전 심안을 쓰는 곳" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>관측 지점으로 오르기 전 심안을 쓰는 곳 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위쪽에서 미끼를 지켜보는 위치 · 비겜홀리">
+<img src="./images/bait-5.webp" alt="위쪽에서 미끼를 지켜보는 위치" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>위쪽에서 미끼를 지켜보는 위치 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="전투를 마친 뒤 조사할 단서 · 비겜홀리">
+<img src="./images/bait-6.webp" alt="전투를 마친 뒤 조사할 단서" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>전투를 마친 뒤 조사할 단서 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="rCbaTgGekDs" data-yt-start="85" data-caption="파편을 챙기고 안뜰로 이동 (비겜홀리(vg홀리))">
+<img src="./images/yt_rCbaTgGekDs.jpg" alt="파편을 챙기고 안뜰로 이동 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:25부터</span>
+</button>
+<figcaption>파편을 챙기고 안뜰로 이동 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=rCbaTgGekDs&amp;t=85s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="rCbaTgGekDs" data-yt-start="106" data-caption="미끼 관찰부터 단서 회수까지 (비겜홀리(vg홀리))">
+<img src="./images/yt_rCbaTgGekDs.jpg" alt="미끼 관찰부터 단서 회수까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:46부터</span>
+</button>
+<figcaption>미끼 관찰부터 단서 회수까지 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=rCbaTgGekDs&amp;t=106s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>아이코라의 무전을 듣고 탁자에서 오스뮴 파편을 집습니다. 진창에서 여왕의 안뜰로 이동해 표시된 그릇에 놓으세요.</li>
+<li>근처 심안을 발동하고 드러난 발판을 밟아 표시된 관측 지점으로 이동합니다. 군체가 미끼를 가져가는 것을 확인한 뒤 따라가세요.</li>
+<li>임마루에게 향하는 빛의 군단을 쫓아가 적을 모두 처치합니다. 표시가 남은 곳을 조사해 파편과 공명 룬을 회수하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>모두 그릇에서 물러나세요. 추적 목표가 뜨면 함께 내려와 군체를 정리합니다.</li>
+<li>전투 뒤에는 각자 퀘스트가 게시판 복귀로 바뀌었는지 확인합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>파편을 받기 전에 안뜰로 가면 그릇을 사용할 수 없습니다.</li>
+<li>마지막 적을 잡자마자 궤도로 나가면 바닥의 조사 지점을 놓칩니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>첫 패턴을 받고 직업별로 형성하기</h2>
+<p class="section-lead">첫 패턴은 보고를 마친 직업에 맞습니다. 나머지 두 직업으로도 게시판을 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">증거를 검토한 뒤 <mark>성물에서 월도를 형성</mark>하세요.</p>
+<p class="key-roles">패턴 확인과 형성은 각자 진행</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">보고 완료</span>
+<span class="key-step-desc">거주지에서 증거 검토</span>
+</li>
+<li>
+<span class="key-step-title">월도 형성</span>
+<span class="key-step-desc">성물에서 월도와 속성 선택</span>
+</li>
+<li>
+<span class="key-step-title">직업 전환</span>
+<span class="key-step-desc">나머지 패턴은 게시판부터 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>다른 직업으로 접속하면 형성할 월도가 바뀝니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>패턴 · 형성 · 직업 전환</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">보고부터 제작까지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="보고부터 제작까지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-4-v1" aria-selected="true" tabindex="0">보고</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-exotic-glaives-4-v2" aria-selected="false" tabindex="-1">형성</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 보고와 패턴 보상 · 비겜홀리">
+<img src="./images/shape-1.webp" alt="마지막 보고와 패턴 보상" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>마지막 보고와 패턴 보상 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-exotic-glaives-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="성물에서 첫 월도 형성 · 비겜홀리">
+<img src="./images/shape-2.webp" alt="성물에서 첫 월도 형성" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>성물에서 첫 월도 형성 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="rCbaTgGekDs" data-yt-start="163" data-caption="게시판에 최종 보고 (비겜홀리(vg홀리))">
+<img src="./images/yt_rCbaTgGekDs.jpg" alt="게시판에 최종 보고 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:43부터</span>
+</button>
+<figcaption>게시판에 최종 보고 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=rCbaTgGekDs&amp;t=163s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="rCbaTgGekDs" data-yt-start="197" data-caption="직업별 월도 형성 및 사용법 (비겜홀리(vg홀리))">
+<img src="./images/yt_rCbaTgGekDs.jpg" alt="직업별 월도 형성 및 사용법 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">3:17부터</span>
+</button>
+<figcaption>직업별 월도 형성 및 사용법 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=rCbaTgGekDs&amp;t=197s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8aNXXarZNhg" data-yt-start="630" data-caption="다른 직업의 패턴 획득 (Profane Gaming)">
+<img src="./images/yt_8aNXXarZNhg.jpg" alt="다른 직업의 패턴 획득 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:30부터</span>
+</button>
+<figcaption>다른 직업의 패턴 획득 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=8aNXXarZNhg&amp;t=630s" target="_blank" rel="noopener">YouTube에서 열기</a> (Profane Gaming)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>거주지로 돌아가 증거를 올리고 마지막 보고를 끝냅니다. 수집품에서 해당 직업의 패턴이 열렸는지 보세요.</li>
+<li>성물의 형성 메뉴에서 월도를 고릅니다. 워록은 의도의 날, 타이탄은 행동의 날, 헌터는 동시성의 날을 만듭니다.</li>
+<li>첫 월도를 만든 뒤 다른 직업으로 접속해 증거 게시판의 패턴 항목과 재료를 확인하세요. 원천 완료로도 추가 패턴을 얻을 기회가 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 월도를 만든 사람이 다른 사람의 패턴까지 열어 주지는 않습니다. 각자 형성까지 마치세요.</li>
+<li>직업을 바꿀 때마다 게시판에서 현재 캐릭터에 맞는 패턴을 확인합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>패턴만 받고 끝내면 첫 월도 제작 단계가 남습니다.</li>
+<li>예전 영상은 나머지 두 패턴을 원천에서 찾습니다. 지금은 게시판도 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>선행 보고 6개 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">아래 여섯 보고를 모두 끝내면 역-미끼가 열립니다. 이미 마친 보고는 아래 체크리스트에 표시해 두세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>보고: 공명-보완</h3>
+<p>진창, 풍화성 수로, 독기의 표시를 따라가 발광하는 파편을 조사하고 매복을 정리합니다. 마녀의 메아리로 들어가 오스뮴 파편을 회수하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="조사 지점에서 찾을 녹색 파편 · Profane Gaming">
+<img src="./images/find-1.webp" alt="조사 지점에서 찾을 녹색 파편" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>보고: 제단-반영</h3>
+<p>수수께끼를 소지하고 분노의 사원에서 반영의 제단을 찾으세요. 심안으로 드러난 그림이 하나가 되도록 시선을 맞춥니다. 반복 규칙에서 벗어난 문양 기둥 세 곳을 쏘고, 바닥 문양은 벽에 제시된 순서로 밟으세요. 안쪽 적을 처치하고 기억을 확인합니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="같은 무늬가 반복되는 줄과 다른 줄 구별 · Profane Gaming">
+<img src="./images/find-2.webp" alt="같은 무늬가 반복되는 줄과 다른 줄 구별" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="제시된 문양과 일치하는 원을 밟는 방 · Profane Gaming">
+<img src="./images/find-3.webp" alt="제시된 문양과 일치하는 원을 밟는 방" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>보고: 경멸자-명령</h3>
+<p>먼저 왕좌 세계를 자유롭게 탐험하면서 강력한 경멸자를 처치해 진격 명령을 모으세요. 그다음 이틀에 한 번 열리는 ‘원천: 방어’에서 증거를 수집합니다. 원천이 공격 차례라면 다음 일일 초기화 후에 도전하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="강력한 경멸자를 만날 수 있는 왕좌 세계 현장 · Profane Gaming">
+<img src="./images/find-4.webp" alt="강력한 경멸자를 만날 수 있는 왕좌 세계 현장" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>보고: 성물-데이터</h3>
+<p>거짓 미끼, 유력한 피의자, 경험적 증거를 직접 형성합니다. 이어서 원천에서 무기 패턴 진척도를 얻고 성물에서 강화된 속성을 넣어 재형성하세요. 초기 영상의 실현·격분 두 무기 제작 구간은 현재 퀘스트에 표시된 패턴 목표를 기준으로 진행하세요.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="거짓 미끼를 형성하는 화면 · 비겜홀리">
+<img src="./images/find-5.webp" alt="거짓 미끼를 형성하는 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="재형성할 때 선택할 강화된 속성 · 비겜홀리">
+<img src="./images/find-6.webp" alt="재형성할 때 선택할 강화된 속성" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>보고: 걸음-되짚기</h3>
+<p>핀치에게 주간 임무를 열고 용사가 나오는 난이도에서 직관을 모으세요. 용사를 필살기로 처치하면 추가로 얻습니다. 필요한 양을 채운 뒤 게시판으로 돌아갑니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="주간 임무에서 용사를 상대하는 구간 · Profane Gaming">
+<img src="./images/find-7.webp" alt="주간 임무에서 용사를 상대하는 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>보고: 피라미드-조사</h3>
+<p>보존을 시작합니다. 운반물 주변의 적을 정리하고 주위에서 모은 지식을 운반물에 가져다주세요. 피라미드 안쪽까지 전진해 경멸자에게서 군체 룬을 얻고 마지막 적까지 정리합니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보존의 첫 야외 이동 구간 · Profane Gaming">
+<img src="./images/find-8.webp" alt="보존의 첫 야외 이동 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="kT6IrHEj658" data-yt-start="23" data-caption="왕좌 세계 무기 형성과 강화 재형성 (비겜홀리(vg홀리))">
+<img src="./images/yt_kT6IrHEj658.jpg" alt="왕좌 세계 무기 형성과 강화 재형성 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:23부터</span>
+</button>
+<figcaption>왕좌 세계 무기 형성과 강화 재형성 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=kT6IrHEj658&amp;t=23s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="ly0gcg85ouk" data-yt-start="63" data-caption="원천 방어에서 경멸자 처치 (비겜홀리(vg홀리))">
+<img src="./images/yt_ly0gcg85ouk.jpg" alt="원천 방어에서 경멸자 처치 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:03부터</span>
+</button>
+<figcaption>원천 방어에서 경멸자 처치 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=ly0gcg85ouk&amp;t=63s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="dVbaOe9onPc" data-yt-start="49" data-caption="보존과 군체 룬 (비겜홀리(vg홀리))">
+<img src="./images/yt_dVbaOe9onPc.jpg" alt="보존과 군체 룬 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:49부터</span>
+</button>
+<figcaption>보존과 군체 룬 · 2022년 영상 · <a href="https://www.youtube.com/watch?v=dVbaOe9onPc&amp;t=49s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">최종 보고</span>
+<h3>보고: 역-미끼</h3>
+</div>
+<p><strong>조건:</strong> "보고: 역-미끼"를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 증거를 올리고 읽은 뒤 실제로 첫 월도를 만드세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">워록</span>
+<h3>의도의 날 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제 삽입</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 의도의 날을 장착하고 촉매제 목표를 채웁니다.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">타이탄</span>
+<h3>행동의 날 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제 삽입</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 행동의 날을 장착하고 진행하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">헌터</span>
+<h3>동시성의 날 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제 삽입</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 동시성의 날을 장착하고 진행하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>직업별 경이 월도 3종 획득과 강화</h2>
+<p class="section-lead">첫 패턴은 마지막 보고를 마친 직업에 맞춰 열립니다. 월도마다 촉매제를 따로 얻습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="의도의 날 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="의도의 날 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>의도의 날 (태양 경이 월도)</h3>
+<p>워록으로 성물에서 형성하세요.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li>촉매제 효과 · 결정타 직후 재장전하면 자신과 주변 아군을 치료합니다.</li>
+<li><strong>의도의 날:</strong> 근접 공격과 투사체 공격으로 이 무기를 충전합니다. 무기가 완전히 충전되면 [대체 무기 동작] : 특수 투사체 공격이 가능합니다. 투사체 결정타 기록 시 주변 대상이 소각됩니다.</li>
+<li><strong>복원 포탑:</strong> [대체 무기 동작]  : 무기가 완전히 충전되어 있을 때 충전을 소모한 후 발사하면, 적중 시 주위 아군에게 치료 및 회복을 부여하는 치유 포탑을 설치합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=14194600">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="행동의 날 무기 외형 · 번지">
+<img src="./images/titan.jpg" alt="행동의 날 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>행동의 날 (공허 경이 월도)</h3>
+<p>타이탄으로 성물에서 형성하세요.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li>촉매제 효과 · 공허 약화 효과가 걸린 적을 처치하면 보호막을 얻습니다.</li>
+<li><strong>행동의 날:</strong> 근접 공격과 투사체 공격으로 이 무기를 충전합니다. 무기가 완전히 충전되면 [대체 무기 동작] : 특수 투사체 공격이 가능합니다. 투사체 결정타 기록 시 일촉즉발 폭발이 발생하며 일촉즉발 탄약을 획득합니다.</li>
+<li><strong>원격 방어막:</strong> [대체 무기 동작]  : 무기가 완전 충전되어 있을 때 충전을 소모한 후 발사하면, 적중 시 수호물을 설치하는 투사체를 발사합니다. 수호물을 지나가면 공허 보호막이 생성되어 무기 피해, 재장전 속도, 조작성이 향상됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2535142413">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="동시성의 날 무기 외형 · 번지">
+<img src="./images/hunter.jpg" alt="동시성의 날 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>동시성의 날 (전기 경이 월도)</h3>
+<p>헌터로 성물에서 형성하세요.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 선봉대 작전, 갬빗, 시련의 장.</li>
+<li>촉매제 효과 · 질주 후 또는 증폭 중에 재장전 속도와 조작성이 증가합니다. 증폭 중에는 효과가 더 커집니다.</li>
+<li><strong>동시성의 날:</strong> 근접 공격과 투사체 공격으로 이 무기를 충전합니다. 무기가 완전히 충전되면 [대체 무기 동작] : 특수 원거리 공격이 가능합니다. 투사체 피해가 지속되면 대상이 충격을 받습니다.</li>
+<li><strong>번개 추적기:</strong> [대체 무기 동작]  : 무기가 완전 충전되어 있을 때 충전을 소모한 후 발사하면, 지면을 따라 대상을 추적하고 적중 시 충격을 가하는 연쇄 번개를 방출합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=542203595">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>직업별 경이 월도 3종 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 16 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 구체적인 증거와 선행 보고 여섯 개</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 보고: 역-미끼 · 여왕의 안뜰 매복</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 첫 패턴을 받고 직업별로 형성하기</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>선행 보고 6개 (6)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>보고: 공명-보완</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>보고: 제단-반영</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>보고: 경멸자-명령</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>보고: 성물-데이터</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-5" /><span>보고: 걸음-되짚기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-6" /><span>보고: 피라미드-조사</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3444043369" /><span>보고: 역-미끼</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1359628777" /><span>의도의 날 촉매제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-888259608" /><span>행동의 날 촉매제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2145973004" /><span>동시성의 날 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic-warlock" /><span>의도의 날 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="exotic-titan" /><span>행동의 날 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="exotic-hunter" /><span>동시성의 날 획득</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 증거 게시판 보고 순서:</strong> <a href="https://www.shacknews.com/article/137544/edge-of-intent-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/137544/edge-of-intent-destiny-2</a></li>
+<li><strong>Shacknews · 다른 직업 패턴 수령 변경:</strong> <a href="https://www.shacknews.com/article/135106/destiny-2-update-7-0-5-patch-notes" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/135106/destiny-2-update-7-0-5-patch-notes</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

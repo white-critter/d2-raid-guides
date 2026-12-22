@@ -670,12 +670,12 @@ pinnacle = {}
 for group in ("dungeons", "missions"):
     for path in glob.glob(os.path.join(HERE, group, "*.json")):
         guide = load_json(path)
-        reward = guide.get("loot", {}).get("exotic")
-        if not reward:
-            continue
-        guides[reward["name"]] = f'{group}/{guide["slug"]}'
-        if group == "missions" and not guide.get("destination"):
-            pinnacle[reward["name"]] = guide["name"]
+        loot = guide.get("loot", {})
+        rewards = [loot["exotic"]] if loot.get("exotic") else loot.get("exotics", [])
+        for reward in rewards:
+            guides[reward["name"]] = f'{group}/{guide["slug"]}'
+            if group == "missions" and not guide.get("destination"):
+                pinnacle[reward["name"]] = guide["name"]
 STAT_KO = {h: s["displayProperties"].get("name", "") for h, s in DEF["ko", "Stat"].items()}
 catalyst_fx = {}
 for h, i in EN.items():
