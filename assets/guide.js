@@ -1176,7 +1176,7 @@
 
     if (topbarNav && "ResizeObserver" in window) {
       const syncScrollPadding = () => {
-        const height = topbarNav.offsetHeight;
+        const height = topbarNav.getBoundingClientRect().height;
         document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 6}px` : "";
       };
       new ResizeObserver(syncScrollPadding).observe(topbarNav);
@@ -1225,8 +1225,9 @@
             if (scroller.classList.contains("topbar-tabs") || scroller.classList.contains("mobile-scroll-tabs")) {
               const scrollerRect = scroller.getBoundingClientRect();
               const linkRect = link.getBoundingClientRect();
-              const targetLeft =
-                scroller.scrollLeft + (linkRect.left - scrollerRect.left) - (scrollerRect.width - linkRect.width) / 2;
+              // 화면에서 잰 거리를 탭 목록의 스크롤 좌표로 환산한다.
+              const delta = linkRect.left - scrollerRect.left - (scrollerRect.width - linkRect.width) / 2;
+              const targetLeft = scroller.scrollLeft + delta * scroller.offsetWidth / scrollerRect.width;
               scroller.scrollTo({
                 left: Math.max(0, targetLeft),
                 behavior: "smooth",

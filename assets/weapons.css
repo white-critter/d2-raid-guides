@@ -5,7 +5,7 @@
     --el: var(--ink-muted);
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr);
-    block-size: 100dvb;
+    block-size: calc(100dvb / var(--page-scale));
     overflow: hidden;
   }
 
@@ -22,7 +22,7 @@
     inline-size: 100%;
     max-inline-size: 1720px;
     margin-inline: auto;
-    padding: 10px clamp(14px, 1.5vw, 24px);
+    padding: 10px clamp(14px, calc(1.5vw / var(--page-scale)), 24px);
   }
 
   .dex-main {
@@ -33,7 +33,7 @@
     inline-size: 100%;
     max-inline-size: 1720px;
     margin-inline: auto;
-    padding: 0 clamp(14px, 1.5vw, 24px) 14px;
+    padding: 0 clamp(14px, calc(1.5vw / var(--page-scale)), 24px) 14px;
   }
 
   .dex-list-wrap {
@@ -1490,7 +1490,7 @@
 
   /* 상단 바(무기 도감·빌드 목록 공통): 1300px 아래는 검색창을 둘째 줄로 내리고,
      더 좁으면 이동 단추도 둘째 줄 검색창 옆으로 보낸다. 어느 폭에서도 가로로 넘치지 않는다 */
-  @media (max-width: 1300px) {
+  @media (max-width: 1170px) {
     .dex .topbar-nav {
       block-size: auto;
     }
@@ -1512,7 +1512,7 @@
     .dex .topbar-links { grid-area: links; }
   }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 936px) {
     .dex .topbar-inner {
       grid-template-areas:
         "brand views views"
@@ -1526,7 +1526,7 @@
   }
 
   /* FHD 세로(1080px): 목록은 좁게, 상세는 그대로 두 칸 */
-  @media (max-width: 1280px) {
+  @media (max-width: 1152px) {
     .dex-main {
       grid-template-columns: 320px minmax(0, 1fr);
     }
@@ -1560,7 +1560,7 @@
   }
 
   /* 창을 좁게 붙여 쓸 때: 한 칸으로 쌓고 페이지 전체가 스크롤 */
-  @media (max-width: 860px) {
+  @media (max-width: 774px) {
     .dex {
       display: block;
       block-size: auto;
@@ -1573,7 +1573,7 @@
     }
 
     .dex-list {
-      max-block-size: 42dvb;
+      max-block-size: calc(42dvb / var(--page-scale));
       margin-block-end: 12px;
     }
 

@@ -183,7 +183,7 @@
     if (aligned || !barH || document.readyState !== "complete") return;
     const el = barH > 60 && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!el) return void (aligned = true);
-    const top = el.getBoundingClientRect().top;
+    const top = el.getBoundingClientRect().top / (el.currentCSSZoom || 1);
     if (top < 0 || top > barH + 11 + parseFloat(getComputedStyle(el).scrollMarginTop)) return;
     aligned = true;
     el.scrollIntoView({ behavior: "instant" });

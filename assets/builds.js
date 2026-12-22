@@ -217,10 +217,10 @@
     tip.showPopover();
     t.setAttribute("aria-expanded", "true");
     const r = t.getBoundingClientRect();
-    const w = tip.offsetWidth;
-    const h = tip.offsetHeight;
-    const below = r.bottom + 8 + h < innerHeight;
-    tip.style.inset = `${below ? r.bottom + 8 : Math.max(8, r.top - 8 - h)}px auto auto ${Math.min(Math.max(8, r.left), innerWidth - w - 8)}px`;
+    const { width, height } = tip.getBoundingClientRect();
+    const top = r.bottom + 8 + height < innerHeight ? r.bottom + 8 : Math.max(8, r.top - 8 - height);
+    const left = Math.min(Math.max(8, r.left), innerWidth - width - 8);
+    tip.style.inset = `calc(${top}px / var(--page-scale)) auto auto calc(${left}px / var(--page-scale))`;
   };
   const closeTip = () => tip.matches(":popover-open") && tip.hidePopover();
   tip.addEventListener("toggle", (ev) => ev.newState === "closed" && owner?.setAttribute("aria-expanded", "false"));

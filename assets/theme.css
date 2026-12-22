@@ -3,6 +3,9 @@
 
 @layer tokens {
   :root {
+    /* 기본 보기 90%. 뷰포트 단위는 이 값으로 나누고, 미디어 쿼리는
+       변수를 쓸 수 없어 기존 분기 폭·높이에 0.9를 곱한 화면 픽셀로 지정한다. */
+    --page-scale: 0.9;
     --bg-canvas: #0c1021;
     --bg-rail: #11162a;
     --bg-surface: #191f35;
@@ -27,5 +30,9 @@
     --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     --font-condensed: "Barlow Condensed", "Pretendard Variable", Pretendard, sans-serif;
     --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    zoom: var(--page-scale);
   }
 }

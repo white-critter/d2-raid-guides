@@ -324,9 +324,10 @@
     `<section class="pcard">${img(p.ic, 42)}<header><h3>${esc(p.n)}</h3>${grade(p.g)}<span class="pkind">${p.o ? "기원 속성, " : ""}${p.t
       .map(esc)
       .join(", ")}</span>${perkUse(p)}</header>${effects(p)}<details><summary>게임 내 설명</summary><p>${esc(p.d)}</p></details></section>`;
-  // 두 줄로 나눠 담아 카드 높이가 달라도 빈칸이 생기지 않게 한다 (읽는 순서는 왼쪽·오른쪽 번갈아)
+  // weapons.css의 한 칸 배치와 맞춰 창 크기가 바뀌어도 왼쪽·오른쪽 순으로 읽게 한다.
+  const singleColumn = matchMedia("(max-width: 774px)");
   const drawPerks = (list) => {
-    const n = matchMedia("(max-width: 860px)").matches ? 1 : 2;
+    const n = singleColumn.matches ? 1 : 2;
     $("perks").innerHTML = Array.from({ length: n }, (_, c) => `<div class="pcol">${list.filter((_, i) => i % n === c).map(pcard).join("")}</div>`).join("");
     $("perks").scrollTop = 0;
   };
@@ -651,6 +652,10 @@
   /* ── 그리기 ──────────────────────────────────────────────── */
   let detailSig = null;
   let perksSig = null;
+  singleColumn.addEventListener("change", () => {
+    perksSig = null;
+    if (S.t === "p") render();
+  });
   function render() {
     body.dataset.view = S.t;
     if ($("q").value !== S.q) $("q").value = S.q;

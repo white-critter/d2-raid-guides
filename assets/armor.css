@@ -21,7 +21,7 @@
     gap: 44px;
     max-inline-size: 1720px;
     margin-inline: auto;
-    padding: 22px clamp(14px, 1.5vw, 24px) 60px;
+    padding: 22px clamp(14px, calc(1.5vw / var(--page-scale)), 24px) 60px;
   }
 
   .arm main > section {
@@ -473,7 +473,7 @@
     color: var(--ink-primary);
   }
 
-  @media (max-width: 1300px) {
+  @media (max-width: 1170px) {
     .arm .topbar-inner {
       gap: 12px;
     }
@@ -533,11 +533,11 @@
 
   /* 목차로 이동할 때 상단 바(한 줄이든 두 줄이든)에 가리지 않게 */
   html {
-    scroll-padding-top: calc(var(--bar-h) + 12px);
+    scroll-padding-top: calc((var(--bar-h) + 12px) * var(--page-scale));
   }
 
   /* 창을 반으로 붙여 쓸 때: 직업 단추가 화면 밖으로 밀리지 않게 목차를 둘째 줄로 내린다 */
-  @media (max-width: 1000px) {
+  @media (max-width: 900px) {
     /* 두 줄 바의 대략 높이. armor.js 가 재기 전에 주소로 바로 이동할 때 쓰인다 */
     :root {
       --bar-h: calc(22px + 4.1rem);
