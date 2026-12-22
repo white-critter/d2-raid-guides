@@ -146,7 +146,7 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming)$", "", visible)
+        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense)$", "", visible)
     visible = visible.replace("크보스토브 7G-0X", "크보스토브").replace("필생의 역작 II", "필생의 역작")
     visible = re.sub(r"유로파 탐험가 II?(?![a-zA-Z])", "유로파 탐험가", visible)
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):
@@ -483,6 +483,26 @@ class Page:
                     out.append("<strong>촉매제 효과:</strong> " + esc(" · ".join(str(x) for x in cx["s"])))
         return '<ul class="bullet-list">\n' + "\n".join(f"<li>{x}</li>" for x in out) + "\n</ul>"
 
+    def armor_rewards(self, rows):
+        classes = ["타이탄", "헌터", "워록"]
+        header = "".join(f'<th scope="col">{c}</th>' for c in classes)
+        table, pictures = [], []
+        for row in rows:
+            items = row["items"]
+            if [item["class"] for item in items] != classes:
+                bad(self.slug, f"직업별 보상 순서 오류: {row['switch']}")
+            cells = "".join(f'<td>{self.r(x["name"], "방어구")}</td>' for x in items)
+            table.append(f'<tr><th scope="row">{esc(row["switch"])}</th>{cells}</tr>')
+            pictures.append(self.switcher(dict(row, items=[
+                dict(x, tab=f'{x["class"]} · {x["name"]}') for x in items
+            ])))
+        return (
+            '<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-caption">\n'
+            '<table class="data-table"><caption id="loot-caption">직업별 보상 한눈에 보기</caption>\n'
+            f'<thead><tr><th scope="col">퀘스트</th>{header}</tr></thead>\n<tbody>\n'
+            + "\n".join(table) + "\n</tbody></table>\n</div>\n\n" + "\n\n".join(pictures)
+        )
+
     def loot(self):
         L = self.d["loot"]
         ex = L.get("exotic")
@@ -492,6 +512,8 @@ class Page:
         title = "드랍 테이블 &amp; 추천 속성"
         if L.get("class_items"):
             title = "경이 직업 방어구 3종"
+        elif L.get("armor_rewards"):
+            title = "퀘스트별 경이 방어구 보상"
         elif L.get("exotics"):
             title = f"{self.name} 획득과 강화"
         elif MISSION:
@@ -503,6 +525,8 @@ class Page:
         if L.get("class_items"):
             out.append(self.switcher({"switch": "직업별 보상", "items": L["class_items"]}))
             out.append(self.ul(L["items"], "경이"))
+        if L.get("armor_rewards"):
+            out.append(self.armor_rewards(L["armor_rewards"]))
         for ex, hit in rewards:
             kind = f"{EL.get(hit[1].get('el'), '')} 경이 {hit[0]['t']}" if hit else "경이 무기"
             link = f'../../weapons/#w={hit[1]["h"]}' if hit else "../../weapons/"
@@ -581,6 +605,11 @@ class Page:
             groups.append(("경이 직업 방어구", [
                 (f"class-{x['hash']}", x["tab"] + " 획득") for x in d["loot"]["class_items"]
             ]))
+        elif d["loot"].get("armor_rewards"):
+            for row in d["loot"]["armor_rewards"]:
+                groups.append((esc(row["switch"]), [
+                    (f"armor-{x['hash']}", f'{x["class"]} · {x["name"]} 획득') for x in row["items"]
+                ]))
         n = sum(len(g[1]) for g in groups)
         self.total = n
         fs = "\n\n".join(
@@ -602,6 +631,8 @@ class Page:
     def sources(self):
         if MISSION and self.d.get("destination"):
             reward = "경이 직업 방어구" if self.d["loot"].get("class_items") else "경이 무기"
+            if self.d["loot"].get("armor_rewards"):
+                reward = "경이 방어구"
             official = [[f"번지 공식 매니페스트 (임무·업적·{reward} 이름과 이미지)", "https://www.bungie.net/Platform/Destiny2/Manifest/"]]
         else:
             official = [
@@ -626,7 +657,7 @@ class Page:
 
     def render(self):
         d, slug = self.d, self.slug
-        kind = "경이 퀘스트" if MISSION and d.get("quest_only") else KIND
+        kind = esc(d.get("quest_label", "경이 퀘스트")) if MISSION and d.get("quest_only") else KIND
         hero = self.img(d["hero"], True).replace(' width="', ' fetchpriority="high" width="', 1)
         body = [self.prep(), self.terms()] + [self.section(s) for s in d["sections"]]
         body += [self.chests(), self.triumphs(), self.loot(), self.checklist()]
@@ -634,7 +665,7 @@ class Page:
         tabs += [("sec-chests", d["chests"].get("tab", "상자/수집품")), ("sec-challenges", "업적")]
         loot_label = "경이/드랍" if d["loot"].get("exotic") else "드랍"
         if MISSION:
-            loot_label = "경이 방어구" if d["loot"].get("class_items") else "경이/강화"
+            loot_label = "경이 방어구" if d["loot"].get("class_items") or d["loot"].get("armor_rewards") else "경이/강화"
         tabs += [("sec-loot", loot_label), ("sec-checklist", "체크리스트")]
         nav = "\n".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in tabs)
         stats = "\n".join(f'<div class="stat-pill">\n<span class="stat-label">{esc(a)}</span>\n<strong>{self.r(b, "통계")}</strong>\n</div>' for a, b in d["stats"])
@@ -774,9 +805,12 @@ def hub_list(order, secret=False):
         score, pack = (d["difficulty"], None) if MISSION else HUB[slug]
         ex = d["loot"].get("exotic")
         if secret:
-            if not ex:
-                ex = d["loot"]["exotics"][0]
-            chips = [f"<li>{esc(x)}</li>" for x in (BY_NAME[ex["name"]]["t"], d["focus"], d["destination"])]
+            if d["loot"].get("armor_rewards"):
+                kind = "경이 방어구"
+            else:
+                reward = ex or d["loot"]["exotics"][0]
+                kind = BY_NAME[reward["name"]]["t"]
+            chips = [f"<li>{esc(x)}</li>" for x in (kind, d["focus"], d["destination"])]
         elif MISSION:
             reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]
             location = d.get("destination", "최고급 작전")

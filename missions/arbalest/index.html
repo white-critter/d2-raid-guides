@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/arbalest.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>석궁 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="석궁 획득 공략. 쇼 한의 도식을 밴시-44에게 전달하고 최후의 형체 첫 임무인 환생을 완료하세요. 또 다른 최후의 도시를 보유했다면 네오무나로 갑니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="석궁 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="석궁 획득 공략. 쇼 한의 도식을 밴시-44에게 전달하고 최후의 형체 첫 임무인 환생을 완료하세요. 또 다른 최후의 도시를 보유했다면 네오무나로 갑니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/arbalest/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/arbalest/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222f" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_arbalest_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">석궁</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">도식</a>
+<a href="#sec-step-2">환생</a>
+<a href="#sec-step-3">융합 소총</a>
+<a href="#sec-chests">도식 갈림길</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/8</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경이 선형 융합 소총 석궁 · 번지">
+<img src="./images/weapon.jpg" alt="경이 선형 융합 소총 석궁" class="zoomable-img" fetchpriority="high" width="1920" height="1051" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">최후의 형체 · 경이 퀘스트</span>
+</div>
+<h1>석궁 경이 퀘스트 공략</h1>
+<p class="hero-desc">쇼 한의 도식을 밴시-44에게 전달하고 최후의 형체 첫 임무인 환생을 완료하세요. 또 다른 최후의 도시를 보유했다면 네오무나로 갑니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>발사 기지</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>석궁</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘심장 깊숙한 곳’ 퀘스트를 추적하세요. 목표 보상은 경이 선형 융합 소총 ‘석궁’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>발사 기지 남쪽 착륙 지점의 쇼 한에게 심장 깊숙한 곳이 있는지 보세요. 포기한 의뢰는 탑 안뜰 퀘스트 보관소의 경이 항목도 확인하세요.</li>
+<li>현재 추적 중인 이름을 먼저 읽으세요. 두 경로 모두 석궁을 주므로 한쪽만 진행하면 됩니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>후반에 쓸 융합 소총이나 선형 융합 소총을 한 자루 준비하세요. 진행이 잡히는지 확인하기 쉬운 쪽은 선형 융합 소총입니다.</li>
+<li>다른 경로로 석궁을 얻었어도 퀘스트가 자동으로 끝나지는 않습니다. 무기만 필요하다면 수집품부터 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">석궁 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">도식</th>
+<td>초반</td>
+<td>처치와 능력 목표를 끝내고 총제작자에게 가져감</td>
+</tr>
+<tr>
+<th scope="row">환생</th>
+<td>심장 깊숙한 곳</td>
+<td>여행자 안으로 들어가는 첫 캠페인 임무</td>
+</tr>
+<tr>
+<th scope="row">또 다른 최후의 도시</th>
+<td>기존 의뢰</td>
+<td>네오무나의 적과 공개 이벤트가 목표</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>쇼 한에게 도식 받기</h2>
+<p class="section-lead">전투원, 능력, 떠오르는 수호자 순입니다. 이미 마친 단계가 자동으로 넘어가면 화면에 보이는 목표부터 진행하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>심장 깊숙한 곳</mark>을 받고 도식의 전투 기록을 채우세요.</p>
+<p class="key-roles">초반 전투는 자유 · 대화와 의뢰 확인은 각자</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">쇼 한 방문</span>
+<span class="key-step-desc">발사 기지에서 퀘스트 받기</span>
+</li>
+<li>
+<span class="key-step-title">전투 기록</span>
+<span class="key-step-desc">적 처치 100점 후 능력 처치 50점</span>
+</li>
+<li>
+<span class="key-step-title">도입부 확인</span>
+<span class="key-step-desc">떠오르는 수호자 완료</span>
+</li>
+<li>
+<span class="key-step-title">도식 전달</span>
+<span class="key-step-desc">탑 안뜰의 밴시-44에게 보고</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>두 번째 목표부터 능력이나 궁극기로 마무리하세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>쇼 한 · 능력 · 밴시</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">의뢰와 분석</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="의뢰와 분석 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-1-v1" aria-selected="true" tabindex="0">쇼 한</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-1-v2" aria-selected="false" tabindex="-1">선행 의뢰</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-1-v3" aria-selected="false" tabindex="-1">총제작자</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발사 기지에서 심장 깊숙한 곳을 받는 화면 · Orcz">
+<img src="./images/shaw-1.jpg" alt="발사 기지에서 심장 깊숙한 곳을 받는 화면" class="zoomable-img" width="1678" height="944" />
+</button>
+<figcaption>발사 기지에서 심장 깊숙한 곳을 받는 화면 · Orcz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="떠오르는 수호자 완료를 확인하는 화면 · Orcz">
+<img src="./images/shaw-2.jpg" alt="떠오르는 수호자 완료를 확인하는 화면" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>떠오르는 수호자 완료를 확인하는 화면 · Orcz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="도식을 제출할 밴시-44의 대화창 · Orcz">
+<img src="./images/shaw-3.webp" alt="도식을 제출할 밴시-44의 대화창" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>도식을 제출할 밴시-44의 대화창 · Orcz (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="9UB2vJ45xMI" data-yt-start="2" data-caption="쇼 한에게 의뢰를 받고 전투 기록 채우기 (Orcz)">
+<img src="./images/yt_9UB2vJ45xMI.jpg" alt="쇼 한에게 의뢰를 받고 전투 기록 채우기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:02부터</span>
+</button>
+<figcaption>쇼 한에게 의뢰를 받고 전투 기록 채우기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=9UB2vJ45xMI&amp;t=2s" target="_blank" rel="noopener">YouTube에서 열기</a> (Orcz)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>쇼 한에게 심장 깊숙한 곳을 받습니다. 발사 기지에서 적을 쓰러뜨려 진척도 100점을 모으세요. 강한 적을 잡으면 더 빠릅니다.</li>
+<li>다음 단계에서 능력과 궁극기로 전투원을 처치해 50점을 채웁니다. 목표가 바뀌기 전에 쓴 궁극기는 이 단계에 반영되지 않습니다.</li>
+<li>떠오르는 수호자를 완료하라는 표시가 남으면 해당 입문 퀘스트를 끝내세요. 탑 안뜰의 밴시-44에게 도식을 건네고 다음 지시를 확인합니다. <a href="https://www.youtube.com/watch?v=9UB2vJ45xMI&amp;t=1001s">도식 전달 영상 16:41</a></li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>혼자라면 공개 이벤트 깃발에서 궁극기부터 채워 두세요.</li>
+<li>함께 진행하면 각자 능력으로 마무리할 적을 남겨 주세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>단계의 목표가 떠오르는 수호자로 바뀌면 필드에서 적을 더 잡아도 넘어가지 않습니다.</li>
+<li>쇼 한에게서 받았어도 도식 분석은 밴시-44가 담당합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>환생 · 경계선을 넘어 여행자 안으로</h2>
+<p class="section-lead">목표에 환생이 남아 있을 때 진행합니다. 이미 통과했거나 네오무나가 표시되면 아래 갈림길 안내로 내려가세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>분홍색 바닥에서 통달</mark>해 보호받는 적을 쓰러뜨리세요.</p>
+<p class="key-roles">혼자 가능 · 여럿이면 적 정리와 바닥 확보 분담</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">임무 선택</span>
+<span class="key-step-desc">최후의 형체에서 환생 시작</span>
+</li>
+<li>
+<span class="key-step-title">길 열기</span>
+<span class="key-step-desc">빛을 얻어 장치에 넣고 발판 통과</span>
+</li>
+<li>
+<span class="key-step-title">보호막 해제</span>
+<span class="key-step-desc">분홍색 지대에서 충전 후 통달</span>
+</li>
+<li>
+<span class="key-step-title">마지막 전투</span>
+<span class="key-step-desc">프리즘을 얻고 보스와 잔여 적 처치</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>게이지가 차도 통달을 직접 켜야 보호막을 깰 수 있습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>빛 운반 · 통달 · 상자</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">경계선부터 통달까지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="경계선부터 통달까지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-2-v1" aria-selected="true" tabindex="0">경계선</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-2-v2" aria-selected="false" tabindex="-1">충전</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-2-v3" aria-selected="false" tabindex="-1">보호막</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경계선을 통과하는 초반 이동 구간 · 김마일">
+<img src="./images/travel-1.webp" alt="경계선을 통과하는 초반 이동 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>경계선을 통과하는 초반 이동 구간 · 김마일 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="통달 게이지를 채우는 분홍빛 바닥 · 김마일">
+<img src="./images/travel-2.webp" alt="통달 게이지를 채우는 분홍빛 바닥" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>통달 게이지를 채우는 분홍빛 바닥 · 김마일 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="통달로 보호막을 깨고 지나갈 전투 구역 · 김마일">
+<img src="./images/travel-3.webp" alt="통달로 보호막을 깨고 지나갈 전투 구역" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>통달로 보호막을 깨고 지나갈 전투 구역 · 김마일 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">프리즘과 마지막 전투</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="프리즘과 마지막 전투 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-3-v1" aria-selected="true" tabindex="0">프리즘</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-3-v2" aria-selected="false" tabindex="-1">보스</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="임무 안쪽의 프리즘 조사 지점 · 김마일">
+<img src="./images/travel-4.webp" alt="임무 안쪽의 프리즘 조사 지점" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>임무 안쪽의 프리즘 조사 지점 · 김마일 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바깥으로 나와 마지막 전투를 벌이는 장소 · 김마일">
+<img src="./images/travel-5.webp" alt="바깥으로 나와 마지막 전투를 벌이는 장소" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>바깥으로 나와 마지막 전투를 벌이는 장소 · 김마일 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="xW2aOv0cMoo" data-yt-start="823" data-caption="경계선에서 통달을 충전하는 경로 (김마일)">
+<img src="./images/yt_xW2aOv0cMoo.jpg" alt="경계선에서 통달을 충전하는 경로 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">13:43부터</span>
+</button>
+<figcaption>경계선에서 통달을 충전하는 경로 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=xW2aOv0cMoo&amp;t=823s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="xW2aOv0cMoo" data-yt-start="1553" data-caption="환생 마지막 전투 (김마일)">
+<img src="./images/yt_xW2aOv0cMoo.jpg" alt="환생 마지막 전투 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">25:53부터</span>
+</button>
+<figcaption>환생 마지막 전투 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=xW2aOv0cMoo&amp;t=1553s" target="_blank" rel="noopener">YouTube에서 열기</a> (김마일)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>최후의 형체의 첫 임무 환생을 진행합니다. 처음 막힌 곳에서는 주변 적을 정리하고 표시된 빛을 가져와 바닥 장치에 채우세요. 나타난 발판으로 넘어갑니다.</li>
+<li>경계선을 지난 뒤 표시된 장애물 둘을 치웁니다. 분홍색 보호막 때문에 피해가 들어가지 않으면 근처에서 분홍빛이 솟는 지점을 찾으세요.</li>
+<li>안에 머물러 게이지를 채운 뒤 화면에 표시되는 통달 조작을 합니다. 통달 중 보호막을 깨고 적을 처치하세요. 내부의 프리즘을 조사하고 마지막 전투로 갑니다.</li>
+<li>엄폐물을 끼고 지원 병력부터 없앱니다. 보호받는 적이 더 나오면 같은 방식으로 처리하고 상자를 열어 임무 완료까지 확인하세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>혼자라면 원거리 적을 먼저 줄여 충전 중에 쏟아지는 공격을 막으세요.</li>
+<li>여럿이라면 통달을 켠 사람이 보호막부터 깨 주고 나머지가 같은 적을 공격하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>단순히 바닥에 서서 사격하면 면역이 유지됩니다.</li>
+<li>이미 환생을 완료한 계정은 의뢰가 바로 융합 소총 단계로 넘어갈 수 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>융합 소총 기록과 석궁 수령</h2>
+<p class="section-lead">목적지 조건이 끝나면 융합 소총으로 도식의 마지막 데이터를 채웁니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>융합 소총 또는 선형 융합 소총</mark>으로 150점을 모으세요.</p>
+<p class="key-roles">화력팀 각자 무기 결정타 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">무기 장착</span>
+<span class="key-step-desc">무기 유형과 탄약 확인</span>
+</li>
+<li>
+<span class="key-step-title">기록 채우기</span>
+<span class="key-step-desc">적 무리나 수호자에게 결정타</span>
+</li>
+<li>
+<span class="key-step-title">완성품 수령</span>
+<span class="key-step-desc">밴시-44에게 도식 반납</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>마지막 일격이 능력으로 들어가면 무기 기록을 놓칩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>융합 · 150점 · 반납</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">마지막 기록</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="마지막 기록 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-4-v1" aria-selected="true" tabindex="0">목표</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-4-v2" aria-selected="false" tabindex="-1">전투</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-arbalest-4-v3" aria-selected="false" tabindex="-1">보상</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="융합 소총 처치가 집계되는 단계 · Orcz">
+<img src="./images/fusion-1.jpg" alt="융합 소총 처치가 집계되는 단계" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>융합 소총 처치가 집계되는 단계 · Orcz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="선형 융합 소총으로 조준한 모습 · Orcz">
+<img src="./images/fusion-2.jpg" alt="선형 융합 소총으로 조준한 모습" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>선형 융합 소총으로 조준한 모습 · Orcz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-arbalest-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="밴시-44에게 석궁을 받는 화면 · Orcz">
+<img src="./images/fusion-3.jpg" alt="밴시-44에게 석궁을 받는 화면" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>밴시-44에게 석궁을 받는 화면 · Orcz (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="9UB2vJ45xMI" data-yt-start="1027" data-caption="융합 소총 기록을 채우고 석궁 받기 (Orcz)">
+<img src="./images/yt_9UB2vJ45xMI.jpg" alt="융합 소총 기록을 채우고 석궁 받기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">17:07부터</span>
+</button>
+<figcaption>융합 소총 기록을 채우고 석궁 받기 · 2025년 영상 · <a href="https://www.youtube.com/watch?v=9UB2vJ45xMI&amp;t=1027s" target="_blank" rel="noopener">YouTube에서 열기</a> (Orcz)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>무기 이름 아래의 유형을 확인하세요. 단계 설명은 두 무기군을 모두 허용합니다. 목표 줄이 선형 융합 소총으로만 보이고 수치도 오르지 않으면 선형 융합 소총으로 바꿔 보세요.</li>
+<li>공개 이벤트나 잊혀진 구역에서 적을 처치합니다. 수호자에게는 추가 점수가 있지만 일반 전투원만 상대해도 됩니다.</li>
+<li>완성된 도식을 가져가라는 목표가 뜨면 탑 안뜰의 밴시-44에게 석궁을 받습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>혼자라면 적이 줄을 지어 오는 길목을 잡고 사격하세요.</li>
+<li>여럿이라면 필요한 사람이 마지막 일격을 가하도록 체력을 조금 남겨 주세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>탄약이 모자라면 공개 이벤트 시작 전 깃발과 상호작용하세요.</li>
+<li>먼저 도식을 넘긴 뒤 무기 처치 단계가 열렸는지 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>도식 갈림길 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">의뢰 이름에 따라 도식 전달 뒤 목적지가 갈립니다. 두 군데를 모두 갈 필요는 없습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>환생 경로 · 심장 깊숙한 곳</h3>
+<p>목표에 경계선을 지나라고 나오면 창백한 심장의 환생입니다. 퀘스트가 이미 융합 소총 처치를 요구하면 캠페인을 반복할 필요가 없습니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="환생에서 프리즘 하위직업을 확인하는 화면 · 김마일">
+<img src="./images/find-1.webp" alt="환생에서 프리즘 하위직업을 확인하는 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>네오무나 경로 · 또 다른 최후의 도시</h3>
+<p>이전 의뢰를 가지고 있다면 밴시-44에게 도식을 제출한 뒤 네오무나에서 대상 100명과 공개 이벤트 3회를 채우세요. 이후에는 같은 융합 소총 처치와 반납 순서입니다. 포기했다면 보관소의 경이 항목을 확인하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이전 의뢰를 확인할 탑 퀘스트 보관소 · Shacknews">
+<img src="./images/find-2.jpg" alt="이전 의뢰를 확인할 탑 퀘스트 보관소" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+</div>
+</article>
+</div>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="MvNdugXAk6Q" data-yt-start="0" data-caption="네오무나로 가는 이전 퀘스트의 진행 예시 (Profane Gaming)">
+<img src="./images/yt_MvNdugXAk6Q.jpg" alt="네오무나로 가는 이전 퀘스트의 진행 예시 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>네오무나로 가는 이전 퀘스트의 진행 예시 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=MvNdugXAk6Q" target="_blank" rel="noopener">YouTube에서 열기</a> (Profane Gaming)</figcaption>
+</figure>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>석궁 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 석궁으로 전투원을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 석궁을 장착하고 보호막이 있는 전투원부터 상대하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘석궁’ 획득과 강화</h2>
+<p class="section-lead">심장 깊숙한 곳과 또 다른 최후의 도시는 같은 석궁을 보상으로 줍니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="석궁 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="석궁 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1051" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>석궁 (물리 경이 선형 융합 소총)</h3>
+<p>도식의 마지막 무기 기록을 채워 밴시-44에게 반납하세요.</p>
+<ul class="bullet-list">
+<li>퀘스트가 없어도 경이 엔그램에서 얻을 기회가 있습니다.</li>
+<li>촉매제 획득처 · 공격전, 갬빗 및 시련의 장.</li>
+<li><strong>위력 증폭:</strong> 전투원의 방어막에 막대한 피해를 주는 납탄을 발사합니다. [보호막 관통] 보호막 용사를 상대할 때 강합니다.</li>
+<li><strong>분해성 파괴 장치:</strong> 이 무기로 적의 보호막을 파괴하면 잠시 동안 적이 물리 피해에 취약해집니다.</li>
+<li><strong>촉매제 효과 창세:</strong> 이 무기로 적의 보호막을 파괴하면, 예비 탄약으로 탄창을 재장전합니다. 에너지 무기의 원소가 적의 방어막 원소와 일치하면 타격 시 탄약을 재생성합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=2130065553">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>석궁 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 8 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 쇼 한에게 도식 받기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 환생 · 경계선을 넘어 여행자 안으로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 융합 소총 기록과 석궁 수령</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>도식 갈림길 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>환생 경로 · 심장 깊숙한 곳</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>네오무나 경로 · 또 다른 최후의 도시</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3835718947" /><span>석궁 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;석궁&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>쇼 한의 현재 의뢰는 심장 깊숙한 곳입니다. 또 다른 최후의 도시는 이전 퀘스트를 보유했거나 보관소에서 찾을 수 있을 때만 해당합니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>Orcz · 심장 깊숙한 곳 진행과 반납 화면:</strong> <a href="https://orcz.com/destiny-2-the-final-shape-the-hearts-depths-guide/" target="_blank" rel="noopener noreferrer">https://orcz.com/destiny-2-the-final-shape-the-hearts-depths-guide/</a></li>
+<li><strong>Destinypedia · 환생의 목표와 전투 순서:</strong> <a href="https://www.destinypedia.com/Transmigration" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Transmigration</a></li>
+<li><strong>Shacknews · 네오무나에서 진행하는 이전 석궁 퀘스트:</strong> <a href="https://www.shacknews.com/article/110317/how-to-get-arbalest-exotic-linear-fusion-rifle-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/110317/how-to-get-arbalest-exotic-linear-fusion-rifle-destiny-2</a></li>
+<li><strong>Destiny 2 Wiki · 쇼 한의 의뢰와 보관소 이동 기록:</strong> <a href="https://d2.destinygamewiki.com/wiki/Shaw_Han" target="_blank" rel="noopener noreferrer">https://d2.destinygamewiki.com/wiki/Shaw_Han</a></li>
+<li><strong>Shacknews · 탑의 퀘스트 보관소 위치와 메뉴:</strong> <a href="https://www.shacknews.com/article/121445/where-to-find-discarded-and-abandoned-quests-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/121445/where-to-find-discarded-and-abandoned-quests-destiny-2</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

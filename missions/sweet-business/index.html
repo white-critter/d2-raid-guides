@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/sweet-business.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>멋진 모습 경이 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="멋진 모습 획득 공략. 탑 퀘스트 보관소에서 여왕의 부름이 보일 때 진행하세요. 왕좌 세계 공개 이벤트 3회와 자동 소총 기록을 끝내고 멋진 모습을 받습니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="멋진 모습 공략 — 데스티니 가디언즈 경이 퀘스트" />
+<meta property="og:description" content="멋진 모습 획득 공략. 탑 퀘스트 보관소에서 여왕의 부름이 보일 때 진행하세요. 왕좌 세계 공개 이벤트 3회와 자동 소총 기록을 끝내고 멋진 모습을 받습니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/sweet-business/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/sweet-business/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222f" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_sweet_business_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">멋진 모습</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">보관소</a>
+<a href="#sec-step-2">왕좌 세계</a>
+<a href="#sec-step-3">자동 소총</a>
+<a href="#sec-chests">도식 확인</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/8</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경이 자동 소총 멋진 모습 · 번지">
+<img src="./images/weapon.jpg" alt="경이 자동 소총 멋진 모습" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">마녀 여왕 · 경이 퀘스트</span>
+</div>
+<h1>멋진 모습 경이 퀘스트 공략</h1>
+<p class="hero-desc">탑 퀘스트 보관소에서 여왕의 부름이 보일 때 진행하세요. 왕좌 세계 공개 이벤트 3회와 자동 소총 기록을 끝내고 멋진 모습을 받습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>3구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>탑</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>멋진 모습</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">‘여왕의 부름’ 퀘스트를 추적하세요. 목표 보상은 경이 자동 소총 ‘멋진 모습’입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>추적 중인 퀘스트와 탑 안뜰 퀘스트 보관소의 경이 항목에서 여왕의 부름을 확인하세요. 마녀 여왕 보유자에게 제공되던 의뢰입니다.</li>
+<li>받을 수 있는 의뢰가 없으면 아래 목표를 미리 진행할 필요가 없습니다. 이 무기는 경이 엔그램에서도 나옵니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>일반 탄약을 쓰는 자동 소총을 한 자루 준비하세요. 기관단총과 구별합니다.</li>
+<li>예전 자료에는 쇼 한과 아만다 홀리데이가 등장합니다. 지금은 의뢰의 밴시-44 단계를 기준으로 이동하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">멋진 모습 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">여왕의 부름</th>
+<td>퀘스트 보관소</td>
+<td>멋진 모습을 주는 도식 의뢰</td>
+</tr>
+<tr>
+<th scope="row">공개 이벤트</th>
+<td>왕좌 세계</td>
+<td>지역 지도에서 시작 시각과 위치 확인</td>
+</tr>
+<tr>
+<th scope="row">자동 소총</th>
+<td>마지막 무기 목표</td>
+<td>산탄총이나 융합 소총을 요구하면 다른 도식</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>보관소에서 여왕의 부름 확인</h2>
+<p class="section-lead">첫 확인이 가장 중요합니다. 보관소에 같은 모양의 도식이 여러 개 있다면 보상을 살펴보세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>여왕의 부름</mark>을 보유한 상태에서 시작하세요.</p>
+<p class="key-roles">도식은 각자 수령 · 전투는 함께 가능</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">안뜰 착륙</span>
+<span class="key-step-desc">우편 담당자 왼쪽 단말기 접근</span>
+</li>
+<li>
+<span class="key-step-title">경이 확인</span>
+<span class="key-step-desc">여왕의 부름과 보상 이름 대조</span>
+</li>
+<li>
+<span class="key-step-title">기록 수집</span>
+<span class="key-step-desc">적 처치 100점 후 능력 처치 50점</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>의뢰를 받기 전의 처치는 기록되지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>보관소 · 여왕 · 능력</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">탑의 퀘스트 보관소</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="탑의 퀘스트 보관소 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-sweet-business-1-v1" aria-selected="true" tabindex="0">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-sweet-business-1-v2" aria-selected="false" tabindex="-1">단말기</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-sweet-business-1-v3" aria-selected="false" tabindex="-1">경이 항목</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-sweet-business-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탑 안뜰에서 찾을 보관소 표시 · Karpo Gaming">
+<img src="./images/terminal-1.webp" alt="탑 안뜰에서 찾을 보관소 표시" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>탑 안뜰에서 찾을 보관소 표시 · Karpo Gaming (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-sweet-business-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="우편 담당자 옆 단말기로 접근하는 길 · Karpo Gaming">
+<img src="./images/terminal-2.webp" alt="우편 담당자 옆 단말기로 접근하는 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>우편 담당자 옆 단말기로 접근하는 길 · Karpo Gaming (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-sweet-business-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보관소에서 확인할 경이 퀘스트 분류 · Shacknews">
+<img src="./images/terminal-3.jpg" alt="보관소에서 확인할 경이 퀘스트 분류" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>보관소에서 확인할 경이 퀘스트 분류 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="QWOxVu0dmao" data-yt-start="0" data-caption="탑 안뜰에서 보관소 찾기 (Karpo Gaming)">
+<img src="./images/yt_QWOxVu0dmao.jpg" alt="탑 안뜰에서 보관소 찾기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>탑 안뜰에서 보관소 찾기 · 2021년 영상 · <a href="https://www.youtube.com/watch?v=QWOxVu0dmao" target="_blank" rel="noopener">YouTube에서 열기</a> (Karpo Gaming)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>이미 여왕의 부름을 추적하고 있다면 현재 단계부터 이어가세요. 없다면 탑 안뜰 우편 담당자 옆 단말기의 경이 항목을 엽니다.</li>
+<li>보상에 멋진 모습이 표시되는 의뢰를 선택하세요. 심장 깊숙한 곳이나 또 다른 최후의 도시가 보인다면 그쪽은 <a href="../arbalest/">석궁</a> 의뢰입니다.</li>
+<li>첫 목표는 전투원 처치 100점입니다. 강한 적이 더 많은 점수를 줍니다. 다음 목표가 열리면 능력 또는 궁극기로 처치해 50점을 채웁니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>함께 진행해도 퀘스트를 받았는지는 각자 확인하세요.</li>
+<li>두 번째 목표를 위해 공개 이벤트 깃발에서 궁극기를 충전해 두면 좋습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>활성 의뢰와 보관소 양쪽에 모두 없다면 아래 전투부터 반복하지 마세요.</li>
+<li>자동 소총을 처음부터 들고 있어도 마지막 기록은 나중에 따로 채워야 합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>도식 분석과 왕좌 세계 공개 이벤트</h2>
+<p class="section-lead">떠오르는 수호자를 완료하고 총제작자와 대화한 뒤 왕좌 세계에서 두 목표를 함께 채우세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">왕좌 세계에서 <mark>대상 100명과 공개 이벤트 3회</mark>를 채우세요.</p>
+<p class="key-roles">지역 이동은 함께 · 각자 처치 진척도 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">선행 확인</span>
+<span class="key-step-desc">떠오르는 수호자 완료</span>
+</li>
+<li>
+<span class="key-step-title">탑 안뜰</span>
+<span class="key-step-desc">밴시-44에게 도식 전달</span>
+</li>
+<li>
+<span class="key-step-title">왕좌 세계</span>
+<span class="key-step-desc">대상 100명 처치와 공개 이벤트 3회</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>다른 목적지의 공개 이벤트는 집계되지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>도식 · 깃발 · 3회</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">도식 전달과 전투</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="도식 전달과 전투 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-sweet-business-2-v1" aria-selected="true" tabindex="0">총제작자</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-sweet-business-2-v2" aria-selected="false" tabindex="-1">왕좌 세계</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-sweet-business-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="탑의 밴시-44 모습. 화면 속 의뢰는 다른 퀘스트입니다. · Shacknews">
+<img src="./images/world-1.jpg" alt="탑의 밴시-44 모습. 화면 속 의뢰는 다른 퀘스트입니다." class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>탑의 밴시-44 모습. 화면 속 의뢰는 다른 퀘스트입니다. · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-sweet-business-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왕좌 세계에서 의뢰의 전투 목표가 진행되는 모습 · Profane Gaming">
+<img src="./images/world-2.webp" alt="왕좌 세계에서 의뢰의 전투 목표가 진행되는 모습" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>왕좌 세계에서 의뢰의 전투 목표가 진행되는 모습 · Profane Gaming (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="9J0Df5P80bw" data-yt-start="0" data-caption="왕좌 세계 전투 예시. 초기 영상의 의뢰인은 현재와 다릅니다. (Profane Gaming)">
+<img src="./images/yt_9J0Df5P80bw.jpg" alt="왕좌 세계 전투 예시. 초기 영상의 의뢰인은 현재와 다릅니다. 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>왕좌 세계 전투 예시. 초기 영상의 의뢰인은 현재와 다릅니다. · 2022년 영상 · <a href="https://www.youtube.com/watch?v=9J0Df5P80bw" target="_blank" rel="noopener">YouTube에서 열기</a> (Profane Gaming)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>도식의 데이터 처리가 진행 중이라는 문구가 뜨면 떠오르는 수호자 완료 여부를 확인합니다. 탑 안뜰의 밴시-44를 만나 왕좌 세계 목표를 받으세요.</li>
+<li>왕좌 세계 지도에서 공개 이벤트 표시를 찾습니다. 시작까지 남은 시간이 짧은 곳으로 이동해 깃발을 이용하고 근처의 군체나 경멸자를 처치하세요.</li>
+<li>이벤트 완료가 뜬 뒤 퀘스트의 두 수치를 확인합니다. 다른 지역으로 옮겨도 왕좌 세계 안에서라면 이어서 진행할 수 있습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>지도에서 다음 깃발을 한 사람이 확인하면 나머지는 남은 전투원을 정리하세요.</li>
+<li>혼자라면 다른 수호자가 있는 공개 이벤트에 먼저 합류하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>정찰과 잊혀진 구역은 공개 이벤트 완료 횟수를 대신할 수 없습니다.</li>
+<li>예전 영상의 의뢰인과 현재 단계에 표시된 의뢰인이 다르면 퀘스트 표시를 따르세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-3" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3단계</span>
+<div>
+<h2>자동 소총으로 도식 완성</h2>
+<p class="section-lead">이 단계는 왕좌 세계에 머물러도 진행됩니다. 자동 소총으로 마무리하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>자동 소총 기록 150점</mark>을 채우고 밴시-44를 만나세요.</p>
+<p class="key-roles">처치 기록은 개인별로 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">무기 확인</span>
+<span class="key-step-desc">상세 유형이 자동 소총인지 확인</span>
+</li>
+<li>
+<span class="key-step-title">결정타</span>
+<span class="key-step-desc">적 처치로 150점 모으기</span>
+</li>
+<li>
+<span class="key-step-title">반납</span>
+<span class="key-step-desc">밴시-44에게 멋진 모습 수령</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>능력이나 다른 무기로 마무리하면 기록이 오르지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>자동 소총 · 150점 · 반납</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="자동 소총으로 왕좌 세계 전투원을 상대하는 구간 · Profane Gaming">
+<img src="./images/auto-1.webp" alt="자동 소총으로 왕좌 세계 전투원을 상대하는 구간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>자동 소총으로 왕좌 세계 전투원을 상대하는 구간 · Profane Gaming (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-3-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-3-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>탄창이 넉넉한 자동 소총을 장착합니다. 체력이 낮은 적이 여럿 모인 장소를 찾으세요.</li>
+<li>자동 소총으로 직접 처치합니다. 수호자는 추가 점수를 주지만 필드 전투만으로도 채울 수 있습니다.</li>
+<li>완성된 도식을 가져가라는 목표가 나오면 탑 안뜰의 밴시-44에게 돌아가 멋진 모습을 받으세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-3-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>한 명이 적을 몰고 기록이 필요한 사람이 마무리합니다.</li>
+<li>혼자라면 왕좌 세계에서 공개 이벤트가 끝난 뒤 남은 적부터 처치하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>기관단총과 자동 소총은 사격 방식이 비슷해도 무기 유형이 다릅니다.</li>
+<li>전체 목표가 끝났는지 보고 밴시에게 가세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>도식 확인 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">초기 영상의 위치와 현재 퀘스트의 제출처가 달라진 구간입니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>처음 · 여왕의 부름</h3>
+<p>의뢰가 보이면 무기 아이콘과 자동 소총 목표를 확인하세요. 비슷한 도식 중 샤페론은 <a href="../the-chaperone/">추억팔이</a>에서 받습니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="이전 화면에서 여왕의 부름을 추적하는 예시 · Profane Gaming">
+<img src="./images/find-1.webp" alt="이전 화면에서 여왕의 부름을 추적하는 예시" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>마지막 · 밴시-44</h3>
+<p>현재 퀘스트의 제출처는 탑 안뜰입니다. 보상 수령 뒤 수집품에서 멋진 모습이 열렸는지 확인하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="멋진 모습의 무기 상세 화면 · Profane Gaming">
+<img src="./images/find-2.webp" alt="멋진 모습의 무기 상세 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>멋진 모습 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 멋진 모습으로 4명 이상 무리 지어 있는 적을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 네 명 이상 모인 적을 찾아 탄창을 채운 뒤 연속해서 처치하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘멋진 모습’ 획득과 강화</h2>
+<p class="section-lead">여왕의 부름이 있는 계정이 도식 완성으로 받는 경이 자동 소총입니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="멋진 모습 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="멋진 모습 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>멋진 모습 (물리 경이 자동 소총)</h3>
+<p>완성한 도식을 탑의 밴시-44에게 반납하세요.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 공격전 및 시련의 장.</li>
+<li><strong>월급날:</strong> 탄창이 커집니다. 비조준 사격 시 정확도가 증가합니다. 특수 화기 또는 중화기 탄약을 획득하면 이 무기가 즉시 재장전됩니다.</li>
+<li><strong>영업 시간:</strong> 사격을 지속하면 사거리와 발사 속도가 증폭됩니다.</li>
+<li><strong>촉매제 효과 진지한 승부:</strong> 이 무기가 최고 속도로 회전하면 피격 시 경직 시간이 크게 감소합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1345867570">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>멋진 모습 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 8 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 보관소에서 여왕의 부름 확인</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 도식 분석과 왕좌 세계 공개 이벤트</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-3" /><span>3단계 · 자동 소총으로 도식 완성</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>도식 확인 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>처음 · 여왕의 부름</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>마지막 · 밴시-44</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1385469960" /><span>멋진 모습 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;멋진 모습&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>여왕의 부름은 출시 당시 쇼 한이 제공했습니다. 현재 번지의 퀘스트 보관소 데이터와 밴시-44의 보상에서 확인됩니다. 신규 계정이 처음부터 받을 수 있는지는 확인되지 않았습니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>번지 · 여왕의 부름 도입 당시의 조건과 보상:</strong> <a href="https://www.bungie.net/7/ko/News/Article/51110" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/51110</a></li>
+<li><strong>Destiny 2 Wiki · 멋진 모습 획득 경로와 변경 내역:</strong> <a href="https://d2.destinygamewiki.com/wiki/Sweet_Business" target="_blank" rel="noopener noreferrer">https://d2.destinygamewiki.com/wiki/Sweet_Business</a></li>
+<li><strong>Destiny 2 Wiki · 쇼 한의 의뢰와 보관소 이동 기록:</strong> <a href="https://d2.destinygamewiki.com/wiki/Shaw_Han" target="_blank" rel="noopener noreferrer">https://d2.destinygamewiki.com/wiki/Shaw_Han</a></li>
+<li><strong>Shacknews · 탑의 퀘스트 보관소 위치와 메뉴:</strong> <a href="https://www.shacknews.com/article/121445/where-to-find-discarded-and-abandoned-quests-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/121445/where-to-find-discarded-and-abandoned-quests-destiny-2</a></li>
+<li><strong>Shacknews · 탑 안뜰의 총제작자 위치와 모습:</strong> <a href="https://www.shacknews.com/article/124394/armor-synthesis-introduction-quest-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/124394/armor-synthesis-introduction-quest-destiny-2</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

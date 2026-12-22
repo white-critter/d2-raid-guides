@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/no-time-to-explain.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>설명할 시간 없어 촉매제 퀘스트 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="설명할 시간 없어 획득과 촉매제 공략. 빛의 저편 캠페인 후 엑소 스트레인저에게 무기를 받습니다. 이어지는 머지않아에서 도식 코드 파편 5개와 벡스 처치 60회로 촉매제를 얻으세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="설명할 시간 없어 공략 — 데스티니 가디언즈 촉매제 퀘스트" />
+<meta property="og:description" content="설명할 시간 없어 획득과 촉매제 공략. 빛의 저편 캠페인 후 엑소 스트레인저에게 무기를 받습니다. 이어지는 머지않아에서 도식 코드 파편 5개와 벡스 처치 60회로 촉매제를 얻으세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/no-time-to-explain/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/no-time-to-explain/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261222c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261222f" />
+<script src="../../assets/guide.js?v=20261222c" defer></script>
+</head>
+<body data-storage-key="d2_mission_no_time_to_explain_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">설명할 시간 없어</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">공용 기믹</a>
+<a href="#sec-step-1">도식 5개</a>
+<a href="#sec-step-2">벡스 60명</a>
+<a href="#sec-chests">동선 확인</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/7</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경이 파동 소총 설명할 시간 없어 · 번지">
+<img src="./images/weapon.jpg" alt="경이 파동 소총 설명할 시간 없어" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">빛의 저편 · 촉매제 퀘스트</span>
+</div>
+<h1>설명할 시간 없어 촉매제 퀘스트 공략</h1>
+<p class="hero-desc">빛의 저편 캠페인 후 엑소 스트레인저에게 무기를 받습니다. 이어지는 머지않아에서 도식 코드 파편 5개와 벡스 처치 60회로 촉매제를 얻으세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>1~3명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">진행</span>
+<strong>2구간</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 지역</span>
+<strong>유로파</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">퀘스트 보상</span>
+<strong>촉매제</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>시작 위치와 준비물</h2>
+<p class="section-lead">경이 무기 ‘설명할 시간 없어’를 먼저 얻습니다. ‘머지않아’의 보상은 해당 무기의 촉매제입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>입장 방법</h3>
+<ul class="bullet-list">
+<li>빛의 저편 캠페인을 끝내고 카론의 건널목 야영지에서 엑소 스트레인저와 대화하세요.</li>
+<li>이미 무기를 갖고 있다면 엑소 스트레인저의 머지않아와 탑의 퀘스트 보관소를 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>준비와 주의점</h3>
+<ul class="bullet-list">
+<li>설명할 시간 없어를 물리 무기 칸에 준비하세요. 마지막 처치 단계에는 이 무기가 필요합니다.</li>
+<li>시설 안에서 얻는 도식과 동쪽 동굴의 벡스는 다른 단계입니다. 중간에 엑소 스트레인저를 다시 만나세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>화면에서 확인할 것</h2>
+<p class="section-lead">진행이 멈추면 현재 목표와 다음 행동을 맞춰 보세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">설명할 시간 없어 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">머지않아</th>
+<td>엑소 스트레인저</td>
+<td>무기를 받은 다음 진행하는 촉매제 의뢰</td>
+</tr>
+<tr>
+<th scope="row">도식 코드 파편</th>
+<td>브레이 엑소과학</td>
+<td>건물 내부에서 적을 처치해 5개 수집</td>
+</tr>
+<tr>
+<th scope="row">넥서스</th>
+<td>아스테리온 심연 동쪽</td>
+<td>무한의 샘과 유리길 방면으로 나뉘는 통로</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>무기 수령과 도식 코드 파편</h2>
+<p class="section-lead">캠페인 보상과 후속 퀘스트 보상을 구분하세요. 머지않아가 보이면 파동 소총을 확보했는지 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">브레이 엑소과학 건물 안에서 <mark>도식 코드 파편 5개</mark>를 모으세요.</p>
+<p class="key-roles">조각 진행은 각자 확인 · 혼자 진행 가능</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">무기 받기</span>
+<span class="key-step-desc">카론의 건널목에서 엑소 스트레인저 방문</span>
+</li>
+<li>
+<span class="key-step-title">의뢰 수령</span>
+<span class="key-step-desc">머지않아 추적</span>
+</li>
+<li>
+<span class="key-step-title">서쪽 시설</span>
+<span class="key-step-desc">카드모스 마루에서 건물 안으로</span>
+</li>
+<li>
+<span class="key-step-title">조각 회수</span>
+<span class="key-step-desc">시설의 적을 잡고 파편 5개 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>건물 밖 카드모스 마루의 적만 잡으면 진행되지 않습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>캠페인 · 서쪽 · 파편 5개</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">캠페인 이후</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="캠페인 이후 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-no-time-to-explain-1-v1" aria-selected="true" tabindex="0">무기</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-no-time-to-explain-1-v2" aria-selected="false" tabindex="-1">머지않아</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-no-time-to-explain-1-v3" aria-selected="false" tabindex="-1">지도</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-no-time-to-explain-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="엑소 스트레인저에게 파동 소총을 받는 화면 · TriiGz">
+<img src="./images/bray-1.webp" alt="엑소 스트레인저에게 파동 소총을 받는 화면" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>엑소 스트레인저에게 파동 소총을 받는 화면 · TriiGz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-no-time-to-explain-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="무기 획득 뒤 확인할 촉매제 의뢰 · Shacknews">
+<img src="./images/bray-2.jpg" alt="무기 획득 뒤 확인할 촉매제 의뢰" class="zoomable-img" loading="lazy" width="2560" height="1440" />
+</button>
+<figcaption>무기 획득 뒤 확인할 촉매제 의뢰 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-no-time-to-explain-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="유로파 서쪽의 브레이 엑소과학과 동쪽의 넥서스 · Shacknews">
+<img src="./images/bray-3.jpg" alt="유로파 서쪽의 브레이 엑소과학과 동쪽의 넥서스" class="zoomable-img" loading="lazy" width="1897" height="1700" />
+</button>
+<figcaption>유로파 서쪽의 브레이 엑소과학과 동쪽의 넥서스 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="브레이 엑소과학 건물 내부에서 파편 수집 · TriiGz">
+<img src="./images/bray-4.webp" alt="브레이 엑소과학 건물 내부에서 파편 수집" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>브레이 엑소과학 건물 내부에서 파편 수집 · TriiGz (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="vzQ57o2eeys" data-yt-start="0" data-caption="무기와 머지않아 수령부터 시설 내부까지 (TriiGz)">
+<img src="./images/yt_vzQ57o2eeys.jpg" alt="무기와 머지않아 수령부터 시설 내부까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>무기와 머지않아 수령부터 시설 내부까지 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=vzQ57o2eeys" target="_blank" rel="noopener">YouTube에서 열기</a> (TriiGz)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>빛의 저편을 완료한 캐릭터로 엑소 스트레인저를 찾아가 설명할 시간 없어를 받으세요. 머지않아도 받아 추적합니다.</li>
+<li>카드모스 마루 서쪽으로 이동해 브레이 엑소과학의 큰 건물로 들어가세요. 지역 이름이 바뀔 때까지 내부 복도를 따라갑니다.</li>
+<li>시설 안에서 적을 처치하며 파편 수가 올라가는지 확인합니다. 파편 다섯 개를 모으면 엑소 스트레인저에게 돌아가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>혼자라면 입구와 다음 방을 잇는 복도를 따라 적을 정리하세요.</li>
+<li>여럿이면 각자의 퀘스트가 파편 수집에서 대화 목표로 바뀌었는지 확인합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>무기를 수령했다고 촉매제가 활성화된 것은 아닙니다. 후속 의뢰를 받으세요.</li>
+<li>유로파 반대쪽의 넥서스부터 가면 순서가 맞지 않습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>넥서스에서 무한의 샘까지</h2>
+<p class="section-lead">엑소 스트레인저와 대화한 뒤 설명할 시간 없어로 총을 바꾸세요. 동쪽 동굴에서 벡스를 찾습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>설명할 시간 없어로 벡스 60명</mark>을 처치하세요.</p>
+<p class="key-roles">개인 결정타 · 선두는 적을 남겨 주기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">중간 보고</span>
+<span class="key-step-desc">파편을 엑소 스트레인저에게 전달</span>
+</li>
+<li>
+<span class="key-step-title">동쪽 동굴</span>
+<span class="key-step-desc">아스테리온 심연에서 넥서스로</span>
+</li>
+<li>
+<span class="key-step-title">벡스 처치</span>
+<span class="key-step-desc">지정 무기로 60명 처치</span>
+</li>
+<li>
+<span class="key-step-title">최종 보고</span>
+<span class="key-step-desc">야영지에서 촉매제 수령</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>다른 무기나 능력으로 마무리하면 처치 수를 놓칩니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>동쪽 · 벡스 · 60명</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">유로파 동쪽의 벡스</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="유로파 동쪽의 벡스 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-no-time-to-explain-2-v1" aria-selected="true" tabindex="0">지도</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-no-time-to-explain-2-v2" aria-selected="false" tabindex="-1">동굴 입구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-no-time-to-explain-2-v3" aria-selected="false" tabindex="-1">안쪽</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-no-time-to-explain-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="넥서스 방면으로 들어갈 동쪽 길 · TriiGz">
+<img src="./images/nexus-1.webp" alt="넥서스 방면으로 들어갈 동쪽 길" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>넥서스 방면으로 들어갈 동쪽 길 · TriiGz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-no-time-to-explain-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지역 이름이 넥서스로 바뀌는 곳 · TriiGz">
+<img src="./images/nexus-2.webp" alt="지역 이름이 넥서스로 바뀌는 곳" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>지역 이름이 넥서스로 바뀌는 곳 · TriiGz (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-no-time-to-explain-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="길 안쪽에 더 모여 있는 벡스 · TriiGz">
+<img src="./images/nexus-3.webp" alt="길 안쪽에 더 모여 있는 벡스" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>길 안쪽에 더 모여 있는 벡스 · TriiGz (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기록을 채운 뒤 엑소 스트레인저에게 촉매제를 받는 순간 · TriiGz">
+<img src="./images/nexus-4.webp" alt="기록을 채운 뒤 엑소 스트레인저에게 촉매제를 받는 순간" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>기록을 채운 뒤 엑소 스트레인저에게 촉매제를 받는 순간 · TriiGz (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="vzQ57o2eeys" data-yt-start="0" data-caption="넥서스의 벡스 위치와 야영지 반납 (TriiGz)">
+<img src="./images/yt_vzQ57o2eeys.jpg" alt="넥서스의 벡스 위치와 야영지 반납 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>넥서스의 벡스 위치와 야영지 반납 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=vzQ57o2eeys" target="_blank" rel="noopener">YouTube에서 열기</a> (TriiGz)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="P4lTzGsn3qc" data-yt-start="0" data-caption="설명할 시간 없어의 정밀 공격과 차원문 사용법 (독한튜브)">
+<img src="./images/yt_P4lTzGsn3qc.jpg" alt="설명할 시간 없어의 정밀 공격과 차원문 사용법 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>설명할 시간 없어의 정밀 공격과 차원문 사용법 · 2020년 영상 · <a href="https://www.youtube.com/watch?v=P4lTzGsn3qc" target="_blank" rel="noopener">YouTube에서 열기</a> (독한튜브)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">진행 순서</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">역할 분담 · 솔로</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>아스테리온 심연 동쪽 동굴로 들어가 넥서스라는 지역 이름이 뜨는지 확인하세요. 눈과 얼음이 있는 동굴길의 벡스부터 잡습니다.</li>
+<li>갈림길에서 무한의 샘이나 유리길 쪽으로 들어가 남은 벡스를 처치합니다. 세 지역의 처치 수를 합쳐 60명이므로 지역마다 60명을 잡을 필요는 없습니다.</li>
+<li>적이 모자라면 다른 구역으로 넘어갔다 돌아오세요. 목표를 채우고 엑소 스트레인저와 대화해 촉매제를 받습니다. 이후 무기 화면에서 남은 처치 목표를 채워 적용합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>혼자라면 고블린의 배에 있는 빛나는 약점을 노려 탄약을 돌려받으세요.</li>
+<li>여럿이라면 갈림길에서 각자 다른 방향으로 진행해 처치 기회를 나눕니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>유리길 공격전을 끝낼 필요는 없습니다. 목적지에서 지역과 종족을 맞추세요.</li>
+<li>동굴 입구 밖에서 잡은 벡스는 위치 조건을 만족하지 못할 수 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>동선 확인 · 놓치기 쉬운 곳</h2>
+<p class="section-lead">서쪽과 동쪽을 한 번씩 방문합니다. 야영지에 들러 단계가 바뀌었는지 보세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3>서쪽 · 도식 코드 파편</h3>
+<p>목표에 파편이 남아 있으면 브레이 엑소과학입니다. 유로파에서 <a href="../cloudstrike/">구름강타</a>를 준비하고 있다면 엑소 도전 개방 의뢰도 함께 확인하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="브레이 엑소과학의 흰색 실내 구역 · TriiGz">
+<img src="./images/find-1.webp" alt="브레이 엑소과학의 흰색 실내 구역" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3>동쪽 · 벡스 결정타</h3>
+<p>넥서스에 들어가 총을 확인하고 첫 벡스 처치에서 수치가 올랐는지 보세요. 완료 후 다시 한 번 야영지로 갑니다.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="지정 파동 소총으로 동굴 안의 벡스를 조준하는 화면 · TriiGz">
+<img src="./images/find-2.webp" alt="지정 파동 소총으로 동굴 안의 벡스를 조준하는 화면" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">무기를 얻은 뒤에는 업적과 무기 상세 화면에서 남은 목표를 확인하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>설명할 시간 없어 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 설명할 시간 없어를 사용하여 전투원을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 벡스 60명은 의뢰 목표입니다. 촉매제를 받은 다음 무기 상세 화면의 별도 진행도를 확인하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘설명할 시간 없어’ 획득과 강화</h2>
+<p class="section-lead">무기는 캠페인 보상이고 촉매제는 머지않아의 완료 보상입니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="설명할 시간 없어 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="설명할 시간 없어 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>설명할 시간 없어 (물리 경이 파동 소총)</h3>
+<p>빛의 저편 캠페인을 마치고 엑소 스트레인저에게 받습니다.</p>
+<ul class="bullet-list">
+<li>촉매제 획득처 · 유로파에서 머지않아를 마치고 엑소 스트레인저에게 보고하세요.</li>
+<li><strong>다시 되감기:</strong> 정밀 사격을 하거나 시공으로 감속 또는 동결된 전투원에게 사격하면 탄환이 탄창으로 반환됩니다.</li>
+<li><strong>타임슬립:</strong> 다시 되감기가 10회 중첩되면 작은 차원문이 열리고 다른 시간대의 이 무기로부터 총알이 발사됩니다. 정밀 적중 시 차원문의 지속 시간이 연장됩니다.</li>
+<li><strong>촉매제 효과 측면의 폭발:</strong> 시간 차원문의 투사체가 더 빈번하게 발사됩니다.</li>
+</ul>
+<p><a href="../../weapons/#w=1594120904">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>설명할 시간 없어 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 7 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 무기 수령과 도식 코드 파편</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 넥서스에서 무한의 샘까지</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>동선 확인 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>서쪽 · 도식 코드 파편</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>동쪽 · 벡스 결정타</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-2708727662" /><span>설명할 시간 없어 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;설명할 시간 없어&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Shacknews · 머지않아의 도식과 벡스 처치 지역:</strong> <a href="https://www.shacknews.com/article/122241/no-time-to-explain-exotic-catalyst-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/122241/no-time-to-explain-exotic-catalyst-destiny-2</a></li>
+<li><strong>Destinypedia · 머지않아 네 단계와 보상:</strong> <a href="https://www.destinypedia.com/Soon" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Soon</a></li>
+<li><strong>Destinypedia · 설명할 시간 없어의 획득과 작동 방식:</strong> <a href="https://www.destinypedia.com/No_Time_To_Explain" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/No_Time_To_Explain</a></li>
+<li><strong>Shacknews · 유로파 전체 지도:</strong> <a href="https://www.shacknews.com/article/120514/destiny-2s-europa-map-has-been-revealed" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/120514/destiny-2s-europa-map-has-been-revealed</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>
