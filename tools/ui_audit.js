@@ -8,6 +8,7 @@
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
      await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
+     await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예 검사
      await uiAuditSearch()                    → 통합 검색에서 도감·공략 이름과 구간별 주소 전수 대조
      uiAuditHere()                             → 지금 열려 있는 페이지를 그대로 검사
    iframe 크기가 곧 화면 크기라서 창 크기를 바꾸지 않아도 된다. 봐야 할 크기는
@@ -430,6 +431,52 @@
     return results;
   };
 
+  // 사용자 파일이나 저장소를 수정하지 않고 예시로만 검사한다.
+  window.uiAuditClassJudge = async (w, h, fontSize) => {
+    await window.uiAudit("../exotic-armor/mine/", w, h, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const doc = win.document;
+    const el = id => doc.getElementById(id);
+    if (fontSize) doc.documentElement.style.fontSize = fontSize + "px";
+    if (el("intro").hidden) throw Error("저장한 목록이 없는 창에서 예시를 검사하세요.");
+    const results = [];
+    async function record(state) {
+      await doc.fonts.ready;
+      await new Promise(resolve => win.requestAnimationFrame(resolve));
+      results.push({ state, ...audit(win) });
+    }
+    await record("파일 받기");
+    el("demo").click();
+    const count = () => Number(doc.querySelector('[data-call="junk"] b').textContent);
+    const decisions = [...el("detail").querySelectorAll("[data-decision]")];
+    if (count() !== 2 || el("list").children.length !== 9 || decisions.length !== 2 || !el("find").hidden) {
+      throw Error("예시의 조합 묶기·분해 후보 수·DIM 검색식 숨김 확인 필요");
+    }
+    for (const button of el("list").querySelectorAll("[data-index]")) {
+      button.click();
+      const advice = doc.querySelector(".cj-guide");
+      if (!advice?.querySelector("dd") || advice.querySelectorAll(".cj-effects h4").length !== 2) {
+        throw Error("조합의 활용법 또는 정신 효과 누락");
+      }
+      await record(advice.querySelector("h3").textContent);
+    }
+    doc.querySelector('[data-call="junk"]').click();
+    if (el("list").children.length !== 2 || doc.querySelectorAll(".cj-match").length !== 1) {
+      throw Error("판정 조건과 선택된 장비 확인 필요");
+    }
+    const input = doc.querySelector(".cj-match [data-decision]");
+    input.value = "hold";
+    input.dispatchEvent(new win.Event("change", { bubbles: true }));
+    if (count() !== 1 || el("list").children.length !== 1) throw Error("직접 보류 뒤 개수 확인 필요");
+    await record("직접 보류 뒤");
+    el("help").click();
+    await record("판정 기준");
+    el("rules").close();
+    el("end-demo").click();
+    if (el("intro").hidden || el("list").children.length) throw Error("예시 닫기 확인 필요");
+    return results;
+  };
+
   window.uiAuditSearch = async () => {
     await window.uiAudit("../", 1366, 768, 0);
     const win = document.getElementById("audit-frame").contentWindow;
@@ -443,6 +490,9 @@
       count++;
     }
     const offers = new Set(db.xur);
+    for (const term of ["내 직업 아이템 판정", "DIM 방어구", "분해 후보", "내 정신 조합"]) {
+      check(term, "exotic-armor/mine/", "방어구");
+    }
     check("쥴 판매 후보", "weapons/?q=" + encodeURIComponent("쥴 판매 후보"));
     for (const [n, h, , , , versions] of db.weapons) {
       check(n, "weapons/#w=" + h);

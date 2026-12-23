@@ -16,50 +16,10 @@
   const MIN_VOTES = 2; // 커뮤니티 조합은 추천 글이 이만큼 있어야 인정한다
 
   /* ── CSV ─────────────────────────────────────────────────── */
-  const parseCsv = (text) => {
-    const rows = [];
-    let row = [];
-    let cell = "";
-    let quoted = false;
-    const s = text.replace(/^\uFEFF/, "");
-    for (let i = 0; i < s.length; i++) {
-      const c = s[i];
-      if (quoted) {
-        if (c !== '"') cell += c;
-        else if (s[i + 1] === '"') {
-          cell += '"';
-          i++;
-        } else quoted = false;
-      } else if (c === '"') quoted = true;
-      else if (c === ",") {
-        row.push(cell);
-        cell = "";
-      } else if (c === "\n" || c === "\r") {
-        if (c === "\r" && s[i + 1] === "\n") i++;
-        row.push(cell);
-        rows.push(row);
-        row = [];
-        cell = "";
-      } else cell += c;
-    }
-    if (quoted) throw new FileError("파일이 중간에 끊겼습니다. DIM에서 다시 받아 주세요.");
-    if (cell || row.length) rows.push([...row, cell]);
-    return rows.filter((r) => r.some((x) => x !== ""));
-  };
-  const csvCell = (s) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  const { parseCsv, csvCell, decode, FileError } =
+    typeof module !== "undefined" ? require("./dim-csv.js") : window.D2Csv;
   // DIM 은 =, +, -, @ 로 시작하는 메모 앞에 ' 를 붙여 내보낸다. 되돌려 넣을 때 떼지 않으면 메모가 바뀐다.
   const plainNote = (s) => s.replace(/^'(?=[=+\-@\t\r])/, "");
-
-  class FileError extends Error {}
-
-  /** 파일 → 글자. 엑셀에서 한글(CP949)로 다시 저장한 파일은 메모가 깨진 채 DIM 으로 되돌아가므로 받지 않는다 */
-  const decode = (buffer) => {
-    try {
-      return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
-    } catch {
-      throw new FileError("글자가 깨진 파일입니다. 엑셀에서 다시 저장한 파일은 쓸 수 없습니다. DIM에서 받은 파일을 그대로 넣어 주세요.");
-    }
-  };
 
   /** DIM CSV 글자 → 판정에 필요한 값만 담은 줄 [{id,h,n,r,tier,tag,note,cr,kills,load,eq,mw,pw,perks}] */
   const readDim = (text) => {

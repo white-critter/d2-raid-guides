@@ -141,6 +141,28 @@ def recommendations(ko, plugsets, spirits, columns):
     return picks
 
 
+def other_pairs(spirits, columns, picks):
+    """추천 이외의 실제 조합도 상황과 운용 예를 하나씩 갖는다. 순위나 분해 근거가 아니다."""
+    roles = {v[0]: k for k, v in SITUATIONS.items()}
+    ids = {p["n"]: h for h, p in spirits.items()}
+    remaining = [{(l, r) for l in left for r in right} - {tuple(p["pair"]) for p in group}
+                 for (left, right), group in zip(columns, picks)]
+    examples = [[] for _ in CLASSES]
+    for job, left, right, uses, label, play in rows("pair_uses", 6):
+        c = CLASSES.index(job)
+        pair = (ids[left], ids[right])
+        if pair not in remaining[c]:
+            raise ValueError(f"{job} {left} + {right} 직업·칸·중복 확인 필요")
+        remaining[c].remove(pair)
+        situations = [roles[word.strip()] for word in uses.split(",")]
+        if len(set(situations)) != len(situations):
+            raise ValueError(f"{job} {label} 상황 중복")
+        examples[c].append(dict(n=label, pair=pair, play=play, roles=situations))
+    if any(remaining):
+        raise ValueError(f"활용 예가 없는 정신 조합 {remaining}")
+    return examples
+
+
 def spirit_stats(ko, spirits, columns):
     """왼쪽 특성의 투자 능력치와 유형은 번지에서, 오른쪽 우선순위는 측정표에서 읽는다."""
     names = {h: name(item) for h, item in load("ko_Stat").items()}
@@ -214,6 +236,7 @@ def build():
     if ids or len(spirits) != 36 or any(len(col) != 8 for pair in columns for col in pair):
         raise ValueError(f"직업 아이템 특성 표 확인 필요 {ids}")
     picks = recommendations(ko, plugsets, spirits, columns)
+    examples = other_pairs(spirits, columns, picks)
     stats = spirit_stats(ko, spirits, columns)
 
     sects = {}
@@ -255,7 +278,8 @@ def build():
             cols = columns[c]
             if len(intrinsic) != 2 or any(k not in col for k, col in zip(intrinsic, cols)):
                 raise ValueError(f"{n} 직업 아이템 예시 조합 오류")
-            a.update(cols=cols, picks=picks[c], one="프리즘에서 왼쪽과 오른쪽 특성을 하나씩 조합해 두 효과를 함께 씁니다.")
+            a.update(cols=cols, picks=picks[c], examples=examples[c],
+                     one="프리즘에서 왼쪽과 오른쪽 특성을 하나씩 조합해 두 효과를 함께 씁니다.")
             options = [spirits[k] for col in cols for k in col]
         elif sect:
             if not aeon:
@@ -297,6 +321,7 @@ def main():
     print(d["ver"], len(d["items"]), "종", {job: sum(a["c"] == i for a in d["items"])
                                          for i, job in enumerate(CLASSES)})
     print("정신 조합 추천", {a["n"]: len(a["picks"]) for a in d["items"] if a.get("cols")})
+    print("나머지 조합의 활용 예", {a["n"]: len(a["examples"]) for a in d["items"] if a.get("cols")})
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
             sys.exit("경이 방어구 도감 갱신 필요. python -I tools/build_exotic_armor.py")

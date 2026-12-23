@@ -116,6 +116,13 @@
     return pairs;
   }
   let savedPairs = readPairs();
+  const judge = window.D2ClassJudge;
+  function readOwned() {
+    try {
+      return judge?.owned(JSON.parse(localStorage.getItem(judge.KEY)), D);
+    } catch { return null; }
+  }
+  let owned = readOwned();
   const initial = { c: "", s: "", u: "", q: "", sort: "", build: false, fav: false, a: 0, l: 0, r: 0 };
   function fromURL() {
     const p = new URLSearchParams(location.hash.slice(1));
@@ -289,7 +296,7 @@
       <div class="ea-caption">
         <p class="ea-meta">${typeName(a)}<span>${label(a)}</span></p>
         <h2 id="item-title">${esc(a.n)}</h2>
-        <p class="ea-one">${a.cols ? "상황을 고르거나 두 칸에 가진 정신을 넣어 보세요." : esc(a.one)}</p>
+        <p class="ea-one">${a.cols ? ownedLink() : esc(a.one)}</p>
         <div class="ea-actions">
           <button type="button" data-save aria-pressed="${saved}"><span aria-hidden="true">${saved ? "★" : "☆"}</span>즐겨찾기</button>
           <a id="ea-fit" href="../armor/${esc(D2Site.outfit(a.c, a.h, [state.l, state.r]))}">세트 맞추기</a>
@@ -324,6 +331,25 @@
   const matchesPair = (pair) => pair[0] === state.l && pair[1] === state.r;
   const pairName = (pair) => pair.map((n) => D.spirits[n].n).join(" + ");
   const pairKey = () => [selected.h, state.l, state.r].join(",");
+  function ownedLink() {
+    if (!owned) return '두 정신을 고르거나 <a href="./mine/">DIM으로 내 조합을 확인하세요.</a>';
+    const count = owned.get(pairKey());
+    if (!count) return '최근 DIM 목록에서 확인되지 않은 조합입니다. <a href="./mine/">내 목록 보기</a>';
+    // 도감에 공개된 특성 번호만 잇고 개인 장비 번호·판정은 주소에 넣지 않는다.
+    return `최근 DIM 목록에 ${count}개 · <a href="./mine/#a=${selected.h}&amp;l=${state.l}&amp;r=${state.r}">이 조합 판정 보기</a>`;
+  }
+  function syncOwned() {
+    if (!selected?.cols) return;
+    $("detail").querySelector(".ea-one").innerHTML = ownedLink();
+    for (const button of document.querySelectorAll(".ea-pick-list [data-pair]")) {
+      const count = owned?.get(selected.h + "," + button.dataset.pair);
+      const suffix = count ? "보유 " + count + "개" : "";
+      const title = button.querySelector("strong");
+      title.querySelector(".ea-owned")?.remove();
+      button.setAttribute("aria-label", [title.textContent, button.title, suffix].filter(Boolean).join(" "));
+      if (count) title.insertAdjacentHTML("beforeend", `<small class="ea-owned">${suffix}</small>`);
+    }
+  }
 
   function recommendations(a) {
     const heading = picksInList ? "h2" : "h3";
@@ -635,7 +661,9 @@
   }
   function pairAdvice(pair, pick) {
     if (!pick) {
-      return `<h4>직접 고른 조합</h4><dl class="ea-play">${pair.map((id, i) =>
+      const example = selected.examples?.find(p => p.pair[0] === pair[0] && p.pair[1] === pair[1]);
+      const intro = example ? `<h4>활용 예 · ${esc(example.n)}</h4><p>${highlight(example.play)}</p>` : "<h4>직접 고른 조합</h4>";
+      return `${intro}<dl class="ea-play">${pair.map((id, i) =>
         `<div><dt>${i ? "오른쪽" : "왼쪽"}</dt><dd>${esc(D.spirits[id].play)}</dd></div>`).join("")}</dl>`;
     }
     return `<h4>${esc(pick.n)}</h4><p>${esc(pick.when)}</p>
@@ -752,7 +780,10 @@
     const content = (a.cols ? combo(a) : a.aeon ? aeon() : effect(a)) + references;
     $("detail").innerHTML = `${header(a)}<div class="ea-body${planner ? " ea-planner" : ""}">
       ${planner ? recommendations(a) + `<div class="ea-plan-main">${content}</div>` : content}</div>`;
-    if (a.cols) $("saved-pairs").disabled = $("saved-pairs").options.length === 1;
+    if (a.cols) {
+      $("saved-pairs").disabled = $("saved-pairs").options.length === 1;
+      if (owned) syncOwned();
+    }
     $("detail").scrollTop = 0;
   }
   function revealPick() {
@@ -793,6 +824,7 @@
     $("ea-roll-stats").innerHTML = D2Site.spiritSummary(roll(state.l, state.r));
     $("ea-advice").innerHTML = advice(selected);
     $("ea-fit").href = "../armor/" + D2Site.outfit(selected.c, selected.h, [state.l, state.r]);
+    if (owned) $("detail").querySelector(".ea-one").innerHTML = ownedLink();
     $("pair-notice").textContent = "";
     $("save-pair").setAttribute("aria-pressed", savedPairs.has(pairKey()));
     $("saved-pairs").value = "";
@@ -973,6 +1005,10 @@
     e.target.style.visibility = "hidden";
   }, true);
   function refreshSaved(key) {
+    if (!key || key === judge?.KEY) {
+      owned = readOwned();
+      syncOwned();
+    }
     if (!key || key === PAIR_KEY) {
       savedPairs = readPairs();
       syncPairs();

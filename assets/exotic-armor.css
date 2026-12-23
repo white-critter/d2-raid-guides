@@ -11,6 +11,20 @@
   .ea .dex-filters { align-items: center; }
   .ea-classes { grid-area: views; flex: none; }
   .ea-extra { margin-inline-start: auto; }
+  .ea-mine {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: max(32px, 2rem);
+    padding-inline: 11px;
+    margin-inline-end: 6px;
+    background: var(--accent-goal-soft);
+    color: var(--accent-goal);
+    border: 1px solid var(--accent-goal-border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
   .ea-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(285px, 33%);
@@ -327,6 +341,13 @@
     padding: 8px 10px;
   }
   .ea-pick-list button:hover { background: var(--bg-elevated); }
+  .ea-pick-list .ea-owned {
+    color: #8be3cb;
+    font-size: 1rem;
+    font-weight: 650;
+    white-space: nowrap;
+    margin-inline-start: 9px;
+  }
   .ea-pick-list span { color: var(--ink-muted); font-size: 0.96875rem; }
   .ea-pick-list button[aria-pressed=true], #save-pair[aria-pressed=true] {
     color: var(--accent-goal);

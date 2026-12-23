@@ -253,7 +253,7 @@ def valid_outfit(query, targets):
 def check_site(pages, targets):
     """Pages 하위 경로를 포함해 같은 사이트에서 실제로 열리는지 대조한다."""
     issues = []
-    for name in ("", "armor", "exotic-armor", "weapons", "builds"):
+    for name in ("", "armor", "exotic-armor", "exotic-armor/mine", "weapons", "builds"):
         audit = Audit()
         with open(os.path.join(ROOT, name, "index.html"), encoding="utf-8") as fh:
             audit.feed(fh.read())
