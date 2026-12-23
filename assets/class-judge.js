@@ -2,7 +2,7 @@
    판정은 필터·정렬 전에 전부 끝낸다. 화면에 없는 장비를 남길 근거로 다시 판정하지 않는다. */
 (() => {
   "use strict";
-  // 도감에서는 저장한 목록의 검증과 조합별 개수만 필요하다.
+  // 도감의 조합 비교에서는 CSV를 읽지 않고 실전 평가와 저장한 보유 수만 쓴다.
   const csv = () => typeof module !== "undefined" ? require("./dim-csv.js") : window.D2Csv;
   const KEY = "d2_my_class_items_v1";
   const TAGS = { favorite: "즐겨찾기", keep: "유지", junk: "쓰레기", infuse: "주입", archive: "보관", other: "알 수 없는 태그" };
@@ -10,6 +10,8 @@
   const STATS = ["Weapons", "Health", "Class", "Grenade", "Super", "Melee"];
   const STAT_LABELS = ["무기", "생명력", "직업", "수류탄", "궁극기", "근접 공격"];
   const NUMBERS = ["tier", "mw", "energy", "power"];
+  const MODES = { pve: "PvE", pvp: "시련의 장" };
+  const GRADES = { S: "핵심", A: "추천", B: "조건부", C: "낮음" };
   const idOK = id => typeof id === "string" && /^[1-9]\d{0,19}$/.test(id) &&
     (id.length < 20 || id <= "18446744073709551615");
   const number = s => /^\d{1,5}$/.test(s) ? Number(s) : null;
@@ -199,7 +201,31 @@
     return "";
   }
 
-  function judge(snapshot, D, { builds = {}, saved = new Set() } = {}) {
+  // 두 활동을 모두 고려하면 한 곳에서라도 좋은 조합을 보존한다. 장비의 보호 여부와
+  // 무관하게 같은 조합은 도감, 보유 목록, 비교 화면에서 모두 같은 평가를 받는다.
+  function evaluate(plan, focus) {
+    const rating = plan?.rating;
+    const modes = Object.keys(MODES);
+    if (!modes.every(k => Object.hasOwn(GRADES, rating?.[k]?.[0]) && rating[k][1])) return null;
+    const rank = k => "CBAS".indexOf(rating[k][0]);
+    const only = modes.includes(focus);
+    const best = only ? rank(focus) : Math.max(...modes.map(rank));
+    const preferred = modes.filter(k => only ? k === focus : rank(k) === best);
+    const label = preferred.map(k => MODES[k]).join("·");
+    const grade = "CBAS"[best];
+    const other = modes.find(k => only && rank(k) > best);
+    const advice = !other ? "" : rank(other) >= 2 ?
+      ` ${MODES[other]}에서는 ${rating[other][0]}등급이니 그쪽도 한다면 남기세요.` :
+      ` ${MODES[other]}에서 아래 조건에 맞으면 남기세요.`;
+    const call = best >= 2 ? "keep" : best === 1 ? "situational" : "review";
+    const reason = call === "keep" ? `${label} ${grade}등급입니다. 이 조합은 남기세요.` :
+      call === "situational" && preferred.length === 2 ? "아래 두 활용법 중 하나라도 쓴다면 남기세요. 둘 다 쓰지 않으면 정리해도 됩니다." :
+      call === "situational" ? `${label}에서 아래 조건에 맞으면 남기고, 그 세팅을 쓰지 않으면 정리해도 됩니다.` :
+      `${label}에서 활용도가 낮습니다. 따로 쓰는 빌드가 없다면 분해를 고려하세요.`;
+    return { rating, grade, rank: best, call, reason: reason + advice };
+  }
+
+  function judge(snapshot, D, { builds = {}, saved = new Set(), focus = "both" } = {}) {
     const items = catalog(D), groups = new Map();
     for (const r of snapshot.rows) {
       const a = items.get(r.h);
@@ -208,8 +234,9 @@
         const match = pair => !r.issue && pair[0] === r.pair[0] && pair[1] === r.pair[1];
         const pick = a.picks.find(p => match(p.pair));
         const example = a.examples?.find(p => match(p.pair));
-        const links = Object.entries(builds[r.h] || {}).filter(([, b]) => b.pairs.some(match));
-        groups.set(key, { key, a, pair: r.pair, issue: r.issue, pick, example, links, saved: saved.has(key), members: [] });
+        const links = Object.entries(builds?.[r.h] || {}).filter(([, b]) => b.pairs.some(match));
+        const value = evaluate(pick || example, focus);
+        groups.set(key, { key, a, pair: r.pair, issue: r.issue, pick, example, value, links, saved: saved.has(key), members: [] });
       }
       groups.get(key).members.push(assess(r, snapshot.manual));
     }
@@ -217,14 +244,17 @@
       const members = g.members.sort(better);
       const anchor = members.find(x => x.eligible);
       if (!anchor) continue;
-      const retained = g.saved ? "도감에 저장한 조합" : g.pick ? "상황별 추천 조합" : g.links.length ? "등록된 빌드에 쓰는 조합" : "";
+      const retained = g.saved ? "도감에 저장한 조합" : g.links.length ? "등록된 빌드에 쓰는 조합" : "";
       if (!anchor.reason) {
         if (retained || members.length > 1) {
           anchor.call = "keep";
           anchor.reason = retained ? retained + "입니다. 한 개는 남기세요." :
             "이 조합을 잃지 않도록 한 개를 남깁니다.";
+        } else if (!g.value || !builds) {
+          anchor.reason = "평가 또는 빌드 자료를 모두 읽을 수 없어 보류합니다.";
         } else {
-          anchor.reason = "한 개뿐인 조합입니다. 아래 활용법이 내 빌드와 맞는지 보세요.";
+          anchor.call = g.value.call;
+          anchor.reason = g.value.reason;
         }
       }
       if (members.length === 1 || anchor.call !== "keep") continue;
@@ -239,15 +269,42 @@
     return [...groups.values()];
   }
 
-  // 현재 DIM에서도 보호 상태를 다시 거른다. 저장된 검색이나 메모를 고치지 않는다.
+  // 비교는 판정이 끝난 뒤에만 한다. 한쪽 정신이 같은 다른 조합은 중복도, 분해 근거도 아니다.
+  function alternatives(g, groups, focus) {
+    if (g.members.length !== 1 || !g.value || g.value.rank >= 2) return [];
+    const candidates = groups.filter(o => o !== g && o.a.h === g.a.h && o.value &&
+      o.pair.some((id, i) => id === g.pair[i]) && o.members.some(x => x.call === "keep" && x.eligible));
+    const roles = group => (group.pick || group.example).roles;
+    const result = [];
+    for (const mode of Object.keys(MODES)) {
+      if (Object.hasOwn(MODES, focus) && focus !== mode) continue;
+      const options = [];
+      for (const other of candidates) {
+        const grade = other.value.rating[mode][0];
+        if (grade !== "S" && grade !== "A") continue;
+        const shared = mode === "pvp" ? ["pvp"] :
+          roles(g).filter(k => k !== "pvp" && roles(other).includes(k));
+        if (shared.length) options.push({ other, mode, grade, shared });
+      }
+      options.sort((x, y) => Number(y.grade === "S") - Number(x.grade === "S") ||
+        y.shared.length - x.shared.length || Number(y.other.saved) - Number(x.other.saved) ||
+        x.other.key.localeCompare(y.other.key));
+      if (options.length && !result.some(x => x.other === options[0].other)) result.push(options[0]);
+    }
+    return result;
+  }
+
+  // 한 개뿐인 분해 고려 장비는 상세에서 한 개씩만 확인한다. 중복 검색에는 절대 넣지 않는다.
+  const guard = "is:armor is:unlocked -is:equipped -is:inloadout -is:hasnotes tag:none ";
+  const itemQuery = x => (["review", "junk"].includes(x.call) ? guard : "") + "id:" + x.row.id;
   function queries(groups, call = "junk") {
+    if (!["junk", "keep", "hold", "situational"].includes(call)) return [];
     const ids = groups.flatMap(g => g.members.filter(x => x.call === call).map(x => x.row.id));
     const parts = [];
     for (let i = 0; i < ids.length; i += 20) {
       const batch = ids.slice(i, i + 20);
       const terms = batch.map(id => "id:" + id).join(" or ");
-      const guard = call === "junk" ? "is:armor is:unlocked -is:equipped -is:inloadout -is:hasnotes tag:none " : "";
-      parts.push({ count: batch.length, query: guard + (batch.length > 1 ? "(" + terms + ")" : terms) });
+      parts.push({ count: batch.length, query: (call === "junk" ? guard : "") + (batch.length > 1 ? "(" + terms + ")" : terms) });
     }
     return parts;
   }
@@ -279,11 +336,18 @@
     add(1, 1, { tag: "keep" });
     add(0, 3, { note: "방벽, 지원" });
     add(2, 10);
-    for (const a of armor) add(a.c, [a.cols[0][0], a.cols[1][0]]);
+    for (const a of armor) {
+      // 직업마다 도감 추천 밖의 단독 남김·조건부·분해 고려를 하나씩 예시로 둔다.
+      for (const call of ["keep", "situational", "review"]) {
+        const plan = a.examples.find(p => evaluate(p)?.call === call);
+        if (plan) add(a.c, plan.pair);
+      }
+    }
     return lines.map(cells => cells.map(s => csvCell(String(s))).join(",")).join("\r\n");
   }
 
-  const api = { KEY, TAGS, OWNER, STATS, STAT_LABELS, readDim, judge, sound, owned, carryOver, queries, demoCsv, keyOf, issueLabels };
+  const api = { KEY, TAGS, OWNER, STATS, STAT_LABELS, MODES, GRADES, evaluate, alternatives,
+    readDim, judge, sound, owned, carryOver, queries, itemQuery, demoCsv, keyOf, issueLabels };
   if (typeof module !== "undefined") module.exports = api;
   else window.D2ClassJudge = api;
 })();

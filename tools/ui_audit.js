@@ -449,17 +449,39 @@
     el("demo").click();
     const count = () => Number(doc.querySelector('[data-call="junk"] b').textContent);
     const decisions = [...el("detail").querySelectorAll("[data-decision]")];
-    if (count() !== 2 || el("list").children.length !== 9 || decisions.length !== 2 || !el("find").hidden) {
+    if (count() !== 2 || el("list").children.length !== 15 || decisions.length !== 2 || !el("find").hidden) {
       throw Error("예시의 조합 묶기·분해 후보 수·DIM 검색식 숨김 확인 필요");
     }
     for (const button of el("list").querySelectorAll("[data-index]")) {
       button.click();
       const advice = doc.querySelector(".cj-guide");
-      if (!advice?.querySelector("dd") || advice.querySelectorAll(".cj-effects h4").length !== 2) {
-        throw Error("조합의 활용법 또는 정신 효과 누락");
+      if (!advice?.querySelector("dd") || advice.querySelectorAll(".cj-effects h4").length !== 2 ||
+          doc.querySelectorAll(".cj-grade dd").length !== 2) {
+        throw Error("조합의 활용법, 정신 효과 또는 실전 평가 누락");
       }
       await record(advice.querySelector("h3").textContent);
     }
+    el("singles").click();
+    if (el("list").children.length !== 12 || count() !== 0) throw Error("한 개만 보유한 장비 확인 필요");
+    doc.querySelector('[data-call="review"]').click();
+    if (el("list").children.length !== 3 || doc.querySelectorAll('.cj-grade [data-grade="C"]').length !== 2 ||
+        doc.querySelectorAll(".cj-copy").length !== 1) throw Error("단독 조합 분해 고려와 등급 확인 필요");
+    if (!doc.querySelector('.cj-alternatives a[href*="vs="]')) throw Error("보유한 조합과 비교 링크 누락");
+    await record("한 개뿐인 분해 고려");
+    el("basis").value = "pvp";
+    el("basis").dispatchEvent(new win.Event("change"));
+    if (!doc.querySelector(".cj-grade dt").textContent.includes("시련의 장") || el("list").children.length < 3) {
+      throw Error("활동별 판정 다시 계산 확인 필요");
+    }
+    await record("시련의 장 기준");
+    el("filters").querySelector("[data-clear]").click();
+    el("q").value = "헌터 PvE S";
+    el("q").dispatchEvent(new win.Event("input"));
+    if (el("list").children.length !== 2 || doc.querySelectorAll('#list [data-grade="S"]').length !== 2) {
+      throw Error("직업·활동·등급 함께 찾기 확인 필요");
+    }
+    await record("헌터 PvE S등급");
+    el("filters").querySelector("[data-clear]").click();
     doc.querySelector('[data-call="junk"]').click();
     if (el("list").children.length !== 2 || doc.querySelectorAll(".cj-match").length !== 1) {
       throw Error("판정 조건과 선택된 장비 확인 필요");
@@ -490,7 +512,7 @@
       count++;
     }
     const offers = new Set(db.xur);
-    for (const term of ["내 직업 아이템 판정", "DIM 방어구", "분해 후보", "내 정신 조합"]) {
+    for (const term of ["내 직업 아이템 판정", "DIM 방어구", "분해 후보", "내 정신 조합", "정신 조합 평가", "분해 고려", "정신 등급"]) {
       check(term, "exotic-armor/mine/", "방어구");
     }
     check("쥴 판매 후보", "weapons/?q=" + encodeURIComponent("쥴 판매 후보"));

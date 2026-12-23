@@ -142,7 +142,7 @@ def recommendations(ko, plugsets, spirits, columns):
 
 
 def other_pairs(spirits, columns, picks):
-    """추천 이외의 실제 조합도 상황과 운용 예를 하나씩 갖는다. 순위나 분해 근거가 아니다."""
+    """추천 이외의 실제 조합도 상황과 운용 예를 하나씩 갖는다."""
     roles = {v[0]: k for k, v in SITUATIONS.items()}
     ids = {p["n"]: h for h, p in spirits.items()}
     remaining = [{(l, r) for l in left for r in right} - {tuple(p["pair"]) for p in group}
@@ -161,6 +161,25 @@ def other_pairs(spirits, columns, picks):
     if any(remaining):
         raise ValueError(f"활용 예가 없는 정신 조합 {remaining}")
     return examples
+
+
+def rate_pairs(spirits, picks, examples):
+    """직업과 좌우 칸이 일치하는 조합에만 두 활동의 평가를 하나씩 붙인다."""
+    ids = {p["n"]: h for h, p in spirits.items()}
+    remaining = {(job, *p["pair"]): p for job, featured, other in zip(CLASSES, picks, examples)
+                 for p in featured + other}
+    for job, left, right, pve, pvp, why_pve, why_pvp in rows("pair_ratings", 7):
+        label = f"{job} {left} + {right}"
+        plan = remaining.pop((job, ids.get(left), ids.get(right)), None)
+        if plan is None:
+            raise ValueError(f"{label} 실전 평가의 직업·좌우 칸·중복 확인 필요")
+        if {pve, pvp} - {"S", "A", "B", "C"} or why_pve == why_pvp:
+            raise ValueError(f"{label} 활동별 등급과 평가 이유 확인 필요")
+        if "kit" in plan and not {pve, pvp}.intersection({"S", "A"}):
+            raise ValueError(f"{label} 도감 추천과 실전 평가 대조 필요")
+        plan["rating"] = dict(pve=[pve, why_pve], pvp=[pvp, why_pvp])
+    if remaining:
+        raise ValueError(f"실전 평가가 없는 정신 조합 {list(remaining)}")
 
 
 def spirit_stats(ko, spirits, columns):
@@ -237,6 +256,7 @@ def build():
         raise ValueError(f"직업 아이템 특성 표 확인 필요 {ids}")
     picks = recommendations(ko, plugsets, spirits, columns)
     examples = other_pairs(spirits, columns, picks)
+    rate_pairs(spirits, picks, examples)
     stats = spirit_stats(ko, spirits, columns)
 
     sects = {}

@@ -660,13 +660,16 @@
     return `<option value="">저장한 조합 ${options.length}개</option>` + options.join("");
   }
   function pairAdvice(pair, pick) {
+    const plan = pick || selected.examples?.find(p => p.pair[0] === pair[0] && p.pair[1] === pair[1]);
+    const value = judge?.evaluate?.(plan);
+    const grades = value ? `<dl class="ea-grades" aria-label="활동별 실전 평가">${Object.entries(value.rating).map(([mode, [grade, why]]) =>
+      `<div><dt><b data-grade="${grade}">${grade}</b> ${judge.MODES[mode]} · ${judge.GRADES[grade]}</dt><dd>${esc(why)}</dd></div>`).join("")}</dl>` : "";
     if (!pick) {
-      const example = selected.examples?.find(p => p.pair[0] === pair[0] && p.pair[1] === pair[1]);
-      const intro = example ? `<h4>활용 예 · ${esc(example.n)}</h4><p>${highlight(example.play)}</p>` : "<h4>직접 고른 조합</h4>";
+      const intro = plan ? `<h4>활용 예 · ${esc(plan.n)}</h4>${grades}<p>${highlight(plan.play)}</p>` : "<h4>직접 고른 조합</h4>";
       return `${intro}<dl class="ea-play">${pair.map((id, i) =>
         `<div><dt>${i ? "오른쪽" : "왼쪽"}</dt><dd>${esc(D.spirits[id].play)}</dd></div>`).join("")}</dl>`;
     }
-    return `<h4>${esc(pick.n)}</h4><p>${esc(pick.when)}</p>
+    return `<h4>${esc(pick.n)}</h4>${grades}<p>${esc(pick.when)}</p>
       <dl class="ea-play"><div><dt>추천 능력</dt><dd>${pick.kit.map(esc).join(" · ")}</dd></div>
         <div><dt>운용</dt><dd>${highlight(pick.play)}</dd></div>
         <div class="ea-caution"><dt>주의</dt><dd>${highlight(pick.caution)}</dd></div></dl>`;

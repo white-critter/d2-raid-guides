@@ -3,15 +3,15 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const D = window.D2_EXOTIC_ARMOR, X = window.D2ClassJudge, site = window.D2Site;
-  if (!X || !D?.spirits || !site || !window.D2Csv) {
+  if (!X?.evaluate || !D?.spirits || !site || !window.D2Csv) {
     $("intro-msg").textContent = "판정 자료를 불러오지 못했습니다. 새로고침해 주세요.";
     return;
   }
   const { esc, shortSpirit, spiritRoll, spiritSummary, searchable, matchesText } = site;
-  const builds = window.D2_LINKS?.buildExotics || {};
+  const builds = window.D2_LINKS?.buildExotics || null;
   const PAIRS = "d2_exotic_armor_pairs_v1";
   const CDN = "https://www.bungie.net/common/destiny2_content/";
-  const names = { keep: "남김", hold: "보류", junk: "분해 후보" };
+  const names = { keep: "남김", situational: "조건부", review: "분해 고려", hold: "보류", junk: "중복 여분" };
   const classes = D.items.filter(a => a.cols);
   const view = { job: "", call: "", key: "" };
   function fromDex() {
@@ -28,13 +28,14 @@
   const callCount = (g, call) => g.matches.filter(x => !call || x.call === call).length;
   const total = (list, call = "") => list.reduce((sum, g) => sum + callCount(g, call), 0);
   const isDuplicate = g => g.members.length > 1;
+  const isSingle = g => !g.issue && !isDuplicate(g);
   const same = (a, b) => Number(b) - Number(a);
   const pulse = (text) => {
     clearTimeout(pulse.timer);
     pulse.timer = setTimeout(() => { $("status").textContent = text; }, 220);
   };
   const sync = () => {
-    groups = X.judge(data, D, { builds, saved: new Set(demo ? [] : site.records(PAIRS)) });
+    groups = X.judge(data, D, { builds, focus: $("basis").value, saved: new Set(demo ? [] : site.records(PAIRS)) });
     for (const g of groups) {
       const plan = g.pick || g.example;
       const { a, pair } = g;
@@ -44,12 +45,17 @@
         const [l, r] = texts.map(p => shortSpirit(p.n));
         aliases.push(l + r, r + l);
       }
-      const common = [a.n, a.en, a.slot, D.classes[a.c], ...aliases, titleOf(g), plan?.when, plan?.play,
-        ...(plan?.kit || []), ...site.situationTerms(D.roles, plan?.roles || [], D.classes[a.c]),
+      g.roles = new Set(plan?.roles);
+      if (["S", "A"].includes(g.value?.rating.pvp[0])) g.roles.add("pvp");
+      if (["S", "A"].includes(g.value?.rating.pve[0])) aliases.push("PvE", D.classes[a.c] + " PvE");
+      const assessments = g.value ? Object.values(g.value.rating).map(([, why]) => why) : [];
+      const common = [a.n, a.en, a.slot, D.classes[a.c], ...aliases, titleOf(g), plan?.when, plan?.play, ...assessments,
+        ...(plan?.kit || []), ...site.situationTerms(D.roles, [...g.roles], D.classes[a.c]),
         ...g.links.map(([, b]) => b.n), g.pick && "추천", g.saved && "저장", isDuplicate(g) && "중복",
-        g.issue && "미확인"].filter(Boolean).join("|");
+        isSingle(g) && "단독 한 개만 보유", g.issue && "미확인"].filter(Boolean).join("|");
       for (const x of g.members) {
-        x.search = searchable([common, x.row.id, ...x.protectedBy, X.OWNER[x.row.owner], names[x.call]].join("|"));
+        x.search = searchable([common, x.row.id, ...x.protectedBy, X.OWNER[x.row.owner], names[x.call],
+          x.call === "junk" ? "분해 후보" : ""].join("|"));
       }
     }
   };
@@ -68,26 +74,50 @@
   const survival = sample.picks.find(p => p.n === "고난도 생존") || sample.picks[0];
   $("preview").innerHTML = hero(sample, survival.pair, true) +
     `<div class="cj-example"><h4>${esc(survival.n)}</h4><p>${esc(survival.when)}</p>
-      <div><b class="keep">남김</b><span>장착 중 · 잠금 · 로드아웃</span></div>
-      <div><b class="junk">분해 후보</b><span>두 정신이 같은 금고 속 여분</span></div></div>`;
+      <div><b class="keep">남김</b><span>${shortGrades(X.evaluate(survival))}</span></div>
+      <div><b class="junk">중복 여분</b><span>같은 조합을 남긴 뒤 정리할 장비</span></div></div>`;
 
+  function shortGrades(value) {
+    return value ? Object.entries(value.rating).map(([mode, [grade]]) =>
+      `<span>${X.MODES[mode]} <b data-grade="${grade}">${grade}</b></span>`).join(" · ") : "";
+  }
+
+  // "PvE S"의 S가 영문 장비 이름 일부와 일치하지 않도록 등급 조건을 먼저 분리한다.
+  function gradeSearch(text) {
+    const tests = [];
+    const query = text.replace(/(?:^|\s)(?:(pve|pvp|시련의\s*장)\s*([sabc])(?:\s*등급)?|([sabc])\s*등급)(?=\s|$)/gi,
+      (_, mode, letter, overall) => {
+        tests.push([!mode ? "" : mode.toLowerCase() === "pve" ? "pve" : "pvp", (letter || overall).toUpperCase()]);
+        return " ";
+      }).trim();
+    return { query, accepts: g => tests.every(([mode, grade]) =>
+      (mode ? g.value?.rating[mode][0] : g.value?.grade) === grade) };
+  }
   function recompute() {
-    const query = $("q").value;
+    const { query, accepts } = gradeSearch($("q").value);
+    const singles = $("singles").getAttribute("aria-pressed") === "true";
+    const dupes = $("dupes").getAttribute("aria-pressed") === "true";
+    const picks = $("picks").getAttribute("aria-pressed") === "true";
+    const role = $("role").value;
     const matches = groups.filter(g => {
-      const plan = g.pick || g.example;
       // 상세에는 같은 조합 전체를 남기되 집계·검색식은 실제 조건에 맞는 장비만 사용한다.
       g.matches = g.members.filter(x => matchesText(x.search, query));
-      return (!$("picks").matches('[aria-pressed="true"]') || g.pick) &&
-        (!$("dupes").matches('[aria-pressed="true"]') || isDuplicate(g)) &&
-        (!$("role").value || plan?.roles.includes($("role").value)) && g.matches.length;
+      return (!picks || g.pick) && (!singles || isSingle(g)) && (!dupes || isDuplicate(g)) &&
+        (!role || g.roles.has(role)) && accepts(g) && g.matches.length;
     });
     const byClass = matches.filter(g => !view.job || g.a.c === Number(view.job));
     visible = byClass.filter(g => callCount(g, view.call));
     const order = $("sort").value;
     visible.sort((a, b) => {
+      if (order === "low" || order === "high") {
+        if (!a.value || !b.value) return same(!!a.value, !!b.value);
+        return (a.value.rank - b.value.rank) * (order === "low" ? 1 : -1);
+      }
       if (order === "dupes") {
         const diff = same(!!callCount(a, "junk"), !!callCount(b, "junk")) ||
-          same(isDuplicate(a), isDuplicate(b)) || same(!!a.issue, !!b.issue);
+          same(isDuplicate(a), isDuplicate(b)) || same(!!a.issue, !!b.issue) ||
+          same(!!callCount(a, "review"), !!callCount(b, "review")) ||
+          same(!!callCount(a, "situational"), !!callCount(b, "situational"));
         if (diff) return diff;
       }
       if (order === "picks") {
@@ -107,6 +137,7 @@
       const c = el.dataset.call;
       el.querySelector("b").textContent = total(byClass, c);
       el.setAttribute("aria-pressed", c === view.call);
+      el.disabled = (singles && c === "junk") || (dupes && ["review", "situational"].includes(c));
     }
   }
 
@@ -120,7 +151,7 @@
     return `<li><button type="button" class="dex-item" data-index="${index}"${g.key === view.key ? ' aria-current="true"' : ""}>
       ${icon(g.a.ic, 48)}
       <strong>${esc(pair)}</strong><small>${D.classes[g.a.c]} · ${esc(label)}</small>
-      <span class="cj-counts">${states}</span>
+      <span class="cj-counts">${states}${g.value ? `<span class="cj-short">${shortGrades(g.value)}</span>` : ""}</span>
     </button></li>`;
   }
 
@@ -133,7 +164,7 @@
     const choice = x.forced || "";
     const suffix = g.suffix;
     const target = x.call === "junk" ? ` 끝 번호 <b>${g.anchor.row.id.slice(-suffix)}</b> 장비를 먼저 확인하세요.` : "";
-    const reason = x.reason + target;
+    const reason = esc(x.reason) + target;
     const protect = x.protectedBy.length && (x.forced || r.issue || r.incomplete || r.tag === "junk" || r.tag === "infuse")
       ? `<span class="cj-flags">${x.protectedBy.map(esc).join(" · ")}</span>` : "";
     const stats = g.showStats && r.base?.some(Boolean) ? `<p class="cj-sub">DIM 기본값 · ${r.base.map((v, i) =>
@@ -152,19 +183,49 @@
         ${r.issue ? "" : `<select data-decision="${index}" aria-label="끝 번호 ${r.id.slice(-suffix)} 판정">
           ${[["", "자동 판정"], ["keep", "직접 남김"], ["hold", "직접 보류"]].map(([call, name]) =>
             `<option value="${call}"${choice === call ? " selected" : ""}>${name}</option>`).join("")}</select>`}
-        ${demo ? "" : `<button type="button" class="link-btn" data-one="${index}" aria-label="끝 번호 ${r.id.slice(-suffix)} DIM 검색식 복사">DIM 검색식 복사</button>`}
+        ${demo ? "" : x.call === "review" ?
+          `<button type="button" class="link-btn" data-one="${index}" aria-haspopup="dialog">DIM에서 확인</button>` :
+          `<button type="button" class="link-btn" data-one="${index}" aria-label="끝 번호 ${r.id.slice(-suffix)} DIM 검색식 복사">DIM 검색식 복사</button>`}
       </div>
     </li>`;
   }
 
   const dexUrl = (a, [l, r]) => `../#a=${a.h}&amp;l=${l}&amp;r=${r}&amp;s=4`;
+  function assessment(g) {
+    if (!g.value) return "";
+    const focus = $("basis").value;
+    const entries = Object.entries(g.value.rating);
+    if (focus === "pvp") entries.reverse();
+    const caution = ["review", "situational"].includes(g.members[0].call);
+    const better = X.alternatives(g, groups, focus);
+    return `<section class="cj-assessment" aria-label="활동별 실전 평가">
+      ${caution ? `<p class="cj-caution">분해하면 이 조합이 사라집니다. ${g.members[0].row.mw > 0 ?
+        "걸작에 투자한 재료와 능력치도 확인하세요." : "전투력과 능력치도 확인하세요."}</p>` : ""}
+      <dl class="cj-grades">${entries.map(([mode, [grade, why]]) =>
+        `<div class="cj-grade">
+          <dt><b data-grade="${grade}">${grade}</b> ${X.MODES[mode]} · ${X.GRADES[grade]}${focus === mode ? "<span>판정 기준</span>" : ""}</dt>
+          <dd>${esc(why)}</dd>
+        </div>`).join("")}
+      </dl>
+      ${better.length ? `<div class="cj-alternatives">
+        <strong>한쪽 정신이 같은 내 장비</strong>
+        ${better.map(({ other, mode, grade, shared }) => {
+          const context = mode === "pve" ? "PvE " + D.roles[shared[0]][0] : X.MODES[mode];
+          const pair = other.pair.map(id => shortSpirit(spirit(id))).join(" + ");
+          return `<a href="${dexUrl(g.a, g.pair)}&amp;vs=${other.pair}">${esc(context)} ${grade} · ${esc(pair)} 비교 →</a>`;
+        }).join("")}
+      </div>` : ""}
+    </section>`;
+  }
+
   function usage(g) {
     const { a, pair, pick, links, saved } = g;
     const plan = pick || g.example;
-    const roles = (plan?.roles || []).map(k => esc(D.roles[k][0])).join(" · ");
+    const roles = [...g.roles].map(k => esc(D.roles[k][0])).join(" · ");
     const guide = dexUrl(a, pair);
     const related = links.map(([id, b]) => `<a href="../../builds/#b=${esc(id)}&amp;c=${a.c}">${esc(b.n)}</a>`);
-    const others = groups.filter(other => !other.issue && other.a === a && other !== g);
+    const others = groups.filter(other => !other.issue && other.a === a && other !== g)
+      .sort((x, y) => (y.value?.rank ?? -1) - (x.value?.rank ?? -1));
     return `<section class="cj-guide">
       <div class="cj-heading"><h3>${esc(titleOf(g))}</h3>
         <span>${roles ? roles + " · " : ""}${pick ? "도감 추천" : "활용 예"}${saved ? " · 저장한 조합" : ""}</span>
@@ -183,7 +244,7 @@
         <a class="cj-btn" href="../../armor/${esc(site.outfit(a.c, a.h, pair))}">세트 맞추기</a>
         ${others.length ? `<select id="compare-owned" aria-label="같은 직업의 다른 보유 조합과 비교">
           <option value="">내 다른 조합과 비교</option>${others.map(other =>
-          `<option value="${other.pair}">${esc(other.pair.map(id => shortSpirit(spirit(id))).join(" + "))}</option>`).join("")}
+          `<option value="${other.pair}">${other.value ? other.value.grade + " · " : ""}${esc(other.pair.map(id => shortSpirit(spirit(id))).join(" + "))}</option>`).join("")}
         </select>` : ""}
       </div>
     </section>`;
@@ -208,16 +269,21 @@
     }
     const note = g.issue ? "직접 확인" : isDuplicate(g) ? "같은 조합 " + g.members.length + "개" : "한 개뿐인 조합";
     let summary = "";
+    if (isSingle(g) && g.value) {
+      const label = $("basis").value === "both" ? "두 활동 중 높은 등급" : X.MODES[$("basis").value] + " 기준";
+      summary = `${label} · ${g.value.grade} ${X.GRADES[g.value.grade]}`;
+    }
     if (isDuplicate(g)) {
       const n = g.members.filter(x => x.call === "junk").length;
       const count = callCount(g, view.call);
       summary = count < g.members.length ? `조건에 맞는 ${count}개와 같은 조합을 함께 표시합니다.` :
-        n ? `남길 장비와 대조한 여분 ${n}개` : "분해 후보 없음";
+        n ? `남길 장비와 대조한 여분 ${n}개` : "중복 여분 없음";
     }
     detail.innerHTML = `${hero(g.a, g.pair)}
       <div class="cj-content">
         <div class="cj-heading"><h3>${note}</h3><span>${summary}</span></div>
         <ul class="cj-members">${g.members.map((x, i) => rowView(x, g, i)).join("")}</ul>
+        ${assessment(g)}
         ${g.issue ? `<p class="cj-sub">정신을 확인하지 못한 장비는 중복으로 세지 않습니다. <a href="../#a=${g.a.h}&amp;s=4">도감에서 직접 조합 보기</a></p>` : usage(g)}
         <button type="button" id="to-list" class="cj-btn">조합 목록으로</button>
       </div>`;
@@ -240,12 +306,14 @@
     const alerts = [
       missing && `전체 목록 중 정신 미확인 ${missing}개`,
       data.rows.some(r => r.incomplete) && "일부 열을 확인할 수 없어 해당 장비를 보호합니다.",
-      !window.D2_LINKS && "빌드 자료를 불러오지 못했습니다.",
+      !builds && "빌드 자료를 불러오지 못했습니다.",
+      groups.some(g => !g.issue && !g.value) && "실전 평가가 누락되었습니다. 새로고침해 주세요.",
+      !demo && view.call === "review" && "한 개뿐인 조합입니다. DIM 검색은 상세에서 한 개씩 확인하세요.",
     ].filter(Boolean);
     $("banner").textContent = notice || alerts.join(" · ");
     const call = view.call || "junk";
     const count = total(visible, call);
-    $("find").hidden = demo;
+    $("find").hidden = demo || call === "review" || (call === "junk" && $("singles").getAttribute("aria-pressed") === "true");
     $("find").disabled = !count;
     $("find").textContent = count ? `${names[call]} ${count}개 DIM에서 찾기` : `${names[call]} 없음`;
     list.innerHTML = visible.map(listEntry).join("");
@@ -269,9 +337,10 @@
 
   function resetFilters() {
     Object.assign(view, { job: "", call: "", key: "" });
+    $("basis").value = "both";
     $("sort").value = "dupes";
     $("q").value = $("role").value = "";
-    for (const id of ["picks", "dupes"]) $(id).setAttribute("aria-pressed", "false");
+    for (const id of ["picks", "dupes", "singles"]) $(id).setAttribute("aria-pressed", "false");
   }
 
   function showResults(notice = "") {
@@ -466,17 +535,23 @@
   function searchInDim(one) {
     if (!one && $("find").disabled) return;
     const call = one?.call || view.call || "junk";
-    const batches = X.queries(one ? [{ members: [one] }] : visible.map(g => ({ members: g.matches })), call);
+    const batches = one ? [{ query: X.itemQuery(one), count: 1 }] :
+      X.queries(visible.map(g => ({ members: g.matches })), call);
     if (demo || !batches.length) return;
     const count = batches.reduce((sum, b) => sum + b.count, 0);
     $("query-title").textContent = `DIM에서 ${names[call]} 장비 찾기`;
-    $("scope").textContent = one ? "검색식을 직접 복사하세요." :
+    $("scope").textContent = call === "review" ?
+      `${current().pair.map(spirit).join(" + ")} · 끝 번호 ${one.row.id.slice(-current().suffix)} 한 개를 확인합니다.` :
+      one ? "검색식을 직접 복사하세요." :
       `현재 조건에 맞는 ${names[call]} 장비 ${count}개입니다.${batches.length > 1 ? " 검색식을 하나씩 복사해 확인하세요." : ""}`;
     $("query-list").innerHTML = batches.map((b, i) =>
       `<div><textarea rows="3" aria-label="DIM 검색식 ${i + 1}" spellcheck="false" readonly>${esc(b.query)}</textarea>
       <button type="button" class="cj-btn primary" data-copy>${batches.length > 1 ? (i + 1) + "번 · " + b.count + "개 " : ""}검색식 복사</button></div>`
     ).join("");
-    $("query-guard").hidden = $("query-warning").hidden = call !== "junk";
+    $("query-guard").hidden = $("query-warning").hidden = call !== "junk" && call !== "review";
+    $("query-warning").textContent = call === "review" ?
+      "한 개뿐인 조합입니다. 분해하면 다시 획득해야 합니다. 다른 활동의 쓰임과 능력치도 확인하세요." :
+      "분해하면 방어구 자체가 사라집니다. 남길 장비가 아직 있는지 확인하고 먼저 잠가 두세요.";
     $("queries").showModal();
     $("queries").scrollTop = 0;
   }
@@ -531,12 +606,25 @@
   $("q").oninput = filter;
   $("sort").onchange = filter;
   $("role").onchange = filter;
+  $("basis").onchange = () => {
+    sync();
+    draw();
+  };
   $("filters").addEventListener("click", e => {
     const btn = e.target.closest("button");
     if (!btn) return;
     if ("job" in btn.dataset) view.job = btn.dataset.job;
     else if ("call" in btn.dataset) view.call = btn.dataset.call;
-    else if (btn.id === "dupes" || btn.id === "picks") btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") !== "true");
+    else if (["dupes", "singles", "picks"].includes(btn.id)) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") !== "true");
+      if (btn.id === "dupes") {
+        $("singles").setAttribute("aria-pressed", "false");
+        if (["review", "situational"].includes(view.call)) view.call = "";
+      } else if (btn.id === "singles") {
+        $("dupes").setAttribute("aria-pressed", "false");
+        if (view.call === "junk") view.call = "";
+      }
+    }
     else return;
     filter();
   });
@@ -546,13 +634,14 @@
     const d = el.dataset;
     if ("clear" in d) {
       resetFilters();
+      sync();
       draw();
       $("q").focus();
     } else if ("index" in d) choose(Number(d.index));
     else if ("one" in d) {
       const x = current().members[d.one];
-      const [{ query }] = X.queries([{ members: [x] }], x.call);
-      copy(query, () => { searchInDim(x); return $("query-list").querySelector("textarea"); });
+      if (x.call === "review") searchInDim(x);
+      else copy(X.itemQuery(x), () => { searchInDim(x); return $("query-list").querySelector("textarea"); });
     } else if ("copy" in d && el.closest("#query-list")) {
       const area = el.previousElementSibling;
       copy(area.value, () => area);
