@@ -92,6 +92,8 @@
     aspect-ratio: 16 / 9;
     max-inline-size: 100%;
   }
+  /* 사진이 없는 비활성 단추가 우클릭 제스처의 시작을 막지 않게 한다. */
+  .ea-photo:disabled { pointer-events: none; }
   .ea-photo img { inline-size: 100%; block-size: 100%; object-fit: contain; object-position: right center; }
   .ea-photo::after {
     content: "";
@@ -262,7 +264,19 @@
   }
   .dex-list-wrap .ea-picks-head h2 { font-size: 1.25rem; line-height: 1.4; }
   .dex-list-wrap .ea-picks-head small { margin-inline-start: 5px; color: var(--ink-muted); font-size: 1rem; }
-  @media (min-width: 775px) {
+  /* 낮은 가로 창에서는 목록 두 개를 위아래로 나누면 추천을 한 줄도 밀 수 없다.
+     장비와 추천을 한 칸에서 이어서 스크롤하고 오른쪽 상세는 그대로 둔다. */
+  @media (min-width: 775px) and (max-height: 540px) {
+    .ea .dex-list-wrap:has(> .ea-picks) {
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .ea .dex-list:has(+ .ea-picks), .dex-list-wrap > .ea-picks {
+      flex: none;
+      overflow: visible;
+    }
+  }
+  @media (min-width: 775px) and (height > 540px) {
     .ea .dex-list:has(+ .ea-picks) { flex: none; max-block-size: 38%; }
     .dex-list-wrap > .ea-picks {
       container: suggestions / size;

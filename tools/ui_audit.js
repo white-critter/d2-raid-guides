@@ -5,7 +5,7 @@
 
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
-     await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제
+     await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
      await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditSearch()                    → 통합 검색에서 도감·공략 이름과 구간별 주소 전수 대조
@@ -284,24 +284,55 @@
     const dock = doc.querySelector(".picture-dock");
     const preview = doc.getElementById("pinned-picture");
     const fold = dock.querySelector("[aria-expanded]");
+    const remove = dock.querySelector("div button:first-child");
+    const picker = doc.querySelector(".picture-pick");
+    const pinned = preview.querySelector("img");
+    // 실제 클릭과 같은 순서로 검사하되 고정에 실패해도 링크나 영상은 열지 않는다.
+    let direct = 0;
+    for (const selector of [".dex-filters img", ".dex-item img", "[data-photo] img", ".raid-thumb",
+                            ".video-facade img", ".zoom-trigger img", ".sets img"]) {
+      const img = doc.querySelector(selector);
+      if (!img) continue;
+      direct++;
+      picker.click();
+      const click = new win.MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+      const missed = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        errors.push("원래 동작 실행 " + selector);
+      };
+      img.addEventListener("click", missed);
+      img.dispatchEvent(click);
+      img.removeEventListener("click", missed);
+      if (dock.hidden || preview.hidden || pinned.src !== img.src || picker.getAttribute("aria-pressed") !== "false" ||
+          win.getComputedStyle(pinned).visibility !== "visible") errors.push("그림 선택 " + selector);
+      if (!dock.hidden) {
+        const rect = dock.getBoundingClientRect();
+        if (rect.left < 0 || rect.top < 0 || rect.right > w + 1 || rect.bottom > h + 1) errors.push("고정 위치 " + selector);
+        picker.click();
+        picker.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        if (dock.hidden || pinned.src !== img.src) errors.push("선택 취소 " + selector);
+        remove.click();
+      }
+    }
     const triggers = doc.querySelectorAll(".zoom-trigger");
     const pin = doc.querySelector("#lightbox .picture-pin");
     for (const trigger of triggers) {
       const img = trigger.querySelector("img");
       trigger.click();
       pin.click();
-      if (dock.hidden || preview.hidden || preview.querySelector("img").src !== img.src) {
+      if (dock.hidden || preview.hidden || pinned.src !== img.src) {
         errors.push(img.src);
         break;
       }
       fold.click();
-      if (!preview.hidden) errors.push("접기 " + img.src);
+      if (!preview.hidden || fold.getAttribute("aria-expanded") !== "false") errors.push("접기 " + img.src);
       fold.click();
-      if (preview.hidden) errors.push("펼치기 " + img.src);
-      dock.querySelector("div button:first-child").click();
+      if (preview.hidden || fold.getAttribute("aria-expanded") !== "true") errors.push("펼치기 " + img.src);
+      remove.click();
       if (!dock.hidden) errors.push("해제 " + img.src);
     }
-    return { url, overflowX, pictures: triggers.length, errors };
+    return { url, overflowX, pictures: triggers.length, direct, errors };
   };
   window.uiAuditHub = async (w, h, fontSize) => {
     await window.uiAudit("../", w, h, 0);
@@ -346,6 +377,12 @@
     };
     for (const a of win.D2_EXOTIC_ARMOR.items.filter(item => item.cols)) {
       doc.querySelector(`[data-a="${a.h}"]`).click();
+      const wrap = doc.querySelector(".dex-list-wrap");
+      if (win.getComputedStyle(wrap).overflowY === "auto") {
+        const box = wrap.getBoundingClientRect();
+        const row = wrap.querySelector(".dex-item[aria-current]").getBoundingClientRect();
+        if (row.top < box.top - 1 || row.bottom > box.bottom + 1) throw Error(a.n + " 선택 직후 장비가 가려집니다.");
+      }
       for (const pick of a.picks) {
         doc.querySelector(`.ea-picks [data-pair="${pick.pair}"]`).click();
         await frame();

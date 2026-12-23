@@ -227,12 +227,12 @@ dialog.site-popup::backdrop { background: #040612cf; }
   background: var(--accent-goal);
   color: var(--on-accent);
 }
-.picking-picture :is(main,footer) img {
+.picking-picture :is(main, footer, .dex-filters, #ea-compare, #pair-compare) img {
   cursor: crosshair;
   outline: 2px solid var(--accent-goal);
   outline-offset: -2px;
+  &:hover { outline-width: 4px; }
 }
-.picking-picture :is(main,footer) img:hover { outline-width: 4px; }
 @media (max-width: 1494px) {
   .picture-pick { padding: 0; inline-size: 38px; }
   .picture-pick span { display: none; }
@@ -272,16 +272,22 @@ dialog.site-popup::backdrop { background: #040612cf; }
   inline-size: min(clamp(380px, 37vi, 720px), 100dvi - 2 * var(--edge) - 12px);
 }
 .picture-dock.is-icon #pinned-picture { inline-size: auto; }
-.picture-dock.is-icon #pinned-picture img { max-block-size: min(180px, 35dvb); }
+.picture-dock.is-icon #pinned-picture img {
+  max-block-size: min(180px, 35dvb, var(--available-height));
+}
 #pinned-picture img {
+  --available-height: calc(100dvb - var(--bar-bottom) - 2 * var(--edge) - 62px);
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: min(52dvb, 100dvb - var(--bar-bottom) - 2 * var(--edge) - 56px);
+  max-block-size: min(52dvb, var(--available-height));
   border-radius: inherit;
   object-fit: contain;
 }
+/* 실제로 넘치지 않는 창에서는 스크롤이 뒤로 전달되는 브라우저도 있다. */
 html:has(.picture-full[open]) { overflow: hidden; }
+dialog.picture-full, .picture-full::backdrop { overscroll-behavior: contain; }
+.picture-full::backdrop { overflow: hidden; }
 dialog.picture-full {
   position: fixed;
   inset: 0;
@@ -313,6 +319,14 @@ dialog.picture-full {
   border-color: var(--border-strong);
 }
 .picture-full button:focus-visible { outline-offset: -3px; }
+@media (any-pointer: coarse) {
+  .picture-pick { min-inline-size: 49px; min-block-size: 49px; }
+  .picture-dock div button { min-block-size: 44px; }
+  /* 닫기 단추가 문양표 맨 위의 글자나 기호를 덮지 않게 한다. */
+  .picture-full button { display: flex; flex-direction: column; }
+  .picture-full span { position: static; align-self: end; margin: 4px; }
+  .picture-full img { min-block-size: 0; }
+}
 @media (max-width: 480px) {
   .picture-dock div button { padding-inline: 5px; }
   .picture-dock div button:last-child { min-inline-size: 5.8em; }

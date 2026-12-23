@@ -742,7 +742,11 @@
     if (picksInList) {
       document.querySelector(".dex-list-wrap > .ea-picks")?.remove();
       $("list").insertAdjacentHTML("afterend", recommendations(a));
-      revealPick();
+      // 낮은 두 열 창은 장비와 추천이 한 스크롤 영역이다. 장비를 고른 직후에
+      // 추천까지 자동으로 내려가면 정작 선택한 장비가 화면 밖으로 밀린다.
+      if (getComputedStyle($("list").parentElement).overflowY === "auto") {
+        $("list").querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      } else revealPick();
     }
     const planner = a.cols && !picksInList;
     const content = (a.cols ? combo(a) : a.aeon ? aeon() : effect(a)) + references;
@@ -959,7 +963,8 @@
     }
   });
   document.addEventListener("error", (e) => {
-    if (!(e.target instanceof HTMLImageElement)) return;
+    // 고정 창은 공통 스크립트가 실패를 처리하고 같은 img를 다음 그림에도 쓴다.
+    if (!(e.target instanceof HTMLImageElement) || !e.target.closest("main, #viewer, #ea-compare, #pair-compare")) return;
     const button = e.target.closest("[data-photo]");
     if (button) {
       button.disabled = true;

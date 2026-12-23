@@ -2422,7 +2422,7 @@
     .video-grid:has(> :nth-child(3):last-child),
     .red-border-panel,
     .catalyst-panel {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .challenge-grid:has(> :nth-child(5):last-child) > * {

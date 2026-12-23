@@ -321,7 +321,10 @@
   const bar = document.querySelector(".topbar-nav");
   function syncDock() {
     if (!bar) return;
-    const height = getComputedStyle(bar).position === "sticky" ? bar.getBoundingClientRect().height : 0;
+    // 한 열에서는 상단 바도 스크롤된다. 맨 위로 돌아왔을 때 그림 교체 단추가
+    // 가려지지 않도록 첫 줄만 비워 두고, 스크롤 중에는 고정 창을 움직이지 않는다.
+    const rect = bar.getBoundingClientRect();
+    const height = getComputedStyle(bar).position === "static" ? picker.getBoundingClientRect().bottom - rect.top : rect.height;
     dock.style.setProperty("--bar-bottom", Math.ceil(height) + "px");
   }
   if (bar) new ResizeObserver(syncDock).observe(bar);
@@ -343,9 +346,15 @@
   const imageUrl = img => (img.srcset && img.currentSrc) || img.src;
   function pinPicture(image) {
     const src = imageUrl(image);
-    if (!src) return;
+    if (!src || (image.complete && !image.naturalWidth)) {
+      announce("그림을 불러올 수 없습니다.");
+      return;
+    }
     syncDock();
-    pinned.alt = image.alt || image.title || image.closest("[title]")?.title || "고정한 그림";
+    pinned.alt = image.alt || image.closest("[title]")?.title ||
+      image.closest(".fchip, .ea-spirit")?.textContent.trim() ||
+      image.closest("label")?.querySelector("select")?.selectedOptions[0]?.textContent ||
+      image.closest(".dex-item")?.querySelector("strong")?.textContent || "고정한 그림";
     preview.setAttribute("aria-label", pinned.alt + " 크게 보기");
     dock.classList.toggle("is-icon", image.width <= 128 && image.height <= 128 && !image.closest(".zoom-trigger"));
     pinned.src = src;
@@ -364,42 +373,57 @@
     const full = document.createElement("dialog");
     full.className = "picture-full";
     full.setAttribute("aria-label", pinned.alt);
-    full.innerHTML = '<button type="button" aria-label="그림 닫기"><span>닫기 <kbd>Esc</kbd></span></button>';
+    full.innerHTML = '<button type="button" autofocus aria-label="그림 닫기"><span>닫기 <kbd>Esc</kbd></span></button>';
     full.firstElementChild.append(pinned.cloneNode());
     full.addEventListener("click", () => full.close());
-    full.addEventListener("close", () => {
-      full.remove();
-      preview.focus({ preventScroll: true });
-    });
+    full.addEventListener("close", () => full.remove());
     document.body.append(full);
     full.showModal();
   });
 
   // 고를 때만 기본 클릭을 대신한다. 드래그, 우클릭, 스크롤은 브라우저에 맡긴다.
-  function picking(on) {
-    picker.setAttribute("aria-pressed", String(on));
-    document.body.classList.toggle("picking-picture", on);
-    dock.hidden = on || !pinned.hasAttribute("src");
-    if (on) announce("고정할 그림을 누르세요. 다른 곳을 누르면 취소됩니다.");
+  let activePicker;
+  function picking(button) {
+    activePicker?.setAttribute("aria-pressed", "false");
+    activePicker = button;
+    activePicker?.setAttribute("aria-pressed", "true");
+    document.body.classList.toggle("picking-picture", !!button);
+    dock.hidden = !!button || !pinned.hasAttribute("src");
+    if (button) announce("고정할 그림을 누르세요. 다른 곳을 누르면 취소됩니다.");
     else {
       const notice = document.getElementById("site-toast");
       if (notice) notice.textContent = "";
     }
   }
-  picker.addEventListener("click", () => picking(!document.body.classList.contains("picking-picture")));
+  // 비교창을 연 동안에는 본문의 고정 단추를 누를 수 없다.
+  for (const panel of document.querySelectorAll("#ea-compare, #pair-compare")) {
+    panel.querySelector(".ea-bar [data-close]").before(picker.cloneNode(true));
+    panel.addEventListener("close", () => {
+      if (!panel.open && panel.contains(activePicker)) picking(null);
+    });
+  }
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && document.body.classList.contains("picking-picture")) picking(false);
+    if (e.key === "Escape" && activePicker && !e.isComposing) {
+      e.preventDefault();
+      picking(null);
+    }
   });
   document.addEventListener("click", e => {
-    if (!document.body.classList.contains("picking-picture") || picker.contains(e.target) ||
-        e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const target = e.target.closest("img, .zoom-trigger, .video-facade, [data-photo]") ||
-      (e.detail === 0 && e.target.closest("button, a"));
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !(e.target instanceof Element)) return;
+    const button = e.target.closest(".picture-pick");
+    if (button) {
+      picking(button === activePicker ? null : button);
+      return;
+    }
+    if (!activePicker) return;
+    const target = e.target.closest("img, .zoom-trigger, .video-facade, [data-photo], .fchip") ||
+      (e.detail === 0 && e.target.closest("button, a, summary"));
     const image = target && (target.matches("img") ? target : target.querySelector("img"));
-    picking(false);
-    if (!image || !image.closest("main, footer")) return;
+    picking(null);
+    if (!image?.closest("main, footer, .dex-filters, #ea-compare, #pair-compare")) return;
     e.preventDefault();
     e.stopPropagation();
+    image.closest("dialog")?.close();
     pinPicture(image);
   }, true);
 
@@ -441,6 +465,7 @@
         document.querySelector("dialog[open]") || e.target.isContentEditable) return;
     if (!e.altKey && (e.target.matches("input,textarea,select") || document.getElementById("q"))) return;
     e.preventDefault();
+    if (activePicker) picking(null);
     if (hub && !e.altKey) {
       hub.focus();
       hub.select();

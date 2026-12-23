@@ -38,7 +38,8 @@ SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
 VER = "20261223a"
-GUIDE_CSS_VER = "20261223a"
+GUIDE_CSS_VER = "20261223c"
+SITE_VER = "20261223c"
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -717,8 +718,8 @@ class Page:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
 <link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
-<link rel="stylesheet" href="../../assets/site.css?v={VER}" />
-<script src="../../assets/site.js?v={VER}" defer></script>
+<link rel="stylesheet" href="../../assets/site.css?v={SITE_VER}" />
+<script src="../../assets/site.js?v={SITE_VER}" defer></script>
 <script src="../../assets/guide.js?v={VER}" defer></script>{extra_assets}
 </head>
 <body data-storage-key="{key}">
