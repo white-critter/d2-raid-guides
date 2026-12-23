@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/osteo-striga.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>뼈의 식시귀 캠페인 보상 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="뼈의 식시귀 획득 공략. 마녀 여왕 캠페인을 마치면 제작 패턴이 열립니다. 화성의 거주지에서 뼈의 식시귀를 형성한 뒤 무기 레벨 10에 촉매제를 끼우세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="뼈의 식시귀 공략 — 데스티니 가디언즈 캠페인 보상" />
+<meta property="og:description" content="뼈의 식시귀 획득 공략. 마녀 여왕 캠페인을 마치면 제작 패턴이 열립니다. 화성의 거주지에서 뼈의 식시귀를 형성한 뒤 무기 레벨 10에 촉매제를 끼우세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/osteo-striga/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/osteo-striga/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261223a" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261223c" />
+<link rel="stylesheet" href="../../assets/site.css?v=20261223c" />
+<script src="../../assets/site.js?v=20261223c" defer></script>
+<script src="../../assets/guide.js?v=20261223a" defer></script>
+</head>
+<body data-storage-key="d2_mission_osteo_striga_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">뼈의 식시귀</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">제작 메뉴</a>
+<a href="#sec-step-1">첫 제작</a>
+<a href="#sec-step-2">촉매제</a>
+<a href="#sec-chests">제작 확인</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+<a href="#sec-sources">출처</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/9</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경이 기관단총 뼈의 식시귀 · 번지">
+<img src="./images/weapon.jpg" alt="경이 기관단총 뼈의 식시귀" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">마녀 여왕 · 무기 제작</span>
+</div>
+<h1>뼈의 식시귀 캠페인 보상 공략</h1>
+<p class="hero-desc">캠페인 완료로 열리는 보상은 제작 패턴입니다. 화성의 성물에서 무기를 직접 만들고, 같은 무기를 레벨 10까지 키운 뒤 재형성하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">난이도</span>
+<strong>일반으로 가능</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">마지막 임무</span>
+<strong>의식</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">제작 위치</span>
+<strong>화성의 거주지</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">촉매제</span>
+<strong>무기 레벨 10</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>캠페인과 패턴 확인</h2>
+<p class="section-lead">마녀 여왕 캠페인을 ‘의식’까지 완료하세요. 이미 패턴이 열려 있다면 곧장 성물로 가면 됩니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>첫 획득</h3>
+<ul class="bullet-list">
+<li>마녀 여왕 캠페인은 일반 난이도로 마쳐도 됩니다. 전설 난이도 완료나 디럭스 에디션을 따로 요구하지 않습니다.</li>
+<li>수집품의 패턴 및 촉매제에서 기관단총 항목을 열고 <strong>뼈의 식시귀</strong>가 해제됐는지 확인하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>제작 준비</h3>
+<ul class="bullet-list">
+<li>사바툰의 왕좌 세계 지도를 열어 화성의 <strong>거주지</strong>로 이동하세요. 건물 안 계단을 내려가면 가운데 넓은 성물이 있습니다.</li>
+<li>처음 무기를 만든다면 마녀 여왕 도입부의 성물 안내부터 완료하세요. 물리 무기 칸은 한 자리 비워 두세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>형성과 재형성</h2>
+<p class="section-lead">최초 제작과 촉매제 장착은 같은 곳의 다른 메뉴에서 합니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">뼈의 식시귀 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">패턴</th>
+<td>마녀 여왕 캠페인 완료</td>
+<td>성물에서 무기를 만들 수 있게 됩니다.</td>
+</tr>
+<tr>
+<th scope="row">형성</th>
+<td>새 무기를 만들 때</td>
+<td>기관단총 목록에서 노란색 뼈의 식시귀를 선택합니다.</td>
+</tr>
+<tr>
+<th scope="row">재형성</th>
+<td>만든 무기를 바꿀 때</td>
+<td>소지품에 있는 뼈의 식시귀를 골라 촉매제를 넣습니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>화성의 성물에서 형성하기</h2>
+<p class="section-lead">거주지 안쪽으로 내려가 양쪽으로 길게 뻗은 작업대 중앙에 서세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">성물에서 <mark>형성 → 기관단총 → 뼈의 식시귀</mark>를 고르세요.</p>
+<p class="key-roles">혼자 진행 · 캠페인 완료와 제작 패턴 확인</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">캠페인 마무리</span>
+<span class="key-step-desc">의식까지 마치고 패턴 해제 확인</span>
+</li>
+<li>
+<span class="key-step-title">거주지로 이동</span>
+<span class="key-step-desc">안쪽 계단 아래 성물 중앙에 접근</span>
+</li>
+<li>
+<span class="key-step-title">형성 선택</span>
+<span class="key-step-desc">주 무기에서 기관단총 목록 열기</span>
+</li>
+<li>
+<span class="key-step-title">조립 확정</span>
+<span class="key-step-desc">열린 속성을 모두 고르고 오른쪽 끝에서 제작</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>패턴이 잠겨 있으면 캠페인의 미완료 임무를 확인하세요.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>거주지 · 성물 · 형성</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">화성 거주지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="화성 거주지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-1-v1" aria-selected="true" tabindex="0">성물 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-1-v2" aria-selected="false" tabindex="-1">가까이 보기</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="계단을 내려오면 정면에 보이는 성물 작업대 · JVIT">
+<img src="./images/relic.webp" alt="계단을 내려오면 정면에 보이는 성물 작업대" class="zoomable-img" width="1280" height="720" />
+</button>
+<figcaption>계단을 내려오면 정면에 보이는 성물 작업대 · JVIT (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="작업대 중앙의 상호작용 지점 · 비겜홀리">
+<img src="./images/shape0.webp" alt="작업대 중앙의 상호작용 지점" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>작업대 중앙의 상호작용 지점 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">성물의 형성 메뉴</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="성물의 형성 메뉴 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-2-v1" aria-selected="true" tabindex="0">형성</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-2-v2" aria-selected="false" tabindex="-1">기관단총</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-2-v3" aria-selected="false" tabindex="-1">속성 선택</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="새 무기를 만들 때 쓰는 왼쪽 형성 메뉴 · 비겜홀리">
+<img src="./images/menuko.webp" alt="새 무기를 만들 때 쓰는 왼쪽 형성 메뉴" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>새 무기를 만들 때 쓰는 왼쪽 형성 메뉴 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="주 무기 탭의 기관단총을 누르면 나오는 뼈의 식시귀 · 비겜홀리">
+<img src="./images/selko.webp" alt="주 무기 탭의 기관단총을 누르면 나오는 뼈의 식시귀" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>주 무기 탭의 기관단총을 누르면 나오는 뼈의 식시귀 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="고유 속성부터 오른쪽으로 칸을 채우는 제작 화면 · 비겜홀리">
+<img src="./images/shape.webp" alt="고유 속성부터 오른쪽으로 칸을 채우는 제작 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>고유 속성부터 오른쪽으로 칸을 채우는 제작 화면 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="H0PXmrhR2wo" data-yt-start="0" data-caption="성물에서 처음 제작하는 순서 · 출시 당시 영상으로 메뉴 위치만 참고하세요. (비겜홀리(vg홀리))">
+<img src="./images/yt_H0PXmrhR2wo.jpg" alt="성물에서 처음 제작하는 순서 · 출시 당시 영상으로 메뉴 위치만 참고하세요. 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>성물에서 처음 제작하는 순서 · 출시 당시 영상으로 메뉴 위치만 참고하세요. · 2022년 영상 · <a href="https://www.youtube.com/watch?v=H0PXmrhR2wo" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리(vg홀리))</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">처음 만드는 경우</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">패턴이 안 보이는 경우</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>성물 중앙과 상호작용하고 왼쪽의 <strong>형성</strong>을 여세요. 주 무기 탭의 기관단총 목록에서 뼈의 식시귀를 선택합니다.</li>
+<li>맨 왼쪽의 빈 프레임 소켓부터 사용 가능한 속성을 하나씩 고르세요. 오른쪽 끝의 무기 모양을 길게 눌러 제작을 확정합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>진행 중인 마녀 여왕 캠페인 목표가 남았는지 확인하세요. 마지막 임무만 따로 다시 한 기록과 전체 캠페인 완료 기록은 다를 수 있습니다.</li>
+<li><a href="../vox-obscura/">어슴푸레한 목소리</a>의 보상은 사망한 전령입니다. 뼈의 식시귀 패턴은 마녀 여왕 캠페인 완료로 열립니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>이미 만든 무기가 있다면 새로 형성할 때 레벨 1부터 시작합니다. 촉매제를 넣을 무기는 다음 단계에서 재형성하세요.</li>
+<li>출시 당시 영상에 나온 구매 조건과 재료가 바뀌었습니다. 필요한 수량은 현재 성물의 제작 확인창에서 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-step-2" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2단계</span>
+<div>
+<h2>레벨 10 무기에 촉매제 넣기</h2>
+<p class="section-lead">처음 만든 뼈의 식시귀를 사용해 레벨을 올립니다. 레벨을 올린 바로 그 무기를 성물로 가져가세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">무기 레벨 10을 달성한 뼈의 식시귀에 <mark>촉매제를 넣고 재형성</mark>하세요.</p>
+<p class="key-roles">개인 진행 · 제작한 무기를 소지품에 보관</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">무기 레벨 10</span>
+<span class="key-step-desc">적 처치와 활동 완료로 무기 경험치 획득</span>
+</li>
+<li>
+<span class="key-step-title">장착 해제</span>
+<span class="key-step-desc">다른 물리 무기를 장착하고 원본은 소지</span>
+</li>
+<li>
+<span class="key-step-title">재형성 선택</span>
+<span class="key-step-desc">키워 둔 뼈의 식시귀와 촉매제 선택</span>
+</li>
+<li>
+<span class="key-step-title">변경 확정</span>
+<span class="key-step-desc">오른쪽 끝을 누르고 상세 화면에서 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>새로 형성하면 기존 무기의 레벨을 이어받지 못합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>레벨 10 · 재형성 · 촉매제</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">촉매제 적용 순서</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="촉매제 적용 순서 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-3-v1" aria-selected="true" tabindex="0">무기 레벨</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-3-v2" aria-selected="false" tabindex="-1">재형성</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-osteo-striga-3-v3" aria-selected="false" tabindex="-1">촉매제 선택</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="무기 상세 화면의 무기 레벨과 레벨 올리기 메뉴 · JVIT">
+<img src="./images/lv.webp" alt="무기 상세 화면의 무기 레벨과 레벨 올리기 메뉴" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>무기 상세 화면의 무기 레벨과 레벨 올리기 메뉴 · JVIT (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기존 무기를 고른 재형성 화면의 마지막 속성 칸 · 비겜홀리">
+<img src="./images/reshape.webp" alt="기존 무기를 고른 재형성 화면의 마지막 속성 칸" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>기존 무기를 고른 재형성 화면의 마지막 속성 칸 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-osteo-striga-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="뼈의 식시귀 촉매제 선택 위치 · 재료는 출시 당시 기준 · 비겜홀리">
+<img src="./images/catalyst.webp" alt="뼈의 식시귀 촉매제 선택 위치 · 재료는 출시 당시 기준" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>뼈의 식시귀 촉매제 선택 위치 · 재료는 출시 당시 기준 · 비겜홀리 (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="YWPbO_gKtqk" data-yt-start="0" data-caption="무기 레벨 올리기와 촉매제 재형성 과정 (JVIT)">
+<img src="./images/yt_YWPbO_gKtqk.jpg" alt="무기 레벨 올리기와 촉매제 재형성 과정 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>무기 레벨 올리기와 촉매제 재형성 과정 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=YWPbO_gKtqk" target="_blank" rel="noopener">YouTube에서 열기</a> (JVIT)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-2-1" aria-selected="true" tabindex="0">레벨 올리기</button>
+<button type="button" role="tab" id="tab-step-2-2" aria-selected="false" tabindex="-1">재형성하기</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>무기를 장착하고 적을 처치하거나 활동을 마치세요. 재료가 충분하면 무기 상세 화면에서 레벨을 직접 올려도 됩니다.</li>
+<li>기준은 <strong>제작 무기 자체의 레벨 10</strong>입니다. 수호자 등급과 전투력은 이 조건에 포함되지 않습니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-2-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>무기를 장착 해제한 상태로 가지고 성물에 가세요. 재형성에서 뼈의 식시귀를 누르고 촉매제 칸을 선택합니다.</li>
+<li>촉매제만 바꾸려면 다른 속성은 그대로 두세요. 제작을 확정한 뒤 무기 상세 화면과 촉매제 업적을 확인합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>소지품에 같은 무기가 여러 자루라면 재형성 화면에서 무기 레벨을 다시 확인하세요.</li>
+<li>촉매제를 골랐더라도 마지막 제작 확정 전에 화면을 닫으면 적용되지 않습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>제작을 마친 뒤 확인할 두 가지</h2>
+<p class="section-lead">형성을 끝낸 뒤와 재형성을 끝낸 뒤의 목표를 구분하세요.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3 data-complete="chest-1">제작한 무기 확인</h3>
+<p>물리 무기 칸에서 뼈의 식시귀를 확인하고 실수로 분해하지 않도록 잠가 두세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="처음 만든 뼈의 식시귀의 상세 화면 · 비겜홀리">
+<img src="./images/pattern.webp" alt="처음 만든 뼈의 식시귀의 상세 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-2">촉매제 적용 확인</h3>
+<p>재형성한 무기의 촉매제 칸을 확인하세요. 독 피해로 적을 처치하면 탄약이 탄창 한도를 넘어 채워집니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">패턴과 촉매제는 각각 별도 항목으로 기록됩니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">패턴</span>
+<h3>뼈의 식시귀</h3>
+</div>
+<p><strong>조건:</strong> 이 패턴은 "마녀 여왕" 캠페인을 완료하면 잠금 해제됩니다.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 마녀 여왕의 전체 캠페인을 완료한 뒤 성물에서 패턴을 선택하세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>뼈의 식시귀 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 촉매제를 삽입하고 뼈의 식시귀를 재형성하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 레벨 10에 새로 열린 촉매제 칸을 선택하고 변경을 확정하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘뼈의 식시귀’ 획득과 강화</h2>
+<p class="section-lead">성물에서 완성한 무기는 물리 무기 칸으로 들어갑니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="뼈의 식시귀 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="뼈의 식시귀 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>뼈의 식시귀 (물리 경이 기관단총)</h3>
+<p>마녀 여왕을 완료하고 거주지의 성물에서 형성하세요.</p>
+<ul class="bullet-list">
+<li>촉매제는 무기 레벨 10부터 같은 성물에서 재형성해 넣습니다.</li>
+<li><strong>울부짖는 무리:</strong> 대상으로 지정한 적을 추적하는 지각이 있는 독성 투사체를 연속으로 발사합니다.</li>
+<li><strong>독성 과부하:</strong> 결정타를 기록하거나 정밀 공격을 연속으로 적중시키면 폭발을 일으켜 주위의 대상에게 강력한 오염을 가합니다.</li>
+</ul>
+<p><a href="../../weapons/#w=46524085">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>뼈의 식시귀 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 9 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 화성의 성물에서 형성하기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-2" /><span>2단계 · 레벨 10 무기에 촉매제 넣기</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>제작 확인 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>제작한 무기 확인</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>촉매제 적용 확인</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-403175710" /><span>뼈의 식시귀</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-494981303" /><span>뼈의 식시귀 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;뼈의 식시귀&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>무기 레벨 10 달성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-2" /><span>촉매제 장착 후 재형성 완료</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Destiny 2 Wiki · 캠페인 난이도와 패턴 해제:</strong> <a href="https://d2.destinygamewiki.com/wiki/Osteo_Striga" target="_blank" rel="noopener noreferrer">https://d2.destinygamewiki.com/wiki/Osteo_Striga</a></li>
+<li><strong>Destiny 2 Wiki · 무기 레벨 10과 재형성 조건:</strong> <a href="https://d2.destinygamewiki.com/wiki/Osteo_Striga_Catalyst" target="_blank" rel="noopener noreferrer">https://d2.destinygamewiki.com/wiki/Osteo_Striga_Catalyst</a></li>
+<li><strong>비겜홀리(vg홀리) · 한국어 형성·재형성 화면 및 수정된 구매 조건:</strong> <a href="https://www.youtube.com/watch?v=H0PXmrhR2wo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=H0PXmrhR2wo</a></li>
+<li><strong>JVIT · 성물 위치와 무기 레벨 올리기:</strong> <a href="https://www.youtube.com/watch?v=YWPbO_gKtqk" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=YWPbO_gKtqk</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

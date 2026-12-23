@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/missions/tractor-cannon.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>트랙터 대포 숨겨진 상자 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="트랙터 대포 획득 공략. 발사 기지 평원에서 쇼 한에게 메이브의 열쇠를 받으세요. 착륙 지점 아래 방의 파란 보관함을 열면 트랙터 대포가 나옵니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="트랙터 대포 공략 — 데스티니 가디언즈 숨겨진 상자" />
+<meta property="og:description" content="트랙터 대포 획득 공략. 발사 기지 평원에서 쇼 한에게 메이브의 열쇠를 받으세요. 착륙 지점 아래 방의 파란 보관함을 열면 트랙터 대포가 나옵니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/missions/tractor-cannon/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/missions/tractor-cannon/images/weapon.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261223a" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261223c" />
+<link rel="stylesheet" href="../../assets/site.css?v=20261223c" />
+<script src="../../assets/site.js?v=20261223c" defer></script>
+<script src="../../assets/guide.js?v=20261223a" defer></script>
+</head>
+<body data-storage-key="d2_mission_tractor_cannon_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#secrets" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">트랙터 대포</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">야영지</a>
+<a href="#sec-step-1">열쇠와 상자</a>
+<a href="#sec-chests">보상 확인</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">경이/강화</a>
+<a href="#sec-checklist">체크리스트</a>
+<a href="#sec-sources">출처</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/7</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공허 경이 산탄총 트랙터 대포 · 번지">
+<img src="./images/weapon.jpg" alt="공허 경이 산탄총 트랙터 대포" class="zoomable-img" fetchpriority="high" width="1920" height="1080" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">발사 기지 · 야영지 탐색</span>
+</div>
+<h1>트랙터 대포 숨겨진 상자 공략</h1>
+<p class="hero-desc">쇼 한과 마주 본 채 뒤를 돌아 야영지 안으로 들어가세요. 방 안의 파란 상자에서 무기를 받고 업적의 기념비에서 전설적 표식을 따로 챙길 수 있습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>혼자 가능</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">시작 위치</span>
+<strong>평원</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">필요한 물품</span>
+<strong>메이브의 열쇠</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">경이 보상</span>
+<strong>트랙터 대포</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>평원에 착륙하기</h2>
+<p class="section-lead">발사 기지 지도의 남쪽에서 쇼 한 표시를 찾으세요. 상자는 같은 야영지 안에 있습니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>출발 전</h3>
+<ul class="bullet-list">
+<li>목적지에서 발사 기지의 <strong>평원</strong>으로 이동하세요. 착륙한 자리에서 낮은 곳으로 내려가면 쇼 한이 보입니다.</li>
+<li>무기를 바로 확인할 수 있게 중화기 칸에 한 자리를 비워 두세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>열쇠가 안 보일 때</h3>
+<ul class="bullet-list">
+<li>쇼 한의 물품 목록과 이미 받은 메이브의 열쇠가 있는지 확인하세요. 도입부를 진행 중이라면 안내 중인 떠오르는 수호자를 마치고 다시 대화해 보세요.</li>
+<li>공짜 열쇠 업적이 끝난 수호자는 수집품에서 트랙터 대포의 해제 여부부터 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>열쇠와 상자 구분하기</h2>
+<p class="section-lead">쇼 한에게서 가져갈 것은 열쇠입니다. 무기는 근처의 상자 안에 있습니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">트랙터 대포 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">메이브의 열쇠</th>
+<td>쇼 한과 대화</td>
+<td>야영지 보관함을 여는 물품</td>
+</tr>
+<tr>
+<th scope="row">메이브의 보관함</th>
+<td>착륙 지점 아래 방</td>
+<td>정면에 초록색 잠금장치가 있는 파란 상자</td>
+</tr>
+<tr>
+<th scope="row">공짜 열쇠</th>
+<td>보관함을 연 뒤</td>
+<td>업적의 기념비에서 전설적 표식 10개 수령</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-step-1" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1단계</span>
+<div>
+<h2>쇼 한에게 열쇠를 받아 보관함 열기</h2>
+<p class="section-lead">쇼 한이 서 있는 곳에서 입구까지는 몇 걸음입니다. 야영지 바깥으로 나갈 필요가 없습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>메이브의 열쇠</mark>로 착륙 지점 아래의 파란 상자를 여세요.</p>
+<p class="key-roles">혼자 진행 · 각자 열쇠를 받고 상자 열기</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">평원에 착륙</span>
+<span class="key-step-desc">남쪽 착륙 지점에서 쇼 한에게 이동</span>
+</li>
+<li>
+<span class="key-step-title">열쇠 받기</span>
+<span class="key-step-desc">쇼 한에게 메이브의 열쇠 수령</span>
+</li>
+<li>
+<span class="key-step-title">돌아서기</span>
+<span class="key-step-desc">착륙 지점 아래 열린 철문으로 진입</span>
+</li>
+<li>
+<span class="key-step-title">상자 열기</span>
+<span class="key-step-desc">파란 보관함을 열고 중화기 칸 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>같은 방에 있는 둥근 상자와 헷갈리기 쉽습니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>쇼 한 · 철문 · 파란 상자</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">쇼 한과 야영지</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="쇼 한과 야영지 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-tractor-cannon-1-v1" aria-selected="true" tabindex="0">착륙 지점</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-tractor-cannon-1-v2" aria-selected="false" tabindex="-1">열쇠 수령</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-tractor-cannon-1-v3" aria-selected="false" tabindex="-1">방 입구</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-tractor-cannon-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="발사 기지 남쪽 평원에 있는 쇼 한의 지도 표시 · 360GameTV">
+<img src="./images/map.webp" alt="발사 기지 남쪽 평원에 있는 쇼 한의 지도 표시" class="zoomable-img" width="1920" height="1080" />
+</button>
+<figcaption>발사 기지 남쪽 평원에 있는 쇼 한의 지도 표시 · 360GameTV (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-tractor-cannon-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="쇼 한이 건네는 메이브의 열쇠 · 360GameTV">
+<img src="./images/key.webp" alt="쇼 한이 건네는 메이브의 열쇠" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>쇼 한이 건네는 메이브의 열쇠 · 360GameTV (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-tractor-cannon-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="쇼 한 맞은편 컨테이너 옆에 열린 큰 철문 · 360GameTV">
+<img src="./images/entrance.webp" alt="쇼 한 맞은편 컨테이너 옆에 열린 큰 철문" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>쇼 한 맞은편 컨테이너 옆에 열린 큰 철문 · 360GameTV (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">보관함 위치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="보관함 위치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-tractor-cannon-2-v1" aria-selected="true" tabindex="0">방 전체</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-tractor-cannon-2-v2" aria-selected="false" tabindex="-1">잠금장치</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-tractor-cannon-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방 안의 두 상자 중 오른쪽에 놓인 네모난 보관함 · 360GameTV">
+<img src="./images/room.webp" alt="방 안의 두 상자 중 오른쪽에 놓인 네모난 보관함" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>방 안의 두 상자 중 오른쪽에 놓인 네모난 보관함 · 360GameTV (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-tractor-cannon-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="앞면에 초록색 잠금장치가 달린 메이브의 보관함 · Esoterickk">
+<img src="./images/chest.webp" alt="앞면에 초록색 잠금장치가 달린 메이브의 보관함" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>앞면에 초록색 잠금장치가 달린 메이브의 보관함 · Esoterickk (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="lXw3HUsoSRo" data-yt-start="0" data-caption="착륙 지점부터 열쇠 수령과 보관함 개봉까지 (360GameTV)">
+<img src="./images/yt_lXw3HUsoSRo.jpg" alt="착륙 지점부터 열쇠 수령과 보관함 개봉까지 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>착륙 지점부터 열쇠 수령과 보관함 개봉까지 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=lXw3HUsoSRo" target="_blank" rel="noopener">YouTube에서 열기</a> (360GameTV)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1단계 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-step-1-1" aria-selected="true" tabindex="0">쇼 한 앞에서</button>
+<button type="button" role="tab" id="tab-step-1-2" aria-selected="false" tabindex="-1">방 안에서</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>바깥의 푸른 컨테이너 앞에 서 있는 쇼 한과 대화하세요. 목록의 노란 열쇠 아이콘에 커서를 올려 <strong>메이브의 열쇠</strong>인지 확인하고 받습니다.</li>
+<li>대화를 닫고 뒤돌아보세요. 녹슨 철판 벽에 열려 있는 어두운 출입구로 들어갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-step-1-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>입구에서 안을 보면 왼쪽에 둥근 상자, 그 옆에 납작한 파란 상자가 있습니다. 파란 상자 앞으로 다가가 상호작용하세요.</li>
+<li>화면 오른쪽에 트랙터 대포가 뜨고 아래쪽에 공짜 열쇠가 표시됩니다. 상자와 업적의 보상은 각각 따로 받습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>잠금장치에 열쇠가 필요하다고 뜨면 바로 밖에 있는 쇼 한에게 돌아가세요.</li>
+<li>같은 방에 있는 둥근 상자를 열어도 공짜 열쇠 업적은 완료되지 않습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>보관함과 업적 보상 챙기기</h2>
+<p class="section-lead">상자에서는 무기를, 업적에서는 표식을 받습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3 data-complete="chest-1">중화기 칸에서 트랙터 대포 확인</h3>
+<p>보관함을 열고 경이 산탄총이 들어왔는지 확인하세요. 장비 칸이 가득 찼다면 우편 담당자도 살펴보세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보관함 개봉 직후 무기와 공짜 열쇠 완료가 함께 표시된 화면 · Esoterickk">
+<img src="./images/reward.webp" alt="보관함 개봉 직후 무기와 공짜 열쇠 완료가 함께 표시된 화면" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-2">공짜 열쇠 보상 수령</h3>
+<p>업적의 기념비를 열고 공짜 열쇠를 선택해 전설적 표식 10개를 받으세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공짜 열쇠 업적과 전설적 표식 10개 보상 · 360GameTV">
+<img src="./images/free.webp" alt="공짜 열쇠 업적과 전설적 표식 10개 보상" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">보관함을 여는 업적과 획득한 무기로 진행하는 촉매제 목표입니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">보관함</span>
+<h3>공짜 열쇠</h3>
+</div>
+<p><strong>조건:</strong> 발사 기지에서 쇼 한 근처에 있는 메이브의 보관함을 여세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 쇼 한에게 열쇠를 받은 뒤 맞은편 방의 네모난 상자를 여세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">촉매제</span>
+<h3>트랙터 대포 촉매제</h3>
+</div>
+<p><strong>조건:</strong> 트랙터 대포로 적을 처치하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 촉매제를 얻은 뒤 적이 몰려오는 곳에서 트랙터 대포로 직접 마무리하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>경이 무기 ‘트랙터 대포’ 획득과 강화</h2>
+<p class="section-lead">열쇠가 있다면 야영지 안에서 바로 얻을 수 있습니다.</p>
+</div>
+</div>
+
+<div class="catalyst-panel">
+<div class="catalyst-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="트랙터 대포 무기 외형 · 번지">
+<img src="./images/weapon.jpg" alt="트랙터 대포 무기 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+</div>
+<div class="catalyst-info">
+<h3>트랙터 대포 (공허 경이 산탄총)</h3>
+<p>발사 기지 평원의 메이브의 보관함에서 꺼냅니다. 경이 엔그램에서도 나올 수 있습니다.</p>
+<ul class="bullet-list">
+<li>촉매제는 전투원을 처치하다 얻을 수 있습니다. 받은 뒤에는 무기 상세 화면에서 목표 진행도를 확인하세요.</li>
+<li><strong>반발력:</strong> 이 무기는 강력한 충격파를 방출하여 대상을 밀쳐내고, 대상의 능력을 억압하며, 대상을 크게 약화시킵니다. [분열] 과부하 용사를 상대할 때 강합니다.</li>
+<li><strong>과학적인 방법:</strong> 적에게 피해를 주면 일시적으로 속도와 조작성이 향상됩니다.</li>
+<li><strong>촉매제 효과 더 깊은 주머니:</strong> 예비 탄약을 보다 많이 소지할 수 있습니다.</li>
+</ul>
+<p><a href="../../weapons/#w=3580904581">무기 도감에서 정확한 수치 보기</a></p>
+</div>
+</div>
+
+<p class="section-lead"><a href="../../builds/">직업별 빌드 목록</a> · <a href="../../#secrets">숨겨진 경이 보기</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>트랙터 대포 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 7 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>임무 진행 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-step-1" /><span>1단계 · 쇼 한에게 열쇠를 받아 보관함 열기</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>보상 확인 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>중화기 칸에서 트랙터 대포 확인</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>공짜 열쇠 보상 수령</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3636219447" /><span>공짜 열쇠</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-206322164" /><span>트랙터 대포 촉매제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>경이 무기 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="exotic" /><span>경이 &#x27;트랙터 대포&#x27; 획득</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="upgrade-1" /><span>촉매제 획득 및 적용</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>ProGameTalk · 공짜 열쇠 진행과 두 보상:</strong> <a href="https://progametalk.com/destiny-2/how-to-complete-key-for-free-triumph/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/how-to-complete-key-for-free-triumph/</a></li>
+<li><strong>Destiny 2 Wiki · 메이브의 열쇠와 보관함 위치:</strong> <a href="https://d2.destinygamewiki.com/wiki/Maeve%27s_Key" target="_blank" rel="noopener noreferrer">https://d2.destinygamewiki.com/wiki/Maeve%27s_Key</a></li>
+<li><strong>360GameTV · 지도·열쇠·철문·보관함·업적 화면:</strong> <a href="https://www.youtube.com/watch?v=lXw3HUsoSRo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=lXw3HUsoSRo</a></li>
+<li><strong>Esoterickk · 보관함과 트랙터 대포 획득 화면:</strong> <a href="https://www.youtube.com/watch?v=lh2xa9Ex9i0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=lh2xa9Ex9i0</a></li>
+<li><strong>번지 공식 매니페스트 (임무·업적·경이 무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

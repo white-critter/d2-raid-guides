@@ -150,7 +150,7 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense)$", "", visible)
+        visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense|360GameTV|JVIT|Mr Fox|Delta_115|d2raidguide)$", "", visible)
     if slug == "khvostov":
         visible = re.sub(r"7G-0[X2]", "", visible)
     visible = visible.replace("크보스토브 7G-0X", "크보스토브").replace("필생의 역작 II", "필생의 역작")
@@ -546,10 +546,12 @@ class Page:
         for ex, hit in rewards:
             kind = f"{EL.get(hit[1].get('el'), '')} 경이 {hit[0]['t']}" if hit else "경이 무기"
             link = f'../../weapons/#w={hit[1]["h"]}' if hit else "../../weapons/"
+            anchor = f' id="sec-weapon-{ex["id"]}"' if L.get("exotics") else ""
+            start = '<a href="#sec-prep">획득 순서 처음부터 보기</a> · ' if anchor else ""
             out.append(
-                f'<div class="catalyst-panel">\n<div class="catalyst-media">\n{self.img(ex["media"])}\n</div>\n<div class="catalyst-info">\n'
+                f'<div{anchor} class="catalyst-panel">\n<div class="catalyst-media">\n{self.img(ex["media"])}\n</div>\n<div class="catalyst-info">\n'
                 f'<h3>{esc(ex["name"])} ({kind})</h3>\n<p>{self.r(ex["how"], "경이")}</p>\n{self.exotic_items(ex, hit)}\n'
-                f'<p><a href="{link}">무기 도감에서 정확한 수치 보기</a></p>\n</div>\n</div>'
+                f'<p>{start}<a href="{link}">무기 도감에서 정확한 수치 보기</a></p>\n</div>\n</div>'
             )
         if L.get("media"):
             out.append(self.media(L["media"]))
@@ -802,34 +804,68 @@ def hub_card(href, name, image, alt, score, card, chips):
         </a>"""
 
 
+def secret_card(href, name, image, score, card, labels):
+    # 본문이 전투 사진이나 장비 상세창인 경우 허브 전용 번지 무기 외형을 쓴다.
+    weapon = BY_NAME.get(name)
+    if weapon:
+        cover = f'assets/secret-weapons/{weapon["v"][0]["h"]}.jpg'
+        if os.path.isfile(os.path.join(ROOT, cover)):
+            image = cover
+    return hub_card(href, name, image, name, score, card, [f"<li>{esc(x)}</li>" for x in labels])
+
+
+def secret_cards(entry):
+    """공략 원본의 무기명·그림을 재사용한다. 선택 보상도 무기마다 한 장씩 만든다."""
+    if isinstance(entry, dict) and "path" in entry:
+        href = entry["path"]
+        directory, _, anchor = href.partition("#")
+        with open(os.path.join(ROOT, directory, "index.html"), encoding="utf-8") as f:
+            if anchor and f'id="{anchor}"' not in f.read():
+                bad(href, "숨겨진 경이 바로가기 대상 없음")
+        image = directory + "images/" + entry["img"]
+        yield secret_card(href, entry["name"], image, entry["difficulty"], entry["card"], entry["chips"])
+        return
+
+    shortcut = isinstance(entry, dict)
+    dungeon = shortcut and "dungeon" in entry
+    group = "dungeons" if dungeon else "missions"
+    slug = entry["dungeon" if dungeon else "mission"] if shortcut else entry
+    if shortcut and slug not in (HUB if dungeon else ORDER):
+        raise ValueError(f"기존 공략에 없는 바로가기 {slug}")
+    with open(os.path.join(ROOT, "tools", group, slug + ".json"), encoding="utf-8") as f:
+        d = json.load(f)
+    directory = f"{group}/{slug}/"
+    score = HUB[slug][0] if dungeon else d["difficulty"]
+    loot = d["loot"]
+    for reward in loot.get("exotics") or [loot.get("exotic")]:
+        name = reward["name"] if reward else d["name"]
+        kind = BY_NAME[name]["t"] if reward else "경이 방어구"
+        image = reward["media"] if reward else d["hero"]
+        href = directory
+        if loot.get("exotics"):
+            href += "#sec-weapon-" + reward["id"]
+        elif dungeon:
+            href += "#sec-loot"
+        if shortcut:
+            location = "던전" if dungeon else d.get("destination", "최고급 작전")
+            labels = [kind, d["name"], location]
+            card = entry.get("card") or (reward["how"] if dungeon else d["card"])
+        else:
+            labels = [kind, (reward or {}).get("focus", d["focus"]), d["destination"]]
+            card = (reward or {}).get("card", d["card"])
+        yield secret_card(href, name, directory + "images/" + image["img"], score, card, labels)
+
+
 def hub_list(order, secret=False):
+    if secret:
+        return "\n\n".join(card for entry in order for card in secret_cards(entry))
     cards = []
-    for entry in order:
-        if isinstance(entry, dict):
-            # 이미 공략된 퀘스트는 같은 본문과 그림을 공유한다.
-            ref = entry
-            href = ref["path"]
-            directory, _, anchor = href.partition("#")
-            with open(os.path.join(ROOT, directory, "index.html"), encoding="utf-8") as f:
-                if anchor and f'id="{anchor}"' not in f.read():
-                    bad(href, "숨겨진 경이 바로가기 대상 없음")
-            image = directory + "images/" + ref["img"]
-            chips = [f"<li>{esc(x)}</li>" for x in ref["chips"]]
-            cards.append(hub_card(href, ref["name"], image, ref["name"], ref["difficulty"], ref["card"], chips))
-            continue
-        slug = entry
+    for slug in order:
         with open(os.path.join(SRC, slug + ".json"), encoding="utf-8") as f:
             d = json.load(f)
         score, pack = (d["difficulty"], None) if MISSION else HUB[slug]
         ex = d["loot"].get("exotic")
-        if secret:
-            if d["loot"].get("armor_rewards"):
-                kind = "경이 방어구"
-            else:
-                reward = ex or d["loot"]["exotics"][0]
-                kind = BY_NAME[reward["name"]]["t"]
-            chips = [f"<li>{esc(x)}</li>" for x in (kind, d["focus"], d["destination"])]
-        elif MISSION:
+        if MISSION:
             reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]
             location = d.get("destination", "최고급 작전")
             chips = [f'<li class="exotic">{esc(reward)}</li>', f'<li>{esc(d["focus"])}</li>', f'<li>{esc(location)} · {len(d["sections"])}구간</li>']

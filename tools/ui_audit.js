@@ -9,7 +9,7 @@
      await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예 검사
-     await uiAuditSearch()                    → 통합 검색에서 도감·공략 이름과 구간별 주소 전수 대조
+     await uiAuditSearch()                    → 통합 검색 주소와 숨겨진 경이 무기별 공략·일반 획득처 대조
      uiAuditHere()                             → 지금 열려 있는 페이지를 그대로 검사
    iframe 크기가 곧 화면 크기라서 창 크기를 바꾸지 않아도 된다. 봐야 할 크기는
    1920×1080, 1080×1920, 960×1080, 793×1206 (AGENT_NOTES.md 25절).
@@ -558,6 +558,44 @@
     for (const [slug, guide] of Object.entries(db.guides)) {
       for (const [id, label] of guide.sections) check(guide.name + " " + label, slug + "/#" + id, "구간");
     }
-    return { count, rolls, errors };
+    // 저장한 정렬과 즐겨찾기를 손대지 않고 실제 탭의 필터, 복귀 주소와 통합 검색을 확인한다.
+    const doc = win.document;
+    doc.querySelector('[data-kind="secrets"]').click();
+    const field = doc.getElementById("secret-q");
+    const cards = Array.from(doc.querySelectorAll("#secrets .raid-card"));
+    const missions = new Set(Array.from(doc.querySelectorAll("#missions .raid-card"), a => a.pathname));
+    const query = text => {
+      field.value = text;
+      field.dispatchEvent(new win.Event("input", { bubbles: true }));
+    };
+    let quests = 0, direct = 0;
+    for (const [name, h, slug, , en, , tags] of db.weapons) {
+      if (!tags.includes("경이")) continue;
+      const matches = cards.filter(a => a.querySelector("h2").textContent === name);
+      if (matches.length !== Number(Boolean(slug))) errors.push({ name, cards: matches.length });
+      if (slug && matches.length) {
+        const a = matches[0];
+        const shared = a.hash || missions.has(a.pathname);
+        if (shared && a.search !== "?from=secrets") errors.push({ name, back: a.href });
+        check(name, a.href, "공략");
+        for (const term of [name, en, win.D2Site.initials(win.D2Site.norm(name))]) {
+          query(term);
+          if (a.closest(".guide-item").hidden) errors.push({ name, term });
+          if ((term === name || term === en) && doc.querySelectorAll("#secrets .guide-item:not([hidden])").length !== 1)
+            errors.push({ name, term, duplicate: true });
+        }
+        quests++;
+      } else if (!slug) {
+        for (const term of [name, en, win.D2Site.initials(win.D2Site.norm(name))]) {
+          query(term);
+          const link = doc.querySelector(`#secret-direct a[href$="#w=${h}"]`);
+          if (!link || !link.parentElement.textContent.includes(db.direct[name])) errors.push({ name, term, direct: h });
+        }
+        direct++;
+      }
+    }
+    doc.getElementById("secret-reset").click();
+    if (doc.querySelector("#secrets .guide-item[hidden]")) errors.push("숨겨진 경이 필터 초기화 실패");
+    return { count, rolls, quests, direct, errors };
   };
 })();

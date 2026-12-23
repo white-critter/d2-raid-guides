@@ -91,6 +91,42 @@ def guide_cards(guides):
     return cards
 
 
+def secret_links(cards, weapons):
+    """무기 도감과 실제 카드의 1:1 연결을 확인한다. 일반 획득처만 있는 무기는 구분한다."""
+    direct = {}
+    quests = {}
+    exotic = {w["n"]: w for w in weapons if w.get("x")}
+    for kind, name, path, _ in cards:
+        if kind != "secrets" or path in ("missions/subclass-mastery/", "missions/dual-destiny/"):
+            continue
+        directory, _, anchor = path.partition("#")
+        w = exotic.get(name)
+        if not w or w.get("guide") != directory.rstrip("/"):
+            raise ValueError(f"숨겨진 경이와 도감의 공략 불일치 {name} → {path}")
+        if name in quests or path in quests.values():
+            raise ValueError(f"숨겨진 경이 중복 {name} → {path}")
+        if anchor:
+            source = (ROOT / directory / "index.html").read_text(encoding="utf-8")
+            if f'id="{anchor}"' not in source:
+                raise ValueError(f"숨겨진 경이 연결 오류 {path}")
+            if anchor.startswith("sec-weapon-"):
+                panel = source.split(f'id="{anchor}"', 1)[1].split('id="sec-weapon-', 1)[0]
+                if f'weapons/#w={w["v"][0]["h"]}"' not in panel:
+                    raise ValueError(f"선택 보상 연결 오류 {name} → {path}")
+        quests[name] = path
+    for name, w in exotic.items():
+        if name in quests:
+            continue
+        source = w.get("src", "")
+        if w.get("guide") or source not in {
+            "매우 희귀한 월드 전리품인 경이 엔그램", "탑의 경이 보관소", "보상 패스",
+            "쥴에게 획득", "탑 안뜰의 용기의 신조에서 전설적 표식 50개로 교환",
+        }:
+            raise ValueError(f"숨겨진 경이 공략 또는 획득처 확인 필요 {name} ({source})")
+        direct[name] = "경이 엔그램" if source.endswith("경이 엔그램") else source
+    return quests, direct
+
+
 def indexes():
     dex, armor, builds = data("weapons"), data("armor"), data("builds")
     exotic = data("exotic-armor")
@@ -152,13 +188,8 @@ def indexes():
             raise ValueError(f"체크리스트 번호 또는 진행도 저장 키 확인 필요 {slug}")
         guides[slug] = dict(name=name, sections=sections, terms=terms, key=key, checks=checks)
 
-    quests = json.loads((ROOT / "tools" / "secret_quests.json").read_text(encoding="utf-8"))
-    for quest in quests:
-        if isinstance(quest, dict) and "#" in quest["path"]:
-            slug, anchor = quest["path"].split("/#")
-            if slug not in guides or f'id="{anchor}"' not in (ROOT / slug / "index.html").read_text(encoding="utf-8"):
-                raise ValueError(f'숨겨진 경이 연결 오류 {quest["path"]}')
-            links["quests"][quest["name"]] = quest["path"]
+    cards = guide_cards(guides)
+    links["quests"], direct = secret_links(cards, dex["weapons"])
 
     for w in dex["weapons"]:
         if w.get("guide") and w["guide"] not in guides:
@@ -196,7 +227,8 @@ def indexes():
     # 검색에는 이름과 연결에 필요한 번호만 싣는다. 전체 도감은 각 도구에서만 읽는다.
     search = {
         "guides": guides,
-        "cards": guide_cards(guides),
+        "cards": cards,
+        "direct": direct,
         "rewards": rewards,
         "xur": [v["h"] for w in dex["weapons"] for v in w["v"] if v.get("xur")],
         "weapons": [[w["n"], w["v"][0]["h"], w.get("guide", ""), w["t"], w["en"],

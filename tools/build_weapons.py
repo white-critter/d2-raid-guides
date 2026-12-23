@@ -665,6 +665,8 @@ for h, r in DEF["en", "Record"].items():
 # 게임 기록에 획득처가 없는 촉매제. 확인한 글: gamerant·kyberscorner·gamingpromax·grindout(2026-06 업적의 기념비), thegamepost(얼음 파쇄기), shacknews 149829(파프니르)
 catalyst.update({
     "One Thousand Voices": "마지막 소원 레이드 최종 상자, 만신전 모르게스 (무작위)",
+    "Anarchy": "선봉대 작전·갬빗·시련의 장, 경이 명령 또는 만신전 폭동 프라임 (무작위)",
+    "Osteo Striga": "제작한 무기 레벨 10부터 화성 거주지의 성물에서 촉매제를 넣고 재형성",
     "Turncoat": "업적의 기념비 보상 패스 90등급",
     "Fafnir": "쥴의 이상한 장비 품목에서 이상한 동전 71개로 구매 (게임 안 표기는 선봉대 작전·갬빗·시련의 장). 이 무기로 700회 처치하면 완성",
     "Ice Breaker": "베스퍼의 주인 던전 비밀 상자 (얼음 파쇄기로 시공 수정 4개를 부숴 번호를 모으는 퍼즐)",
@@ -704,7 +706,24 @@ EXO_SOURCE = {
     "Gjallarhorn": "퀘스트 \"그리하여 늑대가 비행하리라\" (탐욕의 손아귀 던전)",
     "Heartshadow": "이중성 던전", "Ice Breaker": "베스퍼의 주인 던전",
     "Finality's Auger": "찢어낸 교리 던전", "Heirloom": "평형 던전",
-    "Riskrunner": "‘희망의 불꽃’ 퀘스트 중 발사 기지의 ‘위험/보상’에서 획득",
+    "Riskrunner": "발사 기지 ‘위험/보상’ 또는 아이코라 레이의 ‘새로운 빛 장비’ 전기 선택",
+    "Sunshot": "아이코라 레이의 ‘새로운 빛 장비’ 태양 선택 또는 경이 엔그램",
+    "Graviton Lance": "아이코라 레이의 ‘새로운 빛 장비’ 공허 선택 또는 경이 엔그램",
+    "Tractor Cannon": "발사 기지 ‘메이브의 보관함’ 또는 경이 엔그램",
+    "Osteo Striga": "마녀 여왕 캠페인 완료 후 화성의 거주지에서 형성",
+    "Legend of Acrius": "‘만신전의 무기’ 칼루스 단계 또는 탑의 경이 보관소",
+    "Tarrabah": "‘만신전의 무기’ 칼루스 단계 또는 탑의 경이 보관소",
+    "Anarchy": "‘만신전의 무기’ 폭동 프라임 단계 또는 탑의 경이 보관소",
+    "One Thousand Voices": "마지막 소원 레이드 또는 ‘만신전의 무기’ 모르게스 단계",
+    "Touch of Malice": "왕의 몰락 레이드 또는 ‘만신전의 무기’ 모르게스 단계",
+    "Sweet Business": "‘여왕의 부름’ 퀘스트 또는 경이 엔그램",
+    "Monte Carlo": "아이코라 레이의 타임라인 회상 또는 경이 엔그램",
+    "Arbalest": "쇼 한의 ‘심장 깊숙한 곳’ 퀘스트 또는 경이 엔그램",
+    "The Chaperone": "‘추억팔이’ 퀘스트",
+    "No Time to Explain": "빛의 저편 캠페인 완료 후 엑소 스트레인저에게 획득",
+    "Quicksilver Storm": "탑의 경이 보관소 · 촉매제는 ‘폭풍 속 데이터 단자’ 퀘스트",
+    "Fafnir": "탑 안뜰의 용기의 신조에서 전설적 표식 50개로 교환",
+    "Heir Apparent": "탑 안뜰의 용기의 신조에서 전설적 표식 50개로 교환",
     "Malfeasance": "갬빗 경이 퀘스트 ‘빛 속의 어둠’ (퀘스트용 ‘부패한 자’ 포함)",
     "Deathbringer": "달 경이 퀘스트 ‘죽음의 교향곡’",
     "Ergo Sum": "첫 획득은 창백한 심장 ‘필연적 영웅’의 마지막 임무 ‘희망’",
@@ -721,6 +740,9 @@ guides = {
     "회오리 갈채": "desert-perpetual",
 }
 pinnacle = {}
+# 시즌 패스·예약 구매로 처음 나온 무기도 현재 보관소의 판매 목록을 우선한다.
+archive = {str(item["itemHash"]) for h in ("2779423129", "523199268")
+           for item in DEF["ko", "Vendor"][h]["itemList"]}
 for group in ("dungeons", "missions"):
     for path in glob.glob(os.path.join(HERE, group, "*.json")):
         guide = load_json(path)
@@ -895,6 +917,8 @@ for e in exotics.values():
             row[k] = e[k]
     if e["n"] in guides:
         row["guide"] = guides[e["n"]]
+    elif str(e["h"]) in archive:
+        row["src"] = "탑의 경이 보관소"
     if e["n"] in pinnacle:
         row["src"] = f'최고급 작전 → {pinnacle[e["n"]]}'
     if e["cx"]:

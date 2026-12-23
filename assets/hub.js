@@ -145,6 +145,105 @@ const cards = panels.flatMap(p => p.cards);
 const favorites = document.querySelector(".favorites");
 const favoriteLinks = document.getElementById("favorite-links");
 let index = window.D2_INDEX;
+
+// 도감 색인이 늦어져도 카드 자체의 제목·설명·획득처로 바로 거를 수 있다.
+function secretFilters() {
+  const controls = document.querySelector(".secret-filters");
+  const field = document.getElementById("secret-q");
+  const count = document.getElementById("secret-count");
+  const reset = document.getElementById("secret-reset");
+  const empty = document.getElementById("secret-empty");
+  const direct = document.getElementById("secret-direct");
+  const buttons = Array.from(controls.querySelectorAll("[data-route]"));
+  const missions = new Set(cards.filter(x => x.id === "missions").map(x => x.card.pathname));
+  const secrets = cards.filter(x => x.id === "secrets");
+  const routes = new Map(buttons.map(b => [b.dataset.route, b.textContent]));
+  const byName = new Map();
+  let selected = "all";
+  let timer, ordinary = [];
+  function routeFor(x) {
+    const path = x.card.pathname;
+    if (x.name.includes("방어구")) return "armor";
+    if (path.includes("/dungeons/") || path.endsWith("/missions/xenophage/")) return "dungeons";
+    if (!path.includes("/missions/") || path.endsWith("/missions/weapons-of-the-pantheon/")) return "raids";
+    return missions.has(path) ? "missions" : "quests";
+  }
+  function filter() {
+    const query = field.value.trim();
+    const key = D2Site.norm(query);
+    // 같은 퀘스트에서 고를 수 있는 다른 무기가 설명에 나와도, 이름을 다 쓰면 그 무기만 보여 준다.
+    const exact = byName.get(key);
+    let weapons = 0, armor = 0;
+    for (const x of secrets) {
+      x.item.hidden = (selected !== "all" && x.route !== selected) ||
+        (exact ? x !== exact : !D2Site.matchesText(x.search, query));
+      if (x.item.hidden) continue;
+      if (x.route === "armor") armor++;
+      else weapons++;
+    }
+    const hits = selected === "all" && !exact && key.length >= 2
+      ? ordinary.filter(x => D2Site.matchesText(x.search, query)) : [];
+    direct.hidden = !hits.length;
+    direct.replaceChildren();
+    if (hits.length) {
+      const heading = document.createElement("h3");
+      heading.textContent = "바로 얻는 경이 무기";
+      direct.append(heading);
+      for (const x of hits) {
+        const link = document.createElement("a");
+        link.href = "./weapons/#w=" + x.hash;
+        link.textContent = x.name;
+        const row = document.createElement("p");
+        row.append(link, " · " + x.source);
+        direct.append(row);
+      }
+    }
+    empty.hidden = Boolean(weapons || armor || hits.length);
+    reset.disabled = !field.value && selected === "all";
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      count.textContent = [weapons && "무기 " + weapons + "종", armor && "방어구 공략 " + armor + "개",
+        hits.length && "일반 획득 " + hits.length + "종"].filter(Boolean).join(" · ") || "검색 결과 없음";
+    }, 180);
+  }
+  function updateSources() {
+    const gear = (index?.weapons || []).filter(w => w[2] || index.direct?.[w[0]]);
+    const aliases = new Map(gear.map(([name, , slug, , en]) => [name, { en, guide: index.guides[slug]?.name }]));
+    ordinary = gear.filter(w => index.direct?.[w[0]]).map(([name, hash, , , en]) =>
+      ({ name, hash, source: index.direct[name],
+        search: D2Site.searchable([name, en, D2Site.initials(D2Site.norm(name))].join("|")) }));
+    byName.clear();
+    for (const x of secrets) {
+      const { en, guide } = aliases.get(x.name) || {};
+      const key = D2Site.norm(x.name);
+      byName.set(key, x);
+      if (en) byName.set(D2Site.norm(en), x);
+      x.route = routeFor(x);
+      x.search = D2Site.searchable([x.name, en, guide, D2Site.initials(key), routes.get(x.route),
+        x.card.querySelector("p").textContent, ...Array.from(x.card.querySelectorAll("li"), li => li.textContent)].join("|"));
+    }
+    filter();
+  }
+  field.addEventListener("input", e => { if (!e.isComposing) filter(); });
+  field.addEventListener("compositionend", filter);
+  for (const button of buttons) button.addEventListener("click", () => {
+    selected = button.dataset.route;
+    press(buttons, "route", selected);
+    filter();
+  });
+  reset.addEventListener("click", () => {
+    field.value = "";
+    selected = "all";
+    press(buttons, "route", selected);
+    field.focus();
+    filter();
+  });
+  controls.hidden = false;
+  updateSources();
+  window.addEventListener("pageshow", filter);
+  return updateSources;
+}
+const updateSecretSources = window.D2Site && secretFilters();
 const recent = document.querySelector(".recent");
 const records = key => {
   const list = read(key, []);
@@ -194,7 +293,7 @@ function renderRecent() {
       if (name) guide = { name, sections: /^sec-[a-z0-9-]+$/.test(entry.section) ? [[entry.section, "최근 구간"]] : [] };
     }
     if (!guide?.sections) continue;
-    const shortcut = cards.find(x => x.key === "secrets/" + entry.slug + "/#" + entry.section);
+    const shortcut = entry.secrets && cards.find(x => x.key === "secrets/" + entry.slug + "/#" + entry.section);
     const tab = shortcut ? [entry.section, shortcut.name] :
       entry.section === "sec-overview" ? ["sec-overview", "전체 요약"] :
       guide.sections.find(([id]) => id === entry.section);
@@ -211,8 +310,9 @@ document.getElementById("clear-recent").addEventListener("click", () => {
 });
 function renderProgress(changed) {
   for (const x of cards) {
-    const path = x.key.slice(x.id.length + 1);
-    if (path.includes("#")) continue;
+    const [path, anchor] = x.key.slice(x.id.length + 1).split("#");
+    // 선택 보상은 퀘스트 하나의 진행도를 공유한다. 레이드·던전의 특정 구간에는 전체 진행도를 붙이지 않는다.
+    if (anchor && !anchor.startsWith("sec-weapon-")) continue;
     const guide = index?.guides[path.slice(0, -1)];
     if (!guide || (changed && guide.key !== changed)) continue;
     const state = read(guide.key, {});
@@ -230,13 +330,18 @@ function renderProgress(changed) {
     link.textContent = (done === guide.checks.length ? "완료 " : "진행 ") + count + (section ? " →" : "");
     link.title = x.name + " " + count + " · " + (section ? section[1] + " 이어하기" : "체크리스트 보기");
     link.setAttribute("aria-label", link.title);
-    link.href = x.card.href + "#" + (section ? section[0] : "sec-checklist");
+    link.href = x.card.href.split("#")[0] + "#" + (section ? section[0] : "sec-checklist");
     if (!x.progress) x.item.append(link);
     x.progress = link;
   }
 }
 function refreshLibrary() {
   saved = new Set(records("d2_favorites"));
+  // 한 장이던 직업별 월도를 저장한 경우 세 무기의 바로가기를 모두 살린다.
+  const glaives = "secrets/missions/exotic-glaives/";
+  if (saved.delete(glaives)) {
+    for (const x of cards) if (x.key.startsWith(glaives + "#")) saved.add(x.key);
+  }
   renderFavorites();
   renderRecent();
   renderProgress();
@@ -275,6 +380,7 @@ else if (window.D2Site) {
   function connectSearch() {
     if (!window.D2_INDEX || !window.D2Search) return;
     index = window.D2_INDEX;
+    updateSecretSources();
     removeEventListener("d2-search-ready", connectSearch);
     field.form.removeEventListener("submit", retry);
     D2Search.attachHub();
