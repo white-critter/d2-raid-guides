@@ -55,9 +55,7 @@
 ### 경이 임무와 숨겨진 경이 39쪽
 
 - [석궁](../missions/arbalest/index.html), [멋진 모습](../missions/sweet-business/index.html), [샤페론](../missions/the-chaperone/index.html), [아이코라의 경이 방어구](../missions/subclass-mastery/index.html)의 보관소 의뢰는 수락·포기·완료 이력에 따라 보이는지 확인해야 합니다. 다른 플레이어의 화면만으로 신규 계정에 일괄 지급된다고 판단할 수 없습니다.
-- [아발론](../missions/avalon/index.html)의 촉매제 최저 난이도는 미확인입니다. [Verno의 영상](https://www.youtube.com/watch?v=1bcUINpdVdI) 0:20에 표시된 난이도와 0:39의 켈의 몰락 보상 설명만으로 아발론의 지급 조건을 정할 수 없습니다.
-- [앙코르](../missions/encore/index.html)는 현재 일곱 방이 모두 열리는지, [켈의 몰락](../missions/kells-fall/index.html)은 오르간 비밀 방과 보상이 유지되는지 현행 최고급 작전에서 전체 경로 확인이 필요합니다.
-- [개시 시간](../missions/zero-hour/index.html)의 불바닥은 [Swoleguy의 플레이](https://www.youtube.com/watch?v=j_NaImGmmMQ) 10:40 전후처럼 개별 성공 경로를 확인해도 모든 난이도와 속성 조합의 규칙을 정하기 어렵습니다.
+- [아발론](../missions/avalon/index.html#sec-loot), [앙코르](../missions/encore/index.html#sec-chests), [켈의 몰락](../missions/kells-fall/index.html#sec-chests), [개시 시간](../missions/zero-hour/index.html#sec-step-3)의 추가 근거와 남은 의문은 아래 12월 24일 표에 정리했습니다.
 - 과거 다시 빚기의 한탄 촉매제는 위 표에 정리했습니다. 경이 지급품을 받고 촉매제가 뜨는 장면까지 이어지는 기록은 찾지 못했습니다.
 
 다음 30쪽은 본문과 기존 검수 기록을 대조했을 때 이번에 추가로 고칠 명시적인 미확정·상충 문구가 없었습니다. 모든 기믹이나 드랍을 영상으로 재현한 범위는 아닙니다.
@@ -77,3 +75,15 @@
 | [맹공격 · 과부의 궁정](../pinnacle/onslaught-widows-court/index.html) | [사전 안내](https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director)와 [9.7.0](https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0)의 부활 토큰 설명이 다릅니다. | 남작 토템을 파괴한 직후의 실제 지급 여부는 확인하지 못했습니다. |
 
 유리 금고의 숨겨진 상자와 구원의 정원 도전을 다룬 기존 Eurogamer 출처 두 곳은 접근이 차단됐습니다. 이번 검수에서 해당 원문을 다시 읽은 것으로 집계하지 않았습니다.
+
+## 2026년 12월 24일 최고급 작전 재검수
+
+영상의 설명란·자막·미리보기 화면을 해당 구간의 사진, 번지 자료, 이용자 기록과 대조했습니다. 링크의 시작 시각은 제작자가 적은 챕터입니다. 번지 포럼의 이용자 글은 개별 플레이 사례로 다뤘습니다.
+
+| 공략 | 확인한 내용 | 적용 범위 |
+|---|---|---|
+| [개시 시간](../missions/zero-hour/index.html#sec-step-3) | 출구를 보고 왼쪽부터 셉니다. [일반·고급·전문가](https://www.youtube.com/watch?v=CXhC9-QOZ4Y)는 4열에서 한 칸 전진 후 왼쪽 세 칸, [마스터·그랜드마스터·궁극](https://www.youtube.com/watch?v=gTchbbui93g)은 1열에서 한 칸 전진 후 오른쪽 세 칸입니다. | [궁극 횡단](https://www.youtube.com/watch?v=j_NaImGmmMQ&t=640s), [난이도별 이용자 기록](https://www.reddit.com/r/DestinyTheGame/comments/1u4g8lj/zero_hour_floor_puzzle_in_portal/), [벽의 선과 바닥 사진](https://www.oneesports.gg/gaming/escape-destiny-2-vanguard-vault-guide/)을 대조했습니다. 두 길 모두 전기 도면에 해당하며 공허·태양 도면은 구판입니다. |
+| [아발론](../missions/avalon/index.html#sec-loot) | [6월 공략](https://www.youtube.com/watch?v=1bcUINpdVdI&t=11s)과 [11월 공략](https://www.youtube.com/watch?v=_CqKabPnriM&t=2421s)은 일반에서 시작해 남은 제작 옵션을 마스터에서 모으라고 권합니다. | 6월 설명 중 학살자의 송곳니 화면이 섞입니다. 11월 영상도 첫 촉매제는 추정으로 설명합니다. 벡스칼리버의 패턴 추출, 촉매제 획득, 재형성을 구별했습니다. 최저 난이도·등급은 미확인입니다. |
+| [앙코르](../missions/encore/index.html#sec-chests) | [첫 융합체가 없었던 사례](https://www.bungie.net/en/Forums/Post/265086519?page=0&sort=0)와 [한국어 획득 영상](https://www.youtube.com/watch?v=7n5riB4a1GI), [10월 완료 공략](https://www.youtube.com/watch?v=Svf01H0fhhI)을 확인했습니다. 무기는 임무 완료 보상에서 확인합니다. | 상자 7개의 옛 동선을 보존했습니다. 일곱 방이 모두 열리는지, 개별 상자 보상과 센타우루스 해킹 업적이 유효한지는 미확인입니다. |
+| [켈의 몰락](../missions/kells-fall/index.html#sec-chests) | [왼쪽 계단 진행](https://www.youtube.com/watch?v=_ixBkr-9pX4&t=354s)과 [제작 옵션 획득 사례](https://www.bungie.net/en/Forums/Post/265288155?page=0&sort=0)를 대조했습니다. 무기를 얻을 때 오르간은 건너뜁니다. | [문을 열어도 안이 비어 있던 사례](https://www.bungie.net/en/Forums/Post/264940581?page=0&path=1&sort=0)가 있습니다. 현행 세 방의 개방과 수집품 지급은 미확인입니다. |
+| [과부의 궁정](../pinnacle/onslaught-widows-court/index.html#sec-nest) | [맹공격의 부활 설명](https://www.youtube.com/watch?v=yANW3Zw5XBQ&t=550s), [궁극 플레이](https://www.youtube.com/watch?v=9iRGKt0kuYI), [12월 실전](https://www.youtube.com/watch?v=GZWYEqSTUpk)을 현행 항해도의 두 활동과 대조했습니다. 부활 제한이 없으며 토템을 부수는 목적은 남작의 부활 차단입니다. | [번지 사전 안내](https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director)와 [9.7.0](https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0)의 토큰 설명이 다릅니다. 파괴 직후 2개 지급은 미확인입니다. |

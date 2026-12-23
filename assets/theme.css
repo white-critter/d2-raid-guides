@@ -3,9 +3,14 @@
 
 @layer tokens {
   :root {
-    /* 기본 보기 90%. 뷰포트 단위는 이 값으로 나누고, 미디어 쿼리는
-       변수를 쓸 수 없어 기존 분기 폭·높이에 0.9를 곱한 화면 픽셀로 지정한다. */
-    --page-scale: 0.9;
+    /* 글자와 세로 간격은 82%로 줄이되 본문 폭과 열 전환 기준은 기존 90% 배치에 맞춘다. */
+    --page-scale: 0.82;
+    --layout-scale: 0.9;
+    --width-ratio: calc(var(--layout-scale) / var(--page-scale));
+    --gear-width: calc(1720px * var(--width-ratio));
+    --bar-gutter: calc(clamp(14px, 1.5vw / var(--layout-scale), 24px) * var(--width-ratio));
+    /* 작은 장비 링크도 화면에서 높이 25px을 확보한다. */
+    --link-height: max(1.75rem, calc(25px / var(--page-scale)));
     --bg-canvas: #0c1021;
     --bg-rail: #11162a;
     --bg-surface: #191f35;

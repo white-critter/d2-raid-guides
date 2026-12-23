@@ -140,7 +140,7 @@
     color: #0a0c10;
     text-decoration: none;
   }
-  .bd-outfit { display: inline-block; margin-block-start: 8px; font-size: 1.0625rem; }
+  .bd-outfit { display: inline-block; min-block-size: var(--link-height); margin-block-start: 8px; font-size: 1.0625rem; }
 
   .vbtn-ghost {
     border: 1px solid var(--border-strong);
@@ -318,7 +318,7 @@
   .wpn div > :is(a, .it-name) {
     display: flex;
     align-items: center;
-    min-block-size: 28px;
+    min-block-size: var(--link-height);
     inline-size: fit-content;
     padding: 0;
     border: 0;
@@ -416,7 +416,7 @@
   }
 
   .wpn-pk .it {
-    min-block-size: 28px;
+    min-block-size: var(--link-height);
     gap: 4px;
     font-size: 1rem;
     color: var(--ink-secondary);
@@ -631,7 +631,7 @@
   @media (max-width: 1170px) {
     /* FHD 세로: 검색창을 둘째 줄로 내리는 상단 바 배치는 weapons.css 의 공통 규칙이 맡는다 */
     .bld .dex-main {
-      grid-template-columns: minmax(270px, 29%) minmax(0, 1fr);
+      grid-template-columns: minmax(calc(270px * var(--width-ratio)), 29%) minmax(0, 1fr);
     }
 
     .bld-up {
@@ -685,5 +685,5 @@
 
 
 @layer components {
-  .wpn-pk button.it, .wpn .it-name { min-height: 28px; }
+  .wpn-pk button.it, .wpn .it-name { min-height: var(--link-height); }
 }

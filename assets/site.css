@@ -106,7 +106,7 @@ html:has(.site-popup[open]) { overflow: hidden; }
 dialog.site-popup {
   margin: auto;
   padding: 22px 26px;
-  inline-size: min(810px, calc(100dvi / var(--page-scale) - 36px));
+  inline-size: calc(min(810px, 100dvi / var(--layout-scale) - 36px) * var(--width-ratio));
   max-inline-size: none;
   max-block-size: calc(100dvb / var(--page-scale) - 36px);
   background: var(--bg-rail);

@@ -219,12 +219,12 @@
   .ea-source p + p { margin-block-start: 5px; }
   #shared-spirits:empty { display: none; }
   #shared-spirits strong { color: var(--accent-goal); }
-  .ea-source a { display: inline-block; margin-block-start: 8px; }
+  .ea-source a { display: inline-block; min-block-size: var(--link-height); margin-block-start: 8px; }
   .ea-body a { color: var(--accent-nav); font-weight: 650; }
   #related { padding-block-start: 20px; margin-block-start: 22px; border-block-start: 1px solid var(--border-subtle); }
   #related ul { list-style: none; margin-block-start: 9px; }
   #related li { padding-block: 6px; }
-  #related a { display: inline-block; }
+  #related a { display: inline-block; min-block-size: var(--link-height); }
   #related li small { margin-inline-start: 6px; font-size: 0.9375rem; color: var(--ink-muted); }
   #related button {
     display: block;
@@ -421,7 +421,7 @@
   #find-stats { margin-inline-start: auto; }
   .ea-roll button { min-block-size: 34px; }
   #ea-stats {
-    inline-size: 1050px;
+    inline-size: calc(1050px * var(--width-ratio));
     block-size: min(840px, calc(100dvb / var(--page-scale) - 32px));
   }
   #ea-stats[open] { display: flex; flex-direction: column; }
@@ -473,7 +473,7 @@
 
   .ea dialog {
     padding: 0;
-    max-inline-size: calc(100dvi / var(--page-scale) - 32px);
+    max-inline-size: calc(100dvi / var(--page-scale) - 32px * var(--width-ratio));
     max-block-size: calc(100dvb / var(--page-scale) - 32px);
     border-radius: var(--radius);
     border: 1px solid var(--border-strong);
@@ -495,13 +495,13 @@
   }
   .ea-bar h2 { font-size: 1.375rem; line-height: 1.4; }
   #ea-compare {
-    inline-size: 1360px;
+    inline-size: calc(1360px * var(--width-ratio));
     --inset: clamp(15px, 2.1vi, 28px);
     --space: clamp(10px, 1.5vi, 20px);
   }
   #ea-compare .ea-bar { padding-inline: var(--inset); z-index: 1; }
   #compare-actions, #stats-actions, #pair-actions { margin-inline-start: auto; }
-  #pair-compare { inline-size: 1220px; }
+  #pair-compare { inline-size: calc(1220px * var(--width-ratio)); }
   #pair-compare .ea-bar { z-index: 1; }
   #pair-columns {
     display: grid;
@@ -629,7 +629,7 @@
   .ea kbd { font: 550 0.95rem var(--font-mono); color: var(--ink-muted); }
   .ea .ea-picture { cursor: zoom-out; }
   #full { inline-size: auto; max-block-size: calc(100dvb / var(--page-scale) - 113px); object-fit: contain; }
-  #help { inline-size: 780px; }
+  #help { inline-size: calc(780px * var(--width-ratio)); }
   .ea-info { padding: 24px 30px 30px; }
   .ea-info h3:not(:first-child) { margin-block-start: 23px; }
   .ea-info p, .ea-info ul { margin-block-start: 10px; }

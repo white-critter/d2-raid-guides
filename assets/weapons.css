@@ -12,7 +12,7 @@
   .dex .topbar-nav { container: dex-bar / inline-size; }
 
   .dex .topbar-inner {
-    max-inline-size: 1720px;
+    max-inline-size: var(--gear-width);
     block-size: auto;
     min-block-size: 55px;
     justify-content: flex-start;
@@ -24,9 +24,9 @@
     flex-wrap: wrap;
     gap: 8px 18px;
     inline-size: 100%;
-    max-inline-size: 1720px;
+    max-inline-size: var(--gear-width);
     margin-inline: auto;
-    padding: 10px clamp(14px, calc(1.5vw / var(--page-scale)), 24px);
+    padding: 10px var(--bar-gutter);
   }
 
   /* 자료를 받는 동안에도 거르기 한 줄과 직업 단추가 들어갈 공간을 둔다. */
@@ -36,13 +36,13 @@
 
   .dex-main {
     display: grid;
-    grid-template-columns: minmax(330px, 25%) minmax(0, 1fr);
+    grid-template-columns: minmax(calc(330px * var(--width-ratio)), 25%) minmax(0, 1fr);
     gap: 14px;
     min-block-size: 0;
     inline-size: 100%;
-    max-inline-size: 1720px;
+    max-inline-size: var(--gear-width);
     margin-inline: auto;
-    padding: 0 clamp(14px, calc(1.5vw / var(--page-scale)), 24px) 14px;
+    padding: 0 var(--bar-gutter) 14px;
   }
 
   .dex-list-wrap {
@@ -418,7 +418,7 @@
   .perk-foot a {
     display: inline-flex;
     align-items: center;
-    min-block-size: 28px;
+    min-block-size: var(--link-height);
     color: var(--accent-nav);
   }
 
@@ -661,7 +661,7 @@
   }
 
   .link-btn {
-    min-block-size: 28px;
+    min-block-size: var(--link-height);
     padding: 0;
     border: 0;
     background: none;
@@ -1295,7 +1295,7 @@
   }
 
   .copy-btn {
-    min-block-size: 24px;
+    min-block-size: var(--link-height);
     padding: 1px 10px;
     border-radius: 4px;
     border: 1px solid var(--border-strong);
@@ -1634,7 +1634,7 @@
   /* FHD 세로(1080px): 목록은 좁게, 상세는 그대로 두 칸 */
   @media (max-width: 1152px) {
     .dex-main {
-      grid-template-columns: 320px minmax(0, 1fr);
+      grid-template-columns: calc(320px * var(--width-ratio)) minmax(0, 1fr);
     }
 
     .wp {
@@ -1735,7 +1735,7 @@ dialog.roll-finder[open] {
   display: grid;
   grid-template-rows: auto auto minmax(240px, 1fr) auto;
   gap: 14px;
-  inline-size: min(990px, calc(100dvi / var(--page-scale) - 40px));
+  inline-size: calc(min(990px, 100dvi / var(--layout-scale) - 40px) * var(--width-ratio));
   block-size: min(850px, calc(92dvb / var(--page-scale)));
 }
 .roll-finder p { color: var(--ink-secondary); }

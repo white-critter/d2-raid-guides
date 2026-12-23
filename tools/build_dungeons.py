@@ -42,9 +42,8 @@ SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
 VER = "20261223a"
-GUIDE_CSS_VER = "20261223c"
-SITE_VER = "20261223c"
-GUIDE_JS_VER = "20261223h"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+GUIDE_CSS_VER = "20261224a"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
+GUIDE_JS_VER = "20261224a"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -167,7 +166,7 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
-        visible = re.sub(r" · (롱탐의 Game Hub|AEL Games|High Ground Gaming|번지 / Polygon|Gfinity|Arcader News)$", "", visible)
+        visible = re.sub(r" · (롱탐의 Game Hub|AEL Games|High Ground Gaming|번지 / Polygon|Gfinity|Arcader News|Ninja Pups / ONE Esports)$", "", visible)
         visible = re.sub(r" · (r3likt|Shacknews|Destinypedia|The Loadout|DualShockers)$", "", visible)
         visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense|360GameTV|JVIT|Mr Fox|Delta_115|d2raidguide)$", "", visible)
     if slug == "khvostov":
@@ -782,9 +781,9 @@ class Page:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
+<link rel="stylesheet" href="../../assets/theme.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
-<link rel="stylesheet" href="../../assets/site.css?v={SITE_VER}" />
+<link rel="stylesheet" href="../../assets/site.css?v={GUIDE_CSS_VER}" />
 <script src="../../assets/site.js?v={GUIDE_JS_VER}" defer></script>
 <script src="../../assets/guide.js?v={GUIDE_JS_VER}" defer></script>{extra_assets}
 </head>

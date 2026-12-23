@@ -15,7 +15,7 @@
   }
 
   .arm .topbar-inner {
-    max-inline-size: 1720px;
+    max-inline-size: var(--gear-width);
     block-size: auto;
     min-block-size: 55px;
     justify-content: flex-start;
@@ -25,9 +25,9 @@
   .arm main {
     display: grid;
     gap: 44px;
-    max-inline-size: 1720px;
+    max-inline-size: var(--gear-width);
     margin-inline: auto;
-    padding: 22px clamp(14px, calc(1.5vw / var(--page-scale)), 24px) 60px;
+    padding: 22px var(--bar-gutter) 60px;
   }
 
   .arm main > section {
@@ -46,6 +46,7 @@
   }
 
   .arm-nav a {
+    min-block-size: var(--link-height);
     color: var(--ink-secondary);
     font-size: 1.0625rem;
     font-weight: 600;
@@ -180,7 +181,7 @@
   .wear p a, .rec-alt li a {
     display: flex;
     align-items: center;
-    min-block-size: 28px;
+    min-block-size: var(--link-height);
   }
 
   .wear-n {
@@ -614,7 +615,7 @@
 
 @layer components {
   .sets th .gear-links { display: block; margin-top: 8px; font-size: 1rem; }
-  .gear-links a, .rec-alt a { display: inline-block; min-block-size: 28px; line-height: 1.66; }
+  .gear-links a, .rec-alt a { display: inline-block; min-block-size: var(--link-height); line-height: 1.66; }
 }
 
 @layer components {
