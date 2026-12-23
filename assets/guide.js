@@ -885,6 +885,15 @@
       for (const cb of checkboxes) cb.checked = saved[cb.dataset.checkId] === true;
       updateProgressUI();
     }
+    // 스크립트가 도착하기 전에 직접 누른 항목만 한 번 병합한다. 나머지는 다른 탭의 최신 기록을 따른다.
+    if (CSS.supports("selector(:user-valid)")) {
+      const early = checkboxes.filter(cb => cb.matches(":user-valid"));
+      if (early.length) {
+        const saved = loadState();
+        for (const cb of early) saved[cb.dataset.checkId] = cb.checked;
+        saveState(saved);
+      }
+    }
     window.addEventListener("storage", event => {
       if (event.key === STORAGE_KEY || event.key === null) syncChecklist();
     });
