@@ -8,6 +8,10 @@
   margin-block-end: 18px;
 }
 
+@media (max-width: 620px) {
+  .pick-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .pick-card {
   display: flex;
   flex-direction: column;

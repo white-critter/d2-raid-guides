@@ -238,6 +238,7 @@
     else if (!ev.target.closest("#tip")) hold = setTimeout(closeTip, 260);
   });
   $("detail").addEventListener("scroll", closeTip, { passive: true });
+  window.addEventListener("scroll", closeTip, { passive: true });
 
   /* ── 조작 ────────────────────────────────────────────────── */
   document.querySelector(".skip-link").addEventListener("click", ev => {
@@ -252,7 +253,10 @@
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       ev.preventDefault();
       go({ b: d.b }, d.b !== S.b);
-      document.querySelector(`[data-b="${d.b}"]`).focus({ preventScroll: true });
+      if (matchMedia("(max-width: 774px)").matches) {
+        $("detail").scrollIntoView({ block: "start" });
+        $("detail").focus({ preventScroll: true });
+      } else document.querySelector(`[data-b="${d.b}"]`).focus({ preventScroll: true });
     } else if (d.f) {
       const v = S[d.f] === d.v ? DEFAULTS[d.f] : d.v;
       go({ [d.f]: v });

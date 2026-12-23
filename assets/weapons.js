@@ -933,9 +933,14 @@
     } else if ("clearFocus" in d) {
       go({ focus: "" }, true);
       $("q").focus();
-    } else if (d.w) go(S.t === "m" ? { ...DEFAULTS, w: d.w } : { t: "w", w: d.w }, true);
-    else if (d.m) go({ m: d.m }, true);
-    else if (d.c) go({ c: d.c, m: "" }, true);
+    } else if (d.w || d.m) {
+      if (d.m) go({ m: d.m }, true);
+      else go(S.t === "m" ? { ...DEFAULTS, w: d.w } : { t: "w", w: d.w }, true);
+      if (singleColumn.matches) {
+        $("dex-detail").scrollIntoView({ block: "start" });
+        $("dex-detail").focus({ preventScroll: true });
+      }
+    } else if (d.c) go({ c: d.c, m: "" }, true);
     else if (d.call) setCall(S.m, d.call);
     else if (d.level) {
       setVault({ level: d.level });

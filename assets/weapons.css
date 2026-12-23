@@ -5,12 +5,16 @@
     --el: var(--ink-muted);
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr);
-    block-size: calc(100dvb / var(--page-scale));
+    block-size: 100dvb;
     overflow: hidden;
   }
 
+  .dex .topbar-nav { container: dex-bar / inline-size; }
+
   .dex .topbar-inner {
     max-inline-size: 1720px;
+    block-size: auto;
+    min-block-size: 55px;
     justify-content: flex-start;
     gap: 16px;
   }
@@ -1592,13 +1596,10 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  /* 상단 바(무기 도감·빌드 목록 공통): 1300px 아래는 검색창을 둘째 줄로 내리고,
-     더 좁으면 이동 단추도 둘째 줄 검색창 옆으로 보낸다. 어느 폭에서도 가로로 넘치지 않는다 */
-  @media (max-width: 1170px) {
-    .dex .topbar-nav {
-      block-size: auto;
-    }
+  /* 실제 바 너비와 글자 크기에 맞춰 검색창, 이동 단추 순으로 둘째 줄에 둔다. */
+  .dex .topbar-nav { block-size: auto; }
 
+  @container dex-bar (inline-size < max(1320px, 79rem)) {
     .dex .topbar-inner {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1606,7 +1607,6 @@
         "brand views links"
         "search search search";
       gap: 8px 12px;
-      block-size: auto;
       padding-block: 8px;
     }
 
@@ -1616,13 +1616,15 @@
     .dex .topbar-links { grid-area: links; }
   }
 
-  @media (max-width: 936px) {
+  @container dex-bar (inline-size < max(1041px, 61rem)) {
     .dex .topbar-inner {
       grid-template-areas:
         "brand views views"
         "search search links";
     }
+  }
 
+  @media (max-width: 936px) {
     /* 상세 칸이 좁아 퍽 두 줄이 서로 밀어내므로 3번·4번 퍽을 위아래로 쌓는다 */
     .wp-cols {
       grid-template-columns: minmax(0, 1fr);
@@ -1663,6 +1665,15 @@
     gap: 0;
   }
 
+  /* 가로로 길고 낮은 창에서도 목록과 상세를 직접 밀 수 있는 높이를 남긴다. */
+  @media (min-width: 775px) and (max-height: 540px) {
+    .dex-filters {
+      max-block-size: calc(25dvb / var(--page-scale));
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+
   /* 창을 좁게 붙여 쓸 때: 한 칸으로 쌓고 페이지 전체가 스크롤 */
   @media (max-width: 774px) {
     .dex {
@@ -1676,6 +1687,18 @@
       display: block;
     }
 
+    .dex .topbar-nav { position: static; }
+    .dex .topbar-inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "brand" "views" "search" "links";
+    }
+    .dex :is(.topbar-brand, .topbar-links, .dex-views, .bld-class) { flex-wrap: wrap; }
+
+    /* 독립 스크롤은 목록만 유지한다. 상세·퍽 위에서 시작하거나 목록 끝에서
+       이어지는 손가락 드래그가 페이지 스크롤로 전달되어야 한다. */
+    .dex-list, .dex-detail, .dex-perks { overscroll-behavior: auto; }
+    .dex-detail, .dex-perks { overflow: visible; }
+
     .dex-list {
       max-block-size: calc(42dvb / var(--page-scale));
       margin-block-end: 12px;
@@ -1685,6 +1708,24 @@
     .dex-perks {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  @media (max-width: 540px) {
+    .wp-head { grid-template-columns: 84px minmax(0, 1fr); }
+    .wp-actions { flex-wrap: wrap; }
+    .wp-grade {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wp-grade br { display: none; }
+    .wp-more { grid-template-columns: minmax(0, 1fr); }
+    .verdict-set { flex-wrap: wrap; }
+    .rule :is(th, td) { padding-inline: 4px; }
+    .dim-mock { grid-template-columns: minmax(0, 1fr); }
+    .dim-btns { flex-wrap: wrap; }
   }
 }
 
@@ -1722,7 +1763,6 @@ dialog.roll-finder[open] {
   padding: 5px;
   overflow-y: auto;
   scrollbar-width: thin;
-  overscroll-behavior: contain;
   background: var(--bg-canvas);
   border-radius: var(--radius-sm);
 }
@@ -1742,3 +1782,10 @@ dialog.roll-finder[open] {
 .roll-footer [role=status] { margin-inline-start: auto; color: var(--accent-nav); font-variant-numeric: tabular-nums; }
 .roll-footer .roll-apply { background: var(--accent-nav); color: var(--on-accent); }
 .roll-footer .roll-apply:disabled { cursor: default; color: var(--ink-muted); background: var(--bg-elevated); }
+@media (max-width: 540px) {
+  dialog.roll-finder[open] { padding-inline: 12px; }
+  .roll-cols { gap: 10px; }
+  .roll-cols section { column-gap: 6px; }
+  .roll-options button { flex-wrap: wrap; gap: 3px; padding-inline: 6px; }
+  .roll-options span, .roll-cols .roll-picked { overflow-wrap: anywhere; }
+}

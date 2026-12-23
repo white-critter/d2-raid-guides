@@ -200,3 +200,121 @@ dialog.site-popup::backdrop { background: #040612cf; }
 @media (forced-colors: active) {
   #site-scopes [aria-pressed=true], .site-pin[aria-pressed=true] { border: 2px solid Highlight; }
 }
+
+/* 그림 고정. 선택 중에만 원본을 표시하고, 고정한 뒤에는 본문을 그대로 조작한다. */
+.picture-pick, .picture-dock div button, .picture-full span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: var(--control-height, 38px);
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--accent-nav);
+  background: var(--accent-nav-soft);
+  font: 650 1rem/1.35 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.picture-pick:is(:focus-visible,:hover), .picture-dock div button:is(:focus-visible,:hover) {
+  border-color: var(--accent-nav-border);
+  color: var(--ink-primary);
+  background: var(--bg-elevated);
+}
+.picture-pick[aria-pressed=true] {
+  background: var(--accent-goal);
+  color: var(--on-accent);
+}
+.picking-picture :is(main,footer) img {
+  cursor: crosshair;
+  outline: 2px solid var(--accent-goal);
+  outline-offset: -2px;
+}
+.picking-picture :is(main,footer) img:hover { outline-width: 4px; }
+@media (max-width: 1494px) {
+  .picture-pick { padding: 0; inline-size: 38px; }
+  .picture-pick span { display: none; }
+}
+.picture-dock {
+  --edge: clamp(8px, 1vi, 18px);
+  --bar-bottom: 0px;
+  position: fixed;
+  z-index: 35;
+  inset: auto var(--edge) var(--edge) auto;
+  max-inline-size: calc(100% - 2 * var(--edge));
+  padding: 5px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-nav-border);
+  background: var(--bg-rail);
+  box-shadow: 0 8px 38px #0009, 0 1px 5px #0007;
+}
+.picture-dock:not([hidden]) {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+.picture-dock.at-top { flex-direction: column; top: calc(var(--bar-bottom) + var(--edge)); bottom: auto; }
+.picture-dock > div { display: flex; gap: 4px; align-items: center; }
+.picture-dock div button:not(:last-child) { color: var(--ink-secondary); background: transparent; }
+.picture-dock div button:nth-child(2) { margin-inline-start: auto; }
+.picture-dock div button:first-child:hover { color: var(--danger-ink); background: var(--danger-soft); }
+.picture-dock div button:last-child { min-inline-size: 6.7em; }
+#pinned-picture:not([hidden]) {
+  display: block;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  cursor: zoom-in;
+  inline-size: min(clamp(380px, 37vi, 720px), 100dvi - 2 * var(--edge) - 12px);
+}
+.picture-dock.is-icon #pinned-picture { inline-size: auto; }
+.picture-dock.is-icon #pinned-picture img { max-block-size: min(180px, 35dvb); }
+#pinned-picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: min(52dvb, 100dvb - var(--bar-bottom) - 2 * var(--edge) - 56px);
+  border-radius: inherit;
+  object-fit: contain;
+}
+html:has(.picture-full[open]) { overflow: hidden; }
+dialog.picture-full {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #080a10;
+  overflow: hidden;
+}
+.picture-full button, .picture-full img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+.picture-full span {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  background: var(--bg-rail);
+  border-color: var(--border-strong);
+}
+.picture-full button:focus-visible { outline-offset: -3px; }
+@media (max-width: 480px) {
+  .picture-dock div button { padding-inline: 5px; }
+  .picture-dock div button:last-child { min-inline-size: 5.8em; }
+  #site-toast:not(:empty) { width: max-content; max-width: calc(100% - 24px); }
+}

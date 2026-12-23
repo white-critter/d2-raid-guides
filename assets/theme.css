@@ -32,7 +32,10 @@
     --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, monospace;
   }
 
-  body {
+  /* 문서에 직접 붙는 제스처 선 등은 마우스와 같은 화면 좌표를 써야 한다.
+     html·body와 그림 전체 보기는 그대로 두고 사이트가 만든 영역만 줄인다. */
+  body > :where(.skip-link, .container, .topbar-nav, .dex-filters, #main-content, .dex-main, .footer-shell,
+                .site-popup, .guide-menu, #site-toast, #viewer, #ea-compare, #pair-compare, #ea-stats, #help) {
     zoom: var(--page-scale);
   }
 }

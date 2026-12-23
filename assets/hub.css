@@ -8,14 +8,14 @@
 }
 
 body {
-  min-block-size: calc(100dvb / var(--page-scale));
+  min-block-size: 100dvb;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-ui);
   font-size: 1.15625rem;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
-  padding: 0 clamp(24px, calc(3vw / var(--page-scale)), 44px) 76px;
+  padding: 0 clamp(24px * var(--page-scale), 3vw, 44px * var(--page-scale)) calc(76px * var(--page-scale));
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -710,6 +710,9 @@ footer a:hover { text-decoration: underline; }
 }
 @media (max-width: 738px) {
   .hero form { width: 100%; }
+  .section-head-left { position: relative; }
+  .favorites { position: static; }
+  .favorites .quick-list { inset-inline: 0; width: auto; }
 }
 /* 한 행에서만 사진·제목·설명·보상 두 줄·난이도 높이를 공유한다.
    숨긴 설명은 자동으로 0이 되며 다음 행에는 빈 줄이 남지 않는다. */

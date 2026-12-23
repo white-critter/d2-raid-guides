@@ -137,7 +137,11 @@ def ko_name(h):
 
 
 def clean(text):
-    return re.sub(r"\s*\n\s*", "\n", (text or "").strip())
+    # 게임 밖에서는 키 설정에 따른 버튼·동작 이름을 치환할 수 없다.
+    # 짝을 이룬 입력 안내만 빼고 바로 뒤의 한국어 행동 설명은 남긴다.
+    text = re.sub(r"\[###DestinyNamedSubstitutions\.ui_player_action_(melee_uncharged|interact)_button###\]\s*"
+                  r"\[###DestinyNamedSubstitutions\.ui_player_action_\1_verb###\]\s*:\s*", "", text or "")
+    return re.sub(r"\s*\n\s*", "\n", text.strip())
 
 
 def icon(h):

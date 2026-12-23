@@ -282,6 +282,154 @@
     button.addEventListener("click", () => openSearch());
     brand.append(button);
   }
+
+  // 그림은 원본이 접히거나 장비 목록이 다시 그려져도 바뀌지 않게 별도로 띄운다.
+  // 현재 페이지에서 한 장만 유지하고, 다음 페이지에는 선호하는 모서리만 넘긴다.
+  const cornerKey = "d2_picture_corner";
+  const picker = document.createElement("button");
+  picker.type = "button";
+  picker.className = "picture-pick";
+  picker.title = "그림 고정 · 누른 뒤 고정할 그림을 선택하세요";
+  picker.setAttribute("aria-label", "그림 고정");
+  picker.setAttribute("aria-pressed", "false");
+  picker.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M14 3l7 7-2 2-1-1-5 5v3l-8-8h3l5-5-1-1zM9 15l-6 6"/></svg><span>그림 고정</span>';
+  (brand || document.querySelector(".section-head-left"))?.append(picker);
+  const dock = document.createElement("aside");
+  dock.className = "picture-dock";
+  dock.hidden = true;
+  dock.setAttribute("aria-label", "고정한 그림");
+  dock.innerHTML = '<div><button type="button">고정 해제</button><button type="button"></button>' +
+    '<button type="button" aria-expanded="true" aria-controls="pinned-picture">그림 접기</button></div>' +
+    '<button type="button" id="pinned-picture" aria-haspopup="dialog"><img alt="" draggable="false" /></button>';
+  document.body.append(dock);
+  const [remove, move, fold, preview] = dock.querySelectorAll("button");
+  const pinned = preview.querySelector("img");
+  function setCorner(top) {
+    dock.classList.toggle("at-top", top);
+    move.textContent = top ? "↓ 아래로" : "↑ 위로";
+    move.title = top ? "오른쪽 아래로 이동" : "오른쪽 위로 이동";
+  }
+  let startAtTop = false;
+  try { startAtTop = localStorage.getItem(cornerKey) === "top"; } catch { /* 기본은 오른쪽 아래 */ }
+  setCorner(startAtTop);
+  move.addEventListener("click", () => {
+    const up = !dock.classList.contains("at-top");
+    setCorner(up);
+    try { localStorage.setItem(cornerKey, up ? "top" : "bottom"); } catch { /* 현재 창에서만 */ }
+  });
+  const bar = document.querySelector(".topbar-nav");
+  function syncDock() {
+    if (!bar) return;
+    const height = getComputedStyle(bar).position === "sticky" ? bar.getBoundingClientRect().height : 0;
+    dock.style.setProperty("--bar-bottom", Math.ceil(height) + "px");
+  }
+  if (bar) new ResizeObserver(syncDock).observe(bar);
+  function collapse(hide) {
+    preview.hidden = hide;
+    fold.textContent = hide ? "그림 펼치기" : "그림 접기";
+    fold.setAttribute("aria-expanded", String(!hide));
+  }
+  fold.addEventListener("click", () => collapse(!preview.hidden));
+  function unpin() {
+    dock.hidden = true;
+    pinned.removeAttribute("src");
+    if (dock.contains(document.activeElement) || document.activeElement === document.body) {
+      picker.focus({ preventScroll: true });
+    }
+    announce("그림 고정을 해제했습니다.");
+  }
+  remove.addEventListener("click", unpin);
+  const imageUrl = img => (img.srcset && img.currentSrc) || img.src;
+  function pinPicture(image) {
+    const src = imageUrl(image);
+    if (!src) return;
+    syncDock();
+    pinned.alt = image.alt || image.title || image.closest("[title]")?.title || "고정한 그림";
+    preview.setAttribute("aria-label", pinned.alt + " 크게 보기");
+    dock.classList.toggle("is-icon", image.width <= 128 && image.height <= 128 && !image.closest(".zoom-trigger"));
+    pinned.src = src;
+    collapse(false);
+    dock.hidden = false;
+    fold.focus({ preventScroll: true });
+  }
+  pinned.addEventListener("error", () => {
+    if (!pinned.hasAttribute("src")) return;
+    dock.hidden = true;
+    pinned.removeAttribute("src");
+    announce("그림을 불러올 수 없습니다.");
+  });
+  // 본문의 버전 선택·초점·스크롤을 건드리지 않고 고정한 한 장만 크게 본다.
+  preview.addEventListener("click", () => {
+    const full = document.createElement("dialog");
+    full.className = "picture-full";
+    full.setAttribute("aria-label", pinned.alt);
+    full.innerHTML = '<button type="button" aria-label="그림 닫기"><span>닫기 <kbd>Esc</kbd></span></button>';
+    full.firstElementChild.append(pinned.cloneNode());
+    full.addEventListener("click", () => full.close());
+    full.addEventListener("close", () => {
+      full.remove();
+      preview.focus({ preventScroll: true });
+    });
+    document.body.append(full);
+    full.showModal();
+  });
+
+  // 고를 때만 기본 클릭을 대신한다. 드래그, 우클릭, 스크롤은 브라우저에 맡긴다.
+  function picking(on) {
+    picker.setAttribute("aria-pressed", String(on));
+    document.body.classList.toggle("picking-picture", on);
+    dock.hidden = on || !pinned.hasAttribute("src");
+    if (on) announce("고정할 그림을 누르세요. 다른 곳을 누르면 취소됩니다.");
+    else {
+      const notice = document.getElementById("site-toast");
+      if (notice) notice.textContent = "";
+    }
+  }
+  picker.addEventListener("click", () => picking(!document.body.classList.contains("picking-picture")));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("picking-picture")) picking(false);
+  });
+  document.addEventListener("click", e => {
+    if (!document.body.classList.contains("picking-picture") || picker.contains(e.target) ||
+        e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const target = e.target.closest("img, .zoom-trigger, .video-facade, [data-photo]") ||
+      (e.detail === 0 && e.target.closest("button, a"));
+    const image = target && (target.matches("img") ? target : target.querySelector("img"));
+    picking(false);
+    if (!image || !image.closest("main, footer")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    pinPicture(image);
+  }, true);
+
+  function pictureButton(dialog, getImage) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "picture-pin";
+    const selected = img => !dock.hidden && pinned.src === imageUrl(img);
+    const update = () => {
+      const img = getImage();
+      button.hidden = !img;
+      if (img) button.textContent = selected(img) ? "고정 해제" : "그림 고정";
+    };
+    button.addEventListener("click", () => {
+      const img = getImage();
+      dialog.close();
+      if (selected(img)) unpin();
+      else pinPicture(img);
+    });
+    return { button, update };
+  }
+  const viewer = document.querySelector("#viewer .ea-bar");
+  if (viewer) {
+    const dialog = viewer.closest("dialog");
+    const pin = pictureButton(dialog, () => dialog.querySelector("#full"));
+    pin.button.classList.add("hub-back-link");
+    viewer.lastElementChild.before(pin.button);
+    dialog.addEventListener("beforetoggle", pin.update);
+    pin.update();
+  }
   document.addEventListener("keydown", e => {
     // 검색어가 있으면 일부 브라우저가 Esc를 지우기로만 처리한다.
     if (e.key === "Escape" && !e.isComposing && e.target.matches('.site-popup input[type="search"]')) {
@@ -298,7 +446,7 @@
       hub.select();
     } else openSearch(e.altKey && e.target.matches("input[type=search]") ? e.target.value : "");
   });
-  window.D2Site = { base, records, pins: () => pins, pin, share, copy, announce, esc, outfit,
+  window.D2Site = { base, records, pins: () => pins, pin, share, copy, announce, esc, outfit, pictureButton,
     norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
     jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary };
 })();

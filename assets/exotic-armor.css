@@ -560,8 +560,17 @@
     #compare-grid a { font-size: 1.0625rem; }
   }
   @media (max-width: 720px) {
-    #compare-grid { grid-template-columns: 1fr; }
-    #ea-compare .ea-bar { flex-wrap: wrap; }
+    #compare-grid, #pair-columns { grid-template-columns: minmax(0, 1fr); }
+    #pair-columns section { grid-template-columns: minmax(0, 1fr); }
+    #pair-columns section + section { border-inline-start: 0; border-block-start: 1px solid var(--border-strong); }
+    #pair-columns :is(h3, label) { flex-wrap: wrap; }
+    .ea-bar { flex-wrap: wrap; }
+    .stats-tools label { flex-wrap: wrap; }
+  }
+  /* 조건이 길어지면 목록 높이를 없애는 대신 대화상자 전체를 스크롤한다. */
+  @media (max-width: 540px), (max-height: 540px) {
+    #ea-stats[open] { display: block; }
+    #stats-list { overflow: visible; overscroll-behavior: auto; }
   }
   .ea kbd { font: 550 0.95rem var(--font-mono); color: var(--ink-muted); }
   .ea .ea-picture { cursor: zoom-out; }
@@ -619,12 +628,6 @@
     .ea-classes .fchip { padding-inline: 9px; }
   }
   @media (max-width: 774px) {
-    .ea .topbar-inner {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "brand" "views" "search" "links";
-    }
-    .ea .topbar-links { flex-wrap: wrap; }
-    .ea .topbar-nav { position: static; }
     .ea .dex-detail { scrollbar-gutter: auto; }
   }
   @media (forced-colors: active) {

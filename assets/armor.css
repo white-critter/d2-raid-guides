@@ -12,7 +12,6 @@
 
   .arm .topbar-nav {
     container: armor-bar / inline-size;
-    block-size: auto;
   }
 
   .arm .topbar-inner {
@@ -563,6 +562,7 @@
   }
 
   /* 목차로 이동할 때 상단 바(한 줄이든 두 줄이든)에 가리지 않게 */
+  .arm .topbar-nav { block-size: auto; }
   html {
     scroll-padding-top: calc((var(--bar-h) + 12px) * var(--page-scale));
   }
@@ -575,7 +575,7 @@
   }
 
   /* 글자를 키워도 직업 단추가 밀려나기 전에 목차를 둘째 줄로 옮긴다. */
-  @container armor-bar (inline-size < 62rem) {
+  @container armor-bar (inline-size < 72rem) {
     .arm .topbar-inner {
       flex-wrap: wrap;
       gap: 6px 12px;
@@ -587,6 +587,28 @@
       flex-basis: 100%;
       flex-wrap: wrap;
     }
+  }
+
+  /* 좁거나 낮은 창에서 거르기까지 고정하면 세트 표를 밀 수 있는 자리가 부족하다. */
+  @media (max-width: 620px), (max-height: 540px) {
+    .arm-filters { position: static; }
+    .sets tr { scroll-margin-block-start: 0; }
+  }
+
+  @media (max-width: 620px) {
+    .arm .topbar-brand { flex-wrap: wrap; max-inline-size: 100%; }
+    .arm-type dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .arm-type dd { white-space: normal; }
+    .rec, .arm-help-cols, #fit-effects { grid-template-columns: minmax(0, 1fr); }
+    .rec > .rec-alt {
+      grid-column: 1;
+      grid-row: auto;
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+    #fit-pieces { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
+    .sets, .sets tbody, .sets tbody tr:not([hidden]), .sets tbody :is(th, td) { display: block; }
+    .sets thead { position: absolute; }
   }
 }
 

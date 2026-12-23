@@ -111,3 +111,8 @@
   .dual-clock:not([hidden]) { grid-template-columns: repeat(2, auto); }
   .dual-panel { grid-column: 1 / -1; grid-row: 2; }
 }
+
+@media (max-width: 540px) {
+  .dual-clock:not([hidden]) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .dual-panel { grid-row: auto; }
+}

@@ -12,6 +12,7 @@ const data = file => {
 };
 const D = data("data.js");
 const J = data("judge-data.js");
+assert.ok(!JSON.stringify(D).includes("###DestinyNamedSubstitutions."), "게임에서만 치환되는 입력 안내가 남아 있음");
 const byHash = new Map();
 const versions = [];
 for (const w of D.weapons) {

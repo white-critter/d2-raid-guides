@@ -402,6 +402,8 @@
     toggle.addEventListener("click", () => setNotes(notes.hidden));
     const fileOf = trigger => trigger.querySelector("img")?.src.split("/").pop();
     const copy = controls.querySelector(".lightbox-copy");
+    const pin = window.D2Site?.pictureButton(dialog, () => shownTrigger?.querySelector("img"));
+    if (pin) copy.before(pin.button);
     copy.addEventListener("click", () => {
       const url = new URL(".", location.href);
       url.searchParams.set("map", fileOf(shownTrigger));
@@ -420,6 +422,7 @@
       const source = trigger.querySelector("img, svg");
       if (!source) return;
       shownTrigger = trigger;
+      pin?.update();
       copy.hidden = !window.D2Site || !fileOf(trigger) || !trigger.closest("section[id]");
       caption.textContent = trigger.dataset.caption || source.alt || "그림 전체 보기";
       if (source.tagName === "IMG") {
@@ -929,6 +932,7 @@
       topbarTabs.addEventListener(
         "wheel",
         (event) => {
+          if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
           if (topbarTabs.scrollWidth <= topbarTabs.clientWidth + 2) return;
           if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
             event.preventDefault();

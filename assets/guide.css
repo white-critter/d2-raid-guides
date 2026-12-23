@@ -1750,8 +1750,6 @@
   }
 
   dialog#lightbox {
-    /* 본문 90% 배율과 관계없이 현재 창 전체에 그림을 맞춘다. */
-    zoom: calc(1 / var(--page-scale));
     position: fixed;
     inset: 0;
     inline-size: 100%;
@@ -1891,9 +1889,12 @@
   .lightbox-arrows span { font-variant-numeric: tabular-nums; }
   .lightbox-header .lightbox-close-btn { margin-inline-start: 0; }
   .lightbox-switcher { flex: 0 1 auto; }
-  #lightbox.is-idle:not(.with-notes):not(:has(.lightbox-header :is(:hover, :focus-visible))) {
-    :is(.lightbox-header, #lightbox-caption) { opacity: 0; }
-    :is(.lightbox-switcher, .lightbox-tools, .lightbox-close-btn) { pointer-events: none; }
+  /* 터치 화면에는 마우스를 움직여서 숨은 단추를 다시 띄울 방법이 없다. */
+  @media (hover: hover) and (pointer: fine) {
+    #lightbox.is-idle:not(.with-notes):not(:has(.lightbox-header :is(:hover, :focus-visible))) {
+      :is(.lightbox-header, #lightbox-caption) { opacity: 0; }
+      :is(.lightbox-switcher, .lightbox-tools, .lightbox-close-btn) { pointer-events: none; }
+    }
   }
 
 }
@@ -2017,6 +2018,54 @@
     #lightbox-notes .key-steps { margin-block-end: 0; }
   }
 
+  /* 터치로 그림을 볼 때는 계속 보이는 단추와 설명이 그림을 가리지 않게 한다. */
+  @media (hover: none), (pointer: coarse) {
+    #lightbox[open]:not(.with-notes) {
+      display: grid;
+      grid-template-areas: "bar" "picture" "caption";
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 8px;
+      gap: 6px;
+    }
+    #lightbox:not(.with-notes) .lightbox-header { position: static; grid-area: bar; }
+    #lightbox:not(.with-notes) .lightbox-viewer { grid-area: picture; min-block-size: 0; }
+    #lightbox:not(.with-notes) #lightbox-caption { position: static; grid-area: caption; pointer-events: auto; }
+  }
+  @media (max-width: 940px), (max-height: 540px) {
+    #lightbox .lightbox-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+    }
+    #lightbox .lightbox-switcher { grid-area: 1 / 1; flex-wrap: nowrap; justify-self: start; }
+    #lightbox .lightbox-tools { grid-area: 2 / 1 / auto / -1; margin: 0; gap: 5px; justify-content: center; }
+    #lightbox .lightbox-close-btn { grid-area: 1 / 2; }
+    #lightbox .lightbox-header button { padding: 6px 9px; }
+    #lightbox .lightbox-close-btn kbd { display: none; }
+    #lightbox #lightbox-caption {
+      max-block-size: min(3.1em, 16dvb);
+      line-height: 1.45;
+      overflow: auto;
+      padding: 0 4px;
+      max-inline-size: 100%;
+    }
+    #lightbox.with-notes[open] {
+      grid-template-rows: auto minmax(0, 1fr) auto minmax(0, .9fr);
+      padding: 8px;
+      gap: 6px;
+    }
+    #lightbox-notes .key-card { display: block; }
+  }
+  #lightbox.with-notes #lightbox-caption { pointer-events: auto; }
+  @media (min-width: 640px) and (max-height: 540px) {
+    #lightbox.with-notes[open] {
+      grid-template-columns: minmax(0, 1fr) 42%;
+      grid-template-areas: "bar bar" "picture notes" "caption notes";
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+  }
 }
 @layer components {
   .section-expand-btn {
@@ -2413,6 +2462,18 @@
       gap: 20px;
       align-items: start;
     }
+  }
+  /* 아주 좁은 창에서도 좌우로 미는 영역은 상단 바와 표 안에만 둔다. */
+  @media (max-width: 774px) {
+    body[data-storage-key] .topbar-inner { overflow-x: auto; scrollbar-width: none; }
+    body[data-storage-key] .topbar-title { order: 1; }
+    .topbar-tabs { min-inline-size: 8rem; }
+    .section-header { flex-wrap: wrap; }
+    .section-header > div { flex-basis: 50%; }
+    .section-actions { flex-wrap: wrap; max-inline-size: 100%; }
+    .checklist-header-row { grid-template-columns: minmax(0, 1fr); }
+    .diagram-grid, .diagram-grid:has(> :nth-child(5):last-child),
+    .diagram-grid:has(> :nth-child(7):last-child) { grid-template-columns: minmax(0, 1fr); }
   }
 }
 

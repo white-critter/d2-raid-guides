@@ -5,6 +5,7 @@
 
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
+     await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제
      await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditSearch()                    → 통합 검색에서 도감·공략 이름과 구간별 주소 전수 대조
@@ -268,6 +269,40 @@
     return res;
   };
   window.uiAuditHere = () => audit(window);
+  window.uiAuditPictures = async (url, w, h) => {
+    const { overflowX } = await window.uiAudit(url, w, h, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const doc = win.document;
+    const errors = [];
+    // 확장 프로그램이 본문에 붙인 캔버스가 포인터와 같은 화면 좌표를 쓰는지 검사한다.
+    const canvas = doc.createElement("canvas");
+    canvas.style.cssText = "position:fixed;left:150px;top:200px;width:80px;height:60px;pointer-events:none";
+    doc.body.append(canvas);
+    const r = canvas.getBoundingClientRect();
+    if (r.left !== 150 || r.top !== 200 || r.width !== 80 || r.height !== 60) errors.push("제스처 좌표");
+    canvas.remove();
+    const dock = doc.querySelector(".picture-dock");
+    const preview = doc.getElementById("pinned-picture");
+    const fold = dock.querySelector("[aria-expanded]");
+    const triggers = doc.querySelectorAll(".zoom-trigger");
+    const pin = doc.querySelector("#lightbox .picture-pin");
+    for (const trigger of triggers) {
+      const img = trigger.querySelector("img");
+      trigger.click();
+      pin.click();
+      if (dock.hidden || preview.hidden || preview.querySelector("img").src !== img.src) {
+        errors.push(img.src);
+        break;
+      }
+      fold.click();
+      if (!preview.hidden) errors.push("접기 " + img.src);
+      fold.click();
+      if (preview.hidden) errors.push("펼치기 " + img.src);
+      dock.querySelector("div button:first-child").click();
+      if (!dock.hidden) errors.push("해제 " + img.src);
+    }
+    return { url, overflowX, pictures: triggers.length, errors };
+  };
   window.uiAuditHub = async (w, h, fontSize) => {
     await window.uiAudit("../", w, h, 0);
     const win = document.getElementById("audit-frame").contentWindow;
