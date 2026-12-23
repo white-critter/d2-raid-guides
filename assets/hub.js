@@ -53,7 +53,7 @@ new ResizeObserver(([entry]) => {
 const title = document.getElementById("grid-sort-title");
 const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
 const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
-const names = { raids: "레이드", dungeons: "던전", missions: "경이 임무", secrets: "숨겨진 경이" };
+const names = { raids: "레이드", dungeons: "던전", pinnacle: "최고급 작전", missions: "경이 임무", secrets: "숨겨진 경이" };
 const orders = { release: "출시 순", asc: "쉬운 순", desc: "어려운 순" };
 const panels = Object.keys(names).map((id) => {
   const el = document.getElementById(id);
@@ -75,7 +75,10 @@ const panels = Object.keys(names).map((id) => {
     if (id === "secrets" && (path.includes("#") || document.querySelector('#missions a[href="./' + path + '"]'))) {
       card.search = "?from=secrets";
     }
-    return { card, item, star, name, id, key: id + "/" + path, i, score };
+    // 두 탭에서 같은 임무의 별과 진행도를 공유하고, 별을 찍은 쪽으로 돌아간다.
+    const other = id === "pinnacle" && path.startsWith("missions/") ? "missions" :
+      id === "missions" && document.querySelector('#pinnacle a[href="./' + path + '"]') ? "pinnacle" : "";
+    return { card, item, star, name, id, key: id + "/" + path, other: other && other + "/" + path, i, score };
   });
   return { id, el, grid, cards };
 });
@@ -85,9 +88,41 @@ let sort = "release";
 const press = (btns, key, value) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[key] === value)));
 const label = () => { title.textContent = `${names[kind]} 공략 (${orders[sort]})`; };
 
+const ops = panels.find(p => p.id === "pinnacle").cards;
+const opsBtns = Array.from(document.querySelectorAll("[data-ops]"));
+const opsTips = {
+  all: "목적지 → 선봉대 → 최고급 작전 · 1~3명",
+  mission: "경이 무기와 촉매제 · 봉헌은 세 임무와 통합판을 함께 봅니다.",
+  crawl: "윤환 4개 경로 · 고대의 경기 3개 경로",
+  onslaught: "고급 방어기 수비 · 10회마다 용맹 무기고 보상",
+  matchmade: "활동 선택 화면에서 ‘상대 찾기’를 선택하세요. 맞춤 설정은 직접 팀을 꾸립니다."
+};
+const accepts = (x, group) => group === "all" || x.card.dataset.opsType === group ||
+  (group === "matchmade" && x.card.hasAttribute("data-matchmade"));
+function filterOps(group) {
+  const route = group === "all" ? "pinnacle" : "pinnacle/" + group;
+  for (const x of ops) {
+    x.item.hidden = !accepts(x, group);
+    x.card.search = x.other || group !== "all" ? "?from=" + route : "";
+    if (x.progress) x.progress.search = x.card.search;
+  }
+  press(opsBtns, "ops", group);
+  document.getElementById("ops-summary").textContent = opsTips[group];
+}
+for (const button of opsBtns) {
+  const group = button.dataset.ops;
+  const count = document.createElement("small");
+  count.textContent = ops.filter(x => accepts(x, group)).length;
+  button.append(count);
+  button.addEventListener("click", () => selectKind("pinnacle", group));
+}
+document.querySelector(".ops-filters").hidden = false;
+
 // 가려 둔 목록도 브라우저 찾기(Ctrl+F)에 걸리도록 until-found 로 숨긴다
-function show(next) {
+function show(next, group = "all") {
   kind = next;
+  // 다른 탭으로 나갈 때는 하위 필터를 풀어 모든 작전이 브라우저 찾기에 잡히게 한다.
+  filterOps(group);
   for (const p of panels) {
     if (p.id === kind) p.el.removeAttribute("hidden");
     else p.el.setAttribute("hidden", "until-found");
@@ -107,9 +142,10 @@ function order(next) {
   label();
 }
 
-function selectKind(next) {
-  show(next);
-  history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}`);
+function selectKind(next, group = "all") {
+  show(next, group);
+  const sub = group === "all" ? "" : "/" + group;
+  history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}${sub}`);
 }
 
 kindBtns.forEach((b) => {
@@ -127,12 +163,15 @@ if (Object.hasOwn(orders, savedOrder)) order(savedOrder);
 panels.forEach((p) => p.el.addEventListener("beforematch", () => selectKind(p.id)));
 
 function fromHash() {
-  const id = location.hash.slice(1);
-  if (!Object.hasOwn(names, id)) return false;
-  show(id);
+  const [id, group = "all", more] = location.hash.slice(1).split("/");
+  if (!Object.hasOwn(names, id) || more !== undefined || !Object.hasOwn(opsTips, group) ||
+      (group !== "all" && id !== "pinnacle")) return false;
+  show(id, group);
   requestAnimationFrame(() => head.scrollIntoView());
   return true;
 }
+const cards = panels.flatMap(p => p.cards);
+let index = window.D2_INDEX;
 if (!fromHash()) show("raids");
 delete document.documentElement.dataset.panel;
 window.addEventListener("hashchange", () => {
@@ -141,10 +180,8 @@ window.addEventListener("hashchange", () => {
 });
 
 // 저장소에는 식별자만 남기고 링크와 이름은 현재 배포본에서 가져온다.
-const cards = panels.flatMap(p => p.cards);
 const favorites = document.querySelector(".favorites");
 const favoriteLinks = document.getElementById("favorite-links");
-let index = window.D2_INDEX;
 
 // 도감 색인이 늦어져도 카드 자체의 제목·설명·획득처로 바로 거를 수 있다.
 function secretFilters() {
@@ -262,10 +299,14 @@ let saved = new Set();
 function renderFavorites() {
   favoriteLinks.replaceChildren();
   for (const x of cards) {
-    const active = saved.has(x.key);
+    const active = saved.has(x.key) || (x.other && saved.has(x.other));
     x.star.textContent = active ? "★" : "☆";
-    x.star.setAttribute("aria-pressed", String(active));
-    if (active) favoriteLinks.append(quickLink(x.name, x.card.href, names[x.id]));
+    x.star.setAttribute("aria-pressed", String(Boolean(active)));
+    if (saved.has(x.key)) {
+      const url = new URL(x.card.href);
+      if (x.id === "pinnacle") url.search = x.other ? "?from=pinnacle" : "";
+      favoriteLinks.append(quickLink(x.name, url.href, names[x.id]));
+    }
   }
   for (const gear of (index && window.D2Search ? D2Search.bookmarks(false) : [])) {
     favoriteLinks.append(D2Search.link(gear));
@@ -274,7 +315,10 @@ function renderFavorites() {
   if (!favoriteLinks.childElementCount) favoriteLinks.textContent = "공략·장비·빌드의 ☆을 누르거나 정신 조합을 저장해 보세요.";
 }
 for (const x of cards) x.star.addEventListener("click", () => {
-  if (saved.has(x.key)) saved.delete(x.key);
+  if (saved.has(x.key) || saved.has(x.other)) {
+    saved.delete(x.key);
+    saved.delete(x.other);
+  }
   else saved.add(x.key);
   renderFavorites();
   if (!save("d2_favorites", [...saved])) favoriteLinks.append(" 이 창에서만 유지됩니다.");
@@ -297,7 +341,8 @@ function renderRecent() {
     const tab = shortcut ? [entry.section, shortcut.name] :
       entry.section === "sec-overview" ? ["sec-overview", "전체 요약"] :
       guide.sections.find(([id]) => id === entry.section);
-    const path = "./" + entry.slug + "/" + (entry.secrets ? "?from=secrets" : "");
+    const from = entry.secrets ? "secrets" : /^pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?$/.test(entry.from) ? entry.from : "";
+    const path = "./" + entry.slug + "/" + (from ? "?from=" + from : "");
     links.append(quickLink(guide.name, path + (tab ? "#" + tab[0] : ""), tab?.[1] || "처음"));
     if (links.childElementCount === 3) break;
   }

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/pinnacle/the-coil.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>윤환 최고급 작전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="윤환에서 발판 세 곳과 차원문을 찾는 법, 가시·독·만연한 어둠 대처, 면역 보호막과 네 경로의 보상." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="윤환 공략 — 데스티니 가디언즈 최고급 작전" />
+<meta property="og:description" content="윤환에서 발판 세 곳과 차원문을 찾는 법, 가시·독·만연한 어둠 대처, 면역 보호막과 네 경로의 보상." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/pinnacle/the-coil/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/pinnacle/the-coil/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261223a" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261223c" />
+<link rel="stylesheet" href="../../assets/site.css?v=20261223c" />
+<script src="../../assets/site.js?v=20261223h" defer></script>
+<script src="../../assets/guide.js?v=20261223h" defer></script>
+</head>
+<body data-storage-key="d2_pinnacle_the_coil_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#pinnacle" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">윤환</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">용어</a>
+<a href="#sec-path">발판·함정</a>
+<a href="#sec-fight">보호막·보스</a>
+<a href="#sec-chests">구간 보상</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+<a href="#sec-sources">출처</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/7</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="윤환 · 번지 공식 활동 사진">
+<img src="./images/hero.jpg" alt="계단 너머에 리븐의 영혼이 나타난 은신처" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">1~3명 · 상대 찾기 또는 맞춤 설정</span>
+</div>
+<h1>윤환 최고급 작전 공략</h1>
+<p class="hero-desc">리븐의 은신처를 <strong>네 경로</strong>에 걸쳐 탐험합니다. 한 경로는 함정 통로 → 중간 전투 → 함정 통로 → 보스 순서입니다. 돌아올 때마다 상자를 열고 다음 경로를 준비하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">완료</span>
+<strong>네 번째 경로의 보스 처치</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">통로</span>
+<strong>구간마다 발판 3개</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">재화</span>
+<strong>소원 유리 조각</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">보상</span>
+<strong>경로마다 상자</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>사전 준비 &amp; 추천 세팅</h2>
+<p class="section-lead"><a href="../../beginner/#sec-play">목적지 → 선봉대 → 최고급 작전</a> → 서행 → 윤환 순으로 선택하세요. 혼자 시작하거나 미리 팀을 꾸렸다면 맞춤 설정을, 빈자리를 채우려면 상대 찾기를 고르세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>출발 전</h3>
+<ul class="bullet-list">
+<li>선택 화면의 <strong>통로</strong> 조정 옵션에서 경로 순서를 확인하세요. 보스와 함정의 순서가 달라질 수 있습니다.</li>
+<li>일반 적 무리를 지울 광역 공격과, 보호막이 사라진 보스에게 쓸 중화기를 준비합니다. 부활 횟수가 보이면 낙사와 가시부터 조심하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>경로 사이</h3>
+<ul class="bullet-list">
+<li>각 경로가 끝나면 먼저 보상 상자를 여세요. 리븐의 영혼에게서 <strong>용의 선물</strong>을 살 수 있으면 생존과 탄약에 필요한 항목부터 고르세요.</li>
+<li>부활이 제한된 난이도라면 남은 횟수를 확인하고, 추가 부활을 살 수 있을 때 화력팀에 필요한 만큼 보충합니다.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>함정과 통로 구분하기</h2>
+<p class="section-lead">막힌 차원문 앞에서 기다리지 말고 발판 수와 화면 왼쪽에 뜬 효과를 확인하세요.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">윤환 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">발판</th>
+<td>갈림길, 위쪽 턱, 벽 뒤에 있는 원형 발판 위로 올라갑니다.</td>
+<td>세 곳을 켜면 다음 차원문이 열립니다. 세 명이 동시에 서 있을 필요는 없습니다.</td>
+</tr>
+<tr>
+<th scope="row">가시</th>
+<td>바닥에 구멍이 모인 패널 앞에서 가장자리를 밟아 작동시키세요.</td>
+<td>가시가 들어간 직후 건너거나 패널 전체를 뛰어넘으세요.</td>
+</tr>
+<tr>
+<th scope="row">독</th>
+<td>바닥의 녹색 웅덩이와 흘러나오는 독을 피하세요.</td>
+<td>독을 밟으면 건조한 발판이나 정화 지점으로 빠집니다.</td>
+</tr>
+<tr>
+<th scope="row">만연한 어둠</th>
+<td>어두운 구간에서 중첩이 쌓입니다.</td>
+<td>10중첩 전에 빛 기둥을 거쳐 중첩을 지우세요.</td>
+</tr>
+<tr>
+<th scope="row">소원 유리</th>
+<td>항아리를 깨거나 전투원을 처치한 뒤 조각을 주우세요.</td>
+<td>화력팀이 모은 조각은 경로 끝에서 융합 소원 유리로 받아 용의 선물에 씁니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-path" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">통로</span>
+<div>
+<h2>발판 세 곳과 항아리</h2>
+<p class="section-lead">통로를 건널 때마다 발판 세 곳을 찾습니다. 첫 전투를 마친 다음에도 이 과정이 한 번 더 있습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">각 함정 구간의 <mark>발판 세 곳</mark>을 켜고 차원문으로 모이세요.</p>
+<p class="key-roles">선두 1명 · 옆길 발판과 항아리 확인 2명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">길 확인</span>
+<span class="key-step-desc">활성화된 차원문을 지나 함정 종류 확인</span>
+</li>
+<li>
+<span class="key-step-title">발판 나누기</span>
+<span class="key-step-desc">갈림길과 위쪽 턱을 나눠 원 안에 서기</span>
+</li>
+<li>
+<span class="key-step-title">유리 챙기기</span>
+<span class="key-step-desc">항아리를 깨고 바닥에 떨어진 조각 줍기</span>
+</li>
+<li>
+<span class="key-step-title">차원문 통과</span>
+<span class="key-step-desc">세 곳 확인 후 이동 · 전투 뒤 한 번 더</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>가시를 연속으로 밟거나 만연한 어둠이 10중첩이 되면 사망</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>화력팀이 모이기 전에 다음 방 진입 주의</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“발판 둘” · “한 곳 남음” · “빛 여기”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="항아리에서 나온 삼각형 조각을 지나가며 주우세요 · The Nerd Stash">
+<img src="./images/glass.jpg" alt="바닥에 떨어진 세모 모양 소원 유리 조각" class="zoomable-img" width="1024" height="576" />
+</button>
+<figcaption>항아리에서 나온 삼각형 조각을 지나가며 주우세요 · The Nerd Stash (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="8JvFC9ceedQ" data-yt-start="8" data-caption="첫 통로의 발판과 항아리 위치 · 소원의 시즌 상자 표시는 제외하고 보세요 (비겜홀리)">
+<img src="./images/yt_8JvFC9ceedQ.jpg" alt="첫 통로의 발판과 항아리 위치 · 소원의 시즌 상자 표시는 제외하고 보세요 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:08부터</span>
+</button>
+<figcaption>첫 통로의 발판과 항아리 위치 · 소원의 시즌 상자 표시는 제외하고 보세요 · 2023년 영상 · <a href="https://www.youtube.com/watch?v=8JvFC9ceedQ&amp;t=8s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="통로 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-path-1" aria-selected="true" tabindex="0">선두</button>
+<button type="button" role="tab" id="tab-path-2" aria-selected="false" tabindex="-1">후방</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-path-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>먼저 밟은 발판 수를 알려 주세요. 차원문이 닫혀 있으면 입구의 벽 뒤나 위층 발판을 한 번 더 확인하세요.</li>
+<li>가시 구간에서는 앞사람이 지나간 직후 가시가 솟을 수 있습니다. 한 명씩 간격을 벌리고 지나가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-path-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>선두가 직진하면 한 명은 옆길, 한 명은 높은 발판을 맡으세요. 항아리를 멀리서 깨뜨렸다면 조각이 떨어진 자리도 확인합니다.</li>
+<li>유리 수집가가 나타나면 도주하기 전에 함께 처치하세요. 정화가 급하면 조각보다 빛 기둥부터 밟습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>옛 영상에 나온 숨겨진 상자 문 앞에서 진행이 막혔다면 발판부터 확인하세요. 최고급 작전에서 챙길 보상은 경로별 상자입니다.</li>
+<li>모두가 같은 통로로 달리면 뒤쪽 발판이 빠지기 쉽습니다. 한 명은 남은 숫자를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-fight" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">전투</span>
+<div>
+<h2>면역이 뜨면 보호막을 먼저 해제</h2>
+<p class="section-lead">상대에 따라 미노타우르가 떨어뜨리는 무기, 보호 중인 적, 처치 후 나온 구체를 구별합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal"><mark>면역의 원인을 제거</mark>한 다음 보스를 집중 공격하세요.</p>
+<p class="key-roles">기믹 1명 · 엄호와 표식 적 처치 2명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">화면 목표 보기</span>
+<span class="key-step-desc">표식 적과 방 중앙의 구조물 확인</span>
+</li>
+<li>
+<span class="key-step-title">기믹 처리</span>
+<span class="key-step-desc">광선·호위병·구체 중 해당하는 조건 해결</span>
+</li>
+<li>
+<span class="key-step-title">면역 해제 확인</span>
+<span class="key-step-desc">피해 숫자가 뜨면 중화기와 궁극기 사용</span>
+</li>
+<li>
+<span class="key-step-title">경로 마치기</span>
+<span class="key-step-desc">차원문으로 돌아가 상자와 다음 경로 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>정화 지점을 놓치면 독이나 어둠으로 연달아 사망</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>피해가 들어갈 때 집중 · 다시 면역이 뜨면 표식부터 확인</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“광선 잡음” · “호위 끝” · “딜”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="히드라 · 떨어진 광선 무기로 보호막 제거 · ProGameTalk">
+<img src="./images/hydra.png" alt="미노타우르가 남긴 광선 무기로 히드라의 원통형 보호막을 쏘는 모습" class="zoomable-img" loading="lazy" width="624" height="351" />
+</button>
+<figcaption>히드라 · 떨어진 광선 무기로 보호막 제거 · ProGameTalk (클릭하면 전체 보기)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="오우거 · 주변의 호위 적과 빛 기둥 확인 · ProGameTalk">
+<img src="./images/ogre.png" alt="검은 구체 안쪽의 면역 상태 오우거와 오른쪽 빛기둥" class="zoomable-img" loading="lazy" width="624" height="351" />
+</button>
+<figcaption>오우거 · 주변의 호위 적과 빛 기둥 확인 · ProGameTalk (클릭하면 전체 보기)</figcaption>
+</figure>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="우물 전투 · 구체를 챙긴 뒤 보호막이 있는 적을 공격하세요 · The Loadout">
+<img src="./images/well.jpg" alt="우물 주변에 표식이 뜬 적과 원형 단상" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>우물 전투 · 구체를 챙긴 뒤 보호막이 있는 적을 공격하세요 · The Loadout (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="Dnb752Sim5Y" data-yt-start="0" data-caption="최고급 작전에서 네 경로를 이어 가는 실전 영상 (Esoterickk)">
+<img src="./images/yt_Dnb752Sim5Y.jpg" alt="최고급 작전에서 네 경로를 이어 가는 실전 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>최고급 작전에서 네 경로를 이어 가는 실전 영상 · <a href="https://www.youtube.com/watch?v=Dnb752Sim5Y" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="전투 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-fight-1" aria-selected="true" tabindex="0">벡스</button>
+<button type="button" role="tab" id="tab-fight-2" aria-selected="false" tabindex="-1">굴복자</button>
+<button type="button" role="tab" id="tab-fight-3" aria-selected="false" tabindex="-1">우물과 독</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-fight-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>광선이 필요한 히드라가 보이면 먼저 표시된 미노타우르를 잡으세요. 떨어진 머리를 들어 흰 보호막에 광선을 쏩니다.</li>
+<li>한 명이 광선을 쓰는 동안 두 명은 주변을 비우고 보호막이 사라진 순간 보스에게 화력을 모으세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-fight-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>검은 막 안의 오우거는 주변에서 막을 유지하는 적 세 명을 잡아야 피해를 줄 수 있습니다.</li>
+<li>빛 기둥을 먼저 찾아 두세요. 다음 목표로 이동하기 전에 만연한 어둠 중첩을 지우면 안전합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-fight-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>표시된 강한 적을 잡아 떨어진 구체를 주우세요. 구체 효과가 있는 사람이 보호막을 두른 적을 공격합니다.</li>
+<li>단상이 밝아지면 그 위에서 독을 정화하세요. 보스에게 다시 보호막이 생기면 표식 적부터 반복합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>피해 표시가 면역이면 중화기 사격을 멈추고 화면 목표부터 확인하세요.</li>
+<li>독과 어둠은 정화 위치가 다릅니다. 한곳에 모여 버티다가 중첩을 놓치지 마세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>경로별 상자 네 번 챙기기</h2>
+<p class="section-lead">마지막 경로에 가까워질수록 적이 강해집니다. 아래 난이도 변화는 그랜드마스터로 들어간 예시입니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3 data-complete="chest-1">첫 번째 경로 · 고급 수준</h3>
+<p>보스 처치 뒤 상자를 열고 다음 통로에 맞춰 용의 선물을 고르세요.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-2">두 번째 경로 · 전문가 수준</h3>
+<p>상자를 열고 부활 횟수와 탄약을 확인합니다.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-3">세 번째 경로 · 마스터 수준</h3>
+<p>보상을 챙긴 뒤 마지막 보스를 위해 중화기 탄약을 남기세요.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-4">네 번째 경로 · 그랜드마스터 수준</h3>
+<p>마지막 보스 처치 후 보상과 완료 등급을 확인하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">업적의 기념비에 있는 공통 업적입니다. 세 유형을 한 번씩 달성하면 전설적 표식 50개를 받습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">최고급 작전</span>
+<h3>최고급 작전 수행</h3>
+</div>
+<p><strong>조건:</strong> 최고급 작전에서 각 유형의 활동을 S등급 이상으로 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> <a href="../../#pinnacle/mission">경이 임무</a>·<a href="../../#pinnacle/crawl">서행</a>·<a href="../../#pinnacle/onslaught">맹공격</a>에서 각각 S등급 이상을 받으세요. 윤환과 고대의 경기는 둘 다 서행으로 셉니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>구간 보상과 장비</h2>
+<p class="section-lead">경로마다 보상 상자를 여세요. 최고급 작전 장비와 월드 전리품을 함께 받습니다.</p>
+</div>
+</div>
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ops-loot-caption">
+<table class="data-table"><caption id="ops-loot-caption">업적의 기념비 장비 예시 · 이름을 누르면 해당 출시판을 엽니다.</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">무기 · 방어구</th></tr></thead>
+<tbody>
+<tr><th scope="row">최고급 작전</th><td><a href="../../weapons/#w=1715391576">민트 레트로그레이드</a> · <a href="../../weapons/#w=2920548486">D.F.A.</a> · <a href="../../weapons/#w=3303271523">회문</a> · <a href="../../weapons/#w=837298567">로터스의 열매</a> · <a href="../../weapons/#w=891765152">동경의 대상</a> · <a href="../../weapons/#w=3613444087">평정의 무효화</a> · <a href="../../weapons/#w=2461640837">회수자의 일제 사격</a> · <a href="../../weapons/#w=3960301269">급한 성미</a> · <a href="../../weapons/#w=189854537">격파자</a></td></tr>
+<tr><th scope="row">방어구</th><td><a href="../../armor/#s2461275960">유테크놀로지</a> · 2부위 지맥의 선물 · 4부위 테키언의 예지</td></tr>
+</tbody></table>
+</div>
+<p class="section-lead">실제 보상은 활동의 보상 미리보기에서 확인하세요. · <a href="../../builds/">빌드 목록</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>윤환 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 7 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-path" /><span>통로 · 발판 세 곳과 항아리</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-fight" /><span>전투 · 면역이 뜨면 보호막을 먼저 해제</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>구간 보상 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>첫 번째 경로 · 고급 수준</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>두 번째 경로 · 전문가 수준</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>세 번째 경로 · 마스터 수준</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-4" /><span>네 번째 경로 · 그랜드마스터 수준</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-646103139" /><span>최고급 작전 수행</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>Destinypedia (통로와 발판 · 옛 시즌 기믹):</strong> <a href="https://www.destinypedia.com/The_Coil" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/The_Coil</a></li>
+<li><strong>The Nerd Stash (소원 유리 사진):</strong> <a href="https://thenerdstash.com/destiny-2-how-to-get-wishing-glass/" target="_blank" rel="noopener noreferrer">https://thenerdstash.com/destiny-2-how-to-get-wishing-glass/</a></li>
+<li><strong>ProGameTalk (리븐의 은신처 공통 기믹과 전투 사진):</strong> <a href="https://progametalk.com/destiny-2/rivens-lair-guide/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/rivens-lair-guide/</a></li>
+<li><strong>The Loadout (우물 전투와 보호막 사진):</strong> <a href="https://www.theloadout.com/destiny-2/the-coil" target="_blank" rel="noopener noreferrer">https://www.theloadout.com/destiny-2/the-coil</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 (최고급 작전 변경점):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 개발자 생각 (서행·맹공격 난이도와 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director</a></li>
+<li><strong>번지 공식 매니페스트 (활동·상대 찾기·업적·대표 사진):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

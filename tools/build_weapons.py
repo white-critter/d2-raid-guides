@@ -5,7 +5,7 @@
   python -I tools/build_weapons.py --refresh  # 게임 업데이트·시트 갱신 뒤 전부 새로 받기
 
 자료 (tools/manifest/weapons/ 에 저장, 커밋하지 않음)
-  - 번지 매니페스트 en/ko : 이름·설명·퍽 목록·능력치·획득처·촉매제 획득처
+  - 번지 매니페스트 en/ko : 이름·설명·퍽 목록·능력치·획득처·촉매제 획득처와 완성 목표
   - DIM 커뮤니티 추천 목록 voltron.txt (48klocs/dim-wish-list-sources, MIT)
   - Aegis "Endgame Analysis" 공개 시트 : PvE 등급과 추천 퍽 (영문 해설은 옮기지 않는다)
 퍽의 상세 수치는 사람이 쓴 tools/weapons/perk_details_ko.txt, origin_details_ko.txt 에서 읽는다.
@@ -36,7 +36,7 @@ WATERMARK = ("https://raw.githubusercontent.com/DestinyItemManager/d2-additional
 SHEET = "1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY"
 TABLES = {
     "en": ["InventoryItem", "PlugSet", "Record", "StatGroup"],
-    "ko": ["InventoryItem", "Collectible", "Record", "Stat", "Season", "SandboxPerk", "DamageType", "Vendor"],
+    "ko": ["InventoryItem", "Collectible", "Record", "Objective", "Stat", "Season", "SandboxPerk", "DamageType", "Vendor"],
 }
 WEAPON_TABS = ["Autos", "Bows", "HCs", "Pulses", "Scouts", "Sidearms", "SMGs", "BGLs", "Fusions",
                "Glaives", "Shotguns", "Snipers", "Rocket Sidearms", "Traces", "HGLs", "LFRs", "LMGs",
@@ -654,28 +654,111 @@ CAT_ALIAS = {"Acrius": "Legend of Acrius", "Whisper": "Whisper of the Worm", "Wo
              "Skyburner": "Skyburner's Oath", "Prometheus": "Prometheus Lens", "Khvostov": "Khvostov 7G-0X",
              "Prospector": "The Prospector", "Wardcliff Coil": "The Wardcliff Coil", "Colony": "The Colony",
              "Jade Rabbit": "The Jade Rabbit", "Huckleberry": "The Huckleberry"}
-catalyst = {}
+# 영문 기록명이 Catalyst로 끝나지 않는 항목. 벡스칼리버의 같은 이름 기록은 무기 패턴이다.
+CAT_RECORD = {
+    "2794989": "Whirling Ovation", "2528168110": "One Thousand Voices", "2329638530": "Lorentz Driver",
+    "3787307395": "Vexcalibur", "828471459": "Ice Breaker", "53211077": "Turncoat", "1431958594": "Fafnir",
+}
+
+
+def catalyst_goal(name, record):
+    """번지 업적의 실제 목표만 읽는다. 촉매제 삽입 상태값 2는 필요 수량이 아니다."""
+    goals = [DEF["ko", "Objective"][str(h)] for h in record.get("objectiveHashes", [])]
+    targets = [(g["progressDescription"], g["completionValue"]) for g in goals
+               if g.get("progressDescription") != "촉매제 삽입"]
+    if not targets:
+        return ""
+    description = record["displayProperties"]["description"]
+    if len(targets) == 1 and targets[0][1] == 1:
+        # 제작·주입·획득 여부를 세는 기록. 직업 월도 등은 목표명이 ‘대상 처치’여도 삽입만 요구한다.
+        return "형성 또는 재형성으로 촉매제 적용" if targets[0][0] == "촉매제 재형성" else description
+    if name == "Necrochasm":
+        return f"대영혼의 정수 누적 {targets[0][1]}개 (무기 획득에 쓴 정수 포함)"
+    if name == "Rat King":
+        # 7.2.0.1부터 단독 진행 가능. 업적에 남은 예전 조건 대신 걸작 업그레이드 3546470356을 따른다.
+        return "쥐의 왕으로 대상 처치 · PvE에서 화력팀원이 쥐의 왕으로 결정타를 기록하면 추가 진척도 획득"
+    if name == "Sweet Business":
+        return f"4명 이상 다중 처치로 진척도 {targets[0][1]} 달성"
+    if name == "Ruinous Effigy":
+        return f"무기 또는 변환 구체로 대상 {targets[0][1]}명 처치"
+    parts = []
+    for label, count in targets:
+        if not label or count < 1:
+            raise ValueError(f"촉매제 완성 목표 확인 필요: {name} {targets}")
+        unit = "개" if label.endswith("메달") else "회"
+        parts.append(f"{label} {count:,}{unit}")
+    goal = " · ".join(parts)
+    if name in ("Outbreak Perfected", "Dead Man's Tale", "Whisper of the Worm", "Dead Messenger"):
+        return f"제작 무기에 촉매제 적용 또는 기존 무기로 {goal}"
+    if name == "MIDA Multi-Tool":
+        return f"시련의 장에서 수호자 {targets[0][1]}명 정밀 처치"
+    if name == "Sturm":
+        return f"질풍과 노도를 함께 장착하고 {goal}"
+    note = {
+        "Ager's Scepter": "정밀 처치 시 추가 진척도 획득",
+        "Leviathan's Breath": "무기나 능력으로 강력한 전투원을 처치하면 더 빨리 진행",
+        "Whirling Ovation": "영겁의 사막에서 다른 수호자의 수수께끼 풀이 돕기",
+        "Ice Breaker": "베스퍼의 주인 퍼즐로도 진척도 획득",
+    }.get(name)
+    if not note and "진척도가 추가로 증가합니다" in description:
+        note = description.split(". ")[-1]
+    return f"{goal} (기본 목표) · {note}" if note else goal
+
+
+catalyst, catalyst_goals = {}, {}
 for h, r in DEF["en", "Record"].items():
     n = r["displayProperties"].get("name", "")
-    if n.endswith("Catalyst"):
-        n = n[:-9].strip()
+    if h in CAT_RECORD or n.endswith("Catalyst"):
+        n = CAT_RECORD.get(h, n[:-9].strip())
         n = CAT_ALIAS.get(n, n)
-        how = clean((DEF["ko", "Record"][h].get("stateInfo") or {}).get("obscuredDescription")).replace("\n", " ")
+        record = DEF["ko", "Record"][h]
+        how = clean((record.get("stateInfo") or {}).get("obscuredDescription")).replace("\n", " ")
         catalyst[n] = tidy_source(how)
+        catalyst_goals[n] = catalyst_goal(n, record)
 # 게임 기록에 획득처가 없는 촉매제. 확인한 글: gamerant·kyberscorner·gamingpromax·grindout(2026-06 업적의 기념비), thegamepost(얼음 파쇄기), shacknews 149829(파프니르)
 catalyst.update({
     "One Thousand Voices": "마지막 소원 레이드 최종 상자, 만신전 모르게스 (무작위)",
     "Anarchy": "선봉대 작전·갬빗·시련의 장, 경이 명령 또는 만신전 폭동 프라임 (무작위)",
     "Osteo Striga": "제작한 무기 레벨 10부터 화성 거주지의 성물에서 촉매제를 넣고 재형성",
     "Turncoat": "업적의 기념비 보상 패스 90등급",
-    "Fafnir": "쥴의 이상한 장비 품목에서 이상한 동전 71개로 구매 (게임 안 표기는 선봉대 작전·갬빗·시련의 장). 이 무기로 700회 처치하면 완성",
+    "Fafnir": "쥴의 이상한 장비 품목에서 이상한 동전 71개로 구매 (게임 안 표기는 선봉대 작전·갬빗·시련의 장)",
     "Ice Breaker": "베스퍼의 주인 던전 비밀 상자 (얼음 파쇄기로 시공 수정 4개를 부숴 번호를 모으는 퍼즐)",
-    "Lorentz Driver": "밴시-44의 퀘스트 \"7.2.2 수정\"",
+    "Wicked Implement": "선봉대 작전·시련의 장·갬빗 완료 보상에서 무작위 획득",
+    "New Land Beyond": "운명의 경계 또는 저항자 보유 시 탑의 특별 품목 단말기에서 무기와 함께 수령",
+    "Forerunner": "이상한 호의 16등급에서 이상한 액세스 카드를 받고 ‘필생의 역작 II’ 완료",
     "Vexcalibur": "최고급 작전에서 //노드.오버라이드.아발론// 반복 완료 (마스터 이상 권장, 촉매제 3종)",
     "Barrow-Dyad": "초현실 첫 완료로 1번 획득. 2~4번은 마스터 이상에서 완료할 때마다 순서대로 획득",
     "Praxic Blade": "경이 임무 ‘불과 얼음’에서 3종, 평형 던전에서 1종",
     "Whirling Ovation": "영겁의 사막 레이드 (시뮬런트 송신기에서 촉매제를 조율한 뒤 다음 전투 완료)",
 })
+# 시즌 패스 출시 당시의 기록 문구 대신 현행 상인에게 있는 퀘스트와 교환 항목을 확인한다.
+BANSHEE_QUESTS = {
+    "Eriana's Vow": 55722088, "Symmetry": 747436434, "Tommy's Matchbook": 3638652605,
+    "Witherhoard": 3496531766, "Duality": 2652352679, "Ticuu's Divination": 4208139872,
+    "Cryosthesia 77K": 3273285996, "Lorentz Driver": 1688645344, "Grand Overture": 3669113309,
+    "Trespasser": 364003008, "Delicate Tomb": 2927847132, "The Manticore": 2855966190,
+    "Verglas Curve": 2857343851, "Centrifuse": 4188409722, "Ex Diris": 2429897656, "Dragon's Breath": 3854532214,
+}
+vendors = DEF["ko", "Vendor"]
+banshee = {row["itemHash"] for row in vendors["672118013"]["itemList"]}
+for name, quest in BANSHEE_QUESTS.items():
+    if quest not in banshee or KO[str(quest)]["itemTypeDisplayName"] != "퀘스트 단계" or name not in catalyst:
+        raise ValueError(f"밴시-44 촉매제 퀘스트 확인 필요: {name} {quest}")
+    catalyst[name] = f"무기 획득 후 탑의 밴시-44에게 ‘{ko_name(quest)}’ 퀘스트를 받아 완료"
+
+# 메아리부터 무법까지. 무기 자체의 보관소 가격과 해당 패스의 촉매제 가격은 별개다.
+for vendor_hash in ("3394295932", "3394295933", "3394295934", "4213004375", "4213004374", "41140288"):
+    vendor = vendors[vendor_hash]
+    season = vendor["displayProperties"]["name"]
+    offers = [row for row in vendor["itemList"] if en_name(row["itemHash"]).endswith(" Catalyst")]
+    if len(offers) != 1 or len(offers[0]["currencies"]) != 1:
+        raise ValueError(f"지난 시즌의 기념비 촉매제 확인 필요: {season}")
+    name = en_name(offers[0]["itemHash"]).removesuffix(" Catalyst")
+    cost = offers[0]["currencies"][0]
+    if name not in catalyst or cost["itemHash"] != 4041218086 or cost["quantity"] <= 0:
+        raise ValueError(f"보상 패스 촉매제 가격 확인 필요: {name} {cost}")
+    catalyst[name] = (f"탑 → 지난 시즌의 기념비 → ‘{season}’에서 크로노로그 {cost['quantity']}개로 교환 "
+                      "(해당 패스의 잠금 상태 확인)")
 # 게임 기록에는 "레이드 또는 던전", "드레드노트"처럼 넓게만 적힌 것. 이 사이트의 해당 공략 페이지에서 확인한 내용과 같게 쓴다
 catalyst.update({
     "Collective Obligation": "신봉자의 서약 레이드 룰크 (확률 드랍)",
@@ -683,9 +766,11 @@ catalyst.update({
     "Divinity": "구원의 정원 레이드 신성한 정신, 만신전 축성의 정신",
     "Eyes of Tomorrow": "딥스톤 무덤 레이드 타닉스 (확률 드랍)",
     "Euphony": "구원의 경계 레이드 목격자 (확률 드랍)",
-    "Touch of Malice": "왕의 몰락 레이드 안 숨겨진 발판 3곳 퍼즐",
+    "Touch of Malice": "왕의 몰락 레이드의 숨겨진 발판 3곳과 수랑 비밀 방의 성물 넣기 퍼즐 완료",
     "Vex Mythoclast": "유리 금고 레이드 안 오라클 단상 5개 퍼즐",
-    "Necrochasm": "크로타의 최후 레이드 (대영혼의 정수 35개)",
+    "Necrochasm": "크로타의 최후 한 판에서 발판 전투 두 번 완료 (교각을 건넌 뒤, 이르 유트를 처치한 뒤)",
+    "Riskrunner": "‘희망의 불꽃’ 퀘스트의 ‘위험/보상’ 임무 (게임 기록에는 공격전도 표기)",
+    "No Time to Explain": "빛의 저편 캠페인 완료 후 엑소 스트레인저의 ‘머지않아’ 퀘스트 완료",
     "Wish-Ender": "조각난 왕관 던전 둘 인카루 (확률 드랍)",
     "Xenophage": "이단의 구덩이 던전 줄마크 (확률 드랍)",
     "Heartshadow": "이중성 던전 안 숨은 악몽 3마리 퍼즐",
@@ -753,11 +838,9 @@ for group in ("dungeons", "missions"):
             if group == "missions" and not guide.get("destination"):
                 pinnacle[reward["name"]] = guide["name"]
 STAT_KO = {h: s["displayProperties"].get("name", "") for h, s in DEF["ko", "Stat"].items()}
-catalyst_fx = {}
-for h, i in EN.items():
-    n = i["displayProperties"].get("name", "")
-    if not n.endswith("Catalyst") or not (i.get("plug") or {}).get("plugCategoryIdentifier", "").endswith("masterwork"):
-        continue
+
+
+def catalyst_effects(i):
     fx = []
     for p in i.get("perks") or []:
         d = (DEF["ko", "SandboxPerk"].get(str(p["perkHash"])) or {}).get("displayProperties") or {}
@@ -766,6 +849,48 @@ for h, i in EN.items():
             fx.append([d.get("name", ""), text])
     st = [f"{STAT_KO.get(str(s['statTypeHash']))} {s['value']:+d}" for s in i.get("investmentStats") or []
           if s["value"] and STAT_KO.get(str(s["statTypeHash"]))]
+    return fx, st
+
+
+def socket_catalyst(item):
+    """제작 개조와 이름이 무기와 다른 걸작은 해당 무기의 실제 소켓에서만 가져온다."""
+    choices = []
+    for socket in item["sockets"]["socketEntries"]:
+        for h, _ in plug_hashes(socket):
+            plug = EN[str(h)]
+            kind = (plug.get("plug") or {}).get("plugCategoryIdentifier", "")
+            if kind != "catalysts" and not kind.endswith(".masterwork"):
+                continue
+            fx, stats = catalyst_effects(plug)
+            label = ko_name(h)
+            if not fx:
+                # 실천의 칼날과 컬의 그림자는 효과가 플러그 자체의 설명에만 있다.
+                text = clean(KO[str(h)]["displayProperties"].get("description"))
+                if text and not text.startswith("이 무기를 걸작으로 업그레이드"):
+                    fx = [[label, text]]
+            if not fx and not stats:
+                continue
+            # 벡스칼리버의 ‘약탈 개조’ 등 개조 명칭과 실제로 붙는 퍽 이름을 구분한다.
+            if label.endswith("개조") and len(fx) == 1 and label != fx[0][0]:
+                effect = fx[0][0]
+                fx[0][0] = label if not effect or label == effect + " 개조" else f"{label} · {effect}"
+            if (fx, stats) not in choices:
+                choices.append((fx, stats))
+    if len(choices) == 1:
+        return {"p": choices[0][0], "s": choices[0][1]}
+    if choices:
+        if any(len(fx) != 1 or stats for fx, stats in choices):
+            raise ValueError(f"선택형 촉매제의 개별 효과·능력치 확인 필요: {item['hash']}")
+        return {"p": [fx[0] for fx, _ in choices], "s": [], "choose": True}
+    raise ValueError(f"촉매제 효과 확인 필요: {item['hash']}")
+
+
+catalyst_fx = {}
+for h, i in EN.items():
+    n = i["displayProperties"].get("name", "")
+    if not n.endswith("Catalyst") or not (i.get("plug") or {}).get("plugCategoryIdentifier", "").endswith("masterwork"):
+        continue
+    fx, st = catalyst_effects(i)
     n = n[:-9].strip()
     old = catalyst_fx.get(CAT_ALIAS.get(n, n))
     if (fx or st) and (not old or len(fx) > len(old[0])):
@@ -782,6 +907,9 @@ for h, i in EN.items():
             continue
         if category(q) in ("intrinsics", "frames", "origins"):
             row = [ko_name(q), clean(KO[str(q)]["displayProperties"].get("description")), icon(q)]
+            # 한국어 설명 앞에 다른 무기의 반딧불이·몸통 사격 문단이 붙은 판본만 교정한다.
+            if en_name(q) == "Charged with Blight" and "중첩이 1회 제거됩니다.정밀 공격 시" in row[1]:
+                row[1] = row[1].split("중첩이 1회 제거됩니다.", 1)[1]
             pid = PERK_ID.get(("p", en_name(q).lower()))
             lines = EXO_DETAIL.get((n.lower(), en_name(q).strip().lower()))
             if category(q) == "frames" and pid is not None:
@@ -915,16 +1043,22 @@ for e in exotics.values():
     for k in ("g", "src", "cs"):
         if e[k]:
             row[k] = e[k]
+    if catalyst_goals.get(e["en"]):
+        row["cg"] = catalyst_goals[e["en"]]
     if e["n"] in guides:
         row["guide"] = guides[e["n"]]
     elif str(e["h"]) in archive:
         row["src"] = "탑의 경이 보관소"
+    if e["en"] == "New Land Beyond":
+        row["src"] = "운명의 경계 또는 저항자 보유 시 탑의 특별 품목 단말기나 경이 보관소"
     if e["n"] in pinnacle:
         row["src"] = f'최고급 작전 → {pinnacle[e["n"]]}'
     if e["cx"]:
         row["cx"] = {"p": e["cx"][0], "s": e["cx"][1]}
-        if EXO_DETAIL.get((e["en"].lower(), "촉매제")):
-            row["cx"]["x"] = EXO_DETAIL[e["en"].lower(), "촉매제"]
+    elif row.get("cg"):
+        row["cx"] = socket_catalyst(EN[e["h"]])
+    if "cx" in row and not row["cx"].get("choose") and EXO_DETAIL.get((e["en"].lower(), "촉매제")):
+        row["cx"]["x"] = EXO_DETAIL[e["en"].lower(), "촉매제"]
     if e["rnd"]:
         row["rnd"] = 1
     weapons.append(row)
@@ -963,7 +1097,7 @@ print(f"전설 {len(leg)}종 (버전 {sum(len(w['v']) for w in leg)}) · 경이 
 print(f"시트 등급이 붙은 버전 {matched} · DIM 추천이 있는 버전 {sum('dim' in v for w in leg for v in w['v'])}")
 print(f"쥴 판매 후보 {len(XUR)}개 · 다른 버전에서 찾은 추천 퍽 {sum(len(v.get('elsewhere', [])) for w in leg for v in w['v'])}개")
 print(f"획득처 있는 전설 버전 {sum('src' in v or 'xur' in v for w in leg for v in w['v'])} · 촉매제 획득처 "
-      f"{sum('cs' in w for w in weapons)} · 촉매제 효과 {sum('cx' in w for w in weapons)}")
+      f"{sum('cs' in w for w in weapons)} · 완성 목표 {sum('cg' in w for w in weapons)} · 촉매제 효과 {sum('cx' in w for w in weapons)}")
 print(f"{OUT} {os.path.getsize(OUT):,} 바이트 · 판정용 {os.path.getsize(JUDGE_OUT):,} 바이트 · "
       f"경이 상세 {sum(len(t) > 4 for w in weapons for t in w.get('tr', []))}칸")
 if unused:

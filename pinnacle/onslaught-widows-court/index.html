@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/pinnacle/onslaught-widows-court.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>맹공격 · 과부의 궁정 최고급 작전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="과부의 궁정에서 고급 방어기를 지키는 30회 맹공격 공략. 방어 시설 구매 시점과 배터리 수리, 둥지에서 부술 두 종류의 토템을 지도와 영상으로 확인하세요." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="맹공격 · 과부의 궁정 공략 — 데스티니 가디언즈 최고급 작전" />
+<meta property="og:description" content="과부의 궁정에서 고급 방어기를 지키는 30회 맹공격 공략. 방어 시설 구매 시점과 배터리 수리, 둥지에서 부술 두 종류의 토템을 지도와 영상으로 확인하세요." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/pinnacle/onslaught-widows-court/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/pinnacle/onslaught-widows-court/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261223a" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261223c" />
+<link rel="stylesheet" href="../../assets/site.css?v=20261223c" />
+<script src="../../assets/site.js?v=20261223h" defer></script>
+<script src="../../assets/guide.js?v=20261223h" defer></script>
+</head>
+<body data-storage-key="d2_pinnacle_onslaught_widows_court_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#pinnacle" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">맹공격 · 과부의 궁정</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">용어</a>
+<a href="#sec-defend">방어·수리</a>
+<a href="#sec-nest">토템·보스</a>
+<a href="#sec-chests">구간 보상</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+<a href="#sec-sources">출처</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/6</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="맹공격 · 과부의 궁정 · 번지 공식 활동 사진">
+<img src="./images/hero.jpg" alt="과부의 궁정의 무너진 교회와 종탑" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">1~3명 · 상대 찾기 또는 맞춤 설정</span>
+</div>
+<h1>맹공격 · 과부의 궁정 최고급 작전 공략</h1>
+<p class="hero-desc">고급 방어기를 지키며 <strong>10회씩 세 세트</strong>를 마치세요. 첫 세트는 선택한 난이도보다 쉽고, 세 번째 세트에서 선택한 난이도에 도달합니다. 떨어지는 기갑단 낙하기를 피하고, 둥지에서는 우리 위와 남작 자리에 뜨는 토템을 구분하세요.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">목표</span>
+<strong>30회 방어</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">수리</span>
+<strong>배터리 투척</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">구매</span>
+<strong>세트 시작 · 3회와 6회 후</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">보스</span>
+<strong>10 · 20 · 30회</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>사전 준비 &amp; 추천 세팅</h2>
+<p class="section-lead"><a href="../../beginner/#sec-play">목적지 → 선봉대 → 최고급 작전</a> → 맹공격 → 과부의 궁정 순으로 선택하세요. 혼자 시작하거나 미리 팀을 꾸렸다면 맞춤 설정을, 빈자리를 채우려면 상대 찾기를 고르세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>세 명의 역할</h3>
+<ul class="bullet-list">
+<li>한 명은 광장에서 오는 원거리 사격을 끊고, 한 명은 굽은 길로 들어오는 근접 적을 맡습니다. 한 명은 방어기 근처를 지키며 수리하세요.</li>
+<li>솔로라면 시야를 가리는 건물 뒤까지 쫓아가지 마세요. 방어기 주변에 적이 모였을 때 쓸 광역 공격을 하나 남겨 두세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>장비와 조정 옵션</h3>
+<ul class="bullet-list">
+<li>주 무기는 몰려오는 적 정리에, 특수·중화기는 방어기까지 파고드는 강한 적과 보스에 쓰세요. 멀리 있는 토템과 높은 곳의 적을 끊을 수 있는 무기를 챙기세요.</li>
+<li>시작 화면에서 용사와 위협 속성을 확인해 장비를 맞추세요. <a href="../../beginner/#champ-caption">뉴비 가이드의 용사 대응표</a>도 확인하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>고급 방어기와 잔해</h2>
+<p class="section-lead">방어기의 남은 체력과 시설 구입에 쓸 잔해를 확인하세요. 매 세트 같은 규칙이 반복됩니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">맹공격 · 과부의 궁정 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">고급 방어기</th>
+<td>수비 구역 가운데의 기계입니다. 적이 원 안에 들어오면 즉시 잡으세요.</td>
+<td>방어기가 파괴되면 작전이 끝납니다.</td>
+</tr>
+<tr>
+<th scope="row">배터리</th>
+<td>강한 적이 떨어뜨린 전지를 들고 방어기 본체를 향해 던지세요.</td>
+<td>원 안에 갖다 놓는 것만으로는 수리되지 않습니다.</td>
+</tr>
+<tr>
+<th scope="row">잔해</th>
+<td>적을 처치해 모으고, 표시된 지점에서 방어 시설을 사거나 강화할 때 씁니다.</td>
+<td>세트 시작과 해당 세트의 3·6회 종료 직후가 구매 기회입니다.</td>
+</tr>
+<tr>
+<th scope="row">보너스 목표</th>
+<td>시간 제한·표적·점령 등 화면에 뜬 추가 조건을 확인하세요.</td>
+<td>보충 물자를 얻을 때도 방어기 쪽에 한 명은 남겨 두세요.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-defend" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">수비</span>
+<div>
+<h2>과부의 궁정에서 고급 방어기 지키기</h2>
+<p class="section-lead">지도 오른쪽 아래가 교회, 오른쪽 위가 광장입니다. 교회 북쪽 안뜰과 중앙 큰길로 이어지는 계단을 구분하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">매 세트 <mark>고급 방어기를 지키고 배터리로 수리</mark>하세요.</p>
+<p class="key-roles">진입로 2명 · 방어기 수비와 수리 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">거점 확보</span>
+<span class="key-step-desc">표식 주변을 정리하고 방어 시설 구매</span>
+</li>
+<li>
+<span class="key-step-title">진입로 나누기</span>
+<span class="key-step-desc">안뜰과 큰길 감시 · 낙하 경고에서 이동</span>
+</li>
+<li>
+<span class="key-step-title">원 안부터 정리</span>
+<span class="key-step-desc">방어기에 붙은 적을 먼저 처치</span>
+</li>
+<li>
+<span class="key-step-title">배터리 투척</span>
+<span class="key-step-desc">전지를 들어 방어기 본체에 맞히기</span>
+</li>
+<li>
+<span class="key-step-title">시설 강화</span>
+<span class="key-step-desc">세트마다 3회와 6회가 끝나면 잔해 사용</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>고급 방어기가 파괴되면 작전 종료</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>낙하기 착륙 표시가 뜨면 즉시 원 밖으로 피하기</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“교회 쪽” · “낙하기” · “배터리”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="시련의 장 지형도 · A·B·C는 점령 지점입니다. 방어기 위치는 게임 안 표식을 따르세요 · r3likt">
+<img src="./images/widows-court.jpg" alt="과부의 궁정 지형도. 오른쪽 광장 아래 계단과 안뜰을 지나면 교회입니다." class="zoomable-img" width="1440" height="785" />
+</button>
+<figcaption>시련의 장 지형도 · A·B·C는 점령 지점입니다. 방어기 위치는 게임 안 표식을 따르세요 · r3likt (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="방어기 본체에 배터리 맞히기 · 두 전장의 공통 수리법 · Dexerto">
+<img src="./images/battery.jpg" alt="큰 기계 쪽으로 배터리를 던지는 수호자" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+<figcaption>방어기 본체에 배터리 맞히기 · 두 전장의 공통 수리법 · Dexerto (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="083KRdmxlqc" data-yt-start="29" data-caption="과부의 궁정 궁극 난이도에서 자리 잡는 법 · 지형과 적 진입로 참고 (Esoterickk)">
+<img src="./images/yt_083KRdmxlqc.jpg" alt="과부의 궁정 궁극 난이도에서 자리 잡는 법 · 지형과 적 진입로 참고 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:29부터</span>
+</button>
+<figcaption>과부의 궁정 궁극 난이도에서 자리 잡는 법 · 지형과 적 진입로 참고 · <a href="https://www.youtube.com/watch?v=083KRdmxlqc&amp;t=29s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="수비 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-defend-1" aria-selected="true" tabindex="0">수비 담당</button>
+<button type="button" role="tab" id="tab-defend-2" aria-selected="false" tabindex="-1">수리 담당</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-defend-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>큰길과 광장은 멀리서도 사격이 들어옵니다. 담장과 계단을 엄폐물로 삼고, 난간 아래로 빠질 때는 방어기로 돌아올 길을 확인하세요.</li>
+<li>낙하기가 떨어질 자리는 바닥에 표시됩니다. 먼저 표식 밖으로 피한 뒤 방어기에 배터리를 던지세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-defend-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>방어기에 붙은 적을 잡은 뒤 안전한 쪽부터 배터리를 챙기세요. 기둥이나 건물에 걸리지 않게 본체가 보이는 위치에서 던지고 체력 변화를 확인합니다.</li>
+<li>한 세트의 구매 기회를 전체 횟수로 세면 시작과 3·6회 후, 다음 세트 시작과 13·16회 후, 마지막 세트 시작과 23·26회 후입니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>새는 적이 있는데 셋 다 보너스 목표를 따라가면 방어기가 파괴될 수 있습니다.</li>
+<li>수리하려고 낙하기 착륙 표시에 그대로 서지 마세요. 떨어지는 위치를 확인하고 옆으로 이동하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-nest" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">구출</span>
+<div>
+<h2>둥지에서 엘릭스니 구출과 보스 처치</h2>
+<p class="section-lead">우리 위의 토템을 부수면 인질이 풀려납니다. 망령 남작이 쓰러지면 그 자리에 생긴 토템도 바로 부숴 부활을 막으세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">우리 위 토템을 깨고 <mark>남작을 쓰러뜨린 자리의 토템까지</mark> 부수세요.</p>
+<p class="key-roles">우리·토템 확인 1명 · 남작 화력 집중 2명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">둥지 진입</span>
+<span class="key-step-desc">세트 6회째 차원문으로 들어가기</span>
+</li>
+<li>
+<span class="key-step-title">우리 열기</span>
+<span class="key-step-desc">우리 위 붉은 토템을 쏴 엘릭스니 구출</span>
+</li>
+<li>
+<span class="key-step-title">부활 막기</span>
+<span class="key-step-desc">망령 남작 처치 직후 토템까지 파괴</span>
+</li>
+<li>
+<span class="key-step-title">출구 열기</span>
+<span class="key-step-desc">남은 표식 적을 잡고 거점으로 복귀</span>
+</li>
+<li>
+<span class="key-step-title">보스전 준비</span>
+<span class="key-step-desc">세트 10회째 둥지로 가서 깃발에 집결</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>토템을 놓치면 남작이 되살아나 포위될 수 있음</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>보스전은 깃발 너머에서 시작 · 교전 범위로 들어가기 전에 집결</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“우리 위” · “토템 남음” · “나가자”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="망령 남작을 쓰러뜨리면 이 모양을 찾아 바로 쏘세요 · Destinypedia">
+<img src="./images/totem.jpg" alt="가운데 흰 표식이 있고 붉은빛이 도는 둥근 토템" class="zoomable-img" loading="lazy" width="598" height="837" />
+</button>
+<figcaption>망령 남작을 쓰러뜨리면 이 모양을 찾아 바로 쏘세요 · Destinypedia (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="구출 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-nest-1" aria-selected="true" tabindex="0">인질 구출</button>
+<button type="button" role="tab" id="tab-nest-2" aria-selected="false" tabindex="-1">보스전</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-nest-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>6·16·26회에 차원문으로 들어가 우리 위 토템을 파괴하면 망령 남작이 나옵니다. 한 명은 조준을 유지해 남작이 쓰러지자마자 생기는 토템을 부수세요.</li>
+<li>다른 우리에서도 구출을 마치고 남은 표식 적을 잡아 출구를 여세요. 거점으로 복귀한 뒤 구매 시간을 활용합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-nest-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>10·20·30회에는 동굴 끝의 깃발을 지나면 보스전이 시작됩니다. 파티원이 모두 집결할 때까지 기다리세요.</li>
+<li>보스에게 화력을 모으되 토템 파괴 등 보조 목표가 뜨면 한 명이 화면 표시를 따라 처리하세요. 도약하거나 근접하는 적을 먼저 끊습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>우리의 토템만 파괴하고 돌아서면 남작이 다시 일어납니다. 남작을 잡은 자리를 한 번 더 보세요.</li>
+<li>첫 번째와 두 번째 보스 상자를 열어도 다음 세트가 남아 있습니다. 30회 완료 표시를 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>세트별 보상과 다음 거점</h2>
+<p class="section-lead">보스 상자를 연 뒤 다음 세트로 넘어가세요. 이 목록은 이번 판의 수령 여부를 기록하는 용도입니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3 data-complete="chest-1">10회 · 첫 상자</h3>
+<p>첫 보스 처치 뒤 상자를 열고 다음 고급 방어기 표식을 확인하세요. 새 거점에서 잔해를 씁니다.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-2">20회 · 두 번째 상자</h3>
+<p>두 번째 보스 상자에서 보상을 확인하세요. 다음 세트는 선택한 난이도까지 올라갑니다.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-3">30회 · 최종 상자</h3>
+<p>마지막 보스 처치 뒤 상자와 활동 완료 보상을 챙기세요. 최고급 작전의 맹공격은 여기서 끝납니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">업적의 기념비에 있는 공통 업적입니다. 세 유형을 한 번씩 달성하면 전설적 표식 50개를 받습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">최고급 작전</span>
+<h3>최고급 작전 수행</h3>
+</div>
+<p><strong>조건:</strong> 최고급 작전에서 각 유형의 활동을 S등급 이상으로 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> <a href="../../#pinnacle/mission">경이 임무</a>·<a href="../../#pinnacle/crawl">서행</a>·<a href="../../#pinnacle/onslaught">맹공격</a>에서 각각 S등급 이상을 받으세요. 두 전장 중 한 곳에서 달성하면 맹공격 조건을 채웁니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>구간 보상과 장비</h2>
+<p class="section-lead">10회마다 상자를 여세요. 최고급 작전 장비와 함께 용맹 무기고 무기도 나옵니다.</p>
+</div>
+</div>
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ops-loot-caption">
+<table class="data-table"><caption id="ops-loot-caption">업적의 기념비 장비 예시 · 이름을 누르면 해당 출시판을 엽니다.</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">무기 · 방어구</th></tr></thead>
+<tbody>
+<tr><th scope="row">최고급 작전</th><td><a href="../../weapons/#w=1715391576">민트 레트로그레이드</a> · <a href="../../weapons/#w=2920548486">D.F.A.</a> · <a href="../../weapons/#w=3303271523">회문</a> · <a href="../../weapons/#w=837298567">로터스의 열매</a> · <a href="../../weapons/#w=891765152">동경의 대상</a> · <a href="../../weapons/#w=3613444087">평정의 무효화</a> · <a href="../../weapons/#w=2461640837">회수자의 일제 사격</a> · <a href="../../weapons/#w=3960301269">급한 성미</a> · <a href="../../weapons/#w=189854537">격파자</a></td></tr>
+<tr><th scope="row">맹공격</th><td><a href="../../weapons/#w=381446446">엘시의 소총</a> · <a href="../../weapons/#w=52683113">폭발 용광로</a> · <a href="../../weapons/#w=697459665">불일치 배심 SR4</a> · <a href="../../weapons/#w=2033531688">달의 포효</a> · <a href="../../weapons/#w=2033531689">한밤중의 반란</a> · <a href="../../weapons/#w=3257283337">은둔자</a> · <a href="../../weapons/#w=2731922624">계승</a> · <a href="../../weapons/#w=3736001860">관용</a> · <a href="../../weapons/#w=3736001863">변두리 이동</a> · <a href="../../weapons/#w=3736001861">산꼭대기</a> · <a href="../../weapons/#w=2480871539">떨어지는 단두대</a></td></tr>
+<tr><th scope="row">방어구</th><td><a href="../../armor/#s2461275960">유테크놀로지</a> · 2부위 지맥의 선물 · 4부위 테키언의 예지</td></tr>
+</tbody></table>
+</div>
+<p class="section-lead">실제 보상은 활동의 보상 미리보기에서 확인하세요. · <a href="../../builds/">빌드 목록</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>맹공격 · 과부의 궁정 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 6 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-defend" /><span>수비 · 과부의 궁정에서 고급 방어기 지키기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-nest" /><span>구출 · 둥지에서 엘릭스니 구출과 보스 처치</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>구간 보상 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>10회 · 첫 상자</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>20회 · 두 번째 상자</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>30회 · 최종 상자</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-646103139" /><span>최고급 작전 수행</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>부활 토큰 · 번지 사전 안내에서는 맹공격의 부활 토큰을 제거한다고 했지만 9.7.0 업데이트에는 망령 남작의 토템을 부수면 2개를 준다고 적혀 있습니다. 실제 지급 여부는 확인하지 못했습니다. 화면의 남은 부활 횟수를 보고 움직이세요.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>r3likt · Red Jack University (지형도 · 시련의 장 지명):</strong> <a href="https://redjackuniversity.com/maps/" target="_blank" rel="noopener noreferrer">https://redjackuniversity.com/maps/</a></li>
+<li><strong>Dexerto (배터리 투척 사진):</strong> <a href="https://www.dexerto.com/destiny/hidden-destiny-2-onslaught-mechanic-makes-farming-scrap-much-easier-2643236/" target="_blank" rel="noopener noreferrer">https://www.dexerto.com/destiny/hidden-destiny-2-onslaught-mechanic-makes-farming-scrap-much-easier-2643236/</a></li>
+<li><strong>Destinypedia (맹공격 구원 · 둥지와 우리):</strong> <a href="https://www.destinypedia.com/Onslaught%3A_Salvation" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Onslaught%3A_Salvation</a></li>
+<li><strong>Destinypedia (토템 위치와 사진):</strong> <a href="https://www.destinypedia.com/Revenant_Totem" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Revenant_Totem</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 (최고급 작전 변경점):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 개발자 생각 (서행·맹공격 난이도와 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director</a></li>
+<li><strong>번지 공식 매니페스트 (활동·상대 찾기·업적·대표 사진):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

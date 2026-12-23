@@ -1,14 +1,14 @@
-"""레이드·던전·경이 임무·뉴비 가이드 정적 무결성 검사 (+ 선택: 이미지 width/height 채우기).
+"""레이드·던전·최고급 작전·경이 임무·뉴비 가이드 정적 무결성 검사 (+ 선택: 이미지 width/height 채우기).
 
 사용법:
   python tools/check_pages.py            # 검사만
   python tools/check_pages.py --fix-dims # <img>에 width/height 속성을 실제 크기로 채움 (Pillow 필요, 레이드만)
 
-레이드는 저장소 바로 아래 폴더, 던전과 경이 임무는 dungeons/<slug>/ 와 missions/<slug>/ 를 본다.
+레이드는 저장소 바로 아래 폴더, 생성 공략은 dungeons/·pinnacle/·missions/ 아래의 각 공략 폴더를 본다.
 생성 페이지는 tools/ 아래 같은 경로의 원본 JSON을 고친 뒤 build_dungeons.py 로 다시 만든다.
 
 검사 항목: 참조 이미지 존재·용량(>5KB), 미사용 이미지, 중복 id, 네임드별 핵심 카드와 배지·목표·조 분배·단계·전멸 조건의
-누락 및 중복, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상 퍼사드 썸네일과 시작 시각,
+누락 및 중복, 단계 수와 강조 제한, 남아 있는 .summary-box, 인라인 <svg>, 체크리스트 개수 표기, 영상별 썸네일과 시작 시각,
 그림 전체 보기와 닫기 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
 본문 완료 단추와 체크리스트의 연결, 검색 및 장비 연결 색인 최신 여부,
 허브와 도구를 포함한 내부 주소·그림·공통 파일·레이블 대상,
@@ -26,7 +26,8 @@ from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ENCOUNTER_FIELDS = ("key-card", "key-card-tag", "key-goal", "key-roles", "key-steps", "key-fact-wipe")
+ENCOUNTER_FIELDS = ("key-card", "key-card-tag", "key-goal", "key-roles", "key-steps", "key-fact-wipe", "key-fact-wipe dd")
+CARD_TEXT = {"key-card-tag", "key-goal", "key-roles", "key-step-title", "key-step-desc"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -43,8 +44,14 @@ class Audit(HTMLParser):
         self.sections = []  # (구간 id, 클래스별 요소 수)
         self.cur = None
         self.cur_depth = 0
+        self.card_depth = None
+        self.wipe_depth = None
+        self.text_field = None
         self.yt = []
         self.video = None
+        self.video_thumb = False
+        self.video_time = None
+        self.time_depth = None
         self.zoom = 0
         self.refs = []
         self.labels = []
@@ -71,12 +78,30 @@ class Audit(HTMLParser):
             self.checks += 1
         if "data-yt-id" in a:
             self.yt.append(a["data-yt-id"])
+            if not re.fullmatch(r"[\w-]{11}", a["data-yt-id"] or "", re.ASCII):
+                self.errors.append(f"영상 ID 형식 확인 필요 (line {self.getpos()[0]})")
             self.video = (a["data-yt-id"], a.get("data-yt-start", "0"))
+            self.video_thumb = False
+            self.video_time = None
+        if self.video and tag == "img":
+            self.video_thumb = os.path.basename(a.get("src", "")) == f"yt_{self.video[0]}.jpg"
+        if self.video and "video-time" in cls:
+            self.video_time = ""
+            self.time_depth = len(self.stack)
         if self.video and tag == "a" and "youtube.com/watch" in a.get("href", ""):
             query = parse_qs(urlsplit(a["href"]).query)
             target = (query.get("v", [""])[0], query.get("t", ["0"])[0].removesuffix("s"))
             if self.video != target:
                 self.errors.append(f"영상 단추 {self.video}와 링크 {target} 불일치")
+            if not self.video_thumb:
+                self.errors.append(f"영상 {self.video[0]} 단추의 로컬 썸네일 확인 필요")
+            start = self.video[1]
+            if not start or not start.isdecimal():
+                self.errors.append(f"영상 {self.video[0]} 시작 시각이 초 단위 정수가 아님: {start}")
+            elif start != "0" or ":" in (self.video_time or ""):
+                clock = re.search(r"(?<![\d:])(?:\d+:)?\d+:[0-5]\d(?![\d:])", self.video_time or "")
+                if not clock or sum(int(n) * 60**i for i, n in enumerate(reversed(clock[0].split(":")))) != int(start):
+                    self.errors.append(f"영상 {self.video[0]} 시작 시각 {start}초와 화면 표기 {self.video_time!r} 불일치")
             self.video = None
         if a.get("id") in ("lightbox-stage", "lightbox-close") and tag != "button":
             self.errors.append(f"전체 보기 #{a['id']}는 그림을 닫을 수 있는 단추여야 함")
@@ -87,9 +112,30 @@ class Audit(HTMLParser):
             self.cur_depth = len(self.stack)
             self.sections.append((a.get("id", "?"), self.cur))
         if self.cur is not None:
-            self.cur.update(set(cls))
+            if "key-card" in cls:
+                self.card_depth = len(self.stack)
+            if self.card_depth is not None:
+                self.cur.update(set(cls))
+                if tag in ("li", "mark", "strong", "em"):
+                    self.cur[tag] += 1
+                if "key-fact-wipe" in cls:
+                    self.wipe_depth = len(self.stack)
+                field = next((c for c in cls if c in CARD_TEXT), None)
+                if self.wipe_depth is not None and tag == "dd":
+                    field = "key-fact-wipe dd"
+                    self.cur[field] += 1
+                if field:
+                    self.text_field = (len(self.stack), field)
+            elif "summary-box" in cls:
+                self.cur["summary-box"] += 1
         if tag not in VOID:
             self.stack.append(tag)
+
+    def handle_data(self, data):
+        if self.video and self.time_depth is not None:
+            self.video_time += data.strip()
+        if self.text_field and data.strip():
+            self.text_field = None
 
     def handle_endtag(self, tag):
         if tag == "figure" and self.video:
@@ -105,6 +151,15 @@ class Audit(HTMLParser):
                 self.stack.pop()
             return
         self.stack.pop()
+        if self.time_depth == len(self.stack):
+            self.time_depth = None
+        if self.text_field and self.text_field[0] == len(self.stack):
+            self.errors.append(f"#{self.sections[-1][0]}: .{self.text_field[1]} 내용 없음")
+            self.text_field = None
+        if self.wipe_depth == len(self.stack):
+            self.wipe_depth = None
+        if len(self.stack) == self.card_depth:
+            self.card_depth = None
         if self.cur is not None and tag == "section" and len(self.stack) == self.cur_depth:
             self.cur = None
 
@@ -128,7 +183,7 @@ def fix_dims(path, folder):
             width, height = im.size
         if f' width="{width}"' in tag and f' height="{height}"' in tag:
             return tag
-        tag = re.sub(r'\s(?:width|height)="\d+"', "", tag)
+        tag = re.sub(r'\s(?:width|height)="[^"]*"', "", tag)
         count += 1
         return re.sub(r"\s*/?>$", f' width="{width}" height="{height}" />', tag)
 
@@ -308,7 +363,7 @@ def main():
     targets, guides = deep_link_targets()
     pages = {}
     slugs = sorted(os.listdir(ROOT))
-    for group in ("dungeons", "missions"):
+    for group in ("dungeons", "missions", "pinnacle"):
         folder = os.path.join(ROOT, group)
         if os.path.isdir(folder):
             slugs += [group + "/" + name for name in sorted(os.listdir(folder))]
@@ -353,16 +408,19 @@ def main():
                     problems.append(f"#{sid}: .{field} {counts[field]}개 (1개여야 함)")
             if counts["summary-box"]:
                 problems.append(f"#{sid}: .summary-box 남아 있음")
+            if not 3 <= counts["li"] <= 5 or not counts["li"] == counts["key-step-title"] == counts["key-step-desc"]:
+                problems.append(f"#{sid}: 핵심 카드의 단계 3~5개와 각 단계의 제목·설명 확인 필요")
+            if counts["mark"] > 2 or counts["strong"] or counts["em"]:
+                problems.append(f"#{sid}: 핵심 카드 강조는 mark 2곳까지")
         if audit.svg:
             problems.append(f"인라인 <svg> {audit.svg}개")
-        for yt in audit.yt:
-            if f"yt_{yt}." not in " ".join(local):
-                problems.append(f"영상 {yt}: 로컬 썸네일(yt_{yt}.jpg) 없음")
-        totals = set(re.findall(r"진행도 0/(\d+)", text)) | set(re.findall(r">0 / (\d+)", text)) | set(
-            re.findall(r'aria-valuemax="(\d+)"', text)
-        )
-        if totals != {str(audit.checks)}:
-            problems.append(f"체크리스트 표기 {sorted(totals)} != 실제 {audit.checks}개")
+        for pattern in (r"진행도 0/(\d+)", r">0 / (\d+)", r'aria-valuemax="(\d+)"'):
+            if re.findall(pattern, text) != [str(audit.checks)]:
+                problems.append(f"체크리스트 표기 누락 또는 개수 불일치: {pattern} (실제 {audit.checks}개)")
+        for title, content in re.findall(r"<legend>(.*?)</legend>(.*?)</fieldset>", text, re.S):
+            total = re.search(r"\((\d+)\)\s*$", title)
+            if total and int(total[1]) != content.count("data-check-id="):
+                problems.append(f"체크리스트 묶음의 개수 불일치: {title}")
         keys = re.findall(r'data-check-id="([^"]+)"', text)
         if len(keys) != len(set(keys)):
             problems.append("체크리스트 저장 키 중복")
@@ -372,13 +430,14 @@ def main():
         expected = sorted(k for k in keys if k.startswith(("chest-", "find-")))
         if sorted(re.findall(r'data-complete="([^"]+)"', text)) != expected:
             problems.append("상자·수집품 완료 단추와 체크리스트 불일치")
-        no_dims = len(re.findall(r"<img\b(?![^>]*\bwidth=)[^>]*>", text))
+        no_dims = sum(not all(x and x.isdecimal() and int(x) > 0 for x in (width, height))
+                      for _, width, height in audit.img_dims)
         if no_dims:
             problems.append(f"width/height 속성 없는 img {no_dims}개 → python tools/check_pages.py --fix-dims")
         if Image is not None:
             mismatched = []
             for src, width, height in audit.img_dims:
-                if not src.startswith("./images/") or not (width and height):
+                if not src.startswith("./images/") or not all(x and x.isdecimal() for x in (width, height)):
                     continue
                 file_path = os.path.join(folder, "images", src[len("./images/"):])
                 if not os.path.exists(file_path):

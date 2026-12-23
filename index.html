@@ -7,17 +7,17 @@
   <meta name="color-scheme" content="dark" />
   <script>
     // 브라우저가 :target을 정하기 전에도 요청한 분류의 그림부터 그린다.
-    if (/^#(dungeons|missions|secrets)$/.test(location.hash)) {
-      document.documentElement.dataset.panel = location.hash.slice(1);
+    if (/^#(dungeons|pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?|missions|secrets)$/.test(location.hash)) {
+      document.documentElement.dataset.panel = location.hash.slice(1).split("/")[0];
     }
   </script>
-  <title>데스티니 가디언즈 레이드·던전·경이 임무 공략</title>
-  <meta name="description" content="레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <title>데스티니 가디언즈 레이드·던전·최고급 작전·경이 임무 공략</title>
+  <meta name="description" content="레이드·던전·최고급 작전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 구간별 핵심 기믹·전멸 조건·지도·영상." />
   <meta name="theme-color" content="#0c1021" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
-  <meta property="og:title" content="데스티니 가디언즈 레이드·던전·경이 임무 공략" />
-  <meta property="og:description" content="레이드·던전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 네임드별 핵심 기믹·전멸 조건·지도·영상." />
+  <meta property="og:title" content="데스티니 가디언즈 레이드·던전·최고급 작전·경이 임무 공략" />
+  <meta property="og:description" content="레이드·던전·최고급 작전·경이 임무와 숨겨진 경이 퀘스트를 하는 동안 옆 화면에 띄워 두고 보는 한국어 공략집. 구간별 핵심 기믹·전멸 조건·지도·영상." />
   <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/" />
   <meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/vog/images/hero_vog.jpg" />
   <link rel="icon" href="./assets/orbit.svg" type="image/svg+xml" />
@@ -27,12 +27,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="./assets/theme.css?v=20261223a" />
-  <link rel="stylesheet" href="./assets/hub.css?v=20261223f" />
+  <link rel="stylesheet" href="./assets/hub.css?v=20261223h" />
   <link rel="stylesheet" href="./assets/site.css?v=20261223c" />
-  <script src="./assets/site.js?v=20261223c" defer></script>
-  <script src="./assets/hub.js?v=20261223f" defer></script>
-  <script src="./assets/guide-index.js?v=20261223f" defer></script>
-  <script src="./assets/search.js?v=20261223e" defer></script>
+  <script src="./assets/site.js?v=20261223h" defer></script>
+  <script src="./assets/hub.js?v=20261223h" defer></script>
+  <script src="./assets/guide-index.js?v=20261223h" defer></script>
+  <script src="./assets/search.js?v=20261223h" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
@@ -41,7 +41,7 @@
       <div class="hero-title">
         <svg class="symbol star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 30 18 46 24 30 30 24 46 18 30 2 24 18 18Z M24 15 27 21 33 24 27 27 24 33 21 27 15 24 21 21Z M9 15A18 18 0 0 1 15 9M33 9A18 18 0 0 1 39 15M39 33A18 18 0 0 1 33 39M15 39A18 18 0 0 1 9 33" /></svg>
         <span class="tag">데스티니 가디언즈</span>
-        <h1>레이드·던전·경이 임무 공략</h1>
+        <h1>레이드·던전·작전·경이 공략</h1>
       </div>
       <form action="./weapons/" role="search" aria-label="공략과 장비 통합 검색">
         <label class="visually-hidden" for="dex-q">공략, 네임드, 무기, 퍽, 세트, 경이 방어구, 빌드 검색</label>
@@ -125,6 +125,7 @@
           <div class="sort-group kind-group" role="group" aria-label="공략 종류">
             <button type="button" class="sort-btn" data-kind="raids" aria-pressed="true">레이드</button>
             <button type="button" class="sort-btn" data-kind="dungeons" aria-pressed="false">던전</button>
+            <button type="button" class="sort-btn" data-kind="pinnacle" aria-pressed="false" aria-controls="pinnacle">최고급 작전</button>
             <button type="button" class="sort-btn" data-kind="missions" aria-pressed="false">경이 임무</button>
             <button type="button" class="sort-btn" data-kind="secrets" aria-pressed="false">숨겨진 경이</button>
           </div>
@@ -134,7 +135,7 @@
             <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">쉬운 순</button>
             <button type="button" class="sort-btn" data-sort="desc" aria-pressed="false">어려운 순</button>
           </div>
-          <button class="sort-btn info-toggle" type="button" aria-pressed="false" aria-controls="raids dungeons missions secrets">설명·보상 보기</button>
+          <button class="sort-btn info-toggle" type="button" aria-pressed="false" aria-controls="raids dungeons pinnacle missions secrets">설명·보상 보기</button>
           <details class="favorites">
             <summary class="sort-btn">즐겨찾기 <span id="favorite-count">0</span></summary>
             <div class="quick-list" id="favorite-links"></div>
@@ -408,6 +409,213 @@
           </div>
         </a>
         <!-- 던전 카드 끝 -->
+      </section>
+      </div>
+      <div id="pinnacle" class="list-panel" hidden="until-found">
+      <div class="ops-filters" hidden>
+        <div class="sort-group" role="group" aria-label="최고급 작전 유형">
+          <button class="sort-btn" type="button" data-ops="all" aria-pressed="true">전체</button>
+          <button class="sort-btn" type="button" data-ops="mission" id="pinnacle/mission" aria-pressed="false">경이 임무</button>
+          <button class="sort-btn" type="button" data-ops="crawl" id="pinnacle/crawl" aria-pressed="false">서행</button>
+          <button class="sort-btn" type="button" data-ops="onslaught" id="pinnacle/onslaught" aria-pressed="false">맹공격</button>
+          <button class="sort-btn" type="button" data-ops="matchmade" id="pinnacle/matchmade" aria-pressed="false">상대 찾기</button>
+        </div>
+        <p id="ops-summary" role="status"></p>
+      </div>
+      <section class="grid" aria-label="최고급 작전 목록">
+        <!-- 최고급 작전 카드 시작: tools/build_dungeons.py 가 채움 -->
+        <a href="./missions/whisper/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/whisper/images/hero.jpg" alt="속삭임의 붉은 원형 통로" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>속삭임</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>붉은 발판과 초록 방 지름길을 지나 보스 셋을 불러냅니다. 마지막 오우거가 면역이면 뒤쪽 마법사부터 잡으세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">벌레의 속삭임</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/zero-hour/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/zero-hour/images/hero.jpg" alt="개시 시간의 환풍구와 통로" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>개시 시간</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>옛 탑의 두 갈래 환풍구와 추격 로봇 미로를 통과합니다. 금고 불바닥은 입구에서 보는 방향으로 도면을 읽으세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">완벽한 폭동</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/presage/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/presage/images/hero.jpg" alt="뒤엉킨 해안의 어둠 속에 떠 있는 글라이콘" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>예지</h2>
+            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>표류선 안에서 포자로 장벽을 넘고 압착기 바닥의 퓨즈를 찾습니다. 지하 보스 방은 위층에서 열을 식혀야 합니다.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">망자의 이야기</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/vox-obscura/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/vox-obscura/images/hero.jpg" alt="화성의 기갑단 통신 시설" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>어슴푸레한 목소리</h2>
+            <span class="diff" data-score="3"><span class="visually-hidden">난이도 10단계 중 3단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">3<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>화성에서 요격기를 탈취하고 전차로 신호탑 세 곳을 파괴합니다. 실내에서는 방울 안의 사이온부터 쓰러뜨리세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">사망한 전령</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/seraph-shield/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/seraph-shield/images/hero.jpg" alt="궤도의 세라프 기지와 지구" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>작전: 세라프의 방어</h2>
+            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>스캐너로 안전한 바닥과 단말을 읽고, 조작으로 패널을 쏩니다. 마지막 보호막은 파란 드론 세 곳을 돌며 해제합니다.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">영점 보정</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/avalon/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/avalon/images/hero.jpg" alt="벡스 네트워크로 진입하는 수호자" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>//노드.오버라이드.아발론//</h2>
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>벽에 뜬 암호를 위에서 아래로 쏘고, 삭제 직전에는 중앙 구덩이로 대피합니다. 브라키온의 두 번째 방에서도 같은 암호를 씁니다.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">벡스칼리버</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./pinnacle/the-coil/" class="raid-card active" data-ops-type="crawl" data-matchmade>
+          <div class="raid-media">
+            <img src="./pinnacle/the-coil/images/hero.jpg" alt="계단 너머에 리븐의 영혼이 나타난 은신처" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>윤환</h2>
+            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>항아리를 깨서 소원 유리를 모으고 발판 세 곳을 밟으세요. 함정과 보스를 넘겨 네 경로를 완주합니다.</p>
+            <ul class="chip-row"><li>서행</li><li class="exotic">경로 4개</li><li>상대 찾기</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/starcrossed/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/starcrossed/images/hero.jpg" alt="검은 정원 나무와 벡스 유적" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>비운</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>검은 정원에서 파란 샘으로 문양을 읽고 주황 샘으로 안개를 건넙니다. 후반에는 두 효과를 합쳐 싸우세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">소원 파수꾼</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./pinnacle/onslaught-midtown/" class="raid-card active" data-ops-type="onslaught" data-matchmade>
+          <div class="raid-media">
+            <img src="./pinnacle/onslaught-midtown/images/hero.jpg" alt="미드타운의 용 간판이 보이는 굽은 골목" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>맹공격 · 미드타운</h2>
+            <span class="diff" data-score="4"><span class="visually-hidden">난이도 10단계 중 4단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">4<small>/10</small></span><span class="diff-word">쉬움</span></span>
+            <p>시장에서 부두로 이어지는 골목을 막고 피라미드 안에서 불꽃을 운반합니다. 10회마다 보스 상자를 챙기세요.</p>
+            <ul class="chip-row"><li>맹공격</li><li class="exotic">용맹 무기고</li><li>상대 찾기</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/encore/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/encore/images/hero.jpg" alt="네소스 깊숙한 곳의 벡스 정원" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>앙코르</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>초록으로 길을 만들고 노랑으로 우회로를 냅니다. 파랑은 관문을 열 때 씁니다. 최종전에서는 보스 쪽 발판을 점령하세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">하나의 합창단</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./pinnacle/onslaught-widows-court/" class="raid-card active" data-ops-type="onslaught" data-matchmade>
+          <div class="raid-media">
+            <img src="./pinnacle/onslaught-widows-court/images/hero.jpg" alt="과부의 궁정의 무너진 교회와 종탑" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>맹공격 · 과부의 궁정</h2>
+            <span class="diff" data-score="5"><span class="visually-hidden">난이도 10단계 중 5단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">5<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>교회와 광장 사이를 수비하고 둥지에서 엘릭스니를 구하세요. 망령 남작을 쓰러뜨리면 토템까지 파괴합니다.</p>
+            <ul class="chip-row"><li>맹공격</li><li class="exotic">용맹 무기고</li><li>상대 찾기</li></ul>
+          </div>
+        </a>
+
+        <a href="./pinnacle/contest-of-elders/" class="raid-card active" data-ops-type="crawl" data-matchmade>
+          <div class="raid-media">
+            <img src="./pinnacle/contest-of-elders/images/hero.jpg" alt="고대의 감옥에 놓인 둥근 기계와 닫힌 출입구" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>고대의 경기</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>세 경로를 돌며 감옥의 보스와 추가 목표를 함께 처리합니다. 지뢰와 가짜 지뢰를 구별하고 방마다 다른 면역을 푸세요.</p>
+            <ul class="chip-row"><li>서행</li><li class="exotic">경로 3개</li><li>상대 찾기</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/kells-fall/" class="raid-card active" data-ops-type="mission" data-matchmade>
+          <div class="raid-media">
+            <img src="./missions/kells-fall/images/hero.jpg" alt="망령 요새의 거울과 오르간" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>켈의 몰락</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>거울을 깨서 현실과 망령 차원을 오갑니다. 정수 10개로 보호막을 벗기고 마지막에는 피크룰 뒤의 거울을 쏘세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">학살자의 송곳니</li><li>상대 찾기</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/derealize/" class="raid-card active" data-ops-type="mission" data-matchmade>
+          <div class="raid-media">
+            <img src="./missions/derealize/images/hero.jpg" alt="드레드노트의 굴복자 오염 구역" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>초현실</h2>
+            <span class="diff" data-score="6"><span class="visually-hidden">난이도 10단계 중 6단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">6<small>/10</small></span><span class="diff-word">보통</span></span>
+            <p>굴복자 영혼을 충전해 지상과 공중에 반납합니다. 룬은 왼쪽부터 읽고, 마지막에는 입구로 탈출해 문을 봉인하세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">한 쌍의 무덤</li><li>상대 찾기</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/heliostat/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/heliostat/images/hero.jpg" alt="역병지대의 전쟁위성 발사 시설" class="raid-thumb" width="1280" height="720" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>태양 반사 장치</h2>
+            <span class="diff" data-score="7"><span class="visually-hidden">난이도 10단계 중 7단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">7<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>사이온에게 방사능 차단, 구조물 해체, 단말 해킹을 맡깁니다. 관측소에서는 바깥 단말에 먼저 배치하고 안쪽으로 들어가세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">늑대쐐기풀</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+
+        <a href="./missions/oblation/" class="raid-card active" data-ops-type="mission">
+          <div class="raid-media">
+            <img src="./missions/oblation/images/hero.jpg" alt="영혼불꽃 위로 줄지어 이동하는 석관" class="raid-thumb" width="2500" height="1406" loading="lazy" />
+          </div>
+          <div class="raid-body">
+            <h2>봉헌</h2>
+            <span class="diff" data-score="8"><span class="visually-hidden">난이도 10단계 중 8단계, </span><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="diff-num" aria-hidden="true">8<small>/10</small></span><span class="diff-word">어려움</span></span>
+            <p>달에서 봉인을 풀고 혈통 → 영혼 잠식 → 소각을 진행합니다. 첫 보스 뒤에 컬의 그림자를 장착하고 다음 구간을 여세요.</p>
+            <ul class="chip-row"><li>경이 임무</li><li class="exotic">컬의 그림자</li><li>맞춤 설정</li></ul>
+          </div>
+        </a>
+        <!-- 최고급 작전 카드 끝 -->
       </section>
       </div>
       <div id="missions" class="list-panel" hidden="until-found">

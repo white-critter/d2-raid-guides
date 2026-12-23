@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/pinnacle/contest-of-elders.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>고대의 경기 최고급 작전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="고대의 경기에서 경로 세 개를 마치는 법. 감옥의 지뢰·환기·추가 목표와 종족별 보스 면역 해제를 영상으로 안내합니다." />
+<meta name="theme-color" content="#0c1021" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="고대의 경기 공략 — 데스티니 가디언즈 최고급 작전" />
+<meta property="og:description" content="고대의 경기에서 경로 세 개를 마치는 법. 감옥의 지뢰·환기·추가 목표와 종족별 보스 면역 해제를 영상으로 안내합니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/pinnacle/contest-of-elders/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/pinnacle/contest-of-elders/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261223a" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261223c" />
+<link rel="stylesheet" href="../../assets/site.css?v=20261223c" />
+<script src="../../assets/site.js?v=20261223h" defer></script>
+<script src="../../assets/guide.js?v=20261223h" defer></script>
+</head>
+<body data-storage-key="d2_pinnacle_contest_of_elders_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#pinnacle" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">고대의 경기</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">용어</a>
+<a href="#sec-challenge">추가 목표</a>
+<a href="#sec-boss">종족별 기믹</a>
+<a href="#sec-chests">구간 보상</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+<a href="#sec-sources">출처</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/6</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="고대의 경기 · 번지 공식 활동 사진">
+<img src="./images/hero.jpg" alt="고대의 감옥에 놓인 둥근 기계와 닫힌 출입구" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">1~3명 · 상대 찾기 또는 맞춤 설정</span>
+</div>
+<h1>고대의 경기 최고급 작전 공략</h1>
+<p class="hero-desc">감옥에서 <strong>세 경로</strong>를 마치세요. 방에 들어갈 때마다 주 목표와 시간제한이 있는 보너스 목표를 나누어 맡습니다. 다음 통로에서도 추가 목표가 뜰 수 있습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">완료</span>
+<strong>세 번째 경로 종료</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">준비</span>
+<strong>원거리와 광역 공격</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">추가 목표</span>
+<strong>화면에 뜬 시간 확인</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">보상</span>
+<strong>경로마다 상자</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>사전 준비 &amp; 추천 세팅</h2>
+<p class="section-lead"><a href="../../beginner/#sec-play">목적지 → 선봉대 → 최고급 작전</a> → 서행 → 고대의 경기 순으로 선택하세요. 혼자 시작하거나 미리 팀을 꾸렸다면 맞춤 설정을, 빈자리를 채우려면 상대 찾기를 고르세요.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>출발 전</h3>
+<ul class="bullet-list">
+<li>정밀 공격이 쉬운 주 무기와 무리 정리용 특수 무기를 준비하세요. 탄약 종류를 지정하는 목표에 대비해 중화기 탄약을 조금 남깁니다.</li>
+<li>적 조합이 달라지므로 시작 전 조정 옵션에서 용사와 위협 속성을 확인하세요. 독을 통과할 때는 회복 수단이 유용합니다.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>방 진입 전</h3>
+<ul class="bullet-list">
+<li>열린 문 쪽으로 모인 다음 단말기를 작동하세요. 화면의 주 목표를 읽고, 시간제한이 표시되면 한 명이 추가 조건을 부릅니다.</li>
+<li>9.7.0부터 총 세 경로입니다. 옛 영상은 감옥 구조와 적을 확인할 때만 참고하세요.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>주 목표와 보너스 목표</h2>
+<p class="section-lead">전투를 끝내기 전에 남은 추가 조건을 확인합니다. 이동 도중의 보너스 목표도 부활 토큰을 얻는 기회입니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">고대의 경기 공용 기믹 · 용어 정리</caption>
+<thead>
+<tr>
+<th scope="col">기믹 / 용어</th>
+<th scope="col">언제 · 어떻게</th>
+<th scope="col">효과와 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">단말기</th>
+<td>방 안에서 상호작용하면 전투가 시작됩니다.</td>
+<td>한 명이 다음 방으로 먼저 달리면 뒤따라오는 팀이 시간제한에 쫓깁니다.</td>
+</tr>
+<tr>
+<th scope="row">추가 처치</th>
+<td>정밀·능력·특수·중화기 등 지정된 처치 수단을 확인하세요.</td>
+<td>광역 공격으로 전부 쓸어 버리기 전에 지정된 방식으로 마무리합니다.</td>
+</tr>
+<tr>
+<th scope="row">이동 구간</th>
+<td>시간 안에 도착하거나, 표적을 잡거나, 기둥의 에너지를 모으는 등의 목표입니다.</td>
+<td>현재 화면에 표시된 조건을 먼저 처리하세요.</td>
+</tr>
+<tr>
+<th scope="row">보스 면역</th>
+<td>무기 피해가 들어가지 않으면 표식과 숫자를 확인합니다.</td>
+<td>종족에 따라 폭발물·수정·공명·기갑단 장치가 열쇠입니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-challenge" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">이동</span>
+<div>
+<h2>시간제한이 뜨면 먼저 역할 나누기</h2>
+<p class="section-lead">보너스 목표는 전투 도중과 다음 방으로 이동할 때 모두 확인하세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">주 목표를 진행하면서 <mark>제한 시간 안에 보너스 목표</mark>를 처리하세요.</p>
+<p class="key-roles">주 목표 2명 · 추가 목표 확인 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">함께 시작</span>
+<span class="key-step-desc">열린 문으로 이동해 단말기 작동</span>
+</li>
+<li>
+<span class="key-step-title">조건 알리기</span>
+<span class="key-step-desc">처치 수단과 시간제한을 먼저 확인</span>
+</li>
+<li>
+<span class="key-step-title">목표 나누기</span>
+<span class="key-step-desc">지뢰·환기 장치는 서로 다른 위치 담당</span>
+</li>
+<li>
+<span class="key-step-title">끝나기 전 확인</span>
+<span class="key-step-desc">남은 조건을 마치고 다음 방 진입</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>가짜 지뢰를 해체하거나 독 안에 오래 머물면 사망</dd></div>
+<div class="key-fact"><dt>주의</dt><dd>보스를 너무 빨리 잡으면 추가 조건을 놓칠 수 있음</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“정밀로” · “지뢰 분담” · “환기”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="화면 왼쪽에서 남은 목표 확인 · 망령 당시 화면 · DualShockers">
+<img src="./images/walker.jpg" alt="왼쪽에 남은 적 처치 목표가 표시된 감옥 전투 화면" class="zoomable-img" width="825" height="413" />
+</button>
+<figcaption>화면 왼쪽에서 남은 목표 확인 · 망령 당시 화면 · DualShockers (클릭하면 전체 보기)</figcaption>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="xmOLj9l2aLM" data-yt-start="1562" data-caption="고대의 경기 입장과 초반 방 진행 · 당시 회차와 보상은 현재와 다릅니다 (비겜홀리)">
+<img src="./images/yt_xmOLj9l2aLM.jpg" alt="고대의 경기 입장과 초반 방 진행 · 당시 회차와 보상은 현재와 다릅니다 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">26:02부터</span>
+</button>
+<figcaption>고대의 경기 입장과 초반 방 진행 · 당시 회차와 보상은 현재와 다릅니다 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=xmOLj9l2aLM&amp;t=1562s" target="_blank" rel="noopener">YouTube에서 열기</a> (비겜홀리)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="62dBgc0j0oE" data-yt-start="492" data-caption="진짜 지뢰와 가짜 지뢰 구분 (Fallout Plays)">
+<img src="./images/yt_62dBgc0j0oE.jpg" alt="진짜 지뢰와 가짜 지뢰 구분 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">8:12부터</span>
+</button>
+<figcaption>진짜 지뢰와 가짜 지뢰 구분 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=492s" target="_blank" rel="noopener">YouTube에서 열기</a> (Fallout Plays)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="이동 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-challenge-1" aria-selected="true" tabindex="0">지뢰·환기</button>
+<button type="button" role="tab" id="tab-challenge-2" aria-selected="false" tabindex="-1">처치·이동</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-challenge-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>지뢰</strong>는 푸른 균열이 보이는 가짜를 피하고 진짜 지뢰의 원 안에 서서 해체하세요. 두 명이 서로 다른 원을 맡고 한 명은 적을 정리합니다.</li>
+<li><strong>독 배출</strong>은 표시된 장치를 나눠 작동합니다. 회복을 준비하고 독이 차 있는 곳에 오래 남지 마세요. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=450s" target="_blank" rel="noopener">환기 장치 7:30</a></li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-challenge-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>지정된 무기나 능력으로 결정타가 필요하면 약한 적을 남겨 두세요. 높은 턱에 저격수가 보일 때는 분신을 잡은 뒤 다른 위치도 확인하세요. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=468s" target="_blank" rel="noopener">저격수 찾기 7:48</a></li>
+<li>기둥에서 에너지를 모으라는 목표가 뜨면 한 명만 출구로 달리지 말고 흩어져 기둥을 확인합니다. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=595s" target="_blank" rel="noopener">기둥 위치 9:55</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>보너스 목표의 제한 시간과 주 목표를 구분하세요. 추가 조건을 놓쳤다면 화면의 주 목표부터 끝내고 다음 방에서 다시 시도합니다.</li>
+<li>지뢰처럼 보이는 물체가 여러 개면 표면부터 살펴보세요. 가짜를 밟아 함께 쓰러질 수 있습니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-boss" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">전투</span>
+<div>
+<h2>면역을 푸는 순서와 보스별 영상</h2>
+<p class="section-lead">같은 종족의 방도 목표가 다릅니다. 거미 전차, 공명, 수정, 기갑단 장치 중 화면에 표시된 것을 고르세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">방마다 다른 <mark>보호막 해제 조건</mark>을 채우고 보스를 처치하세요.</p>
+<p class="key-roles">기믹 처리 2명 · 주변 정리와 엄호 1명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">기믹 판별</span>
+<span class="key-step-desc">표시된 장치와 요구 수량 확인</span>
+</li>
+<li>
+<span class="key-step-title">재료 확보</span>
+<span class="key-step-desc">폭발물·공명·강화 효과를 나눠 챙기기</span>
+</li>
+<li>
+<span class="key-step-title">면역 해제</span>
+<span class="key-step-desc">지정 구역 점령·반납 또는 장치 파괴</span>
+</li>
+<li>
+<span class="key-step-title">보스 집중 공격</span>
+<span class="key-step-desc">체력이 멈추면 새 표식부터 확인</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>위험</dt><dd>장치에 셋이 몰리면 폭격과 근접 공격에 동시 사망 위험</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>보호막이 사라진 뒤 집중 공격 · 면역 구간에 중화기 절약</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>“폭발물 모아” · “중앙 반납” · “수정 깨기”</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="diagram-grid">
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="경멸자 · 폭발물을 모아 구역 안에서 설치 완료 · ProGameTalk">
+<img src="./images/charge.png" alt="화면 왼쪽의 폭발물 설치 진행도와 오른쪽의 면역 거미 전차" class="zoomable-img" loading="lazy" width="975" height="548" />
+</button>
+<figcaption>경멸자 · 폭발물을 모아 구역 안에서 설치 완료 · ProGameTalk (클릭하면 전체 보기)</figcaption>
+</figure>
+<figure class="diagram-sub-item">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="기갑단 · 공중의 스레셔에 폭발물 투척 · ProGameTalk">
+<img src="./images/thresher.png" alt="공중에 떠 있는 기갑단 스레셔 중앙의 목표 표시" class="zoomable-img" loading="lazy" width="975" height="548" />
+</button>
+<figcaption>기갑단 · 공중의 스레셔에 폭발물 투척 · ProGameTalk (클릭하면 전체 보기)</figcaption>
+</figure>
+</div>
+</figure>
+
+<div class="video-grid">
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="62dBgc0j0oE" data-yt-start="638" data-caption="거미 전차부터 보스별 기믹 보기 (Fallout Plays)">
+<img src="./images/yt_62dBgc0j0oE.jpg" alt="거미 전차부터 보스별 기믹 보기 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">10:38부터</span>
+</button>
+<figcaption>거미 전차부터 보스별 기믹 보기 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=638s" target="_blank" rel="noopener">YouTube에서 열기</a> (Fallout Plays)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="h66az5MWqjs" data-yt-start="28" data-caption="궁극 난이도의 전투 동선 · 9.7.0 이전 영상 (Esoterickk)">
+<img src="./images/yt_h66az5MWqjs.jpg" alt="궁극 난이도의 전투 동선 · 9.7.0 이전 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:28부터</span>
+</button>
+<figcaption>궁극 난이도의 전투 동선 · 9.7.0 이전 영상 · <a href="https://www.youtube.com/watch?v=h66az5MWqjs&amp;t=28s" target="_blank" rel="noopener">YouTube에서 열기</a> (Esoterickk)</figcaption>
+</figure>
+</div>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="전투 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-boss-1" aria-selected="true" tabindex="0">경멸자</button>
+<button type="button" role="tab" id="tab-boss-2" aria-selected="false" tabindex="-1">군체</button>
+<button type="button" role="tab" id="tab-boss-3" aria-selected="false" tabindex="-1">공명</button>
+<button type="button" role="tab" id="tab-boss-4" aria-selected="false" tabindex="-1">기갑단</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-boss-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>폭발물 6개를 모으라는 목표가 뜨면 적을 잡아 떨어진 폭발물을 줍고, 설치 구역에 서서 100%까지 채우세요. 그 뒤 거미 전차의 다리를 부수고 열린 부분을 공격합니다. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=638s" target="_blank" rel="noopener">거미 전차 10:38</a></li>
+<li>큰 경멸자 보스에게 같은 목표가 뜨면 다시 폭발물을 모아 설치하세요. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=876s" target="_blank" rel="noopener">폭발물 설치 후 보스전 14:36</a></li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-boss-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>마법사를 잡고 이어서 나온 기사를 쓰러뜨리세요. 바닥에 생긴 녹색 원 안에서 강화 효과를 받은 뒤 수정을 쏩니다. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=708s" target="_blank" rel="noopener">수정 파괴 11:48</a></li>
+<li>빛을 쓰는 군체가 쓰러지면 고스트까지 마무리합니다. 쓰러진 적과 살아 있는 적을 서로 다른 사람이 맡으세요. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=828s" target="_blank" rel="noopener">군체 화력팀 13:48</a></li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-boss-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>공명을 모아 가운데에 반납합니다. 12개를 요구하는 방은 여러 번 왕복하고, 반납 뒤에 등장한 강한 적을 잡으세요. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=802s" target="_blank" rel="noopener">공명 모으기 13:22</a></li>
+<li>보스의 보호막에 공명 6개가 필요하다고 뜨면 수량을 채워 면역을 해제하고 집중 공격합니다. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=675s" target="_blank" rel="noopener">보호막 해제 11:15</a></li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-boss-4" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>폭발물을 떨어뜨리는 적을 잡고 표시된 발전기나 공중의 스레셔에 던지세요. 발전기를 부수면 중앙 보호막 안의 적을 공격할 수 있습니다. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=845s" target="_blank" rel="noopener">발전기 파괴 14:05</a></li>
+<li>스레셔를 격추한 뒤 사이온 보스를 공격합니다. 작은 사이온 셋이 보호막을 두르면 안으로 들어가 근접 공격으로 잡으세요. <a href="https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=750s" target="_blank" rel="noopener">스레셔와 사이온 12:30</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>위험한 구간과 자주 하는 실수</h3>
+<ul>
+<li>경멸자 방의 폭발물은 모아서 구역 안에서 설치합니다. 기갑단 방은 들어서 목표물에 던집니다.</li>
+<li>보스의 피해 숫자가 사라지면 탄약을 아끼고 다음 표식과 요구 수량을 확인하세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>경로마다 보상 확인</h2>
+<p class="section-lead">세 번째 경로에서 선택한 난이도에 도달합니다. 이전 시즌 영상의 네 번째 경로를 기다릴 필요가 없습니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3 data-complete="chest-1">첫 번째 경로</h3>
+<p>보상 상자를 열고 다음 방에 들어가기 전에 탄약과 부활 횟수를 확인하세요.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-2">두 번째 경로</h3>
+<p>보상을 챙기고 다음 이동 중에 보너스 목표가 뜨는지 확인하세요.</p>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-3">세 번째 경로</h3>
+<p>마지막 보스 뒤 보상과 활동 완료 등급을 확인하세요.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>주요 업적</h2>
+<p class="section-lead">업적의 기념비에 있는 공통 업적입니다. 세 유형을 한 번씩 달성하면 전설적 표식 50개를 받습니다.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">최고급 작전</span>
+<h3>최고급 작전 수행</h3>
+</div>
+<p><strong>조건:</strong> 최고급 작전에서 각 유형의 활동을 S등급 이상으로 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> <a href="../../#pinnacle/mission">경이 임무</a>·<a href="../../#pinnacle/crawl">서행</a>·<a href="../../#pinnacle/onslaught">맹공격</a>에서 각각 S등급 이상을 받으세요. 윤환과 고대의 경기는 둘 다 서행으로 셉니다.</p>
+</article>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>구간 보상과 장비</h2>
+<p class="section-lead">경로마다 보상 상자를 여세요. 최고급 작전 장비와 월드 전리품을 함께 받습니다.</p>
+</div>
+</div>
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ops-loot-caption">
+<table class="data-table"><caption id="ops-loot-caption">업적의 기념비 장비 예시 · 이름을 누르면 해당 출시판을 엽니다.</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">무기 · 방어구</th></tr></thead>
+<tbody>
+<tr><th scope="row">최고급 작전</th><td><a href="../../weapons/#w=1715391576">민트 레트로그레이드</a> · <a href="../../weapons/#w=2920548486">D.F.A.</a> · <a href="../../weapons/#w=3303271523">회문</a> · <a href="../../weapons/#w=837298567">로터스의 열매</a> · <a href="../../weapons/#w=891765152">동경의 대상</a> · <a href="../../weapons/#w=3613444087">평정의 무효화</a> · <a href="../../weapons/#w=2461640837">회수자의 일제 사격</a> · <a href="../../weapons/#w=3960301269">급한 성미</a> · <a href="../../weapons/#w=189854537">격파자</a></td></tr>
+<tr><th scope="row">방어구</th><td><a href="../../armor/#s2461275960">유테크놀로지</a> · 2부위 지맥의 선물 · 4부위 테키언의 예지</td></tr>
+</tbody></table>
+</div>
+<p class="section-lead">실제 보상은 활동의 보상 미리보기에서 확인하세요. · <a href="../../builds/">빌드 목록</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>고대의 경기 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 6 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-challenge" /><span>이동 · 시간제한이 뜨면 먼저 역할 나누기</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-boss" /><span>전투 · 면역을 푸는 순서와 보스별 영상</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>구간 보상 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>첫 번째 경로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>두 번째 경로</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-3" /><span>세 번째 경로</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (1)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-646103139" /><span>최고급 작전 수행</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<ul class="source-list">
+<li><strong>DualShockers (고대의 경기 · 추가 목표와 종족별 전투):</strong> <a href="https://www.dualshockers.com/destiny-2-tomb-of-elders-guide/" target="_blank" rel="noopener noreferrer">https://www.dualshockers.com/destiny-2-tomb-of-elders-guide/</a></li>
+<li><strong>Destinypedia (방별 목표 수량):</strong> <a href="https://www.destinypedia.com/Tomb_of_Elders" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Tomb_of_Elders</a></li>
+<li><strong>ProGameTalk (고대의 무덤과 공유하는 거미 전차·스레셔 전투 사진):</strong> <a href="https://progametalk.com/destiny-2/tomb-of-elders-activity-guide/" target="_blank" rel="noopener noreferrer">https://progametalk.com/destiny-2/tomb-of-elders-activity-guide/</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 (최고급 작전 변경점):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 개발자 생각 (서행·맹공격 난이도와 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director</a></li>
+<li><strong>번지 공식 매니페스트 (활동·상대 찾기·업적·대표 사진):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

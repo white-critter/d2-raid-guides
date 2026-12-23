@@ -75,9 +75,9 @@ def guide_cards(guides):
     """메인 카드의 제목과 보상 표기를 다른 화면의 검색에도 그대로 사용한다."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     cards = []
-    for kind in ("raids", "dungeons", "missions", "secrets"):
+    for kind in ("raids", "dungeons", "missions", "pinnacle", "secrets"):
         block = source.split(f'<div id="{kind}" class="list-panel"', 1)[1].split("</section>", 1)[0]
-        entries = re.findall(r'<a href="\./([^"]+)" class="raid-card[^"]*">(.*?)</a>', block, re.S)
+        entries = re.findall(r'<a href="\./([^"]+)" class="raid-card[^"]*"[^>]*>(.*?)</a>', block, re.S)
         if not entries:
             raise ValueError(f"메인 카드 없음 {kind}")
         for path, markup in entries:
@@ -121,6 +121,7 @@ def secret_links(cards, weapons):
         if w.get("guide") or source not in {
             "매우 희귀한 월드 전리품인 경이 엔그램", "탑의 경이 보관소", "보상 패스",
             "쥴에게 획득", "탑 안뜰의 용기의 신조에서 전설적 표식 50개로 교환",
+            "운명의 경계 또는 저항자 보유 시 탑의 특별 품목 단말기나 경이 보관소",
         }:
             raise ValueError(f"숨겨진 경이 공략 또는 획득처 확인 필요 {name} ({source})")
         direct[name] = "경이 엔그램" if source.endswith("경이 엔그램") else source
@@ -172,7 +173,15 @@ def indexes():
             sections.append([sid, plain(label), title])
             if sid == "sec-challenges":
                 terms[sid] = [plain(t) for t in re.findall(r'<div class="challenge-head">.*?<h3>(.*?)</h3>', section[0], re.S)]
+            # 긴 상자·드랍 구간 안의 주소가 있는 수집품과 촉매제는 해당 카드로 바로 보낸다.
+            if sid in ("sec-chests", "sec-loot"):
+                for anchor, heading in re.findall(
+                        r'<(?:article|div) class="sub-card" id="([^"]+)">\s*<h3\b[^>]*>(.*?)</h3>', section[0], re.S):
+                    sections.append([anchor, "수집품" if sid == "sec-chests" else "촉매제", plain(heading)])
             if sid == "sec-loot":
+                # 작전의 예시 보상은 여러 활동에서 나오므로 전용 드랍 표를 덮어쓰지 않는다.
+                if slug.startswith("pinnacle/"):
+                    continue
                 for key, pattern in (("drops", "weapons/#w="), ("sets", "armor/#s")):
                     for h in re.findall(pattern + r'(\d+)"', section[0]):
                         links[key][h] = [slug, name]

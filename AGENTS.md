@@ -8,8 +8,8 @@
 
 ## 1. 저장소 구조 및 UI/코드 컨벤션
 
-- **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. 첫 화면은 머리말 한 줄 → 도구 카드 4장(`.tool-grid`: 도감·방어구·빌드·뉴비) → 레이드/던전/경이 임무/숨겨진 경이 카드 순서이고, "공략 페이지 보는 법"은 목록 아래에 둡니다(1920×1080에서 레이드 카드 두 줄이 첫 화면에 보여야 함). 던전·경이 임무·숨겨진 경이 카드는 `build_dungeons.py`가 분류별 시작/끝 주석 사이를 채웁니다. 전환 상태는 주소(`#dungeons`, `#missions`, `#secrets`)에 남습니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
-  - `assets/hub.js`와 `assets/hub.css`에서 공략 즐겨찾기, 이어보기, 정렬과 설명·보상 표시를 관리합니다. 90% 기본 배율과 네 분류의 각 행에서 사진, 제목, 설명, 보상, 난이도의 시작선을 맞추는 하위 그리드를 유지합니다. 자세한 내용은 [AGENT_NOTES.md](AGENT_NOTES.md) 41·48절.
+- **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. 첫 화면은 머리말 한 줄 → 도구 카드 4장(`.tool-grid`: 도감·방어구·빌드·뉴비) → 레이드/던전/최고급 작전/경이 임무/숨겨진 경이 카드 순서이고, "공략 페이지 보는 법"은 목록 아래에 둡니다(1920×1080에서 레이드 카드 두 줄이 첫 화면에 보여야 함). 던전·최고급 작전·경이 임무·숨겨진 경이 카드는 `build_dungeons.py`가 분류별 시작/끝 주석 사이를 채웁니다. 전환 상태는 주소(`#dungeons`, `#pinnacle`, `#missions`, `#secrets`)에 남습니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
+  - `assets/hub.js`와 `assets/hub.css`에서 공략 즐겨찾기, 이어보기, 정렬과 설명·보상 표시를 관리합니다. 90% 기본 배율과 다섯 분류의 각 행에서 사진, 제목, 설명, 보상, 난이도의 시작선을 맞추는 하위 그리드를 유지합니다. 자세한 내용은 [AGENT_NOTES.md](AGENT_NOTES.md) 41·48절.
   - `assets/site.js`와 `assets/site.css`는 전 페이지의 통합 검색 단추·링크 복사·장비 즐겨찾기·정신 능력치 표시를 공유합니다. `assets/search.js`가 허브와 전체 검색의 결과를 만듭니다. 허브 이외에는 검색창을 열 때 색인과 검색 코드를 받습니다. 도감 안의 `/`는 도감 검색, `Alt+/`는 통합 검색입니다.
 - **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
   - `assets/guide.css`: 오비탈 클린 시트 다크 테마 (`#0A0C10` 카본 블랙 배경, `#12161E` 서피스, `#6ED3C0` 민트 틸, `#F0A854` 시그널 앰버, `#F25C66` 전멸 레드, `Pretendard Variable` + `Barlow Condensed` + `IBM Plex Mono`), **FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한(모바일 대응 제외)**, 전 해상도 상단 1줄 고정 내비게이션 바(`.topbar-nav`)
@@ -25,6 +25,7 @@
   - 방어구 세트 직접 맞추기는 `assets/armor-plan.js`와 `assets/armor.css`가 담당합니다. 직업과 정신 번호를 보존해 경이 도감과 빌드에서 `armor/#plan`으로 연결합니다. 구성 주소와 저장 키는 48절에 있습니다.
 - **빌드 목록 ([builds/](builds/)):** 직업별 빌드를 왼쪽 목록·오른쪽 상세로 보여 주고 DIM 로드아웃 주소를 만들어 줍니다. `index.html`(뼈대·보는 법·출처), `data.js`(생성물, **손으로 고치지 않음**), `assets/builds.js`·`assets/builds.css`(화면, 두 칸 배치와 거르기 단추는 `weapons.css`를 함께 씀). 설계·출처는 [AGENT_NOTES.md](AGENT_NOTES.md) 21절.
 - **던전 공략 ([dungeons/](dungeons/)):** 던전 11개. `dungeons/<slug>/index.html`은 **생성물이라 손으로 고치지 않습니다.** 내용은 `tools/dungeons/<slug>.json`에서 고치고 `build_dungeons.py`를 다시 돌립니다. 그림은 `dungeons/<slug>/images/`. 구성·핵심 카드·이미지 규칙은 레이드와 같고 `assets/guide.css`·`guide.js`를 함께 씁니다. 설계·출처는 [AGENT_NOTES.md](AGENT_NOTES.md) 22절.
+- **최고급 작전 ([목록](index.html#pinnacle))**은 경이 임무 12편의 기존 공략과 서행 2편·맹공격 2편을 모아 보여 줍니다. 뒤 네 편의 원본은 `tools/pinnacle/<slug>.json`, 업적은 `tools/pinnacle/triumphs.json`, 그림은 `pinnacle/<slug>/images/`입니다. HTML은 생성물입니다. 공유하는 경이 임무의 원본은 `tools/missions/`에만 둡니다. 하위 분류와 근거는 [AGENT_NOTES.md](AGENT_NOTES.md) 58절.
 - **경이 임무 공략 ([missions/](missions/)):** 최고급 작전 12종과 ‘두 개의 운명’ 등 목적지·캠페인·경이 퀘스트 임무 11종을 포함한 23편. 원본은 `tools/missions/<slug>.json`, 업적은 `tools/missions/triumphs.json`, 그림은 `missions/<slug>/images/`입니다. HTML은 던전과 같은 생성기를 `--missions`로 실행해 갱신합니다. 구성과 근거는 [AGENT_NOTES.md](AGENT_NOTES.md) 31~33절.
 - **숨겨진 경이 ([목록](index.html#secrets)):** 별도 획득·촉매제 공략 20편과 기존 공략 바로가기 42개를 무기별로 나눠 경이 무기 65장과 방어구 2장을 보여 줍니다. `tools/secret_quests.json`에서 획득 경로 출시 순으로 관리합니다. 기존 공략은 해당 구간으로 연결합니다. 새 공략은 `tools/missions/<slug>.json`과 `missions/<slug>/images/`를 쓰며 `--missions`로 함께 만듭니다. 직업별 경이 월도처럼 한 퀘스트에서 여러 무기가 나오면 `loot.exotics`에 무기마다 고유 `id`를 줍니다. 직업과 퀘스트에 따라 달라지는 방어구는 `loot.armor_rewards`를 씁니다. 일반 획득처만 있는 무기는 탭에서 이름으로 검색할 수 있습니다. 분류·검사는 [AGENT_NOTES.md](AGENT_NOTES.md) 37~38절과 40·56절.
 - **뉴비 가이드 ([beginner/](beginner/)):** 시작 순서·무료/유료·직업·전투력·장비 단계·활동·무기 정리·첫 던전/레이드·용어를 담은 한 페이지. `index.html`은 손으로 고치는 파일이고 그림은 `beginner/images/`, 이 페이지에만 쓰는 모양은 `assets/beginner.css`, 나머지는 `guide.css`·`guide.js`를 함께 씁니다. 네임드가 없으므로 `.encounter-section`과 `.key-roles`는 쓰지 않습니다(쓰면 "네임드별 요약"과 "조 분배" 라벨이 생김). 자세한 공략·수치는 다시 쓰지 않고 해당 페이지로 잇습니다. 설계·출처는 [AGENT_NOTES.md](AGENT_NOTES.md) 23절.
@@ -38,11 +39,12 @@
   - `python -I tools/build_builds.py` → `tools/builds/{titan,hunter,warlock}.json`(사람이 정리한 빌드)과 `posts.json`(원문 글 정보)을 번지 매니페스트·`weapons/data.js`와 대조해 `builds/data.js` 생성. 이름이 틀리거나 그 무기에 안 나오는 퍽, 다른 직업의 상, 칸 수를 넘는 조각이 있으면 비슷한 이름을 알려 주고 멈춤. `--check 파일…`은 검사만. `build_weapons.py`를 다시 돌렸으면 이것도 다시 돌리기
   - `python -I tools/build_dungeons.py` → `tools/dungeons/<slug>.json`(사람이 정리한 공략)으로 `dungeons/<slug>/index.html`과 허브 던전 카드 생성. 무기·방어구 세트·업적은 `weapons/data.js`·`armor/data.js`·`tools/dungeons/triumphs.json`(매니페스트)에서 자동으로 채움. 없는 이름, 빠진 그림, 쓰지 않는 그림, 긴 핵심 카드 문장, 남은 영문을 알려 줌. `<slug>` 하나만, `--thumbs` 썸네일 받기, `--embed` 영상 확인, `--triumphs` 업적 다시 읽기. `build_weapons.py`·`build_armor.py`를 다시 돌렸으면 이것도 다시 돌리기
   - `python -I tools/build_dungeons.py --missions` → 경이 임무와 숨겨진 경이 공략 및 허브 카드를 생성합니다. 무기 도감을 다시 만들었다면 함께 갱신합니다. `--check`, `--embed`, `--triumphs`, 개별 슬러그를 던전과 같이 쓸 수 있습니다.
+  - `python -I tools/build_dungeons.py --pinnacle` → 서행·맹공격 4편과 최고급 작전 카드 전체를 생성합니다. `--missions`도 공유하는 카드를 갱신합니다. 무기 도감을 다시 만들었다면 두 명령을 각각 실행합니다.
   - 공략이나 장비를 수정·생성한 다음 `python -I tools/build_index.py`로 통합 검색과 도감 링크를 갱신합니다. `assets/guide-index.js`와 `assets/gear-links.js`는 생성물입니다. `python tools/check_pages.py`가 색인과 본문 완료 단추의 연결도 검사합니다.
   - `node tools/check_weapons.js`로 한국어·영문·강화 퍽, 복수 후보, 추천 자료와 DIM 태그 파일의 판정·보존을 대조합니다. 실제 계정 파일은 사용하지 않습니다. 화면 검수 도구의 `await uiAuditSearch()`는 통합 검색 링크·숨겨진 경이 전체 무기 분류와 검색·두 퍽 검색을, `await uiAuditClassItems(1920, 1080)`은 직업 아이템 추천과 비교창을 검사합니다.
   - `node tools/check_class_items.js`로 DIM 한국어·영어 방어구, 정신 192조합의 활동별 평가·보관 기준, 보유한 다른 조합과 비교, 중복 보호·검색·저장·재입력을 대조합니다. `await uiAuditClassJudge(1920, 1080)`은 저장한 목록이 없는 창에서 예시로 판정과 활용법을 검사합니다.
-  - `tools/ui_audit.js` + `tools/ui_audit.html` → 화면 검수 도구. 미리보기 서버에서 `/tools/ui_audit.html`을 열고 콘솔에서 `await uiAudit('/vog/', 960, 1080)` — 지정한 크기로 띄워 가로 넘침·작은 글자·낮은 대비·잘린 글·화면 밖 요소를 셈 (쓰는 법은 [AGENT_NOTES.md](AGENT_NOTES.md) 25-4절). 메인 8개 상태는 같은 화면에서 `await uiAuditHub(1920, 1080)`으로 검사합니다.
-  - `python tools/check_pages.py` → 전 페이지(레이드·던전·경이 임무) 무결성 검사(`<img>` `width`/`height` 누락·실제 크기 불일치 포함), `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가하거나 바꿨으면 반드시 실행 — `guide.js`가 이 속성으로 불러오기 전 자리를 잡으므로 틀리면 그림 크기가 어긋남)
+  - `tools/ui_audit.js` + `tools/ui_audit.html` → 화면 검수 도구. 미리보기 서버에서 `/tools/ui_audit.html`을 열고 콘솔에서 `await uiAudit('/vog/', 960, 1080)` — 지정한 크기로 띄워 가로 넘침·작은 글자·낮은 대비·잘린 글·화면 밖 요소를 셈 (쓰는 법은 [AGENT_NOTES.md](AGENT_NOTES.md) 25-4절). 메인 18개 상태는 같은 화면에서 `await uiAuditHub(1920, 1080)`으로 검사합니다.
+  - `python tools/check_pages.py` → 전 페이지(레이드·던전·최고급 작전·경이 임무 등) 무결성 검사(`<img>` `width`/`height` 누락·실제 크기 불일치 포함), `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가하거나 바꿨으면 반드시 실행 — `guide.js`가 이 속성으로 불러오기 전 자리를 잡으므로 틀리면 그림 크기가 어긋남)
 
 ### 1-1. 핵심 기믹 카드 (`.key-card`) — 네임드 섹션 필수
 

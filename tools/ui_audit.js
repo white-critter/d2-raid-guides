@@ -6,10 +6,10 @@
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
-     await uiAuditHub(1080, 1920)              → 메인 네 분류 × 설명·보상 표시 2가지
+     await uiAuditHub(1080, 1920)              → 메인 다섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예 검사
-     await uiAuditSearch()                    → 통합 검색 주소와 숨겨진 경이 무기별 공략·일반 획득처 대조
+     await uiAuditSearch()                    → 통합 검색 주소, 최고급 작전, 수집품과 숨겨진 경이 획득처 대조
      uiAuditHere()                             → 지금 열려 있는 페이지를 그대로 검사
    iframe 크기가 곧 화면 크기라서 창 크기를 바꾸지 않아도 된다. 봐야 할 크기는
    1920×1080, 1080×1920, 960×1080, 793×1206 (AGENT_NOTES.md 25절).
@@ -94,6 +94,7 @@
       const gap = parseFloat(win.getComputedStyle(grid).columnGap) * scale;
       let first, prev;
       for (const card of grid.querySelectorAll(".raid-card")) {
+        if (card.closest(".guide-item[hidden]")) continue;
         const r = rect(card);
         if (!first || Math.abs(r.top - rect(first).top) > 1) {
           if (prev) compare(card, r.top - rect(prev).bottom - gap);
@@ -346,16 +347,19 @@
     try {
       for (const kind of doc.querySelectorAll("[data-kind]")) {
         kind.click();
-        for (const expanded of [false, true]) {
-          // CSS가 읽는 표시 상태만 바꿔서 검사 중에도 사용자의 저장값을 유지한다.
-          toggle.setAttribute("aria-pressed", String(expanded));
-          const list = doc.getElementById(kind.dataset.kind);
-          await doc.fonts.ready;
-          await new Promise(resolve => win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)));
-          const cards = list.querySelectorAll(".raid-card");
-          const report = audit(win);
-          results.push({ kind: kind.dataset.kind, expanded, cards: cards.length,
-            bottom: Math.round(cards[cards.length - 1].getBoundingClientRect().bottom), ...report });
+        const list = doc.getElementById(kind.dataset.kind);
+        for (const button of [null, ...list.querySelectorAll('[data-ops]:not([data-ops="all"])')]) {
+          button?.click();
+          for (const expanded of [false, true]) {
+            // CSS가 읽는 표시 상태만 바꿔서 검사 중에도 사용자의 저장값을 유지한다.
+            toggle.setAttribute("aria-pressed", String(expanded));
+            await doc.fonts.ready;
+            await new Promise(resolve => win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)));
+            const cards = list.querySelectorAll(".guide-item:not([hidden]) .raid-card");
+            const report = audit(win);
+            results.push({ kind: kind.dataset.kind, group: button?.dataset.ops, expanded, cards: cards.length,
+              bottom: Math.round(cards[cards.length - 1]?.getBoundingClientRect().bottom ?? 0), ...report });
+          }
         }
       }
     } finally {
@@ -560,7 +564,42 @@
     }
     // 저장한 정렬과 즐겨찾기를 손대지 않고 실제 탭의 필터, 복귀 주소와 통합 검색을 확인한다.
     const doc = win.document;
+    check("괴사의 균열 촉매제", "crotas-end/#sec-necro-trials", "구간");
+    for (const [slug, guide] of Object.entries(db.guides)) {
+      if (!guide.sections.some(([id]) => id === "sec-effigy")) continue;
+      check("침입자의 인형", slug + "/#sec-effigy", "구간");
+      check(slug.startsWith("dungeons/") ? "구석구석" : "양탄자 아래까지", slug + "/#sec-effigy", "구간");
+    }
+    doc.querySelector('[data-kind="pinnacle"]').click();
+    const ops = [...doc.querySelectorAll("#pinnacle .raid-card")];
+    for (const [group, term, total] of [["all", "최고급 작전", 16], ["mission", "경이 임무", 12],
+        ["crawl", "서행", 2], ["onslaught", "맹공격", 2], ["matchmade", "상대 찾기", 6]]) {
+      const route = group === "all" ? "#pinnacle" : "#pinnacle/" + group;
+      check(term, route, "공략");
+      const button = doc.querySelector('[data-ops="' + group + '"]');
+      button.click();
+      const visible = ops.filter(a => !a.closest(".guide-item").hidden);
+      if (win.location.hash !== route || button.getAttribute("aria-pressed") !== "true" ||
+          visible.length !== total || Number(button.querySelector("small")?.textContent) !== total) {
+        errors.push({ route, visible: visible.length, total });
+      }
+      for (const a of visible) {
+        const name = a.querySelector("h2").textContent;
+        const shared = a.dataset.opsType === "mission";
+        const expected = shared || group !== "all" ? "?from=" + route.slice(1) : "";
+        if (a.search !== expected) errors.push({ name, route, back: a.href });
+        const matches = win.D2Search.find(term + " " + name, "공략").filter(row => {
+          const u = new URL(row.href, win.location);
+          return u.pathname === a.pathname && !u.search && !u.hash;
+        });
+        if (matches.length !== 1) errors.push({ term, name, matches: matches.length });
+        count++;
+      }
+    }
     doc.querySelector('[data-kind="secrets"]').click();
+    if (ops.some(a => a.closest(".guide-item").hidden)) {
+      errors.push({ route: "#secrets", error: "다른 탭에서 브라우저 찾기에 빠진 최고급 작전이 있음" });
+    }
     const field = doc.getElementById("secret-q");
     const cards = Array.from(doc.querySelectorAll("#secrets .raid-card"));
     const missions = new Set(Array.from(doc.querySelectorAll("#missions .raid-card"), a => a.pathname));

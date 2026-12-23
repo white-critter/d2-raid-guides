@@ -63,3 +63,17 @@
 다음 30쪽은 본문과 기존 검수 기록을 대조했을 때 이번에 추가로 고칠 명시적인 미확정·상충 문구가 없었습니다. 모든 기믹이나 드랍을 영상으로 재현한 범위는 아닙니다.
 
 [구름강타](../missions/cloudstrike/index.html) · [기생충 순례](../missions/parasitic-pilgrimage/index.html) · [남은 것](../missions/what-remains/index.html) · [두 개의 운명](../missions/dual-destiny/index.html) · [마지막 경고](../missions/final-warning/index.html) · [매서운 추위](../missions/winterbite/index.html) · [몬테카를로](../missions/monte-carlo/index.html) · [변덕스러운 폭풍](../missions/quicksilver-storm/index.html) · [봉헌](../missions/oblation/index.html) · [부패한 자](../missions/the-corrupted/index.html) · [불과 얼음](../missions/fire-and-ice/index.html) · [비운](../missions/starcrossed/index.html) · [선구자](../missions/forerunner/index.html) · [설명할 시간 없어](../missions/no-time-to-explain/index.html) · [소우주](../missions/microcosm/index.html) · [속삭임](../missions/whisper/index.html) · [시공 훔치기](../missions/stealing-stasis/index.html) · [어슴푸레한 목소리](../missions/vox-obscura/index.html) · [예지](../missions/presage/index.html) · [와일드카드](../missions/wild-card/index.html) · [위험/보상](../missions/risk-reward/index.html) · [작전: 세라프의 방어](../missions/seraph-shield/index.html) · [제노파지](../missions/xenophage/index.html) · [죽음의 교향곡](../missions/symphony-of-death/index.html) · [중력자 스파이크](../missions/graviton-spike/index.html) · [직업별 경이 월도 3종](../missions/exotic-glaives/index.html) · [초현실](../missions/derealize/index.html) · [크보스토브 7G-0X](../missions/khvostov/index.html) · [태양 반사 장치](../missions/heliostat/index.html) · [희망](../missions/hope/index.html)
+
+## 2026년 12월 23일 추가 대조
+
+이전 기록 이후 새로 확인한 근거만 덧붙입니다. 이번 검수의 자료 범위와 검사 방법은 [작업 기록 57·58절](../AGENT_NOTES.md)에 정리했습니다.
+
+| 공략 | 확인한 내용 | 아직 구분할 점 |
+|---|---|---|
+| [심해의 유령](../dungeons/ghosts-of-the-deep/index.html#sec-chests) | 번지 업적 1169793114와 걸작 3116569677의 목표 1813597254는 항해사로 대상 700회 처치입니다. | 업적 설명에는 비밀 전투 재완료가 언급됩니다. 별도 진행 목표는 없어 700회 처치 뒤 무기에서 먼저 확인하도록 안내했습니다. |
+| [크로타의 최후](../crotas-end/index.html#sec-necro-trials) | [비겜홀리의 촉매제 설명](https://www.youtube.com/watch?v=kXAplznk9qs&t=112s)과 [발판 위치 사진](https://thegamepost.com/destiny-2-necrochasm-exotic-catalyst-guide/)을 대조했습니다. 교각과 이르 유트 뒤 전투로 촉매제를 얻고, 정수 누적 35개로 완성합니다. | 무기용 20개도 총량에 들어갑니다. 정수를 먼저 채웠다면 발판 전투 완료 여부를 따로 확인합니다. |
+| [베스퍼의 주인](../dungeons/vespers-host/index.html#sec-1) | [마스터 영상](https://www.youtube.com/watch?v=qQ3x9lj7qLY)과 [두 번째 공략자](https://www.youtube.com/watch?v=QRZScbZ20nQ)의 설명란에 1·2넴 과부하, 3넴 보호막이 명시됩니다. | 2분 10초, 17분 41초, 39분 54초는 각 전투의 시작 시각입니다. |
+| [감시자의 첨탑](../dungeons/spire-of-the-watcher/index.html) · [전쟁군주의 폐허](../dungeons/warlords-ruin/index.html) | 마스터 도관 미노타우르의 과부하와 폐허 2넴의 저지 불가 방패병을 구분했습니다. | 첨탑의 보호막, 폐허의 과부하 용사는 활동 조정 옵션만 확인했습니다. 해당 던전의 실제 전투 위치는 보류합니다. |
+| [맹공격 · 과부의 궁정](../pinnacle/onslaught-widows-court/index.html) | [사전 안내](https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director)와 [9.7.0](https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0)의 부활 토큰 설명이 다릅니다. | 남작 토템을 파괴한 직후의 실제 지급 여부는 확인하지 못했습니다. |
+
+유리 금고의 숨겨진 상자와 구원의 정원 도전을 다룬 기존 Eurogamer 출처 두 곳은 접근이 차단됐습니다. 이번 검수에서 해당 원문을 다시 읽은 것으로 집계하지 않았습니다.

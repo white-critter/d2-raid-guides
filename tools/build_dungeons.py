@@ -2,6 +2,7 @@
 
 사용법:
   python -I tools/build_dungeons.py --missions      # tools/missions/ 경이 임무 공략과 허브 카드 (다른 옵션과 조합 가능)
+  python -I tools/build_dungeons.py --pinnacle      # tools/pinnacle/ 서행·맹공격 공략과 최고급 작전 카드
   python -I tools/build_dungeons.py                 # 전부 만들기 + 검사 + 허브(index.html)의 던전 카드 채우기
   python -I tools/build_dungeons.py vespers-host    # 하나만
   python -I tools/build_dungeons.py --check [slug…] # 검사만 (파일을 쓰지 않음)
@@ -32,19 +33,35 @@ from html.parser import HTMLParser
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MISSION = "--missions" in sys.argv
-GROUP = "missions" if MISSION else "dungeons"
-KIND = "경이 임무" if MISSION else "던전"
+PINNACLE = "--pinnacle" in sys.argv
+if MISSION and PINNACLE:
+    sys.exit("--missions와 --pinnacle은 각각 실행하세요.")
+GROUP = "pinnacle" if PINNACLE else "missions" if MISSION else "dungeons"
+KIND = "최고급 작전" if PINNACLE else "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
 VER = "20261223a"
 GUIDE_CSS_VER = "20261223c"
 SITE_VER = "20261223c"
+GUIDE_JS_VER = "20261223h"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
 ]
 SECRET_SLUGS = []
+# 최초 출시 순서. 봉헌의 세 갈래와 통합판은 같은 공략을 쓴다.
+# 화력팀 탐색기의 최고급 작전(2042336100)에 남은 던전 소굴 4종은 9.7.0에서 제외됐다.
+OPS_ORDER = [
+    "whisper", "zero-hour", "presage", "vox-obscura", "seraph-shield", "avalon",
+    "the-coil", "starcrossed", "onslaught-midtown", "encore", "onslaught-widows-court",
+    "contest-of-elders", "kells-fall", "derealize", "heliostat", "oblation",
+]
+OPS_ONLY = {"the-coil": "crawl", "contest-of-elders": "crawl",
+            "onslaught-midtown": "onslaught", "onslaught-widows-court": "onslaught"}
+MATCHMADE = {*OPS_ONLY, "kells-fall", "derealize"}
+if PINNACLE:
+    ORDER = [slug for slug in OPS_ORDER if slug in OPS_ONLY]
 if MISSION:
     # 문자열은 별도 생성할 퀘스트, 객체는 기존 공략의 해당 구간으로 가는 바로가기.
     with open(os.path.join(ROOT, "tools", "secret_quests.json"), encoding="utf-8") as f:
@@ -150,6 +167,7 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
+        visible = re.sub(r" · (r3likt|Shacknews|Destinypedia|The Loadout|DualShockers)$", "", visible)
         visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense|360GameTV|JVIT|Mr Fox|Delta_115|d2raidguide)$", "", visible)
     if slug == "khvostov":
         visible = re.sub(r"7G-0[X2]", "", visible)
@@ -231,14 +249,15 @@ class Page:
             fetch_thumb(yid, path)
         w, h = self.size(name)
         cap = self.r(v["cap"], "영상 설명")
+        label = esc(html.unescape(plain(v["cap"])))
         when = f"{v['year']}년 영상" if v.get("year") else ""
         t = f"{start // 60}:{start % 60:02d}부터" if start else "처음부터"
         url = f"https://www.youtube.com/watch?v={yid}" + (f"&amp;t={start}s" if start else "")
         note = " · ".join(x for x in (cap, when) if x)
         return (
             f'<figure class="video-figure">\n'
-            f'<button type="button" class="video-facade" data-yt-id="{yid}" data-yt-start="{start}" data-caption="{esc(html.unescape(plain(v["cap"])))} ({esc(v["by"])})">\n'
-            f'<img src="./images/{name}" alt="{esc(html.unescape(plain(v["cap"])))} 영상 썸네일" loading="lazy" width="{w}" height="{h}" />\n'
+            f'<button type="button" class="video-facade" data-yt-id="{yid}" data-yt-start="{start}" data-caption="{label} ({esc(v["by"])})">\n'
+            f'<img src="./images/{name}" alt="{label.removesuffix(" 영상")} 영상 썸네일" loading="lazy" width="{w}" height="{h}" />\n'
             f'<span class="video-play">영상으로 보기</span>\n<span class="video-time">{t}</span>\n</button>\n'
             f'<figcaption>{note} · <a href="{url}" target="_blank" rel="noopener">YouTube에서 열기</a> ({esc(v["by"])})</figcaption>\n</figure>'
         )
@@ -322,7 +341,7 @@ class Page:
             f'<li>\n<span class="key-step-title">{self.r(a, sid)}</span>\n<span class="key-step-desc">{self.r(b, sid)}</span>\n</li>'
             for a, b in k["steps"]
         )
-        risk = "위험" if MISSION else "전멸"
+        risk = "위험" if MISSION or PINNACLE else "전멸"
         facts = [f'<div class="key-fact key-fact-wipe"><dt>{risk}</dt><dd>{self.r(k["wipe"], sid)}</dd></div>']
         for key, label, cls in (("dps", "딜", " key-fact-dps"), ("warn", "주의", ""), ("champ", "용사", ""), ("solo", "솔로", ""), ("call", "콜", "")):
             if k.get(key):
@@ -359,7 +378,7 @@ class Page:
             parts.append(self.tabs(s))
         if not s.get("danger"):
             bad(self.slug, f"#{s['id']}: danger 없음")
-        warning = "위험한 구간과 자주 하는 실수" if MISSION else "전멸기 및 자주 하는 실수"
+        warning = "위험한 구간과 자주 하는 실수" if MISSION or PINNACLE else "전멸기 및 자주 하는 실수"
         parts.append(
             f'<div class="danger-box">\n<h3>{warning}</h3>\n<ul>\n'
             + "\n".join(f"<li>{self.r(x, s['id'])}</li>" for x in s.get("danger", [])) + "\n</ul>\n</div>"
@@ -472,19 +491,24 @@ class Page:
         return f"<strong>{esc(hit[0]['n'])}:</strong> {esc(pair)}" if pair else ""
 
     def exotic_items(self, ex, hit):
-        """사람이 쓴 항목 뒤에 도감의 경이 속성·촉매제 효과를 붙인다."""
+        """사람이 쓴 획득 방법에 도감과 같은 촉매제 목표·경이 속성·효과를 붙인다."""
         out = [self.r(x, "경이") for x in ex.get("items", [])]
         odds = [t["ko"] for t in TRI.get(self.slug, []) if t.get("odds")]
         if odds:
             out.append(f"<strong>획득 확률을 올리는 업적 {len(odds)}개:</strong> " + esc(" · ".join(odds)))
         if hit:
             w = hit[0]
+            if ex.get("catalyst", True) and w.get("cg"):
+                out.append(f"<strong>촉매제 완성 목표:</strong> {esc(w['cg'])}")
             for t in w.get("tr", [])[:2]:
                 out.append(f"<strong>{esc(t[0])}:</strong> {esc(t[1])}")
             cx = w.get("cx")
             if cx and ex.get("catalyst", True):
+                if cx.get("choose"):
+                    out.append(f'<strong>촉매제 선택</strong> · 아래 {len(cx["p"])}종 중 한 번에 하나만 적용합니다.')
                 for p in cx.get("p", []):
-                    out.append(f"<strong>촉매제 효과 {esc(p[0])}:</strong> {esc(p[1])}")
+                    prefix = "" if cx.get("choose") else "촉매제 효과 "
+                    out.append(f"<strong>{prefix}{esc(p[0])}:</strong> {esc(p[1])}")
                 if not cx.get("p") and cx.get("s"):
                     out.append("<strong>촉매제 효과:</strong> " + esc(" · ".join(str(x) for x in cx["s"])))
         return '<ul class="bullet-list">\n' + "\n".join(f"<li>{x}</li>" for x in out) + "\n</ul>"
@@ -517,7 +541,38 @@ class Page:
             + "\n".join(table) + "\n</tbody></table>\n</div>\n\n" + "\n\n".join(pictures)
         )
 
+    def ops_loot(self):
+        """표본도 같은 이름의 구판 대신 해당 활동에서 나오는 출시판에만 연결한다."""
+        assault = OPS_ONLY[self.slug] == "onslaught"
+        lead = ("10회마다 상자를 여세요. 최고급 작전 장비와 함께 용맹 무기고 무기도 나옵니다."
+                if assault else "경로마다 보상 상자를 여세요. 최고급 작전 장비와 월드 전리품을 함께 받습니다.")
+        groups = ["최고급 작전"] + (["맹공격"] if assault else [])
+        rows = []
+        for source in groups:
+            links = []
+            for w in WEAPONS["weapons"]:
+                versions = [v for v in w["v"] if v.get("src") == source and v["s"] == "업적의 기념비"]
+                if versions:
+                    links.append(f'<a href="../../weapons/#w={versions[0]["h"]}">{esc(w["n"])}</a>')
+            if not links:
+                bad(self.slug, f"{source} 무기 확인 필요")
+            rows.append(f'<tr><th scope="row">{source}</th><td>{" · ".join(links)}</td></tr>')
+        armor = next(s for s in ARMOR["sets"] if s["n"] == "유테크놀로지")
+        bonuses = " · ".join(f'{b["n"]}부위 {esc(b["p"])}' for b in armor["b"])
+        rows.append(f'<tr><th scope="row">방어구</th><td><a href="../../armor/#s{armor["h"]}">{armor["n"]}</a> · {bonuses}</td></tr>')
+        return (
+            '<section id="sec-loot" class="card section-block">\n'
+            + self.head("드랍", "구간 보상과 장비", lead, "드랍")
+            + '\n<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ops-loot-caption">\n'
+            '<table class="data-table"><caption id="ops-loot-caption">업적의 기념비 장비 예시 · 이름을 누르면 해당 출시판을 엽니다.</caption>\n'
+            '<thead><tr><th scope="col">구분</th><th scope="col">무기 · 방어구</th></tr></thead>\n<tbody>\n'
+            + "\n".join(rows) + '\n</tbody></table>\n</div>\n'
+            '<p class="section-lead">실제 보상은 활동의 보상 미리보기에서 확인하세요. · <a href="../../builds/">빌드 목록</a></p>\n</section>'
+        )
+
     def loot(self):
+        if PINNACLE:
+            return self.ops_loot()
         L = self.d["loot"]
         ex = L.get("exotic")
         out = []
@@ -603,7 +658,7 @@ class Page:
         groups = [("임무 진행" if MISSION else "전투 구간", [(f"enc-{s['id'][4:]}", f"{s['num']} · {plain(s['title'])}") for s in d["sections"] if s.get("check", True)])]
         box = [(f"chest-{i}", plain(x["h"])) for i, x in enumerate(d["chests"]["items"], 1)]
         box += [(f"find-{i}", plain(e["h"])) for i, e in enumerate(d["chests"].get("extra", []), 1)]
-        groups.append((d["chests"]["tab"] if MISSION else "숨겨진 상자 &amp; 수집", box))
+        groups.append((d["chests"]["tab"] if MISSION or PINNACLE else "숨겨진 상자 &amp; 수집", box))
         for group in d.get("check_groups", []):
             groups.append((esc(group["title"]), [(esc(key), label) for key, label in group["items"]]))
         groups.append(("업적", [(f"tri-{self.tri(x['name'])['h']}", x["name"]) for x in d["triumphs"]["cards"]]))
@@ -647,7 +702,13 @@ class Page:
         )
 
     def sources(self):
-        if MISSION and self.d.get("destination"):
+        if PINNACLE:
+            official = [
+                ["번지 공식 9.7.0 업데이트 (최고급 작전 변경점)", "https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0"],
+                ["번지 개발자 생각 (서행·맹공격 난이도와 보상)", "https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director"],
+                ["번지 공식 매니페스트 (활동·상대 찾기·업적·대표 사진)", "https://www.bungie.net/Platform/Destiny2/Manifest/"],
+            ]
+        elif MISSION and self.d.get("destination"):
             reward = "경이 직업 방어구" if self.d["loot"].get("class_items") else "경이 무기"
             if self.d["loot"].get("armor_rewards"):
                 reward = "경이 방어구"
@@ -691,7 +752,7 @@ class Page:
             bad(slug, "통계는 4칸")
         badges = '<span class="badge badge-gold">업데이트 9.7.0 \'업적의 기념비\' 기준</span>\n' + f'<span class="badge badge-cyan">{self.r(d["champs"], "용사")}</span>'
         desc = esc(plain(d["blurb"]))
-        key = f"d2_{GROUP[:-1]}_" + slug.replace("-", "_") + "_checklist_v1"
+        key = f"d2_{GROUP if PINNACLE else GROUP[:-1]}_" + slug.replace("-", "_") + "_checklist_v1"
         extra_assets = ""
         if self.has_clock:
             extra_assets = f'\n<link rel="stylesheet" href="../../assets/dual-destiny.css?v={VER}" />\n<script src="../../assets/dual-destiny.js?v={VER}" defer></script>'
@@ -721,8 +782,8 @@ class Page:
 <link rel="stylesheet" href="../../assets/theme.css?v={VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/site.css?v={SITE_VER}" />
-<script src="../../assets/site.js?v={SITE_VER}" defer></script>
-<script src="../../assets/guide.js?v={VER}" defer></script>{extra_assets}
+<script src="../../assets/site.js?v={GUIDE_JS_VER}" defer></script>
+<script src="../../assets/guide.js?v={GUIDE_JS_VER}" defer></script>{extra_assets}
 </head>
 <body data-storage-key="{key}">
 <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -784,14 +845,17 @@ class Page:
         return text
 
 
-def hub_card(href, name, image, alt, score, card, chips):
+def hub_card(href, name, image, alt, score, card, chips, ops_type="", matchmade=False):
     from PIL import Image
 
     with Image.open(os.path.join(ROOT, image)) as im:
         w, h = im.size
     word = "쉬움" if score <= 4 else "보통" if score <= 6 else "어려움" if score <= 8 else "매우 어려움"
     bars = "".join('<i class="on"></i>' if i < score else "<i></i>" for i in range(10))
-    return f"""        <a href="./{esc(href)}" class="raid-card active">
+    attrs = f' data-ops-type="{ops_type}"' if ops_type else ""
+    if matchmade:
+        attrs += " data-matchmade"
+    return f"""        <a href="./{esc(href)}" class="raid-card active"{attrs}>
           <div class="raid-media">
             <img src="./{esc(image)}" alt="{esc(alt)}" class="raid-thumb" width="{w}" height="{h}" loading="lazy" />
           </div>
@@ -880,12 +944,39 @@ def hub_list(order, secret=False):
     return "\n\n".join(cards)
 
 
+def ops_cards():
+    """경이 임무 12편은 카드와 페이지를 같은 원본에서 만든다."""
+    cards = []
+    if MISSION:
+        missions = set()
+        for slug in ORDER:
+            with open(os.path.join(SRC, slug + ".json"), encoding="utf-8") as f:
+                if not json.load(f).get("destination"):
+                    missions.add(slug)
+        if missions != set(OPS_ORDER) - OPS_ONLY.keys():
+            bad("최고급 작전", "경이 임무 중 목적지가 없는 공략과 목록이 다름")
+    for slug in OPS_ORDER:
+        group = "pinnacle" if slug in OPS_ONLY else "missions"
+        with open(os.path.join(ROOT, "tools", group, slug + ".json"), encoding="utf-8") as f:
+            d = json.load(f)
+        mode = OPS_ONLY.get(slug, "mission")
+        label = {"mission": "경이 임무", "crawl": "서행", "onslaught": "맹공격"}[mode]
+        reward = d["loot"]["exotic"]["name"] if mode == "mission" else d["focus"]
+        chips = [f"<li>{label}</li>", f'<li class="exotic">{esc(reward)}</li>',
+                 "<li>상대 찾기</li>" if slug in MATCHMADE else "<li>맞춤 설정</li>"]
+        path = f"{group}/{slug}/"
+        cards.append(hub_card(path, d["name"], path + "images/" + d["hero"]["img"], d["hero"]["alt"],
+                              d["difficulty"], d["card"], chips, mode, slug in MATCHMADE))
+    return "\n\n".join(cards)
+
+
 def hub_cards():
-    """허브의 던전 또는 경이 임무와 숨겨진 경이 목록을 채운다."""
+    """허브의 해당 분류를 갱신하고, 임무가 바뀌면 공유하는 작전 카드도 갱신한다."""
     path = os.path.join(ROOT, "index.html")
     text = open(path, encoding="utf-8").read()
-    lists = [(KIND, hub_list(ORDER))]
+    lists = [(KIND, ops_cards() if PINNACLE else hub_list(ORDER))]
     if MISSION:
+        lists.append(("최고급 작전", ops_cards()))
         lists.append(("숨겨진 경이", hub_list(SECRET_GUIDES, secret=True)))
     for kind, cards in lists:
         a, b = f"<!-- {kind} 카드 시작: tools/build_dungeons.py 가 채움 -->\n", f"        <!-- {kind} 카드 끝 -->"
@@ -965,7 +1056,7 @@ def main():
         d = json.load(open(os.path.join(SRC, slug + ".json"), encoding="utf-8"))
         if d.get("slug") != slug:
             bad(slug, "slug 가 파일 이름과 다름")
-        if MISSION and not 1 <= d.get("difficulty", 0) <= 10:
+        if (MISSION or PINNACLE) and not 1 <= d.get("difficulty", 0) <= 10:
             bad(slug, "임무 난이도는 1~10")
         page = Page(d)
         text = page.render()
@@ -981,8 +1072,10 @@ def main():
     if not args:
         if "--check" not in sys.argv:
             hub_cards()
-        elif MISSION:
-            hub_list(SECRET_GUIDES, secret=True)
+        elif MISSION or PINNACLE:
+            ops_cards()
+            if MISSION:
+                hub_list(SECRET_GUIDES, secret=True)
     for slug, words in LATIN.items():
         print(f"[{slug}] 화면에 보이는 영문 {len(words)}개 (정식 한국어 이름이 있으면 바꾸기):")
         for w, at in words.items():

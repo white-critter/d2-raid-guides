@@ -375,8 +375,12 @@
   };
   const NO_SOURCE = "<em>공식 안내 없음</em>";
 
-  const told = (d, lines) =>
-    lines && lines.length ? `${effects({ x: lines })}<details class="official"><summary>게임 내 설명</summary><p>${esc(d)}</p></details>` : `<p>${esc(d)}</p>`;
+  const told = (d, lines) => {
+    const description = d ? `<p>${esc(d)}</p>` : "";
+    if (!lines?.length) return description;
+    return effects({ x: lines }) + (d ? `<details class="official"><summary>게임 내 설명</summary>${description}</details>` : "");
+  };
+  const catalystStat = s => esc(s) + (/^(탄창|탄약 생성|탄약 수용량) [+-]\d+$/.test(s) ? "점" : "");
   const exoticHtml = (w, v) => {
     const c = w.cx || { p: [], s: [] };
     const path = window.D2_LINKS?.quests?.[w.n] || (w.guide && w.guide + "/");
@@ -391,9 +395,11 @@
         .join("")}</section>` +
       (w.cs || w.cx
         ? `<section><h3>촉매제</h3><dl class="wp-src">${fact("촉매제 획득처", w.cs ? esc(w.cs) : NO_SOURCE)}${
-            c.s.length ? fact("능력치", c.s.map(esc).join(", ")) : ""}</dl>${
+            w.cg ? fact("완성 목표", esc(w.cg)) : ""}${
+            c.choose ? fact("효과 선택", c.p.length + "종 중 하나를 적용합니다.") : ""}${
+            c.s.length ? fact("능력치", c.s.map(catalystStat).join(", ")) : ""}</dl>${
             c.x
-              ? `<div class="exo-trait no-icon"><strong>${c.p.map(([n]) => esc(n)).filter(Boolean).join(", ") || "촉매제 효과"}</strong>${told(c.p.map(([n, d]) => (c.p.length > 1 ? `${n}: ${d}` : d)).join("\n") || "설명 없음", c.x)}</div>`
+              ? `<div class="exo-trait no-icon"><strong>${c.p.map(([n]) => esc(n)).filter(Boolean).join(", ") || "촉매제 효과"}</strong>${told(c.p.map(([n, d]) => (c.p.length > 1 ? `${n}: ${d}` : d)).join("\n"), c.x)}</div>`
               : c.p.map(([n, d]) => `<div class="exo-trait no-icon"><strong>${esc(n || "촉매제 효과")}</strong><p>${esc(d)}</p></div>`).join("")
           }</section>`
         : "") +

@@ -946,8 +946,10 @@
     if (sections.length === 0) return;
 
     const home = document.querySelector(".hub-back-link[href]");
-    const secrets = new URLSearchParams(location.search).get("from") === "secrets";
-    if (home && secrets) home.hash = "secrets";
+    const from = new URLSearchParams(location.search).get("from");
+    const secrets = from === "secrets";
+    const pinnacle = /^pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?$/.test(from);
+    if (home && (secrets || pinnacle)) home.hash = from;
     const slug = home && new URL(".", location.href).pathname.slice(new URL(home.href).pathname.length).replace(/\/$/, "");
     let pending;
     let recentTimer;
@@ -968,7 +970,7 @@
         const target = document.getElementById(location.hash.slice(1));
         const inside = target?.id.startsWith("sec-") && target.closest("section")?.id === sectionId &&
           target.getBoundingClientRect().top < window.innerHeight && target.getBoundingClientRect().bottom > 0;
-        pending = { slug, section: inside ? target.id : sectionId, secrets };
+        pending = { slug, section: inside ? target.id : sectionId, secrets, from: pinnacle ? from : undefined };
         recentTimer = setTimeout(saveRecent, 900);
       }
     }

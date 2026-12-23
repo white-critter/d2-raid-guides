@@ -4,7 +4,7 @@
 (() => {
   if (!window.D2Site) return;
   const scopes = ["전체", "공략", "구간", "무기", "퍽", "방어구", "빌드", "즐겨찾기"];
-  const kinds = { raids: "레이드", dungeons: "던전", missions: "경이 임무", secrets: "숨겨진 경이" };
+  const kinds = { raids: "레이드", dungeons: "던전", pinnacle: "최고급 작전", missions: "경이 임무", secrets: "숨겨진 경이" };
   const { base, records, norm, terms, searchable, includes, openSearch, jobs, buildTerms, subclassOf } = D2Site;
   const rows = [];
   const targets = new Map();
@@ -41,11 +41,21 @@
     if (offers.size) add("무기", "쥴 판매 후보", "전설 무기 " + offers.size + "종",
       "weapons/?q=" + encodeURIComponent("쥴 판매 후보"), ["쥴", "쥴 무기", "쥴 전설 무기", "이상한 장비 품목"]);
     const missions = new Set(db.cards.filter(([kind]) => kind === "missions").map(x => x[2]));
+    const ops = new Map(db.cards.filter(([kind]) => kind === "pinnacle").map(x => [x[2], x[3]]));
     for (const [id, label] of Object.entries(kinds)) start.push(add("공략", label, "목록", "#" + id));
+    for (const [id, label] of [["mission", "경이 임무"], ["crawl", "서행"], ["onslaught", "맹공격"], ["matchmade", "상대 찾기"]]) {
+      add("공략", "최고급 작전 · " + label, "목록", "#pinnacle/" + id, [label, "최고급 작전 " + label]);
+    }
     for (const [kind, name, path, tags] of db.cards) {
+      // 두 분류의 검색어를 한 임무에 모은다. 즐겨찾기는 저장했던 분류로 돌아간다.
+      if (kind === "pinnacle" && missions.has(path)) continue;
       const shared = kind === "secrets" && (path.includes("#") || missions.has(path));
       const url = shared ? path.replace(/(#|$)/, "?from=secrets$1") : path;
-      add("공략", name, kinds[kind], url, [...tags, ...tags.map(t => t.split(": ").pop())], kind + "/" + path);
+      const aliases = [...tags, ...tags.map(t => t.split(": ").pop())];
+      const operation = kind === "missions" && ops.get(path);
+      if (operation) aliases.push(kinds.pinnacle, ...operation);
+      const row = add("공략", name, kinds[kind], url, aliases, kind + "/" + path);
+      if (operation) targets.set("pinnacle/" + path, { ...row, tag: kinds.pinnacle, href: base + path + "?from=pinnacle" });
     }
     for (const [slug, guide] of Object.entries(db.guides)) {
       for (const [id, label, title] of guide.sections) {

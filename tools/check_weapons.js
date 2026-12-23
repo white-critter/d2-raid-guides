@@ -13,6 +13,44 @@ const data = file => {
 const D = data("data.js");
 const J = data("judge-data.js");
 assert.ok(!JSON.stringify(D).includes("###DestinyNamedSubstitutions."), "게임에서만 치환되는 입력 안내가 남아 있음");
+// 업적의 삽입 상태·완성 목표와 실제 촉매제 획득 방법은 서로 다르다.
+const exoticData = new Map(D.weapons.filter(w => w.x).map(w => [w.en, w]));
+for (const [name, w] of exoticData) {
+  assert.ok(w.cs && w.cg, name + " 촉매제 획득처 또는 완성 목표 누락");
+  assert.ok(w.cx && (w.cx.p.length || w.cx.s.length), name + " 촉매제 효과 누락");
+  if (w.cx.choose) {
+    assert.ok(w.cx.p.length > 1 && !w.cx.x, name + " 선택 효과 구분 필요");
+    assert.equal(new Set(w.cx.p.map(([label]) => label)).size, w.cx.p.length, name + " 촉매제 중복");
+    for (const [label, desc] of w.cx.p) assert.ok(label && desc && desc !== label);
+  }
+  assert.doesNotMatch(w.cg, /촉매제 삽입 2회|대상 처치 1회\b|패턴 진척도/u);
+}
+assert.match(exoticData.get("Necrochasm").cs, /발판 전투 두 번/);
+assert.match(exoticData.get("Necrochasm").cg, /대영혼의 정수 누적 35개/);
+assert.match(exoticData.get("The Navigator").cg, /700/);
+assert.equal([...exoticData.values()].filter(w => w.cs.includes("밴시-44에게")).length, 16);
+assert.match(exoticData.get("Witherhoard").cs, /밴시-44.*은행털이/);
+assert.match(exoticData.get("Duality").cs, /밴시-44.*줄타기/);
+assert.match(exoticData.get("Wicked Implement").cs, /선봉대 작전.*갬빗/);
+assert.match(exoticData.get("New Land Beyond").cs, /운명의 경계.*저항자.*특별 품목/);
+assert.match(exoticData.get("Forerunner").cs, /16등급.*필생의 역작 II/);
+for (const name of ["Red Death Reformed", "Alethonym", "Lodestar", "Third Iteration", "New Malpais", "Service of Luzaku"]) {
+  assert.match(exoticData.get(name).cs, /지난 시즌의 기념비.*크로노로그 100개/);
+}
+assert.match(exoticData.get("Riskrunner").cg, /500.*초전도체.*50/);
+assert.match(exoticData.get("Vigilance Wing").cg, /시련의 장.*250.*피에는 피.*5개/);
+assert.match(exoticData.get("Vexcalibur").cg, /재형성/);
+assert.equal(exoticData.get("Vexcalibur").cx.p.length, 3);
+assert.equal(exoticData.get("Praxic Blade").cx.p.length, 4);
+assert.equal(exoticData.get("Osteo Striga").cx.p.length, 1);
+assert.equal(exoticData.get("Ice Breaker").cx.p[0][0], "결빙 파쇄기");
+assert.equal(exoticData.get("Two-Tailed Fox").cx.p[0][0], "세 번째 꼬리");
+assert.equal(exoticData.get("Lorentz Driver").cx.p[0][0], "도약 구동기");
+assert.match(exoticData.get("Outbreak Perfected").cg, /제작.*또는.*정밀 결정타/);
+const blight = exoticData.get("Touch of Malice").tr.find(([n]) => n === "어둠그림자로 충전")[1];
+assert.match(blight, /어둠 구체/);
+assert.doesNotMatch(blight, /반딧불이|몸통 사격/);
+console.log("경이 무기 " + exoticData.size + "종 촉매제와 설명 검사 통과");
 const byHash = new Map();
 const versions = [];
 for (const w of D.weapons) {
