@@ -167,10 +167,13 @@ def rich(slug, s, where=""):
         bad(slug, f"태그 문제 {p.err or p.stack} {where}: {s[:60]}")
     visible = html.unescape(" ".join(p.text))
     if where == "그림 설명":
+        visible = re.sub(r" · (롱탐의 Game Hub|AEL Games|High Ground Gaming|번지 / Polygon|Gfinity|Arcader News)$", "", visible)
         visible = re.sub(r" · (r3likt|Shacknews|Destinypedia|The Loadout|DualShockers)$", "", visible)
         visible = re.sub(r" · (SaxPlaysGames|Spazmattic|ProGameTalk|The Nerd Stash|The Game Post|Esoterickk|GamesRadar\+|The Escapist|GamesFuze|Dexerto|GosuNoob|Gamerpillar|Karpo Gaming|Sir Wizard|Profane Gaming|Orcz|jorwon|arkangelofkaos|JRodPlaysYT|ChrisBassettTV|TriiGz|Ordinary Sense|360GameTV|JVIT|Mr Fox|Delta_115|d2raidguide)$", "", visible)
     if slug == "khvostov":
         visible = re.sub(r"7G-0[X2]", "", visible)
+    if slug == "zero-hour":
+        visible = visible.replace("‘M’", "")  # 격납고로 가는 벽면의 실제 표지
     visible = visible.replace("크보스토브 7G-0X", "크보스토브").replace("필생의 역작 II", "필생의 역작")
     visible = re.sub(r"유로파 탐험가 II?(?![a-zA-Z])", "유로파 탐험가", visible)
     for word in re.findall(r"[A-Za-z][A-Za-z0-9']*", visible):

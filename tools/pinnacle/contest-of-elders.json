@@ -45,10 +45,10 @@
     "steps": [
      ["함께 시작", "열린 문으로 이동해 단말기 작동"],
      ["조건 알리기", "처치 수단과 시간제한을 먼저 확인"],
-     ["목표 나누기", "지뢰·환기 장치는 서로 다른 위치 담당"],
+     ["목표 나누기", "진짜 지뢰 3개 또는 환기 장치 3개 분담"],
      ["끝나기 전 확인", "남은 조건을 마치고 다음 방 진입"]
     ],
-    "wipe": "가짜 지뢰를 해체하거나 독 안에 오래 머물면 사망",
+    "wipe": "푸른 균열이 있는 가짜 지뢰를 해체하면 사망 · 독 주의",
     "warn": "보스를 너무 빨리 잡으면 추가 조건을 놓칠 수 있음",
     "call": "“정밀로” · “지뢰 분담” · “환기”"
    },
@@ -64,11 +64,11 @@
    "tabs": [
     [
      "지뢰·환기",
-     ["<strong>지뢰</strong>는 푸른 균열이 보이는 가짜를 피하고 진짜 지뢰의 원 안에 서서 해체하세요. 두 명이 서로 다른 원을 맡고 한 명은 적을 정리합니다.", "<strong>독 배출</strong>은 표시된 장치를 나눠 작동합니다. 회복을 준비하고 독이 차 있는 곳에 오래 남지 마세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=450s\" target=\"_blank\" rel=\"noopener\">환기 장치 7:30</a>"]
+     ["<strong>지뢰 3개</strong>를 해체하세요. 같은 글자가 여러 곳에 뜨면 그중 하나만 진짜입니다. 푸른 균열이 있는 가짜를 피하고 진짜 지뢰의 원 안에 서세요.", "<strong>독 배출</strong>은 표시된 환기 장치 3개를 나눠 작동합니다. 회복을 준비하고 독이 차 있는 곳에 오래 남지 마세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=450s\" target=\"_blank\" rel=\"noopener\">환기 장치 7:30</a>"]
     ],
     [
      "처치·이동",
-     ["지정된 무기나 능력으로 결정타가 필요하면 약한 적을 남겨 두세요. 높은 턱에 저격수가 보일 때는 분신을 잡은 뒤 다른 위치도 확인하세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=468s\" target=\"_blank\" rel=\"noopener\">저격수 찾기 7:48</a>", "기둥에서 에너지를 모으라는 목표가 뜨면 한 명만 출구로 달리지 말고 흩어져 기둥을 확인합니다. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=595s\" target=\"_blank\" rel=\"noopener\">기둥 위치 9:55</a>"]
+     ["지정된 무기나 능력으로 결정타가 필요하면 약한 적을 남겨 두세요. 높은 턱에 저격수가 보일 때는 분신을 잡은 뒤 다른 위치도 확인하세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=468s\" target=\"_blank\" rel=\"noopener\">저격수 찾기 7:48</a>", "기둥에서 에너지를 모으라는 목표가 뜨면 흩어져서 5개를 채운 뒤 출구로 모이세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=595s\" target=\"_blank\" rel=\"noopener\">기둥 위치 9:55</a>"]
     ]
    ],
    "danger": ["보너스 목표의 제한 시간과 주 목표를 구분하세요. 추가 조건을 놓쳤다면 화면의 주 목표부터 끝내고 다음 방에서 다시 시도합니다.", "지뢰처럼 보이는 물체가 여러 개면 표면부터 살펴보세요. 가짜를 밟아 함께 쓰러질 수 있습니다."]
@@ -84,7 +84,7 @@
     "roles": "기믹 처리 2명 · 주변 정리와 엄호 1명",
     "steps": [
      ["기믹 판별", "표시된 장치와 요구 수량 확인"],
-     ["재료 확보", "폭발물·공명·강화 효과를 나눠 챙기기"],
+     ["재료 확보", "폭발물·공명 수집 또는 종을 울려 기사 소환"],
      ["면역 해제", "지정 구역 점령·반납 또는 장치 파괴"],
      ["보스 집중 공격", "체력이 멈추면 새 표식부터 확인"]
     ],
@@ -96,6 +96,8 @@
     {
      "grid": [
       {"img": "charge.png", "alt": "화면 왼쪽의 폭발물 설치 진행도와 오른쪽의 면역 거미 전차", "cap": "경멸자 · 폭발물을 모아 구역 안에서 설치 완료 · ProGameTalk"},
+      {"img": "knight.jpg", "alt": "큰 도끼를 든 군체 기사와 녹색으로 빛나는 투구", "cap": "군체 · 중앙의 종을 울리면 나타나는 기사입니다. 잡은 자리에서 강화 효과를 받고 수정 6개를 쏘세요 · Destinypedia"},
+      {"img": "taken-knight.jpg", "alt": "가시가 솟은 검은 갑옷과 다리가 하얗게 빛나는 굴복자 기사", "cap": "공명 · 이 기사의 보호막은 중앙에 공명 6개를 반납하면 사라집니다 · Destinypedia"},
       {"img": "thresher.png", "alt": "공중에 떠 있는 기갑단 스레셔 중앙의 목표 표시", "cap": "기갑단 · 공중의 스레셔에 폭발물 투척 · ProGameTalk"}
      ]
     },
@@ -113,11 +115,11 @@
     ],
     [
      "군체",
-     ["마법사를 잡고 이어서 나온 기사를 쓰러뜨리세요. 바닥에 생긴 녹색 원 안에서 강화 효과를 받은 뒤 수정을 쏩니다. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=708s\" target=\"_blank\" rel=\"noopener\">수정 파괴 11:48</a>", "빛을 쓰는 군체가 쓰러지면 고스트까지 마무리합니다. 쓰러진 적과 살아 있는 적을 서로 다른 사람이 맡으세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=828s\" target=\"_blank\" rel=\"noopener\">군체 화력팀 13:48</a>"]
+     ["마법사 등 의식을 진행하는 적을 잡고 <strong>방 중앙의 종</strong>을 울리세요. 소환된 기사를 쓰러뜨리고 녹색 원에서 강화 효과를 받아 수정 6개를 쏘세요. 효과가 끝났다면 다시 의식부터 막습니다. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=708s\" target=\"_blank\" rel=\"noopener\">수정 파괴 11:48</a>", "빛을 쓰는 군체가 쓰러지면 고스트까지 마무리합니다. 쓰러진 적과 살아 있는 적을 서로 다른 사람이 맡으세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=828s\" target=\"_blank\" rel=\"noopener\">군체 화력팀 13:48</a>"]
     ],
     [
      "공명",
-     ["공명을 모아 가운데에 반납합니다. 12개를 요구하는 방은 여러 번 왕복하고, 반납 뒤에 등장한 강한 적을 잡으세요. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=802s\" target=\"_blank\" rel=\"noopener\">공명 모으기 13:22</a>", "보스의 보호막에 공명 6개가 필요하다고 뜨면 수량을 채워 면역을 해제하고 집중 공격합니다. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=675s\" target=\"_blank\" rel=\"noopener\">보호막 해제 11:15</a>"]
+     ["공명 12개를 요구하는 방에서는 3개씩 모아 중앙에 반납하세요. 수량을 채우면 나타나는 강한 적을 잡습니다. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=802s\" target=\"_blank\" rel=\"noopener\">공명 모으기 13:22</a>", "굴복자 기사가 나오면 공명 6개를 중앙에 반납하세요. 보호막이 돌아오기 전까지 집중 공격하고 면역이 뜨면 다시 공명을 모읍니다. <a href=\"https://www.youtube.com/watch?v=62dBgc0j0oE&amp;t=675s\" target=\"_blank\" rel=\"noopener\">보호막 해제 11:15</a>"]
     ],
     [
      "기갑단",
@@ -152,6 +154,9 @@
  "sources": [
   ["DualShockers (고대의 경기 · 추가 목표와 종족별 전투)", "https://www.dualshockers.com/destiny-2-tomb-of-elders-guide/"],
   ["Destinypedia (방별 목표 수량)", "https://www.destinypedia.com/Tomb_of_Elders"],
-  ["ProGameTalk (고대의 무덤과 공유하는 거미 전차·스레셔 전투 사진)", "https://progametalk.com/destiny-2/tomb-of-elders-activity-guide/"]
+  ["ProGameTalk (고대의 무덤과 공유하는 거미 전차·스레셔 전투 사진)", "https://progametalk.com/destiny-2/tomb-of-elders-activity-guide/"],
+  ["Destinypedia (같은 글자가 표시되는 가짜 지뢰)", "https://www.destinypedia.com/Splinter_Mine"],
+  ["Destinypedia (군체 의식과 종·기사·수정)", "https://www.destinypedia.com/Lightblade"],
+  ["Destinypedia (굴복자 기사와 공명 반납)", "https://www.destinypedia.com/Sylok%2C_the_Defiled"]
  ]
 }

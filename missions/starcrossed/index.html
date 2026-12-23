@@ -151,7 +151,7 @@
 <tr>
 <th scope="row">용의 왕관</th>
 <td>효과가 남아 있을 때 다른 색 샘 통과</td>
-<td>두 효과를 함께 쓰고 샘에서 시간을 갱신합니다.</td>
+<td>두 효과를 함께 씁니다. 유지 중에는 어느 색 샘이든 다시 밟으면 시간이 갱신됩니다.</td>
 </tr>
 </tbody>
 </table>
@@ -200,21 +200,28 @@
 <div class="img-switcher-bar">
 <span class="img-switcher-label">문양 읽기</span>
 <div class="img-switcher-tabs" role="tablist" aria-label="문양 읽기 전환">
-<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-1-v1" aria-selected="true" tabindex="0">한국어 화면</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-1-v1" aria-selected="true" tabindex="0">파란 샘</button>
 <button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-1-v2" aria-selected="false" tabindex="-1">비교</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-1-v3" aria-selected="false" tabindex="-1">첫 관문</button>
 </div>
 </div>
 <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-1-v1">
-<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="출구 문양을 읽는 위치 · 롱탐의">
-<img src="./images/order.webp" alt="출구 문양을 읽는 위치" class="zoomable-img" width="640" height="360" />
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 샘을 밟고 왼쪽의 아비의 의무를 확인하세요. 자막의 물고기 → 용 → 뱀은 이 영상의 예시입니다 · 롱탐의 Game Hub">
+<img src="./images/order.webp" alt="왼쪽에 아비의 의무가 표시되고 물고기·용·뱀 순서를 예로 든 한국어 화면" class="zoomable-img" width="640" height="360" />
 </button>
-<figcaption>출구 문양을 읽는 위치 · 롱탐의 (클릭하면 전체 보기)</figcaption>
+<figcaption>파란 샘을 밟고 왼쪽의 아비의 의무를 확인하세요. 자막의 물고기 → 용 → 뱀은 이 영상의 예시입니다 · 롱탐의 Game Hub (클릭하면 전체 보기)</figcaption>
 </div>
 <div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-1-v2" hidden>
 <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="적 위의 문양 하나와 출구 쪽 세로 세 문양 비교 · Shacknews">
 <img src="./images/symbols.jpg" alt="적 위의 문양 하나와 출구 쪽 세로 세 문양 비교" class="zoomable-img" loading="lazy" width="2560" height="1440" />
 </button>
 <figcaption>적 위의 문양 하나와 출구 쪽 세로 세 문양 비교 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-1-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="첫 관문 · 방패병 머리 위 문양과 문에 뜬 문양이 같은지 확인하세요 · 번지 / Polygon">
+<img src="./images/door.jpg" alt="방패병 위 문양과 첫 관문을 막은 같은 모양의 표시" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+<figcaption>첫 관문 · 방패병 머리 위 문양과 문에 뜬 문양이 같은지 확인하세요 · 번지 / Polygon (클릭하면 전체 보기)</figcaption>
 </div>
 </div>
 </figure>
@@ -297,7 +304,7 @@
 </li>
 <li>
 <span class="key-step-title">중앙 복귀</span>
-<span class="key-step-desc">미노타우르와 와이번을 정리하고 관문 이동</span>
+<span class="key-step-desc">증원과 마지막 대형 벡스를 잡고 관문 통과</span>
 </li>
 </ol>
 <dl class="key-facts">
@@ -307,10 +314,34 @@
 </div>
 
 <figure class="diagram-figure">
-<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="주황 안개 너머에서 벡스 장치와 상호작용하는 구간 · 롱탐의">
-<img src="./images/wyvern.webp" alt="주황 안개 너머에서 벡스 장치와 상호작용하는 구간" class="zoomable-img" loading="lazy" width="640" height="360" />
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">와이번과 장치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="와이번과 장치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v1" aria-selected="true" tabindex="0">주황 샘</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v2" aria-selected="false" tabindex="-1">효과 확인</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v3" aria-selected="false" tabindex="-1">장치</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="주황 샘 · 어미의 선물이 켜졌는지 보고 안쪽으로 들어가세요 · 번지 / Polygon">
+<img src="./images/orange.jpg" alt="주황빛 샘이 있는 석조 통로와 건너편 주황색 장벽" class="zoomable-img" loading="lazy" width="1200" height="675" />
 </button>
-<figcaption>주황 안개 너머에서 벡스 장치와 상호작용하는 구간 · 롱탐의 (클릭하면 전체 보기)</figcaption>
+<figcaption>주황 샘 · 어미의 선물이 켜졌는지 보고 안쪽으로 들어가세요 · 번지 / Polygon (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽에 남은 시간이 보입니다. 세 방에서 각각 와이번을 잡고 장치를 작동하세요 · 롱탐의 Game Hub">
+<img src="./images/wyvern.webp" alt="와이번을 처치한 뒤 왼쪽에 어미의 선물 15초가 남은 화면" class="zoomable-img" loading="lazy" width="640" height="360" />
+</button>
+<figcaption>왼쪽에 남은 시간이 보입니다. 세 방에서 각각 와이번을 잡고 장치를 작동하세요 · 롱탐의 Game Hub (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="보호막이 남아 있으면 방 안의 와이번부터 찾으세요. 와이번을 처치한 뒤 장치에 상호작용하세요 · 번지 / Polygon">
+<img src="./images/node.jpg" alt="벡스 장치를 감싼 반구형 보호막과 장치 위의 빨간 표식" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+<figcaption>보호막이 남아 있으면 방 안의 와이번부터 찾으세요. 와이번을 처치한 뒤 장치에 상호작용하세요 · 번지 / Polygon (클릭하면 전체 보기)</figcaption>
+</div>
+</div>
 </figure>
 
 <figure class="video-figure">
@@ -386,7 +417,7 @@
 </ol>
 <dl class="key-facts">
 <div class="key-fact key-fact-wipe"><dt>위험</dt><dd>보스 방 전체가 안개입니다. 효과가 끝나기 전에 양옆 샘으로 이동하세요.</dd></div>
-<div class="key-fact key-fact-dps"><dt>딜</dt><dd>방패병 둘을 제거하고 고블린의 무적 광선을 끊은 뒤</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>왕관을 유지하고 방어막 틈으로 사격 · 무적 광선은 고블린부터</dd></div>
 <div class="key-fact"><dt>콜</dt><dd>왕관 확인 · 고블린 · 갱신</dd></div>
 </dl>
 </div>
@@ -396,21 +427,28 @@
 <div class="img-switcher-bar">
 <span class="img-switcher-label">왕관</span>
 <div class="img-switcher-tabs" role="tablist" aria-label="왕관 전환">
-<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v1" aria-selected="true" tabindex="0">효과</button>
-<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-2-v2" aria-selected="false" tabindex="-1">입구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-3-v1" aria-selected="true" tabindex="0">효과</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-3-v2" aria-selected="false" tabindex="-1">입구</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-starcrossed-3-v3" aria-selected="false" tabindex="-1">방어막</button>
 </div>
 </div>
-<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v1">
-<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽에 표시되는 용의 왕관과 남은 시간 · 롱탐의">
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="왼쪽에 표시되는 용의 왕관과 남은 시간 · 롱탐의 Game Hub">
 <img src="./images/crown.webp" alt="왼쪽에 표시되는 용의 왕관과 남은 시간" class="zoomable-img" loading="lazy" width="640" height="360" />
 </button>
-<figcaption>왼쪽에 표시되는 용의 왕관과 남은 시간 · 롱탐의 (클릭하면 전체 보기)</figcaption>
+<figcaption>왼쪽에 표시되는 용의 왕관과 남은 시간 · 롱탐의 Game Hub (클릭하면 전체 보기)</figcaption>
 </div>
-<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-2-v2" hidden>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-3-v2" hidden>
 <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="두 샘을 밟고 통과할 마지막 주황 장벽 · Shacknews">
 <img src="./images/fog.jpg" alt="두 샘을 밟고 통과할 마지막 주황 장벽" class="zoomable-img" loading="lazy" width="2560" height="1440" />
 </button>
 <figcaption>두 샘을 밟고 통과할 마지막 주황 장벽 · Shacknews (클릭하면 전체 보기)</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-starcrossed-3-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="회전 방어막은 양옆 방패병을 처치하면 사라집니다. 무적 광선은 고블린을 잡아 끊으세요 · 번지 / Polygon">
+<img src="./images/hydra.jpg" alt="주황 안개 속 히드라를 감싼 격자 모양의 회전 방어막" class="zoomable-img" loading="lazy" width="1200" height="675" />
+</button>
+<figcaption>회전 방어막은 양옆 방패병을 처치하면 사라집니다. 무적 광선은 고블린을 잡아 끊으세요 · 번지 / Polygon (클릭하면 전체 보기)</figcaption>
 </div>
 </div>
 </figure>
@@ -442,8 +480,8 @@
 <div role="tabpanel" aria-labelledby="tab-step-3-1" tabindex="0">
 <div class="tab-panel-inner">
 <ul class="bullet-list">
-<li>안개에 들어가기 전에 출구 순서를 확인합니다. 방패병을 잡고 나올 때마다 샘을 들러 시간을 갱신합니다.</li>
-<li>집결 뒤 다시 두 샘을 거칩니다. 방패병 둘을 정리해 히드라의 회전 방어막을 없애고 고블린의 광선을 끊으세요.</li>
+<li>두 샘을 연달아 밟고 출구의 문양을 위부터 읽으세요. 방패병을 하나씩 잡고 나올 때마다 어느 색 샘이든 다시 밟으세요. 용의 왕관이 완전히 사라졌다면 두 샘을 모두 거쳐야 합니다.</li>
+<li>집결 뒤 왕관을 받고 진입하면 바로 히드라를 공격할 수 있습니다. 회전 방어막이 사격을 막으면 양옆 방패병을 처치해 방어막을 없애세요. 보스에게 무적 광선이 연결되면 광선을 쏘는 고블린을 먼저 잡습니다.</li>
 </ul>
 </div>
 </div>
@@ -470,7 +508,7 @@
 <span class="section-num">보물</span>
 <div>
 <h2>숨겨진 상자 4개</h2>
-<p class="section-lead">출시 당시 위치를 진행 순서대로 정리했습니다. 현재 보상은 임무 완료 보상과 구분하세요.</p>
+<p class="section-lead">출시 당시 상자 위치입니다. 상자 2번은 폭포에 들어가기 전에, 4번은 계단으로 돌아가기 전에 주황 샘을 밟으세요. 현재 임무 완료 보상과는 구분하세요.</p>
 </div>
 </div>
 
@@ -478,16 +516,19 @@
 <article class="sub-card">
 <h3 data-complete="chest-1">1 · 첫 나무 아래</h3>
 <p>큰 나무 구멍을 지난 뒤 아래쪽 잎을 펴고 동굴로 내려갑니다.</p>
-<div class="chest-card-media">
+<div class="chest-card-media-pair">
 <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="아래로 이어지는 잎 · Spazmattic">
 <img src="./images/chest1.webp" alt="아래로 이어지는 잎" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="나무 아래에서 내려온 뒤 동굴 끝 · 번지 / Polygon">
+<img src="./images/chest-cave.jpg" alt="희게 빛나는 풀 사이 동굴 끝의 상자" class="zoomable-img" loading="lazy" width="1200" height="675" />
 </button>
 </div>
 </article>
 
 <article class="sub-card">
 <h3 data-complete="chest-2">2 · 폭포 뒤</h3>
-<p>들판의 주황 샘을 밟고 폭포 뒤 안개를 통과하세요.</p>
+<p>처음 바깥 들판에 나오면 왼쪽 좁은 굴을 따라 폭포로 가세요. 폭포로 들어가기 전에 왼쪽 주황 샘부터 밟고 물줄기 뒤의 안개를 통과합니다.</p>
 <div class="chest-card-media">
 <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="들판의 폭포 입구 · Spazmattic">
 <img src="./images/chest2.webp" alt="들판의 폭포 입구" class="zoomable-img" loading="lazy" width="1280" height="720" />
@@ -497,7 +538,7 @@
 
 <article class="sub-card">
 <h3 data-complete="chest-3">3 · 첫 문양 전투 뒤</h3>
-<p>두 샘을 모두 밟고 왼쪽 안개 안의 방패병을 잡아 길을 엽니다.</p>
+<p>첫 문양 전투 뒤 동굴 밖 중앙의 주황 샘과 진행로 왼쪽 구석의 파란 샘을 밟으세요. 안개 속에서 직진해 왼쪽 짧은 계단을 오르세요. 방패병을 잡고 그 뒤 복도 끝까지 갑니다.</p>
 <div class="chest-card-media">
 <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="상자 앞 방패병의 문양 · Spazmattic">
 <img src="./images/chest3.webp" alt="상자 앞 방패병의 문양" class="zoomable-img" loading="lazy" width="1280" height="720" />
@@ -507,7 +548,7 @@
 
 <article class="sub-card">
 <h3 data-complete="chest-4">4 · 움직이는 벽 다음</h3>
-<p>점프 구간을 빠져나오면 주황 샘을 밟고 건너편 벽의 안개 틈을 찾으세요.</p>
+<p>움직이는 벽을 지나 계단 위 공터에서 오른쪽으로 가서 주황 샘을 밟으세요. 공터로 돌아와 왼쪽 계단을 오른 뒤 다시 왼쪽으로 돌아 붉은 꽃이 핀 벽 옆 좁은 길을 따라가세요.</p>
 <div class="chest-card-media">
 <button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 상자로 이어지는 안개 통로 · Spazmattic">
 <img src="./images/chest4.webp" alt="마지막 상자로 이어지는 안개 통로" class="zoomable-img" loading="lazy" width="1280" height="720" />
@@ -518,20 +559,36 @@
 
 <div class="video-grid">
 <figure class="video-figure">
-<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="0" data-caption="상자 1·2 위치 (Spazmattic)">
-<img src="./images/yt_kEuYQgdyanw.jpg" alt="상자 1·2 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="0" data-caption="첫 나무 아래 상자 (Spazmattic)">
+<img src="./images/yt_kEuYQgdyanw.jpg" alt="첫 나무 아래 상자 영상 썸네일" loading="lazy" width="480" height="360" />
 <span class="video-play">영상으로 보기</span>
 <span class="video-time">처음부터</span>
 </button>
-<figcaption>상자 1·2 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+<figcaption>첫 나무 아래 상자 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
 </figure>
 <figure class="video-figure">
-<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="108" data-caption="상자 3·4 위치 (Spazmattic)">
-<img src="./images/yt_kEuYQgdyanw.jpg" alt="상자 3·4 위치 영상 썸네일" loading="lazy" width="480" height="360" />
+<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="64" data-caption="주황 샘과 폭포 뒤 상자 (Spazmattic)">
+<img src="./images/yt_kEuYQgdyanw.jpg" alt="주황 샘과 폭포 뒤 상자 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">1:04부터</span>
+</button>
+<figcaption>주황 샘과 폭포 뒤 상자 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw&amp;t=64s" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="108" data-caption="두 샘과 방패병 뒤 상자 (Spazmattic)">
+<img src="./images/yt_kEuYQgdyanw.jpg" alt="두 샘과 방패병 뒤 상자 영상 썸네일" loading="lazy" width="480" height="360" />
 <span class="video-play">영상으로 보기</span>
 <span class="video-time">1:48부터</span>
 </button>
-<figcaption>상자 3·4 위치 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw&amp;t=108s" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+<figcaption>두 샘과 방패병 뒤 상자 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw&amp;t=108s" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
+</figure>
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="kEuYQgdyanw" data-yt-start="175" data-caption="움직이는 벽 다음 상자 (Spazmattic)">
+<img src="./images/yt_kEuYQgdyanw.jpg" alt="움직이는 벽 다음 상자 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">2:55부터</span>
+</button>
+<figcaption>움직이는 벽 다음 상자 · 2024년 영상 · <a href="https://www.youtube.com/watch?v=kEuYQgdyanw&amp;t=175s" target="_blank" rel="noopener">YouTube에서 열기</a> (Spazmattic)</figcaption>
 </figure>
 </div>
 </section>
@@ -667,6 +724,8 @@
 <li><strong>나무위키 · 한국어 기믹과 구간 명칭:</strong> <a href="https://namu.wiki/w/데스티니%20가디언즈/경이%20임무" target="_blank" rel="noopener noreferrer">https://namu.wiki/w/데스티니%20가디언즈/경이%20임무</a></li>
 <li><strong>Shacknews · How to unlock Wish-Keeper &amp; Starcrossed Exotic mission guide - Destiny 2:</strong> <a href="https://www.shacknews.com/article/138173/starcrossed-wish-keeper-mission-destiny-2" target="_blank" rel="noopener noreferrer">https://www.shacknews.com/article/138173/starcrossed-wish-keeper-mission-destiny-2</a></li>
 <li><strong>GINX TV · Destiny 2 Starcrossed Exotic Quest: All Secret Chests Location - GINX TV:</strong> <a href="https://www.ginx.tv/en/starcrossed-exotic-quest-all-secret-chests-location" target="_blank" rel="noopener noreferrer">https://www.ginx.tv/en/starcrossed-exotic-quest-all-secret-chests-location</a></li>
+<li><strong>GameLud · 번지 / Polygon (두 샘, 장치, 히드라의 회전 방어막과 첫 상자):</strong> <a href="https://gamelud.com/2023/12/19/starcrossed-exotic-mission-and-secret-chest-guide-in-destiny-2-season-of-the-wish/" target="_blank" rel="noopener noreferrer">https://gamelud.com/2023/12/19/starcrossed-exotic-mission-and-secret-chest-guide-in-destiny-2-season-of-the-wish/</a></li>
+<li><strong>Destiny2Mix (상자 네 곳의 갈림길과 샘 위치):</strong> <a href="https://destiny2mix.com/blog/destiny-2-starcrossed-guide-all-4-secret-chest-locations-2026-updated" target="_blank" rel="noopener noreferrer">https://destiny2mix.com/blog/destiny-2-starcrossed-guide-all-4-secret-chest-locations-2026-updated</a></li>
 <li><strong>번지 공식 9.7.0 업데이트 노트 (최고급 작전 · 경이 보상):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
 <li><strong>번지 공식 매니페스트 (임무·무기 이름과 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
 </ul>
