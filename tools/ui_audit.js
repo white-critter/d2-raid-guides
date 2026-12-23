@@ -562,6 +562,15 @@
     for (const [slug, guide] of Object.entries(db.guides)) {
       for (const [id, label] of guide.sections) check(guide.name + " " + label, slug + "/#" + id, "구간");
     }
+    for (const [name, item, path, total] of [
+      ["앙코르", "상자", "missions/encore/#secret-chest-", 7],
+      ["봉헌", "벌레", "missions/oblation/#worm-", 9],
+    ]) {
+      for (let n = 1; n <= total; n++) {
+        check(name + " " + item + " " + n, path + n, "구간");
+        check(name + " " + n + "번 " + item, path + n, "구간");
+      }
+    }
     // 저장한 정렬과 즐겨찾기를 손대지 않고 실제 탭의 필터, 복귀 주소와 통합 검색을 확인한다.
     const doc = win.document;
     check("괴사의 균열 촉매제", "crotas-end/#sec-necro-trials", "구간");

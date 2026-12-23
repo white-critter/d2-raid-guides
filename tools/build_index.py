@@ -177,7 +177,14 @@ def indexes():
             if sid in ("sec-chests", "sec-loot"):
                 for anchor, heading in re.findall(
                         r'<(?:article|div) class="sub-card" id="([^"]+)">\s*<h3\b[^>]*>(.*?)</h3>', section[0], re.S):
-                    sections.append([anchor, "수집품" if sid == "sec-chests" else "촉매제", plain(heading)])
+                    category = "수집품" if sid == "sec-chests" else "촉매제"
+                    # 공략 사진에 매긴 번호로도 찾는다. 예를 들어 '봉헌 벌레 5'와 '봉헌 5번 벌레'는 같은 카드다.
+                    prefix, _, number = anchor.rpartition("-")
+                    item = {"secret-chest": "상자", "worm": "벌레"}.get(prefix)
+                    if sid == "sec-chests" and item and number.isdigit():
+                        terms[anchor] = [f"{name} {category}", f"{name} {item} {number}", f"{name} {number}번 {item}"]
+                        category = f"{item} {number}번"
+                    sections.append([anchor, category, plain(heading)])
             if sid == "sec-loot":
                 # 작전의 예시 보상은 여러 활동에서 나오므로 전용 드랍 표를 덮어쓰지 않는다.
                 if slug.startswith("pinnacle/"):
