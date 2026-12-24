@@ -1491,6 +1491,11 @@
     border-block-end: 2px solid var(--accent-nav);
   }
 
+  /* 탭이 스크롤 상자의 높이를 꽉 채워 바깥 테두리는 위아래가 잘린다. 안쪽에 그린다. */
+  :is(.tablist, .tab-list) [role="tab"]:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
   [role="tabpanel"]:focus-visible {
     outline: var(--focus-ring) solid var(--accent-nav);
     outline-offset: calc(-1 * var(--focus-ring));
