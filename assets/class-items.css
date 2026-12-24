@@ -48,8 +48,8 @@
   .cj [data-grade="C"] { color: var(--review); }
   .cj :is(.junk, .cj-caution) { color: var(--junk); }
   .cj :is(input, a, button, select, textarea, .dex-detail, h2):focus-visible {
-    outline: 2px solid var(--accent-nav);
-    outline-offset: 2px;
+    outline: var(--focus-ring) solid var(--accent-nav);
+    outline-offset: var(--focus-ring);
   }
   .cj :is(.dex-item, .dex-detail):focus-visible { outline-offset: -3px; }
   .cj :is(.cj-btn, select) {
@@ -381,7 +381,7 @@
     .cj .cj-modal dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
   @media (forced-colors: active) {
-    .cj [aria-current], .cj [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+    .cj [aria-current], .cj [aria-pressed="true"] { outline: var(--focus-ring) solid Highlight; outline-offset: -3px; }
   }
 }
 .cj [hidden] { display: none; }

@@ -16,20 +16,31 @@
   const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
   let openPicture;
 
-  document.addEventListener("DOMContentLoaded", () => {
-    initImageBoxes();
-    initOverview();
-    initKeyCardLabels();
-    initFocusMode();
-    initVideoFacades();
-    initImageSwitchers();
-    initLightbox();
-    initTabs();
-    initTableScrollHints();
-    initShortcuts();
-    initChecklist();
-    initNavigation();
-  });
+  function init() {
+    try {
+      initImageBoxes();
+      initOverview();
+      initKeyCardLabels();
+      initFocusMode();
+      initVideoFacades();
+      initImageSwitchers();
+      initLightbox();
+      initTabs();
+      initTableScrollHints();
+      initShortcuts();
+      initChecklist();
+      initNavigation();
+    } finally {
+      // blocking="render"를 모르는 브라우저에서 머리말의 스크립트가 가려 둔 화면을 다시 보인다.
+      document.documentElement.classList.remove("guide-wait");
+    }
+  }
+
+  // defer 스크립트는 문서를 다 읽은 뒤 실행되므로 DOMContentLoaded를 기다리지 않는다.
+  // 머리말의 blocking="render"와 함께, '한눈에 보는 전체 공략'과 상단 목차를 첫 화면이 그려지기 전에 넣어
+  // 뒤늦게 끼어든 요약이 본문을 수백 px 밀어내던 것을 막는다.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
 
   /**
    * 0. 지연 로딩 이미지 자리 미리 잡기

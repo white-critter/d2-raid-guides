@@ -23,8 +23,10 @@
   <link rel="stylesheet" href="../assets/theme.css?v=20261224a" />
   <link rel="stylesheet" href="../assets/guide.css?v=20261224a" />
   <link rel="stylesheet" href="../assets/site.css?v=20261224a" />
-  <script src="../assets/site.js?v=20261224a" defer></script>
-  <script src="../assets/guide.js?v=20261224a" defer></script>
+  <!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. -->
+  <script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) { document.documentElement.classList.add("guide-wait"); setTimeout(() => document.documentElement.classList.remove("guide-wait"), 3000); }</script>
+  <script src="../assets/site.js?v=20261224a" defer blocking="render"></script>
+  <script src="../assets/guide.js?v=20261224a" defer blocking="render"></script>
 </head>
 <body data-storage-key="d2_vog_checklist_v1">
  <a href="#main-content" class="skip-link">본문으로 바로가기</a>

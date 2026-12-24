@@ -99,8 +99,8 @@
   color: var(--accent-goal);
 }
 .site-popup :is(button, input, a):focus-visible, :is(.site-open,.site-share,.site-pin):focus-visible {
-  outline: 2px solid var(--accent-nav);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--accent-nav);
+  outline-offset: var(--focus-ring);
 }
 html:has(.site-popup[open]) { overflow: hidden; }
 dialog.site-popup {
@@ -229,9 +229,9 @@ dialog.site-popup::backdrop { background: #040612cf; }
 }
 .picking-picture :is(main, footer, .dex-filters, #ea-compare, #pair-compare) img {
   cursor: crosshair;
-  outline: 2px solid var(--accent-goal);
-  outline-offset: -2px;
-  &:hover { outline-width: 4px; }
+  outline: var(--focus-ring) solid var(--accent-goal);
+  outline-offset: calc(-1 * var(--focus-ring));
+  &:hover { outline-width: calc(2 * var(--focus-ring)); }
 }
 @media (max-width: 1494px) {
   .picture-pick { padding: 0; inline-size: 38px; }

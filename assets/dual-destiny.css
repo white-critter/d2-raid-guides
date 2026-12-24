@@ -84,8 +84,8 @@
 }
 
 .dual-clock button:is(:hover, :focus-visible) {
-  outline: 2px solid var(--ink-primary);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--ink-primary);
+  outline-offset: var(--focus-ring);
 }
 
 .dual-controls {

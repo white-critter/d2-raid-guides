@@ -58,8 +58,8 @@ html[data-panel="secrets"] #secrets {
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--accent-nav);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--accent-nav);
+  outline-offset: var(--focus-ring);
 }
 .visually-hidden {
   position: absolute;
@@ -112,7 +112,7 @@ html[data-panel="secrets"] #secrets {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
 }
-.hero form:focus-within { outline: 2px solid var(--accent-nav); }
+.hero form:focus-within { outline: var(--focus-ring) solid var(--accent-nav); }
 .hero input {
   flex: 1;
   min-width: 0;
@@ -273,7 +273,7 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   font: inherit;
   color: var(--ink-primary);
 }
-.secret-filters input:focus-visible { outline: 2px solid var(--accent-nav); outline-offset: 2px; }
+.secret-filters input:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: var(--focus-ring); }
 .secret-filters input::placeholder, #secret-count, #secret-direct { color: var(--ink-muted); }
 .secret-filters .sort-btn { padding-inline: 11px; }
 #secret-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }

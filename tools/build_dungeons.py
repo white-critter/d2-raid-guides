@@ -44,6 +44,9 @@ SITE = "https://white-critter.github.io/d2-raid-guides/"
 VER = "20261223a"
 GUIDE_CSS_VER = "20261224a"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
 GUIDE_JS_VER = "20261224a"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+# blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다(3초 뒤에는 반드시 보임).
+GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) { document.documentElement.classList.add("guide-wait"); '
+              'setTimeout(() => document.documentElement.classList.remove("guide-wait"), 3000); }</script>')
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -757,7 +760,7 @@ class Page:
         key = f"d2_{GROUP if PINNACLE else GROUP[:-1]}_" + slug.replace("-", "_") + "_checklist_v1"
         extra_assets = ""
         if self.has_clock:
-            extra_assets = f'\n<link rel="stylesheet" href="../../assets/dual-destiny.css?v={VER}" />\n<script src="../../assets/dual-destiny.js?v={VER}" defer></script>'
+            extra_assets = f'\n<link rel="stylesheet" href="../../assets/dual-destiny.css?v={VER}" />\n<script src="../../assets/dual-destiny.js?v={VER}" defer blocking="render"></script>'
         text = f"""<!DOCTYPE html>
 <!-- tools/build_dungeons.py 가 tools/{GROUP}/{slug}.json 으로 만든 파일. 직접 고치지 않는다. -->
 <html lang="ko" data-theme="orbit">
@@ -784,8 +787,10 @@ class Page:
 <link rel="stylesheet" href="../../assets/theme.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/site.css?v={GUIDE_CSS_VER}" />
-<script src="../../assets/site.js?v={GUIDE_JS_VER}" defer></script>
-<script src="../../assets/guide.js?v={GUIDE_JS_VER}" defer></script>{extra_assets}
+<!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. -->
+{GUIDE_WAIT}
+<script src="../../assets/site.js?v={GUIDE_JS_VER}" defer blocking="render"></script>
+<script src="../../assets/guide.js?v={GUIDE_JS_VER}" defer blocking="render"></script>{extra_assets}
 </head>
 <body data-storage-key="{key}">
 <a href="#main-content" class="skip-link">본문으로 바로가기</a>

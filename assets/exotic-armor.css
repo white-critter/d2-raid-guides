@@ -50,11 +50,11 @@
     cursor: pointer;
   }
   .ea :is(button, input, a, select, summary):focus-visible {
-    outline: 2px solid var(--accent-nav);
-    outline-offset: 2px;
+    outline: var(--focus-ring) solid var(--accent-nav);
+    outline-offset: var(--focus-ring);
   }
   .ea :is(.dex-item, .ea-photo, .ea-picture):focus-visible { outline-offset: -3px; }
-  .ea .dex-detail:focus-visible { outline: 2px solid var(--accent-nav); outline-offset: -2px; }
+  .ea .dex-detail:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: calc(-1 * var(--focus-ring)); }
   .ea-classes .fchip { padding-inline: 12px; font-size: 1.0625rem; font-weight: 750; }
   .ea-classes b { font-size: 0.95rem; font-weight: 550; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
   .ea-extra button { min-block-size: max(32px, 2rem); }
@@ -685,7 +685,7 @@
     .ea .dex-detail { scrollbar-gutter: auto; }
   }
   @media (forced-colors: active) {
-    .ea [aria-current], .ea [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+    .ea [aria-current], .ea [aria-pressed="true"] { outline: var(--focus-ring) solid Highlight; outline-offset: -3px; }
     .ea-caption { background: Canvas; }
   }
 }

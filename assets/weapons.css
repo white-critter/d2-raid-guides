@@ -1185,8 +1185,8 @@
   }
 
   .dim-btns .on {
-    outline: 2px solid var(--accent-goal);
-    outline-offset: 2px;
+    outline: var(--focus-ring) solid var(--accent-goal);
+    outline-offset: var(--focus-ring);
     color: var(--ink-primary);
     font-weight: 700;
   }
@@ -1688,6 +1688,8 @@
     }
 
     .dex .topbar-nav { position: static; }
+    /* 바가 붙어 있지 않으면 포커스가 갈 때 평소처럼 화면 안으로 끌어온다. */
+    .dex .topbar-nav :is(a, button, input, select) { scroll-margin-block: 0; }
     .dex .topbar-inner {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "brand" "views" "search" "links";

@@ -14,6 +14,9 @@
   }
   /* 직접 주소로 들어오면 긴 본문을 지나가지 않고 바로 해당 구간에서 시작한다. */
   html.in-guide { scroll-behavior: smooth; }
+  /* blocking="render"를 모르는 브라우저에서만 붙는다. 요약과 상단 목차가 들어가기 전의 화면을 가려
+     본문이 밀리는 모습을 보이지 않는다. 머리말의 스크립트가 3초 뒤에는 반드시 지운다. */
+  html.guide-wait body { opacity: 0; }
 
   body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
     margin: 0;
@@ -65,7 +68,7 @@
     text-underline-offset: 3px;
   }
 
-  :where(p, figcaption, li, dd, td, small, .section-lead, .arm-help, .dex-help, .wp-src,
+  :where(p, figcaption, li, dd, td, th, small, .section-lead, .arm-help, .dex-help, .wp-src,
          .gear-links, .guide-footer, #fit-effects, .suit-set) a:not(.dex-item, .go-links a, .overview-list a) {
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
@@ -96,6 +99,12 @@
     backdrop-filter: blur(12px);
     border-block-end: 1px solid var(--border-subtle);
   }
+
+  /* 붙어 있는 상단 바 안의 요소는 화면 위 scroll-padding 띠 안에 있어서, 포커스가 갈 때마다 브라우저가
+     가려진 요소로 보고 본문을 반 화면씩 끌어올린다(바는 따라 내려오므로 끝없이 가려진 상태로 남는다).
+     세로 여백을 화면보다 크게 잡아 "이미 화면을 덮고 있음"으로 처리하게 해 스크롤을 막는다.
+     가로 방향(구간 탭 줄 안 이동)은 그대로 움직인다. */
+  .topbar-nav :is(a, button, input, select) { scroll-margin-block: 200vh; }
 
   .topbar-inner {
     --control-height: max(38px, 2.375rem);
@@ -147,8 +156,8 @@
   }
 
   :where(a, button, input, select, [tabindex]):focus-visible {
-    outline: 2px solid var(--accent-nav);
-    outline-offset: 2px;
+    outline: var(--focus-ring) solid var(--accent-nav);
+    outline-offset: var(--focus-ring);
   }
 
   /* ========================================================================
@@ -260,6 +269,16 @@
     background: var(--accent-nav);
     border-color: transparent;
     color: var(--on-accent);
+  }
+
+  /* 탭 줄은 가로 스크롤 영역이라 바깥으로 나가는 포커스 테두리의 위아래가 잘린다. 링크 안쪽에 그린다. */
+  :is(.topbar-tabs, .mobile-scroll-tabs) a:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  /* 현재 구간 표시는 테두리와 같은 색으로 채워지므로 글자색으로 그려 구분한다. */
+  :is(.topbar-tabs, .mobile-scroll-tabs) a.active:focus-visible {
+    outline-color: var(--on-accent);
   }
 
   .topbar-controls,
@@ -1074,8 +1093,8 @@
   }
 
   .zoom-trigger:hover {
-    outline: 2px solid var(--accent-nav);
-    outline-offset: 2px;
+    outline: var(--focus-ring) solid var(--accent-nav);
+    outline-offset: var(--focus-ring);
   }
 
   .tactical-svg,
@@ -1473,8 +1492,8 @@
   }
 
   [role="tabpanel"]:focus-visible {
-    outline: 2px solid var(--accent-nav);
-    outline-offset: -2px;
+    outline: var(--focus-ring) solid var(--accent-nav);
+    outline-offset: calc(-1 * var(--focus-ring));
   }
 
   .tab-panel-inner,
@@ -1787,7 +1806,7 @@
   }
 
   .lightbox-stage:focus-visible {
-    outline: 2px solid var(--accent-nav);
+    outline: var(--focus-ring) solid var(--accent-nav);
     outline-offset: -3px;
   }
 
@@ -2500,7 +2519,13 @@
     }
     .topbar-tabs a.active,
     :is(.tablist, .tab-list) [role="tab"][aria-selected="true"] {
-      outline: 2px solid Highlight;
+      outline: var(--focus-ring) solid Highlight;
+    }
+    /* 배경을 지운 강조 글자는 고대비에서 글자색만 시스템 값으로 바뀌어 바탕과 같아진다. 시스템 강조색으로 되돌린다. */
+    .key-card mark,
+    .overview-list mark {
+      background-color: Mark;
+      color: MarkText;
     }
   }
 }
