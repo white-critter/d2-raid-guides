@@ -39,6 +39,7 @@ class Audit(HTMLParser):
         self.ids = {}
         self.imgs = []
         self.img_dims = []  # (src, width, height)
+        self.eager = []  # 대표 그림(fetchpriority) 말고 바로 받는 그림
         self.svg = 0
         self.checks = 0
         self.sections = []  # (구간 id, 클래스별 요소 수)
@@ -72,6 +73,8 @@ class Audit(HTMLParser):
         if tag == "img" and a.get("src"):
             self.imgs.append(a["src"])
             self.img_dims.append((a["src"], a.get("width"), a.get("height")))
+            if a.get("loading") != "lazy" and "fetchpriority" not in a:
+                self.eager.append(a["src"])
         if tag == "svg":
             self.svg += 1
         if tag == "input" and "data-check-id" in a:
@@ -362,6 +365,7 @@ def main():
         print("(Pillow가 없어 width/height 실제 크기 대조는 건너뜀 — pip install pillow)")
     targets, guides = deep_link_targets()
     pages = {}
+    picture_bytes = wide_bytes = wide = 0
     slugs = sorted(os.listdir(ROOT))
     for group in ("dungeons", "missions", "pinnacle"):
         folder = os.path.join(ROOT, group)
@@ -390,6 +394,7 @@ def main():
                 problems.append(f"도감의 획득 공략에 해당 무기 링크가 없음: {name} ({key})")
         local = sorted({s[len('./images/'):] for s in audit.imgs if s.startswith("./images/")})
         on_disk = sorted(os.listdir(os.path.join(folder, "images")))
+        picture_bytes += sum(os.path.getsize(os.path.join(folder, "images", name)) for name in on_disk)
         for name in local:
             file_path = os.path.join(folder, "images", name)
             if not os.path.exists(file_path):
@@ -434,8 +439,12 @@ def main():
                       for _, width, height in audit.img_dims)
         if no_dims:
             problems.append(f"width/height 속성 없는 img {no_dims}개 → python tools/check_pages.py --fix-dims")
+        # 화면 밖 지도와 표까지 바로 받으면 첫 화면이 늦게 뜬다. 생성기는 첫 그림 한 장만 바로 받는다.
+        if len(audit.eager) > 1:
+            problems.append(f"loading=\"lazy\" 없는 img {len(audit.eager)}개 (대표 그림 외 1장까지): {audit.eager[:5]}")
         if Image is not None:
             mismatched = []
+            measured = set()
             for src, width, height in audit.img_dims:
                 if not src.startswith("./images/") or not all(x and x.isdecimal() for x in (width, height)):
                     continue
@@ -443,6 +452,10 @@ def main():
                 if not os.path.exists(file_path):
                     continue
                 with Image.open(file_path) as im:
+                    if im.size[0] >= 2560 and file_path not in measured:
+                        measured.add(file_path)
+                        wide += 1
+                        wide_bytes += os.path.getsize(file_path)
                     if im.size != (int(width), int(height)):
                         mismatched.append(f"{src[len('./images/'):]} (속성 {width}x{height}, 실제 {im.size[0]}x{im.size[1]})")
             if mismatched:
@@ -459,6 +472,9 @@ def main():
     for slug, entries in guides.items():
         failed = True
         print(f"도감에서 연결한 공략을 찾을 수 없음: {slug} {entries}")
+    # GitHub Pages에 올릴 수 있는 크기는 1GB. 늘어나는 것을 알 수 있게 적기만 하고 실패로 치지 않는다.
+    note = " · 한도에 가까우니 큰 그림부터 줄일 것" if picture_bytes > 800_000_000 else ""
+    print(f"그림 합계 {picture_bytes / 1e6:.0f}MB (게시 한도 1GB의 {picture_bytes / 1e7:.0f}%){note} · 가로 2560px 이상 {wide}장 {wide_bytes / 1e6:.0f}MB")
     if not check_site(pages, targets):
         failed = True
     sys.stdout.flush()

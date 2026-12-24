@@ -210,8 +210,9 @@ class Page:
     # 그림 ------------------------------------------------------
     def size(self, name):
         path = os.path.join(self.dir, "images", name)
-        if not os.path.exists(path):
-            bad(self.slug, f"그림 없음: {name}")
+        if not os.path.isfile(path):  # img가 빠졌으면 이름이 비어 폴더를 가리킨다 (img()가 이미 알림)
+            if name:
+                bad(self.slug, f"그림 없음: {name}")
             return 1600, 900
         if os.path.getsize(path) < 5000:
             bad(self.slug, f"5KB 미만: {name}")
@@ -277,7 +278,10 @@ class Page:
                 cells = "\n".join(
                     f'<figure class="diagram-sub-item">\n{self.img(x)}\n{self.cap(x)}\n</figure>' for x in m["grid"]
                 )
-                out.append(f'<figure class="diagram-figure">\n<div class="diagram-grid">\n{cells}\n</div>\n</figure>')
+                # 세로로 긴 그림 두 장은 좁은 지도 칸에 위아래로 쌓으면 너무 작아서 나란히 놓는다 (guide.css).
+                sizes = re.findall(r'width="(\d+)" height="(\d+)"', cells)
+                upright = len(sizes) == 2 and all(int(h) > int(w) for w, h in sizes)
+                out.append(f'<figure class="diagram-figure">\n<div class="diagram-grid{" diagram-grid-portrait" if upright else ""}">\n{cells}\n</div>\n</figure>')
             elif "switch" in m:
                 out.append(self.switcher(m))
             elif "clock" in m:
@@ -403,12 +407,15 @@ class Page:
         rows = "\n".join(
             f'<tr>\n<th scope="row">{self.r(a, "용어")}</th>\n<td>{self.r(b, "용어")}</td>\n<td>{self.r(c, "용어")}</td>\n</tr>' for a, b, c in t["rows"]
         )
+        # 선택표·보상표처럼 용어가 아닌 표는 원본의 caption과 cols로 제목을 정한다.
+        caption = self.r(t.get("caption", "공용 기믹 · 용어 정리"), "용어")
+        cols = "\n".join(f'<th scope="col">{self.r(c, "용어")}</th>' for c in t.get("cols", ["기믹 / 용어", "언제 · 어떻게", "효과와 주의점"]))
         media = self.media(t.get("media"))
         return (
             f'<section id="sec-terms" class="card section-block">\n{self.head("02", t["title"], t["lead"], "용어")}\n\n'
             + (media + "\n\n" if media else "")
             + '<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">\n<table class="data-table">\n'
-            f'<caption id="terms-caption">{self.name} 공용 기믹 · 용어 정리</caption>\n<thead>\n<tr>\n<th scope="col">기믹 / 용어</th>\n<th scope="col">언제 · 어떻게</th>\n<th scope="col">효과와 주의점</th>\n</tr>\n</thead>\n<tbody>\n{rows}\n</tbody>\n</table>\n</div>\n</section>'
+            f'<caption id="terms-caption">{self.name} {caption}</caption>\n<thead>\n<tr>\n{cols}\n</tr>\n</thead>\n<tbody>\n{rows}\n</tbody>\n</table>\n</div>\n</section>'
         )
 
     def chests(self):
@@ -512,8 +519,9 @@ class Page:
                 if cx.get("choose"):
                     out.append(f'<strong>촉매제 선택</strong> · 아래 {len(cx["p"])}종 중 한 번에 하나만 적용합니다.')
                 for p in cx.get("p", []):
-                    prefix = "" if cx.get("choose") else "촉매제 효과 "
-                    out.append(f"<strong>{prefix}{esc(p[0])}:</strong> {esc(p[1])}")
+                    # 이름이 '{무기} 촉매제'뿐이면 되풀이하지 않는다.
+                    label = esc(p[0]) if cx.get("choose") else "촉매제 효과" if p[0] == w["n"] + " 촉매제" else f"촉매제 효과 · {esc(p[0])}"
+                    out.append(f"<strong>{label}:</strong> {esc(p[1])}")
                 if not cx.get("p") and cx.get("s"):
                     out.append("<strong>촉매제 효과:</strong> " + esc(" · ".join(str(x) for x in cx["s"])))
         return '<ul class="bullet-list">\n' + "\n".join(f"<li>{x}</li>" for x in out) + "\n</ul>"
@@ -563,7 +571,7 @@ class Page:
                 bad(self.slug, f"{source} 무기 확인 필요")
             rows.append(f'<tr><th scope="row">{source}</th><td>{" · ".join(links)}</td></tr>')
         armor = next(s for s in ARMOR["sets"] if s["n"] == "유테크놀로지")
-        bonuses = " · ".join(f'{b["n"]}부위 {esc(b["p"])}' for b in armor["b"])
+        bonuses = " · ".join(f'{b["n"]}세트 {esc(b["p"])}' for b in armor["b"])
         rows.append(f'<tr><th scope="row">방어구</th><td><a href="../../armor/#s{armor["h"]}">{armor["n"]}</a> · {bonuses}</td></tr>')
         return (
             '<section id="sec-loot" class="card section-block">\n'
@@ -774,7 +782,7 @@ class Page:
 <meta name="theme-color" content="#0c1021" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
-<meta property="og:title" content="{self.name} 공략 — 데스티니 가디언즈 {kind}" />
+<meta property="og:title" content="{self.name} {kind} 공략 — 데스티니 가디언즈" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{SITE}{GROUP}/{slug}/" />
 <meta property="og:image" content="{SITE}{GROUP}/{slug}/images/{esc(d['hero']['img'])}" />
@@ -991,10 +999,16 @@ def hub_cards():
         text = text[:i] + cards + "\n" + text[j:]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    # 분류 폴더 주소로 들어오면 해당 목록으로 보낸다
+    # 분류 폴더 주소로 들어오면 해당 목록으로 보낸다. 이 주소를 공유할 때의 미리보기에는 허브의 소개와 그림을 쓴다.
+    title = f"{KIND} 공략 목록 — 데스티니 가디언즈"
+    desc, cover = (re.search(f'<meta property="og:{k}" content="([^"]+)"', text)[1] for k in ("description", "image"))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(
-            f'<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="UTF-8" />\n<title>{KIND} 공략 목록 — 데스티니 가디언즈</title>\n'
+            f'<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="UTF-8" />\n<title>{title}</title>\n'
+            f'<meta name="description" content="{desc}" />\n<meta property="og:type" content="website" />\n'
+            f'<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />\n<meta property="og:title" content="{title}" />\n'
+            f'<meta property="og:description" content="{desc}" />\n<meta property="og:url" content="{SITE}{GROUP}/" />\n'
+            f'<meta property="og:image" content="{cover}" />\n'
             f'<meta http-equiv="refresh" content="0; url=../#{GROUP}" />\n'
             f'<link rel="canonical" href="{SITE}" />\n</head>\n<body>\n<p><a href="../#{GROUP}">{KIND} 공략 목록으로 가기</a></p>\n</body>\n</html>\n'
         )
