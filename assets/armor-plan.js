@@ -61,9 +61,9 @@ window.D2ArmorPlan = ({ bySet, classes, getClass, updateClass, updateURL, grade,
         const href = item ? "../exotic-armor/#a=" + item[0] + (pair.length ? "&l=" + pair[0] + "&r=" + pair[1] : "") :
           "../exotic-armor/#c=" + job;
         return '<a class="fit-exotic" href="' + esc(href) + '">' +
-          (item ? image(item[4], item[1]) : '<span class="fit-empty" aria-hidden="true">☆</span>') +
+          (item ? image(item[4], item[1]) : '<span class="fit-empty" aria-hidden="true">+</span>') +
           '<span><small>' + (item ? slot + " · 경이" : "경이 1칸") + '</small><strong>' +
-          (item ? esc(item[1]) : "도감 열기") + '</strong></span></a>';
+          (item ? esc(item[1]) : "경이 도감 열기") + '</strong></span></a>';
       }
       const set = ++count > 2 && other ? other : first;
       const [name, icon] = set.i[job][i];

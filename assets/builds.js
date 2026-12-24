@@ -11,8 +11,8 @@
   const ICON = "https://www.bungie.net/common/destiny2_content/icons/";
   const POST = "https://gall.dcinside.com/mgallery/board/view/?id=destiny&no=";
   const { jobs: CLASSES, elements: ELS, buildTerms, subclassOf } = D2Site;
-  const PARTS = ["머리", "팔", "가슴", "다리", "직업"];
-  const SLOTS = ["물리", "원소", "중화기"];
+  const PARTS = ["머리", "팔", "가슴", "다리", "직업 아이템"];
+  const SLOTS = ["물리", "에너지", "중화기"];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const img = (ic, size, cls = "") => `<img src="${ICON}${ic}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async"${cls && ` class="${cls}"`} />`;
   const el = (b) => ELS[b.el];
@@ -47,7 +47,7 @@
   /* ── 상태 ↔ 주소 ─────────────────────────────────────────── */
   const DEFAULTS = { b: "", c: "", el: "", u: "", o: "up", q: "" };
   const FILTERS = [
-    ["el", "속성", [["", "전체"], ...Object.entries(ELS).map(([k, v]) => [k, v[0]])]],
+    ["el", "원소", [["", "전체"], ...Object.entries(ELS).map(([k, v]) => [k, v[0]])]],
     ["u", "쓰임", [["", "전체"], ...D.uses.map((u) => [u, u])]],
     ["o", "정렬", [["up", "추천 많은 순"], ["at", "최신순"]]],
   ];
@@ -90,7 +90,7 @@
     const other = all.length;
     $("list").innerHTML = rows.length
       ? rows.map(item).join("")
-      : `<li class="bld-none"><p>조건에 맞는 빌드가 없습니다.</p>${other ? `<button type="button" class="link-btn" data-f="c" data-v="">다른 직업에서 ${other}개 보기</button>` : '<button type="button" class="link-btn" data-reset>검색·거르기 모두 지우기</button>'}</li>`;
+      : `<li class="bld-none"><p>조건에 맞는 빌드가 없습니다.</p>${other ? `<button type="button" class="link-btn" data-f="c" data-v="">다른 직업에서 ${other}개 보기</button>` : '<button type="button" class="link-btn" data-reset>거르기·검색 모두 지우기</button>'}</li>`;
     if ($("q").value !== S.q) $("q").value = S.q;
     return rows;
   };
@@ -178,14 +178,15 @@
       <section class="bd-src" aria-labelledby="h-src"><h3 id="h-src">원문${b.src.length > 1 ? "과 변형" : ""}</h3>${b.dt ? `<p class="bd-dt">확인 못 한 점: ${esc(b.dt)}</p>` : ""}<ul>${b.src.map(post).join("")}</ul></section>
     </div>`;
   };
-  const help = () => {
+  const helpContent = () => {
     const t = $("help-template").content.cloneNode(true);
     t.querySelector("[data-ver]").textContent = D.ver;
-    $("detail").replaceChildren(t);
+    return t;
+  };
+  const help = () => {
+    $("detail").replaceChildren(helpContent());
     document.title = "빌드 목록 | 데스티니 가디언즈";
   };
-  // 도움말이 열려 있는 동안 상단 단추를 눌린 모양으로 둔다
-  const mark = () => document.querySelector(".bld-help").setAttribute("aria-pressed", String(!!$("detail").querySelector(".dex-help")));
   let shown = null;
   const drawDetail = () => {
     if (shown === S.b) return;
@@ -194,7 +195,7 @@
     if (!b) return help();
     $("detail").innerHTML = detail(b);
     $("detail").scrollTop = 0;
-    document.title = `${b.n} | 빌드 목록`;
+    document.title = `${b.n} | 빌드 목록 | 데스티니 가디언즈`;
   };
   // push: 빌드를 고를 때만 뒤로 가기에 남긴다
   const go = (patch, push = false) => {
@@ -213,10 +214,9 @@
     }
     else {
       shown = null;
-      document.title = "검색 결과 없음 | 빌드 목록";
-      $("detail").innerHTML = '<p class="bld-none">검색어나 직업·속성·쓰임 조건을 바꿔 보세요.</p>';
+      document.title = "검색 결과 없음 | 빌드 목록 | 데스티니 가디언즈";
+      $("detail").innerHTML = '<p class="bld-none">검색어나 직업·원소·쓰임 조건을 바꿔 보세요.</p>';
     }
-    mark();
   };
 
   /* ── 설명 풍선 ───────────────────────────────────────────── */
@@ -274,10 +274,11 @@
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       ev.preventDefault();
       go({ b: d.b }, d.b !== S.b);
-      if (matchMedia("(max-width: 774px)").matches) {
-        $("detail").scrollIntoView({ block: "start" });
-        $("detail").focus({ preventScroll: true });
-      } else document.querySelector(`[data-b="${d.b}"]`).focus({ preventScroll: true });
+      const narrow = matchMedia("(max-width: 774px)").matches;
+      if (narrow) $("detail").scrollIntoView({ block: "start" });
+      // 키보드로 골랐으면(detail 0) 두 칸 배치에서도 상세로 옮겨 바로 내려 읽게 한다
+      if (narrow || ev.detail === 0) $("detail").focus({ preventScroll: true });
+      else document.querySelector(`[data-b="${d.b}"]`).focus({ preventScroll: true });
     } else if (d.f) {
       const v = S[d.f] === d.v ? DEFAULTS[d.f] : d.v;
       go({ [d.f]: v });
@@ -287,15 +288,8 @@
         } catch { /* 저장하지 못해도 지금 화면은 바뀐다 */ }
       }
       document.querySelector(`.fchip[data-f="${d.f}"][data-v="${v}"]`)?.focus({ preventScroll: true });
-    } else if ("help" in d) {
-      // 다시 누르면 보던 빌드(결과가 없으면 안내문)로 돌아간다
-      const open = $("detail").querySelector(".dex-help");
-      shown = null;
-      if (open) go({});
-      else help();
-      mark();
-      $("detail").focus();
-    } else if ("reset" in d) {
+    } else if ("help" in d) D2Site.showHelp(helpContent());
+    else if ("reset" in d) {
       go({ el: "", u: "", q: "" });
       $("q").focus();
     } else {
@@ -310,8 +304,9 @@
     const first = document.querySelector("[data-b]");
     if (!first || ev.isComposing) return;
     ev.preventDefault();
-    if (ev.key === "Enter") go({ b: first.dataset.b }, true);
-    document.querySelector("[data-b]").focus();
+    // Enter는 첫 줄을 누른 것과 같다. 초점이 상세로 가서 바로 내려 읽는다
+    if (ev.key === "Enter") first.click();
+    else document.querySelector("[data-b][aria-current]").focus();
   });
   $("list").addEventListener("keydown", (ev) => {
     // →: 줄에서 상세로 건너간다. Alt+→(앞으로 가기) 같은 조합은 그대로 둔다

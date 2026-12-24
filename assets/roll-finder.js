@@ -14,7 +14,7 @@ window.D2RollFinder = ({ all, filtered, initial, apply }) => {
   dialog.setAttribute("closedby", "any");
   dialog.setAttribute("aria-labelledby", "roll-title");
   dialog.innerHTML =
-    '<form method="dialog" class="site-heading"><h2 id="roll-title">3·4번 퍽 조합 찾기</h2><button>닫기</button></form>' +
+    '<form method="dialog" class="site-heading"><h2 id="roll-title">3·4번 퍽 조합 찾기</h2><button>닫기 <kbd>Esc</kbd></button></form>' +
     '<p>어느 쪽부터 골라도 됩니다. 같은 버전의 3·4번 칸을 대조하며 과거 버전도 포함합니다.</p>' +
     '<div class="roll-cols">' + columns.map((_, i) =>
       '<section><h3>' + (i + 3) + '번 퍽</h3>' +

@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="dark" />
-  <title>내 직업 아이템 판정 | 경이 방어구 도감</title>
+  <title>내 직업 아이템 판정 | 데스티니 가디언즈</title>
   <meta name="description" content="DIM 방어구 파일에서 극기심·상대주의·유아론의 두 정신을 읽어 PvE와 시련의 장에서 평가합니다. 한 개뿐인 조합의 보관 가치와 같은 조합의 여분을 확인하세요." />
   <meta name="theme-color" content="#0c1021" />
-  <meta property="og:title" content="내 직업 아이템 판정 | 경이 방어구 도감" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+  <meta property="og:title" content="내 직업 아이템 판정" />
   <meta property="og:description" content="보유한 정신 조합의 실전 등급과 추천 이유를 보고, 한 개뿐인 조합도 남길지 정리할지 판단하세요." />
+  <meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/exotic-armor/mine/" />
+  <meta property="og:image" content="https://www.bungie.net/common/destiny2_content/screenshots/1978467312.jpg" />
   <link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://www.bungie.net" />
@@ -73,7 +77,7 @@
     <section class="cj-intro" id="intro" aria-labelledby="intro-title">
       <div class="cj-start">
         <h2 id="intro-title">어떤 조합을 남길까요?</h2>
-        <p>극기심·상대주의·유아론에 붙은 두 특성을 <strong>정신</strong>이라고 해요. <strong>한 개뿐인 조합</strong>도 PvE와 시련의 장에서 얼마나 쓸 만한지 보고, 남길 장비와 정리할 여분을 골라보세요.</p>
+        <p>극기심·상대주의·유아론에 붙은 두 특성을 <strong>정신</strong>이라고 합니다. <strong>한 개뿐인 조합</strong>도 PvE와 시련의 장에서 얼마나 쓸 만한지 보고, 남길 장비와 정리할 여분을 골라 보세요.</p>
         <div class="cj-drop" id="drop">
           <strong>destiny-armor.csv</strong>
           <p>DIM에서 받은 방어구 파일을 여기에 놓으세요.</p>
@@ -122,7 +126,7 @@
   <div class="cj-veil" hidden>방어구 파일을 여기에 놓으세요</div>
 
   <dialog class="cj-modal" id="manage" aria-labelledby="manage-title" closedby="any">
-    <form method="dialog"><h2 id="manage-title">파일 관리</h2><button class="cj-btn">닫기</button></form>
+    <form method="dialog"><h2 id="manage-title">파일 관리</h2><button class="cj-btn">닫기 <kbd>Esc</kbd></button></form>
     <p id="file-summary"></p>
     <p id="file-msg" role="alert"></p>
     <div class="cj-actions">
@@ -134,7 +138,7 @@
     <p class="cj-sub" id="persist-note">저장을 끄면 저장한 목록은 지워지고 이번 화면에서만 볼 수 있습니다. 도감에 저장한 조합과 DIM 장비는 그대로입니다.</p>
   </dialog>
   <dialog class="cj-modal" id="queries" aria-labelledby="query-title" closedby="any">
-    <form method="dialog"><h2 id="query-title">DIM에서 분해 후보 찾기</h2><button class="cj-btn">닫기</button></form>
+    <form method="dialog"><h2 id="query-title">DIM에서 분해 후보 찾기</h2><button class="cj-btn">닫기 <kbd>Esc</kbd></button></form>
     <p id="scope"></p>
     <p id="query-warning" class="cj-caution">분해하면 방어구 자체가 사라집니다. 남길 장비가 아직 있는지 확인하고 먼저 잠가 두세요.</p>
     <div id="query-list"></div>
@@ -142,7 +146,7 @@
     <p id="query-guard">현재 DIM에서 잠금·장착·로드아웃·태그·메모가 있는 장비는 검색에서 빠집니다.</p>
   </dialog>
   <dialog class="cj-modal" id="rules" aria-labelledby="rules-title" closedby="any">
-    <form method="dialog"><h2 id="rules-title">판정 기준</h2><button class="cj-btn">닫기</button></form>
+    <form method="dialog"><h2 id="rules-title">판정 기준</h2><button class="cj-btn">닫기 <kbd>Esc</kbd></button></form>
     <p>프리즘에서 쓰는 경이 직업 아이템을 직업과 두 정신이 모두 같은 것끼리 묶습니다. 한쪽만 같거나 직업이 다르면 별개입니다.</p>
     <dl>
       <div><dt class="keep">남김</dt><dd>S는 특정 전투의 핵심, A는 실전에서 효과를 꾸준히 살리기 좋은 조합입니다. 도감에 저장했거나 등록된 빌드에서 쓰는 조합도 한 개는 남깁니다.</dd></div>
@@ -156,7 +160,7 @@
     <p><strong>헌터 PvE S</strong>처럼 직업과 활동별 등급을 함께 검색할 수 있습니다. <strong>B등급</strong>으로 검색하면 현재 보관 기준의 조건부 조합을 찾습니다. 한쪽 정신이 같고 같은 상황에 더 잘 맞는 보유 장비가 있으면 비교 링크가 나옵니다.</p>
     <p>직접 지정한 남김·보류와 잠금·장착·로드아웃·즐겨찾기·유지 표시를 보호합니다. 같은 조합 중 남길 장비는 직접 남김, 사용·보호 상태, 장비 단계, 걸작 단계, 에너지, 전투력 순으로 비교합니다. 조건이 같으면 번호가 작은 쪽을 남깁니다.</p>
     <p>전체 판정의 <strong>DIM에서 찾기</strong>에는 중복 여분만 들어갑니다. ‘분해 고려’는 상세에서 한 개씩 확인하세요. 파일을 받은 뒤 바뀐 상태와 개조 부품, 장식도 직접 확인하세요.</p>
-    <p class="cj-sub">자료 출처 · <a href="../#s=4">정신 조합 도감</a> · <a href="https://github.com/DestinyItemManager/DIM/wiki/Organizer" target="_blank" rel="noopener noreferrer">DIM 파일 안내</a> · <a href="https://github.com/DestinyItemManager/DIM/wiki/Item-Search" target="_blank" rel="noopener noreferrer">DIM 검색법</a></p>
+    <p class="cj-sub">자료 출처 · <a href="../#s=4">경이 방어구 도감</a> · <a href="https://github.com/DestinyItemManager/DIM/wiki/Organizer" target="_blank" rel="noopener noreferrer">DIM 파일 안내</a> · <a href="https://github.com/DestinyItemManager/DIM/wiki/Item-Search" target="_blank" rel="noopener noreferrer">DIM 검색법</a></p>
   </dialog>
 </body>
 </html>

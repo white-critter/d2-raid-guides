@@ -30,7 +30,7 @@
   <script src="../assets/gear-links.js?v=20261223f" defer></script>
   <script src="./data.js?v=20261222a" defer></script>
   <script src="../assets/armor-plan.js?v=20261223a" defer></script>
-  <script src="../assets/armor.js?v=20261223a" defer></script>
+  <script src="../assets/armor.js?v=20261223a" defer onerror="document.getElementById('recs').textContent='방어구 세트를 불러오지 못했습니다. 새로고침해 보세요.';document.getElementById('plan').hidden=document.getElementById('all').hidden=true"></script>
 </head>
 <body class="arm">
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -45,11 +45,13 @@
         <a href="#pick">추천 조합</a>
         <a href="#all">세트 전체</a>
         <a href="#help">보는 법·출처</a>
-        <a href="../exotic-armor/">경이 방어구</a>
-        <a href="../weapons/">무기·퍽 도감</a>
-        <a href="../builds/">빌드 목록</a>
       </nav>
-      <div class="fgroup arm-class" role="group" aria-label="그림으로 볼 직업" id="classes"></div>
+      <div class="fgroup arm-class" role="group" aria-label="그림으로 볼 직업" title="세트 그림과 세트 직접 맞추기에 쓸 직업" id="classes"></div>
+      <nav class="topbar-links" aria-label="다른 도구">
+        <a href="../weapons/" class="hub-back-link">무기·퍽</a>
+        <a href="../exotic-armor/" class="hub-back-link">경이 방어구</a>
+        <a href="../builds/" class="hub-back-link">빌드</a>
+      </nav>
     </div>
   </header>
 
@@ -67,8 +69,8 @@
           <div class="fit-inputs">
             <label>직업 <select id="fit-job"></select></label>
             <label>경이 방어구 <select id="fit-item"></select></label>
-            <label>첫 두 칸 <select id="fit-first"></select></label>
-            <label>나머지 두 칸 <select id="fit-other"></select></label>
+            <label>세트 1 (두 칸) <select id="fit-first"></select></label>
+            <label>세트 2 (나머지 두 칸) <select id="fit-other"></select></label>
           </div>
           <div id="fit-pair"></div>
           <div id="fit-stats" hidden></div>
@@ -80,6 +82,7 @@
         </div>
       </details>
       <div id="recs"></div>
+      <noscript><p class="arm-empty">추천 조합과 세트 목록은 스크립트로 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
       <div class="arm-type">
         <h3>능력치는 이 네 유형으로</h3>
         <p>세트를 정했으면 방어구 유형을 봅니다. 이지스 시트는 거의 모든 세트에 무기 능력치가 붙는 유형을 권합니다.</p>
@@ -120,7 +123,8 @@
             <li><a href="#plan">세트 직접 맞추기</a>에서 직업과 경이 방어구를 고르세요. 직업 아이템은 정신 두 개도 고를 수 있습니다. 장비 그림을 누르면 효과와 획득처로 이동합니다.</li>
             <li>2세트를 이미 하나 쓰고 있으면, 세트 전체에서 <strong>2세트 효과만</strong>을 눌러 나머지 두 칸을 고릅니다.</li>
             <li>세트 이름 아래의 획득처에서 모읍니다.</li>
-            <li>☆을 누르면 구성이 이 브라우저의 즐겨찾기에 남습니다. 다른 사람에게는 ‘구성 링크 복사’로 보내세요.</li>
+            <li>☆을 누르면 세트나 구성이 이 브라우저의 즐겨찾기에 남습니다. 공략 목록 첫 화면이나 통합 검색의 즐겨찾기에서 다시 여세요. 다른 사람에게는 ‘구성 링크 복사’로 보내세요.</li>
+            <li>‘/’를 누르면 세트 검색창으로 갑니다.</li>
           </ol>
           <h3>목적지 세트 모으기</h3>
           <p>목적지에서 나오는 세트는 레이드 없이 모을 수 있습니다. 획득처에 ‘잊혀진 구역’이 적힌 세트의 5단계 방어구는 두 가지 방법으로 얻습니다. 케플러·무법지대 세트와 광택은 표에 적힌 곳에서 얻습니다.</p>
@@ -147,9 +151,9 @@
         <div>
           <h3>자료 출처</h3>
           <ul>
-            <li><a href="https://www.bungie.net/7/en/Destiny" target="_blank" rel="noopener noreferrer">번지 공식 매니페스트</a>: 이름·효과 문구·그림 (버전 <span data-ver></span>)</li>
+            <li><a href="https://www.bungie.net/7/en/Destiny" target="_blank" rel="noopener noreferrer">번지 공식 매니페스트</a>: 이름·효과 문구·그림<span data-ver></span></li>
             <li><a href="https://help.bungie.net/hc/en-us/articles/50100493304468--13-Monument-of-Triumph-FAQ" target="_blank" rel="noopener noreferrer">번지 도움말, 업적의 기념비 FAQ</a>: 세트 보너스 규칙</li>
-            <li><a href="https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/" target="_blank" rel="noopener noreferrer">Aegis의 Endgame Analysis 시트</a>: 등급·수치·역할별 우선순위 (<span data-sheet></span> 갱신분)</li>
+            <li><a href="https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/" target="_blank" rel="noopener noreferrer">Aegis의 Endgame Analysis 시트</a>: 등급·수치·역할별 우선순위<span data-sheet></span></li>
             <li><a href="https://gamerant.com/destiny-2-best-armor-set-bonuses-to-use/" target="_blank" rel="noopener noreferrer">GameRant, 추천 세트 조합</a>과 <a href="https://gamerant.com/destiny-2-armor-set-bonuses/" target="_blank" rel="noopener noreferrer">세트 56종 획득처</a></li>
             <li><a href="https://gamingpromax.com/destiny-2-best-armor-set-bonuses/" target="_blank" rel="noopener noreferrer">GamingProMax, PvE·PvP 추천 세트</a></li>
             <li><a href="https://epiccarry.com/blogs/destiny-2-monument-of-triumph-build-crafting-guide/" target="_blank" rel="noopener noreferrer">Epiccarry, 빌드 안내</a>: 잔혹한 일렉트럼 추천 근거 (업데이트 첫날 나온 글)</li>
@@ -159,7 +163,5 @@
       </div>
     </section>
   </main>
-
-  <noscript><p class="arm-empty">추천 조합과 세트 목록은 스크립트로 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 </body>
 </html>

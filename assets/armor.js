@@ -5,8 +5,8 @@
   const D = window.D2_ARMOR;
   const $ = (id) => document.getElementById(id);
   if (!D || !window.D2Site) {
-    $("status").textContent = $("recs").textContent = "방어구 세트를 불러오지 못했습니다. 새로고침해 보세요.";
-    $("plan").hidden = true;
+    $("recs").textContent = "방어구 세트를 불러오지 못했습니다. 새로고침해 보세요.";
+    $("plan").hidden = $("all").hidden = true;
     return;
   }
   const ICON = "https://www.bungie.net/common/destiny2_content/icons/";
@@ -30,7 +30,8 @@
   const piece = (s, slot, size) =>
     `<img src="${ICON}${s.i[cls][slot][1]}" title="${esc(s.i[cls][slot][0])}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" data-piece="${s.h}.${slot}" />`;
   const drawClass = () => {
-    $("classes").innerHTML = CLASSES.map((n, i) => `<button type="button" class="fchip" data-class="${i}" aria-pressed="${i === cls}">${n}</button>`).join("");
+    $("classes").innerHTML = '<span class="fgroup-label" aria-hidden="true">그림</span>' +
+      CLASSES.map((n, i) => `<button type="button" class="fchip" data-class="${i}" aria-pressed="${i === cls}">${n}</button>`).join("");
     for (const el of document.querySelectorAll("[data-piece]")) {
       const [h, slot] = el.dataset.piece.split(".");
       const [name, icon] = bySet.get(Number(h)).i[cls][slot];
@@ -51,7 +52,7 @@
         return `<div class="wear" style="--n:${n}"><div class="wear-row">${mine.map((i) => piece(bySet.get(h), i, 66)).join("")}</div><p>${setName(h)}<span class="wear-n">${n}세트 ${gradeOf(h, n)}</span></p></div>`;
       })
       .join("");
-    return `<article class="rec"><h4>${esc(r.t)} <button type="button" class="link-btn" data-fit="${r.wear.map(x => x[0]).join(",")}">직접 맞추기</button></h4>
+    return `<article class="rec"><div class="rec-head"><h4>${esc(r.t)}</h4><button type="button" class="link-btn" data-fit="${r.wear.map(x => x[0]).join(",")}" aria-label="${esc(r.t)} 직접 맞추기">직접 맞추기</button></div>
       <div class="loadout">${wear}<div class="wear wear-exo" style="--n:1"><div class="wear-row"><span></span></div><p>경이</p></div></div>
       <p class="rec-why">${esc(r.why)}</p><p class="rec-tip">${esc(r.tip)}</p>
       <div class="rec-alt"><h5>다른 선택</h5><ul>${r.alt.map(([h, n, why]) => `<li>${setName(h, ` ${n}세트`)}${gradeOf(h, n)}<span>${esc(why)}</span></li>`).join("")}</ul></div>
@@ -79,7 +80,7 @@
     .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
       .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}
       <div class="set-actions">${D2Site.pin("s/" + s.h, s.n)}${D2Site.share("#s" + s.h, s.n)}
-      <button type="button" class="link-btn" data-fit="${s.h}">맞춰 보기</button></div></th>${s.b.map(cell).join("")}</tr>`)
+      <button type="button" class="link-btn" data-fit="${s.h}" aria-label="${esc(s.n)} 맞춰 보기">맞춰 보기</button></div></th>${s.b.map(cell).join("")}</tr>`)
     .join("");
 
   /* ── 거르기·정렬 ─────────────────────────────────────────── */
@@ -91,6 +92,8 @@
     cells: [...$(`s${s.h}`).querySelectorAll("td")],
     ...D2Site.searchable([s.n, s.en, s.c, s.src, ...s.i.flat().map(i => i[0]),
       ...s.b.flatMap((b) => [b.p, b.d, ...b.x, ...b.t])].join("|")),
+    // 초성은 짧아서 설명문 아무 데나 걸린다. 이름·분류·획득처·효과 이름에서만 찾는다.
+    cho: D2Site.searchable([s.n, s.c, s.src, ...s.b.map((b) => b.p)].join("|")).cho,
   }));
   const DEFAULTS = { n: "", tag: "", c: "", o: "g", q: "" };
   const FILTERS = [
@@ -116,7 +119,12 @@
   }
   const plan = window.D2ArmorPlan?.({ bySet, classes: CLASSES, getClass: () => cls, updateClass, updateURL, grade, fx });
   if (!plan) {
-    $("plan").innerHTML = "<summary>세트 맞추기를 불러오지 못했습니다. 새로고침해 보세요.</summary>";
+    // 접기 상자째 두면 눌러도 빈 칸만 열린다. 안내 한 줄로 바꾼다.
+    const note = document.createElement("p");
+    note.id = "plan";
+    note.className = "arm-fail";
+    note.textContent = "세트 맞추기를 불러오지 못했습니다. 새로고침해 보세요.";
+    $("plan").replaceWith(note);
     for (const button of document.querySelectorAll("[data-fit]")) button.hidden = true;
   }
   let search = location.search;
@@ -129,8 +137,18 @@
   }
   // 줄을 새로 만들지 않고 옮긴다. 펼쳐 둔 설명과 초점이 그대로 남는다.
   const move = "moveBefore" in Element.prototype ? (el) => tbody.moveBefore(el, null) : (el) => tbody.append(el);
+  // 거르기 줄 바로 아래로 옮긴다. 아래의 ResizeObserver는 이동보다 늦게 올 수 있어 직전에 높이를 다시 잰다.
+  const show = (el) => {
+    document.documentElement.style.setProperty("--bar-h", `${bar.offsetHeight}px`);
+    document.body.style.setProperty("--filters-h", `${$("filters").offsetHeight}px`);
+    el.scrollIntoView({ block: "start", behavior: "instant" });
+  };
+  // 표 중간을 보고 있으면 표 시작이 거르기 줄보다 위에 있다.
+  const inside = () => tbody.getBoundingClientRect().top < $("filters").getBoundingClientRect().bottom - 1;
   let order = "";
+  let visible = "";
   const apply = (filterChanged = false) => {
+    const before = filterChanged && inside();
     let shown = 0;
     for (const r of rows) {
       const hit = r.s.b.map((b) => (!S.n || String(b.n) === S.n) && (!S.tag || b.t.includes(S.tag)));
@@ -144,6 +162,9 @@
     const sig = next.map((r) => r.s.h).join();
     if (sig !== order) next.forEach((r) => move(r.el));
     order = sig;
+    const list = next.filter((r) => !r.el.hidden).map((r) => r.s.h).join();
+    const changed = list !== visible;
+    visible = list;
     $("empty").hidden = shown > 0;
     $("status").textContent = `${shown}종, ${S.o === "g" ? `${S.n ? `${S.n}세트 ` : ""}등급순` : "이름순"}`;
     $("chips").innerHTML = FILTERS.map(
@@ -154,6 +175,10 @@
     if (filterChanged && /^#s\d+$/.test(location.hash) && $(location.hash.slice(1))?.hidden)
       history.replaceState(null, "", "#all");
     updateURL();
+    // 표 중간에서 보이는 줄이 바뀌면 첫 줄로 간다. 그대로 두면 결과가 거르기 줄 뒤에 가리거나 목록 끝부터 보인다.
+    // 브라우저가 남은 줄을 붙잡으며 화면을 먼저 옮기기도 해서 바꾸기 전 위치도 본다.
+    if (filterChanged && changed && (before || inside()))
+      show(tbody.querySelector("tr:not([hidden])") || $("empty"));
   };
   // 추천에서 세트 이름을 눌렀는데 거르기에 가려져 있으면 거르기를 푼다
   const reveal = () => {
@@ -163,7 +188,7 @@
       Object.assign(S, DEFAULTS);
       apply();
     }
-    el.scrollIntoView();
+    show(el);
   };
 
   document.addEventListener("click", (ev) => {
@@ -236,8 +261,9 @@
   }).observe(bar);
   addEventListener("load", () => setTimeout(align, 50));
   addEventListener("scrollend", () => (align(), (aligned = true)), { once: true });
-  document.querySelector("[data-ver]").textContent = D.ver;
-  document.querySelector("[data-sheet]").textContent = D.sheet;
+  // 자료가 오지 않았을 때 빈 괄호가 남지 않도록 괄호까지 여기서 넣는다.
+  document.querySelector("[data-ver]").textContent = ` (버전 ${D.ver})`;
+  document.querySelector("[data-sheet]").textContent = ` (${D.sheet} 갱신분)`;
   drawClass();
   apply();
   setTimeout(reveal);

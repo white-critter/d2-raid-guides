@@ -52,8 +52,9 @@
         <input id="q" type="search" placeholder="무기·퍽 이름 (초성 ㅂㅂㅇㄴㅊ)" autocomplete="off" spellcheck="false" enterkeyhint="search" />
       </div>
       <div class="topbar-links">
-        <a href="./" class="hub-back-link" data-help>보는 법·출처</a>
+        <button type="button" class="hub-back-link" data-help aria-haspopup="dialog">보는 법·출처</button>
         <a href="../armor/" class="hub-back-link">방어구 세트</a>
+        <a href="../exotic-armor/" class="hub-back-link">경이 방어구</a>
         <a href="../builds/" class="hub-back-link">빌드</a>
       </div>
     </div>
@@ -63,7 +64,7 @@
 
   <main id="main-content" class="dex-main">
     <div class="dex-list-wrap">
-      <p class="dex-count" id="status" role="status"></p>
+      <p class="dex-count" id="status" role="status" tabindex="-1"></p>
       <ul class="dex-list" id="list"></ul>
     </div>
     <article class="dex-detail" id="dex-detail" tabindex="-1" aria-live="off"></article>
@@ -102,17 +103,18 @@
     <div class="dex-help">
       <h2>보는 법</h2>
       <ul>
-        <li><strong>무기</strong>를 고르면 3번·4번 칸에 나올 수 있는 퍽이 전부 나오고, 추천 퍽은 맨 위에 수치까지 펼쳐져 있습니다.</li>
+        <li><strong>무기</strong>를 고르면 3번·4번 칸에 나올 수 있는 퍽이 전부 나오고, 추천 퍽은 맨 위에 수치까지 펼쳐져 있습니다. 나머지 퍽은 줄을 누르면 수치가 펼쳐집니다.</li>
         <li><strong>퍽</strong> 탭에서는 모든 퍽의 수치를 용도별로 훑어보고, 그 퍽이 붙는 무기로 바로 넘어갈 수 있습니다.</li>
         <li><strong>내 무기 판정</strong> 탭은 DIM에서 받은 무기 파일을 읽어 남길 것과 갈 것을 나눠 줍니다. 사용법은 그 화면에 있습니다.</li>
         <li>무기·퍽 이름과 초성, 무기군, 원소, 획득처를 검색할 수 있습니다. ‘태양 핸드 캐논’처럼 단어를 띄어 쓰면 두 조건을 함께 찾습니다.</li>
+        <li><kbd>/</kbd>로 검색창에 가고, <kbd>↓</kbd>와 <kbd>↑</kbd>로 목록을 이동하고, <kbd>Enter</kbd>로 엽니다.</li>
         <li><strong>3·4번 퍽 조합 찾기</strong>에서 한 칸을 고르면 같은 출시 버전의 다른 칸에 있는 퍽만 남습니다. 과거 버전도 포함하므로 상세의 출시와 획득처를 확인하세요.</li>
         <li>‘재구성 + 미끼와 스위치’처럼 두 이름을 한꺼번에 검색해도 됩니다. 두 순서가 모두 가능하면 따로 표시합니다. 원하는 조합을 누르거나, 첫 조합은 Enter로 여세요.</li>
         <li>등급과 퍽은 버전마다 다릅니다. 같은 시즌에 나온 무기는 기원 속성이나 숙련자 표기로 구분하세요.</li>
-        <li>추천표에 여러 출시판의 퍽이 함께 실린 경우 <strong>다른 버전의 추천 퍽</strong>을 누르면 해당 퍽이 있는 버전과 칸이 열립니다. 현재 선택한 버전의 판정에는 섞이지 않습니다.</li>
+        <li>추천표에 여러 출시 버전의 퍽이 함께 실린 경우 <strong>다른 버전의 추천 퍽</strong>을 누르면 해당 퍽이 있는 버전과 칸이 열립니다. 현재 선택한 버전의 판정에는 섞이지 않습니다.</li>
         <li><a href="?q=쥴+판매+후보">쥴 판매 후보</a>는 번지의 이상한 장비 품목에 등록된 전설 무기입니다. 실제로 판매하는 무기와 퍽은 주마다 달라집니다. ‘쥴 (이지스 시트)’은 추천표에서 확인한 별도 획득 정보입니다.</li>
         <li>‘고정 퍽’으로 검색하면 <a href="#w=4209476803">전설 크보스토브 7G-02</a>처럼 3·4번 칸에 여러 후보가 고정된 무기만 찾을 수 있습니다. 각 칸에서 쓸 퍽을 하나씩 고르세요.</li>
-        <li>☆을 누르면 해당 버전이나 퍽이 즐겨찾기에 저장됩니다. 목록 첫 화면 또는 통합 검색의 즐겨찾기에서 다시 여세요.</li>
+        <li>☆을 누르면 해당 버전이나 퍽이 즐겨찾기에 저장됩니다. 공략 목록 첫 화면이나 통합 검색의 즐겨찾기에서 다시 여세요.</li>
         <li>경이 방어구의 고유 특성과 획득처는 <a href="../exotic-armor/">경이 방어구 도감</a>에서 찾을 수 있습니다.</li>
       </ul>
       <h2>표시 뜻</h2>
@@ -120,6 +122,8 @@
         <div><dt><span class="grade" data-g="S">S</span> ~ <span class="grade" data-g="F">F</span></dt><dd>엔드게임 PvE 등급입니다. 측정한 점수가 아니라 이지스 시트 제작자 한 사람의 평가입니다. 표시가 없으면 시트에 없는 무기·퍽입니다.</dd></div>
         <div><dt><span class="mark mark-pick">추천</span></dt><dd>이지스 시트가 그 무기에 고른 PvE 퍽입니다.</dd></div>
         <div><dt><span class="mark mark-pve">PvE 3</span> <span class="mark mark-pvp">PvP 2</span></dt><dd>DIM 커뮤니티 추천 목록에서 그 퍽을 꼽은 추천 글 수입니다. 많을수록 여러 사람이 골랐다는 뜻입니다.</dd></div>
+        <div><dt><span class="mark mark-own">내 퍽</span> <span class="mark mark-own">선택</span></dt><dd>내 무기에 붙어 있는 퍽, 조합 찾기에서 고른 퍽입니다.</dd></div>
+        <div><dt><span class="mark mark-off">칸 확인 필요</span></dt><dd>넣은 파일만으로는 어느 칸의 퍽인지 알 수 없는 경우입니다. 게임에서 확인하세요.</dd></div>
         <div><dt><span class="perk-plus">강화</span></dt><dd>강화 속성일 때의 값입니다. 적힌 항목만 바뀌고 나머지는 기본 효과와 같습니다.</dd></div>
       </dl>
       <h2>알아 둘 점</h2>

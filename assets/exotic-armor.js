@@ -5,6 +5,7 @@
   const $ = (id) => document.getElementById(id);
   if (!D || !window.D2Site) {
     $("item-title").textContent = "경이 방어구 도감을 불러오지 못했습니다. 새로고침해 보세요.";
+    document.documentElement.classList.add("load-failed");
     return;
   }
   const { buildExotics: builds = {}, exoticQuests: quests = {}, exoticWeapons: weapons = {} } = window.D2_LINKS || {};
@@ -272,8 +273,8 @@
       $("list").innerHTML = `<li class="ea-none">조건에 맞는 방어구가 없습니다.${other}</li>`;
       const hint = state.fav && !favorites.size ? "장비를 열고 별을 눌러 여기에 저장하세요." : "검색어나 부위, 쓰임을 바꿔 보세요.";
       $("detail").innerHTML = `<div class="ea-none"><h2 id="item-title">${state.fav && !favorites.size ? "즐겨찾기가 비어 있습니다" : "검색 결과가 없습니다"}</h2>
-        <p>${hint}</p><button type="button" class="link-btn" data-reset>모든 방어구 보기</button></div>`;
-      document.title = "검색 결과 없음 | 경이 방어구 도감";
+        <p>${hint}</p><button type="button" class="link-btn" data-reset>거르기·검색 모두 지우기</button></div>`;
+      document.title = "검색 결과 없음 | 경이 방어구 도감 | 데스티니 가디언즈";
     }
   }
   function reveal(link) {
@@ -778,7 +779,7 @@
   }
   function detail() {
     const a = selected;
-    document.title = `${a.n} | 경이 방어구 도감`;
+    document.title = `${a.n} | 경이 방어구 도감 | 데스티니 가디언즈`;
     const references = `<aside>${acquisition(a)}<section id="related">${related(a)}</section></aside>`;
     // 직업 아이템만 남으면 세 장비 아래에서 추천을 고른다. 설명을 내려 읽는 중에도 전환할 수 있다.
     if (picksInList) {
@@ -888,7 +889,7 @@
     try {
       localStorage.setItem(PAIR_KEY, JSON.stringify([...savedPairs]));
     } catch {
-      notice = "브라우저 저장이 차단되어 현재 화면에서만 변경됩니다.";
+      notice = "이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요.";
     }
     syncPairs();
     $("pair-notice").textContent = notice;
@@ -909,7 +910,7 @@
     try {
       localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
     } catch {
-      notice = "브라우저 저장이 차단되어 현재 화면에서만 변경됩니다.";
+      notice = "이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요.";
     }
     // 즐겨찾기만 보는 중에도 끈 장비를 그대로 둔다. 같은 단추로 되돌릴 수 있고,
     // 목록에서는 다음에 거르거나 정렬할 때 빠진다.
@@ -920,11 +921,11 @@
     row.innerHTML = favoriteName(selected);
     D2Site.announce(notice || (save ? "즐겨찾기에 추가했습니다." : "즐겨찾기에서 뺐습니다."));
   }
-  function copyLink() {
+  function copyLink(button) {
     // 즐겨찾기나 검색 조건이 다른 사람의 도감에 영향을 주지 않도록 장비와 조합만 보낸다.
     const { a, l, r } = state;
     const link = new URL(url({ a, l, r }), location.href.split(/[?#]/)[0]).href;
-    D2Site.copy(link);
+    D2Site.copy(link, button);
   }
 
   $("q").addEventListener("input", (e) => filter({ q: e.target.value }));
@@ -985,7 +986,7 @@
     else if (el.id === "open-pairs") comparePairs();
     else if (el.id === "save-pair") togglePair();
     else if ("save" in data) toggleFavorite();
-    else if ("copy" in data) copyLink();
+    else if ("copy" in data) copyLink(el);
     else if (data.pair) changePair(...data.pair.split(",").map(Number));
     else if ("photo" in data) {
       $("viewer-title").textContent = selected.n + " · 착용 모습";

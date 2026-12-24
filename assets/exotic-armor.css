@@ -196,6 +196,7 @@
   .ea-actions span { font-size: 1.3rem; line-height: 1; }
   .ea-actions [aria-pressed="true"] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
   .ea-actions :is(button, a):hover { border-color: var(--accent-nav); background: var(--bg-elevated); text-decoration: none; }
+  .ea-actions button[data-copied] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
 
   /* 왼쪽에는 게임 설명과 실측값, 오른쪽에는 획득처와 실제로 쓰는 빌드를 둔다. */
   .ea-body, .ea-info { font-size: 1.125rem; line-height: 1.67; color: var(--ink-secondary); }
@@ -486,7 +487,7 @@
     background: var(--bg-rail);
     overscroll-behavior: contain;
   }
-  .ea dialog::backdrop { background: #040610dc; }
+  .ea dialog::backdrop { background: #040612cf; }
   .ea-bar {
     position: sticky;
     inset-block-start: 0;
@@ -688,8 +689,31 @@
   @media (max-width: 774px) {
     .ea .dex-detail { scrollbar-gutter: auto; }
   }
+  /* 자료를 기다리거나 받지 못했을 때의 한 줄. 고른 장비의 큰 제목은 .ea-hero 안에 있어 걸리지 않는다. */
+  .ea .dex-detail > #item-title {
+    inline-size: auto;
+    margin: 0;
+    padding: 28px var(--gutter);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-secondary);
+  }
+  .load-failed .ea .dex-detail > #item-title { display: none; }
+  .load-failed .ea .dex-detail:has(> #item-title)::before {
+    content: "불러오지 못했습니다. 새로고침해 보세요.";
+    display: block;
+    padding: 28px var(--gutter);
+    color: var(--danger-ink);
+    font-size: 1.0625rem;
+  }
   @media (forced-colors: active) {
     .ea [aria-current], .ea [aria-pressed="true"] { outline: var(--focus-ring) solid Highlight; outline-offset: -3px; }
+    /* 강제 색상에서는 포커스 테두리도 같은 색이다. 둘 다 안쪽에 그리는 목록에서는 포커스를 두 배로 굵게 그려 선택 표시와 구분한다. */
+    .ea :is(.dex-item, .ea-pick-list button):focus-visible {
+      outline-width: calc(2 * var(--focus-ring));
+      outline-offset: calc(-2 * var(--focus-ring));
+    }
     .ea-caption { background: Canvas; }
   }
 }

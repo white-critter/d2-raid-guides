@@ -671,7 +671,7 @@ def catalyst_goal(name, record):
     description = record["displayProperties"]["description"]
     if len(targets) == 1 and targets[0][1] == 1:
         # 제작·주입·획득 여부를 세는 기록. 직업 월도 등은 목표명이 ‘대상 처치’여도 삽입만 요구한다.
-        return "형성 또는 재형성으로 촉매제 적용" if targets[0][0] == "촉매제 재형성" else description
+        return "형성 또는 재형성으로 촉매제 적용" if targets[0][0] == "촉매제 재형성" or description == "촉매제 삽입" else description
     if name == "Necrochasm":
         return f"대영혼의 정수 누적 {targets[0][1]}개 (무기 획득에 쓴 정수 포함)"
     if name == "Rat King":

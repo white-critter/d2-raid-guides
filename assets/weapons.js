@@ -74,7 +74,17 @@
     if (!["g", "n", "r"].includes(out.s)) out.s = DEFAULTS.s;
     if (!["g", "n", "w"].includes(out.ps)) out.ps = DEFAULTS.ps;
     if (!Object.hasOwn(CALLS, out.c)) out.c = DEFAULTS.c;
-    for (const prop of ["p", "p3", "p4", "focus"]) if (!perkByEn.has(out[prop])) out[prop] = "";
+    for (const prop of ["p", "p3", "p4", "focus"]) {
+      if (perkByEn.has(out[prop])) continue;
+      // 이 탭에서 쓰는 조건이 말없이 풀리지 않게 알린다. 무기 번호도 틀렸으면 아래 안내가 덮는다
+      if (out[prop] && out.t === (prop === "focus" ? "p" : "w")) D2Site.announce("주소의 퍽을 찾지 못했습니다. 이름으로 검색해 보세요.");
+      out[prop] = "";
+    }
+    // 자료에서 빠진 번호를 그대로 두면 엉뚱한 첫 무기가 열린다
+    if (out.w && !byHash.has(out.w)) {
+      out.w = "";
+      if (out.t === "w") D2Site.announce("주소의 무기를 찾지 못했습니다. 이름으로 검색해 보세요.");
+    }
     if (out.t === "w" && !out.w && out.p3 && out.p4) out.w = findWeapons(out)[0]?.first.h || "";
     return out;
   };
@@ -247,6 +257,12 @@
   }
 
   /* ── 무기 목록 ───────────────────────────────────────────── */
+  // Tab은 고른 줄(없으면 첫 줄) 하나에만 선다. 나머지 줄은 ↑↓로 옮긴다
+  const roveList = () => {
+    $("list").querySelector('.dex-item[tabindex="0"]')?.setAttribute("tabindex", "-1");
+    const stop = $("list").querySelector(".dex-item[aria-current]") || $("list").querySelector(".dex-item");
+    if (stop) stop.tabIndex = 0;
+  };
   let listSig = null;
   let alternate = -1;
   const drawList = (list, emptyHtml) => {
@@ -255,7 +271,7 @@
     const rowLink = ({ w, versions, first }, v = first) => {
       const els = [...new Set(versions.map(x => x.el))]
         .map(e => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
-      return `<a class="dex-item" href="${esc(weaponLink(v.h))}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
+      return `<a class="dex-item" tabindex="-1" href="${esc(weaponLink(v.h))}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
         w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
         perk && picks(v, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(v.grade)}</a>`;
     };
@@ -280,6 +296,7 @@
       li.firstElementChild.setAttribute("aria-current", "true");
       D2Site.revealRow($("list"));
     }
+    roveList();
   };
 
   /* ── 무기 상세 ───────────────────────────────────────────── */
@@ -303,12 +320,12 @@
         // 추천 퍽은 펼쳐 둔다. 시트에 없는 무기는 커뮤니티 추천이 가장 많은 퍽을 펼친다.
         const open = r.chosen || r.own || pick || (!rec.length && top > 0 && r.e === top);
         const marks =
-          (r.chosen ? '<span class="mark mark-own">선택</span>' : "") +
-          (unsure.includes(r.p.id) ? '<span class="mark mark-off">칸 확인 필요</span>' :
-            r.own ? '<span class="mark mark-own">내 퍽</span>' : "") +
-          (pick ? '<span class="mark mark-pick">추천</span>' : "") +
-          (r.e ? `<span class="mark mark-pve">PvE ${r.e}</span>` : "") +
-          (r.v ? `<span class="mark mark-pvp">PvP ${r.v}</span>` : "") +
+          (r.chosen ? '<span class="mark mark-own" title="조합 찾기에서 고른 퍽">선택</span>' : "") +
+          (unsure.includes(r.p.id) ? '<span class="mark mark-off" title="넣은 파일만으로는 어느 칸의 퍽인지 알 수 없습니다. 게임에서 확인하세요">칸 확인 필요</span>' :
+            r.own ? '<span class="mark mark-own" title="내 무기에 붙어 있는 퍽">내 퍽</span>' : "") +
+          (pick ? '<span class="mark mark-pick" title="이지스 시트가 이 무기에 고른 PvE 퍽">추천</span>' : "") +
+          (r.e ? `<span class="mark mark-pve" title="이 퍽을 꼽은 DIM 커뮤니티 PvE 추천 글 수">PvE ${r.e}</span>` : "") +
+          (r.v ? `<span class="mark mark-pvp" title="이 퍽을 꼽은 DIM 커뮤니티 PvP 추천 글 수">PvP ${r.v}</span>` : "") +
           (r.off ? '<span class="mark mark-off">지금은 안 나옴</span>' : "");
         return `<details class="perk${r.own ? " is-own" : pick ? " is-pick" : ""}"${open ? " open" : ""}><summary>${img(r.p.ic, 34)}<span class="perk-name">${esc(
           r.p.n)}${grade(r.p.g)}</span><span class="perk-marks">${marks}</span><span class="perk-peek">${esc(
@@ -321,7 +338,7 @@
       v.dim && v.dim[m]
         ? `<ul class="combo">${v.dim[m].c
             .slice(0, 5)
-            .map(([a, b, n]) => `<li><span class="mark ${cls}">${label} ${n}</span><span>${esc(D.perks[a].n)} + ${esc(D.perks[b].n)}</span></li>`)
+            .map(([a, b, n]) => `<li><span class="mark ${cls}" title="이 조합을 꼽은 DIM 커뮤니티 ${label} 추천 글 수">${label} ${n}</span><span>${esc(D.perks[a].n)} + ${esc(D.perks[b].n)}</span></li>`)
             .join("")}</ul>`
         : "";
     const html = one("e", "PvE", "mark-pve") + one("v", "PvP", "mark-pvp");
@@ -459,11 +476,11 @@
       `<div class="wp-more">${combos(v)}<div class="wp-stack">${parts(v)}${originBox(v)}</div>${statBox(v)}</div>`
     );
   };
-  const drawHelp = () => {
+  const helpContent = () => {
     const t = $("help-template").content.cloneNode(true);
     t.querySelector("[data-ver-text]").textContent = `버전 ${D.ver}`;
     t.querySelector("[data-sheet-text]").textContent = D.sheet;
-    $("dex-detail").replaceChildren(t);
+    return t;
   };
 
   /* ── 퍽 도감 ─────────────────────────────────────────────── */
@@ -578,12 +595,18 @@
   const callOf = (x) => V.manual[x.row.id] || x.call;
   const setCall = (id, call) => {
     const top = $("dex-detail").scrollTop;
-    const byButton = $("dex-detail").contains(document.activeElement);
+    const on = document.activeElement;
+    const byButton = $("dex-detail").contains(on);
     if (V.manual[id] === call) delete V.manual[id];
     else V.manual[id] = call;
     setVault({});
     $("dex-detail").scrollTop = top;
     if (byButton) document.querySelector(`[data-call="${call}"]`)?.focus({ preventScroll: true });
+    else if (!on.isConnected) {
+      // 목록을 새로 그려 초점을 둔 줄이 없어졌다. 같은 무기로, 다른 판정으로 옮겨 갔으면 그 자리에 온 줄로 되돌린다
+      const rows = $("list").querySelectorAll(".dex-item");
+      ($("list").querySelector(`.dex-item[data-m="${id}"]`) || rows[Math.min(lastAt, rows.length - 1)] || $("status")).focus({ preventScroll: true });
+    }
   };
 
   const openVault = (rows, info) => {
@@ -593,6 +616,8 @@
     notice = "";
     saveVault();
     go({ ...DEFAULTS, t: "m" }, true);
+    // 누른 단추가 첫 화면과 함께 숨는다. 상세에 초점을 주면 ↑↓로 줄을 옮기지 못하므로 목록 바로 위로 보낸다
+    $("status").focus({ preventScroll: true });
   };
   const readFiles = async (files) => {
     if (!X) return D2Site.announce("무기 판정 기능을 불러오지 못했습니다. 새로고침해 보세요.");
@@ -604,8 +629,11 @@
     } catch (e) {
       notice = e instanceof X.FileError ? e.message : "파일을 읽지 못했습니다. DIM에서 무기 파일을 다시 받아 넣어 주세요.";
       if (!(e instanceof X.FileError)) console.error(e);
+      const on = document.activeElement;
       detailSig = null;
       go({ ...DEFAULTS, t: "m" });
+      // 요약을 새로 그리면 누른 단추도 바뀐다. 다시 고를 수 있게 같은 단추로 되돌린다
+      if (!on.isConnected) $("dex-detail").querySelector('[data-vault="pick"]')?.focus({ preventScroll: true });
     }
     $("vault-file").value = "";
   };
@@ -626,8 +654,10 @@
     if (what === "pick") $("vault-file").click();
     else if (what === "retry") render();
     else if (what === "demo") openVault(X.readDim(X.demoCsv(D)), { demo: true, file: "예시" });
-    else if (what === "home") go({ m: "" }, true);
-    else if (what === "save") download();
+    else if (what === "home") {
+      go({ m: "" }, true);
+      document.querySelector('[data-vault="home"]')?.focus();
+    } else if (what === "save") download();
     else if (what === "unjunk") {
       setVault({ manual: { ...V.manual, ...Object.fromEntries(strays().map((x) => [x.row.id, x.call])) } });
       document.querySelector('[data-vault="save"]')?.focus();
@@ -650,7 +680,7 @@
       if (!ev.repeat) setCall(S.m, call); // 길게 눌러도 켜졌다 꺼졌다 하지 않게
     } else if (step && (!$("dex-detail").contains(on) || on.matches("[data-call]")) && shown.length) {
       ev.preventDefault();
-      const at = shown.indexOf(S.m);
+      const at = shown.indexOf(S.m || on.dataset.m); // 검색창에서 ↓로 왔으면 고른 무기 없이 줄에 초점만 있다
       const next = at >= 0 ? at + step : !S.m ? 0 : step > 0 ? lastAt : lastAt - 1;
       go({ m: shown[Math.max(0, Math.min(shown.length - 1, next))] });
       const item = document.querySelector('.dex-item[aria-current="true"]');
@@ -754,7 +784,8 @@
       .filter((x) => x.call && callOf(x) === S.c && matchesText(x.search, S.q))
       .sort((p, q) => typeAt(p) - typeAt(q) || ko.compare(p.w ? p.w.n : p.row.n, q.w ? q.w.n : q.row.n) || q.level - p.level);
     shown = list.map((x) => x.row.id);
-    $("status").textContent = `${CALLS[S.c]} ${list.length}개${S.q ? ` (‘${S.q}’ 검색)` : ""}`;
+    // 예시 띠는 요약 화면에만 있어 무기를 고르면 사라진다. 늘 보이는 이 줄에도 적는다
+    $("status").innerHTML = `${V.demo ? "<b>예시 무기함</b> " : ""}${CALLS[S.c]} ${list.length}개${S.q ? ` (‘${esc(S.q)}’ 검색)` : ""}`;
     const sig = `m${S.c}|${list.map((x) => x.row.id + x.mark + (V.manual[x.row.id] ? "!" : "")).join()}|${list.length ? "" : S.q}`;
     if (sig !== listSig) {
       const same = listSig && listSig.startsWith(`m${S.c}|`);
@@ -766,7 +797,7 @@
             .map((x) => {
               const type = x.w ? x.w.t : "도감에 없음";
               const title = type === group ? "" : `<li class="dex-group">${esc((group = type))}</li>`;
-              return `${title}<li><a class="dex-item" href="#t=m&m=${x.row.id}" data-m="${x.row.id}">${img(x.v ? x.v.ic : "", 48) || '<span class="no-img"></span>'}<strong>${esc(
+              return `${title}<li><a class="dex-item" tabindex="-1" href="#t=m&m=${x.row.id}" data-m="${x.row.id}">${img(x.v ? x.v.ic : "", 48) || '<span class="no-img"></span>'}<strong>${esc(
                 x.w ? x.w.n + (x.up ? ` (${x.up})` : "") : x.row.n)}</strong><small>${x.a ? rolls(x) : "퍽 정보 없음"}</small><span class="item-why">${grade(x.grade)}<span>${V.manual[x.row.id] ? "직접 정함" : x.mark}</span></span></a></li>`;
             })
             .join("")
@@ -779,6 +810,7 @@
       if (a.dataset.m === S.m) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     }
+    roveList();
   };
 
   const renderVault = () => {
@@ -839,12 +871,14 @@
 
   /* ── 그리기 ──────────────────────────────────────────────── */
   let detailSig = null;
+  let detailTimer = 0;
   let perksSig = null;
   singleColumn.addEventListener("change", () => {
     perksSig = null;
     if (S.t === "p") render();
   });
   function render(searchChanged = false) {
+    clearTimeout(detailTimer); // 밀려 있던 옛 상세가 새 화면을 덮지 않게 한다
     body.dataset.view = S.t;
     if ($("q").value !== S.q) $("q").value = S.q;
     for (const a of document.querySelectorAll(".dex-views a")) {
@@ -864,7 +898,7 @@
         $("count-w").textContent = suggestions.weapons;
         $("count-p").textContent = suggestions.perks;
         $("status").textContent = suggestions.label;
-        document.title = suggestions.label + " | 무기·퍽 도감";
+        document.title = suggestions.label + " | 무기·퍽 도감 | 데스티니 가디언즈";
         if (S.t === "p") {
           perksSig = null;
           $("perks").innerHTML = suggestions.list + suggestions.detail;
@@ -898,14 +932,22 @@
       const hit = byHash.get(S.w);
       const sig = hit ? [S.w, S.p, S.p3, S.p4, selected.versions.map(v => v.h)].join("|") : ws.length ? "help" : "empty";
       if (sig !== detailSig) {
-        detailSig = sig;
-        if (hit) {
-          const [w, vi] = hit;
-          const v = w.v[vi];
-          $("dex-detail").innerHTML = `<div class="wp" data-el="${v.el}">${w.x ? exoticHtml(w, v) : legendaryHtml(w, v, null, selected.versions)}</div>`;
-        } else if (ws.length) drawHelp();
-        else $("dex-detail").innerHTML = '<p class="dex-empty">검색어나 무기 조건을 바꿔 보세요.</p>';
-        $("dex-detail").scrollTop = 0;
+        // 같은 무기·버전·조합을 다시 그릴 때(붙는 무기 보기, 뒤로 가기)는 읽던 자리를 지킨다
+        const [w0, , a0, b0] = (detailSig || "").split("|");
+        const top = hit && w0 === S.w && a0 === S.p3 && b0 === S.p4 ? $("dex-detail").scrollTop : 0;
+        const draw = () => {
+          detailSig = sig;
+          if (hit) {
+            const [w, vi] = hit;
+            const v = w.v[vi];
+            $("dex-detail").innerHTML = `<div class="wp" data-el="${v.el}">${w.x ? exoticHtml(w, v) : legendaryHtml(w, v, null, selected.versions)}</div>`;
+          } else if (ws.length) $("dex-detail").replaceChildren(helpContent());
+          else $("dex-detail").innerHTML = '<p class="dex-empty">검색어나 무기 조건을 바꿔 보세요.</p>';
+          $("dex-detail").scrollTop = top;
+        };
+        // 글자를 치는 동안에는 목록만 바로 바꾸고 상세는 입력이 잠깐 멈춘 뒤 그린다
+        if (searchChanged && hit && detailSig !== null) detailTimer = setTimeout(draw, 120);
+        else draw();
       }
       document.title = `${hit ? `${hit[0].n} | ` : ""}무기·퍽 도감 | 데스티니 가디언즈`;
     } else {
@@ -942,12 +984,13 @@
     } else if (d.w || d.m) {
       if (d.m) go({ m: d.m }, true);
       else go(S.t === "m" ? { ...DEFAULTS, w: d.w } : { t: "w", w: d.w }, true);
-      if (singleColumn.matches) {
-        $("dex-detail").scrollIntoView({ block: "start" });
-        $("dex-detail").focus({ preventScroll: true });
-      }
-    } else if (d.c) go({ c: d.c, m: "" }, true);
-    else if (d.call) setCall(S.m, d.call);
+      if (singleColumn.matches) $("dex-detail").scrollIntoView({ block: "start" });
+      // 키보드로 골랐으면(detail 0) 두 칸 배치에서도 상세로 옮겨 바로 내려 읽게 한다
+      if (singleColumn.matches || ev.detail === 0) $("dex-detail").focus({ preventScroll: true });
+    } else if (d.c) {
+      go({ c: d.c, m: "" }, true);
+      document.querySelector(`[data-c="${d.c}"]`)?.focus();
+    } else if (d.call) setCall(S.m, d.call);
     else if (d.level) {
       setVault({ level: d.level });
       document.querySelector(`[data-level="${d.level}"]`)?.focus();
@@ -960,13 +1003,23 @@
     } else if (d.ver) {
       go({ w: d.ver });
       document.querySelector(`[data-ver="${d.ver}"]`)?.focus();
-    } else if (d.perk) go({ ...DEFAULTS, p: D.perks[d.perk].en, w: S.w }, true);
-    else if ("help" in d) go(detailSig === "empty" ? { ...DEFAULTS } : { t: "w", w: "" }, true);
-    else if ("clearPerk" in d) go({ p: "" }, true);
-    else if ("clearQ" in d) go({ q: "" });
-    else if ("reset" in d) go({ ...DEFAULTS, t: S.t, w: S.w }, true);
-    else if (d.viewGo) go({ ...DEFAULTS, t: d.viewGo, q: S.q, w: S.w }, true);
-    else if (d.view && d.view !== S.t) go({ t: d.view, g: "", focus: "", m: "" }, true);
+    } else if (d.perk) {
+      go({ ...DEFAULTS, p: D.perks[d.perk].en, w: S.w }, true);
+      document.querySelector("[data-clear-perk]")?.focus();
+    } else if ("help" in d) D2Site.showHelp(helpContent());
+    else if ("clearPerk" in d) {
+      go({ p: "" }, true);
+      $("q").focus();
+    } else if ("clearQ" in d) {
+      go({ q: "" });
+      $("q").focus();
+    } else if ("reset" in d) {
+      go({ ...DEFAULTS, t: S.t, w: S.w }, true);
+      $("q").focus();
+    } else if (d.viewGo) {
+      go({ ...DEFAULTS, t: d.viewGo, q: S.q, w: S.w }, true);
+      $("q").focus();
+    } else if (d.view && d.view !== S.t) go({ t: d.view, g: "", focus: "", m: "" }, true);
   });
   $("q").addEventListener("input", () => go({ q: $("q").value, focus: "", ...(S.t === "m" ? { m: "" } : {}) }));
   $("q").addEventListener("keydown", (ev) => {
@@ -985,12 +1038,20 @@
       return;
     }
     if (ev.key !== "Enter") return;
+    if (S.t === "m" && !V && S.q) {
+      // 아직 고를 내 무기가 없으면 도감에서 찾는다. 규칙은 아래 ?q= 와 같다
+      const s = { ...DEFAULTS, q: S.q };
+      const found = findWeapons(s);
+      go(found.length ? { ...s, w: found[0].first.h } : findPerks(s).length ? { ...s, t: "p" } : s, true);
+      return;
+    }
     const first = document.querySelector(".dex-item");
     if (first && first.getAttribute("aria-current") !== "true") {
       go(S.t === "m" ? { m: first.dataset.m } : { w: first.dataset.w }, true);
     }
   });
   document.addEventListener("keydown", (ev) => {
+    if (ev.defaultPrevented) return; // 검색창의 ↓는 위에서 이미 줄로 옮겼다
     const on = document.activeElement;
     if (ev.isComposing || ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector("dialog[open]") ||
         (on.matches("input, textarea") && on.type !== "checkbox")) return;
@@ -1006,8 +1067,17 @@
     } else if (S.t === "m" && mine) vaultKey(ev, on);
   });
   addEventListener("popstate", () => {
+    const on = document.activeElement;
+    const was = S.t;
     S = readHash();
     render();
+    // ‘다른 버전의 추천 퍽’과 ‘퍽 도감’은 # 링크라 여기로 온다. 누르던 자리가 사라졌으면 새로 보이는 칸에 초점을 준다.
+    // 판정 화면은 상세에 초점이 있으면 ↑↓로 줄을 옮기지 못한다. ‘도감에서 보기’에서 돌아왔을 때도 보던 줄로 보낸다.
+    const gone = !on.getClientRects().length;
+    const stuck = S.t === "m" && was !== "m" && !singleColumn.matches && $("dex-detail").contains(on);
+    if (gone || stuck) {
+      (S.t === "p" ? $("perks") : S.t === "w" ? $("dex-detail") : !V ? $("vault-title") : $("list").querySelector(".dex-item[aria-current]") || $("status")).focus({ preventScroll: true });
+    }
   });
 
   // 다른 탭에서 목록을 지우거나 새 파일을 넣었으면 예전 자료로 덮어쓰지 않는다.

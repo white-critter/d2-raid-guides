@@ -112,8 +112,11 @@
     margin: 0;
   }
 
-  .rec h4 {
+  .rec > .rec-head {
     grid-column: 1 / -1;
+  }
+
+  .rec h4 {
     font-size: 1.34375rem;
     font-weight: 800;
     line-height: 1.35;
@@ -160,7 +163,7 @@
   }
 
   .wear-exo .wear-row > span {
-    border: 2px dashed var(--accent-goal-border);
+    border: var(--line-strong) dashed var(--accent-goal-border);
     background: var(--accent-goal-soft);
   }
 
@@ -313,6 +316,11 @@
     background: var(--bg-canvas);
   }
 
+  /* 붙어 있는 줄의 첫 줄은 scroll-padding 띠에 2px 걸쳐 있어, 포커스가 갈 때마다 문서가 2px씩 올라간다. */
+  .arm-filters :is(button, input) {
+    scroll-margin-block-start: -4px;
+  }
+
   .arm-search input {
     display: block;
     inline-size: 100%;
@@ -361,6 +369,12 @@
   .sets tr {
     scroll-margin-block-start: var(--filters-h); /* 상단 바 몫은 아래 modes 층의 scroll-padding 이 맡는다 */
     border-block-end: 1px solid var(--border-subtle);
+  }
+
+  /* 거꾸로 올라오는 포커스와 빈 안내도 거르기 줄 뒤에 숨지 않게 한다. */
+  .sets :is(a, button, summary),
+  .arm-empty {
+    scroll-margin-block-start: var(--filters-h);
   }
 
   .sets tr:target {
@@ -457,8 +471,9 @@
     color: var(--ink-primary);
   }
 
+  /* 더 흐리면 등급 글자부터 대비 4.5:1을 밑돈다. */
   .sets td.is-off {
-    opacity: 0.42;
+    opacity: 0.72;
   }
 
   .sets td.is-off:is(:hover, :focus-within) {
@@ -590,10 +605,16 @@
     }
   }
 
+  /* 더 좁으면 목차와 다른 도구 단추를 한 줄에 둬, 붙어 있는 바가 세 줄이 되지 않게 한다. */
+  @container armor-bar (inline-size < min(49rem, 900px)) {
+    .arm .topbar-inner { display: grid; grid-template-columns: 1fr auto; }
+    .arm .topbar-links { order: 9; }
+  }
+
   /* 좁거나 낮은 창에서 거르기까지 고정하면 세트 표를 밀 수 있는 자리가 부족하다. */
   @media (max-width: 620px), (max-height: 540px) {
     .arm-filters { position: static; }
-    .sets tr { scroll-margin-block-start: 0; }
+    .sets :is(tr, a, button, summary), .arm-empty { scroll-margin-block-start: 0; }
   }
 
   @media (max-width: 620px) {
@@ -619,14 +640,14 @@
 }
 
 @layer components {
-  .rec h4, .set-actions, .fit-preset, #fit-actions {
+  .rec-head, .set-actions, .fit-preset, #fit-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .fit-preset, .rec h4 { justify-content: space-between; }
-  .rec h4 button { font-size: 1.0625rem; }
+  .fit-preset, .rec-head { justify-content: space-between; }
+  .rec-head button { font-size: 1.0625rem; line-height: 1.35; }
   .set-actions { margin-block-start: 10px; }
   .set-actions .link-btn { font-size: 1rem; }
 
@@ -648,6 +669,8 @@
       font-weight: 540;
     }
   }
+  /* 카드 없이 글만 있으면 불러오지 못했다는 안내다. 다른 도구 화면의 실패 안내와 같은 색으로 보인다. */
+  #recs:not(:empty, :has(*)), .arm-fail { color: var(--danger-ink); }
   .arm-plan summary {
     padding: 13px 20px;
     color: var(--accent-nav);

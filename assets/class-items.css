@@ -86,7 +86,7 @@
   .cj-drop {
     margin-block: 28px 14px;
     padding: 28px 32px 32px;
-    border: 2px dashed var(--accent-nav-border);
+    border: var(--line-strong) dashed var(--accent-nav-border);
     border-radius: var(--radius);
     background: var(--bg-rail);
   }
@@ -116,6 +116,8 @@
     border: 1px solid var(--border-strong);
     overflow: hidden;
   }
+  /* 자료를 받기 전이나 받지 못했을 때 빈 카드 틀이 보이지 않게 한다. 자리는 위의 높이로 그대로 둔다. */
+  .cj #preview:empty { visibility: hidden; }
   .cj-hero {
     position: relative;
     min-block-size: clamp(190px, 23cqi, 240px);
@@ -181,7 +183,7 @@
   .cj-veil {
     position: fixed; inset: 18px; border-radius: var(--radius);
     display: grid; place-items: center; background: #0c1021ed; z-index: 100;
-    font-size: 1.6rem; font-weight: 740; pointer-events: none; border: 2px dashed var(--accent-goal);
+    font-size: 1.6rem; font-weight: 740; pointer-events: none; border: var(--line-strong) dashed var(--accent-goal);
   }
   /* 조합 목록은 장비 수를 판정별로, 상세는 보호된 사본까지 함께 보여 준다. */
   .cj .fchip { min-block-size: max(36px, 2.25rem); font-size: 1rem; }
@@ -306,7 +308,7 @@
     padding: 24px 30px 30px;
     scrollbar-width: thin;
   }
-  .cj-modal::backdrop { background: #07091cce; }
+  .cj-modal::backdrop { background: #040612cf; }
   .cj-modal form { padding-block-end: 13px; border-block-end: 1px solid var(--border-subtle); }
   .cj-modal h2 { font-size: 1.44rem; color: var(--ink-primary); }
   .cj-modal :is(p, label, #query-list > div) { margin-block-start: 16px; }
@@ -391,6 +393,10 @@
     .cj-drop, .cj-modal { padding: 18px; }
     .cj-drop button { padding: 9px 12px; }
     .cj .cj-modal dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  /* 스크립트를 끄면 예시 카드가 채워지지 않으므로 자리까지 없애 안내 문구가 바로 이어지게 한다. */
+  @media (scripting: none) {
+    .cj #preview { display: none; }
   }
   @media (forced-colors: active) {
     .cj [aria-current], .cj [aria-pressed="true"] { outline: var(--focus-ring) solid Highlight; outline-offset: -3px; }

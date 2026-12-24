@@ -3,8 +3,11 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const D = window.D2_EXOTIC_ARMOR, X = window.D2ClassJudge, site = window.D2Site;
+  // 판정 기준은 내용이 HTML에 다 있다. 자료를 받지 못해도 열리게 먼저 잇는다.
+  $("help").onclick = () => $("rules").showModal();
   if (!X?.evaluate || !D?.spirits || !site || !window.D2Csv) {
-    $("intro-msg").textContent = "판정 자료를 불러오지 못했습니다. 새로고침해 주세요.";
+    $("intro-msg").textContent = "판정 자료를 불러오지 못했습니다. 새로고침해 보세요.";
+    for (const btn of document.querySelectorAll("#drop button")) btn.disabled = true;
     return;
   }
   const { esc, shortSpirit, spiritRoll, spiritSummary, searchable, matchesText } = site;
@@ -307,7 +310,7 @@
       missing && `전체 목록 중 정신 미확인 ${missing}개`,
       data.rows.some(r => r.incomplete) && "일부 열을 확인할 수 없어 해당 장비를 보호합니다.",
       !builds && "빌드 자료를 불러오지 못했습니다.",
-      groups.some(g => !g.issue && !g.value) && "실전 평가가 누락되었습니다. 새로고침해 주세요.",
+      groups.some(g => !g.issue && !g.value) && "실전 평가가 누락되었습니다. 새로고침해 보세요.",
       !demo && view.call === "review" && "한 개뿐인 조합입니다. DIM 검색은 상세에서 한 개씩 확인하세요.",
     ].filter(Boolean);
     $("banner").textContent = notice || alerts.join(" · ");
@@ -533,7 +536,7 @@
     const previous = data?.at;
     const error = restore();
     if (!data || previous !== data.at) resetFilters();
-    showResults(error || (data ? "다른 창에서 변경한 판정을 반영했습니다." : "다른 창에서 목록을 지웠습니다."));
+    showResults(error || (data ? "다른 탭에서 바꾼 판정을 반영했습니다." : "다른 탭에서 목록을 지웠습니다."));
   }
   function savedChanged() {
     if (!data || demo) return;
@@ -608,7 +611,6 @@
   $("jobs").innerHTML = buttons({ "": "전체 직업" }, "job") + buttons(D.classes, "job");
   $("calls").innerHTML = buttons({ "": "전체 판정", ...names }, "call");
   for (const [key, [name]] of Object.entries(D.roles)) $("role").add(new Option(name, key));
-  $("help").onclick = () => $("rules").showModal();
   $("files").onclick = manage;
   $("find").onclick = () => searchInDim();
   $("queries").onclose = () => {

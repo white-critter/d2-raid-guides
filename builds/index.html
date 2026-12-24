@@ -42,12 +42,13 @@
       <div class="fgroup bld-class" role="group" aria-label="직업" id="classes"></div>
       <div class="dex-search" role="search">
         <label class="visually-hidden" for="q">빌드·경이·무기 이름 검색</label>
-        <input id="q" type="search" placeholder="가진 경이나 빌드 이름 (예: 유아론, 전광탄, ㅅㄴㅂ)" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        <input id="q" type="search" placeholder="경이·빌드 이름 (초성 ㅅㄴㅂ)" autocomplete="off" spellcheck="false" enterkeyhint="search" />
       </div>
       <div class="topbar-links">
-        <button type="button" class="hub-back-link bld-help" data-help aria-pressed="false">보는 법·출처</button>
+        <button type="button" class="hub-back-link bld-help" data-help aria-haspopup="dialog">보는 법·출처</button>
         <a href="../weapons/" class="hub-back-link">무기·퍽</a>
         <a href="../armor/" class="hub-back-link">방어구 세트</a>
+        <a href="../exotic-armor/" class="hub-back-link">경이 방어구</a>
       </div>
     </div>
   </header>
@@ -67,14 +68,13 @@
 
   <template id="help-template">
     <div class="dex-help">
-      <button type="button" class="link-btn" data-help>← 빌드로 돌아가기</button>
-      <h2>쓰는 법</h2>
+      <h2>보는 법</h2>
       <ul>
         <li>왼쪽에서 빌드를 고르면 오른쪽에 장비와 하위직업 구성이 모두 나옵니다.</li>
         <li>검색창에 <strong>가지고 있는 경이 이름</strong>을 넣으면 그 경이를 쓰는 빌드만 남습니다. 초성만 쳐도 됩니다.</li>
         <li><kbd>/</kbd>로 검색창에 가고, <kbd>↓</kbd>와 <kbd>↑</kbd>로 목록을 이동하고, <kbd>Enter</kbd>로 엽니다. <kbd>→</kbd>를 누르면 상세로 넘어갑니다.</li>
         <li>아이콘이나 이름을 누르면 게임 설명이 나옵니다. 무기와 세트 이름은 도감으로 이어집니다. 경이 방어구 아래의 <a href="../exotic-armor/">도감</a>을 누르면 해당 장비와 빌드에 쓰인 특성 조합을 볼 수 있습니다.</li>
-        <li>전설 방어구 네 부위의 세트가 정해진 빌드는 ‘이 구성으로 세트 맞추기’에서 세트별 효과를 비교하세요. ☆을 누르면 이 브라우저의 즐겨찾기에 빌드가 저장됩니다.</li>
+        <li>전설 방어구 네 부위의 세트가 정해진 빌드는 ‘이 구성으로 세트 맞추기’에서 세트별 효과를 비교하세요. ☆을 누르면 이 브라우저의 즐겨찾기에 빌드가 저장됩니다. 공략 목록 첫 화면이나 통합 검색의 즐겨찾기에서 다시 여세요.</li>
         <li><strong>DIM으로 열기</strong>를 누르면 이 빌드가 DIM 로드아웃 화면으로 열립니다. DIM에 로그인돼 있어야 하고, 저장하기 전에는 내 캐릭터가 바뀌지 않습니다. 없는 장비는 빈 칸으로 나오니 가진 것으로 바꿔 쓰세요.</li>
       </ul>
       <h2>알아 둘 점</h2>
