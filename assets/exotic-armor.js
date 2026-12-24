@@ -216,7 +216,7 @@
   function listRow(a) {
     const count = qty(a);
     const link = url({ ...state, a: a.h, ...pairFor(a) });
-    return `<li><a class="dex-item" href="${esc(link)}" data-a="${a.h}"${selected === a ? ' aria-current="true"' : ""}>
+    return `<li><a class="dex-item" href="${esc(link)}" data-a="${a.h}" tabindex="${selected === a ? 0 : -1}"${selected === a ? ' aria-current="true"' : ""}>
       ${img(a.ic, 48, true)}<strong>${favoriteName(a)}</strong>
       <small>${typeName(a)}</small>${count ? `<span class="ea-tally">빌드 ${count}</span>` : ""}</a></li>`;
   }
@@ -233,7 +233,7 @@
     picksInList = items.length > 0 && items.every(a => a.cols);
     document.querySelector(".dex-list-wrap > .ea-picks")?.remove();
     const total = counts.reduce((sum, n) => sum + n, 0);
-    for (const b of document.querySelectorAll("[data-filter]")) {
+    for (const b of document.querySelectorAll(".fchip[data-filter]")) {
       const { filter: k, value } = b.dataset;
       b.setAttribute("aria-pressed", value === undefined ? state[k] : state[k] === value);
       if (k === "c") b.querySelector("b").textContent = value ? counts[value] : total;
@@ -243,7 +243,15 @@
     $("count").innerHTML = `방어구 <b>${items.length}</b>종`;
     announce(`검색 결과 ${items.length}종`);
     const current = byId.get(state.a);
-    selected = current && items.includes(current) ? current : items[0];
+    // 직업 아이템만 남으면 마지막으로 고른 직업의 것부터 연다. 목록과 검색 순위는 그대로 둔다.
+    let mine;
+    if (picksInList && !state.q) {
+      try {
+        const job = localStorage.getItem(CLASS_KEY);
+        mine = items.find(a => D.classes[a.c] === job);
+      } catch { /* 저장이 차단되면 첫 행 */ }
+    }
+    selected = current && items.includes(current) ? current : mine || items[0];
     if (selected) {
       if (state.a !== selected.h) state.l = state.r = 0;
       Object.assign(state, { a: selected.h }, pairFor(selected, state.l, state.r));
@@ -302,7 +310,6 @@
           <a id="ea-fit" href="../armor/${esc(D2Site.outfit(a.c, a.h, [state.l, state.r]))}">세트 맞추기</a>
           <button type="button" data-copy><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></svg>링크 복사</button>
         </div>
-        <p class="ea-notice" role="status"></p>
       </div>
     </header>`;
   }
@@ -422,6 +429,8 @@
       query.delete("compare");
       history.replaceState(null, "", "#" + query);
     }
+    // 주소나 뒤로 가기로 열린 창은 돌아갈 단추가 없어 포커스가 문서 맨 앞으로 빠진다.
+    if (document.activeElement === document.body) ($("open-compare") || $("detail")).focus({ preventScroll: true });
   });
   function dialogFromURL() {
     if (!selected?.cols) return;
@@ -518,7 +527,7 @@
   }
   function showRolls(query = new URLSearchParams()) {
     statsClass = /^[0-2]$/.test(query.get("job")) ? Number(query.get("job")) : selected.c;
-    $("stats-lock").innerHTML = '<option value="">두 칸 모두 보기</option>' +
+    $("stats-lock").innerHTML = '<option value="">고정 안 함</option>' +
       ["l", "r"].map((key, i) => `<option value="${key}">${i ? "오른쪽" : "왼쪽"} · ${esc(D.spirits[state[key]].n)}</option>`).join("");
     statsDialog.showModal();
     resetRolls(query);
@@ -534,6 +543,7 @@
     if (statsDialog.open) return;
     const query = new URLSearchParams(location.hash.slice(1));
     if (query.has("stats")) syncURL();
+    if (document.activeElement === document.body) ($("find-stats") || $("detail")).focus({ preventScroll: true });
   });
   $("stats-filter").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -647,6 +657,7 @@
   });
   pairDialog.addEventListener("close", () => {
     if (!pairDialog.open && new URLSearchParams(location.hash.slice(1)).has("vs")) syncURL();
+    if (!pairDialog.open && document.activeElement === document.body) ($("open-pairs") || $("detail")).focus({ preventScroll: true });
   });
 
   function savedOptions(a) {
@@ -693,11 +704,11 @@
           <select id="saved-pairs" aria-label="${esc(a.n)}에 저장한 조합 불러오기">${savedOptions(a)}</select>
         </div>
       </div>
-      <p class="ea-explain"><span id="pair-notice" role="status"></span><span>실제 특성은 획득할 때 정해집니다. 각 칸에서 하나씩 골라 비교하세요.</span></p>
+      <p class="ea-explain"><span id="pair-notice" role="status"></span><span>실제 정신은 획득할 때 정해집니다. 각 칸에서 하나씩 골라 비교하세요.</span></p>
       <div class="ea-pair">${a.cols.map((col, i) => {
         const side = i ? "r" : "l";
         const id = state[side];
-        return `<div><label for="${side}">${i ? "오른쪽" : "왼쪽"} 특성</label>
+        return `<div><label for="${side}">${i ? "오른쪽" : "왼쪽"} 정신</label>
           <div class="ea-choice">${img(D.spirits[id].ic, 42)}
             <select id="${side}" data-spirit aria-describedby="sp-${side}">${col.map((n) =>
               `<option value="${n}"${n === id ? " selected" : ""}>${esc(D.spirits[n].n)}</option>`).join("")}</select>
@@ -706,8 +717,8 @@
       <div class="ea-roll">
         <span>기본 능력치</span>
         <span id="ea-roll-stats">${D2Site.spiritSummary(roll(state.l, state.r))}</span>
-        <button id="find-stats" class="link-btn" type="button" aria-haspopup="dialog">능력치로 찾기</button>
-        <button id="open-pairs" class="link-btn" type="button" aria-haspopup="dialog">두 조합 비교</button>
+        <span class="ea-roll-tools"><button id="find-stats" class="link-btn" type="button" aria-haspopup="dialog">능력치로 찾기</button>
+        <button id="open-pairs" class="link-btn" type="button" aria-haspopup="dialog">두 조합 비교</button></span>
       </div>
       <section id="ea-advice" aria-label="선택한 조합의 활용법">${advice(a)}</section>
       <div class="ea-pair ea-breakdown">${["l", "r"].map((side) =>
@@ -797,8 +808,14 @@
   function choose(row) {
     const a = byId.get(Number(row.dataset.a));
     if (a !== selected) {
-      $("list").querySelector("[aria-current]")?.removeAttribute("aria-current");
+      // Tab은 선택한 행 하나에만 서고, 행 사이는 방향키로 옮긴다.
+      const before = $("list").querySelector("[aria-current]");
+      if (before) {
+        before.removeAttribute("aria-current");
+        before.tabIndex = -1;
+      }
       row.setAttribute("aria-current", "true");
+      row.tabIndex = 0;
       selected = a;
       const choice = new URLSearchParams(row.hash.slice(1));
       Object.assign(state, { a: a.h }, pairFor(a, Number(choice.get("l")), Number(choice.get("r"))));
@@ -877,7 +894,9 @@
     $("pair-notice").textContent = notice;
   }
   function filter(change) {
-    Object.assign(state, { a: 0, l: 0, r: 0 }, change);
+    // 읽던 장비가 결과에 남아 있으면 그대로 둔다. 검색어를 새로 넣으면 맨 위 결과를 열고,
+    // 쓰임을 고르면 장비는 두고 정신 조합만 그 쓰임에 맞춰 다시 고른다.
+    Object.assign(state, "q" in change && change.q ? { a: 0, l: 0, r: 0 } : change.u ? { l: 0, r: 0 } : {}, change);
     render();
     syncURL();
   }
@@ -892,36 +911,20 @@
     } catch {
       notice = "브라우저 저장이 차단되어 현재 화면에서만 변경됩니다.";
     }
-    if (state.fav && !save) {
-      render();
-      syncURL();
-      ($("detail").querySelector("[data-save]") || $("detail")).focus({ preventScroll: true });
-    } else {
-      const button = $("detail").querySelector("[data-save]");
-      button.setAttribute("aria-pressed", save);
-      button.querySelector("span").textContent = save ? "★" : "☆";
-      const row = $("list").querySelector("[aria-current] strong");
-      row.innerHTML = favoriteName(selected);
-    }
-    if (notice) {
-      const message = $("detail").querySelector(".ea-notice");
-      if (message) message.textContent = notice;
-      else announce(notice);
-    }
+    // 즐겨찾기만 보는 중에도 끈 장비를 그대로 둔다. 같은 단추로 되돌릴 수 있고,
+    // 목록에서는 다음에 거르거나 정렬할 때 빠진다.
+    const button = $("detail").querySelector("[data-save]");
+    button.setAttribute("aria-pressed", save);
+    button.querySelector("span").textContent = save ? "★" : "☆";
+    const row = $("list").querySelector("[aria-current] strong");
+    row.innerHTML = favoriteName(selected);
+    D2Site.announce(notice || (save ? "즐겨찾기에 추가했습니다." : "즐겨찾기에서 뺐습니다."));
   }
-  async function copyLink() {
+  function copyLink() {
     // 즐겨찾기나 검색 조건이 다른 사람의 도감에 영향을 주지 않도록 장비와 조합만 보낸다.
     const { a, l, r } = state;
     const link = new URL(url({ a, l, r }), location.href.split(/[?#]/)[0]).href;
-    const message = $("detail").querySelector(".ea-notice");
-    try {
-      await navigator.clipboard.writeText(link);
-      message.textContent = "링크를 복사했습니다.";
-      setTimeout(() => { message.textContent = ""; }, 2300);
-    } catch {
-      message.innerHTML = `<label>링크를 직접 복사하세요<input type="text" readonly value="${esc(link)}" /></label>`;
-      message.querySelector("input").select();
-    }
+    D2Site.copy(link);
   }
 
   $("q").addEventListener("input", (e) => filter({ q: e.target.value }));

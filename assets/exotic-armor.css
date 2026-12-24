@@ -56,7 +56,13 @@
   .ea :is(.dex-item, .ea-photo, .ea-picture):focus-visible { outline-offset: -3px; }
   .ea .dex-detail:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: calc(-1 * var(--focus-ring)); }
   .ea-classes .fchip { padding-inline: 12px; font-size: 1.0625rem; font-weight: 750; }
-  .ea-classes b { font-size: 0.95rem; font-weight: 550; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  /* 결과 수의 자릿수가 바뀌어도 단추 폭과 검색창 자리가 그대로이게 숫자 자리를 잡아 둔다. */
+  .ea-classes b {
+    min-inline-size: 2.1ch;
+    font-size: 0.95rem; font-weight: 550; color: var(--ink-muted); font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .ea-classes .fchip:first-child b { min-inline-size: 3.15ch; }
   .ea-extra button { min-block-size: max(32px, 2rem); }
   .ea-reset {
     padding: 0 8px;
@@ -190,8 +196,6 @@
   .ea-actions span { font-size: 1.3rem; line-height: 1; }
   .ea-actions [aria-pressed="true"] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
   .ea-actions :is(button, a):hover { border-color: var(--accent-nav); background: var(--bg-elevated); text-decoration: none; }
-  .ea-notice:not(:empty) { margin-block-start: 8px; font-size: 1rem; color: var(--accent-goal); }
-  .ea-notice input { display: block; inline-size: 100%; }
 
   /* 왼쪽에는 게임 설명과 실측값, 오른쪽에는 획득처와 실제로 쓰는 빌드를 둔다. */
   .ea-body, .ea-info { font-size: 1.125rem; line-height: 1.67; color: var(--ink-secondary); }
@@ -418,7 +422,8 @@
     flex-wrap: wrap;
   }
   .ea-roll { margin-block-end: 12px; color: var(--ink-muted); font-size: 1rem; }
-  #find-stats { margin-inline-start: auto; }
+  /* 좁은 칸에서 줄이 바뀌어도 두 단추가 함께 넘어가게 한 덩어리로 묶는다. */
+  .ea-roll-tools { display: flex; gap: 16px; margin-inline-start: auto; }
   .ea-roll button { min-block-size: 34px; }
   #ea-stats {
     inline-size: calc(1050px * var(--width-ratio));
@@ -500,7 +505,7 @@
     --space: clamp(10px, 1.5vi, 20px);
   }
   #ea-compare .ea-bar { padding-inline: var(--inset); z-index: 1; }
-  #compare-actions, #stats-actions, #pair-actions { margin-inline-start: auto; }
+  #compare-actions, #stats-actions, #pair-actions, #viewer .picture-pin { margin-inline-start: auto; }
   #pair-compare { inline-size: calc(1220px * var(--width-ratio)); }
   #pair-compare .ea-bar { z-index: 1; }
   #pair-columns {
@@ -666,7 +671,6 @@
     .ea-hero #item-title { align-self: center; margin-block-start: 50px; }
     .ea-one { padding: 14px var(--gutter) 0; max-inline-size: none; }
     .ea-actions { margin: 16px var(--gutter) 22px; }
-    .ea-notice:not(:empty) { margin: 0 var(--gutter) 14px; }
     .ea-photo span { inset-inline-end: 10px; inset-block-end: 10px; }
   }
   @container exotic (width < 600px) {

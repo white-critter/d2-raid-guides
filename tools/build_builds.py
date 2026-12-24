@@ -61,9 +61,18 @@ def tidy(t):
         t = re.sub(r"최고 조합:\s*원소:\s*(.*?)\s*무기:\s*(.*)", r"잘 맞는 속성: \1. 잘 맞는 무기: \2.", t, flags=re.S)
         t = re.sub(r"\[([^\]]+)\]", r"\1", t)
     t = re.sub(r"\[([^\]]{1,12})\]\s*(?=\1)", "", t)  # "[초월] 초월 물질"처럼 아이콘 이름과 글이 겹치는 곳
+    t = re.sub(r"\[(공중 움직임)\](?!\s*:)\s*", r"\1: ", t)  # 다른 조작 표시는 원문에 쌍점이 있다
+    t = re.sub(r"\[(보호막 관통|비틀거리게 하기|분열)\]\s*", "", t)  # 용사 아이콘. 바로 뒤에 용사 이름이 따로 적혀 있다
     t = re.sub(r"\[([^\]]{1,12})\]", r"\1 ", t)
     t = re.sub(r"\s+([:.,])", r"\1", re.sub(r"\s+", " ", t)).strip()
     return re.sub(r" +([▲▼])", "\u00a0\\1", t)
+
+
+def perk_text(t):
+    """무기 도감에서 온 퍽 설명. 줄바꿈은 도감 그대로 두고 아이콘 자리 표시([시공] 등)만 상·조각 설명처럼 푼다."""
+    t = re.sub(r"\[([^\]]{1,12})\]\s*(?=\1)", "", t)
+    t = re.sub(r"\[([^\]]{1,12})\][ \t]*(?=[:.,])", r"\1", t)
+    return re.sub(r"\[([^\]]{1,12})\][ \t]*", r"\1 ", t)
 
 
 def text_of(d):
@@ -262,7 +271,7 @@ def build(b):
         v = max(w["v"], key=lambda t: t.get("i") or 0)
         pk = tryto(lambda: perk_ids(w, x.get("perks", []))) or []
         out["w"].append({"h": int(v["h"]), "n": w["n"], "ic": v["ic"], "el": v["el"], "ty": w["t"], "x": w.get("x", 0), "sl": SLOTS.index(ITEM[str(v["h"])]["inventory"]["bucketTypeHash"]),
-                         "pk": [[DEX["perks"][i]["n"], DEX["perks"][i]["ic"], DEX["perks"][i]["d"]] for i in pk], "w": x.get("note", "")})
+                         "pk": [[DEX["perks"][i]["n"], DEX["perks"][i]["ic"], perk_text(DEX["perks"][i]["d"])] for i in pk], "w": x.get("note", "")})
     # 실제로 낀 무기를 칸 순서로 앞에, 대체품은 뒤에
     main = {min((i for i, w in enumerate(out["w"]) if w["sl"] == k), default=-1) for k in range(3)}
     out["w"] = [w for _, _, w in sorted(((i not in main, w["sl"], i), i, w) for i, w in enumerate(out["w"]))]

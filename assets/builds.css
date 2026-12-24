@@ -12,15 +12,24 @@
     padding: 4px 12px;
   }
 
+  /* 두 자리 숫자만큼 자리를 잡아 둔다. 검색으로 수가 줄어도 단추와 검색창이 움직이지 않는다 */
   .bld-class b {
+    min-inline-size: 2.1ch;
     font-weight: 600;
     color: var(--ink-muted);
     font-variant-numeric: tabular-nums;
+    text-align: end;
   }
 
   button.bld-help {
     cursor: pointer;
     font-family: inherit;
+  }
+
+  .bld-help[aria-pressed="true"] {
+    background: var(--accent-nav-soft);
+    border-color: var(--accent-nav-border);
+    color: var(--accent-nav);
   }
 
   .bld [data-el="9"] {
@@ -44,6 +53,11 @@
   .bld-none {
     padding: 22px 8px;
     color: var(--ink-secondary);
+  }
+
+  /* 상세 칸의 안내문은 도움말·빌드 본문과 같은 자리에서 시작한다 */
+  .dex-detail > .bld-none {
+    padding: 22px 26px;
   }
 
   /* ── 상세 ───────────────────────────────────────────────── */
@@ -487,6 +501,20 @@
     background: color-mix(in srgb, var(--el) 22%, var(--bg-elevated));
   }
 
+  /* 글에 없는 능력 칸: 아이콘 자리는 비우고 글을 옆 칸의 이름 줄에 맞춘다 */
+  .bd-ab .bd-empty {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: minmax(26px, auto) 1fr;
+    gap: 3px 10px;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .bd-ab .bd-empty > * {
+    grid-column: 2;
+  }
+
   .bd-ef {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -532,10 +560,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
     gap: 14px;
-  }
-
-  .bd-low > section:only-child {
-    grid-column: 1 / -1;
   }
 
   .bd-mod {
@@ -626,6 +650,19 @@
     margin-block-start: 14px;
     font-size: 1rem;
     color: var(--ink-muted);
+  }
+
+  /* 도움말 맨 위 돌아가기 단추 다음 제목은 weapons.css 의 첫 제목 규칙에서 벗어나므로 위 여백을 따로 줄인다 */
+  .dex-help > button + h2 {
+    margin-block-start: 8px;
+  }
+
+  /* 도움말의 맺음 문단은 위 목록 항목과 같은 크기·색으로 */
+  .dex-help > p:not(.dex-legal) {
+    margin-block-start: 10px;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
   }
 
   @media (max-width: 1170px) {

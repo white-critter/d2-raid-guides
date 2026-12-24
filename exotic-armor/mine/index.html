@@ -131,15 +131,15 @@
     </div>
     <p>새 파일을 넣으면 같은 장비 번호와 정신 조합에 직접 표시한 남김·보류를 이어갑니다. DIM 태그가 바뀌면 다시 판정합니다.</p>
     <label class="cj-check"><input type="checkbox" id="persist" /> 이 브라우저에 목록과 내 판정 저장</label>
-    <p class="cj-sub">저장을 끄면 저장한 목록은 지워지고 이번 화면에서만 볼 수 있습니다. 도감에 저장한 조합과 DIM 장비는 그대로입니다.</p>
+    <p class="cj-sub" id="persist-note">저장을 끄면 저장한 목록은 지워지고 이번 화면에서만 볼 수 있습니다. 도감에 저장한 조합과 DIM 장비는 그대로입니다.</p>
   </dialog>
   <dialog class="cj-modal" id="queries" aria-labelledby="query-title" closedby="any">
     <form method="dialog"><h2 id="query-title">DIM에서 분해 후보 찾기</h2><button class="cj-btn">닫기</button></form>
     <p id="scope"></p>
+    <p id="query-warning" class="cj-caution">분해하면 방어구 자체가 사라집니다. 남길 장비가 아직 있는지 확인하고 먼저 잠가 두세요.</p>
     <div id="query-list"></div>
     <p><a href="https://app.destinyitemmanager.com/" target="_blank" rel="noopener noreferrer">DIM 검색창</a>에 붙여넣으세요. 이 도구는 장비나 태그를 변경하지 않습니다.</p>
     <p id="query-guard">현재 DIM에서 잠금·장착·로드아웃·태그·메모가 있는 장비는 검색에서 빠집니다.</p>
-    <p id="query-warning" class="cj-caution">분해하면 방어구 자체가 사라집니다. 남길 장비가 아직 있는지 확인하고 먼저 잠가 두세요.</p>
   </dialog>
   <dialog class="cj-modal" id="rules" aria-labelledby="rules-title" closedby="any">
     <form method="dialog"><h2 id="rules-title">판정 기준</h2><button class="cj-btn">닫기</button></form>

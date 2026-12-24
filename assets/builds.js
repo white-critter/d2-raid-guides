@@ -19,17 +19,30 @@
   const elIcon = (k, size) => img(D.sub[`0.${k}`][2], size, "el-ic");
 
   /* ── 검색 ────────────────────────────────────────────────── */
-  const { searchable, matchesText } = D2Site;
+  const { norm, initials, terms } = D2Site;
   const name = (h) => D.items[h][0];
   const byId = new Map(D.builds.map((b) => [b.id, b]));
   for (const b of D.builds) {
     const main = [b.n, ...b.al, ...b.ex.flatMap((x) => [name(x.h), ...(x.sp || []).map(name)]), ...b.w.map((w) => w.n), ...b.set.map((s) => s[2])];
     const more = [...buildTerms(b.c, b.el), b.one, ...b.use, ...[b.sup, ...b.ab, ...b.as, ...b.fr].filter(Boolean).map(name), b.art ? name(b.art.h) : "", ...b.src.flatMap((s) => [s.t, s.by])];
-    Object.assign(b, searchable([...main, ...more, D.sub[`${b.c}.${b.el}`][1]].join("|")));
+    const fields = [...main, ...more, D.sub[`${b.c}.${b.el}`][1]];
+    b.key = norm(fields.join("|"));
+    // 초성 검색용: 낱말마다 그 낱말부터 칸 끝까지의 초성. 낱말 가운데나 다른 칸으로 넘어가서는 맞지 않게 한다
+    b.heads = fields.flatMap((f) => {
+      const w = f.split(/[\s·:'"’.,()\-/+]+/).filter(Boolean).map((x) => initials(norm(x)));
+      return w.map((_, i) => w.slice(i).join(""));
+    });
     b.up = Math.max(...b.src.map((s) => s.up));
     b.at = b.src.reduce((m, s) => (s.at > m ? s.at : m), "");
     b.pic = b.ex[0] ? D.items[b.ex[0].h][1] : b.w[0]?.ic || D.items[b.sup][1];
   }
+  // 초성만 친 낱말은 낱말 첫머리에서 시작해야 맞는다(띄어쓰기는 건너 이어진다). 글자 검색은 어디든 맞는다
+  const word = (b, w) => (/^[ㄱ-ㅎ]+$/.test(w) ? b.heads.some((h) => h.startsWith(w)) : b.key.includes(w));
+  const hit = (b, q) => {
+    if (!q) return true;
+    const ws = terms(q);
+    return word(b, norm(q)) || (ws.length > 1 && ws.every((w) => word(b, w)));
+  };
 
   /* ── 상태 ↔ 주소 ─────────────────────────────────────────── */
   const DEFAULTS = { b: "", c: "", el: "", u: "", o: "up", q: "" };
@@ -58,7 +71,8 @@
   }
 
   /* ── 목록 ────────────────────────────────────────────────── */
-  const item = (b) => `<li><a class="dex-item" href="${esc(toUrl({ ...S, b: b.id }))}" data-b="${b.id}" data-el="${el(b)[1]}"${b.id === S.b ? ' aria-current="true"' : ""}>
+  // Tab은 고른 줄 하나에만 선다. 나머지 줄은 ↑↓로 옮긴다
+  const item = (b) => `<li><a class="dex-item" href="${esc(toUrl({ ...S, b: b.id }))}" data-b="${b.id}" data-el="${el(b)[1]}" tabindex="${b.id === S.b ? 0 : -1}"${b.id === S.b ? ' aria-current="true"' : ""}>
     ${img(b.pic, 48)}<strong>${esc(b.n)}</strong><small><span class="el">${el(b)[0]}</span> ${S.c ? "" : `${CLASSES[b.c]}, `}${esc(b.use.join(", "))}</small>
     <span class="bld-up" title="갤러리 추천 수">추천 ${b.up}</span></a></li>`;
   const chips = ([k, label, list]) =>
@@ -67,7 +81,7 @@
   const drawList = () => {
     const sub = subclassOf(S.q);
     const all = D.builds.filter(b => (!S.el || b.el === S.el) && (!S.u || b.use.includes(S.u)) &&
-      (sub ? b.c + "." + b.el === sub : matchesText(b, S.q)));
+      (sub ? b.c + "." + b.el === sub : hit(b, S.q)));
     const rows = all.filter(b => !S.c || String(b.c) === S.c).sort((a, b) => (S.o === "up" ? b.up - a.up : 0) || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
     $("classes").innerHTML = [["", "전체"], ...CLASSES.map((n, i) => [String(i), n])]
       .map(([v, t]) => `<button type="button" class="fchip" data-f="c" data-v="${v}" aria-pressed="${S.c === v}">${t} <b>${v ? all.filter(b => String(b.c) === v).length : all.length}</b></button>`).join("");
@@ -139,6 +153,8 @@
     const [en, n] = el(b);
     const abil = ["직업 능력", "이동", "근접 공격", "수류탄"];
     const post = (s, i) => `<li><a href="${POST}${s.no}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><small>${esc(s.by)}, ${s.at}, 추천 ${s.up}</small>${i ? (s.d ? `<p>${esc(s.d)}</p>` : "") : "<p>이 화면의 구성이 나온 글</p>"}</li>`;
+    // 글에 없는 능력은 칸을 당기지 않고 제자리에 그렇다고 적는다
+    const slot = (h, label, cls = "") => (h ? `<li${cls}>${tipBtn(h, 60, label)}</li>` : `<li class="bd-empty"><small>${label}</small><span>글에 없음</span></li>`);
     return `<div class="bd" data-el="${n}">
       <header class="bd-head">${img(b.pic, 84)}
         <div><h2>${esc(b.n)}</h2><p class="bd-sub"><span class="el">${elIcon(b.el, 22)}${en} ${CLASSES[b.c]}</span>${b.use.map((u) => `<span class="mark${u === "PvP" ? " mark-pvp" : ""}">${esc(u)}</span>`).join("")}${
@@ -155,10 +171,10 @@
           ${b.st.length ? `<ul class="bd-st" aria-label="능력치 목표">${b.st.map(([i, v]) => `<li>${img(D.stats[i][2], 22)}${D.stats[i][1]} <b>${v}</b></li>`).join("")}</ul>` : ""}</section>
       </div>
       <section class="bd-subc" aria-labelledby="h-sub"><h3 id="h-sub">하위직업</h3>
-        <ul class="bd-ab">${b.sup ? `<li class="is-sup">${tipBtn(b.sup, 60, "궁극기")}</li>` : ""}${b.ab.map((h, i) => (h ? `<li>${tipBtn(h, 60, abil[i])}</li>` : "")).join("")}</ul>
-        <div class="bd-ef"><div><h4>상</h4><ul>${b.as.map((h) => card(h)).join("")}</ul></div><div><h4>조각</h4><ul class="is-fr">${b.fr.map((h) => card(h)).join("")}</ul></div></div></section>
-      <div class="bd-low">${b.mods.some((m) => m.length) ? `<section aria-labelledby="h-mod"><h3 id="h-mod">방어구 개조 부품</h3><ul class="bd-mod">${b.mods.map((m, i) => `<li><h4>${PARTS[i]}</h4>${m.map((h) => tipBtn(h, 40)).join("") || "<p>글에 없음</p>"}</li>`).join("")}</ul></section>` : ""}
-        ${b.art ? `<section aria-labelledby="h-art"><h3 id="h-art">유물 <span>${esc(name(b.art.h))}</span></h3><div class="bd-art">${img(D.items[b.art.h][1], 60)}<div>${Object.values(b.art.pk).map((h) => tipBtn(h, 40)).join("") || '<p class="bd-empty">특성은 글에 없습니다.</p>'}</div></div></section>` : ""}</div>
+        <ul class="bd-ab">${slot(b.sup, "궁극기", ' class="is-sup"')}${abil.map((label, i) => slot(b.ab[i], label)).join("")}</ul>
+        <div class="bd-ef"><div><h4>상</h4><ul>${b.as.map((h) => card(h)).join("")}</ul></div><div><h4>조각</h4><ul class="is-fr">${b.fr.map((h) => card(h)).join("") || '<li class="bd-empty">조각은 글에 없습니다.</li>'}</ul></div></div></section>
+      <div class="bd-low"><section aria-labelledby="h-mod"><h3 id="h-mod">방어구 개조 부품</h3>${b.mods.some((m) => m.length) ? `<ul class="bd-mod">${b.mods.map((m, i) => `<li><h4>${PARTS[i]}</h4>${m.map((h) => tipBtn(h, 40)).join("") || "<p>글에 없음</p>"}</li>`).join("")}</ul>` : '<p class="bd-empty">개조 부품은 글에 없습니다.</p>'}</section>
+        <section aria-labelledby="h-art"><h3 id="h-art">유물${b.art ? ` <span>${esc(name(b.art.h))}</span>` : ""}</h3>${b.art ? `<div class="bd-art">${img(D.items[b.art.h][1], 60)}<div>${Object.values(b.art.pk).map((h) => tipBtn(h, 40)).join("") || '<p class="bd-empty">특성은 글에 없습니다.</p>'}</div></div>` : '<p class="bd-empty">유물은 글에 없습니다.</p>'}</section></div>
       <section class="bd-src" aria-labelledby="h-src"><h3 id="h-src">원문${b.src.length > 1 ? "과 변형" : ""}</h3>${b.dt ? `<p class="bd-dt">확인 못 한 점: ${esc(b.dt)}</p>` : ""}<ul>${b.src.map(post).join("")}</ul></section>
     </div>`;
   };
@@ -168,6 +184,8 @@
     $("detail").replaceChildren(t);
     document.title = "빌드 목록 | 데스티니 가디언즈";
   };
+  // 도움말이 열려 있는 동안 상단 단추를 눌린 모양으로 둔다
+  const mark = () => document.querySelector(".bld-help").setAttribute("aria-pressed", String(!!$("detail").querySelector(".dex-help")));
   let shown = null;
   const drawDetail = () => {
     if (shown === S.b) return;
@@ -198,6 +216,7 @@
       document.title = "검색 결과 없음 | 빌드 목록";
       $("detail").innerHTML = '<p class="bld-none">검색어나 직업·속성·쓰임 조건을 바꿔 보세요.</p>';
     }
+    mark();
   };
 
   /* ── 설명 풍선 ───────────────────────────────────────────── */
@@ -237,6 +256,8 @@
     if (t) hold = setTimeout(openTip, 140, t);
     else if (!ev.target.closest("#tip")) hold = setTimeout(closeTip, 260);
   });
+  // 키보드로 연 풍선은 포커스가 다른 단추로 가면 닫는다. 풍선 안 글자를 끌어 고를 때와 다른 창(게임)으로 넘어갈 때는 그대로 둔다
+  $("detail").addEventListener("focusout", (ev) => ev.target === owner && document.hasFocus() && !tip.matches(":hover") && closeTip());
   $("detail").addEventListener("scroll", closeTip, { passive: true });
   window.addEventListener("scroll", closeTip, { passive: true });
 
@@ -267,15 +288,20 @@
       }
       document.querySelector(`.fchip[data-f="${d.f}"][data-v="${v}"]`)?.focus({ preventScroll: true });
     } else if ("help" in d) {
+      // 다시 누르면 보던 빌드(결과가 없으면 안내문)로 돌아간다
+      const open = $("detail").querySelector(".dex-help");
       shown = null;
-      help();
+      if (open) go({});
+      else help();
+      mark();
       $("detail").focus();
     } else if ("reset" in d) {
       go({ el: "", u: "", q: "" });
       $("q").focus();
     } else {
       clearTimeout(hold);
-      openTip(t);
+      if (owner === t && tip.matches(":popover-open")) closeTip();
+      else openTip(t);
     }
   });
   $("q").addEventListener("input", () => go({ q: $("q").value }));
@@ -288,6 +314,11 @@
     document.querySelector("[data-b]").focus();
   });
   $("list").addEventListener("keydown", (ev) => {
+    // →: 줄에서 상세로 건너간다. Alt+→(앞으로 가기) 같은 조합은 그대로 둔다
+    if (ev.key === "ArrowRight" && !(ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) && document.activeElement.matches("[data-b]")) {
+      ev.preventDefault();
+      return void $("detail").focus();
+    }
     const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
     if (!step) return;
     const all = [...document.querySelectorAll("[data-b]")];

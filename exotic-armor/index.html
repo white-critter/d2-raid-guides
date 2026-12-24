@@ -40,7 +40,13 @@
         <a href="../" class="hub-back-link">← 목록</a>
         <h1 class="topbar-title">경이 방어구 도감</h1>
       </div>
-      <div class="fgroup ea-classes" id="classes" role="group" aria-label="직업"></div>
+      <!-- 직업·부위·쓰임 단추는 불러오는 동안 줄 수가 바뀌지 않게 미리 적는다. 이름은 exotic-armor.js의 filterButtons()가 만드는 것과 같게 둔다. -->
+      <div class="fgroup ea-classes" id="classes" role="group" aria-label="직업">
+        <button type="button" class="fchip" data-filter="c" data-value="">전체<b></b></button>
+        <button type="button" class="fchip" data-filter="c" data-value="0">타이탄<b></b></button>
+        <button type="button" class="fchip" data-filter="c" data-value="1">헌터<b></b></button>
+        <button type="button" class="fchip" data-filter="c" data-value="2">워록<b></b></button>
+      </div>
       <search class="dex-search" aria-label="경이 방어구">
         <label class="visually-hidden" for="q">방어구 이름·특성·효과 검색</label>
         <input id="q" type="search" placeholder="이름·특성·효과 검색 (초성 가능)" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="list" aria-keyshortcuts="/" />
@@ -56,10 +62,27 @@
 
   <search class="dex-filters" id="filters" aria-label="방어구 거르기">
     <div class="fgroup" role="group" aria-label="부위">
-      <span class="fgroup-label" aria-hidden="true">부위</span><div class="fgroup-items" id="slots"></div>
+      <span class="fgroup-label" aria-hidden="true">부위</span><div class="fgroup-items" id="slots">
+        <button type="button" class="fchip" data-filter="s" data-value="">전체</button>
+        <button type="button" class="fchip" data-filter="s" data-value="0">머리</button>
+        <button type="button" class="fchip" data-filter="s" data-value="1">팔</button>
+        <button type="button" class="fchip" data-filter="s" data-value="2">가슴</button>
+        <button type="button" class="fchip" data-filter="s" data-value="3">다리</button>
+        <button type="button" class="fchip" data-filter="s" data-value="4">직업 아이템</button>
+      </div>
     </div>
     <div class="fgroup" role="group" aria-label="쓰임">
-      <span class="fgroup-label" aria-hidden="true">쓰임</span><div class="fgroup-items" id="uses"></div>
+      <span class="fgroup-label" aria-hidden="true">쓰임</span><div class="fgroup-items" id="uses">
+        <button type="button" class="fchip" data-filter="u" data-value="">전체</button>
+        <button type="button" class="fchip" data-filter="u" data-value="수류탄">수류탄</button>
+        <button type="button" class="fchip" data-filter="u" data-value="근접">근접 공격</button>
+        <button type="button" class="fchip" data-filter="u" data-value="직업">직업 능력</button>
+        <button type="button" class="fchip" data-filter="u" data-value="궁극기">궁극기</button>
+        <button type="button" class="fchip" data-filter="u" data-value="무기">무기</button>
+        <button type="button" class="fchip" data-filter="u" data-value="생존">생존</button>
+        <button type="button" class="fchip" data-filter="u" data-value="지원">지원</button>
+        <button type="button" class="fchip" data-filter="u" data-value="이동">이동</button>
+      </div>
     </div>
     <div class="fgroup ea-extra" role="group" aria-label="추가 조건">
       <a class="ea-mine" href="./mine/">내 직업 아이템 판정</a>
@@ -89,7 +112,7 @@
   </main>
 
   <p class="visually-hidden" id="status" role="status"></p>
-  <noscript><p class="dex-noscript">도감을 검색하고 특성을 조합하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  <noscript><p class="dex-noscript">도감을 검색하고 정신을 조합하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="ea-bar">
       <h2 id="viewer-title">착용 모습</h2>
@@ -132,7 +155,7 @@
         <div id="stats-filter" role="group" aria-label="필요한 능력치"></div>
       </div>
       <div class="stats-tools">
-        <label>유지할 정신 <select id="stats-lock"></select></label>
+        <label>고정할 정신 <select id="stats-lock"></select></label>
         <label><input id="stats-recs" type="checkbox" /> 추천만</label>
         <button type="button" id="stats-reset" class="link-btn">조건 초기화</button>
         <p role="status" id="stats-status"></p>
@@ -150,8 +173,8 @@
       <ul>
         <li>직업과 부위를 고른 뒤 이름, 초성, 특성이나 효과를 검색하세요. <strong>ㅊㄱㅇㅆㄷㅅ</strong>로 천공의 쏙독새를, <strong>투명</strong>으로 투명 효과와 관련된 장비를 찾을 수 있습니다.</li>
         <li><kbd>/</kbd>로 검색창에 가고, <kbd>↓</kbd>와 <kbd>↑</kbd>로 목록을 이동하고, <kbd>Enter</kbd>로 엽니다. 사진을 누르면 전체 모습이 보입니다.</li>
-        <li><strong>즐겨찾기</strong>는 이 브라우저에 저장됩니다. <strong>세트 맞추기</strong>로 남은 네 부위를 고르거나 <strong>링크 복사</strong>로 장비와 선택한 특성 조합을 공유할 수 있습니다.</li>
-        <li>경이 방어구는 한 번에 한 부위만 착용합니다. <a href="./#s=4">경이 직업 아이템</a>은 프리즘에서 두 정신이 함께 작동합니다. 조합 선택은 효과를 비교하는 용도입니다. 실제 장비의 특성은 획득할 때 정해집니다.</li>
+        <li><strong>즐겨찾기</strong>는 이 브라우저에 저장됩니다. <strong>세트 맞추기</strong>로 남은 네 부위를 고르거나 <strong>링크 복사</strong>로 장비와 선택한 정신 조합을 공유할 수 있습니다.</li>
+        <li>경이 방어구는 한 번에 한 부위만 착용합니다. <a href="./#s=4">경이 직업 아이템</a>은 프리즘에서 두 정신이 함께 작동합니다. 조합 선택은 효과를 비교하는 용도입니다. 실제 장비의 정신은 획득할 때 정해집니다.</li>
         <li><a href="./mine/">내 직업 아이템 판정</a>에 DIM 방어구 파일을 넣으면 한 개뿐인 조합을 남길지 판단하고 같은 두 정신이 붙은 여분을 비교할 수 있습니다.</li>
         <li>정신 192조합은 발동 빈도, 두 효과의 연계와 대체 수단을 바탕으로 PvE와 시련의 장에서 각각 평가했습니다. S는 핵심, A는 추천, B는 조건부, C는 활용도가 낮은 조합입니다.</li>
         <li><strong>칼리반의 정신 + 거짓말쟁이의 정신</strong>처럼 두 이름을 함께 검색하면 해당 조합을 바로 볼 수 있습니다.</li>
@@ -170,7 +193,7 @@
         <li>Destiny Data Compendium · <a href="https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit#gid=1500097863" target="_blank" rel="noopener">경이 방어구와 영겁의 교단</a> · <a href="https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit#gid=20898389" target="_blank" rel="noopener">경이 직업 아이템 수치</a></li>
         <li><a href="https://github.com/Database-Clarity/Live-Clarity-Database" target="_blank" rel="noopener">Clarity</a> · 무기와의 상호작용, 게임 설명과 측정값이 다른 항목 대조</li>
         <li>추천 조합 참고 · <a href="../builds/#el=prism">직업별 프리즘 빌드와 원문</a> · <a href="https://www.highgroundgaming.com/best-titan-exotic-class-item-god-rolls-destiny-2/" target="_blank" rel="noopener">극기심 운용 예시</a> (High Ground Gaming) · <a href="https://mobalytics.gg/destiny-2/profile/deadly-golem-u3p8vw/builds/c482132a-2e7c-41f1-bdbe-e1b7d06721d6" target="_blank" rel="noopener">상대주의 근접 공격</a> (Fez) · <a href="https://mobalytics.gg/destiny-2/profile/bright-golem-umpjde/builds/fae2606b-e93f-43eb-b49e-575215ce9dc3" target="_blank" rel="noopener">유아론 궁극기 운용</a> (OLMANCABOOSE)</li>
-        <li>번지 · <a href="https://www.bungie.net/7/ko/News/Article/twid-05-09-2024" target="_blank" rel="noopener">직업별 특성 조합</a> · <a href="https://www.bungie.net/7/ko/News/Article/twid_10_24_2024" target="_blank" rel="noopener">조율 해금 조건</a> · <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener">업적의 기념비 방어구 변경점</a> · <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0_2" target="_blank" rel="noopener">후속 수정</a></li>
+        <li>번지 · <a href="https://www.bungie.net/7/ko/News/Article/twid-05-09-2024" target="_blank" rel="noopener">직업별 정신 조합</a> · <a href="https://www.bungie.net/7/ko/News/Article/twid_10_24_2024" target="_blank" rel="noopener">조율 해금 조건</a> · <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener">업적의 기념비 방어구 변경점</a> · <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0_2" target="_blank" rel="noopener">후속 수정</a></li>
         <li>번지 · <a href="https://www.bungie.net/7/ko/News/Article/twid_06_26_2025" target="_blank" rel="noopener">방어구 유형별 능력치와 5단계 배분</a> · <a href="https://www.bungie.net/7/ko/News/Article/dev_insights_abilities_armor_preview" target="_blank" rel="noopener">경이 방어구 5단계 상향과 직업 아이템의 유형</a></li>
         <li>번지 · <a href="https://www.bungie.net/7/ko/News/Article/twid-05-02-2024" target="_blank" rel="noopener">신규 집중 비용</a> · <a href="https://www.bungie.net/7/ko/News/Article/twid_07_03_2025" target="_blank" rel="noopener">라훌 평판 제거와 캠페인 보상</a> · <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_0_0_1" target="_blank" rel="noopener">해독과 방어구 개편</a></li>
         <li><a href="https://bloxodes.com/wiki/destiny-2/exotic-armor" target="_blank" rel="noopener">Bloxodes</a> · 저항자 획득 경로 · <a href="https://github.com/DestinyItemManager/d2-additional-info" target="_blank" rel="noopener">DIM</a> · 출시 순서</li>
