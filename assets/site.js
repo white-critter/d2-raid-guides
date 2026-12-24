@@ -184,6 +184,27 @@
       input.select();
     }
   }
+  // 도구 화면의 '보는 법·출처'를 같은 창으로 연다. 보던 항목과 주소는 그대로 둔다.
+  function showHelp(content, title = "보는 법·출처") {
+    document.getElementById("site-help")?.close();
+    const dialog = document.createElement("dialog");
+    dialog.id = "site-help";
+    dialog.className = "site-popup";
+    dialog.setAttribute("closedby", "any");
+    dialog.setAttribute("aria-labelledby", "site-help-title");
+    dialog.innerHTML = '<form method="dialog" class="site-heading"><h2 id="site-help-title"></h2><button>닫기 <kbd>Esc</kbd></button></form>';
+    dialog.querySelector("h2").textContent = title;
+    dialog.append(content);
+    // 창 안에서 같은 쪽으로 가는 링크를 누르면 닫는다. 닫지 않으면 창 뒤에서 화면만 바뀐다.
+    dialog.addEventListener("click", e => {
+      const link = e.target.closest("a[href]");
+      if (link && !link.target && link.origin === location.origin && link.pathname === location.pathname) dialog.close();
+    });
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    dialog.showModal();
+    return dialog;
+  }
   document.addEventListener("click", e => {
     const btn = e.target.closest("button[data-pin],button[data-share]");
     if (!btn) return;
@@ -471,7 +492,7 @@
       hub.select();
     } else openSearch(e.altKey && e.target.matches("input[type=search]") ? e.target.value : "");
   });
-  window.D2Site = { base, records, pins: () => pins, pin, share, copy, announce, esc, outfit, pictureButton,
+  window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, outfit, pictureButton,
     norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
     jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary };
 })();

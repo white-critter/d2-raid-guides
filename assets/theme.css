@@ -34,6 +34,8 @@
     --link-height: max(1.75rem, calc(25px / var(--page-scale)));
     /* 키보드 포커스 테두리 굵기. 배율이 걸린 영역에서는 아래에서 다시 정해 화면에서 2px로 그려지게 한다. */
     --focus-ring: 2px;
+    /* 선택 밑줄처럼 2px로 보여야 하는 굵은 선. 포커스 테두리와 같은 방식으로 배율을 보정한다. */
+    --line-strong: 2px;
     --bg-canvas: #0c1021;
     --bg-rail: #11162a;
     --bg-surface: #191f35;
@@ -68,5 +70,6 @@
     zoom: var(--page-scale);
     /* 2px × 0.82 = 1.64px은 화면에서 1px로 내림되어 포커스 테두리가 잘 보이지 않는다. */
     --focus-ring: calc(2.1px / var(--page-scale));
+    --line-strong: calc(2.1px / var(--page-scale));
   }
 }
