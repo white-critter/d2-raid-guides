@@ -8,7 +8,7 @@
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
      await uiAuditHub(1080, 1920)              → 메인 다섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
-     await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예 검사
+     await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예·DIM 검색 창 검사
      await uiAuditSearch()                    → 통합 검색 주소, 최고급 작전, 수집품과 숨겨진 경이 획득처 대조
      uiAuditHere()                             → 지금 열려 있는 페이지를 그대로 검사
    iframe 크기가 곧 화면 크기라서 창 크기를 바꾸지 않아도 된다. 봐야 할 크기는
@@ -16,10 +16,12 @@
    체크 항목은 누를 수 있는 상위 라벨까지 포함해 잰다. */
 (function () {
   function parseColor(s) {
-    const m = s.match(/rgba?\(([^)]+)\)/);
+    // color-mix()로 만든 색은 Chrome에서 color(srgb 0~1 …)로 나온다.
+    const m = s.match(/(?:rgba?\(|color\(srgb )([^)]+)\)/);
     if (!m) return null;
     const p = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    const k = s.startsWith("color(") ? 255 : 1;
+    return { r: p[0] * k, g: p[1] * k, b: p[2] * k, a: p.length > 3 ? p[3] : 1 };
   }
   function lum(c) {
     const f = (v) => {
@@ -29,24 +31,34 @@
     return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
   }
   function blend(top, bottom) {
-    const a = top.a;
-    return { r: top.r * a + bottom.r * (1 - a), g: top.g * a + bottom.g * (1 - a), b: top.b * a + bottom.b * (1 - a), a: 1 };
+    const under = bottom.a * (1 - top.a);
+    const a = top.a + under;
+    const mix = (k) => (a ? (top[k] * top.a + bottom[k] * under) / a : 0);
+    return { r: mix("r"), g: mix("g"), b: mix("b"), a };
   }
-  function bgOf(el, win) {
-    const stack = [];
+  // 글자와 그 바탕이 화면에 칠해지는 색. opacity는 안의 글자와 바탕을 함께 뒤쪽 색에 섞으므로
+  // 불투명한 바탕을 만나도 맨 위 조상까지 본다. 완전히 투명하면 null.
+  function paintOf(el, win) {
+    let text = parseColor(win.getComputedStyle(el).color);
+    if (!text) return null;
+    let bg = { r: 0, g: 0, b: 0, a: 0 };
     let hasImage = false;
     for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
       const cs = win.getComputedStyle(e);
-      if (cs.backgroundImage && cs.backgroundImage !== "none") hasImage = true;
+      const opacity = Number(cs.opacity);
+      if (!opacity) return null;
+      // 불투명한 바탕에 가린 그림은 세지 않는다.
+      if (bg.a < 0.999 && cs.backgroundImage && cs.backgroundImage !== "none") hasImage = true;
       const c = parseColor(cs.backgroundColor);
       if (c && c.a > 0) {
-        stack.push(c);
-        if (c.a >= 1) break;
+        text = blend(text, c);
+        bg = blend(bg, c);
       }
+      text.a *= opacity;
+      bg.a *= opacity;
     }
-    let base = { r: 10, g: 12, b: 16, a: 1 };
-    for (let i = stack.length - 1; i >= 0; i--) base = blend(stack[i], base);
-    return { color: base, hasImage };
+    const base = { r: 10, g: 12, b: 16, a: 1 };
+    return { text: blend(text, base), bg: blend(bg, base), hasImage };
   }
   function sig(el) {
     const parts = [];
@@ -174,16 +186,12 @@
       const key = sig(el);
       const sample = t.slice(0, 28);
       if (fs < 14) add(small, key + " @" + fs, sample);
-      const fg = parseColor(cs.color);
-      if (fg) {
-        const bg = bgOf(el, win);
-        if (!bg.hasImage) {
-          const f = fg.a < 1 ? blend(fg, bg.color) : fg;
-          const l1 = lum(f), l2 = lum(bg.color);
-          const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-          const big = fs >= 24 || (fs >= 18.66 && Number(cs.fontWeight) >= 700);
-          if (ratio < (big ? 3 : 4.5)) add(contrast, key + " " + ratio.toFixed(2), sample);
-        }
+      const paint = paintOf(el, win);
+      if (paint && !paint.hasImage) {
+        const l1 = lum(paint.text), l2 = lum(paint.bg);
+        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        const big = fs >= 24 || (fs >= 18.66 && Number(cs.fontWeight) >= 700);
+        if (ratio < (big ? 3 : 4.5)) add(contrast, key + " " + ratio.toFixed(2), sample);
       }
       // 한두 글자씩 세로로 꺾이는 좁은 칸
       const r = el.getBoundingClientRect();
@@ -435,7 +443,7 @@
     return results;
   };
 
-  // 사용자 파일이나 저장소를 수정하지 않고 예시로만 검사한다.
+  // 사용자 파일이나 저장소를 수정하지 않고 예시와 저장하지 않는 가상 파일로만 검사한다.
   window.uiAuditClassJudge = async (w, h, fontSize) => {
     await window.uiAudit("../exotic-armor/mine/", w, h, 0);
     const win = document.getElementById("audit-frame").contentWindow;
@@ -500,6 +508,50 @@
     el("rules").close();
     el("end-demo").click();
     if (el("intro").hidden || el("list").children.length) throw Error("예시 닫기 확인 필요");
+
+    // 예시에는 DIM 검색이 없다. 저장을 끄고 같은 목록을 파일로 넣어 행의 복사 단추와 검색 창을 확인한다.
+    el("remember").checked = false;
+    const transfer = new win.DataTransfer();
+    transfer.items.add(new win.File([win.D2ClassJudge.demoCsv(win.D2_EXOTIC_ARMOR)], "destiny-armor.csv"));
+    el("file").files = transfer.files;
+    el("file").dispatchEvent(new win.Event("change"));
+    for (let n = 0; el("inventory").hidden && n < 50; n++) await new Promise(resolve => setTimeout(resolve, 100));
+    if (el("inventory").hidden) throw Error("가상 방어구 파일을 열지 못했습니다. " + el("intro-msg").textContent);
+    // 검사하는 사람의 클립보드에는 쓰지 않는다.
+    let copied = "";
+    Object.defineProperty(win.navigator, "clipboard", { value: { writeText: async text => { copied = text; } } });
+    for (const row of doc.querySelectorAll(".cj-copy")) {
+      row.querySelector("[data-one]")?.click();
+      if (!copied.endsWith(row.querySelector(".cj-num").textContent.slice(1)) ||
+          copied.includes("is:unlocked") !== Boolean(row.querySelector(".junk"))) {
+        throw Error("행의 DIM 검색식 복사 확인 필요");
+      }
+    }
+    // 보호 안내는 검색식에 보호 조건이 있을 때만, 분해 경고는 정리할 장비를 찾을 때만 검색식 위에 나와야 한다.
+    for (const [call, name, warning, guarded] of [
+      ["junk", "중복 여분", "남길 장비", true],
+      ["situational", "조건부", "한 개뿐인", false],
+      ["review", "분해 고려", "한 개뿐인", true],
+      ["keep", "남김", "", false],
+      ["hold", "보류", "", false],
+    ]) {
+      const chip = doc.querySelector(`[data-call="${call}"]`);
+      chip.click();
+      // 분해 고려는 묶어서 찾지 않고 상세에서 한 개씩 연다.
+      const single = call === "review";
+      (single ? el("detail").querySelector("[data-one]") : el("find"))?.click();
+      const note = el("query-warning"), list = el("query-list");
+      const query = list.querySelector("textarea")?.value ?? "";
+      const total = single ? 1 : Number(chip.querySelector("b").textContent);
+      const above = note.getBoundingClientRect().bottom <= list.getBoundingClientRect().top;
+      const wrong = el("find").hidden !== single || !el("queries").open || !el("query-title").textContent.includes(name) ? "여는 단추" :
+        query.match(/\bid:\d+/g)?.length !== total || query.includes("is:unlocked") !== guarded ? "검색식" :
+        el("query-guard").hidden === guarded ? "보호 안내" :
+        (warning ? note.hidden || !note.textContent.includes(warning) || !above : !note.hidden) ? "경고" : "";
+      if (wrong) throw Error(`${name} DIM 검색 창의 ${wrong} 확인 필요`);
+      await record("DIM 검색 " + name);
+      el("queries").close();
+    }
     return results;
   };
 
