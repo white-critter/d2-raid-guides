@@ -34,7 +34,7 @@ document.querySelectorAll("[data-dual-clock]").forEach((root) => {
         if (selected.has(hour)) selected.delete(hour);
         else if (selected.size < limit) selected.add(hour);
         else {
-          status.textContent = label + "에서 하나를 먼저 해제하세요.";
+          note.textContent = label + "에서 하나를 먼저 해제하세요.";
           return;
         }
         update();
@@ -63,6 +63,8 @@ document.querySelectorAll("[data-dual-clock]").forEach((root) => {
   }
   const status = create(panel, "div", "dual-answer");
   status.setAttribute("role", "status");
+  const note = create(panel, "div", "dual-note");
+  note.setAttribute("role", "status");
   const tools = create(panel, "div", "dual-controls");
   create(tools, "button", "", "예시 보기").addEventListener("click", () => {
     const example = final ? [[3, 5, 6, 7], [3, 9, 10, 12]] : [[2, 3, 6], [7, 8, 10]];
@@ -88,6 +90,7 @@ document.querySelectorAll("[data-dual-clock]").forEach((root) => {
   }
 
   function update() {
+    note.textContent = "";
     const answer = solve(pairs[current]);
     const valid = answer?.length === (final ? 1 : 3);
     [left, right].forEach(({ count, buttons }, side) => {
@@ -111,4 +114,19 @@ document.querySelectorAll("[data-dual-clock]").forEach((root) => {
 
   update();
   root.hidden = false;
+
+  // 좁은 창에서는 시계가 구간 제목에서 한 화면 아래라 제목 옆 단추로 바로 내려간다. 제목 옆 단추 줄은 guide.js가 먼저 만든다.
+  const actions = root.closest("section")?.querySelector(".section-actions");
+  if (actions) {
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.textContent = "번호 대조";
+    jump.addEventListener("click", () => {
+      location.hash = root.id;
+      // 같은 주소가 이미 걸려 있으면 주소를 바꾸는 것만으로는 움직이지 않는다.
+      root.scrollIntoView();
+    });
+    // 글자가 없는 구간 링크 단추 다음, 그림 보기 앞에 둔다.
+    actions.insertBefore(jump, actions.querySelector("button:not(:empty)"));
+  }
 });

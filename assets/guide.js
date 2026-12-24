@@ -199,7 +199,11 @@
           );
           const hasTable = Boolean(sec.querySelector(":scope > .table-wrapper"));
           const parts = [];
-          if (hasTabs) parts.push("역할별 설명");
+          if (hasTabs) {
+            // 던전·임무의 탭은 진행 순서나 지역별 안내라 역할 설명이 아니다.
+            const tabLabel = sec.querySelector(':scope > .tabs-container [role="tablist"]')?.getAttribute("aria-label") || "";
+            parts.push(tabLabel.includes("역할") ? "역할별 설명" : "자세한 안내");
+          }
           if (hasEpic) parts.push("에픽 변경점");
           if (hasTable) parts.push("풀이 표");
           if (parts.length === 0) parts.push("상세 안내");
@@ -287,7 +291,7 @@
    */
   function initVideoFacades() {
     document.querySelectorAll(".video-facade[data-yt-id]").forEach((facade) => {
-      facade.addEventListener("click", () => {
+      facade.addEventListener("click", (event) => {
         const id = facade.getAttribute("data-yt-id");
         if (!id || !/^[\w-]{6,20}$/.test(id)) return;
         const start = parseInt(facade.getAttribute("data-yt-start") || "0", 10) || 0;
@@ -301,6 +305,13 @@
         frame.allowFullscreen = true;
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         facade.replaceWith(frame);
+        // 누른 단추가 사라지면 초점도 사라져 Space가 본문을 넘긴다. 키보드로 열었을 때 재생 화면으로 옮긴다.
+        // 다 불러오기 전에 옮기면 재생 화면 안까지 초점이 들어가지 않는다.
+        if (event.detail === 0) {
+          frame.addEventListener("load", () => {
+            if (document.activeElement === document.body) frame.focus({ preventScroll: true });
+          }, { once: true });
+        }
       });
     });
   }
@@ -390,8 +401,8 @@
       '<button type="button" title="이전 그림 (Page Up)" aria-label="이전 그림" aria-keyshortcuts="PageUp">이전</button>' +
       '<span aria-live="polite"></span>' +
       '<button type="button" title="다음 그림 (Page Down)" aria-label="다음 그림" aria-keyshortcuts="PageDown">다음</button></div>' +
-      '<button type="button" class="lightbox-toggle" aria-pressed="false" aria-controls="lightbox-notes">핵심 같이 보기</button>' +
-      '<button type="button" class="lightbox-copy" title="지금 보는 그림과 버전의 링크 복사">그림 링크</button>';
+      '<button type="button" class="lightbox-toggle" aria-controls="lightbox-notes">핵심 같이 보기</button>' +
+      '<button type="button" class="lightbox-copy" title="지금 보는 그림과 버전의 링크 복사">링크 복사</button>';
     header.insertBefore(controls, closeBtn);
     const arrows = controls.firstElementChild;
     const counter = arrows.querySelector("span");
@@ -407,7 +418,6 @@
       const on = show && !toggle.hidden;
       dialog.classList.toggle("with-notes", on);
       notes.hidden = !on;
-      toggle.setAttribute("aria-pressed", String(on));
       toggle.textContent = on ? "그림만 보기" : "핵심 같이 보기";
     }
     toggle.addEventListener("click", () => setNotes(notes.hidden));
@@ -420,7 +430,7 @@
       url.searchParams.set("map", fileOf(shownTrigger));
       if (!notes.hidden) url.searchParams.set("notes", "1");
       url.hash = shownTrigger.closest("section[id]").id;
-      D2Site.copy(url.href);
+      D2Site.copy(url.href, copy);
     });
     let hideTimer;
     function showControls() {
@@ -594,6 +604,11 @@
           switcher._selectVersion(panels.findIndex(p => p.contains(trigger)), false);
         }
         openPicture(trigger, url.searchParams.get("notes") === "1");
+        // 브라우저가 주소의 #구간을 처리하면서 초점을 비운다. 되돌려 놓아야 방향키와 Page Up·Down이 바로 듣는다.
+        // 링크를 눌러 들어온 화면이라 그림 둘레에 초점 테두리는 띄우지 않는다.
+        window.addEventListener("load", () => requestAnimationFrame(() => {
+          if (dialog.open && !dialog.contains(document.activeElement)) stage.focus({ preventScroll: true, focusVisible: false });
+        }), { once: true });
         dialog.addEventListener("close", () => {
           url.searchParams.delete("map");
           url.searchParams.delete("notes");
@@ -692,6 +707,9 @@
         const sw = wrapper.scrollWidth;
         wrapper.classList.toggle("can-scroll-left", sl > 2);
         wrapper.classList.toggle("can-scroll-right", sl + cw < sw - 2);
+        // 넘치지 않는 표는 키보드로 밀 것이 없으므로 Tab이 멈추지 않게 한다.
+        if (sw - cw > 2) wrapper.tabIndex = 0;
+        else wrapper.removeAttribute("tabindex");
       };
       if ("ResizeObserver" in window) {
         new ResizeObserver(sync).observe(wrapper);
@@ -719,9 +737,14 @@
     dialog.className = "guide-menu";
     dialog.setAttribute("aria-labelledby", "guide-menu-label");
     dialog.setAttribute("closedby", "any");
-    dialog.innerHTML = '<header><h2 id="guide-menu-label"></h2><form method="dialog"><button class="hub-back-link">닫기</button></form></header>' +
-      '<a class="next-step" hidden><span>다음 미완료 구간</span><strong></strong></a><nav aria-label="전체 목차"></nav>';
+    dialog.innerHTML = '<header role="none"><h2 id="guide-menu-label"></h2><form method="dialog"><button class="hub-back-link">닫기 <kbd>Esc</kbd></button></form></header>' +
+      '<a class="next-step" hidden><span>다음 미완료 구간</span><strong></strong></a><nav aria-label="전체 목차"></nav>' +
+      '<a class="menu-help">공략 페이지 보는 법</a>';
     dialog.querySelector("h2").textContent = document.querySelector(".topbar-title").textContent + " 목차";
+    const hub = document.querySelector(".topbar-nav a.hub-back-link");
+    const help = dialog.querySelector(".menu-help");
+    if (hub) help.href = new URL("#howto-title", hub.href).href;
+    else help.remove();
     const nav = dialog.querySelector("nav");
     for (const link of tabs.querySelectorAll("a")) {
       const section = document.getElementById(link.hash.slice(1));
@@ -736,9 +759,12 @@
     trigger.addEventListener("click", () => {
       const current = tabs.querySelector("[aria-current]")?.hash;
       const next = dialog.querySelector(".next-step");
-      const remaining = document.querySelector('input[data-check-id^="enc-"]:not(:checked)');
+      // 앞 구간을 건너뛰고 시작했어도 마지막으로 끝낸 구간의 다음을 가리킨다. 뒤가 다 끝났으면 앞의 남은 구간으로 돌아간다.
+      const encs = [...document.querySelectorAll('input[data-check-id^="enc-"]')];
+      const last = encs.findLastIndex(cb => cb.checked);
+      const remaining = encs[last + 1] || encs.find(cb => !cb.checked);
       const target = remaining && document.getElementById("sec-" + remaining.dataset.checkId.slice(4));
-      next.hidden = !target || !document.querySelector('input[data-check-id^="enc-"]:checked');
+      next.hidden = !target || last < 0;
       if (!next.hidden) {
         next.href = "#" + target.id;
         next.querySelector("strong").textContent = target.querySelector("h2").textContent;
@@ -827,8 +853,10 @@
         temporary = null;
         notice.textContent = "";
       } catch (_err) {
-        temporary = state;
         notice.textContent = "이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요.";
+        // 이 안내는 맨 아래 체크리스트 옆이라 누른 자리에서 보이지 않는다. 처음 실패할 때 한 번 화면에도 띄운다.
+        if (!temporary) window.D2Site?.announce(notice.textContent);
+        temporary = state;
       }
     }
 
@@ -857,11 +885,19 @@
     checkboxes.forEach((cb) => {
       const id = cb.dataset.checkId;
       const sid = id.startsWith("enc-") && "sec-" + id.slice(4);
-      const actions = sid ? document.getElementById(sid)?.querySelector(".section-actions") : collectibles.get(id);
+      let actions = sid ? document.getElementById(sid)?.querySelector(".section-actions") : collectibles.get(id);
+      if (actions && /^H[1-6]$/.test(actions.tagName)) {
+        // 단추를 제목 안에 넣으면 제목 이름에 단추 이름까지 붙는다. 한 줄로 감싸고 제목 옆에 둔다.
+        const row = document.createElement("div");
+        row.className = "complete-row";
+        actions.replaceWith(row);
+        row.append(actions);
+        actions = row;
+      }
       if (actions) {
         const button = document.createElement("button");
         button.type = "button";
-        const label = sid ? "구간 완료" : "완료";
+        const label = sid ? "구간 완료" : "완료 표시";
         button.setAttribute("aria-label", cb.closest("label").textContent.trim() + " " + label);
         button.addEventListener("click", () => cb.click());
         actions.append(button);
@@ -934,6 +970,18 @@
       syncScrollPadding();
     }
 
+    function centerTab(scroller, link) {
+      const scrollerRect = scroller.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      // 화면에서 잰 거리를 탭 목록의 스크롤 좌표로 환산한다.
+      const delta = linkRect.left - scrollerRect.left - (scrollerRect.width - linkRect.width) / 2;
+      const targetLeft = scroller.scrollLeft + delta * scroller.offsetWidth / scrollerRect.width;
+      scroller.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+
     if (topbarTabs) {
       const syncOverflowMask = () => {
         const sl = topbarTabs.scrollLeft;
@@ -961,6 +1009,12 @@
         },
         { passive: false }
       );
+      // 브라우저는 일부만 보이는 링크를 끌어오지 않아 Tab으로 간 구간 이름이 잘린다. 키보드일 때만 맞춘다.
+      // 마우스로 누르는 순간 줄이 움직이면 포인터가 링크를 벗어나 클릭이 사라진다.
+      topbarTabs.addEventListener("focusin", (event) => {
+        const link = event.target.closest("a");
+        if (link?.matches(":focus-visible")) centerTab(topbarTabs, link);
+      });
     }
 
     if (sections.length === 0) return;
@@ -1016,15 +1070,7 @@
           const scroller = link.closest(".topbar-tabs, .mobile-scroll-tabs, .sidebar");
           if (scroller && scroller.offsetParent !== null) {
             if (scroller.classList.contains("topbar-tabs") || scroller.classList.contains("mobile-scroll-tabs")) {
-              const scrollerRect = scroller.getBoundingClientRect();
-              const linkRect = link.getBoundingClientRect();
-              // 화면에서 잰 거리를 탭 목록의 스크롤 좌표로 환산한다.
-              const delta = linkRect.left - scrollerRect.left - (scrollerRect.width - linkRect.width) / 2;
-              const targetLeft = scroller.scrollLeft + delta * scroller.offsetWidth / scrollerRect.width;
-              scroller.scrollTo({
-                left: Math.max(0, targetLeft),
-                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-              });
+              centerTab(scroller, link);
             } else {
               const top = link.offsetTop;
               if (top < scroller.scrollTop + 60 || top > scroller.scrollTop + scroller.clientHeight - 120) {
@@ -1076,8 +1122,32 @@
       return current;
     }
 
+    // 직접 스크롤해 읽던 자리. 상단 바 아래 기준선에 처음 걸린 블록과, 기준선이 그 블록을 지나던 비율을 기억한다.
+    let reading = null;
+    function markReading() {
+      const line = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      let box = document.querySelector("main");
+      let found = null;
+      while (box) {
+        const child = Array.from(box.children).find((el) => {
+          const r = el.getBoundingClientRect();
+          return r.height > 0 && r.bottom > line + 1;
+        });
+        if (!child) break;
+        found = child;
+        if (child.getBoundingClientRect().top >= line) break;
+        box = child;
+      }
+      reading = null;
+      if (!found) return;
+      const r = found.getBoundingClientRect();
+      const part = Math.min(1, Math.max(0, (line - r.top) / r.height));
+      reading = { el: found, part, y: r.top + part * r.height };
+    }
+
     function refresh() {
       ticking = false;
+      if (viewport === layout() && !document.querySelector("dialog[open]")) markReading();
       const id = computeActiveId();
       if (id !== activeId) {
         activeId = id;
@@ -1092,7 +1162,7 @@
     }
 
     // 모니터를 옮기거나 글자 크기를 조정하면 같은 스크롤 높이가 전혀 다른 구간이 된다.
-    // 사용자가 목차에서 연 위치만 다시 맞춘다. 휠·터치·키보드로 읽기 시작하면 따라가지 않는다.
+    // 목차에서 연 구간은 제목에, 직접 스크롤해 읽던 자리는 읽던 블록에 다시 맞춘다.
     function layoutChanged() {
       const next = layout();
       if (viewport !== next) {
@@ -1100,7 +1170,12 @@
         if (clickedId && !document.querySelector("dialog[open]")) {
           document.getElementById(clickedId)?.scrollIntoView({ behavior: "instant" });
           clickY = window.scrollY;
+        } else if (!clickedId && reading?.el.isConnected && window.scrollY > 0) {
+          const r = reading.el.getBoundingClientRect();
+          window.scrollBy({ top: r.top + reading.part * r.height - reading.y, behavior: "instant" });
         }
+        // 창이 좁아지면 상단 바에서 지금 구간의 단추가 가려질 수 있다.
+        if (activeId) setActiveLink(activeId);
       }
       requestRefresh();
     }
