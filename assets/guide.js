@@ -1126,7 +1126,9 @@
     let reading = null;
     function markReading() {
       const line = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      let box = document.querySelector("main");
+      // 출처는 본문(main) 밖에 있다.
+      let box = [document.querySelector("main"), document.getElementById("sec-sources")]
+        .find((el) => el && el.getBoundingClientRect().bottom > line + 1);
       let found = null;
       while (box) {
         const child = Array.from(box.children).find((el) => {
@@ -1167,7 +1169,7 @@
       const next = layout();
       if (viewport !== next) {
         viewport = next;
-        if (clickedId && !document.querySelector("dialog[open]")) {
+        if (clickedId) {
           document.getElementById(clickedId)?.scrollIntoView({ behavior: "instant" });
           clickY = window.scrollY;
         } else if (!clickedId && reading?.el.isConnected && window.scrollY > 0) {

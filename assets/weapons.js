@@ -680,7 +680,7 @@
       if (!ev.repeat) setCall(S.m, call); // 길게 눌러도 켜졌다 꺼졌다 하지 않게
     } else if (step && (!$("dex-detail").contains(on) || on.matches("[data-call]")) && shown.length) {
       ev.preventDefault();
-      const at = shown.indexOf(S.m || on.dataset.m); // 검색창에서 ↓로 왔으면 고른 무기 없이 줄에 초점만 있다
+      const at = shown.indexOf(S.m || on.dataset.m); // Tab으로 왔으면 고른 무기 없이 줄에 초점만 있다
       const next = at >= 0 ? at + step : !S.m ? 0 : step > 0 ? lastAt : lastAt - 1;
       go({ m: shown[Math.max(0, Math.min(shown.length - 1, next))] });
       const item = document.querySelector('.dex-item[aria-current="true"]');
@@ -1034,6 +1034,8 @@
     if (S.t === "p") return;
     if (ev.key === "ArrowDown") {
       ev.preventDefault();
+      // 판정 목록의 1·2·3은 고른 무기에만 듣는다. 고른 무기가 없으면 첫 무기를, 판정이 바뀌어 빠졌으면 그 자리의 무기를 연다.
+      if (S.t === "m" && mine && shown.length && !shown.includes(S.m)) go({ m: shown[S.m ? Math.min(lastAt, shown.length - 1) : 0] });
       ($("list").querySelector(".dex-item[aria-current]") || $("list").querySelector(".dex-item"))?.focus();
       return;
     }

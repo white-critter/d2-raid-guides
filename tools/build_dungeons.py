@@ -44,9 +44,11 @@ SITE = "https://white-critter.github.io/d2-raid-guides/"
 VER = "20261224b"
 GUIDE_CSS_VER = "20261224b"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
 GUIDE_JS_VER = "20261224b"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
-# blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다(3초 뒤에는 반드시 보임).
-GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) { document.documentElement.classList.add("guide-wait"); '
-              'setTimeout(() => document.documentElement.classList.remove("guide-wait"), 3000); }</script>')
+# blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다.
+# 스크립트가 늦거나 멈춰도 3초 뒤에는 모든 브라우저에서 본문을 보인다.
+GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); '
+              'setTimeout(() => { document.documentElement.classList.remove("guide-wait"); '
+              'for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>')
 ORDER = [
     "shattered-throne", "pit-of-heresy", "prophecy", "grasp-of-avarice", "duality", "spire-of-the-watcher",
     "ghosts-of-the-deep", "warlords-ruin", "vespers-host", "sundered-doctrine", "equilibrium",
@@ -795,7 +797,7 @@ class Page:
 <link rel="stylesheet" href="../../assets/theme.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/site.css?v={GUIDE_CSS_VER}" />
-<!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. -->
+<!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. 스크립트가 늦어도 3초 뒤에는 본문을 보인다. -->
 {GUIDE_WAIT}
 <script src="../../assets/site.js?v={GUIDE_JS_VER}" defer blocking="render"></script>
 <script src="../../assets/guide.js?v={GUIDE_JS_VER}" defer blocking="render"></script>{extra_assets}

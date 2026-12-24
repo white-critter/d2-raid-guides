@@ -806,7 +806,8 @@
     if (active && matchMedia("(min-width: 775px)").matches) active.scrollIntoView({ block: "nearest", behavior: "instant" });
   }
 
-  function choose(row) {
+  // 키보드로 고르면 상세로 가고, 마우스로 고르면 줄에 남아 방향키로 이어서 볼 수 있다. 한 칸 화면은 늘 상세로 간다.
+  function choose(row, toDetail = true) {
     const a = byId.get(Number(row.dataset.a));
     if (a !== selected) {
       // Tab은 선택한 행 하나에만 서고, 행 사이는 방향키로 옮긴다.
@@ -823,8 +824,9 @@
       detail();
       syncURL(true);
     }
-    if (matchMedia("(max-width: 774px)").matches) $("detail").scrollIntoView({ block: "start" });
-    $("detail").focus({ preventScroll: true });
+    const narrow = matchMedia("(max-width: 774px)").matches;
+    if (narrow) $("detail").scrollIntoView({ block: "start" });
+    (narrow || toDetail ? $("detail") : row).focus({ preventScroll: true });
   }
   function changePair(l, r, push = false) {
     Object.assign(state, pairFor(selected, l, r));
@@ -981,7 +983,7 @@
       $("detail").focus();
     } else if (data.a) {
       e.preventDefault();
-      choose(el);
+      choose(el, !e.detail);
     } else if (el.id === "find-stats") showRolls();
     else if (el.id === "open-pairs") comparePairs();
     else if (el.id === "save-pair") togglePair();

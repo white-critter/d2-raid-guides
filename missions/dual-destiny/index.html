@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/theme.css?v=20261224b" />
 <link rel="stylesheet" href="../../assets/guide.css?v=20261224b" />
 <link rel="stylesheet" href="../../assets/site.css?v=20261224b" />
-<!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. -->
-<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) { document.documentElement.classList.add("guide-wait"); setTimeout(() => document.documentElement.classList.remove("guide-wait"), 3000); }</script>
+<!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. 스크립트가 늦어도 3초 뒤에는 본문을 보인다. -->
+<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); setTimeout(() => { document.documentElement.classList.remove("guide-wait"); for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
 <script src="../../assets/site.js?v=20261224b" defer blocking="render"></script>
 <script src="../../assets/guide.js?v=20261224b" defer blocking="render"></script>
 <link rel="stylesheet" href="../../assets/dual-destiny.css?v=20261224b" />

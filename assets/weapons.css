@@ -324,7 +324,7 @@
   }
 
   .dex-item:focus-visible {
-    outline-offset: -2px;
+    outline-offset: calc(-1 * var(--focus-ring));
   }
 
   .dex-item[aria-current] {
@@ -383,14 +383,9 @@
   }
 
   /* 키보드나 건너뛰기 링크로 왔을 때만 보인다. 바깥에 그리면 가장자리가 잘려 안쪽에 그린다. */
-  .dex-detail:focus-visible {
+  :is(.dex-detail, .dex-perks):focus-visible {
     outline: var(--focus-ring) solid var(--accent-nav);
     outline-offset: calc(-1 * var(--focus-ring));
-  }
-
-  /* 퍽 화면은 본문 전체라 테두리를 두르지 않는다. */
-  .dex-perks:focus {
-    outline: none;
   }
 
   /* 자료를 기다리거나 받지 못했을 때의 한 줄. 목록 위에 실패·판정 안내가 이미 떴으면 기다리라는 말은 넣지 않는다. */
@@ -1650,11 +1645,12 @@
     color: var(--ink-secondary);
   }
 
-  /* '보는 법·출처' 창에서는 창의 여백만 쓴다. */
+  /* '보는 법·출처' 창에서는 창의 여백만 쓰고, 글자는 창 기본값보다 큰 본문 크기를 지킨다. */
   .site-popup .dex-help {
     padding: 0;
     max-inline-size: none;
     margin-block-start: 14px;
+    font-size: 1.15625rem;
   }
 
   .dex-legend {

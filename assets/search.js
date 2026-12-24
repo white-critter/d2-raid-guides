@@ -242,8 +242,10 @@
       inAlias({ other: searchable(name), heads: row.heads && heads([name]) }, word);
     const rest = terms(text).filter(word => !hit(row.name, word) && !hit(row.tag, word));
     if (!rest.length) return "";
-    return row.aliases.find(name => rest.every(word => hit(name, word))) ||
-      [...new Set(rest.map(word => row.aliases.find(name => hit(name, word))).filter(Boolean))].join(" · ");
+    // 영문 이름은 검색만 되고 화면에는 내지 않는다.
+    const shown = row.aliases.filter(name => /[가-힣]/.test(name));
+    return shown.find(name => rest.every(word => hit(name, word))) ||
+      [...new Set(rest.map(word => shown.find(name => hit(name, word))).filter(Boolean))].join(" · ");
   }
   function link(row, text = "") {
     const a = document.createElement("a");

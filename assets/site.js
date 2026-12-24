@@ -461,6 +461,14 @@
     full.showModal();
   });
 
+  // 마우스로 고른 뒤 그림이나 단추에 초점이 남으면 다음 Space가 스크롤 대신 전체 보기를 연다.
+  // 창 안에서 골랐으면 창이 닫히며 초점을 돌려준 다음에 뺀다.
+  function dropFocus(dialog) {
+    const drop = () => document.activeElement?.blur();
+    if (dialog) dialog.addEventListener("close", drop, { once: true });
+    else drop();
+  }
+
   // 고를 때만 기본 클릭을 대신한다. 드래그, 우클릭, 스크롤은 브라우저에 맡긴다.
   let activePicker;
   function picking(button) {
@@ -503,10 +511,10 @@
     if (!image?.closest("main, footer, .dex-filters, #ea-compare, #pair-compare")) return;
     e.preventDefault();
     e.stopPropagation();
-    image.closest("dialog")?.close();
+    const dialog = image.closest("dialog");
+    dialog?.close();
     pinPicture(image);
-    // 누른 그림에 초점이 남으면 다음 Space가 스크롤 대신 전체 보기를 연다.
-    if (e.detail) document.activeElement?.blur();
+    if (e.detail) dropFocus(dialog);
   }, true);
 
   function pictureButton(dialog, getImage) {
@@ -519,9 +527,10 @@
       button.hidden = !img;
       if (img) button.textContent = selected(img) ? "고정 해제" : "그림 고정";
     };
-    button.addEventListener("click", () => {
+    button.addEventListener("click", e => {
       const img = getImage();
       dialog.close();
+      if (e.detail) dropFocus(dialog);
       if (selected(img)) unpin();
       else pinPicture(img);
     });

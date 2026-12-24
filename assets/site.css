@@ -108,6 +108,8 @@
   outline: var(--focus-ring) solid var(--accent-nav);
   outline-offset: var(--focus-ring);
 }
+/* 검색 결과는 스크롤 상자를 꽉 채우므로 안쪽에 그린다. */
+#site-results :is(a, button):focus-visible { outline-offset: calc(-1 * var(--focus-ring)); }
 html:has(.site-popup[open]) { overflow: hidden; }
 dialog.site-popup {
   margin: auto;

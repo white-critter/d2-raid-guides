@@ -651,10 +651,9 @@
     color: var(--ink-muted);
   }
 
-  /* 도움말의 맺음 문단은 위 목록 항목과 같은 크기·색으로 */
+  /* 도움말의 맺음 문단 */
   .dex-help > p:not(.dex-legal) {
     margin-block-start: 10px;
-    font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--ink-secondary);
   }

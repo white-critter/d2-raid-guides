@@ -57,6 +57,11 @@
     color: var(--ink-primary);
   }
 
+  /* 다른 도구로 가는 링크도 이 화면의 구간 링크와 같은 크기로 둔다. */
+  .arm .topbar-links .hub-back-link {
+    font-size: 1.0625rem;
+  }
+
   .arm-class {
     flex-wrap: nowrap;
     margin-inline-start: auto;

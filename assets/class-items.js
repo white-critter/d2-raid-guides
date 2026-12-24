@@ -259,7 +259,7 @@
     const position = detail.scrollTop;
     if (!g) {
       detail.innerHTML = `<div class="cj-empty"><h2>조건에 맞는 장비가 없습니다.</h2>
-        <p>직업과 판정, 검색어를 바꿔 보세요.</p><button type="button" class="cj-btn" data-clear>전체 목록 보기</button></div>`;
+        <p>직업과 판정, 검색어를 바꿔 보세요.</p><button type="button" class="cj-btn" data-clear>거르기·검색 모두 지우기</button></div>`;
       return;
     }
     // 같은 뒷번호가 있으면 이 그룹에서 구분될 때까지 더 보여 준다.
@@ -730,7 +730,8 @@
       const index = row ? Number(row.dataset.index) + (e.key === "ArrowUp" ? -1 : 1) : 0;
       if (index < 0) $("q").focus();
       else if (matchMedia("(max-width: 774px)").matches) $("list").children[index]?.firstElementChild.focus();
-      else choose(index, false);
+      else if (row) choose(index, false);
+      else $("list").querySelector("[aria-current]").focus(); // 검색창에서 내려오면 보던 조합부터 이어서 훑는다
     } else if (e.key === "Escape" && !e.defaultPrevented && $("detail").contains(e.target) && !e.target.matches("select")) {
       $("list").querySelector("[aria-current]")?.focus();
     }
