@@ -13,10 +13,20 @@
   function add(scope, name, tag, path, aliases = [], key = "", detail = "") {
     const title = searchable(name);
     const other = searchable("|" + [...aliases, tag, detail].join("|") + "|");
-    const row = { scope, name, tag, href: base + path, title, other, detail };
+    const row = { scope, name, tag, href: base + path, title, other, aliases, detail };
     rows.push(row);
     if (key) targets.set(key, row);
     return row;
+  }
+  // 빌드에는 ‘초월워록’ 같은 붙임말이 있어 초성이 낱말 가운데에서도 걸린다. 빌드 목록과 같이 낱말 첫머리부터만 맞춘다.
+  function heads(names) {
+    return "|" + names.flatMap(name => {
+      const words = terms(name);
+      return words.map((_, i) => searchable(words.slice(i).join("")).cho);
+    }).join("|");
+  }
+  function inAlias(row, word) {
+    return row.heads && /^[ㄱ-ㅎ]+$/.test(word) ? row.heads.includes("|" + word) : includes(row.other, word);
   }
   function indexRows() {
     if (rows.length) return;
@@ -26,14 +36,14 @@
       add("무기", "무기·퍽 도감", "도구", "weapons/", ["무기", "무기 도감"]),
       add("퍽", "퍽 도감", "도구", "weapons/#t=p", ["특성"]),
       add("무기", "3·4번 퍽 조합 찾기", "도구", "weapons/?roll=1", ["퍽 조합", "퍽 조합 찾기", "3퍽", "4퍽"]),
-      add("무기", "내 무기 판정", "도구", "weapons/#t=m", ["금고 정리", "DIM"]),
+      add("무기", "내 무기 판정", "도구", "weapons/#t=m", ["금고 정리", "DIM", "남길지 갈지", "갈기", "버릴 무기", "분해 후보", "내 무기 남길지 갈지 정리"]),
       add("방어구", "경이 방어구 도감", "장비", "exotic-armor/", ["경이 방어구", "경이 방어구 검색", "경이 도감", "방어구 도감"]),
       add("방어구", "내 직업 아이템 판정", "도구", "exotic-armor/mine/", ["DIM", "DIM 방어구", "내 방어구 판정", "내 정신 조합", "정신 조합 판정", "경이 직업 아이템 판정", "방어구 중복", "방어구 정리", "정신 중복", "정신 조합 평가", "정신 등급", "실전 평가", "한 개만 보유", "단독 조합", "분해 고려", "분해 후보", "갈기", "금고 정리", "destiny-armor.csv"]),
-      add("방어구", "경이 직업 아이템", "정신 조합", "exotic-armor/#s=4", ["직업 방어구", "정신 조합", "정신 추천", "직업 아이템"]),
-      add("방어구", "세 직업 정신 조합 비교", "프리즘", "exotic-armor/#s=4&compare=boss", ["정신 비교", "정신 조합 비교", "정신 조합 추천", "직업 아이템 추천", "프리즘 방어구"]),
+      add("방어구", "경이 직업 아이템", "정신 조합", "exotic-armor/#s=4", ["직업 방어구", "정신 조합", "정신 추천", "직업 아이템", "직업별 정신 조합 추천"]),
+      add("방어구", "세 직업 정신 조합 비교", "프리즘", "exotic-armor/#s=4&compare=boss", ["정신 비교", "정신 조합 비교", "정신 조합 추천", "직업 아이템 추천", "프리즘 방어구", "같은 상황에서 세 직업 비교"]),
       add("방어구", "능력치로 정신 조합 찾기", "프리즘", "exotic-armor/#s=4&stats=1", ["능력치", "정신 능력치", "스탯", "직업 아이템 능력치", "경이 직업 방어구 능력치"]),
-      add("방어구", "방어구 세트 추천", "장비", "armor/", ["방어구 세트", "세트 효과"]),
-      add("방어구", "세트 직접 맞추기", "장비", "armor/#plan", ["세트 맞추기", "경이 세트", "세트 조합", "2+2세트"]),
+      add("방어구", "방어구 세트 추천", "장비", "armor/", ["방어구 세트", "세트 효과", "상황별 추천 조합", "남는 2칸에 넣을 세트 찾기", "세트 전체 보기"]),
+      add("방어구", "세트 직접 맞추기", "장비", "armor/#plan", ["세트 맞추기", "경이 세트", "세트 조합", "2+2세트", "경이와 세트 직접 맞추기"]),
       add("빌드", "빌드 목록", "직업별", "builds/", ["프리즘 빌드"]),
       add("공략", "뉴비 가이드", "시작", "beginner/", ["입문", "초보", "복귀"])
     );
@@ -59,8 +69,11 @@
     }
     for (const [slug, guide] of Object.entries(db.guides)) {
       for (const [id, label, title] of guide.sections) {
-        add("구간", title, guide.name + " · " + label, slug + "/#" + id,
-          [guide.name + label, guide.name + title, label, label.replace(/^\d+넴\s*/, ""), ...(guide.terms[id] || [])]);
+        const boss = label.replace(/^\d+넴\s*/, "");
+        const row = add("구간", title, guide.name + " · " + label, slug + "/#" + id,
+          [guide.name + label, guide.name + title, label, boss, ...(guide.terms[id] || [])]);
+        // 네임드 이름으로 찾으면 그 네임드가 주는 경이보다 구간이 먼저 나오게 한다.
+        if (boss !== label) row.short = searchable(boss);
       }
     }
     for (const [name, h, guide, type, en, versions, meta] of db.weapons) {
@@ -73,7 +86,7 @@
         const tag = [element, season || type, detail].filter(Boolean).join(" · ");
         const aliases = [en, type, ...meta.slice(1), element, season, detail, ver];
         if (offers.has(ver)) aliases.push("쥴 판매 후보", "이상한 동전");
-        const variant = { ...weapon, href: base + "weapons/#w=" + ver, tag, other: searchable("|" + aliases.join("|") + "|") };
+        const variant = { ...weapon, href: base + "weapons/#w=" + ver, tag, aliases, other: searchable("|" + aliases.join("|") + "|") };
         if (detail?.endsWith(" 없음")) variant.absent = norm(detail.slice(0, -3));
         targets.set("w/" + ver, variant);
         variants.push(variant);
@@ -132,6 +145,7 @@
     for (const [name, id, c, aliases, el] of db.builds) {
       const row = add("빌드", name, jobs[c] + " 빌드", "builds/#b=" + id, [...buildTerms(c, el), ...aliases], "b/" + id);
       row.subclass = c + "." + el;
+      row.heads = heads([...row.aliases, row.tag]);
     }
   }
 
@@ -171,7 +185,7 @@
   function find(text, scope = "전체") {
     indexRows();
     const q = norm(text);
-    const words = terms(text);
+    const words = terms(text.replaceAll("·", " "));
     const sub = subclassOf(text);
     const saved = scope === "즐겨찾기";
     const source = saved ? bookmarks() : rows;
@@ -203,9 +217,10 @@
       }
       if (row.otherPair && !matchesBoth(row, words)) continue;
       let score = title === q ? 12 : alias.includes("|" + q + "|") ? (start.includes(row) ? 11 : 10) :
-        title.startsWith(q) ? 9 : title.includes(q) ? 8 : alias.includes(q) ? 6 : 0;
+        title.startsWith(q) ? 9 : title.includes(q) ? 8 : inAlias(row, q) ? 6 : 0;
+      if (row.short && row.short[cho] === q) score = Math.max(score, 11);
       if (sub && row.subclass === sub) score = Math.max(score, 10);
-      if (!score && words.length > 1 && words.every(w => includes(row.title, w) || includes(row.other, w))) {
+      if (!score && words.length > 1 && words.every(w => includes(row.title, w) || inAlias(row, w))) {
         score = words.some(w => includes(row.title, w)) ? 5 : 3;
       }
       if (score) hits.push({ row, score });
@@ -219,20 +234,39 @@
     hits.sort((a, b) => b.score - a.score || (a.row.pickOrder ?? 1000) - (b.row.pickOrder ?? 1000));
     return hits.map(h => h.row);
   }
-  function link(row) {
+  // 이름과 꼬리표에 없는 낱말로 걸린 줄은 무엇 때문에 나왔는지 함께 보여 준다.
+  // 정신 조합은 이름에 두 정신이 이미 나오고, 장비 번호는 보여 줘도 알아볼 수 없다.
+  function reason(row, text) {
+    if (!row.aliases || row.pairTerms) return "";
+    const hit = (name, word) => name && !/^\d+$/.test(name) &&
+      inAlias({ other: searchable(name), heads: row.heads && heads([name]) }, word);
+    const rest = terms(text).filter(word => !hit(row.name, word) && !hit(row.tag, word));
+    if (!rest.length) return "";
+    return row.aliases.find(name => rest.every(word => hit(name, word))) ||
+      [...new Set(rest.map(word => row.aliases.find(name => hit(name, word))).filter(Boolean))].join(" · ");
+  }
+  function link(row, text = "") {
     const a = document.createElement("a");
     a.href = row.href;
     const tag = document.createElement("span");
     tag.textContent = row.tag;
     a.append(tag, row.name);
-    if (row.detail) {
+    const note = row.detail || reason(row, text);
+    if (note) {
       const item = document.createElement("strong");
       const detail = document.createElement("small");
-      detail.textContent = row.detail;
+      detail.textContent = note;
       item.append(row.name, detail);
       a.replaceChildren(tag, item);
     }
     return a;
+  }
+  // 색인에는 이름과 꼬리표만 있다. 프레임·획득처처럼 도감에서만 찾을 수 있는 낱말은 그쪽으로 넘긴다.
+  function dexLinks(q, scope = "전체") {
+    return [["weapons", "무기·퍽 도감", ["전체", "무기", "퍽"]], ["exotic-armor", "경이 방어구", ["전체", "방어구"]]]
+      .filter(x => x[2].includes(scope))
+      .map(([folder, label]) => link({ name: "‘" + q + "’ " + label + "에서 찾기", tag: "도감",
+        href: base + folder + "/?q=" + encodeURIComponent(q) }));
   }
   function arrows(e, field, results) {
     if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
@@ -255,7 +289,7 @@
     scope = scopes.includes(filter) ? filter : scopes[0];
     function more() {
       const next = matches.slice(shown, shown + 24);
-      const links = next.map(link);
+      const links = next.map(row => link(row, field.value));
       const first = shown === 0;
       shown += next.length;
       const button = document.createElement("button");
@@ -278,6 +312,7 @@
         scope === "즐겨찾기" && !field.value ? "공략이나 장비의 ☆을 눌러 즐겨찾기를 추가하세요." :
         "일치하는 항목이 없습니다. 검색어나 범위를 바꿔 보세요.";
       more();
+      if (!matches.length && norm(field.value)) results.append(...dexLinks(field.value.trim(), scope));
     }
     if (!group.children.length) {
       for (const label of scopes) {
@@ -292,7 +327,7 @@
         if (e.isComposing) return;
         if (e.key === "Enter" && e.target === field) {
           e.preventDefault();
-          results.querySelector("a")?.click();
+          if (norm(field.value)) results.querySelector("a")?.click();
         } else arrows(e, field, results);
       });
       results.addEventListener("click", e => {
@@ -314,7 +349,7 @@
     full.type = "button";
     full.setAttribute("aria-haspopup", "dialog");
     full.title = "통합 검색 열기 (Alt + /)";
-    full.lastChild.textContent = "전체 검색";
+    full.lastChild.textContent = "통합 검색";
     full.onclick = () => openSearch(field.value);
     let announce;
     function hide() {
@@ -327,7 +362,7 @@
       if (!norm(field.value)) return hide();
       const q = field.value.trim();
       const hits = find(q);
-      results.append(...hits.slice(0, 9).map(link));
+      results.append(...hits.slice(0, 9).map(row => link(row)));
       const message = hits.length ? "검색 결과 " + hits.length + "개" : "일치하는 이름이 없습니다.";
       if (!hits.length) results.textContent = message;
       if (hits.length > 9) {
@@ -341,10 +376,7 @@
         };
         results.append(button);
       }
-      for (const [folder, label] of [["weapons", "무기·퍽 도감"], ["exotic-armor", "경이 방어구"]]) {
-        results.append(link({ name: "‘" + q + "’ " + label + "에서 찾기", tag: "도감",
-          href: base + folder + "/?q=" + encodeURIComponent(q) }));
-      }
+      results.append(...dexLinks(q));
       results.hidden = false;
       results.scrollTop = 0;
       clearTimeout(announce);

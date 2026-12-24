@@ -66,7 +66,7 @@
   /* 문서에 직접 붙는 제스처 선 등은 마우스와 같은 화면 좌표를 써야 한다.
      html·body와 그림 전체 보기는 그대로 두고 사이트가 만든 영역만 줄인다. */
   body > :where(.skip-link, .container, .topbar-nav, .dex-filters, #main-content, .dex-main, .footer-shell,
-                .site-popup, .guide-menu, #site-toast, #viewer, #ea-compare, #pair-compare, #ea-stats, #help) {
+                .site-popup, .guide-menu, #site-toast, #load-failed, #viewer, #ea-compare, #pair-compare, #ea-stats, #help) {
     zoom: var(--page-scale);
     /* 2px × 0.82 = 1.64px은 화면에서 1px로 내림되어 포커스 테두리가 잘 보이지 않는다. */
     --focus-ring: calc(2.1px / var(--page-scale));

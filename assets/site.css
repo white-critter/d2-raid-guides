@@ -14,7 +14,7 @@
   .spirit-summary strong { color: var(--accent-nav); }
   .spirit-summary b { color: var(--ink-primary); }
 }
-.topbar-brand .site-open, .site-pin, .site-share, :where(.site-popup) button {
+.topbar-brand .site-open, .site-pin, .site-share, :where(.site-popup) button, #load-failed button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -49,7 +49,7 @@
   content: "";
   inline-size: 14px;
   block-size: 9px;
-  border: 2px solid currentColor;
+  border: var(--line-strong) solid currentColor;
   border-radius: 8px;
   transform: translate(3px, 3px) rotate(-42deg);
 }
@@ -62,7 +62,7 @@
   inline-size: 15px;
   block-size: 15px;
   position: relative;
-  border: 2px solid;
+  border: var(--line-strong) solid;
   border-radius: 50%;
   margin: 0 3px 3px 0;
 }
@@ -71,9 +71,7 @@
   position: absolute;
   inset: auto -6px -4px auto;
   inline-size: 8px;
-  block-size: 2px;
-  border-radius: 1px;
-  background: currentColor;
+  border-block-end: var(--line-strong) solid;
   transform: rotate(45deg);
 }
 .topbar-brand .site-open {
@@ -86,8 +84,16 @@
   .topbar-brand .site-open { padding-inline: 9px; }
   .site-open span:last-child { display: none; }
 }
+/* 통합 검색과 그림 고정 단추는 site.js가 붙인다. 그 전에도 같은 폭을 비워 옆의 탭과 검색창이 밀리지 않게 한다. */
+@media (scripting: enabled) {
+  .topbar-brand:not(:has(.site-open))::after {
+    content: "";
+    inline-size: 237px;
+    @media (max-width: 1494px) { inline-size: 86px; }
+  }
+}
 .topbar-brand .site-open:is(:hover,:focus-visible), .site-share:is(:hover,:focus-visible),
-.site-popup button:is(:hover,:focus-visible), #site-results a:is(:hover,:focus-visible) {
+.site-popup button:not(:disabled):is(:hover,:focus-visible), #load-failed button:is(:hover,:focus-visible), #site-results a:is(:hover,:focus-visible) {
   background: var(--bg-elevated);
   border-color: var(--accent-nav-border);
   color: var(--ink-primary);
@@ -98,7 +104,7 @@
   border-color: var(--accent-goal-border);
   color: var(--accent-goal);
 }
-.site-popup :is(button, input, a):focus-visible, :is(.site-open,.site-share,.site-pin):focus-visible {
+.site-popup :is(button, input, a):focus-visible, :is(.site-open,.site-share,.site-pin):focus-visible, #load-failed button:focus-visible {
   outline: var(--focus-ring) solid var(--accent-nav);
   outline-offset: var(--focus-ring);
 }
@@ -131,9 +137,20 @@ dialog.site-popup::backdrop { background: #040612cf; }
   gap: 8px;
 }
 .site-heading { justify-content: space-between; }
+.site-keys { margin-inline: auto 8px; color: var(--ink-muted); font-size: 1.0625rem; white-space: nowrap; }
+@media (max-width: 560px) {
+  .site-keys { display: none; }
+}
 .site-copy form { align-items: end; }
 .site-copy label { flex: 1; }
 .site-popup .site-heading h2 { color: var(--ink-primary); margin: 0; font: 750 1.55rem/1.3 var(--font-ui); }
+:is(.site-popup, .guide-menu) kbd {
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  font: 600 1rem/1.5 var(--font-mono);
+}
 .site-popup input {
   display: block;
   inline-size: 100%;
@@ -182,6 +199,13 @@ dialog.site-popup::backdrop { background: #040612cf; }
 #site-results a span { color: var(--accent-nav); font-size: 1.0625rem; font-weight: 580; }
 #site-results a small { display: block; color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 490; }
 #site-results button { inline-size: 100%; margin-block-start: 8px; }
+/* 입력란에서 Enter를 누르면 열릴 첫 줄. 다른 줄에 포인터를 올리면 왼쪽 띠만 남긴다. */
+#site-search:has(#site-q:focus:not(:placeholder-shown)) #site-results a:first-child {
+  box-shadow: inset 4px 0 0 var(--accent-nav);
+}
+#site-search:has(#site-q:focus:not(:placeholder-shown)):not(:has(#site-results a:hover)) #site-results a:first-child {
+  background: var(--bg-elevated);
+}
 #site-toast:empty { display: none; }
 #site-toast:not(:empty) {
   position: fixed;
@@ -197,8 +221,60 @@ dialog.site-popup::backdrop { background: #040612cf; }
   font-size: 1.0625rem;
   font-weight: 660;
 }
+/* 그림 전체 보기의 설명 줄과 오른쪽 아래에 고정한 그림의 단추를 덮지 않게 비킨다. */
+#lightbox > #site-toast:not(:empty) { inset-block-end: 112px; }
+@media (max-width: 1720px) {
+  body:has(> .picture-dock:not([hidden], .at-top)) > #site-toast:not(:empty) { inset-inline: 24px auto; transform: none; }
+}
+/* 스크립트를 받지 못했을 때의 안내. 위 알림과 겹치지 않게 그 위에 띄운다. */
+#load-failed {
+  position: fixed;
+  z-index: 110;
+  inset: auto 50% 76px auto;
+  transform: translateX(50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 9px 10px 9px 18px;
+  border: 1px solid color-mix(in srgb, var(--danger) 60%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 18%, var(--bg-surface));
+  box-shadow: 0 4px 36px #0006;
+  color: var(--danger-ink);
+  font-size: 1.125rem;
+  font-weight: 660;
+}
+#load-failed button:first-child {
+  margin-inline-start: 6px;
+  border-color: transparent;
+  background: var(--accent-nav);
+  color: var(--on-accent);
+}
+/* 링크를 복사한 단추. 고리 모양은 잠깐 체크 표시로 바뀐다. */
+.site-share[data-copied], .lightbox-copy[data-copied] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
+.section-actions .site-share[data-copied]::before {
+  inline-size: 7px;
+  block-size: 13px;
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 0;
+  transform: translate(0, -2px) rotate(45deg);
+}
+.section-actions .site-share[data-copied]::after { display: none; }
 @media (forced-colors: active) {
   #site-scopes [aria-pressed=true], .site-pin[aria-pressed=true] { border: 2px solid Highlight; }
+  /* 고대비에서는 바탕색이 사라진다. 고른 항목은 안쪽 고리로, 거기에 포커스가 오면 더 굵게 표시한다. */
+  :is([aria-pressed=true], [aria-current]:not([aria-current=false]), [role=tab][aria-selected=true]):not(.sort-btn) {
+    outline: 3px solid Highlight;
+    outline-offset: -4px;
+    &:focus-visible { outline-width: 6px; }
+  }
+  /* 도감 목록에서 ↑↓로 옮긴 줄은 지금 열린 줄보다 굵게 표시해 서로 구분한다. */
+  .dex-item:focus-visible { outline-width: 6px; outline-offset: -6px; }
+  /* 입력란에서 Enter를 누르면 열릴 첫 줄 */
+  #site-search:has(#site-q:focus:not(:placeholder-shown)) #site-results a:first-child { outline: 3px solid Highlight; outline-offset: -3px; }
 }
 
 /* 그림 고정. 선택 중에만 원본을 표시하고, 고정한 뒤에는 본문을 그대로 조작한다. */
@@ -255,7 +331,11 @@ dialog.site-popup::backdrop { background: #040612cf; }
   flex-direction: column-reverse;
   gap: 5px;
 }
-.picture-dock.at-top { flex-direction: column; top: calc(var(--bar-bottom) + var(--edge)); bottom: auto; }
+.picture-dock.at-top { flex-direction: column; top: calc(var(--top-clear, var(--bar-bottom)) + var(--edge)); bottom: auto; }
+.picture-dock.at-top #pinned-picture img { --available-height: calc(100dvb - var(--top-clear, var(--bar-bottom)) - 2 * var(--edge) - 62px); }
+/* 공략에서는 구간 제목 줄의 단추가 상단 바 바로 아래로 온다. 그 한 줄을 비운다. */
+body:has(.section-actions) > .picture-dock.at-top { top: calc(var(--bar-bottom) + var(--edge) + 56px); }
+body:has(.section-actions) > .picture-dock.at-top #pinned-picture img { --available-height: calc(100dvb - var(--bar-bottom) - 2 * var(--edge) - 118px); }
 .picture-dock > div { display: flex; gap: 4px; align-items: center; }
 .picture-dock div button:not(:last-child) { color: var(--ink-secondary); background: transparent; }
 .picture-dock div button:nth-child(2) { margin-inline-start: auto; }

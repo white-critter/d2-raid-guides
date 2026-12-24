@@ -35,7 +35,7 @@
   <script src="./assets/search.js?v=20261224a" defer></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">공략 목록으로 바로가기</a>
+  <a href="#guide-list" class="skip-link">공략 목록으로 바로가기</a>
   <div class="container">
     <header class="hero">
       <div class="hero-title">
@@ -80,15 +80,23 @@
           <p class="visually-hidden">방어구 세트 추천과 직업별 경이 방어구의 효과, 획득처, 빌드를 찾습니다.</p>
         </article>
         <ul id="links-armor" class="tool-links" aria-label="방어구 바로가기">
-          <li><a href="./exotic-armor/">경이 방어구 도감</a></li>
-          <li><a href="./exotic-armor/mine/">내 직업 아이템 판정</a></li>
-          <li><a href="./exotic-armor/#s=4">직업별 정신 조합 추천</a></li>
-          <li><a href="./exotic-armor/#s=4&amp;compare=boss">같은 상황에서 세 직업 비교</a></li>
-          <li><a href="./exotic-armor/#s=4&amp;stats=1">능력치로 정신 조합 찾기</a></li>
-          <li><a href="./armor/#plan">경이와 세트 직접 맞추기</a></li>
-          <li><a href="./armor/">상황별 추천 조합</a></li>
-          <li><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a></li>
-          <li><a href="./armor/#all">세트 전체 보기</a></li>
+          <li class="tool-links-group"><span class="exo">경이 방어구</span>
+            <ul>
+              <li><a href="./exotic-armor/">경이 방어구 도감</a></li>
+              <li><a href="./exotic-armor/mine/">내 직업 아이템 판정</a></li>
+              <li><a href="./exotic-armor/#s=4">직업별 정신 조합 추천</a></li>
+              <li><a href="./exotic-armor/#s=4&amp;compare=boss">같은 상황에서 세 직업 비교</a></li>
+              <li><a href="./exotic-armor/#s=4&amp;stats=1">능력치로 정신 조합 찾기</a></li>
+            </ul>
+          </li>
+          <li class="tool-links-group"><span>방어구 세트</span>
+            <ul>
+              <li><a href="./armor/#plan">경이와 세트 직접 맞추기</a></li>
+              <li><a href="./armor/">상황별 추천 조합</a></li>
+              <li><a href="./armor/?n=2#all">남는 2칸에 넣을 세트 찾기</a></li>
+              <li><a href="./armor/#all">세트 전체 보기</a></li>
+            </ul>
+          </li>
         </ul>
         <article class="tool-card">
           <h2>
@@ -120,12 +128,12 @@
         <div id="recent-links"></div>
         <button type="button" id="clear-recent">최근 기록 지우기</button>
       </div>
-      <div class="section-head">
+      <div class="section-head" id="guide-list" tabindex="-1">
         <div class="section-head-left">
           <div class="sort-group kind-group" role="group" aria-label="공략 종류">
             <button type="button" class="sort-btn" data-kind="raids" aria-pressed="true">레이드</button>
             <button type="button" class="sort-btn" data-kind="dungeons" aria-pressed="false">던전</button>
-            <button type="button" class="sort-btn" data-kind="pinnacle" aria-pressed="false" aria-controls="pinnacle">최고급 작전</button>
+            <button type="button" class="sort-btn" data-kind="pinnacle" aria-pressed="false">최고급 작전</button>
             <button type="button" class="sort-btn" data-kind="missions" aria-pressed="false">경이 임무</button>
             <button type="button" class="sort-btn" data-kind="secrets" aria-pressed="false">숨겨진 경이</button>
           </div>
@@ -144,7 +152,7 @@
         <p class="diff-legend"><span class="diff-legend-label">난이도</span>
           <span class="diff" aria-hidden="true"><span class="diff-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
           <span class="diff-legend-text">1~10단계, 높을수록 어려움</span>
-          <span class="diff-legend-note">· 일반 모드로 처음 가는 팀 기준</span>
+          <span class="diff-legend-note">(일반 모드로 처음 가는 팀 기준)</span>
         </p>
       </div>
 
@@ -1731,7 +1739,7 @@
         <ul class="tips">
           <li><strong>전투 중에 보기</strong>‘핵심만 보기’로 공략을 줄이고 ‘그림과 핵심’으로 지도와 행동 순서를 함께 보세요. 문양표처럼 자주 보는 그림은 크게 연 뒤 ‘그림 고정’을 누르면 스크롤해도 오른쪽에 남습니다.</li>
           <li><strong>구간과 장비 찾기</strong>‘유리 금고 5넴’이나 ‘헌터 보스’처럼 입력하세요. 어느 화면에서든 Alt + /로 통합 검색을 엽니다. 초성도 됩니다.</li>
-          <li><strong>화력팀과 공유하기</strong>구간 제목 옆의 고리 단추로 주소를 복사하세요. 그림을 크게 연 뒤 ‘그림 링크’를 누르면 같은 버전의 그림이 열립니다.</li>
+          <li><strong>화력팀과 공유하기</strong>구간 제목 옆의 고리 단추로 주소를 복사하세요. 그림을 크게 연 뒤 ‘링크 복사’를 누르면 지금 보는 버전의 주소가 복사됩니다.</li>
           <li><strong>다시 찾아오기</strong>완료를 표시한 공략은 카드의 진행도를 눌러 이어가세요. 공략과 장비에 찍은 별, 저장한 정신 조합은 이 브라우저의 즐겨찾기에 모입니다.</li>
         </ul>
       </section>

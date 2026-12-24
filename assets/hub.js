@@ -50,6 +50,12 @@ const head = document.querySelector(".section-head");
 new ResizeObserver(([entry]) => {
   head.parentElement.style.setProperty("--heading-height", entry.borderBoxSize[0].blockSize + "px");
 }).observe(head);
+// 건너뛰기 링크를 그대로 따라가면 주소의 분류(#dungeons 등)가 지워져, 새로고침할 때 레이드로 돌아간다.
+document.querySelector(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  head.scrollIntoView();
+  head.focus({ preventScroll: true });
+});
 const title = document.getElementById("grid-sort-title");
 const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
 const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
@@ -178,6 +184,33 @@ window.addEventListener("hashchange", () => {
   if (!location.hash) show("raids");
   else fromHash();
 });
+
+// 공략의 ‘← 목록’으로 돌아왔으면 방금 본 카드를 화면에 보이게 하고 초점을 둔다.
+function returnToCard() {
+  if (!document.referrer.startsWith(location.origin + "/") ||
+      performance.getEntriesByType("navigation")[0]?.type !== "navigate") return;
+  const from = new URL(document.referrer).pathname;
+  const last = records("d2_recent")[0];
+  const list = panels.find(p => p.id === kind).cards.filter(x => !x.item.hidden && x.card.pathname === from);
+  // 한 공략을 여러 카드가 나눠 쓰면 마지막에 읽은 구간의 카드를 고른다.
+  const back = list.find(x => x.card.hash === "#" + last?.section) || list[0];
+  if (!back) return;
+  if (back.item.getBoundingClientRect().bottom > innerHeight) back.item.scrollIntoView({ block: "center" });
+  back.card.focus({ preventScroll: true });
+}
+// 브라우저는 문서를 다 읽은 뒤 주소의 #조각으로 옮기며 초점을 지우므로 그다음에 부른다.
+document.addEventListener("DOMContentLoaded", () => {
+  const on = document.activeElement;
+  const top = scrollY;
+  if (on.matches("body, :target")) {
+    // 색인을 기다리는 동안 이미 목록을 내려 본 사람과 ‘공략 페이지 보는 법’으로 온 사람의 화면은 옮기지 않는다.
+    if (location.hash ? location.hash !== "#howto-title" : !scrollY) requestAnimationFrame(returnToCard);
+  } else if (location.hash) requestAnimationFrame(() => {
+    // 색인을 기다리는 동안 검색어를 치기 시작했으면 #조각으로 옮기며 지운 초점과 위치를 되돌린다.
+    on.focus({ preventScroll: true });
+    scrollTo({ top, behavior: "instant" });
+  });
+}, { once: true });
 
 // 저장소에는 식별자만 남기고 링크와 이름은 현재 배포본에서 가져온다.
 const favorites = document.querySelector(".favorites");
@@ -315,18 +348,32 @@ function renderFavorites() {
   if (!favoriteLinks.childElementCount) favoriteLinks.textContent = "공략·장비·빌드의 ☆을 누르거나 정신 조합을 저장해 보세요.";
 }
 for (const x of cards) x.star.addEventListener("click", () => {
-  if (saved.has(x.key) || saved.has(x.other)) {
+  const on = !(saved.has(x.key) || saved.has(x.other));
+  if (on) saved.add(x.key);
+  else {
     saved.delete(x.key);
     saved.delete(x.other);
   }
-  else saved.add(x.key);
   renderFavorites();
-  if (!save("d2_favorites", [...saved])) favoriteLinks.append(" 이 창에서만 유지됩니다.");
+  const kept = save("d2_favorites", [...saved]);
+  window.D2Site?.announce(!kept ? "이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요." :
+    on ? "즐겨찾기에 추가했습니다." : "즐겨찾기에서 뺐습니다.");
 });
 
+const recentLinks = document.getElementById("recent-links");
+// 최근 순서대로 한 줄에 들어가는 만큼만 보인다. 창 너비나 글꼴이 바뀌면 다시 맞춘다.
+function fitRecent() {
+  const links = Array.from(recentLinks.children);
+  for (const link of links) link.hidden = false;
+  const edge = recentLinks.getBoundingClientRect().right + 0.5;
+  for (let i = links.length - 1; i > 0 && links[i].getBoundingClientRect().right > edge; i--) {
+    links[i].hidden = true;
+  }
+}
+new ResizeObserver(fitRecent).observe(recentLinks);
+document.fonts.ready.then(fitRecent);
 function renderRecent() {
-  const links = document.getElementById("recent-links");
-  links.replaceChildren();
+  recentLinks.replaceChildren();
   for (const entry of records("d2_recent")) {
     if (typeof entry?.slug !== "string") continue;
     let guide = index?.guides[entry.slug];
@@ -339,14 +386,15 @@ function renderRecent() {
     if (!guide?.sections) continue;
     const shortcut = entry.secrets && cards.find(x => x.key === "secrets/" + entry.slug + "/#" + entry.section);
     const tab = shortcut ? [entry.section, shortcut.name] :
-      entry.section === "sec-overview" ? ["sec-overview", "전체 요약"] :
+      entry.section === "sec-overview" ? ["sec-overview", "한눈에"] :
       guide.sections.find(([id]) => id === entry.section);
     const from = entry.secrets ? "secrets" : /^pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?$/.test(entry.from) ? entry.from : "";
     const path = "./" + entry.slug + "/" + (from ? "?from=" + from : "");
-    links.append(quickLink(guide.name, path + (tab ? "#" + tab[0] : ""), tab?.[1] || "처음"));
-    if (links.childElementCount === 3) break;
+    recentLinks.append(quickLink(guide.name, path + (tab ? "#" + tab[0] : ""), tab?.[1] || "처음"));
+    if (recentLinks.childElementCount === 3) break;
   }
-  recent.hidden = !links.childElementCount;
+  recent.hidden = !recentLinks.childElementCount;
+  fitRecent();
 }
 document.getElementById("clear-recent").addEventListener("click", () => {
   save("d2_recent", []);
@@ -367,13 +415,16 @@ function renderProgress(changed) {
       x.progress = null;
       continue;
     }
-    const next = guide.checks.find(id => id.startsWith("enc-") && state[id] !== true);
+    // 앞 구간을 건너뛰었어도 마지막으로 끝낸 구간의 다음부터 잇는다.
+    const encs = guide.checks.filter(id => id.startsWith("enc-"));
+    const last = encs.findLastIndex(id => state[id] === true);
+    const next = encs[last + 1] || encs.find(id => state[id] !== true);
     const section = next && guide.sections.find(([id]) => id === "sec-" + next.slice(4));
     const link = x.progress || document.createElement("a");
-    const count = done + "/" + guide.checks.length;
+    const count = (done === guide.checks.length ? "완료 " : "진행 ") + done + "/" + guide.checks.length;
     link.className = "resume-guide";
-    link.textContent = (done === guide.checks.length ? "완료 " : "진행 ") + count + (section ? " →" : "");
-    link.title = x.name + " " + count + " · " + (section ? section[1] + " 이어하기" : "체크리스트 보기");
+    link.textContent = count + (section ? " →" : "");
+    link.title = count + " · " + x.name + " " + (section ? section[1] + " 이어하기" : "체크리스트 보기");
     link.setAttribute("aria-label", link.title);
     link.href = x.card.href.split("#")[0] + "#" + (section ? section[0] : "sec-checklist");
     if (!x.progress) x.item.append(link);

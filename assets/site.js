@@ -3,6 +3,34 @@
 // 모든 화면에서 공통으로 쓰는 검색 단추와 링크 도구. 공략·도감에서는
 // 통합 색인과 결과 목록 코드를 검색창을 처음 열 때만 불러온다.
 (() => {
+  // 이 파일이 지연 스크립트 가운데 가장 먼저 실행되므로 뒤의 자료·화면 스크립트가 오지 않으면 모두 여기로 온다.
+  let warned = false;
+  document.addEventListener("error", e => {
+    const el = e.target;
+    if (el instanceof HTMLImageElement) {
+      // 번지 아이콘은 깨진 그림 표시 대신 자리만 비운다. 고정한 그림의 실패는 아래에서 따로 알린다.
+      // visibility로 숨기면 눌리지 않아, ‘그림 고정’으로 골랐을 때 불러올 수 없다는 알림이 나오지 않는다.
+      if (el.src.startsWith("https://www.bungie.net/") && !el.closest(".picture-dock")) el.style.opacity = "0";
+      return;
+    }
+    // 검색 자료처럼 나중에 넣는 스크립트는 defer가 아니고, 쓰는 자리에서 ‘다시 시도’를 보여 준다.
+    if (!(el instanceof HTMLScriptElement) || !el.defer) return;
+    document.documentElement.classList.add("load-failed");
+    if (warned) return;
+    warned = true;
+    const note = document.createElement("p");
+    note.id = "load-failed";
+    note.setAttribute("role", "alert");
+    note.innerHTML = '화면 일부를 불러오지 못했습니다. <button type="button">새로고침</button><button type="button">닫기</button>';
+    note.firstElementChild.addEventListener("click", () => location.reload());
+    note.lastElementChild.addEventListener("click", () => note.remove());
+    document.body.append(note);
+  }, true);
+  // 같은 img에 다른 그림을 넣어 다시 쓰는 화면이 있다. 받아 오면 숨긴 것을 되돌린다.
+  document.addEventListener("load", e => {
+    if (e.target instanceof HTMLImageElement && e.target.style.opacity === "0") e.target.style.opacity = "";
+  }, true);
+
   const source = new URL(document.currentScript.src);
   const home = new URL("../", source);
   const hub = document.getElementById("dex-q");
@@ -126,7 +154,8 @@
 
   let pins = new Set(records(pinKey));
   let timer;
-  function announce(text) {
+  // 긴 안내는 조금 더 띄우고, keep이면 부른 쪽에서 지울 때까지 남긴다.
+  function announce(text, keep) {
     let notice = document.getElementById("site-toast");
     if (!notice) {
       notice = document.createElement("div");
@@ -137,7 +166,7 @@
     (modal || document.body).append(notice);
     notice.textContent = text;
     clearTimeout(timer);
-    timer = setTimeout(() => notice.textContent = "", 2600);
+    if (!keep) timer = setTimeout(() => notice.textContent = "", Math.max(2600, 1400 + text.length * 80));
   }
   function pin(key, name) {
     const active = pins.has(key);
@@ -166,16 +195,21 @@
     }
     window.dispatchEvent(new Event("d2-bookmarks"));
   }
-  async function copy(url) {
+  async function copy(url, button) {
     try {
       await navigator.clipboard.writeText(url);
       announce("링크를 복사했습니다.");
+      // 알림은 화면 아래에만 뜨므로 누른 단추에도 잠깐 표시한다.
+      if (button) {
+        button.dataset.copied = "";
+        setTimeout(() => delete button.dataset.copied, 1600);
+      }
     } catch {
       const dialog = document.createElement("dialog");
       dialog.className = "site-popup site-copy";
       dialog.setAttribute("closedby", "any");
       dialog.setAttribute("aria-label", "링크 복사");
-      dialog.innerHTML = '<form method="dialog"><label>링크를 직접 복사하세요<input type="text" readonly /></label><button>닫기</button></form>';
+      dialog.innerHTML = '<form method="dialog"><label>링크를 직접 복사하세요<input type="text" readonly /></label><button>닫기 <kbd>Esc</kbd></button></form>';
       const input = dialog.querySelector("input");
       input.value = url;
       dialog.addEventListener("close", () => dialog.remove(), { once: true });
@@ -205,11 +239,20 @@
     dialog.showModal();
     return dialog;
   }
+  // 도움말을 연 채 뒤로 가면 창도 닫는다. 닫지 않으면 창 뒤에서 무기나 빌드만 바뀐다.
+  addEventListener("popstate", () => document.getElementById("site-help")?.close());
+  // 그림이나 창을 연 채 마우스 옆 단추(뒤로)를 누르면 화면을 떠나지 않고 맨 위 창만 닫는다.
+  addEventListener("mouseup", e => {
+    const open = e.button === 3 && [...document.querySelectorAll("dialog[open]")].at(-1);
+    if (!open) return;
+    e.preventDefault();
+    open.close();
+  });
   document.addEventListener("click", e => {
     const btn = e.target.closest("button[data-pin],button[data-share]");
     if (!btn) return;
     if (btn.dataset.share) {
-      copy(new URL(btn.dataset.share, location.href.split(/[?#]/)[0]).href);
+      copy(new URL(btn.dataset.share, location.href.split(/[?#]/)[0]).href, btn);
       return;
     }
     const key = btn.dataset.pin;
@@ -219,7 +262,7 @@
     syncPins();
     try {
       localStorage.setItem(pinKey, JSON.stringify([...pins]));
-      announce(on ? "즐겨찾기에 추가했습니다." : "즐겨찾기에서 뺐습니다.");
+      announce(on ? "즐겨찾기에 추가했습니다. 통합 검색의 즐겨찾기에서 다시 여세요." : "즐겨찾기에서 뺐습니다.");
     } catch { announce("이 창에서만 유지됩니다. 브라우저 저장 공간을 확인하세요."); }
   });
   function reload() {
@@ -257,7 +300,8 @@
       dialog.setAttribute("aria-labelledby", "site-title");
       dialog.setAttribute("closedby", "any");
       dialog.innerHTML = '<form method="dialog" class="site-heading"><h2 id="site-title">통합 검색</h2>' +
-        '<button aria-label="검색창 닫기">닫기</button></form>' +
+        '<span class="site-keys"><kbd>↑</kbd> <kbd>↓</kbd> 이동 · <kbd>Enter</kbd> 열기 · 어디서나 <kbd>Alt</kbd> + <kbd>/</kbd></span>' +
+        '<button>닫기 <kbd>Esc</kbd></button></form>' +
         '<input id="site-q" type="search" aria-label="공략과 장비 통합 검색" aria-controls="site-results" ' +
         'placeholder="공략·구간·장비·빌드 이름 또는 초성" autocomplete="off" spellcheck="false" autofocus />' +
         '<div id="site-scopes" role="group" aria-label="검색 범위"></div>' +
@@ -316,6 +360,8 @@
   picker.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' +
     '<path d="M14 3l7 7-2 2-1-1-5 5v3l-8-8h3l5-5-1-1zM9 15l-6 6"/></svg><span>그림 고정</span>';
   (brand || document.querySelector(".section-head-left"))?.append(picker);
+  const bar = document.querySelector(".topbar-nav");
+  const filters = document.querySelector("body > .dex-filters");
   const dock = document.createElement("aside");
   dock.className = "picture-dock";
   dock.hidden = true;
@@ -323,7 +369,10 @@
   dock.innerHTML = '<div><button type="button">고정 해제</button><button type="button"></button>' +
     '<button type="button" aria-expanded="true" aria-controls="pinned-picture">그림 접기</button></div>' +
     '<button type="button" id="pinned-picture" aria-haspopup="dialog"><img alt="" draggable="false" /></button>';
-  document.body.append(dock);
+  // 문서 맨 끝에 두면 키보드로 본문 전체를 지나야 닿는다. 상단 바 바로 뒤에 둔다.
+  const anchor = bar || document.querySelector(".skip-link");
+  if (anchor) anchor.after(dock);
+  else document.body.append(dock);
   const [remove, move, fold, preview] = dock.querySelectorAll("button");
   const pinned = preview.querySelector("img");
   function setCorner(top) {
@@ -339,31 +388,40 @@
     setCorner(up);
     try { localStorage.setItem(cornerKey, up ? "top" : "bottom"); } catch { /* 현재 창에서만 */ }
   });
-  const bar = document.querySelector(".topbar-nav");
   function syncDock() {
     if (!bar) return;
     // 한 열에서는 상단 바도 스크롤된다. 맨 위로 돌아왔을 때 그림 교체 단추가
     // 가려지지 않도록 첫 줄만 비워 두고, 스크롤 중에는 고정 창을 움직이지 않는다.
     const rect = bar.getBoundingClientRect();
-    const height = getComputedStyle(bar).position === "static" ? picker.getBoundingClientRect().bottom - rect.top : rect.height;
+    const scrolls = getComputedStyle(bar).position === "static";
+    const height = scrolls ? picker.getBoundingClientRect().bottom - rect.top : rect.height;
     dock.style.setProperty("--bar-bottom", Math.ceil(height) + "px");
+    // 도감의 거르기 줄은 늘 보이므로 위쪽에 고정한 그림이 그 단추를 덮지 않게 더 내린다.
+    if (!scrolls && filters?.getClientRects().length) {
+      dock.style.setProperty("--top-clear", Math.ceil(Math.max(height, filters.getBoundingClientRect().bottom)) + "px");
+    } else dock.style.removeProperty("--top-clear");
   }
-  if (bar) new ResizeObserver(syncDock).observe(bar);
+  if (bar) {
+    const resized = new ResizeObserver(syncDock);
+    resized.observe(bar);
+    if (filters) resized.observe(filters);
+  }
   function collapse(hide) {
     preview.hidden = hide;
     fold.textContent = hide ? "그림 펼치기" : "그림 접기";
     fold.setAttribute("aria-expanded", String(!hide));
   }
   fold.addEventListener("click", () => collapse(!preview.hidden));
-  function unpin() {
+  function unpin(byKey) {
     dock.hidden = true;
     pinned.removeAttribute("src");
-    if (dock.contains(document.activeElement) || document.activeElement === document.body) {
+    // 마우스로 해제했을 때 초점을 단추로 옮기면 Space가 스크롤 대신 그림 선택을 켠다.
+    if (byKey && (dock.contains(document.activeElement) || document.activeElement === document.body)) {
       picker.focus({ preventScroll: true });
     }
     announce("그림 고정을 해제했습니다.");
   }
-  remove.addEventListener("click", unpin);
+  remove.addEventListener("click", e => unpin(e.detail === 0));
   const imageUrl = img => (img.srcset && img.currentSrc) || img.src;
   function pinPicture(image) {
     const src = imageUrl(image);
@@ -381,7 +439,8 @@
     pinned.src = src;
     collapse(false);
     dock.hidden = false;
-    fold.focus({ preventScroll: true });
+    // 초점은 읽던 자리에 그대로 둔다.
+    announce("그림을 고정했습니다.");
   }
   pinned.addEventListener("error", () => {
     if (!pinned.hasAttribute("src")) return;
@@ -394,7 +453,7 @@
     const full = document.createElement("dialog");
     full.className = "picture-full";
     full.setAttribute("aria-label", pinned.alt);
-    full.innerHTML = '<button type="button" autofocus aria-label="그림 닫기"><span>닫기 <kbd>Esc</kbd></span></button>';
+    full.innerHTML = '<button type="button" autofocus><span>닫기 <kbd>Esc</kbd></span></button>';
     full.firstElementChild.append(pinned.cloneNode());
     full.addEventListener("click", () => full.close());
     full.addEventListener("close", () => full.remove());
@@ -410,7 +469,7 @@
     activePicker?.setAttribute("aria-pressed", "true");
     document.body.classList.toggle("picking-picture", !!button);
     dock.hidden = !!button || !pinned.hasAttribute("src");
-    if (button) announce("고정할 그림을 누르세요. 다른 곳을 누르면 취소됩니다.");
+    if (button) announce("고정할 그림을 누르세요. 다른 곳이나 Esc를 누르면 취소됩니다.", true);
     else {
       const notice = document.getElementById("site-toast");
       if (notice) notice.textContent = "";
@@ -438,7 +497,7 @@
     }
     if (!activePicker) return;
     const target = e.target.closest("img, .zoom-trigger, .video-facade, [data-photo], .fchip") ||
-      (e.detail === 0 && e.target.closest("button, a, summary"));
+      (e.detail === 0 ? e.target.closest("button, a, summary") : null);
     const image = target && (target.matches("img") ? target : target.querySelector("img"));
     picking(null);
     if (!image?.closest("main, footer, .dex-filters, #ea-compare, #pair-compare")) return;
@@ -446,6 +505,8 @@
     e.stopPropagation();
     image.closest("dialog")?.close();
     pinPicture(image);
+    // 누른 그림에 초점이 남으면 다음 Space가 스크롤 대신 전체 보기를 연다.
+    if (e.detail) document.activeElement?.blur();
   }, true);
 
   function pictureButton(dialog, getImage) {
@@ -484,7 +545,9 @@
     }
     if (e.key !== "/" || e.isComposing || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey ||
         document.querySelector("dialog[open]") || e.target.isContentEditable) return;
-    if (!e.altKey && (e.target.matches("input,textarea,select") || document.getElementById("q"))) return;
+    // 글자를 넣는 칸이거나 도감 검색창이 보이면 그쪽의 ‘/’다. 판정 화면은 목록을 넣기 전까지 검색창을 숨겨 둔다.
+    if (!e.altKey && (e.target.matches("input:not([type=checkbox],[type=radio]),textarea,select") ||
+        document.getElementById("q")?.getClientRects().length)) return;
     e.preventDefault();
     if (activePicker) picking(null);
     if (hub && !e.altKey) {

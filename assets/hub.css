@@ -20,7 +20,7 @@ body {
   overflow-wrap: break-word;
 }
 
-main:focus { outline: none; }
+main:focus, .section-head:focus { outline: none; }
 .container {
   max-inline-size: calc(1664px * var(--width-ratio));
   margin-inline: auto;
@@ -57,7 +57,7 @@ html[data-panel="secrets"] #secrets {
   border-radius: var(--radius-sm);
 }
 
-:where(a, button):focus-visible {
+:where(a, button, summary):focus-visible {
   outline: var(--focus-ring) solid var(--accent-nav);
   outline-offset: var(--focus-ring);
 }
@@ -220,6 +220,17 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   color: var(--accent-nav);
 }
 .tool-links a:is(:hover, :focus-visible) { background: var(--accent-nav-soft); color: var(--ink-primary); }
+/* 두 화면으로 가는 링크가 함께 든 목록은 묶음 이름을 붙이고, 자리가 모자라면 묶음째 줄을 바꾼다. */
+.tool-links-group { display: flex; align-items: baseline; }
+.tool-links-group > span {
+  flex: none;
+  padding-inline: 10px 2px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+.tool-links-group > .exo { color: var(--accent-goal); }
+.tool-links-group ul { display: flex; flex-wrap: wrap; gap: 4px 9px; list-style: none; }
 
 /* 종류와 정렬 기준을 바꿔도 상세 정보 표시 상태를 유지한다. */
 .section-head, .section-head-left, .sort-group {
@@ -296,7 +307,8 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   gap: 8px 20px;
   margin-block-end: 18px;
 }
-.ops-filters small { margin-inline-start: 6px; font-size: 1rem; font-variant-numeric: tabular-nums; }
+/* 개수는 inline-block이어야 화면 읽기 프로그램이 이름과 띄어 읽는다. */
+.ops-filters small { display: inline-block; margin-inline-start: 6px; font-size: 1rem; font-variant-numeric: tabular-nums; }
 #ops-summary { margin: 0; font-size: 1.0625rem; color: var(--ink-muted); }
 @media (max-width: 1160px) {
   .secret-filters [role=group] { order: 1; flex-basis: 100%; }
@@ -309,7 +321,7 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   font-weight: 760;
   letter-spacing: -.03em;
 }
-.kind-group small { margin-inline-start: 6px; opacity: .8; font-weight: 650; font-size: 18px; font-variant-numeric: tabular-nums; }
+.kind-group small { display: inline-block; margin-inline-start: 6px; opacity: .8; font-weight: 650; font-size: 18px; font-variant-numeric: tabular-nums; }
 .kind-group .sort-btn[aria-pressed=true] { background: none; color: var(--ink-primary); }
 .kind-group .sort-btn[aria-pressed=true]::after {
   content: "";
@@ -524,6 +536,9 @@ footer a:hover { text-decoration: underline; }
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tool-card h2 { min-height: 64px; }
   .tool-card h2 a { padding-block: 10px; }
+  /* 두 열에서도 첫 줄 카드의 목록은 첫 줄 바로 아래에 연다. */
+  .tool-card:nth-of-type(n+3) { order: 2; }
+  .tool-links:nth-of-type(n+3) { order: 3; }
   .diff-legend-text { display: none; }
 }
 @media (max-width: 738px) {
@@ -631,6 +646,12 @@ footer a:hover { text-decoration: underline; }
 }
 @media (forced-colors: active) {
   .raid-card, .tool-card, .sort-btn[aria-pressed=true] { border: 1px solid CanvasText; }
+  /* 종류 단추는 좌우 여백이 없어 테두리가 글자에 붙는다. 평소의 밑줄을 시스템 색으로 남긴다. */
+  .kind-group .sort-btn[aria-pressed=true] { border: 0; }
+  .kind-group .sort-btn[aria-pressed=true]::after { background: CanvasText; }
+  .diff-bars i.on { background: CanvasText; }
+  /* 검색창에서 Enter를 누르면 열릴 첫 줄 */
+  .hero form:has(#dex-q:focus) #matches a:first-child { outline: 3px solid Highlight; outline-offset: -3px; }
 }
 
 /* 검색창, 즐겨찾기, 이어보기 */
@@ -680,6 +701,8 @@ footer a:hover { text-decoration: underline; }
 .quick-list a + a { border-top: 1px solid var(--border-subtle); }
 .quick-list a:is(:hover,:focus-visible), .recent a:is(:hover,:focus-visible),
 .hero form:not(:has(.quick-list a:is(:hover,:focus))) a:first-child { background: var(--bg-elevated); }
+/* 포인터가 다른 줄에 있어도 Enter로 열릴 첫 줄을 알 수 있게 한다. */
+.hero form:has(#dex-q:focus) #matches a:first-child { box-shadow: inset 4px 0 0 var(--accent-nav); }
 #matches a:last-child span, .recent strong, .favorites summary::before { color: var(--accent-goal); }
 .recent:not([hidden]), #recent-links { display: flex; gap: 14px; align-items: center; }
 .recent {
@@ -690,8 +713,10 @@ footer a:hover { text-decoration: underline; }
   font-size: 1.0625rem;
 }
 .recent strong, .recent button { flex: none; }
-#recent-links { gap: 4px; min-width: 0; }
-.recent a { padding: 8px 12px; gap: 9px; flex-direction: row-reverse; }
+/* 한 줄에 들어가지 않는 링크는 hub.js가 숨긴다. */
+#recent-links { gap: 4px; min-width: 0; flex: 1; }
+.recent a { padding: 8px 12px; gap: 9px; flex: none; flex-direction: row-reverse; white-space: nowrap; }
+.recent a[hidden] { display: none; }
 .recent button {
   margin-inline-start: auto;
   font: inherit;
@@ -704,7 +729,7 @@ footer a:hover { text-decoration: underline; }
 .favorites { position: relative; }
 .favorites summary { display: flex; align-items: center; gap: 6px; list-style: none; }
 .favorites summary::-webkit-details-marker { display: none; }
-.favorites summary::before { content: "★"; line-height: 1; }
+.favorites summary::before { content: "★"; content: "★" / ""; line-height: 1; }
 .favorites[open] summary { background: var(--accent-nav-soft); color: var(--ink-primary); }
 .favorites .quick-list { width: 360px; }
 .guide-item { min-width: 0; position: relative; }
@@ -753,11 +778,9 @@ footer a:hover { text-decoration: underline; }
   .section-head-left { flex: 1; }
   .section-head { align-items: flex-end; }
   .diff-legend { margin-bottom: 7px; }
-  .recent a:nth-child(3) { display: none; }
   .hero form { width: 41%; }
 }
 @media (max-width: 900px) {
-  .recent a:nth-child(2) { display: none; }
   .hero input { padding-inline: 8px; }
 }
 @media (max-width: 738px) {
