@@ -68,7 +68,7 @@
       <img class="cj-photo" src="${CDN}screenshots/${a.h}.jpg" width="1920" height="1080" alt="${a.n} 착용 모습" />
       <div>
         <p>${intro ? "판정 예시" : a.slot} <span>${a.n}</span></p>
-        <${intro ? "h3" : "h2"}>${pair.map(id => `<span title="${esc(spirit(id))}">${id ? icon(D.spirits[id].ic, 44) : ""}${esc(spirit(id))}</span>`).join('<span class="cj-plus">+</span>')}</${intro ? "h3" : "h2"}>
+        <${intro ? "h3" : "h2"}>${pair.map(id => `<span title="${esc(spirit(id))}">${id ? icon(D.spirits[id].ic, 44) : ""}${esc(spirit(id))}</span>`).join(' <span class="cj-plus" aria-hidden="true">+</span> ')}</${intro ? "h3" : "h2"}>
       </div>
     </div>`;
   }

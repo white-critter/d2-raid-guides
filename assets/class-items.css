@@ -42,10 +42,10 @@
   .cj .hold { color: var(--hold); }
   .cj .situational, #calls [data-call="situational"] b { color: var(--situational); }
   .cj .review, #calls [data-call="review"] b { color: var(--review); }
-  .cj [data-grade="S"] { color: var(--accent-goal); }
-  .cj [data-grade="A"] { color: var(--keep); }
-  .cj [data-grade="B"] { color: var(--situational); }
-  .cj [data-grade="C"] { color: var(--review); }
+  .cj [data-grade="S"] { color: var(--grade-s); }
+  .cj [data-grade="A"] { color: var(--grade-a); }
+  .cj [data-grade="B"] { color: var(--grade-b); }
+  .cj [data-grade="C"] { color: var(--grade-c); }
   .cj :is(.junk, .cj-caution) { color: var(--junk); }
   .cj :is(input, a, button, select, textarea, .dex-detail, h2):focus-visible {
     outline: var(--focus-ring) solid var(--accent-nav);
@@ -71,8 +71,8 @@
     color: var(--ink-primary); background-color: var(--bg-elevated);
     border-color: var(--accent-nav); text-decoration: none;
   }
-  .cj .primary { color: var(--on-accent); background-color: var(--accent-goal); border-color: transparent; }
-  .cj .primary:hover:not(:disabled) { background: #ffe6b6; color: var(--on-accent); }
+  .cj .primary { color: var(--on-accent); background-color: var(--accent-nav); border-color: transparent; }
+  .cj .primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-nav) 86%, white); color: var(--on-accent); }
   .cj .link-btn { min-block-size: 32px; }
   .cj .cj-sub { font-size: 1rem; color: var(--ink-muted); line-height: 1.6; }
   .cj-start h2 {
@@ -129,10 +129,10 @@
   }
   .cj-hero .cj-photo {
     position: absolute; inset: 0 0 0 auto;
-    inline-size: 100%; block-size: 100%;
-    object-fit: contain; object-position: right center;
+    inline-size: min(56%, 520px); block-size: 100%;
+    object-fit: cover; object-position: 70% center;
     z-index: -2;
-    mask-image: linear-gradient(to right, transparent 32%, #000 76%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 38%);
   }
   .cj-hero > div { padding: 20px 0 20px var(--space); inline-size: 66%; }
   .cj-hero p {

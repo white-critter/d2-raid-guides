@@ -130,8 +130,13 @@ function show(next, group = "all") {
   // 다른 탭으로 나갈 때는 하위 필터를 풀어 모든 작전이 브라우저 찾기에 잡히게 한다.
   filterOps(group);
   for (const p of panels) {
-    if (p.id === kind) p.el.removeAttribute("hidden");
-    else p.el.setAttribute("hidden", "until-found");
+    if (p.id === kind) {
+      p.el.removeAttribute("hidden");
+      const thumbs = p.el.querySelectorAll(".raid-thumb");
+      for (let i = 0; i < Math.min(thumbs.length, 10); i++) {
+        if (thumbs[i].loading === "lazy") thumbs[i].loading = "eager";
+      }
+    } else p.el.setAttribute("hidden", "until-found");
   }
   press(kindBtns, "kind", kind);
   label();

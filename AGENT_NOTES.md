@@ -1672,3 +1672,14 @@
 
 - 여러 차례 검수하면서 `.playwright-mcp/`에 임시 브라우저와 라이브러리, 화면 캡처, 영상 조각과 추출한 프레임이 1.79GiB까지 쌓였음. 일회성 자료는 작업별로 구분하고 검수가 끝나면 그 작업에서 만든 임시 파일만 정리함. 같은 폴더에 재사용할 검사 스크립트와 사용자가 요청한 캡처도 있으므로 폴더 전체를 지우지 않음.
 - `tools/manifest/`는 한국어 명칭 조회와 장비 도감·빌드 생성에 함께 쓰는 캐시임. 기존 버전의 자료로 다시 검사할 때 필요하므로 검수용 사본과 구분함. 이번에는 원본을 유지한 채 NTFS 압축을 적용하고 파일 내용이 같은지 대조함.
+
+## 63. 화면 및 디자인 검수 항목 일괄 개선 (2026-12-29, 공통 파일 `?v=20261229a`)
+
+- 사용자 요청(‘화면 및 디자인 검수해줘’ → ‘1번 전체, 2번 전체’)에 따라 1번(시각 일관성·레이아웃)과 2번(허브·공략·세부 디테일) 항목을 모두 반영함. 궤도 테마·배율 82%·접근성 기준(2px 포커스 링·4.5:1 대비·가로 넘침 0)을 유지함.
+- **등급 색상 단일화:** `assets/theme.css`에 `--grade-s: #ffda93`, `--grade-a: #7ce0c8`, `--grade-b: #9fc4ff`, `--grade-c: #cbd3df` 토큰을 추가하고 `weapons.css`·`exotic-armor.css`·`class-items.css`가 모두 참조하도록 통일함(`--review: #ffc48d`는 '분해 고려' 상태 배지 전용으로 유지).
+- **필터·CTA·모달 강조색 통일:** `weapons.css`에서 기본값 `전체` 칩(`data-v=""`, `data-value=""`, `data-c=""`)을 중립 톤으로 내려 적용한 조건만 파란 강조색으로 보이게 함. `class-items.css` 도입부 주 CTA(`.cj .primary`)와 `exotic-armor.css` 능력치 찾기 탭(`#stats-jobs [aria-pressed="true"]`)을 `--accent-nav`로 통일함.
+- **경이 방어구·빌드·무기 레이아웃:** `exotic-armor/index.html`의 `내 직업 아이템 판정` 링크를 필터 줄에서 상단 바(`.topbar-links`, `.ea-mine-link`)로 분리함. `@container exotic` 분기를 `width < 1080px`(및 `.ea-planner` 1열 전환)로 넓히고, `@container dex-bar`를 `inline-size < max(1440px, 86rem)`(`.bld .dex-search { min-inline-size: 0; }`)로 올려 `1080×1920`에서 검색창이 2번째 줄로 깔끔하게 내려가게 함. `weapons.css`에서 `.dex-filters:has(.roll-filter)` 간격을 조여 `1920×1080`에서 `3·4번 퍽 조합 찾기`가 2번째 줄 우측 끝에 안착하게 함.
+- **허브 마감:** `hub.css`에서 `방어구 세트 | 경이 방어구` 세로 구분선, `.tool-links` 상단 강조선과 카드별 삼각 포인터(4열/2열 대응, 1열 숨김), `.kind-group` ↔ `.sort-group` 세로 구분선(`max-width: 1152px` 이하 해제)을 추가함. `hub.js`는 탭 전환 시 열린 패널의 첫 10개 `.raid-thumb` 이미지를 `loading="eager"`로 전환해 빈 상자 지연을 줄임.
+- **공략 마감:** `guide.css`에서 `min-width: 1495px` 상단 탭 간격(`gap: 10px`/`2px`, `padding: 5px 6px`)을 조여 `vog/` 15개 탭이 `1920×1080`에 모두 들어오게 함. `.lightbox-stage`에 상하 여백(`60px 14px 52px`, `max-height: 600px`에서 `48px 10px 42px`)을 두어 도구바·캡션이 지도를 가리지 않게 함. `.diagram-grid { align-items: start; }`로 혼합 비율 GIF 카드의 상하 빈 여백을 없애고(`.diagram-grid-pair`는 `stretch` 유지), `740px~1152px`에서 `.encounter-section:has(> .key-card + .diagram-figure) > .key-card`를 2열로 압축해 반쪽 창에서 핵심 카드와 지도가 함께 보이게 함.
+- **세부 디테일:** `class-items.js` 제목의 `+` 앞뒤 공백과 `aria-hidden="true"` 추가, `class-items.css` `.cj-hero .cj-photo` 크기·마스크 정돈, `weapons.js` `popstate` 시 열린 `dialog.roll-finder` 닫기, `armor.css` `.sets td.is-off` 투명도 `0.72 → 0.8` 상향.
+- **생성·검증:** `tools/build_dungeons.py`의 `GUIDE_CSS_VER`를 `20261229a`로 올리고 던전·임무·최고급 작전·수동 HTML 18쪽·검색 색인을 재생성함. `check_pages.py`(75쪽·내부 주소 5,147개·문제 0개), `check_weapons.js`, `check_class_items.js` 통과. `Cache-Control: no-store` 로컬 서버(`8766`)에서 `1920×1080`·`1080×1920`·`960×1080` 브라우저 확인 완료(커밋·푸시는 사용자 확인 전 보류).

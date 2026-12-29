@@ -11,19 +11,15 @@
   .ea .dex-filters { align-items: center; }
   .ea-classes { grid-area: views; flex: none; }
   .ea-extra { margin-inline-start: auto; }
-  .ea-mine {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: max(32px, 2rem);
-    padding-inline: 11px;
-    margin-inline-end: 6px;
+  .ea-mine-link {
     background: var(--accent-goal-soft);
     color: var(--accent-goal);
-    border: 1px solid var(--accent-goal-border);
-    border-radius: var(--radius-sm);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
+    border-color: var(--accent-goal-border);
+  }
+  .ea-mine-link:hover {
+    background: color-mix(in srgb, var(--accent-goal) 22%, transparent);
+    border-color: var(--accent-goal);
+    color: var(--accent-goal);
   }
   .ea-body {
     display: grid;
@@ -403,10 +399,10 @@
     margin-inline-end: 5px; inline-size: 1.55em; block-size: 1.55em;
     border: 1px solid currentColor; border-radius: var(--radius-sm);
   }
-  .ea-grades [data-grade="S"] { color: var(--accent-goal); }
-  .ea-grades [data-grade="A"] { color: #8be3cb; }
-  .ea-grades [data-grade="B"] { color: #adccff; }
-  .ea-grades [data-grade="C"] { color: #ffc48d; }
+  .ea-grades [data-grade="S"] { color: var(--grade-s); }
+  .ea-grades [data-grade="A"] { color: var(--grade-a); }
+  .ea-grades [data-grade="B"] { color: var(--grade-b); }
+  .ea-grades [data-grade="C"] { color: var(--grade-c); }
   .ea-play { display: grid; gap: 8px; margin-block-start: 12px; }
   .ea-play div { display: grid; grid-template-columns: 4.5em 1fr; gap: 0.4em; }
   .ea-play dt { color: var(--ink-primary); font-weight: 700; }
@@ -437,7 +433,7 @@
   #stats-jobs, #stats-filter { gap: 8px; }
   .stats-choices button { min-block-size: 38px; padding-inline: 13px; font-size: 1.0625rem; }
   #stats-jobs b { min-inline-size: 2ch; font-variant-numeric: tabular-nums; }
-  #stats-jobs [aria-pressed="true"] { color: var(--accent-goal); background: var(--accent-goal-soft); border-color: var(--accent-goal-border); }
+  #stats-jobs [aria-pressed="true"] { color: var(--accent-nav); background: var(--accent-nav-soft); border-color: var(--accent-nav-border); }
   #stats-filter button:disabled { background: transparent; color: var(--ink-muted); cursor: default; }
   .stats-tools label { display: inline-flex; align-items: center; gap: 9px; min-block-size: 38px; }
   .stats-tools select { min-block-size: 38px; }
@@ -646,10 +642,10 @@
 }
 
 @layer modes {
-  @container exotic (width < 1000px) {
+  @container exotic (width < 1080px) {
     .ea-caption { inline-size: 56%; }
     .ea-meta { font-size: 1.0625rem; }
-    .ea-body { grid-template-columns: minmax(0, 1fr); }
+    .ea-body, .ea-planner { grid-template-columns: minmax(0, 1fr); }
     .ea-body aside { border: 0; padding: 0; }
     .ea-source { border-block-start: 1px solid var(--border-subtle); padding-block-start: 20px; }
     .ea-plan-main, .ea-picks { grid-column: 1; grid-row: auto; }

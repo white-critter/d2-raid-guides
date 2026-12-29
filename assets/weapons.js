@@ -1069,6 +1069,7 @@
     } else if (S.t === "m" && mine) vaultKey(ev, on);
   });
   addEventListener("popstate", () => {
+    document.querySelector("dialog.roll-finder[open]")?.close();
     const on = document.activeElement;
     const was = S.t;
     S = readHash();

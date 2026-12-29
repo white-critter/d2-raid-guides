@@ -22,7 +22,7 @@
   .dex-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 8px 14px;
     inline-size: 100%;
     max-inline-size: var(--gear-width);
     margin-inline: auto;
@@ -214,6 +214,13 @@
     color: var(--accent-nav);
   }
 
+  /* 기본값 '전체'는 중립 톤으로 두어 실제로 적용한 거르기 조건만 강조한다. */
+  .fchip:is([data-v=""], [data-value=""], [data-c=""]):is([aria-pressed="true"]) {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
   .fchip img {
     inline-size: 16px;
     block-size: 16px;
@@ -243,10 +250,10 @@
     flex: none;
   }
 
-  .grade[data-g="S"] { --g: #f0a854; }
-  .grade[data-g="A"] { --g: #6ed3c0; }
-  .grade[data-g="B"] { --g: #9cc4f5; }
-  .grade[data-g="C"] { --g: #cbd3df; }
+  .grade[data-g="S"] { --g: var(--grade-s); }
+  .grade[data-g="A"] { --g: var(--grade-a); }
+  .grade[data-g="B"] { --g: var(--grade-b); }
+  .grade[data-g="C"] { --g: var(--grade-c); }
 
   .grade-lg {
     font-size: 2.25rem;
@@ -450,6 +457,21 @@
   .wp-name { gap: 6px 16px; margin-block-end: 6px; }
   .wp-name h2 { overflow-wrap: anywhere; }
   .wp-actions { flex-wrap: nowrap; }
+  .dex-filters:has(.roll-filter) {
+    gap: 8px 10px;
+  }
+  .dex-filters:has(.roll-filter) .fgroup-label {
+    margin-inline-end: 3px;
+  }
+  .dex-filters:has(.roll-filter) .fchip {
+    padding-inline: 8px;
+  }
+  .roll-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+  }
   .roll-filter [data-roll-open] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
   .roll-filter [aria-pressed=true] { background: var(--accent-goal-soft); }
   .roll-warning { color: var(--ink-secondary); }
@@ -1685,7 +1707,7 @@
   /* 실제 바 너비와 글자 크기에 맞춰 검색창, 이동 단추 순으로 둘째 줄에 둔다. */
   .dex .topbar-nav { block-size: auto; }
 
-  @container dex-bar (inline-size < max(1320px, 79rem)) {
+  @container dex-bar (inline-size < max(1440px, 86rem)) {
     .dex .topbar-inner {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;

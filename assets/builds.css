@@ -660,6 +660,7 @@
 
   @media (max-width: 1170px) {
     /* FHD 세로: 검색창을 둘째 줄로 내리는 상단 바 배치는 weapons.css 의 공통 규칙이 맡는다 */
+    .bld .dex-search { min-inline-size: 0; }
     .bld .dex-main {
       grid-template-columns: minmax(calc(270px * var(--width-ratio)), 29%) minmax(0, 1fr);
     }

@@ -1152,6 +1152,7 @@
   .diagram-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 12px;
     margin-block-start: 12px;
   }
@@ -1209,7 +1210,7 @@
   }
 
   .diagram-sub-item .zoom-trigger {
-    margin-block: auto;
+    margin-block: 0;
   }
 
   /* 보조 그림도 --w·--ar로 불러오기 전에 자리를 잡음 (높이 520px까지, 원본보다 키우지 않음) */
@@ -1859,13 +1860,19 @@
   }
 
   .lightbox-stage {
-    padding: 0;
+    padding: 60px 14px 52px;
     border: 0;
     background: transparent;
     color: inherit;
     cursor: zoom-out;
     user-select: none;
     touch-action: manipulation;
+  }
+
+  @media (max-height: 600px) {
+    .lightbox-stage {
+      padding: 48px 10px 42px;
+    }
   }
 
   .lightbox-stage:focus-visible {
@@ -2354,6 +2361,42 @@
   /* 가로·세로 지도를 한 줄에서 비교하되 두 칸이 좁아지면 위아래로 놓는다. */
   .diagram-grid.diagram-grid-pair {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: stretch;
+  }
+
+  @media (min-width: 1495px) {
+    .topbar-inner { gap: 10px; }
+    .topbar-tabs { gap: 2px; }
+    .topbar-tabs a { padding: 5px 6px; }
+  }
+
+  /* 반쪽 창(960×1080·793×1206) 및 세로 창(1080×1920)에서 핵심 카드 높이를 줄여 첫 지도와 함께 보이게 한다. */
+  @media (min-width: 740px) and (max-width: 1152px) {
+    .encounter-section:has(> .key-card + .diagram-figure) > .key-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      column-gap: 18px;
+      align-items: start;
+      padding: 16px 20px;
+    }
+    .encounter-section:has(> .key-card + .diagram-figure) > .key-card > :is(.key-card-tag, .key-goal, .key-roles) {
+      grid-column: 1 / -1;
+    }
+    .encounter-section:has(> .key-card + .diagram-figure) > .key-card > .key-card-tag {
+      justify-self: start;
+    }
+    .encounter-section:has(> .key-card + .diagram-figure) > .key-card > .key-steps {
+      grid-column: 1;
+      margin-block-end: 0;
+      gap: 4px;
+    }
+    .encounter-section:has(> .key-card + .diagram-figure) > .key-card > .key-steps > li {
+      padding: 5px 0;
+    }
+    .encounter-section:has(> .key-card + .diagram-figure) > .key-card > .key-facts {
+      grid-column: 2;
+      gap: 5px;
+    }
   }
 
   @media (min-width: 1153px) and (max-width: 1395px) {

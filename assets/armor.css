@@ -478,7 +478,7 @@
 
   /* 더 흐리면 등급 글자부터 대비 4.5:1을 밑돈다. */
   .sets td.is-off {
-    opacity: 0.72;
+    opacity: 0.8;
   }
 
   .sets td.is-off:is(:hover, :focus-within) {

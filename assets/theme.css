@@ -57,6 +57,10 @@
     --danger: #f25c66;
     --danger-soft: rgba(242, 92, 102, 0.13);
     --danger-ink: #ffb4ba;
+    --grade-s: #ffda93;
+    --grade-a: #7ce0c8;
+    --grade-b: #9fc4ff;
+    --grade-c: #cbd3df;
     --font-fallback: "Orbit Fallback Noto", "Orbit Fallback Malgun";
     --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", var(--font-fallback), "Noto Sans KR", sans-serif;
     --font-condensed: "Barlow Condensed", "Pretendard Variable", Pretendard, var(--font-fallback), sans-serif;

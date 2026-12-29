@@ -182,7 +182,7 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: 20px;
+  column-gap: 12px;
   margin-inline: 14px 4px;
 }
 .tool-card .armor-jumps a {
@@ -190,13 +190,27 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   min-block-size: 32px;
   padding-block: 1px;
 }
-.armor-jumps a + a { color: var(--accent-goal); }
+.armor-jumps a + a {
+  position: relative;
+  padding-inline-start: 13px;
+  color: var(--accent-goal);
+}
+.armor-jumps a + a::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  block-size: 0.85em;
+  border-inline-start: 1px solid var(--border-strong);
+}
 .armor-jumps a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tool-card button { flex: none; background: none; width: 40px; height: 40px; padding: 0; color: var(--ink-muted); }
 .tool-card .down { width: 100%; height: 100%; stroke-width: 1.5; }
 .tool-card button[aria-expanded=true] svg { transform: rotate(180deg); }
 .tool-links {
   display: none;
+  position: relative;
   list-style: none;
   order: 1;
   grid-column: 1 / -1;
@@ -205,9 +219,29 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   padding: 8px 12px;
   background: var(--bg-rail);
   border: 1px solid var(--accent-nav-border);
+  border-top: 2px solid var(--accent-nav);
   border-radius: var(--radius);
 }
-.tool-card:has([aria-expanded=true]) { border-color: var(--accent-nav-border); }
+.tool-links::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 12.5%;
+  transform: translateX(-50%) rotate(45deg);
+  inline-size: 12px;
+  block-size: 12px;
+  background: var(--bg-rail);
+  border-top: 2px solid var(--accent-nav);
+  border-left: 2px solid var(--accent-nav);
+}
+#links-weapon::before { left: 12.5%; }
+#links-armor::before { left: 37.5%; }
+#links-build::before { left: 62.5%; }
+#links-learn::before { left: 87.5%; }
+.tool-card:has([aria-expanded=true]) {
+  border-color: var(--accent-nav);
+  box-shadow: inset 0 -2px 0 var(--accent-nav);
+}
 .tool-card:has([aria-expanded=true]) + .tool-links { display: flex; }
 .tool-links a {
   display: block;
@@ -245,6 +279,10 @@ button .symbol { color: inherit; width: 22px; height: 22px; stroke-width: 3.5; }
   scroll-margin-block-start: 16px;
 }
 .section-head-left { gap: 10px clamp(12px, 1.4vw, 24px); }
+.section-head-left > .kind-group + .sort-group {
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--border-strong);
+}
 .kind-group button[data-kind]:not(:has(small)) { padding-inline-end: 26px; }
 .sort-group { gap: 2px; }
 .sort-btn {
@@ -539,6 +577,8 @@ footer a:hover { text-decoration: underline; }
   /* 두 열에서도 첫 줄 카드의 목록은 첫 줄 바로 아래에 연다. */
   .tool-card:nth-of-type(n+3) { order: 2; }
   .tool-links:nth-of-type(n+3) { order: 3; }
+  #links-weapon::before, #links-build::before { left: 25%; }
+  #links-armor::before, #links-learn::before { left: 75%; }
   .diff-legend-text { display: none; }
 }
 @media (max-width: 738px) {
@@ -640,6 +680,7 @@ footer a:hover { text-decoration: underline; }
 }
 @media (max-width: 684px) {
   .tool-grid, .tips, [data-theme="orbit"] .grid { grid-template-columns: 1fr; }
+  .tool-links::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .raid-card { transition: none; }
@@ -775,6 +816,10 @@ footer a:hover { text-decoration: underline; }
 .resume-guide:is(:hover,:focus-visible) { color: var(--on-accent); background: var(--accent-nav); }
 @media (max-width: 1152px) {
   .kind-group { flex-basis: 100%; }
+  .section-head-left > .kind-group + .sort-group {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
   .section-head-left { flex: 1; }
   .section-head { align-items: flex-end; }
   .diff-legend { margin-bottom: 7px; }
