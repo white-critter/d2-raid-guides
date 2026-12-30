@@ -36,19 +36,25 @@
   white-space: nowrap;
   text-decoration: none;
 }
-.site-menu a:hover { color: var(--ink-primary); background: var(--accent-nav-soft); }
+.site-menu a:hover, .site-menu a.is-opening { color: var(--ink-primary); background: var(--accent-nav-soft); }
 .site-menu a[aria-current] { color: var(--ink-primary); font-weight: 800; }
-.site-menu a[aria-current]::after {
+.site-menu a:is([aria-current], .is-opening)::after {
   content: "";
   position: absolute;
   inset: auto 14px 6px;
   border-block-end: calc(3px / var(--page-scale)) solid var(--ink-primary);
 }
+.site-menu:has(.is-opening) a[aria-current]:not(.is-opening)::after { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu a { transition: background-color .1s ease, color .1s ease; }
+  .site-menu a.is-opening::after { animation: menu-select .13s ease-out; }
+}
+@keyframes menu-select { from { transform: scaleX(.35); } }
 .site-nav a:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: calc(-1 * var(--focus-ring)); }
 @media (max-width: 1000px) {
   .site-nav { gap: 12px; }
   .site-menu a { padding-inline: 10px; }
-  .site-menu a[aria-current]::after { inset-inline: 10px; }
+  .site-menu a:is([aria-current], .is-opening)::after { inset-inline: 10px; }
 }
 /* 공통 검색·즐겨찾기·링크. 창을 열기 전에는 상단의 검색 단추만 보인다. */
 @layer components {

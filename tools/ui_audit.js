@@ -7,6 +7,7 @@
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
      await uiAuditHub(1080, 1920)              → 메인 여섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
+     await uiAuditHubMotion(1920, 1080)        → 분류 전환 방향·연타·되돌리기·주소와 초점 검사
      await uiAuditPantheon(1920, 1080)         → 세 연전의 전투·퍼즐과 위업 조합 96가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예·DIM 검색 창 검사
@@ -383,6 +384,8 @@
             // CSS가 읽는 표시 상태만 바꿔서 검사 중에도 사용자의 저장값을 유지한다.
             toggle.setAttribute("aria-pressed", String(expanded));
             await doc.fonts.ready;
+            // 움직이는 동안만 쓰는 잘라내기 영역까지 정리한 뒤 최종 배치를 잰다.
+            for (const effect of doc.querySelector(".panel-track").getAnimations()) effect.finish();
             await new Promise(resolve => win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)));
             const cards = list.querySelectorAll(".guide-item:not([hidden]) .raid-card");
             const report = audit(win);
@@ -396,6 +399,114 @@
       doc.querySelector('[data-kind="raids"]').click();
     }
     return results;
+  };
+
+  // 가로로 움직이는 동안의 배치까지 확인한다. 위의 audit()은 검사 전에 모든 애니메이션을 끝낸다.
+  window.uiAuditHubMotion = async (w, h) => {
+    await window.uiAudit("../", w, h, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const doc = win.document;
+    const track = doc.querySelector(".panel-track");
+    const reduced = win.matchMedia("(prefers-reduced-motion: reduce)").matches || !track.animate;
+    const button = id => doc.querySelector(`[data-kind="${id}"]`);
+    const panel = id => doc.getElementById(id);
+    const rect = el => el.getBoundingClientRect();
+    const frame = () => new Promise(done => win.requestAnimationFrame(done));
+    const key = code => doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { code, bubbles: true }));
+    const errors = [], samples = [];
+    const check = (ok, issue) => { if (!ok && !errors.includes(issue)) errors.push(issue); };
+    const active = () => doc.querySelector(".list-panel:not([hidden])");
+    const nav = rect(doc.querySelector(".kind-group"));
+    const state = id => {
+      check(active()?.id === id && doc.querySelectorAll(".list-panel:not([hidden])").length === 1 &&
+        button(id).getAttribute("aria-pressed") === "true" &&
+        win.location.hash === (id === "raids" ? "" : "#" + id), id + " 선택·주소");
+      check(doc.documentElement.scrollWidth <= w, id + " 가로 넘침");
+      check(Math.abs(rect(doc.querySelector(".kind-group")).left - nav.left) < 1, id + " 분류 위치");
+    };
+    const finished = async id => {
+      await Promise.allSettled(track.getAnimations().map(a => a.finished));
+      await frame();
+      state(id);
+      check(!doc.querySelector(".is-sliding, .is-leaving, .was-filtered, .list-panel[inert]"), id + " 전환 정리");
+      check(Math.abs(rect(panel(id)).left - rect(track.parentElement).left) < 1, id + " 도착 위치");
+    };
+    const move = async (id, dir, code) => {
+      const from = active();
+      const start = win.performance.now();
+      if (code) key(code);
+      else button(id).click();
+      state(id);
+      if (code) check(doc.activeElement === button(id), id + " 키보드 초점");
+      const animation = track.getAnimations()[0];
+      check(!!animation !== reduced, id + " 움직임 설정");
+      if (animation) {
+        const box = rect(track.parentElement);
+        let previous = 2, first, near, frames = 0;
+        do {
+          const a = rect(from), b = rect(panel(id));
+          const offset = (b.left - box.left) * dir / box.width;
+          const gap = (b.left - a.left) * dir - box.width;
+          check(offset >= -.001 && offset <= previous + .001, id + " 이동 방향");
+          check(gap > 0 && gap < 24, id + " 두 목록 사이 간격");
+          check(from.inert && win.getComputedStyle(from).contentVisibility !== "hidden" &&
+            rect(from.querySelector(".grid")).height > 0, id + " 이전 목록 표시");
+          check(doc.documentElement.scrollWidth <= w, id + " 전환 중 가로 넘침");
+          if (offset < .99 && first === undefined) first = Math.round(win.performance.now() - start);
+          if (offset < .1 && near === undefined) near = Math.round(win.performance.now() - start);
+          previous = offset;
+          frames++;
+          await frame();
+        } while (animation.playState === "running" && frames < 120);
+        samples.push({ id, frames, first, near });
+      }
+      await finished(id);
+    };
+    button("raids").focus();
+    await move("secrets", -1, "KeyQ");
+    await move("raids", 1, "KeyE");
+    await move("dungeons", 1);
+    await move("pantheon", 1);
+    await move("pinnacle", 1);
+    doc.querySelector('[data-ops="crawl"]').click();
+    await move("missions", 1);
+    check(!panel("pinnacle").querySelector(".guide-item[hidden]"), "최고급 작전 필터 복원");
+    await move("raids", -1);
+    button("raids").click();
+    check(!track.getAnimations().length, "같은 분류 재선택");
+    button("dungeons").click();
+    // 화면 갱신이 늦어도 꼭 진행 도중의 되돌리기를 검사한다.
+    const outgoing = track.getAnimations()[0];
+    if (outgoing) outgoing.currentTime = 64;
+    const left = rect(panel("raids")).left;
+    button("raids").click();
+    if (!reduced) {
+      check(left < rect(track.parentElement).left - 1, "되돌리기 전 움직임");
+      check(Math.abs(rect(panel("raids")).left - left) < 2, "반대 방향으로 돌아갈 때 위치");
+    }
+    await finished("raids");
+    button("dungeons").click();
+    const start = track.getAnimations()[0];
+    if (start) start.currentTime = 20;
+    const origin = rect(panel("raids")).left;
+    button("pantheon").click();
+    if (!reduced) {
+      check(track.getAnimations()[0] === start && Math.abs(rect(panel("raids")).left - origin) < 2,
+        "같은 방향으로 연달아 눌렀을 때 위치");
+    }
+    await finished("pantheon");
+    for (const id of ["pantheon", "missions", "dungeons", "secrets", "raids"]) button(id).click();
+    await finished("raids");
+    panel("pantheon").dispatchEvent(new win.Event("beforematch"));
+    check(!track.getAnimations().length, "페이지 내 찾기");
+    await finished("pantheon");
+    button("pinnacle").click();
+    doc.querySelector('[data-ops="crawl"]').click();
+    button("secrets").click();
+    doc.dispatchEvent(new win.KeyboardEvent("keydown", { code: "KeyF", ctrlKey: true, bubbles: true }));
+    check(!track.getAnimations().length && !panel("pinnacle").querySelector(".guide-item[hidden], .was-filtered") &&
+      !panel("pinnacle").inert, "전환 도중 페이지 내 찾기");
+    return { reduced, samples, errors };
   };
 
   // 체크리스트는 건드리지 않고 선택한 위업 개수와 장비 등급을 독립적으로 대조한다.

@@ -19,7 +19,7 @@ ASSET_BLOCK = re.compile(r'^    const firstAssets = \{\n.*?^    \};', re.M | re.
 
 
 def first_assets():
-    """같은 버전을 쓰는 공통 폴더에서 스타일과 첫 렌더링을 기다리는 스크립트만 추린다."""
+    """첫 화면의 스타일·스크립트와 별도 버전으로 배포하는 도감 자료를 추린다."""
     rows = ["    const firstAssets = {"]
     for folder in [path for path, _ in LINKS] + ["exotic-armor/mine/"]:
         head = Path(ROOT, folder, "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
@@ -30,6 +30,12 @@ def first_assets():
             m = re.search(r'(?:href|src)="(?:\.\.?/)+assets/([\w.-]+\.(?:css|js))\?', tag)
             if m and m[1] not in ("site.css", "site.js", "theme.css"):
                 files.append(m[1])
+            data = re.search(r'src="((?:\.\.?/)+data\.js)(\?v=[\w.-]+)"', tag)
+            if data:
+                path = Path(ROOT, folder, data[1]).resolve().relative_to(ROOT)
+                if not Path(ROOT, path).is_file():
+                    raise ValueError(f"{folder}index.html의 자료 파일 확인 필요")
+                files.append("../" + path.as_posix() + data[2])
         if not files:
             raise ValueError(f"{folder}index.html의 첫 화면 파일 확인 필요")
         rows.append(f'      "{folder}": {json.dumps(files)},')

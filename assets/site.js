@@ -154,14 +154,6 @@
 
   // 화면이 바뀌는 순간을 부드럽게 잇는 도구. 움직임 줄이기를 켰으면 아무것도 하지 않는다.
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const rises = new WeakMap();
-  function rise(el) {
-    if (!el) return;
-    rises.get(el)?.cancel();
-    if (calm.matches) return;
-    rises.set(el, el.animate([{ opacity: .7, transform: "translateY(4px)" }, {}],
-      { duration: 140, easing: "cubic-bezier(.2,.7,.2,1)" }));
-  }
   // 받아 오는 중인 그림은 비워 두고, 다 오면 서서히 보인다. 이미 받아 둔 그림은 건드리지 않는다.
   function arrive(root) {
     if (calm.matches) return;
@@ -186,6 +178,23 @@
     for (const child of el.children) child.animate([{ opacity: .6 }, {}], { duration: 125, easing: "ease-out" });
   }
   arrive(document);
+  // 링크의 기본 이동은 그대로 두고, 다음 문서를 받는 동안에도 누른 메뉴가 즉시 반응한다.
+  const menu = document.querySelector(".site-menu");
+  let openingTimer;
+  function clearOpening() {
+    clearTimeout(openingTimer);
+    menu?.querySelector(".is-opening")?.classList.remove("is-opening");
+  }
+  menu?.addEventListener("click", event => {
+    const a = event.target.closest("a[href]");
+    if (!a || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || a.target || a.pathname === location.pathname) return;
+    clearOpening();
+    a.classList.add("is-opening");
+    openingTimer = setTimeout(clearOpening, 4000);
+  });
+  addEventListener("pageshow", clearOpening);
+  window.navigation?.addEventListener("navigateerror", clearOpening);
   // 절약 모드와 느린 연결에서는 사용자가 열지 않은 화면의 요청을 생략한다.
   const prepare = !navigator.connection?.saveData &&
     !["slow-2g", "2g", "3g"].includes(navigator.connection?.effectiveType);
@@ -198,20 +207,28 @@
   }
   // 문서 사전 요청에는 스타일·스크립트가 빠진다. 메뉴에 잠시 머물 때 첫 화면에 필요한 파일만 준비한다.
   if (prepare) {
-    // tools/site_nav.py가 각 화면의 머리말에서 생성. 장비 자료와 그림은 페이지를 열 때 받는다.
+    // tools/site_nav.py가 각 화면의 머리말에서 생성. 자료 파일은 개별 버전까지 보존한다.
     const firstAssets = {
       "": ["hub.css", "hub.js"],
-      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
-      "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "armor-plan.js", "armor.js"],
-      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "class-judge.js", "exotic-armor.js"],
-      "builds/": ["guide.css", "weapons.css", "builds.css", "builds.js"],
+      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20261224b", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
+      "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "../armor/data.js?v=20261222a", "armor-plan.js", "armor.js"],
+      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "class-judge.js", "exotic-armor.js"],
+      "builds/": ["guide.css", "weapons.css", "builds.css", "../builds/data.js?v=20261230c", "builds.js"],
       "beginner/": ["guide.css", "beginner.css", "guide.js"],
-      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "dim-csv.js", "class-judge.js", "class-items.js"],
+      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "dim-csv.js", "class-judge.js", "class-items.js"],
     };
     const guide = ["guide.css", "guide.js"];
     const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src]'),
       el => el.href || el.src));
-    let pending;
+    let pending, pendingData;
+    function hint(url) {
+      if (loaded.has(url)) return;
+      loaded.add(url);
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = url;
+      document.head.append(link);
+    }
     function intent(event) {
       const a = event.target.closest?.("a[href]");
       if (!a || a.origin !== home.origin || !a.pathname.startsWith(home.pathname) ||
@@ -223,18 +240,19 @@
         hub && a.matches(".raid-card, .resume-guide, #recent-links a, #matches a") ? guide : null;
       if (!files) return;
       clearTimeout(pending);
+      clearTimeout(pendingData);
+      const stays = () => a.isConnected && a.matches(":hover, :focus");
       pending = setTimeout(() => {
-        if (!a.isConnected || !a.matches(":hover, :focus")) return;
+        if (!stays()) return;
         for (const file of files) {
-          const url = new URL(file + source.search, source).href;
-          if (loaded.has(url)) continue;
-          loaded.add(url);
-          const hint = document.createElement("link");
-          hint.rel = "prefetch";
-          hint.href = url;
-          document.head.append(hint);
+          // 용량이 큰 도감 자료는 메뉴에 더 오래 머문 경우 그 화면의 것만 준비한다.
+          if (file.includes("?")) {
+            pendingData = setTimeout(() => {
+              if (stays()) hint(new URL(file, source).href);
+            }, 170);
+          } else hint(new URL(file + source.search, source).href);
         }
-      }, 90);
+      }, 70);
     }
     document.addEventListener("pointerover", intent, { passive: true });
     document.addEventListener("focusin", intent);
@@ -654,7 +672,7 @@
       hub.select();
     } else openSearch(e.altKey && e.target.matches("input[type=search]") ? e.target.value : "");
   });
-  window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, rise, arrive, swap, outfit, pictureButton,
+  window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, arrive, swap, outfit, pictureButton,
     norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
-    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary };
+    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary, canPrefetch: prepare };
 })();

@@ -101,20 +101,90 @@ for (const button of opsBtns) {
 }
 document.querySelector(".ops-filters").hidden = false;
 
-// 가려 둔 목록도 브라우저 찾기(Ctrl+F)에 걸리도록 until-found 로 숨긴다
-function show(next, group = "all") {
-  kind = next;
-  // 다른 탭으로 나갈 때는 하위 필터를 풀어 모든 작전이 브라우저 찾기에 잡히게 한다.
-  filterOps(group);
-  for (const p of panels) {
-    if (p.id === kind) {
-      p.el.removeAttribute("hidden");
-      const thumbs = p.el.querySelectorAll(".raid-thumb");
-      for (let i = 0; i < Math.min(thumbs.length, 10); i++) {
-        if (thumbs[i].loading === "lazy") thumbs[i].loading = "eager";
-      }
-    } else p.el.setAttribute("hidden", "until-found");
+const track = document.querySelector(".panel-track");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let slide, lift;
+function stopSlide() {
+  lift?.cancel();
+  lift = null;
+  if (!slide) return;
+  const { animation, from, startCheck, endCheck } = slide;
+  slide = null;
+  clearTimeout(startCheck);
+  clearTimeout(endCheck);
+  animation.cancel();
+  track.parentElement.classList.remove("is-sliding");
+  from.style.removeProperty("translate");
+  from.classList.remove("is-leaving");
+  from.inert = false;
+  // 사라지는 도중에 하위 필터를 풀면 보이던 카드가 다른 카드로 바뀐다.
+  if (from.id === "pinnacle" && opsGroup !== "all") {
+    for (const { item } of ops) item.classList.remove("was-filtered");
+    filterOps("all");
   }
+}
+reduceMotion.addEventListener("change", stopSlide);
+window.addEventListener("pagehide", stopSlide);
+
+function slideLists(from, direction, distance) {
+  from.inert = true;
+  from.classList.add("is-leaving");
+  if (from.id === "pinnacle" && opsGroup !== "all") {
+    // 떠나는 전투 목록의 배치만 잠깐 유지하고 찾기용 숨김 속성은 즉시 푼다.
+    for (const { item } of ops) if (item.hidden) {
+      item.classList.add("was-filtered");
+      item.hidden = false;
+    }
+  }
+  track.parentElement.classList.add("is-sliding");
+  const step = direction > 0 ? "calc(100% + 18px)" : "calc(-100% - 18px)";
+  from.style.translate = `calc(-1 * ${step})`;
+  const start = `translateX(calc(${step} * ${distance}))`;
+  const duration = 265 * Math.sqrt(distance);
+  const animation = track.animate([{ transform: start }, { transform: "translateX(0)" }],
+    { duration, easing: "cubic-bezier(.18,.75,.2,1)", fill: "backwards" });
+  // 목록을 배치한 다음 프레임에서 시간을 다시 세지 않도록, 입력을 처리한 시점부터 센다.
+  animation.startTime = performance.now();
+  // 첫 프레임이 늦어져도 이미 선택한 목록을 화면 밖에서 기다리게 하지 않는다.
+  const startCheck = setTimeout(() => {
+    if (animation.pending || animation.currentTime <= 0) stopSlide();
+  }, 80);
+  // 창이 가려져 완료 이벤트가 늦을 때도 이전 목록이 잘라내기 영역에 남지 않게 한다.
+  const finish = () => {
+    if (slide?.animation === animation) stopSlide();
+  };
+  const endCheck = setTimeout(finish, duration + 16);
+  slide = { animation, from, direction, startCheck, endCheck };
+  animation.onfinish = animation.oncancel = finish;
+}
+
+function prepareCards(panel, limit) {
+  const thumbs = panel.querySelectorAll(".guide-item:not([hidden]) .raid-thumb");
+  for (const img of Array.from(thumbs).slice(0, limit)) {
+    if (img.loading === "lazy") img.loading = "eager";
+  }
+}
+
+// 첫 진입·주소 이동·Ctrl+F에서는 도착 위치를 곧바로 보여 준다.
+function show(next, group = "all", direction = 0) {
+  const from = document.getElementById(kind);
+  const to = document.getElementById(next);
+  const progress = slide?.animation.effect.getComputedTiming().progress ?? 1;
+  // 되짚으면 현재 위치에서 돌아간다. 같은 방향을 연달아 눌러 이전 목록이 더 많이 보일 때는
+  // 이동을 시작한 띠를 그대로 두고 반대쪽에서 들어오는 목록만 교체한다.
+  const reverse = direction && slide?.from === to;
+  const keepMoving = !reverse && slide?.direction === direction && progress < .5;
+  const distance = reverse ? progress : 1;
+  if (reverse) direction = -slide.direction;
+  if (!keepMoving) stopSlide();
+  if (from !== to) {
+    from.setAttribute("hidden", "until-found");
+    to.removeAttribute("hidden");
+    if (!keepMoving && direction && distance && !reduceMotion.matches && track.animate) slideLists(from, direction, distance);
+  }
+  kind = next;
+  if (slide?.from.id !== "pinnacle") filterOps(group);
+  prepareCards(to, 10);
   press(kindBtns, "kind", kind);
   label();
 }
@@ -131,37 +201,56 @@ function order(next) {
   label();
 }
 
-// 목록이 바뀔 때 툭 끊기지 않게 짧게 떠오르게 한다. 움직임 줄이기를 켠 사람에게는 바로 보인다.
+// 정렬과 상세 표시 등 같은 목록 안의 변경에만 짧은 효과를 쓴다.
 function settle() {
-  window.D2Site?.rise(panels.find(p => p.id === kind).el);
+  stopSlide();
+  if (!reduceMotion.matches) {
+    lift = document.getElementById(kind).animate?.([{ opacity: .7, transform: "translateY(4px)" }, {}],
+      { duration: 140, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }
 }
-function selectKind(next, group = "all") {
-  if (next === kind && group === opsGroup && location.hash !== "#howto-title") return;
-  show(next, group);
-  settle();
+const ids = Object.keys(names);
+function selectKind(next, group = "all", direction = Math.sign(ids.indexOf(next) - ids.indexOf(kind))) {
+  const same = next === kind;
+  if (same && (kind !== "pinnacle" || group === opsGroup) && location.hash !== "#howto-title") return;
+  show(next, group, direction);
+  if (same) settle();
   const sub = group === "all" ? "" : "/" + group;
   history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}${sub}`);
 }
 
+let thumbTimer;
 kindBtns.forEach((b) => {
   const count = document.createElement("small");
   count.textContent = panels.find((p) => p.id === b.dataset.kind).cards.length;
   b.append(count);
   b.addEventListener("click", () => selectKind(b.dataset.kind));
+  if (window.D2Site?.canPrefetch) {
+    const preview = () => {
+      clearTimeout(thumbTimer);
+      if (b.dataset.kind === kind) return;
+      thumbTimer = setTimeout(() => {
+        if (b.matches(":hover, :focus")) prepareCards(document.getElementById(b.dataset.kind), 6);
+      }, 80);
+    };
+    b.addEventListener("pointerenter", preview);
+    b.addEventListener("focus", preview);
+  }
 });
 // 게임 메뉴처럼 Q와 E로 옆 분류로 넘긴다. 한글 입력 상태에서도 같은 자판을 쓴다.
 document.addEventListener("keydown", event => {
+  // 브라우저 찾기나 다음 링크로 이동할 때는 가려진 목록과 초점 위치가 먼저 확정돼야 한다.
+  if (event.key === "Tab" || event.key === "F3" || ((event.ctrlKey || event.metaKey) && event.code === "KeyF")) stopSlide();
   const step = { KeyQ: -1, KeyE: 1 }[event.code];
   if (!step || event.isComposing || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
       event.target.closest("input, textarea, select, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
-  const ids = Object.keys(names);
   const next = ids[(ids.indexOf(kind) + step + ids.length) % ids.length];
   // 긴 목록 중간에서 Q·E로 바꾸면 새 분류의 첫 카드부터 보여 준다.
   const below = head.getBoundingClientRect().bottom <= 0;
-  selectKind(next);
+  selectKind(next, "all", step);
   if (below) window.scrollTo({ top: 0, behavior: "instant" });
   // 단추에 초점이 있었으면 고른 분류로 함께 옮긴다.
-  if (event.target.matches("[data-kind]")) kindBtns.find(b => b.dataset.kind === next).focus();
+  if (event.target.closest("[data-kind], .list-panel")) kindBtns.find(b => b.dataset.kind === next).focus({ preventScroll: true });
 });
 sortBtns.forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.sort === sort) return;
@@ -171,7 +260,7 @@ sortBtns.forEach((b) => b.addEventListener("click", () => {
 }));
 const savedOrder = read("d2_hub_sort", "");
 if (Object.hasOwn(orders, savedOrder)) order(savedOrder);
-panels.forEach((p) => p.el.addEventListener("beforematch", () => selectKind(p.id)));
+panels.forEach((p) => p.el.addEventListener("beforematch", () => selectKind(p.id, "all", 0)));
 
 function fromHash() {
   const [id, group = "all", more] = location.hash.slice(1).split("/");
