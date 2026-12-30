@@ -6,7 +6,8 @@
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
-     await uiAuditHub(1080, 1920)              → 메인 다섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
+     await uiAuditHub(1080, 1920)              → 메인 여섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
+     await uiAuditPantheon(1920, 1080)         → 세 연전의 전투·퍼즐과 위업 조합 96가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예·DIM 검색 창 검사
      await uiAuditSearch()                    → 통합 검색 주소, 최고급 작전, 수집품과 숨겨진 경이 획득처 대조
@@ -377,6 +378,43 @@
     return results;
   };
 
+  // 체크리스트는 건드리지 않고 선택한 위업 개수와 장비 등급을 독립적으로 대조한다.
+  window.uiAuditPantheon = async (w, h, fontSize) => {
+    const errors = [];
+    let count = 0;
+    const weights = [1, 1, 2, 3, 4];
+    const rewards = ["3단계 1개", "3단계 1개 + 4단계 1개", "4단계 1개 + 5단계 1개", "5단계 2개", "4단계 1개 + 5단계 2개", "5단계 3개"];
+    for (const [slug, battles, puzzles] of [["calus-resplendent", 3, 0], ["morgeth-surpassing", 3, 4], ["insurrection-prime", 7, 4]]) {
+      await window.uiAudit("../pantheon/" + slug + "/#sec-feats", w, h, 0);
+      const win = document.getElementById("audit-frame").contentWindow;
+      const doc = win.document;
+      if (fontSize) doc.documentElement.style.fontSize = fontSize + "px";
+      await doc.fonts.ready;
+      const plan = doc.querySelector(".feat-planner");
+      const boxes = [...plan.querySelectorAll("input:enabled")];
+      const table = plan.querySelector(".table-wrapper");
+      if (boxes.length !== 5 || doc.querySelectorAll(".encounter-section").length !== battles ||
+          doc.querySelectorAll("#sec-tether [data-complete]").length !== puzzles ||
+          doc.querySelectorAll("#sec-loot .drop-preview").length !== battles) errors.push({ slug, issue: "항목 수" });
+      for (let mask = 0; mask < 32; mask++) {
+        const selected = weights.filter((_, i) => mask & (1 << i));
+        const score = selected.reduce((sum, value) => sum + value, 0);
+        const grade = Math.min(5, score);
+        boxes.forEach((box, i) => { if (box.checked !== Boolean(mask & (1 << i))) box.click(); });
+        const expected = `위업 ${selected.length}개 · 합계 +${score} · 보상 ${grade}등급 → ${rewards[grade]}`;
+        const current = plan.querySelectorAll('tr[aria-current="true"]');
+        if (plan.querySelector("output strong")?.textContent !== expected ||
+            current.length !== 1 || current[0].sectionRowIndex !== grade) errors.push({ slug, mask, expected });
+        count++;
+      }
+      if (table.scrollHeight > table.clientHeight + 1 || table.scrollWidth > table.clientWidth + 1 ||
+          doc.documentElement.scrollWidth > w + 1) errors.push({ slug, issue: "보상표 잘림" });
+      plan.querySelector("button").click();
+      if (boxes.some(b => b.checked) || !plan.querySelector("button").disabled) errors.push({ slug, issue: "선택 해제" });
+    }
+    return { count, errors };
+  };
+
   // 별표나 저장한 조합을 바꾸지 않고, 각 조합에 연결된 안내와 비교창의 정렬을 함께 확인한다.
   window.uiAuditClassItems = async (w, h, fontSize) => {
     await window.uiAudit("../exotic-armor/#s=4", w, h, 0);
@@ -630,6 +668,22 @@
       if (!guide.sections.some(([id]) => id === "sec-effigy")) continue;
       check("침입자의 인형", slug + "/#sec-effigy", "구간");
       check(slug.startsWith("dungeons/") ? "구석구석" : "양탄자 아래까지", slug + "/#sec-effigy", "구간");
+    }
+    doc.querySelector('[data-kind="pantheon"]').click();
+    const gauntlets = [...doc.querySelectorAll("#pantheon .raid-card")];
+    if (win.location.hash !== "#pantheon" || gauntlets.length !== 3) errors.push({ pantheon: gauntlets.length });
+    check("만신전", "#pantheon", "공략");
+    for (const a of gauntlets) check(a.querySelector("h2").textContent, a.href, "공략");
+    const shortcuts = doc.querySelectorAll("#pantheon .boss-links a");
+    if (shortcuts.length !== 11) errors.push({ shortcuts: shortcuts.length });
+    for (const a of shortcuts) {
+      const term = { "#sec-tether": "속박의 끝", "#sec-loot": "만신전 드랍", "#sec-feats": "만신전 위업", "#sec-challenges": "갓스베인" }[a.hash];
+      check(term || "만신전 " + a.textContent, a.href, "구간");
+    }
+    check("만신전의 무기", "missions/weapons-of-the-pantheon/?from=pantheon", "공략");
+    check("무정부 촉매제", "missions/weapons-of-the-pantheon/#sec-weapon-anarchy", "구간");
+    for (const name of ["고독한 신", "자울리의 파멸", "슬픔의 파멸", "무모한 오라클", "수다쟁이 뼈", "위협 수준"]) {
+      check("만신전 " + name, "pantheon/insurrection-prime/#sec-loot", "공략");
     }
     doc.querySelector('[data-kind="pinnacle"]').click();
     const ops = [...doc.querySelectorAll("#pinnacle .raid-card")];

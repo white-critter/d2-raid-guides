@@ -389,8 +389,11 @@
     if (!links) return "";
     const drop = links.drops[v.h];
     const mission = drop?.[0].startsWith("missions/");
-    const guide = !w.x && drop ? fact(mission ? "공략" : "드랍",
-      `<a href="../${esc(drop[0])}/#sec-loot">${esc(drop[1])} ${mission ? "획득 공략" : "보상표"}</a>`) : "";
+    const sources = [];
+    if (!w.x && drop) sources.push(`<a href="../${esc(drop[0])}/#sec-loot">${esc(drop[1])} ${mission ? "획득 공략" : "보상표"}</a>`);
+    const pantheon = links.pantheon?.[v.h];
+    if (pantheon) sources.push(`<a href="../${esc(pantheon)}/#sec-loot">만신전 보상표</a>`);
+    const guide = sources.length ? fact(mission ? "공략" : "드랍", sources.join(" · ")) : "";
     const builds = links.buildWeapons[w.n] ? fact("세팅", `<a href="../builds/#q=${encodeURIComponent(w.n)}">관련 빌드 보기</a>`) : "";
     const armor = links.weaponExotics?.[w.n];
     return guide + (armor ? fact("경이 방어구", armor.map(([h, name]) =>

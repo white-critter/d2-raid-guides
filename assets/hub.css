@@ -48,6 +48,7 @@ main:focus, .section-head:focus { outline: none; }
 .section-head, .list-panel { scroll-margin-block-start: 60vh; }
 html[data-panel] #raids { display: none; }
 html[data-panel="dungeons"] #dungeons,
+html[data-panel="pantheon"] #pantheon,
 html[data-panel="pinnacle"] #pinnacle,
 html[data-panel="missions"] #missions,
 html[data-panel="secrets"] #secrets {
@@ -240,7 +241,7 @@ html[data-panel="secrets"] #secrets {
 @media (max-width: 1160px) {
   .secret-filters [role=group] { order: 1; flex-basis: 100%; }
 }
-/* 분류 다섯 개. 고르기 전후의 크기가 같아 옆 단추가 밀리지 않는다. 고른 분류는 문장을 밝게 채운다. */
+/* 분류 여섯 개. 고르기 전후의 크기가 같아 옆 단추가 밀리지 않는다. 고른 분류는 문장을 밝게 채운다. */
 .kind-group { flex: none; gap: 14px 34px; min-block-size: 84px; max-inline-size: 100%; }
 .kind-group .sort-btn {
   display: flex;
@@ -520,7 +521,7 @@ footer a:hover { text-decoration: underline; }
     overflow: hidden;
     background: var(--bg-rail);
   }
-  .raid-thumb { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .raid-thumb { transition: transform .26s cubic-bezier(.2, .7, .2, 1); }
   .raid-card:is(:hover, :focus-visible) .raid-thumb { transform: scale(1.035); }
   .raid-media::after {
     content: "";
@@ -653,7 +654,7 @@ footer a:hover { text-decoration: underline; }
 .favorites summary::before { color: var(--accent-goal); }
 /* 이어보기. 자리에 들어가지 않는 카드는 hub.js가 숨긴다. */
 .recent:not([hidden]) {
-  flex: 1 1 24rem;
+  flex: 1 1 31rem;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -666,11 +667,12 @@ footer a:hover { text-decoration: underline; }
   flex: none;
   position: relative;
   display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   grid-template-rows: 1fr 1fr;
   gap: 0 14px;
-  inline-size: 286px;
-  max-inline-size: 100%;
+  inline-size: max-content;
+  min-inline-size: 310px;
+  max-inline-size: 26rem;
   block-size: 76px;
   padding-inline-end: 14px;
   overflow: clip;
@@ -751,7 +753,7 @@ footer a:hover { text-decoration: underline; }
 }
 .resume-guide:is(:hover,:focus-visible) { color: var(--on-accent); background: var(--accent-nav); }
 /* 이어보기가 분류 아래 줄로 내려가면 왼쪽부터 놓는다. */
-@media (max-width: 1279.98px) {
+@media (max-width: 1780px) {
   .recent:not([hidden]) { flex-basis: 100%; }
   .recent:not([hidden]) { justify-content: flex-start; }
 }
@@ -759,14 +761,20 @@ footer a:hover { text-decoration: underline; }
 @media (min-width: 738.02px) {
   .site-head .site-menu { flex: none; }
 }
-@media (max-width: 1000px), (any-pointer: coarse) {
+@media (max-width: 1050px), (any-pointer: coarse) {
   .kind-group kbd { display: none; }
 }
-@media (max-width: 1000px) {
-  .kind-group { gap: 10px 18px; }
-  .kind-group { min-block-size: 0; }
+@media (max-width: 1330px) {
+  .kind-group { gap: 10px 18px; min-block-size: 0; }
   .kind-group .sort-btn { font-size: 1.3125rem; gap: 9px; }
   .kind-group svg { inline-size: calc(42px / var(--page-scale)); block-size: calc(49px / var(--page-scale)); }
+}
+@media (max-width: 919px) {
+  .kind-group { column-gap: 10px; }
+  .kind-group .sort-btn { gap: 6px; }
+  .kind-group svg { inline-size: calc(30px / var(--page-scale)); block-size: calc(35px / var(--page-scale)); }
+}
+@media (max-width: 1000px) {
   /* 단추 이름은 화면 읽기 프로그램에 남긴다. */
   .site-nav form > button { gap: 0; font-size: 0; }
 }
@@ -820,4 +828,49 @@ footer a:hover { text-decoration: underline; }
   .guide-item .chip-row li:nth-child(2)::before { position: absolute; top: .4em; left: 0; }
   .guide-item .chip-row li:nth-child(3) { grid-column: 1 / -1; padding-block-start: 5px; }
   .guide-item .raid-body .diff { grid-row: 5; }
+}
+
+/* 세 연전은 게임의 활동 선택 화면과 같은 한 줄, 주간 단일 전투는 그 아래에 둔다. */
+@media (min-width: 740px) {
+  #pantheon .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #pantheon .raid-media { height: auto; aspect-ratio: 16 / 9; }
+}
+.pantheon-lead, .boss-links > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.pantheon-lead { margin-block: 14px 18px; }
+.pantheon-lead h2, .boss-links h3 { margin: 0; font-size: 1.25rem; }
+.pantheon-lead p, .pantheon-note { margin: 0; color: var(--ink-muted); font-size: 1.0625rem; }
+.pantheon-lead a { margin-inline-start: auto; }
+.boss-links { margin-block: 30px 14px; border-block-start: 1px solid var(--border-subtle); }
+.boss-links > div { gap: 6px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); }
+.boss-links h3 { min-inline-size: 9rem; font-size: 1.125rem; }
+.boss-links a, .pantheon-lead a {
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-weight: 650;
+}
+.boss-links a:is(:hover,:focus-visible), .pantheon-lead a:is(:hover,:focus-visible) {
+  color: var(--on-accent);
+  background: var(--accent-nav);
+}
+@media (min-width: 1340px) {
+  .boss-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    border-block-start: 0;
+  }
+  .boss-links > div { align-content: start; border-block-start: 1px solid var(--border-strong); border-block-end: 0; }
+  .boss-links h3 { flex-basis: 100%; margin-block: 3px 6px; color: var(--ink-secondary); }
+  .boss-links a { flex: auto; padding-inline: 10px; text-align: center; }
+}
+@media (max-width: 1120px) {
+  .pantheon-lead { gap: 8px 12px; }
+  .pantheon-lead a { margin-inline-start: 0; }
 }

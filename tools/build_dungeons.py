@@ -3,6 +3,7 @@
 사용법:
   python -I tools/build_dungeons.py --missions      # tools/missions/ 경이 임무 공략과 허브 카드 (다른 옵션과 조합 가능)
   python -I tools/build_dungeons.py --pinnacle      # tools/pinnacle/ 서행·맹공격 공략과 최고급 작전 카드
+  python -I tools/build_dungeons.py --pantheon      # 만신전 세 연전과 개별 전투 바로가기
   python -I tools/build_dungeons.py                 # 전부 만들기 + 검사 + 허브(index.html)의 던전 카드 채우기
   python -I tools/build_dungeons.py vespers-host    # 하나만
   python -I tools/build_dungeons.py --check [slug…] # 검사만 (파일을 쓰지 않음)
@@ -29,25 +30,28 @@ import sys
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))  # -I로 실행하면 이 폴더를 찾지 않는다.
 import card_images
+import pantheon_guide
 import site_nav
 
 MISSION = "--missions" in sys.argv
 PINNACLE = "--pinnacle" in sys.argv
-if MISSION and PINNACLE:
-    sys.exit("--missions와 --pinnacle은 각각 실행하세요.")
-GROUP = "pinnacle" if PINNACLE else "missions" if MISSION else "dungeons"
-KIND = "최고급 작전" if PINNACLE else "경이 임무" if MISSION else "던전"
+PANTHEON = "--pantheon" in sys.argv
+if sum((MISSION, PINNACLE, PANTHEON)) > 1:
+    sys.exit("--missions, --pinnacle, --pantheon은 각각 실행하세요.")
+GROUP = "pantheon" if PANTHEON else "pinnacle" if PINNACLE else "missions" if MISSION else "dungeons"
+KIND = "만신전" if PANTHEON else "최고급 작전" if PINNACLE else "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261230b"
-GUIDE_CSS_VER = "20261230b"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
-GUIDE_JS_VER = "20261230b"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+VER = "20261230c"
+GUIDE_CSS_VER = "20261230c"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
+GUIDE_JS_VER = "20261230c"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 # blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다.
 # 스크립트가 늦거나 멈춰도 3초 뒤에는 모든 브라우저에서 본문을 보인다.
 GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); '
@@ -68,6 +72,8 @@ OPS_ORDER = [
 OPS_ONLY = {"the-coil": "crawl", "contest-of-elders": "crawl",
             "onslaught-midtown": "onslaught", "onslaught-widows-court": "onslaught"}
 MATCHMADE = {*OPS_ONLY, "kells-fall", "derealize"}
+if PANTHEON:
+    ORDER = list(pantheon_guide.ROUTES)
 if PINNACLE:
     ORDER = [slug for slug in OPS_ORDER if slug in OPS_ONLY]
 if MISSION:
@@ -203,6 +209,8 @@ class Page:
         self.slug = d["slug"]
         self.name = d["name"]
         self.dir = os.path.join(OUT, self.slug)
+        self.records = TRI.get("pantheon" if PANTHEON else self.slug, [])
+        self.wipe = PANTHEON or self.slug == "weapons-of-the-pantheon" or GROUP == "dungeons"
         self.imgs = set()
         self.yts = set()
         self.sw = 0
@@ -214,8 +222,13 @@ class Page:
         return rich(self.slug, s, where)
 
     # 그림 ------------------------------------------------------
+    def image_src(self, name):
+        if PANTHEON:
+            return pantheon_guide.image_src(self.slug, name)
+        return "./images/" + name
+
     def size(self, name):
-        path = os.path.join(self.dir, "images", name)
+        path = os.path.join(self.dir, self.image_src(name))
         if not os.path.isfile(path):  # img가 빠졌으면 이름이 비어 폴더를 가리킨다 (img()가 이미 알림)
             if name:
                 bad(self.slug, f"그림 없음: {name}")
@@ -242,7 +255,7 @@ class Page:
         load = "" if eager else ' loading="lazy"'
         return (
             f'<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="{zoom}">\n'
-            f'<img src="./images/{esc(name)}" alt="{esc(m.get("alt", ""))}" class="zoomable-img"{load} width="{w}" height="{h}" />\n'
+            f'<img src="{esc(self.image_src(name))}" alt="{esc(m.get("alt", ""))}" class="zoomable-img"{load} width="{w}" height="{h}" />\n'
             f"</button>"
         )
 
@@ -256,7 +269,7 @@ class Page:
         self.yts.add(yid)
         name = f"yt_{yid}.jpg"
         self.imgs.add(name)
-        path = os.path.join(self.dir, "images", name)
+        path = os.path.join(self.dir, self.image_src(name))
         if THUMBS and not os.path.exists(path):
             fetch_thumb(yid, path)
         w, h = self.size(name)
@@ -269,7 +282,7 @@ class Page:
         return (
             f'<figure class="video-figure">\n'
             f'<button type="button" class="video-facade" data-yt-id="{yid}" data-yt-start="{start}" data-caption="{label} ({esc(v["by"])})">\n'
-            f'<img src="./images/{name}" alt="{label.removesuffix(" 영상")} 영상 썸네일" loading="lazy" width="{w}" height="{h}" />\n'
+            f'<img src="{self.image_src(name)}" alt="{label.removesuffix(" 영상")} 영상 썸네일" loading="lazy" width="{w}" height="{h}" />\n'
             f'<span class="video-play">영상으로 보기</span>\n<span class="video-time">{t}</span>\n</button>\n'
             f'<figcaption>{note} · <a href="{url}" target="_blank" rel="noopener">YouTube에서 열기</a> ({esc(v["by"])})</figcaption>\n</figure>'
         )
@@ -356,7 +369,7 @@ class Page:
             f'<li>\n<span class="key-step-title">{self.r(a, sid)}</span>\n<span class="key-step-desc">{self.r(b, sid)}</span>\n</li>'
             for a, b in k["steps"]
         )
-        risk = "위험" if MISSION or PINNACLE else "전멸"
+        risk = "전멸" if self.wipe else "위험"
         facts = [f'<div class="key-fact key-fact-wipe"><dt>{risk}</dt><dd>{self.r(k["wipe"], sid)}</dd></div>']
         for key, label, cls in (("dps", "딜", " key-fact-dps"), ("warn", "주의", ""), ("champ", "용사", ""), ("solo", "솔로", ""), ("call", "콜", "")):
             if k.get(key):
@@ -393,7 +406,7 @@ class Page:
             parts.append(self.tabs(s))
         if not s.get("danger"):
             bad(self.slug, f"#{s['id']}: danger 없음")
-        warning = "위험한 구간과 자주 하는 실수" if MISSION or PINNACLE else "전멸기 및 자주 하는 실수"
+        warning = "전멸기 및 자주 하는 실수" if self.wipe else "위험한 구간과 자주 하는 실수"
         parts.append(
             f'<div class="danger-box">\n<h3>{warning}</h3>\n<ul>\n'
             + "\n".join(f"<li>{self.r(x, s['id'])}</li>" for x in s.get("danger", [])) + "\n</ul>\n</div>"
@@ -406,7 +419,8 @@ class Page:
         cards = "\n\n".join(
             f'<article class="sub-card">\n<h3>{self.r(h, "준비")}</h3>\n{self.ul(items, "준비")}\n</article>' for h, items in p["cards"]
         )
-        return f'<section id="sec-prep" class="card section-block">\n{self.head("01", p.get("title", "사전 준비 &amp; 추천 세팅"), p["lead"], "준비")}\n\n<div class="meta-grid">\n{cards}\n</div>\n</section>'
+        media = "\n\n" + self.media(p["media"]) if p.get("media") else ""
+        return f'<section id="sec-prep" class="card section-block">\n{self.head("01", p.get("title", "사전 준비 &amp; 추천 세팅"), p["lead"], "준비")}\n\n<div class="meta-grid">\n{cards}\n</div>{media}\n</section>'
 
     def terms(self):
         t = self.d["terms"]
@@ -451,10 +465,10 @@ class Page:
         return '<section id="sec-chests" class="card section-block">\n' + "\n\n".join(out) + "\n</section>"
 
     def tri(self, name):
-        for t in TRI[self.slug]:
+        for t in self.records:
             if t["ko"] == name:
                 return t
-        bad(self.slug, f"업적 이름이 매니페스트에 없음: {name} (있는 것: {[t['ko'] for t in TRI[self.slug]]})")
+        bad(self.slug, f"업적 이름이 매니페스트에 없음: {name} (있는 것: {[t['ko'] for t in self.records]})")
         return {"ko": name, "d": "", "h": "0"}
 
     def reward(self, r, inline=False):
@@ -476,9 +490,9 @@ class Page:
                 f'<p><strong>조건:</strong> {self.r(r["d"], "업적 원문")}</p>\n<p class="challenge-tip"><strong>공략 팁:</strong> {self.r(x["tip"], "업적")}</p>{self.reward(r)}\n</article>'
             )
         used = {x["name"] for x in t["cards"]}
-        rest = [r for r in TRI[self.slug] if r["ko"] not in used and r["d"] and not r.get("old")]
+        rest = [r for r in self.records if r["ko"] not in used and r["d"] and not r.get("old")]
         items = "\n".join(f'<li><strong>{esc(r["ko"])}:</strong> {esc(r["d"])}{self.reward(r, True)}</li>' for r in rest)
-        title = next((r["title"] for r in TRI[self.slug] if r.get("title")), "")
+        title = t.get("title") or next((r["title"] for r in self.records if r.get("title")), "")
         head = f"칭호 '{title}' &amp; 주요 업적" if title else "주요 업적"
         if title and title not in plain(t["lead"]):
             bad(self.slug, f"업적 머리말에 칭호 '{title}' 설명이 없음")
@@ -511,7 +525,7 @@ class Page:
     def exotic_items(self, ex, hit):
         """사람이 쓴 획득 방법에 도감과 같은 촉매제 목표·경이 속성·효과를 붙인다."""
         out = [self.r(x, "경이") for x in ex.get("items", [])]
-        odds = [t["ko"] for t in TRI.get(self.slug, []) if t.get("odds")]
+        odds = [t["ko"] for t in self.records if t.get("odds")]
         if odds:
             out.append(f"<strong>획득 확률을 올리는 업적 {len(odds)}개:</strong> " + esc(" · ".join(odds)))
         if hit:
@@ -590,6 +604,8 @@ class Page:
         )
 
     def loot(self):
+        if PANTHEON:
+            return pantheon_guide.loot(self, WEAPONS, ARMOR, EL)
         if PINNACLE:
             return self.ops_loot()
         L = self.d["loot"]
@@ -677,7 +693,7 @@ class Page:
         groups = [("임무 진행" if MISSION else "전투 구간", [(f"enc-{s['id'][4:]}", f"{s['num']} · {plain(s['title'])}") for s in d["sections"] if s.get("check", True)])]
         box = [(f"chest-{i}", plain(x["h"])) for i, x in enumerate(d["chests"]["items"], 1)]
         box += [(f"find-{i}", plain(e["h"])) for i, e in enumerate(d["chests"].get("extra", []), 1)]
-        groups.append((d["chests"]["tab"] if MISSION or PINNACLE else "숨겨진 상자 &amp; 수집", box))
+        groups.append((d["chests"].get("tab", "숨겨진 상자 &amp; 수집") if GROUP != "dungeons" else "숨겨진 상자 &amp; 수집", box))
         for group in d.get("check_groups", []):
             groups.append((esc(group["title"]), [(esc(key), label) for key, label in group["items"]]))
         groups.append(("업적", [(f"tri-{self.tri(x['name'])['h']}", x["name"]) for x in d["triumphs"]["cards"]]))
@@ -721,7 +737,9 @@ class Page:
         )
 
     def sources(self):
-        if PINNACLE:
+        if PANTHEON:
+            official = [["번지 공식 매니페스트 (활동·위업·칭호·보상과 대표 이미지)", "https://www.bungie.net/Platform/Destiny2/Manifest/"]]
+        elif PINNACLE:
             official = [
                 ["번지 공식 9.7.0 업데이트 (최고급 작전 변경점)", "https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0"],
                 ["번지 개발자 생각 (서행·맹공격 난이도와 보상)", "https://www.bungie.net/7/ko/News/Article/dev_insights_return_of_the_director"],
@@ -757,9 +775,18 @@ class Page:
         d, slug = self.d, self.slug
         kind = esc(d.get("quest_label", "경이 퀘스트")) if MISSION and d.get("quest_only") else KIND
         hero = self.img(d["hero"], True).replace(' width="', ' fetchpriority="high" width="', 1)
-        body = [self.prep(), self.terms()] + [self.section(s) for s in d["sections"]]
+        body = [self.prep(), self.terms()]
+        tabs = [("sec-prep", "준비"), ("sec-terms", d["terms"].get("tab", "공용 기믹"))]
+        if PANTHEON:
+            body.append(pantheon_guide.feats(self))
+            tabs.append(("sec-feats", "위업 계산"))
+        for s in d["sections"]:
+            body.append(self.section(s))
+            tabs.append((s["id"], s["tab"]))
+            if s.get("puzzles"):
+                body.append(pantheon_guide.puzzles(self, s["puzzles"]))
+                tabs.append(("sec-tether", "속박 퍼즐"))
         body += [self.chests(), self.triumphs(), self.loot(), self.checklist()]
-        tabs = [("sec-prep", "준비"), ("sec-terms", d["terms"].get("tab", "공용 기믹"))] + [(s["id"], s["tab"]) for s in d["sections"]]
         tabs += [("sec-chests", d["chests"].get("tab", "상자/수집품")), ("sec-challenges", "업적")]
         loot_label = "경이/드랍" if d["loot"].get("exotic") else "드랍"
         if MISSION:
@@ -771,8 +798,10 @@ class Page:
             bad(slug, "통계는 4칸")
         badges = '<span class="badge badge-gold">업데이트 9.7.0 \'업적의 기념비\' 기준</span>\n' + f'<span class="badge badge-cyan">{self.r(d["champs"], "용사")}</span>'
         desc = esc(plain(d["blurb"]))
-        key = f"d2_{GROUP if PINNACLE else GROUP[:-1]}_" + slug.replace("-", "_") + "_checklist_v1"
+        key = f"d2_{GROUP if PINNACLE or PANTHEON else GROUP[:-1]}_" + slug.replace("-", "_") + "_checklist_v1"
         extra_assets = ""
+        if PANTHEON:
+            extra_assets = f'\n<link rel="stylesheet" href="../../assets/pantheon.css?v={VER}" />\n<script src="../../assets/pantheon.js?v={VER}" defer></script>'
         if self.has_clock:
             extra_assets = f'\n<link rel="stylesheet" href="../../assets/dual-destiny.css?v={VER}" />\n<script src="../../assets/dual-destiny.js?v={VER}" defer blocking="render"></script>'
         text = f"""<!DOCTYPE html>
@@ -796,8 +825,8 @@ class Page:
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
 <link rel="stylesheet" href="../../assets/theme.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/guide.css?v={GUIDE_CSS_VER}" />
 <link rel="stylesheet" href="../../assets/site.css?v={GUIDE_CSS_VER}" />
@@ -868,7 +897,7 @@ class Page:
 
 
 def hub_card(href, name, image, alt, score, card, chips, ops_type="", matchmade=False):
-    image, w, h = card_images.card(image)
+    image, w, h = card_images.card(image, write="--check" not in sys.argv)
     word = "쉬움" if score <= 4 else "보통" if score <= 6 else "어려움" if score <= 8 else "매우 어려움"
     bars = "".join('<i class="on"></i>' if i < score else "<i></i>" for i in range(10))
     attrs = f' data-ops-type="{ops_type}"' if ops_type else ""
@@ -992,9 +1021,9 @@ def ops_cards():
 
 def hub_cards():
     """허브의 해당 분류를 갱신하고, 임무가 바뀌면 공유하는 작전 카드도 갱신한다."""
-    path = os.path.join(ROOT, "index.html")
-    text = open(path, encoding="utf-8").read()
-    lists = [(KIND, ops_cards() if PINNACLE else hub_list(ORDER))]
+    path = Path(ROOT) / "index.html"
+    original = text = path.read_text(encoding="utf-8")
+    lists = [(KIND, pantheon_guide.hub(hub_card) if PANTHEON else ops_cards() if PINNACLE else hub_list(ORDER))]
     if MISSION:
         lists.append(("최고급 작전", ops_cards()))
         lists.append(("숨겨진 경이", hub_list(SECRET_GUIDES, secret=True)))
@@ -1002,8 +1031,11 @@ def hub_cards():
         a, b = f"<!-- {kind} 카드 시작: tools/build_dungeons.py 가 채움 -->\n", f"        <!-- {kind} 카드 끝 -->"
         i, j = text.index(a) + len(a), text.index(b)
         text = text[:i] + cards + "\n" + text[j:]
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
+    if "--check" in sys.argv:
+        if text != original:
+            bad(GROUP, f"{KIND} 카드가 원본과 다름 → python -I tools/build_dungeons.py --{GROUP}")
+        return
+    path.write_text(text, encoding="utf-8", newline="\n")
     # 분류 폴더 주소로 들어오면 해당 목록으로 보낸다. 이 주소를 공유할 때의 미리보기에는 허브의 소개와 그림을 쓴다.
     title = f"{KIND} 공략 목록 — 데스티니 가디언즈"
     desc, cover = (re.search(f'<meta property="og:{k}" content="([^"]+)"', text)[1] for k in ("description", "image"))
@@ -1051,6 +1083,8 @@ def refresh_triumphs():
     """업적 목록(해시)은 그대로 두고 이름·조건·보상만 매니페스트에서 다시 읽는다."""
     man = os.path.join(ROOT, "tools", "manifest", "weapons")
     rec = json.load(open(os.path.join(man, "ko_Record.json"), encoding="utf-8"))
+    if PANTHEON:
+        pantheon_guide.verify_orders(rec, json.loads((Path(man) / "ko_Objective.json").read_bytes()))
     inv = json.load(open(os.path.join(man, "ko_InventoryItem.json"), encoding="utf-8"))
     for rows in TRI.values():
         for t in rows:
@@ -1079,10 +1113,10 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     slugs = args or ORDER + SECRET_SLUGS
     for slug in slugs:
-        d = json.load(open(os.path.join(SRC, slug + ".json"), encoding="utf-8"))
+        d = pantheon_guide.route(slug) if PANTHEON else json.load(open(os.path.join(SRC, slug + ".json"), encoding="utf-8"))
         if d.get("slug") != slug:
             bad(slug, "slug 가 파일 이름과 다름")
-        if (MISSION or PINNACLE) and not 1 <= d.get("difficulty", 0) <= 10:
+        if (MISSION or PINNACLE or PANTHEON) and not 1 <= d.get("difficulty", 0) <= 10:
             bad(slug, "임무 난이도는 1~10")
         page = Page(d)
         text = page.render()
@@ -1094,9 +1128,13 @@ def main():
             os.makedirs(page.dir, exist_ok=True)
             with open(os.path.join(page.dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
+        elif PANTHEON:
+            output = Path(page.dir) / "index.html"
+            if not output.is_file() or output.read_text(encoding="utf-8") != text:
+                bad(slug, "만신전 공략이 원본과 다름 → python -I tools/build_dungeons.py --pantheon")
         print(f"{slug}: {len(text) // 1024}KB · 구간 {len(d['sections'])} · 그림 {len(page.imgs) - len(page.yts)} · 영상 {len(page.yts)} · 체크 {page.total}")
     if not args:
-        if "--check" not in sys.argv:
+        if "--check" not in sys.argv or PANTHEON:
             hub_cards()
         elif MISSION or PINNACLE:
             ops_cards()

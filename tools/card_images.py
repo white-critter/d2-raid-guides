@@ -21,19 +21,21 @@ BACKDROP = "kings-fall/images/hero_kf.jpg"  # 메인 맨 위 띠에 까는 그�
 CARD = re.compile(r'<img src="\./([^"]+)"([^>]*?class="raid-thumb") width="\d+" height="\d+"')
 
 
-def card(image):
-    """원본 경로로 사본을 만들고 (사본 경로, 가로, 세로)를 돌려준다. 내용이 같으면 파일을 건드리지 않는다."""
+def card(image, *, write=True):
+    """(사본 경로, 가로, 세로)를 돌려준다. 검사할 때는 사본을 만들거나 고치지 않는다."""
     if image.startswith(FOLDER + "/"):
         with Image.open(os.path.join(ROOT, image)) as im:
             return image, *im.size
     name = re.sub(r"[^A-Za-z0-9-]+", "_", os.path.splitext(image.replace("/images/", "/"))[0]) + ".webp"
     with Image.open(os.path.join(ROOT, image)) as im:
+        size = (WIDTH, round(im.height * WIDTH / im.width)) if im.width > WIDTH else im.size
+        if not write:
+            return f"{FOLDER}/{name}", *size
         im = im.convert("RGB")
-        if im.width > WIDTH:
-            im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
+        if im.size != size:
+            im = im.resize(size, Image.LANCZOS)
         out = io.BytesIO()
         im.save(out, "WEBP", quality=78, method=6)
-        size = im.size
     path = os.path.join(ROOT, FOLDER, name)
     old = open(path, "rb").read() if os.path.isfile(path) else b""
     if old != out.getvalue():

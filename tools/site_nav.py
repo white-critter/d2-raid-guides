@@ -35,7 +35,7 @@ def pages():
         for path in sorted(glob.glob(os.path.join(ROOT, pattern))):
             page = os.path.relpath(os.path.dirname(path), ROOT).replace(os.sep, "/")
             # 분류 폴더의 index.html은 메인 목록으로 보내기만 하는 페이지라 메뉴가 없다.
-            if page.startswith("tools") or page in ("dungeons", "missions", "pinnacle"):
+            if page.startswith("tools") or page in ("dungeons", "missions", "pinnacle", "pantheon"):
                 continue
             yield "" if page == "." else page + "/", path
 
@@ -48,7 +48,7 @@ def check():
 
 def main():
     for page, path in pages():
-        if page.startswith(("dungeons/", "missions/", "pinnacle/")):
+        if page.startswith(("dungeons/", "missions/", "pinnacle/", "pantheon/")):
             continue
         text = open(path, encoding="utf-8").read()
         if BLOCK.search(text):

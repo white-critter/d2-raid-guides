@@ -154,8 +154,13 @@
 
   // 화면이 바뀌는 순간을 부드럽게 잇는 도구. 움직임 줄이기를 켰으면 아무것도 하지 않는다.
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const rises = new WeakMap();
   function rise(el) {
-    if (!calm.matches) el?.animate([{ opacity: 0, transform: "translateY(8px)" }, {}], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+    if (!el) return;
+    rises.get(el)?.cancel();
+    if (calm.matches) return;
+    rises.set(el, el.animate([{ opacity: .7, transform: "translateY(4px)" }, {}],
+      { duration: 140, easing: "cubic-bezier(.2,.7,.2,1)" }));
   }
   // 받아 오는 중인 그림은 비워 두고, 다 오면 서서히 보인다. 이미 받아 둔 그림은 건드리지 않는다.
   function arrive(root) {
@@ -165,7 +170,7 @@
       img.classList.add("is-arriving");
       const done = e => {
         img.classList.remove("is-arriving");
-        if (e.type === "load") img.animate([{ opacity: 0 }, {}], { duration: 340, easing: "ease-out" });
+        if (e.type === "load" && !calm.matches) img.animate([{ opacity: .5 }, {}], { duration: 150, easing: "ease-out" });
       };
       img.addEventListener("load", done, { once: true });
       img.addEventListener("error", done, { once: true });
@@ -178,7 +183,7 @@
     shownKeys.set(el, key);
     arrive(el);
     if (before === undefined || before === key || calm.matches) return;
-    for (const child of el.children) child.animate([{ opacity: 0.1 }, {}], { duration: 200, easing: "ease-out" });
+    for (const child of el.children) child.animate([{ opacity: .6 }, {}], { duration: 125, easing: "ease-out" });
   }
   arrive(document);
   // 링크에 포인터를 올리면 그 문서를 미리 받아 두어 누르자마자 열린다.
@@ -188,6 +193,22 @@
     rules.textContent = JSON.stringify({ prefetch: [{ eagerness: "moderate", where: { and: [
       { href_matches: home.pathname + "*" }, { not: { selector_matches: "[target=_blank], a[href^='#']" } }] } }] });
     document.head.append(rules);
+  }
+  // 문서 사전 요청에는 공략용 스타일·스크립트가 포함되지 않는다. 첫 공략을 가리킬 때 두 파일만 준비한다.
+  if (hub && !navigator.connection?.saveData && !["slow-2g", "2g"].includes(navigator.connection?.effectiveType)) {
+    function prepareGuide(e) {
+      if (!e.target.closest("a.raid-card, a.resume-guide, #recent-links a, .boss-links a, .pantheon-lead a")) return;
+      document.removeEventListener("pointerover", prepareGuide);
+      document.removeEventListener("focusin", prepareGuide);
+      for (const file of ["guide.css", "guide.js"]) {
+        const hint = document.createElement("link");
+        hint.rel = "prefetch";
+        hint.href = new URL(file + source.search, source).href;
+        document.head.append(hint);
+      }
+    }
+    document.addEventListener("pointerover", prepareGuide, { passive: true });
+    document.addEventListener("focusin", prepareGuide);
   }
 
   let pins = new Set(records(pinKey));

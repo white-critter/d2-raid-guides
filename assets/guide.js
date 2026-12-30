@@ -205,6 +205,7 @@
           );
           const hasTable = Boolean(sec.querySelector(":scope > .table-wrapper"));
           const parts = [];
+          if (sec.querySelector(":scope > :is(.video-grid, .video-figure)")) parts.push("영상");
           if (hasTabs) {
             // 던전·임무의 탭은 진행 순서나 지역별 안내라 역할 설명이 아니다.
             const tabLabel = sec.querySelector(':scope > .tabs-container [role="tablist"]')?.getAttribute("aria-label") || "";
@@ -245,7 +246,7 @@
       btn.type = "button";
       btn.className = "focus-toggle";
       btn.textContent = "핵심만 보기";
-      btn.title = "구간별 핵심 카드·지도·영상·주의 사항을 남기고 상세 설명을 접습니다";
+      btn.title = "구간별 핵심 카드·지도·주의 사항을 남기고 영상과 상세 설명을 접습니다";
       btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", () => {
         const next = !document.body.classList.contains("focus-mode");
@@ -968,12 +969,23 @@
       const bar = row ? row.getBoundingClientRect().height : 0;
       const rooms = maps.map((map) => {
         const box = map.querySelector(":scope > .zoom-trigger, :scope > .img-switcher > .img-switcher-panel:not([hidden]) > .zoom-trigger");
-        if (!box) return 0;
         const rect = map.getBoundingClientRect();
         const above = rect.top - map.parentElement.getBoundingClientRect().top;
-        const chrome = rect.height - box.getBoundingClientRect().height;
         const zoom = rect.width / map.offsetWidth || 1;
-        return Math.max(300, innerHeight - bar - above - chrome - 12) / zoom;
+        const room = innerHeight - bar - above - 12;
+        // 네 장을 두 줄로 놓을 때는 각 줄의 가장 긴 설명과 테두리만큼 자리를 남긴다.
+        if (!box) {
+          const grid = map.querySelector(":scope > .diagram-grid:only-child");
+          if (grid?.children.length !== 4) return 0;
+          const captions = Array.from(grid.children, cell => {
+            const trigger = cell.querySelector(".zoom-trigger");
+            return trigger ? cell.getBoundingClientRect().height - trigger.getBoundingClientRect().height : 0;
+          });
+          const gap = parseFloat(getComputedStyle(grid).rowGap) * zoom;
+          return Math.max(140, (room - gap - Math.max(...captions.slice(0, 2)) - Math.max(...captions.slice(2))) / 2) / zoom;
+        }
+        const chrome = rect.height - box.getBoundingClientRect().height;
+        return Math.max(300, room - chrome) / zoom;
       });
       maps.forEach((map, i) => {
         if (rooms[i]) map.parentElement.style.setProperty("--map-room", Math.floor(rooms[i]) + "px");
@@ -983,6 +995,7 @@
     const watch = new ResizeObserver(fit);
     for (const map of maps) {
       watch.observe(map.previousElementSibling);
+      for (const caption of map.querySelectorAll("figcaption")) watch.observe(caption);
       const label = map.querySelector(".img-switcher-bar");
       if (label) watch.observe(label);
     }
@@ -994,10 +1007,6 @@
    * 5. 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드
    */
   function initNavigation() {
-    // 브라우저가 최초 해시를 배치한 뒤부터 사용자 목차 이동만 부드럽게 한다.
-    window.addEventListener("load", () => requestAnimationFrame(() => {
-      document.documentElement.classList.add("in-guide");
-    }), { once: true });
     const topbarNav = document.querySelector(".topbar-nav, .mobile-nav");
     const topbarTabs = document.querySelector(".topbar-tabs, .mobile-scroll-tabs");
     const navLinks = Array.from(document.querySelectorAll(".sidebar-nav a, .topbar-tabs a, .mobile-scroll-tabs a"));
@@ -1018,12 +1027,13 @@
     function centerTab(scroller, link) {
       const scrollerRect = scroller.getBoundingClientRect();
       const linkRect = link.getBoundingClientRect();
+      if (linkRect.left >= scrollerRect.left + 24 && linkRect.right <= scrollerRect.right - 24) return;
       // 화면에서 잰 거리를 탭 목록의 스크롤 좌표로 환산한다.
       const delta = linkRect.left - scrollerRect.left - (scrollerRect.width - linkRect.width) / 2;
       const targetLeft = scroller.scrollLeft + delta * scroller.offsetWidth / scrollerRect.width;
       scroller.scrollTo({
         left: Math.max(0, targetLeft),
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        behavior: Math.abs(delta) > 220 || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
     }
 
@@ -1067,8 +1077,8 @@
     const home = document.querySelector(".hub-back-link[href]");
     const from = new URLSearchParams(location.search).get("from");
     const secrets = from === "secrets";
-    const pinnacle = /^pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?$/.test(from);
-    if (home && (secrets || pinnacle)) home.hash = from;
+    const shared = /^(?:pantheon|pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?)$/.test(from);
+    if (home && (secrets || shared)) home.hash = from;
     const slug = home && new URL(".", location.href).pathname.slice(new URL(home.href).pathname.length).replace(/\/$/, "");
     let pending;
     let recentTimer;
@@ -1089,7 +1099,7 @@
         const target = document.getElementById(location.hash.slice(1));
         const inside = target?.id.startsWith("sec-") && target.closest("section")?.id === sectionId &&
           target.getBoundingClientRect().top < window.innerHeight && target.getBoundingClientRect().bottom > 0;
-        pending = { slug, section: inside ? target.id : sectionId, secrets, from: pinnacle ? from : undefined };
+        pending = { slug, section: inside ? target.id : sectionId, secrets, from: shared ? from : undefined };
         recentTimer = setTimeout(saveRecent, 900);
       }
     }
@@ -1277,6 +1287,8 @@
         // 잘못된 인코딩은 그대로 비교
       }
       clickedId = sections.some((sec) => sec.id === id) ? id : null;
+      // 공유 주소를 처음 열 때는 도착 효과를 생략한다.
+      if (clickedId) root.classList.add("in-guide");
       clickY = null;
       armSettle();
       requestRefresh();

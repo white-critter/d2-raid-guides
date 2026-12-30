@@ -371,7 +371,7 @@ def main():
     pages = {}
     picture_bytes = wide_bytes = wide = 0
     slugs = sorted(os.listdir(ROOT))
-    for group in ("dungeons", "missions", "pinnacle"):
+    for group in ("dungeons", "missions", "pinnacle", "pantheon"):
         folder = os.path.join(ROOT, group)
         if os.path.isdir(folder):
             slugs += [group + "/" + name for name in sorted(os.listdir(folder))]
@@ -398,6 +398,20 @@ def main():
                 problems.append(f"도감의 획득 공략에 해당 무기 링크가 없음: {name} ({key})")
         local = sorted({s[len('./images/'):] for s in audit.imgs if s.startswith("./images/")})
         on_disk = sorted(os.listdir(os.path.join(folder, "images")))
+        # 같은 전투·퍼즐은 원본을 공유한다. 용량에는 한 번만 합산한다.
+        shared = set()
+        if slug.startswith("pantheon/"):
+            for src in audit.imgs:
+                if src.startswith("./images/"):
+                    continue
+                if not re.fullmatch(r"(?:\.\./\.\./(?:missions/weapons-of-the-pantheon|last-wish|kings-fall)|"
+                                    r"\.\./(?:morgeth-surpassing|insurrection-prime))/images/[\w.-]+", src):
+                    problems.append(f"공유 그림 경로 확인 필요: {src}")
+                    continue
+                shared.add(src)
+                path = os.path.join(folder, src)
+                if not os.path.isfile(path) or os.path.getsize(path) < 5000:
+                    problems.append(f"공유 그림 없음 또는 5KB 미만: {src}")
         picture_bytes += sum(os.path.getsize(os.path.join(folder, "images", name)) for name in on_disk)
         for name in local:
             file_path = os.path.join(folder, "images", name)
@@ -450,13 +464,13 @@ def main():
             mismatched = []
             measured = set()
             for src, width, height in audit.img_dims:
-                if not src.startswith("./images/") or not all(x and x.isdecimal() for x in (width, height)):
+                if not (src.startswith("./images/") or src in shared) or not all(x and x.isdecimal() for x in (width, height)):
                     continue
-                file_path = os.path.join(folder, "images", src[len("./images/"):])
+                file_path = os.path.join(folder, src)
                 if not os.path.exists(file_path):
                     continue
                 with Image.open(file_path) as im:
-                    if im.size[0] >= 2560 and file_path not in measured:
+                    if src not in shared and im.size[0] >= 2560 and file_path not in measured:
                         measured.add(file_path)
                         wide += 1
                         wide_bytes += os.path.getsize(file_path)
@@ -489,6 +503,9 @@ def main():
             failed = True
             print(f"메인에서 쓰지 않는 카드 그림 → python tools/card_images.py: {name}")
     sys.stdout.flush()
+    # 무기 퀘스트 본문과 그림을 연전 세 곳에서 공유한다. 원본만 수정했을 때 누락을 잡는다.
+    if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_dungeons.py"), "--pantheon", "--check"]):
+        failed = True
     if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_index.py"), "--check"]):
         failed = True
     sys.exit(1 if failed else 0)

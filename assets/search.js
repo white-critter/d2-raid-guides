@@ -4,7 +4,7 @@
 (() => {
   if (!window.D2Site) return;
   const scopes = ["전체", "공략", "구간", "무기", "퍽", "방어구", "빌드", "즐겨찾기"];
-  const kinds = { raids: "레이드", dungeons: "던전", pinnacle: "최고급 작전", missions: "경이 임무", secrets: "숨겨진 경이" };
+  const kinds = { raids: "레이드", dungeons: "던전", pantheon: "만신전", pinnacle: "최고급 작전", missions: "경이 임무", secrets: "숨겨진 경이" };
   const { base, records, norm, terms, searchable, includes, openSearch, jobs, buildTerms, subclassOf } = D2Site;
   const rows = [];
   const targets = new Map();
@@ -68,6 +68,10 @@
       if (operation) targets.set("pinnacle/" + path, { ...row, tag: kinds.pinnacle, href: base + path + "?from=pinnacle" });
     }
     for (const [slug, guide] of Object.entries(db.guides)) {
+      // 숨겨진 경이 목록에는 무기별 카드만 있다. 퀘스트 이름으로 찾을 때는 시작 단계로 보낸다.
+      if (slug === "missions/weapons-of-the-pantheon") {
+        add("공략", guide.name, "만신전 · 퀘스트", slug + "/?from=pantheon", ["방랑자 퀘스트", "만신전 퀘스트"]);
+      }
       for (const [id, label, title] of guide.sections) {
         const boss = label.replace(/^\d+넴\s*/, "");
         const row = add("구간", title, guide.name + " · " + label, slug + "/#" + id,

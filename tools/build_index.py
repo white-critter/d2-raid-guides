@@ -75,7 +75,7 @@ def guide_cards(guides):
     """메인 카드의 제목과 보상 표기를 다른 화면의 검색에도 그대로 사용한다."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     cards = []
-    for kind in ("raids", "dungeons", "missions", "pinnacle", "secrets"):
+    for kind in ("raids", "dungeons", "pantheon", "missions", "pinnacle", "secrets"):
         block = source.split(f'<div id="{kind}" class="list-panel"', 1)[1].split("</section>", 1)[0]
         entries = re.findall(r'<a href="\./([^"]+)" class="raid-card[^"]*"[^>]*>(.*?)</a>', block, re.S)
         if not entries:
@@ -136,7 +136,7 @@ def indexes():
     by_name = {(exotic["classes"][a["c"]], a["n"]): a["h"] for a in exotic["items"]}
     guides = {}
     rewards = []
-    links = {"drops": {}, "sets": {}, "buildWeapons": {}, "buildSets": {}, "quests": {},
+    links = {"drops": {}, "pantheon": {}, "sets": {}, "buildWeapons": {}, "buildSets": {}, "quests": {},
              "buildExotics": {}, "exoticQuests": {}, "exoticWeapons": {}, "weaponExotics": {},
              "spiritStats": exotic["spiritStats"],
              "armorChoices": [[a["h"], a["n"], a["c"], a["s"], a["ic"]] for a in exotic["items"]],
@@ -171,8 +171,30 @@ def indexes():
                 raise ValueError(f"{slug} 목차 대상 없음 #{sid}")
             title = plain(re.search(r"<h2\b[^>]*>(.*?)</h2>", section[0], re.S)[1])
             sections.append([sid, plain(label), title])
+            if slug.startswith("pantheon/"):
+                if re.match(r"^\d+넴 ", label):
+                    terms[sid] = ["만신전 " + title, "만신전 " + label, title + " 전투 도전"]
+                elif sid == "sec-terms":
+                    terms[sid] = ["만신전 순서", "만신전 전투 도전"]
+                elif sid == "sec-prep":
+                    terms[sid] = ["만신전 난이도", "만신전 준비"]
+                    if slug.endswith("calus-resplendent"):
+                        terms[sid].append("추천 복각")
+                    if slug.endswith("morgeth-surpassing"):
+                        terms[sid].append("추천 앙코르")
+                elif sid == "sec-feats":
+                    terms[sid] = ["만신전 위업", "만신전 보상", "위업 계산", "보상 등급",
+                                  "무도자 전투", "토큰 제한", "단계 제한", "대대"]
+                elif sid == "sec-loot":
+                    terms[sid] = ["만신전 드랍", "만신전 무기 표", "만신전 드롭"]
             if sid == "sec-challenges":
                 terms[sid] = [plain(t) for t in re.findall(r'<div class="challenge-head">.*?<h3>(.*?)</h3>', section[0], re.S)]
+                if slug.startswith("pantheon/"):
+                    terms[sid].extend(plain(t) for t in re.findall(r'<li><strong>([^<]+):</strong>', section[0]))
+                    # 퍼즐 이름을 찾을 때는 업적 목록보다 실제 풀이를 먼저 보여 준다.
+                    terms[sid] = [t for t in terms[sid] if t != "속박의 끝"] + ["갓스베인", "만신전 칭호"]
+            if sid == "sec-tether":
+                terms[sid] = ["속박의 끝", "만신전 퍼즐", "만신전 속박", "만신전 신성 퍼즐"]
             # 긴 상자·드랍 구간 안의 주소가 있는 수집품과 촉매제는 해당 카드로 바로 보낸다.
             if sid in ("sec-chests", "sec-loot"):
                 for anchor, heading in re.findall(
@@ -186,8 +208,29 @@ def indexes():
                         category = f"{item} {number}번"
                     sections.append([anchor, category, plain(heading)])
             if sid == "sec-loot":
-                # 작전의 예시 보상은 여러 활동에서 나오므로 전용 드랍 표를 덮어쓰지 않는다.
-                if slug.startswith("pinnacle/"):
+                if slug == "missions/weapons-of-the-pantheon":
+                    for anchor, weapon_name in re.findall(r'<div id="(sec-weapon-[^"]+)" class="catalyst-panel">.*?<h3>(.*?) \(', section[0], re.S):
+                        sections.append([anchor, plain(weapon_name) + " 촉매제", plain(weapon_name) + " 획득과 촉매제"])
+                        terms[anchor] = [plain(weapon_name) + " 촉매제", plain(weapon_name) + " 획득처"]
+                # 일곱 전투가 있는 표에만 연결한다. 무모한 오라클은 같은 출시판이 구원의 정원에서도 나온다.
+                if slug == "pantheon/insurrection-prime":
+                    table = section[0].split("</table>", 1)[0]
+                    for item in dex["weapons"]:
+                        for version in item["v"]:
+                            if "만신전" not in (version.get("src") or "") or version.get("s") != "업적의 기념비":
+                                continue
+                            h = version["h"]
+                            if f'weapons/#w={h}"' not in table:
+                                raise ValueError(f'만신전 보상표의 출시판 누락 {item["n"]}')
+                            links["pantheon"][h] = slug
+                            rewards.append([item["n"], "만신전 드랍", slug])
+                    for gear in armor["sets"]:
+                        if gear["src"] == "만신전":
+                            if f'armor/#s{gear["h"]}"' not in section[0]:
+                                raise ValueError(f'만신전 보상표의 방어구 누락 {gear["n"]}')
+                            links["sets"][str(gear["h"])] = [slug, name]
+                # 작전의 예시 보상이나 연전의 퀘스트 보상이 기존 획득 공략을 덮어쓰지 않게 한다.
+                if slug.startswith(("pinnacle/", "pantheon/")):
                     continue
                 for key, pattern in (("drops", "weapons/#w="), ("sets", "armor/#s")):
                     for h in re.findall(pattern + r'(\d+)"', section[0]):

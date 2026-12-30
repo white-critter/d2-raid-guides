@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<!-- tools/build_dungeons.py 가 tools/pantheon/morgeth-surpassing.json 으로 만든 파일. 직접 고치지 않는다. -->
+<html lang="ko" data-theme="orbit">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="dark" />
+<title>빼어난 모르게스 만신전 공략 — 데스티니 가디언즈</title>
+<meta name="description" content="빼어난 모르게스 만신전 공략. 토템에서 모은 힘을 반납하고, 중계기를 지키며 중앙에 티끌을 넣으세요. 리븐의 심장 안에서는 밖에서 부른 문양을 제외합니다." />
+<meta name="theme-color" content="#0c0d10" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
+<meta property="og:title" content="빼어난 모르게스 만신전 공략 — 데스티니 가디언즈" />
+<meta property="og:description" content="빼어난 모르게스 만신전 공략. 토템에서 모은 힘을 반납하고, 중계기를 지키며 중앙에 티끌을 넣으세요. 리븐의 심장 안에서는 밖에서 부른 문양을 제외합니다." />
+<meta property="og:url" content="https://white-critter.github.io/d2-raid-guides/pantheon/morgeth-surpassing/" />
+<meta property="og:image" content="https://white-critter.github.io/d2-raid-guides/pantheon/morgeth-surpassing/images/hero.jpg" />
+<link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="../../assets/theme.css?v=20261230c" />
+<link rel="stylesheet" href="../../assets/guide.css?v=20261230c" />
+<link rel="stylesheet" href="../../assets/site.css?v=20261230c" />
+<!-- 요약과 상단 목차를 만든 뒤 첫 화면을 그린다. blocking을 모르는 브라우저는 그동안 화면을 가린다. 스크립트가 늦어도 3초 뒤에는 본문을 보인다. -->
+<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); setTimeout(() => { document.documentElement.classList.remove("guide-wait"); for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
+<script src="../../assets/site.js?v=20261230c" defer blocking="render"></script>
+<script src="../../assets/guide.js?v=20261230c" defer blocking="render"></script>
+<link rel="stylesheet" href="../../assets/pantheon.css?v=20261230c" />
+<script src="../../assets/pantheon.js?v=20261230c" defer></script>
+</head>
+<body data-storage-key="d2_pantheon_morgeth_surpassing_checklist_v1">
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<header class="topbar-nav">
+<div class="site-nav">
+<a class="site-mark" href="../../" aria-label="처음 화면"></a>
+<nav class="site-menu" aria-label="사이트 메뉴"><a href="../../" aria-current="true">공략</a><a href="../../weapons/">무기·퍽</a><a href="../../armor/">방어구 세트</a><a href="../../exotic-armor/">경이 방어구</a><a href="../../builds/">빌드</a><a href="../../beginner/">뉴비 가이드</a></nav>
+</div>
+<div class="topbar-inner">
+<div class="topbar-brand">
+<a href="../../#pantheon" class="hub-back-link">← 목록</a>
+<strong class="topbar-title">빼어난 모르게스</strong>
+</div>
+<nav class="topbar-tabs" aria-label="구간 빠른 이동">
+<a href="#sec-prep">준비</a>
+<a href="#sec-terms">순서/도전</a>
+<a href="#sec-feats">위업 계산</a>
+<a href="#sec-warpriest">1넴 전쟁 사제</a>
+<a href="#sec-consecrated-mind">2넴 축성의 정신</a>
+<a href="#sec-tether">속박 퍼즐</a>
+<a href="#sec-morgeth">3넴 모르게스</a>
+<a href="#sec-chests">보상 수령</a>
+<a href="#sec-challenges">업적</a>
+<a href="#sec-loot">드랍</a>
+<a href="#sec-checklist">체크리스트</a>
+<a href="#sec-sources">출처</a>
+</nav>
+<div class="topbar-controls">
+<a href="#sec-checklist" class="mini-progress-pill" id="topbar-progress-text" title="체크리스트로 이동">진행도 0/12</a>
+</div>
+</div>
+</header>
+
+<main id="main-content" class="main-content" tabindex="-1">
+<section class="hero-card">
+<div class="hero-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="꿈의 도시 탑 앞의 모르게스 · 번지">
+<img src="./images/hero.jpg" alt="꿈의 도시 탑 앞의 모르게스" class="zoomable-img" fetchpriority="high" width="1280" height="720" />
+</button>
+<span class="zoom-hint">클릭하면 크게 보기 · 다시 클릭하면 닫기</span>
+</div>
+<div class="hero-body">
+<div class="badge-row">
+<span class="badge badge-gold">업데이트 9.7.0 '업적의 기념비' 기준</span>
+<span class="badge badge-cyan">만신전 · 앙코르</span>
+</div>
+<h1>빼어난 모르게스 만신전 공략</h1>
+<p class="hero-desc">기존 레이드의 두 구간이 한 전투에 이어집니다. 전쟁 사제는 토템부터 시작하고, 축성의 정신을 잡은 직후에는 다음 방으로 가기 전에 속박 퍼즐에 도전할 수 있습니다.</p>
+<div class="hero-stats">
+<div class="stat-pill">
+<span class="stat-label">화력팀</span>
+<strong>6명</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">전투</span>
+<strong>3개</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">무기 퀘스트</span>
+<strong>위업 1개 이상</strong>
+</div>
+<div class="stat-pill">
+<span class="stat-label">칭호</span>
+<strong>갓스베인</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sec-prep" class="card section-block">
+<div class="section-header">
+<span class="section-num">01</span>
+<div>
+<h2>난이도 선택과 역할 분담</h2>
+<p class="section-lead">항해도에서 레이드와 던전 → 만신전으로 들어가세요. 아래쪽 연전에서 ‘빼어난 모르게스’을 고릅니다. 위쪽 추천 복각과 추천 앙코르는 매주 한 보스씩 따로 상대하는 활동입니다.</p>
+</div>
+</div>
+
+<div class="meta-grid">
+<article class="sub-card">
+<h3>출발 전 확인</h3>
+<ul class="bullet-list">
+<li><strong>모험</strong>에서는 부활 제한이 없고 일부 기믹 시간이 늘어납니다. 보상 종류와 단계는 제한됩니다. <strong>일반</strong>은 위업 없이 전투별 주간 5단계 보상을 노릴 때 고릅니다.</li>
+<li><strong>사용자 지정</strong>에서 위업을 켭니다. <a href="../../missions/weapons-of-the-pantheon/?from=pantheon#sec-terms">만신전의 무기</a> 퀘스트의 이번 단계는 <strong>위업 1개 이상</strong>입니다. 탑의 방랑자에게 미리 받고 각자 추적하세요.</li>
+<li>주간 추천 한 전투만으로는 연전의 모든 전투를 완료할 수 없습니다. 퀘스트 목표와 화력팀장이 고른 연전 이름을 대조하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>교대 순서부터 정하기</h3>
+<ul class="bullet-list">
+<li>전쟁 사제는 좌우 세 명씩 순서를 정합니다. 토템에서 낙인을 넘긴 사람이 반납하러 갈 때 다음 주자가 빈자리를 메웁니다.</li>
+<li>축성의 정신에서는 시작점을 6시로 정합니다. 네 방향 수비와 지원 두 명을 정하고 속박을 다시 연결할 신호를 맞추세요.</li>
+<li>모르게스는 수집자와 정화 담당을 한 조로 묶습니다. 안으로 들어갈 세 조의 순서를 미리 약속하세요.</li>
+</ul>
+</article>
+
+<article class="sub-card">
+<h3>무기와 위업</h3>
+<ul class="bullet-list">
+<li>토템에서 쓸 광역 공격과 멀어지는 축성의 정신의 눈을 깰 무기를 준비하세요. 모르게스의 마지막 발판에 쓸 중화기 탄약도 남겨 둡니다.</li>
+<li>칭호가 목표라면 <a href="#sec-tether">속박의 끝</a>을 할지 먼저 정하세요. 축성의 정신을 잡아도 여섯 명 모두 중앙에 남아야 합니다.</li>
+<li><a href="#sec-feats">위업 보상 계산</a>에서 조합을 고르세요. 전투 도전을 켰다면 각 보스의 추가 조건을 확인한 뒤 시작하세요.</li>
+</ul>
+</article>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">연전 선택과 위업 설정</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="연전 선택과 위업 설정 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-1-v1" aria-selected="true" tabindex="0">활동 선택</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-1-v2" aria-selected="false" tabindex="-1">맞춤 설정</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-1-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위쪽 주간 추천 전투와 아래쪽 세 연전의 위치 · Delta_115">
+<img src="../../missions/weapons-of-the-pantheon/images/feats.webp" alt="위쪽 주간 추천 전투와 아래쪽 세 연전의 위치" class="zoomable-img" width="640" height="360" />
+</button>
+<figcaption>위쪽 주간 추천 전투와 아래쪽 세 연전의 위치 · Delta_115</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-1-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="난이도 선택 아래쪽의 맞춤 설정 위치 · 위업은 다음 화면에서 선택 · Delta_115">
+<img src="../../missions/weapons-of-the-pantheon/images/toggle.webp" alt="난이도 선택 아래쪽의 맞춤 설정 위치 · 위업은 다음 화면에서 선택" class="zoomable-img" loading="lazy" width="640" height="360" />
+</button>
+<figcaption>난이도 선택 아래쪽의 맞춤 설정 위치 · 위업은 다음 화면에서 선택 · Delta_115</figcaption>
+</div>
+</div>
+</figure>
+</section>
+
+<section id="sec-terms" class="card section-block">
+<div class="section-header">
+<span class="section-num">02</span>
+<div>
+<h2>보스 순서와 전투 도전</h2>
+<p class="section-lead">가운데 칸은 기본 전투입니다. 오른쪽 칸은 사용자 지정에서 ‘전투 도전’ 위업을 켰을 때만 추가됩니다.</p>
+</div>
+</div>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="terms-caption">
+<table class="data-table">
+<caption id="terms-caption">빼어난 모르게스 전투별 역할과 추가 조건</caption>
+<thead>
+<tr>
+<th scope="col">전투</th>
+<th scope="col">기본 진행</th>
+<th scope="col">전투 도전 위업</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="#sec-warpriest">1넴 · 전쟁 사제</a></th>
+<td>교대자는 마법사와 기사를 잡아 부여물을 가져옵니다. 반납이 끝나면 빨간 발판에서 공격용 낙인을 받으세요.</td>
+<td>교대 뒤 좌우를 바꾸세요. 같은 낙인을 연속으로 받지 말라는 설명과 여섯 명이 다 받아야 한다는 보고가 있습니다. 공격용 낙인까지 순서를 적고 같은 낙인은 한 바퀴 돈 뒤 다시 받으세요.</td>
+</tr>
+<tr>
+<th scope="row"><a href="#sec-consecrated-mind">2넴 · 축성의 정신</a></th>
+<td>지원은 6시·9시와 12시·3시로 나눕니다. 구슬을 받을 사람과 중앙에 반납할 사람을 따로 부르세요.</td>
+<td>각자 티끌을 5개씩 한 번만 반납해 여섯 명이 30개를 채웁니다. 한 번에 잡지 못하면 첫 공격 때와 똑같은 순서로 반납하세요.</td>
+</tr>
+<tr>
+<th scope="row"><a href="#sec-morgeth">3넴 · 모르게스</a></th>
+<td>바깥 문양 두 개는 제외 대상입니다. 안에서 문양이 보이는 사람이 남은 두 위치로 짝을 안내하세요.</td>
+<td>정화 담당이 굴복자 정수로 모르게스 위의 눈 두 개를 먼저 파괴한 뒤 구속된 짝을 정화하세요. 순서를 바꾸면 도전에 실패합니다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sec-feats" class="card section-block">
+<div class="section-header">
+<span class="section-num">위업</span>
+<div>
+<h2>사용자 지정 · 위업 보상 계산</h2>
+<p class="section-lead">위업을 고르면 퀘스트에 필요한 개수와 전투마다 받을 장비를 확인할 수 있습니다. <a href="#sec-terms">전투 도전 조건 보기</a></p>
+</div>
+</div>
+<div class="feat-planner" data-route="morgeth-surpassing">
+<fieldset><legend>위업 선택</legend>
+<label><input type="checkbox" value="1" disabled /><b>토큰 제한</b><span>한 전투에서 쓸 수 있는 부활 토큰이 줄어듭니다.</span><strong>+1</strong></label>
+<label><input type="checkbox" value="1" disabled /><b>단계 제한</b><span>제한된 시간이나 단계 안에 전투를 끝냅니다.</span><strong>+1</strong></label>
+<label><input type="checkbox" value="2" disabled /><b>대대</b><span>강력한 적이 더 많이 등장합니다.</span><strong>+2</strong></label>
+<label><input type="checkbox" value="3" disabled /><b>전투 도전</b><span>각 보스의 추가 조건까지 지켜야 합니다.</span><strong>+3</strong></label>
+<label><input type="checkbox" value="4" disabled /><b>무도자 전투</b><span>모든 적이 더 강해지고 공격적으로 변합니다.</span><strong>+4</strong></label>
+</fieldset>
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="grades-caption"><table class="data-table">
+<caption id="grades-caption">전투당 보상 · 반복 획득 가능</caption><thead><tr><th scope="col">보상 등급</th><th scope="col">장비 단계와 수량</th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>3단계 1개</td></tr>
+<tr><th scope="row">1</th><td>3단계 1개 + 4단계 1개</td></tr>
+<tr><th scope="row">2</th><td>4단계 1개 + 5단계 1개</td></tr>
+<tr><th scope="row">3</th><td>5단계 2개</td></tr>
+<tr><th scope="row">4</th><td>4단계 1개 + 5단계 2개</td></tr>
+<tr><th scope="row">5</th><td>5단계 3개</td></tr></tbody></table></div>
+<div class="feat-result"><output aria-live="polite" aria-atomic="true"><strong>위업 0개 · 합계 +0 · 보상 0등급 → 3단계 1개</strong>만신전의 무기 진행에는 위업 1개 이상이 필요합니다.</output><button type="button" disabled>선택 해제</button></div>
+</div>
+<p class="section-lead">번지가 공개한 보상표는 0~5등급입니다. 합계가 5를 넘으면 5등급을 기준으로 표시합니다. 이곳에서 고른 위업은 게임 설정이나 진행 기록에 반영되지 않습니다.</p>
+</section>
+
+<section id="sec-warpriest" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">1넴</span>
+<div>
+<h2>전쟁 사제</h2>
+<p class="section-lead">좌우 토템을 지키며 얻은 힘을 전쟁 사제 방의 초록 발판에 반납하세요. 빨간 발판이 켜지면 공격용 낙인을 이어받습니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">양쪽 토템을 지키고 <mark>죽음 노래꾼의 힘</mark>을 발판에 반납하세요.</p>
+<p class="key-roles">왼쪽 3명 · 오른쪽 3명 · 각 조에서 토템, 교대, 반납 순환</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">토템 지키기</span>
+<span class="key-step-desc">첫 주자는 낙인을 들고 안쪽 발판에서 적 처치</span>
+</li>
+<li>
+<span class="key-step-title">낙인 교대</span>
+<span class="key-step-desc">다음 주자는 마법사와 기사를 잡아 부여물 획득</span>
+</li>
+<li>
+<span class="key-step-title">힘 반납</span>
+<span class="key-step-desc">넘겨준 사람은 초록 발판에서 중첩을 소모</span>
+</li>
+<li>
+<span class="key-step-title">공격 연장</span>
+<span class="key-step-desc">빨간 발판에서 받은 낙인을 두 번 교대</span>
+</li>
+<li>
+<span class="key-step-title">광선 피하기</span>
+<span class="key-step-desc">전원이 온전한 비석 하나 뒤로 모이기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>토템을 오래 비우면 전멸합니다. 공격 뒤 비석 밖에 남으면 빛에 맞아 죽습니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>공격용 낙인을 가진 사람 근처에서 머리를 노립니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>왼쪽 교대 · 5초 · 낙인 받음 · 비석 뒤</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">전쟁 사제의 두 방</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="전쟁 사제의 두 방 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-2-v1" aria-selected="true" tabindex="0">조 배치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-2-v2" aria-selected="false" tabindex="-1">교대 준비</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-2-v3" aria-selected="false" tabindex="-1">엄폐</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-2-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="입구에서 좌우로 세 명씩 나눈 뒤 각 조 순서 정하기 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/warpriest.webp" alt="입구에서 좌우로 세 명씩 나눈 뒤 각 조 순서 정하기" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>입구에서 좌우로 세 명씩 나눈 뒤 각 조 순서 정하기 · 연이브</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-2-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="다음 주자가 기사를 잡고 챙길 낙인 부여물 · Orcz">
+<img src="../../missions/weapons-of-the-pantheon/images/brand.jpg" alt="다음 주자가 기사를 잡고 챙길 낙인 부여물" class="zoomable-img" loading="lazy" width="1905" height="972" />
+</button>
+<figcaption>다음 주자가 기사를 잡고 챙길 낙인 부여물 · Orcz</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-2-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공격이 끝나면 온전한 비석을 사이에 두고 빛을 피하기 · Orcz">
+<img src="../../missions/weapons-of-the-pantheon/images/cover.jpg" alt="공격이 끝나면 온전한 비석을 사이에 두고 빛을 피하기" class="zoomable-img" loading="lazy" width="1905" height="972" />
+</button>
+<figcaption>공격이 끝나면 온전한 비석을 사이에 두고 빛을 피하기 · Orcz</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="남은 시간에 맞춰 낙인을 빼앗는 행동 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/buff.webp" alt="남은 시간에 맞춰 낙인을 빼앗는 행동" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>남은 시간에 맞춰 낙인을 빼앗는 행동 · 연이브</figcaption>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="sFdu7fJCBL0" data-yt-start="13" data-caption="전쟁 사제 전투와 역할별 진행 순서 (연이브)">
+<img src="../../missions/weapons-of-the-pantheon/images/yt_sFdu7fJCBL0.jpg" alt="전쟁 사제 전투와 역할별 진행 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">0:13부터</span>
+</button>
+<figcaption>전쟁 사제 전투와 역할별 진행 순서 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=sFdu7fJCBL0&amp;t=13s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="1넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-warpriest-1" aria-selected="true" tabindex="0">먼저 토템에 들어가는 사람</button>
+<button type="button" role="tab" id="tab-warpriest-2" aria-selected="false" tabindex="-1">교대와 보스 공격</button>
+<button type="button" role="tab" id="tab-warpriest-3" aria-selected="false" tabindex="-1">전투 도전</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-warpriest-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>첫 주자는 자기 쪽 낙인을 가지고 토템에서 적을 잡습니다. 교대할 사람이 다가오면 남은 시간을 소리 내 세세요.</li>
+<li>낙인을 넘겨주고 전쟁 사제 방으로 올라가 초록 발판에서 죽음 노래꾼의 힘이 사라질 때까지 기다리세요. 그 뒤 다시 기사를 잡으러 갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-warpriest-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>마법사를 잡으면 나오는 기사를 쓰러뜨리고 낙인 부여물을 챙기세요. 토템에 선 팀원 옆에서 상호작용으로 낙인을 빼앗습니다.</li>
+<li>반납이 끝나면 빨간 발판에서 낙인을 얻은 사람에게 모여 공격합니다. 두 명은 새로 나온 기사를 한 명씩 맡아 같은 방식으로 낙인을 교대합니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-warpriest-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>전투 도전 위업을 켰을 때만</strong> 적용됩니다.</li>
+<li>교대 뒤 좌우를 바꾸세요. 같은 낙인을 연속으로 받지 말라는 설명과 여섯 명이 다 받아야 한다는 보고가 있습니다. 공격용 낙인까지 순서를 적고 같은 낙인은 한 바퀴 돈 뒤 다시 받으세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li>부여물을 주워도 낙인은 자동으로 옮겨오지 않습니다. 기존 주자 옆에서 상호작용이 뜨는지 확인하세요.</li>
+<li>빛을 막은 비석은 사라집니다. 다음에 숨을 곳을 미리 정하고 전원이 같은 비석 뒤에 서세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-consecrated-mind" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">2넴</span>
+<div>
+<h2>축성의 정신</h2>
+<p class="section-lead">마름모의 네 방향을 지키면서 중앙에 티끌을 모으세요. 보스가 머무는 위치와 티끌을 들고 갈 사람을 계속 공유합니다.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">중계기를 방어하고 <mark>중앙에 동전기 티끌</mark>을 모아 보스를 부르세요.</p>
+<p class="key-roles">외곽 4곳에 1명씩 · 두 구역을 오갈 지원 2명</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">연결 열기</span>
+<span class="key-step-desc">천사를 잡고 상자와 중계기를 속박 사슬로 잇기</span>
+</li>
+<li>
+<span class="key-step-title">깨달음 유지</span>
+<span class="key-step-desc">흰 보호막을 깨고 벡스가 희생하지 못하게 막기</span>
+</li>
+<li>
+<span class="key-step-title">구슬과 눈</span>
+<span class="key-step-desc">동전기 초과를 맡은 사람이 안쪽·바깥쪽 콜</span>
+</li>
+<li>
+<span class="key-step-title">티끌 반납</span>
+<span class="key-step-desc">티끌을 모아 중앙 중계기에 총 30개 반납</span>
+</li>
+<li>
+<span class="key-step-title">보스 추격</span>
+<span class="key-step-desc">중앙에 모여 눈을 부순 뒤 물러나는 보스 공격</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>동전기 초과를 방치하거나 빛나는 눈을 제때 깨지 못하면 전멸합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>중앙에서 눈을 깨고 후퇴하는 보스를 추격합니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>천사 · 안쪽 셋 · 중앙 반납 · 다시 연결</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">중계기 배치</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="중계기 배치 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-3-v1" aria-selected="true" tabindex="0">담당 구역</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-3-v2" aria-selected="false" tabindex="-1">중계기 지형</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-3-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="입구를 6시로 둔 중계기 네 곳과 지원 두 명의 동선 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/mind.webp" alt="입구를 6시로 둔 중계기 네 곳과 지원 두 명의 동선" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>입구를 6시로 둔 중계기 네 곳과 지원 두 명의 동선 · 연이브</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-3-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바깥쪽 중계기를 위에서 본 모습 · d2raidguide">
+<img src="../../missions/weapons-of-the-pantheon/images/relay.webp" alt="바깥쪽 중계기를 위에서 본 모습" class="zoomable-img" loading="lazy" width="1280" height="720" />
+</button>
+<figcaption>바깥쪽 중계기를 위에서 본 모습 · d2raidguide</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">눈 판독과 공격</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="눈 판독과 공격 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-4-v1" aria-selected="true" tabindex="0">구슬 위치</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-4-v2" aria-selected="false" tabindex="-1">눈 판독</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-4-v3" aria-selected="false" tabindex="-1">보스 추격</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-4-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="축성의 정신 앞에 놓이는 동전기 초과 · Orcz">
+<img src="../../missions/weapons-of-the-pantheon/images/overflow.jpg" alt="축성의 정신 앞에 놓이는 동전기 초과" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>축성의 정신 앞에 놓이는 동전기 초과 · Orcz</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-4-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="안쪽 또는 바깥쪽의 빨간 눈 세 개를 구분하는 예시 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/mind-eye.webp" alt="안쪽 또는 바깥쪽의 빨간 눈 세 개를 구분하는 예시" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>안쪽 또는 바깥쪽의 빨간 눈 세 개를 구분하는 예시 · 연이브</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-4-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙을 떠나는 축성의 정신의 약점을 따라가며 공격 · Orcz">
+<img src="../../missions/weapons-of-the-pantheon/images/retreat.jpg" alt="중앙을 떠나는 축성의 정신의 약점을 따라가며 공격" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>중앙을 떠나는 축성의 정신의 약점을 따라가며 공격 · Orcz</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="sFdu7fJCBL0" data-yt-start="315" data-caption="축성의 정신 전투와 역할별 진행 순서 (연이브)">
+<img src="../../missions/weapons-of-the-pantheon/images/yt_sFdu7fJCBL0.jpg" alt="축성의 정신 전투와 역할별 진행 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">5:15부터</span>
+</button>
+<figcaption>축성의 정신 전투와 역할별 진행 순서 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=sFdu7fJCBL0&amp;t=315s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="2넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-consecrated-mind-1" aria-selected="true" tabindex="0">중계기 수비</button>
+<button type="button" role="tab" id="tab-consecrated-mind-2" aria-selected="false" tabindex="-1">지원과 동전기 초과</button>
+<button type="button" role="tab" id="tab-consecrated-mind-3" aria-selected="false" tabindex="-1">전투 도전</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-consecrated-mind-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>시작 지점을 6시로 두고 9시·12시·3시의 담당자를 정하세요. 천사를 잡은 뒤 상자에서 중계기까지 속박 사슬을 연결해 깨달음을 받습니다.</li>
+<li>깨달음이 끝나기 전에 지원을 부르세요. 원격 속박도 가능합니다. 각 외곽 담당자가 상자와 연결된 상태에서 중앙 조가 연결을 마치는 방식입니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-consecrated-mind-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>지원 한 명은 6시와 9시, 한 명은 12시와 3시를 맡습니다. 티끌을 운반할 때는 수비 자리를 비우지 않도록 교대하세요.</li>
+<li>보스가 구슬을 뱉으면 동전기 초과가 없는 사람이 받아 눈의 위치를 말합니다. 안쪽 또는 바깥쪽 눈 세 개를 깨고 중앙에 티끌을 채우세요.</li>
+<li>통로에서 티끌을 들고 있는 적을 잡으면 동전기 티끌 5개가 떨어집니다. 중앙에 넣은 수를 누적해서 부르세요. 동전기 초과를 받는 구슬은 중앙에 반납하는 티끌과 다릅니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-consecrated-mind-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>전투 도전 위업을 켰을 때만</strong> 적용됩니다.</li>
+<li>각자 티끌을 5개씩 한 번만 반납해 여섯 명이 30개를 채웁니다. 한 번에 잡지 못하면 첫 공격 때와 똑같은 순서로 반납하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li>동전기 초과가 남은 사람은 다음 구슬을 다른 사람이 받게 하세요.</li>
+<li>적이 희생하면 반납 진행이 밀립니다. 30개를 넣었더라도 중앙으로 보스가 이동하는지 확인한 뒤 자리를 뜨세요.</li>
+<li>처치 후 <a href="#sec-tether">속박의 끝 퍼즐</a>을 할 팀은 다음 전투로 넘어가지 말고 중앙에 모이세요.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-tether" class="card section-block">
+
+<div class="section-header">
+<span class="section-num">선택</span>
+<div>
+<h2>속박의 끝 · 숨겨진 퍼즐 4개</h2>
+<p class="section-lead">축성의 정신을 잡은 직후 여섯 명이 같은 전투장에 남으세요. 중앙에서 출발해 네 퍼즐을 순서대로 풉니다. 체크 표시는 개인 기록이므로 도중에 나갔다가 그 자리부터 이어갈 수 있다는 뜻은 아닙니다.</p>
+</div>
+</div>
+
+<article class="sub-card"><h3 data-complete="find-1">1. 중앙 상자와 첫 마름모</h3>
+<p>축성의 정신을 잡으면 중앙에서 아래를 내려다보고 주황색 상자를 쏘세요. 여섯 명이 연결된 상태로 첫 마름모 무리까지 함께 움직입니다. 사람 사이의 선으로 붉은 마름모를 모두 통과시키세요.</p></article>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">중앙 상자와 첫 마름모</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="중앙 상자와 첫 마름모 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-5-v1" aria-selected="true" tabindex="0">시작 상자</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-5-v2" aria-selected="false" tabindex="-1">첫 연결</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-5-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="중앙 발판 아래에 떠 있는 주황색 속박 상자 · 아이템 레벨 게이밍">
+<img src="./images/tether-10.jpg" alt="중앙 발판 아래에 떠 있는 주황색 속박 상자" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>중앙 발판 아래에 떠 있는 주황색 속박 상자 · 아이템 레벨 게이밍</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-5-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마름모 사이로 주황색 선을 통과시킨 배치 · 아이템 레벨 게이밍">
+<img src="./images/tether-12.jpg" alt="마름모 사이로 주황색 선을 통과시킨 배치" class="zoomable-img" loading="lazy" width="1816" height="873" />
+</button>
+<figcaption>마름모 사이로 주황색 선을 통과시킨 배치 · 아이템 레벨 게이밍</figcaption>
+</div>
+</div>
+</figure>
+
+<article class="sub-card"><h3 data-complete="find-2">2. 틈을 건너 모래시계 완성</h3>
+<p>중앙에서 다시 연결하고 틈 앞에 모이세요. 한 사람이 신호를 주면 여섯 명이 함께 점프합니다. 건너편에서 모래시계 모양의 마름모 여섯 개를 연결하면 길이 열립니다. 선이 끊기면 출발점부터 다시 맞춥니다.</p></article>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">틈을 건너 모래시계 완성</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="틈을 건너 모래시계 완성 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-6-v1" aria-selected="true" tabindex="0">도약 지점</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-6-v2" aria-selected="false" tabindex="-1">모래시계</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-6-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="앞사람이 너무 멀어지기 전에 함께 건너야 하는 틈 · 아이템 레벨 게이밍">
+<img src="./images/tether-14.jpg" alt="앞사람이 너무 멀어지기 전에 함께 건너야 하는 틈" class="zoomable-img" loading="lazy" width="1877" height="952" />
+</button>
+<figcaption>앞사람이 너무 멀어지기 전에 함께 건너야 하는 틈 · 아이템 레벨 게이밍</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-6-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="계단 앞에서 모래시계 모양을 맞추는 자리 · 아이템 레벨 게이밍">
+<img src="./images/tether-16.jpg" alt="계단 앞에서 모래시계 모양을 맞추는 자리" class="zoomable-img" loading="lazy" width="1840" height="957" />
+</button>
+<figcaption>계단 앞에서 모래시계 모양을 맞추는 자리 · 아이템 레벨 게이밍</figcaption>
+</div>
+</div>
+</figure>
+
+<article class="sub-card"><h3 data-complete="find-3">3. 계단 밑 관문과 동굴</h3>
+<p>열린 길을 따라가다 계단 아래의 밝은 관문으로 뛰어내리세요. 동굴 안의 상자를 쏜 뒤 입구 쪽 고정점까지 일렬로 잇습니다. 바위에 선이 막히면 모퉁이에 한 명을 먼저 세우세요.</p></article>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">계단 밑 관문과 동굴</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="계단 밑 관문과 동굴 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-7-v1" aria-selected="true" tabindex="0">관문</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-7-v2" aria-selected="false" tabindex="-1">동굴 상자</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-7-v3" aria-selected="false" tabindex="-1">연결 방향</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-7-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="계단을 올라가기 전 아래로 내려다본 관문 위치 · 아이템 레벨 게이밍">
+<img src="./images/tether-18.jpg" alt="계단을 올라가기 전 아래로 내려다본 관문 위치" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>계단을 올라가기 전 아래로 내려다본 관문 위치 · 아이템 레벨 게이밍</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-7-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="동굴에서 첫 사람이 쏠 상자 · 아이템 레벨 게이밍">
+<img src="./images/tether-20.jpg" alt="동굴에서 첫 사람이 쏠 상자" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>동굴에서 첫 사람이 쏠 상자 · 아이템 레벨 게이밍</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-7-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바위 사이로 거리를 나눠 마지막 고정점까지 이은 모습 · 아이템 레벨 게이밍">
+<img src="./images/tether-22.jpg" alt="바위 사이로 거리를 나눠 마지막 고정점까지 이은 모습" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>바위 사이로 거리를 나눠 마지막 고정점까지 이은 모습 · 아이템 레벨 게이밍</figcaption>
+</div>
+</div>
+</figure>
+
+<article class="sub-card"><h3 data-complete="find-4">4. 발판에서 내 순서 찾기</h3>
+<p>주황색 선이 이어진 순서대로 각자 1~6번을 맡고 어느 끝이 1번인지 정하세요. 파란 선이 바뀔 때마다 같은 끝에서 선을 따라 자기 번호에 해당하는 발판으로 옮깁니다. 문양이 바뀌어도 번호는 그대로입니다. 업적 알림과 보상 상자를 확인하세요.</p></article>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">발판에서 내 순서 찾기</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="발판에서 내 순서 찾기 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-8-v1" aria-selected="true" tabindex="0">번호 정하기</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-8-v2" aria-selected="false" tabindex="-1">발판 이동</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-8-v3" aria-selected="false" tabindex="-1">완료 확인</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-8-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="처음 연결된 주황색 선을 따라 여섯 명의 번호 정하기 · 아이템 레벨 게이밍">
+<img src="./images/tether-24.jpg" alt="처음 연결된 주황색 선을 따라 여섯 명의 번호 정하기" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>처음 연결된 주황색 선을 따라 여섯 명의 번호 정하기 · 아이템 레벨 게이밍</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-8-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="파란 선 위에서 내 번호의 발판 찾기 · 아이템 레벨 게이밍">
+<img src="./images/tether-26.jpg" alt="파란 선 위에서 내 번호의 발판 찾기" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>파란 선 위에서 내 번호의 발판 찾기 · 아이템 레벨 게이밍</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-8-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="마지막 문양을 맞추면 나타나는 속박의 끝 완료 알림 · 아이템 레벨 게이밍">
+<img src="./images/tether-30.jpg" alt="마지막 문양을 맞추면 나타나는 속박의 끝 완료 알림" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>마지막 문양을 맞추면 나타나는 속박의 끝 완료 알림 · 아이템 레벨 게이밍</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="5cFzCi-PUdc" data-yt-start="0" data-caption="중앙 상자부터 마지막 발판까지 네 퍼즐의 동선 (Skarrow9)">
+<img src="./images/yt_5cFzCi-PUdc.jpg" alt="중앙 상자부터 마지막 발판까지 네 퍼즐의 동선 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">처음부터</span>
+</button>
+<figcaption>중앙 상자부터 마지막 발판까지 네 퍼즐의 동선 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=5cFzCi-PUdc" target="_blank" rel="noopener">YouTube에서 열기</a> (Skarrow9)</figcaption>
+</figure>
+</section>
+
+<section id="sec-morgeth" class="card section-block encounter-section">
+<div class="section-header">
+<span class="section-num">3넴</span>
+<div>
+<h2>모르게스</h2>
+<p class="section-lead">짝을 지어 차례로 리븐의 심장에 들어갑니다. 바깥의 두 문양은 안에서 피할 대상입니다. 문양을 부를 때마다 ‘제외’라고 덧붙이세요.</p>
+</div>
+</div>
+
+<div class="key-card">
+<span class="key-card-tag">핵심 기믹</span>
+<p class="key-goal">굴복자의 힘을 두 개씩 모으고 <mark>바깥에서 부른 문양을 제외</mark>하세요.</p>
+<p class="key-roles">세 조 각 2명 · 한 명은 힘 수집, 한 명은 정화</p>
+<ol class="key-steps">
+<li>
+<span class="key-step-title">힘 두 개</span>
+<span class="key-step-desc">수집 담당만 구슬을 두 개 먹고 구속 대기</span>
+</li>
+<li>
+<span class="key-step-title">구속 해제</span>
+<span class="key-step-desc">리븐의 눈이 준 정수로 짝을 정화해 함께 이동</span>
+</li>
+<li>
+<span class="key-step-title">문양 제외</span>
+<span class="key-step-desc">밖에서 보스 뒤 문양 두 개를 부르고 안에서 제외</span>
+</li>
+<li>
+<span class="key-step-title">나머지 수집</span>
+<span class="key-step-desc">안에서 짝을 안내해 나머지 힘 두 개 획득</span>
+</li>
+<li>
+<span class="key-step-title">마지막 추격</span>
+<span class="key-step-desc">보스가 사라지면 관문을 지나 힘을 나눠 먹기</span>
+</li>
+</ol>
+<dl class="key-facts">
+<div class="key-fact key-fact-wipe"><dt>전멸</dt><dd>굴복자의 힘을 세 개 먹으면 죽고, 보스의 힘이 가득 차면 전멸합니다.</dd></div>
+<div class="key-fact key-fact-dps"><dt>딜</dt><dd>힘 수집 후 등을 공격하고 마지막 구간에 쓸 탄을 남깁니다.</dd></div>
+<div class="key-fact"><dt>콜</dt><dd>힘 둘 · 정화 · 문양 제외 · 관문</dd></div>
+</dl>
+</div>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">안팎의 문양과 대조표</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="안팎의 문양과 대조표 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-9-v1" aria-selected="true" tabindex="0">바깥</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-9-v2" aria-selected="false" tabindex="-1">안쪽</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-9-v3" aria-selected="false" tabindex="-1">문양표</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-9-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바깥에서 읽는 모르게스 뒤쪽 문양 · Orcz">
+<img src="../../missions/weapons-of-the-pantheon/images/wall.jpg" alt="바깥에서 읽는 모르게스 뒤쪽 문양" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>바깥에서 읽는 모르게스 뒤쪽 문양 · Orcz</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-9-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="리븐의 심장 안에 들어간 정화 담당자에게 보이는 문양 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/cells.webp" alt="리븐의 심장 안에 들어간 정화 담당자에게 보이는 문양" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>리븐의 심장 안에 들어간 정화 담당자에게 보이는 문양 · 연이브</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-9-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="물고기·뱀·새·용 네 열로 구분한 마지막 소원 문양 16개 · 마지막 소원 공략">
+<img src="../../missions/weapons-of-the-pantheon/images/symbols.webp" alt="물고기·뱀·새·용 네 열로 구분한 마지막 소원 문양 16개" class="zoomable-img" loading="lazy" width="722" height="612" />
+</button>
+<figcaption>물고기·뱀·새·용 네 열로 구분한 마지막 소원 문양 16개 · 마지막 소원 공략</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="diagram-figure">
+<div class="img-switcher" data-img-switcher>
+<div class="img-switcher-bar">
+<span class="img-switcher-label">정화와 공격</span>
+<div class="img-switcher-tabs" role="tablist" aria-label="정화와 공격 전환">
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-10-v1" aria-selected="true" tabindex="0">전멸 확인</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-10-v2" aria-selected="false" tabindex="-1">공격 중단</button>
+<button type="button" class="img-switcher-tab" role="tab" id="imgsw-morgeth-surpassing-10-v3" aria-selected="false" tabindex="-1">마지막 구간</button>
+</div>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-10-v1">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="바깥에서 힘을 모을 때 확인할 보스의 진행 표시 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/ogre.webp" alt="바깥에서 힘을 모을 때 확인할 보스의 진행 표시" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>바깥에서 힘을 모을 때 확인할 보스의 진행 표시 · 연이브</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-10-v2" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="공격을 끝내고 다음 회차로 넘길 때 쓰는 굴복자 정수 · 연이브">
+<img src="../../missions/weapons-of-the-pantheon/images/ogredps.webp" alt="공격을 끝내고 다음 회차로 넘길 때 쓰는 굴복자 정수" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button>
+<figcaption>공격을 끝내고 다음 회차로 넘길 때 쓰는 굴복자 정수 · 연이브</figcaption>
+</div>
+<div class="img-switcher-panel" role="tabpanel" aria-labelledby="imgsw-morgeth-surpassing-10-v3" hidden>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="관문을 건넌 뒤 마지막 처치 구간 · Orcz">
+<img src="../../missions/weapons-of-the-pantheon/images/last.jpg" alt="관문을 건넌 뒤 마지막 처치 구간" class="zoomable-img" loading="lazy" width="1678" height="944" />
+</button>
+<figcaption>관문을 건넌 뒤 마지막 처치 구간 · Orcz</figcaption>
+</div>
+</div>
+</figure>
+
+<figure class="video-figure">
+<button type="button" class="video-facade" data-yt-id="sFdu7fJCBL0" data-yt-start="713" data-caption="모르게스 전투와 역할별 진행 순서 (연이브)">
+<img src="../../missions/weapons-of-the-pantheon/images/yt_sFdu7fJCBL0.jpg" alt="모르게스 전투와 역할별 진행 순서 영상 썸네일" loading="lazy" width="480" height="360" />
+<span class="video-play">영상으로 보기</span>
+<span class="video-time">11:53부터</span>
+</button>
+<figcaption>모르게스 전투와 역할별 진행 순서 · 2026년 영상 · <a href="https://www.youtube.com/watch?v=sFdu7fJCBL0&amp;t=713s" target="_blank" rel="noopener">YouTube에서 열기</a> (연이브)</figcaption>
+</figure>
+
+<div class="tabs-container" data-tabs>
+<div role="tablist" aria-label="3넴 자세한 안내" class="tablist">
+<button type="button" role="tab" id="tab-morgeth-1" aria-selected="true" tabindex="0">바깥의 조</button>
+<button type="button" role="tab" id="tab-morgeth-2" aria-selected="false" tabindex="-1">리븐의 심장 안</button>
+<button type="button" role="tab" id="tab-morgeth-3" aria-selected="false" tabindex="-1">전투 도전</button>
+</div>
+<div role="tabpanel" aria-labelledby="tab-morgeth-1" tabindex="0">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>수집자는 굴복자의 힘을 두 개 모으고 정화 담당은 빈 상태로 기다립니다. 짝이 구속되면 리븐의 눈을 잡고 떨어진 굴복자 정수를 들어 짝 옆에서 수류탄 키로 정화하세요.</li>
+<li>둘이 안으로 이동하면 남은 인원이 모르게스 뒤의 문양 두 개를 읽어 줍니다. 다음 조도 같은 순서로 들어가세요.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-morgeth-2" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li>문양이 보이는 정화 담당자가 짝에게 길을 알려 줍니다. 바깥에서 부른 두 문양을 빼고 <strong>남은 두 곳</strong>으로 안내하세요. 두 번째 조도 새로 불러 준 문양을 기준으로 움직입니다.</li>
+<li>마지막 조까지 들어오면 중첩 여유가 있는 사람이 남은 힘을 먹고 등을 공격합니다. 한 번에 못 잡으면 정수 담당이 보스의 힘이 100%가 되기 전에 정수의 궁극기로 공격을 끊어 바깥으로 돌아갑니다.</li>
+</ul>
+</div>
+</div>
+<div role="tabpanel" aria-labelledby="tab-morgeth-3" hidden="until-found">
+<div class="tab-panel-inner">
+<ul class="bullet-list">
+<li><strong>전투 도전 위업을 켰을 때만</strong> 적용됩니다.</li>
+<li>정화 담당이 굴복자 정수로 모르게스 위의 눈 두 개를 먼저 파괴한 뒤 구속된 짝을 정화하세요. 순서를 바꾸면 도전에 실패합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="danger-box">
+<h3>전멸기 및 자주 하는 실수</h3>
+<ul>
+<li>문양은 무슨 동물인지와 어느 쪽을 보는지 같이 부르세요. 안에 있는 사람은 밖에서 들은 문양을 먹으면 안 됩니다.</li>
+<li>마지막에 보스가 사라지면 관문 너머 발판을 건너세요. 남은 힘을 한 명당 최대 두 개씩 나눠 먹고 마무리합니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-chests" class="card section-block">
+<div class="section-header">
+<span class="section-num">보물</span>
+<div>
+<h2>모르게스 처치 후 보상 수령</h2>
+<p class="section-lead">마지막 전투를 마치면 궤도로 나가기 전에 오노르 마할과 상호작용하세요. 전원이 보상을 받을 때까지 기다립니다.</p>
+</div>
+</div>
+
+<div class="chest-grid">
+<article class="sub-card">
+<h3 data-complete="chest-1">퀘스트 보상 확인</h3>
+<p>악의의 손길과 천의 목소리 중 받을 수 있는 무기를 고릅니다. 다음 목표가 일곱 보스로 바뀐 뒤 마지막 연전을 시작하세요.</p>
+<div class="chest-card-media">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="위업을 걸고 모르게스를 처치한 직후의 상자와 퀘스트 갱신 · Delta_115">
+<img src="../../missions/weapons-of-the-pantheon/images/morph.webp" alt="위업을 걸고 모르게스를 처치한 직후의 상자와 퀘스트 갱신" class="zoomable-img" loading="lazy" width="640" height="360" />
+</button>
+</div>
+</article>
+
+<article class="sub-card">
+<h3 data-complete="chest-2">선택 경이와 장비 재구매</h3>
+<p>아래는 이 단계에서 고르는 경이 무기입니다. 별도의 장비 목록에서는 이미 획득한 물품을 정복의 전리품으로 다시 살 수 있습니다. 다음 연전은 <a href="../insurrection-prime/">폭동 프라임 혁명</a>입니다.</p>
+<div class="chest-card-media-pair">
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="악의의 손길 · 번지">
+<img src="../../kings-fall/images/touch_of_malice.jpg" alt="악의의 손길 외형" class="zoomable-img" loading="lazy" width="1024" height="576" />
+</button>
+<button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="천의 목소리 · 번지">
+<img src="../../last-wish/images/one_thousand_voices.jpg" alt="천의 목소리 외형" class="zoomable-img" loading="lazy" width="1600" height="900" />
+</button>
+</div>
+</article>
+</div>
+</section>
+
+<section id="sec-challenges" class="card section-block">
+<div class="section-header">
+<span class="section-num">업적</span>
+<div>
+<h2>칭호 '갓스베인' &amp; 주요 업적</h2>
+<p class="section-lead">갓스베인은 만신전 인장 업적 12개 중 11개를 완료하면 얻습니다. 각 위업으로 한 전투를 끝내는 조건과 일곱 전투 전부에 위업을 적용하는 조건을 구분하세요.</p>
+</div>
+</div>
+
+<div class="challenge-grid">
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">완주</span>
+<h3>빼어난 승리</h3>
+</div>
+<p><strong>조건:</strong> "만신전: 빼어난 모르게스"의 모든 전투를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 토템, 중계기, 심장 순으로 주의할 기믹이 바뀝니다. 세 보스의 처치 표시를 확인하세요.</p>
+<p><strong>보상:</strong> 문양 &#x27;모르게스 마스터&#x27;</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">숨은 퍼즐</span>
+<h3>속박의 끝</h3>
+</div>
+<p><strong>조건:</strong> 만신전 내에서 속박 퍼즐 4개를 모두 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 축성의 정신 처치 뒤 중앙 상자에서 시작합니다. 여섯 명의 순서를 유지하고 마지막 방에서 파란 선을 따라가세요.</p>
+</article>
+
+<article class="challenge-card">
+<div class="challenge-head">
+<span class="badge badge-gold">추가 적</span>
+<h3>점령 전투</h3>
+</div>
+<p><strong>조건:</strong> 대대 위업을 활성화한 상태에서 전투를 완료하세요.</p>
+<p class="challenge-tip"><strong>공략 팁:</strong> 대대를 켜고 한 전투를 마칩니다. 교대 담당이 강한 적을 처리하는 동안 토템에 남은 사람은 생존을 우선하세요.</p>
+<p><strong>보상:</strong> 고스트 의체 &#x27;머나먼 여정 의체&#x27;</p>
+</article>
+</div>
+<div class="sub-card">
+<h3>그 밖의 업적 9개 (게임 안 조건 문구)</h3>
+<ul class="bullet-list">
+<li><strong>만신전 무기:</strong> 만신전에서 얻은 전리품입니다.</li>
+<li><strong>휘황한 승리:</strong> &quot;만신전: 휘황한 칼루스&quot;의 모든 전투를 완료하세요. (보상: 문양 &#x27;칼루스 정복&#x27;)</li>
+<li><strong>혁명적 승리:</strong> &quot;만신전: 폭동 프라임 혁명&quot;의 모든 전투를 완료하세요. (보상: 문양 &#x27;폭동 근절&#x27;)</li>
+<li><strong>혁명의 위업:</strong> 2개 이상의 위업을 활성화해 &quot;만신전: 폭동 프라임 혁명&quot;의 모든 전투를 완료하세요. (보상: 문양 &#x27;휘황한 전사&#x27;)</li>
+<li><strong>완전한 혁명:</strong> 모든 위업을 활성화한 상태에서 &quot;만신전: 폭동 프라임 혁명&quot;의 모든 전투를 완료하세요. (보상: 문양 &#x27;신들의 전당&#x27;)</li>
+<li><strong>단계 없는 전투:</strong> 단계 제한 위업을 활성화한 상태에서 전투를 완료하세요.</li>
+<li><strong>가장 날카로운 전투:</strong> 무도자 전투 위업 활성화 상태에서 전투를 완료하세요. (보상: 우주선 &#x27;궤도선&#x27;)</li>
+<li><strong>죽음을 거스르는 전투:</strong> 토큰 제한 위업을 활성화한 상태에서 전투를 완료하세요.</li>
+<li><strong>더 위대한 도전:</strong> 전투 도전 위업 활성화 상태에서 아무 전투나 완료하세요. (보상: 차량 &#x27;금박 기록&#x27;)</li>
+</ul>
+</div>
+</section>
+
+<section id="sec-loot" class="card section-block">
+<div class="section-header">
+<span class="section-num">드랍</span>
+<div>
+<h2>전투별 전설 무기와 선택 경이</h2>
+<p class="section-lead">첫 획득을 노릴 보스입니다. 이미 얻은 무기는 다른 전투에서도 나올 수 있습니다. 무기 이름을 누르면 해당 출시판의 퍽을 볼 수 있습니다. <a href="#sec-feats">위업 보상 계산</a></p>
+</div>
+</div>
+<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="loot-caption">
+<table class="data-table"><caption id="loot-caption">만신전 무기 · 업적의 기념비 출시판</caption>
+<thead><tr><th scope="col">전투</th><th scope="col">전설 무기</th><th scope="col">속성과 유형</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#sec-warpriest">1넴 전쟁 사제</a></th><td><div class="drop-preview"><button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="자울리의 파멸 · 만신전 출시판 · 번지">
+<img src="../insurrection-prime/images/weapon-3647341740.jpg" alt="자울리의 파멸 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button><span><a href="../../weapons/#w=3647341740">자울리의 파멸</a></span></div></td><td>태양 · 핸드 캐논</td></tr>
+<tr><th scope="row"><a href="#sec-consecrated-mind">2넴 축성의 정신</a></th><td><div class="drop-preview"><button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="무모한 오라클 · 만신전 출시판 · 번지">
+<img src="../insurrection-prime/images/weapon-4158265643.jpg" alt="무모한 오라클 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button><span><a href="../../weapons/#w=4158265643">무모한 오라클</a></span></div></td><td>공허 · 자동 소총</td></tr>
+<tr><th scope="row"><a href="#sec-morgeth">3넴 모르게스</a></th><td><div class="drop-preview"><button type="button" class="zoom-trigger" data-zoom-type="img" data-caption="수다쟁이 뼈 · 만신전 출시판 · 번지">
+<img src="../insurrection-prime/images/weapon-830651379.jpg" alt="수다쟁이 뼈 외형" class="zoomable-img" loading="lazy" width="1920" height="1080" />
+</button><span><a href="../../weapons/#w=830651379">수다쟁이 뼈</a></span></div></td><td>물리 · 파동 소총</td></tr>
+</tbody></table></div>
+<p class="section-lead"><a href="../../missions/weapons-of-the-pantheon/?from=pantheon#sec-terms">만신전의 무기</a> 선택 보상 · <a href="../../weapons/#w=1802135586">악의의 손길</a> 또는 <a href="../../weapons/#w=2069224589">천의 목소리</a> · <a href="../../armor/#s2386215115">휘황한 만신 세트</a> · <a href="../../builds/">빌드 목록</a></p>
+</section>
+
+<section id="sec-checklist" class="card section-block">
+<div class="section-header">
+<span class="section-num">체크</span>
+<div class="checklist-header-row">
+<div>
+<h2>빼어난 모르게스 진행도 체크리스트</h2>
+<p class="section-lead">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+</div>
+<button type="button" id="reset-checklist-btn" class="btn-danger-outline">체크리스트 초기화</button>
+</div>
+</div>
+
+<div class="checklist-progress-bar">
+<div class="progress-header">
+<span id="main-progress-label">총 완료 항목</span>
+<strong id="main-progress-text">0 / 12 (0%)</strong>
+</div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-labelledby="main-progress-label" id="main-progress-bar-wrap">
+<div class="progress-fill" id="main-progress-fill" style="width: 0%;"></div>
+</div>
+</div>
+
+<div class="checklist-grid">
+<fieldset class="check-group">
+<legend>전투 구간 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="enc-warpriest" /><span>1넴 · 전쟁 사제</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-consecrated-mind" /><span>2넴 · 축성의 정신</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="enc-morgeth" /><span>3넴 · 모르게스</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>보상 수령 (2)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="chest-1" /><span>퀘스트 보상 확인</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="chest-2" /><span>선택 경이와 장비 재구매</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>속박의 끝 (4)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="find-1" /><span>중앙 상자와 첫 마름모</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-2" /><span>틈을 건너 모래시계 완성</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-3" /><span>계단 밑 관문과 동굴</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="find-4" /><span>발판에서 내 순서 찾기</span></label>
+</fieldset>
+
+<fieldset class="check-group">
+<legend>업적 (3)</legend>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1904303292" /><span>빼어난 승리</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-3915960278" /><span>속박의 끝</span></label>
+<label class="check-item"><input type="checkbox" data-check-id="tri-1801648027" /><span>점령 전투</span></label>
+</fieldset>
+</div>
+</section>
+</main>
+
+<footer id="sec-sources" class="footer-shell">
+<div class="card section-block footer-sources">
+<div class="section-header">
+<span class="section-num">출처</span>
+<div>
+<h2>참고 가이드 및 이미지 원본 출처</h2>
+<p class="section-lead">직접 열어 내용을 확인한 자료만 적었습니다.</p>
+</div>
+</div>
+<div class="sub-card">
+<h3>확인 못 한 점</h3>
+<ul class="bullet-list">
+<li>전투 도전의 세부 절차와 보스별 무기는 공략과 실제 획득 사례를 대조했습니다. 이미 해금한 무기는 다른 전투에서도 나올 수 있습니다.</li>
+<li>퀘스트 보상은 진행 단계와 잠금 상태에 따라 달라집니다. 상자에서 직접 고르는 경이와 전투 후 무작위로 받는 장비는 별개입니다.</li>
+</ul>
+</div>
+<ul class="source-list">
+<li><strong>번지 · 만신전 연전 공개와 주간 추천 전투:</strong> <a href="https://www.bungie.net/7/ko/News/Article/twid_06_11_2026" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/twid_06_11_2026</a></li>
+<li><strong>번지 업데이트 9.7.0.3 · 축성의 정신 원격 속박과 폭동 프라임 신성 피해:</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_2_update_9_7_0_3" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_2_update_9_7_0_3</a></li>
+<li><strong>UrGameTips · 방랑자 퀘스트와 위업 설정:</strong> <a href="https://urgametips.com/destiny-2-pantheon-2-guide/" target="_blank" rel="noopener noreferrer">https://urgametips.com/destiny-2-pantheon-2-guide/</a></li>
+<li><strong>d2raidguide · 전투별 역할과 지형, 폭동 프라임 방위도:</strong> <a href="https://d2raidguide.com/pages/raid-guides/Pantheon.html" target="_blank" rel="noopener noreferrer">https://d2raidguide.com/pages/raid-guides/Pantheon.html</a></li>
+<li><strong>Orcz · 전쟁 사제 낙인, 축성의 정신, 모르게스 안팎 문양 화면:</strong> <a href="https://orcz.com/destiny-2-pantheon-2-0-morgeth-surpassing-guide/" target="_blank" rel="noopener noreferrer">https://orcz.com/destiny-2-pantheon-2-0-morgeth-surpassing-guide/</a></li>
+<li><strong>Reddit · 연전별 경이 선택지 확인 사례:</strong> <a href="https://www.reddit.com/r/destiny2/comments/1u9o3oa/pantheon_20_rewards_help/" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/destiny2/comments/1u9o3oa/pantheon_20_rewards_help/</a></li>
+<li><strong>Reddit · 마지막 상자와 퀘스트 단계별 보상:</strong> <a href="https://www.reddit.com/r/DestinyTheGame/comments/1udm7uu/exotic_weapons_in_pantheon_kiosk/" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/DestinyTheGame/comments/1udm7uu/exotic_weapons_in_pantheon_kiosk/</a></li>
+<li><strong>Delta_115 · 방랑자·연전 선택·단계 변경과 순서 주의사항:</strong> <a href="https://www.youtube.com/watch?v=ZzWK3eLpmYc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=ZzWK3eLpmYc</a></li>
+<li><strong>연이브 · 전쟁 사제부터 폭동 프라임까지 배치도·전투·보상 장면:</strong> <a href="https://www.youtube.com/watch?v=sFdu7fJCBL0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=sFdu7fJCBL0</a></li>
+<li><strong>번지 · 모험과 일반, 위업별 보상 등급과 장비 재구매:</strong> <a href="https://www.bungie.net/7/en/News/Article/twid_05_29_2026" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/en/News/Article/twid_05_29_2026</a></li>
+<li><strong>Destinypedia · 2026년 만신전 전투 도전 7종:</strong> <a href="https://www.destinypedia.com/Pantheon_(activity)" target="_blank" rel="noopener noreferrer">https://www.destinypedia.com/Pantheon_(activity)</a></li>
+<li><strong>raidsecrets · 위업별 교대와 반납 순서 실전 기록:</strong> <a href="https://www.reddit.com/r/raidsecrets/comments/1u7lp5b/what_are_the_pantheon_encounter_challenges/" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/raidsecrets/comments/1u7lp5b/what_are_the_pantheon_encounter_challenges/</a></li>
+<li><strong>NeonLightsMedia · 보스별 만신전 무기 대조:</strong> <a href="https://www.neonlightsmedia.com/blog/destiny-2-pantheon-2-bosses-loot-god-rolls" target="_blank" rel="noopener noreferrer">https://www.neonlightsmedia.com/blog/destiny-2-pantheon-2-bosses-loot-god-rolls</a></li>
+<li><strong>Reddit · 보스별 무기와 다른 구간 획득 사례:</strong> <a href="https://www.reddit.com/r/destiny2/comments/1u5tsba/pantheon_loot_table/" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/destiny2/comments/1u5tsba/pantheon_loot_table/</a></li>
+<li><strong>Item Level Gaming · 속박 퍼즐 4곳과 관문·발판 사진:</strong> <a href="https://itemlevel.net/destiny-2-pantheon-secret-puzzle-hidden-godsbane-triumph-guide/" target="_blank" rel="noopener noreferrer">https://itemlevel.net/destiny-2-pantheon-secret-puzzle-hidden-godsbane-triumph-guide/</a></li>
+<li><strong>Skarrow9 · 속박의 끝 퍼즐 실전 영상:</strong> <a href="https://www.youtube.com/watch?v=5cFzCi-PUdc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5cFzCi-PUdc</a></li>
+<li><strong>번지 공식 매니페스트 (활동·위업·칭호·보상과 대표 이미지):</strong> <a href="https://www.bungie.net/Platform/Destiny2/Manifest/" target="_blank" rel="noopener noreferrer">https://www.bungie.net/Platform/Destiny2/Manifest/</a></li>
+</ul>
+</div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+<div id="lightbox-viewer" class="lightbox-viewer">
+<button type="button" id="lightbox-stage" class="lightbox-stage" aria-label="그림 전체 보기 닫기" autofocus></button>
+</div>
+<div class="lightbox-header">
+<button type="button" id="lightbox-close" class="lightbox-close-btn">닫기 <kbd>Esc</kbd></button>
+</div>
+<h2 id="lightbox-caption">그림 전체 보기</h2>
+</dialog>
+</body>
+</html>

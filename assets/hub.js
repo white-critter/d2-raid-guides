@@ -33,7 +33,7 @@ document.querySelector(".skip-link").addEventListener("click", event => {
 const title = document.getElementById("grid-sort-title");
 const kindBtns = Array.from(document.querySelectorAll("[data-kind]"));
 const sortBtns = Array.from(document.querySelectorAll("[data-sort]"));
-const names = { raids: "레이드", dungeons: "던전", pinnacle: "최고급 작전", missions: "경이 임무", secrets: "숨겨진 경이" };
+const names = { raids: "레이드", dungeons: "던전", pantheon: "만신전", pinnacle: "최고급 작전", missions: "경이 임무", secrets: "숨겨진 경이" };
 const orders = { release: "출시 순", asc: "쉬운 순", desc: "어려운 순" };
 const panels = Object.keys(names).map((id) => {
   const el = document.getElementById(id);
@@ -79,7 +79,10 @@ const opsTips = {
 };
 const accepts = (x, group) => group === "all" || x.card.dataset.opsType === group ||
   (group === "matchmade" && x.card.hasAttribute("data-matchmade"));
+let opsGroup;
 function filterOps(group) {
+  if (group === opsGroup) return;
+  opsGroup = group;
   const route = group === "all" ? "pinnacle" : "pinnacle/" + group;
   for (const x of ops) {
     x.item.hidden = !accepts(x, group);
@@ -117,6 +120,7 @@ function show(next, group = "all") {
 }
 
 function order(next) {
+  if (next === sort) return;
   sort = next;
   for (const p of panels) {
     const list = p.cards.slice().sort((a, b) =>
@@ -132,6 +136,7 @@ function settle() {
   window.D2Site?.rise(panels.find(p => p.id === kind).el);
 }
 function selectKind(next, group = "all") {
+  if (next === kind && group === opsGroup && location.hash !== "#howto-title") return;
   show(next, group);
   settle();
   const sub = group === "all" ? "" : "/" + group;
@@ -151,11 +156,15 @@ document.addEventListener("keydown", event => {
       event.target.closest("input, textarea, select, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
   const ids = Object.keys(names);
   const next = ids[(ids.indexOf(kind) + step + ids.length) % ids.length];
+  // 긴 목록 중간에서 Q·E로 바꾸면 새 분류의 첫 카드부터 보여 준다.
+  const below = head.getBoundingClientRect().bottom <= 0;
   selectKind(next);
+  if (below) window.scrollTo({ top: 0, behavior: "instant" });
   // 단추에 초점이 있었으면 고른 분류로 함께 옮긴다.
   if (event.target.matches("[data-kind]")) kindBtns.find(b => b.dataset.kind === next).focus();
 });
 sortBtns.forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.sort === sort) return;
   order(b.dataset.sort);
   settle();
   save("d2_hub_sort", sort);
@@ -386,6 +395,7 @@ for (const x of cards) x.star.addEventListener("click", () => {
 const recentLinks = document.getElementById("recent-links");
 // 최근 순서대로 한 줄에 들어가는 만큼만 보인다. 창 너비나 글꼴이 바뀌면 다시 맞춘다.
 function fitRecent() {
+  if (recent.hidden) return;
   const links = Array.from(recentLinks.children);
   for (const link of links) link.hidden = false;
   const gap = parseFloat(getComputedStyle(recentLinks).columnGap) || 0;
@@ -396,7 +406,8 @@ function fitRecent() {
     link.hidden = i > 0 && room < 0;
   });
 }
-new ResizeObserver(fitRecent).observe(recentLinks);
+// 숨긴 카드의 너비는 자식에 반영되지 않는다. 부모의 남은 자리가 늘어날 때도 다시 계산한다.
+new ResizeObserver(fitRecent).observe(recent);
 document.fonts.ready.then(fitRecent);
 function renderRecent() {
   recentLinks.replaceChildren();
@@ -410,13 +421,15 @@ function renderRecent() {
       if (name) guide = { name, sections: /^sec-[a-z0-9-]+$/.test(entry.section) ? [[entry.section, "최근 구간"]] : [] };
     }
     if (!guide?.sections) continue;
-    const shortcut = entry.secrets && cards.find(x => x.key === "secrets/" + entry.slug + "/#" + entry.section);
-    const tab = shortcut ? [entry.section, shortcut.name] :
+    const shortcut = cards.find(x => x.key === "secrets/" + entry.slug + "/#" + entry.section);
+    const tab = entry.secrets && shortcut ? [entry.section, shortcut.name] :
       entry.section === "sec-overview" ? ["sec-overview", "한눈에"] :
       guide.sections.find(([id]) => id === entry.section);
-    const from = entry.secrets ? "secrets" : /^pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?$/.test(entry.from) ? entry.from : "";
+    const from = entry.secrets ? "secrets" :
+      /^(?:pantheon|pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?)$/.test(entry.from) ? entry.from : "";
     const path = "./" + entry.slug + "/" + (from ? "?from=" + from : "");
     const link = quickLink("", path + (tab ? "#" + tab[0] : ""), tab?.[1] || "처음");
+    link.title = guide.name + " · " + (tab?.[1] || "처음");
     const name = document.createElement("b");
     name.textContent = guide.name;
     link.prepend(name);
