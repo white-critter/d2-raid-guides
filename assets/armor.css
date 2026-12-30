@@ -15,7 +15,7 @@
   }
 
   .arm .topbar-inner {
-    max-inline-size: var(--gear-width);
+    max-inline-size: var(--site-width);
     block-size: auto;
     min-block-size: 55px;
     justify-content: flex-start;
@@ -25,9 +25,9 @@
   .arm main {
     display: grid;
     gap: 44px;
-    max-inline-size: var(--gear-width);
+    max-inline-size: var(--site-width);
     margin-inline: auto;
-    padding: 22px var(--bar-gutter) 60px;
+    padding: 22px var(--gutter) 60px;
   }
 
   .arm main > section {
@@ -38,6 +38,8 @@
 @layer components {
   .arm h1.topbar-title {
     margin: 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.035em;
   }
 
   .arm-nav {
@@ -55,11 +57,6 @@
 
   .arm-nav a:hover {
     color: var(--ink-primary);
-  }
-
-  /* 다른 도구로 가는 링크도 이 화면의 구간 링크와 같은 크기로 둔다. */
-  .arm .topbar-links .hub-back-link {
-    font-size: 1.0625rem;
   }
 
   .arm-class {
@@ -163,7 +160,7 @@
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 1;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: var(--bg-elevated);
   }
 
@@ -428,7 +425,7 @@
   .set-kind {
     margin-inline-end: 7px;
     padding: 1px 7px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: var(--bg-elevated);
     font-size: 0.875rem;
     font-weight: 700;
@@ -442,7 +439,7 @@
   .set-look img {
     inline-size: 44px;
     block-size: 44px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: var(--bg-elevated);
   }
 
@@ -596,7 +593,7 @@
   }
 
   /* 글자를 키워도 직업 단추가 밀려나기 전에 목차를 둘째 줄로 옮긴다. */
-  @container armor-bar (inline-size < 72rem) {
+  @container armor-bar (inline-size < 60rem) {
     .arm .topbar-inner {
       flex-wrap: wrap;
       gap: 6px 12px;
@@ -608,12 +605,6 @@
       flex-basis: 100%;
       flex-wrap: wrap;
     }
-  }
-
-  /* 더 좁으면 목차와 다른 도구 단추를 한 줄에 둬, 붙어 있는 바가 세 줄이 되지 않게 한다. */
-  @container armor-bar (inline-size < min(49rem, 900px)) {
-    .arm .topbar-inner { display: grid; grid-template-columns: 1fr auto; }
-    .arm .topbar-links { order: 9; }
   }
 
   /* 좁거나 낮은 창에서 거르기까지 고정하면 세트 표를 밀 수 있는 자리가 부족하다. */
@@ -731,7 +722,7 @@
   #fit-pieces a:hover { background: var(--bg-elevated); }
   #fit-pieces .fit-exotic { --c: var(--accent-goal); }
   #fit-pieces [data-group="2"] { --c: #91dbce; }
-  #fit-pieces img, .fit-empty { flex: none; border-radius: 5px; }
+  #fit-pieces img, .fit-empty { flex: none; border-radius: var(--radius-sm); }
   #fit-pieces small { display: block; color: var(--c, var(--accent-nav)); font-size: 1rem; }
   .fit-empty {
     display: grid;

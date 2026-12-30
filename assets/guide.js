@@ -949,6 +949,41 @@
   }
 
   /**
+   * 반쪽 창에서 구간으로 이동했을 때 핵심 카드와 첫 지도가 한 화면에 들어오게 지도 높이를 정한다.
+   */
+  function fitMaps(topbarNav) {
+    const narrow = matchMedia("(max-width: 1152px)");
+    const maps = Array.from(document.querySelectorAll(".encounter-section > .key-card + .diagram-figure"));
+    if (!maps.length || !("ResizeObserver" in window)) return;
+    const row = topbarNav?.querySelector(".topbar-inner");
+    function fit() {
+      if (!narrow.matches) return;
+      const bar = row ? row.getBoundingClientRect().height : 0;
+      const rooms = maps.map((map) => {
+        const box = map.querySelector(":scope > .zoom-trigger, :scope > .img-switcher > .img-switcher-panel:not([hidden]) > .zoom-trigger");
+        if (!box) return 0;
+        const rect = map.getBoundingClientRect();
+        const above = rect.top - map.parentElement.getBoundingClientRect().top;
+        const chrome = rect.height - box.getBoundingClientRect().height;
+        const zoom = rect.width / map.offsetWidth || 1;
+        return Math.max(300, innerHeight - bar - above - chrome - 12) / zoom;
+      });
+      maps.forEach((map, i) => {
+        if (rooms[i]) map.parentElement.style.setProperty("--map-room", Math.floor(rooms[i]) + "px");
+      });
+    }
+    // 카드의 줄바꿈이나 버전 단추 줄이 바뀌면 남는 높이도 달라진다.
+    const watch = new ResizeObserver(fit);
+    for (const map of maps) {
+      watch.observe(map.previousElementSibling);
+      const label = map.querySelector(".img-switcher-bar");
+      if (label) watch.observe(label);
+    }
+    addEventListener("resize", fit);
+    fit();
+  }
+
+  /**
    * 5. 상단 1줄 바 스크롤 스파이 · 가로 휠 스크롤 · 오버플로 페이드
    */
   function initNavigation() {
@@ -962,13 +997,16 @@
     const sections = Array.from(document.querySelectorAll("main > section[id], footer[id]"));
 
     if (topbarNav && "ResizeObserver" in window) {
+      // 맨 위 메뉴는 스크롤하면 밀려나므로 붙어 남는 구간 줄의 높이만큼만 비운다.
+      const row = topbarNav.querySelector(".topbar-inner") || topbarNav;
       const syncScrollPadding = () => {
-        const height = topbarNav.getBoundingClientRect().height;
+        const height = row.getBoundingClientRect().height;
         document.documentElement.style.scrollPaddingTop = height > 0 ? `${height + 6}px` : "";
       };
-      new ResizeObserver(syncScrollPadding).observe(topbarNav);
+      new ResizeObserver(syncScrollPadding).observe(row);
       syncScrollPadding();
     }
+    fitMaps(topbarNav);
 
     function centerTab(scroller, link) {
       const scrollerRect = scroller.getBoundingClientRect();

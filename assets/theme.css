@@ -28,36 +28,45 @@
     --page-scale: 0.82;
     --layout-scale: 0.9;
     --width-ratio: calc(var(--layout-scale) / var(--page-scale));
-    --gear-width: calc(1720px * var(--width-ratio));
-    --bar-gutter: calc(clamp(14px, 1.5vw / var(--layout-scale), 24px) * var(--width-ratio));
+    /* 모든 화면의 본문과 위쪽 메뉴가 같은 폭과 좌우 여백을 쓴다. 화면에서 2300px, 14~44px이다. */
+    --site-width: calc(2300px / var(--page-scale));
+    --gutter: calc(clamp(14px, 1.8vw, 44px) / var(--page-scale));
+    /* 맨 위 메뉴의 높이. 공략에서는 스크롤하면 이만큼 위로 밀려나고 구간 줄만 남는다. */
+    --nav-height: max(58px, 3.5rem);
     /* 작은 장비 링크도 화면에서 높이 25px을 확보한다. */
     --link-height: max(1.75rem, calc(25px / var(--page-scale)));
     /* 키보드 포커스 테두리 굵기. 배율이 걸린 영역에서는 아래에서 다시 정해 화면에서 2px로 그려지게 한다. */
     --focus-ring: 2px;
     /* 선택 밑줄처럼 2px로 보여야 하는 굵은 선. 포커스 테두리와 같은 방식으로 배율을 보정한다. */
     --line-strong: 2px;
-    --bg-canvas: #0c1021;
-    --bg-rail: #11162a;
-    --bg-surface: #191f35;
-    --bg-elevated: #252e4a;
-    --ink-primary: #f7f8ff;
-    --ink-secondary: #dae1f7;
-    --ink-muted: #b0bbd6;
-    --accent-nav: #b4c7ff;
-    --accent-goal: #ffda93;
-    --on-accent: #0c1122;
-    --radius: 14px;
-    --radius-sm: 8px;
-    --border-subtle: color-mix(in srgb, var(--ink-secondary) 15%, transparent);
-    --border-strong: color-mix(in srgb, var(--ink-secondary) 28%, transparent);
-    --accent-nav-soft: color-mix(in srgb, var(--accent-nav) 12%, transparent);
-    --accent-nav-border: color-mix(in srgb, var(--accent-nav) 46%, transparent);
+    --bg-canvas: #0c0d10;
+    --bg-rail: #111216;
+    --bg-surface: #17181d;
+    --bg-elevated: #26282f;
+    --ink-primary: #fff;
+    --ink-secondary: #dcdde1;
+    --ink-muted: #adb0b8;
+    /* 고른 항목은 흰색으로 채우고 글자를 검게 한다. 금색은 목표·경이, 붉은 채움은 전멸에만 쓴다. */
+    --accent-nav: #f2f3f5;
+    --accent-goal: #ffd27d;
+    --on-accent: #0c0d10;
+    --link: #a8cbff;
+    --action: #7c6b30;
+    --action-border: #ceae33;
+    --wipe: #8c1d2a;
+    /* 게임 메뉴처럼 모든 면을 각지게 둔다. */
+    --radius: 0px;
+    --radius-sm: 0px;
+    --border-subtle: #ffffff24;
+    --border-strong: #ffffff57;
+    --accent-nav-soft: #ffffff14;
+    --accent-nav-border: #ffffff70;
     --accent-goal-soft: color-mix(in srgb, var(--accent-goal) 12%, transparent);
     --accent-goal-border: color-mix(in srgb, var(--accent-goal) 46%, transparent);
     --danger: #f25c66;
     --danger-soft: rgba(242, 92, 102, 0.13);
     --danger-ink: #ffb4ba;
-    --grade-s: #ffda93;
+    --grade-s: #ffd27d;
     --grade-a: #7ce0c8;
     --grade-b: #9fc4ff;
     --grade-c: #cbd3df;
@@ -69,7 +78,7 @@
 
   /* 문서에 직접 붙는 제스처 선 등은 마우스와 같은 화면 좌표를 써야 한다.
      html·body와 그림 전체 보기는 그대로 두고 사이트가 만든 영역만 줄인다. */
-  body > :where(.skip-link, .container, .topbar-nav, .dex-filters, #main-content, .dex-main, .footer-shell,
+  body > :where(.skip-link, .site-head, .container, .topbar-nav, .dex-filters, #main-content, .dex-main, .footer-shell,
                 .site-popup, .guide-menu, #site-toast, #load-failed, #viewer, #ea-compare, #pair-compare, #ea-stats, #help) {
     zoom: var(--page-scale);
     /* 2px × 0.82 = 1.64px은 화면에서 1px로 내림되어 포커스 테두리가 잘 보이지 않는다. */

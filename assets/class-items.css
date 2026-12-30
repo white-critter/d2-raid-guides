@@ -182,7 +182,7 @@
   .cj #banner:not(:empty) { color: var(--accent-goal); }
   .cj-veil {
     position: fixed; inset: 18px; border-radius: var(--radius);
-    display: grid; place-items: center; background: #0c1021ed; z-index: 100;
+    display: grid; place-items: center; background: #0c0d10ed; z-index: 100;
     font-size: 1.6rem; font-weight: 740; pointer-events: none; border: var(--line-strong) dashed var(--accent-goal);
   }
   /* 조합 목록은 장비 수를 판정별로, 상세는 보호된 사본까지 함께 보여 준다. */
@@ -308,7 +308,7 @@
     padding: 24px 30px 30px;
     scrollbar-width: thin;
   }
-  .cj-modal::backdrop { background: #040612cf; }
+  .cj-modal::backdrop { background: #000000b8; }
   .cj-modal form { padding-block-end: 13px; border-block-end: 1px solid var(--border-subtle); }
   .cj-modal h2 { font-size: 1.44rem; color: var(--ink-primary); }
   .cj-modal :is(p, label, #query-list > div) { margin-block-start: 16px; }

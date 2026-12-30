@@ -95,11 +95,6 @@
     function each(selector, test) {
       for (const el of doc.querySelectorAll(selector)) if (visible(el, win)) test(el);
     }
-    each(".tool-card button .down path", (arrow) => {
-      const button = arrow.closest("button");
-      compare(arrow, middle(arrow) - middle(button));
-      compare(button, middle(button) - middle(button.closest(".tool-card")));
-    });
     // 제목 또는 보상 이름이 길어져도 같은 행의 모든 기준선이 맞아야 한다.
     each(".list-panel:not([hidden]) .grid", (grid) => {
       const scale = grid.currentCSSZoom || rect(grid).width / grid.offsetWidth;
@@ -124,8 +119,10 @@
         prev = card;
       }
     });
-    each(".tool-card h2 a .symbol, .hero button .symbol", icon => compare(icon, middle(icon) - middle(icon.parentElement)));
-    const back = doc.querySelector(".topbar-inner .hub-back-link");
+    // 위쪽 메뉴의 이름은 한 줄에 놓인다. 접힌 조건 단추는 옆의 조건과 높이가 같다.
+    each(".site-menu a + a", link => compare(link, middle(link) - middle(link.previousElementSibling)));
+    each(".fmenu > summary", (el) => compare(el, rect(el).height - rect(doc.querySelector(".fgroup-items .fchip:not(.fmenu *)")).height));
+    const back = [...doc.querySelectorAll(".topbar-inner .hub-back-link")].find(el => visible(el, win));
     if (back) {
       each(".topbar-inner :is(.hub-back-link, .topbar-tabs a, .focus-toggle, .mini-progress-pill, .dex-views a, .fchip, input)", (el) => {
         compare(el, rect(el).height - rect(back).height);
@@ -185,7 +182,7 @@
       const fs = parseFloat(cs.fontSize);
       const key = sig(el);
       const sample = t.slice(0, 28);
-      if (fs < 14) add(small, key + " @" + fs, sample);
+      if (fs && fs < 14) add(small, key + " @" + fs, sample);
       const paint = paintOf(el, win);
       if (paint && !paint.hasImage) {
         const l1 = lum(paint.text), l2 = lum(paint.bg);
@@ -221,7 +218,8 @@
       if (/(hidden|clip)/.test(cs.overflowX + cs.overflowY) && el.textContent.trim() && !el.matches("html,body")) {
         const dx = el.scrollWidth - el.clientWidth, dy = el.scrollHeight - el.clientHeight;
         if ((dx > 2 && /(hidden|clip)/.test(cs.overflowX)) || (dy > 2 && /(hidden|clip)/.test(cs.overflowY))) {
-          if (el.clientWidth > 0 && el.clientHeight > 0) add(clipped, sig(el) + " +" + Math.max(dx, 0) + "x" + Math.max(dy, 0), el.textContent.trim().slice(0, 28));
+          // 화면 읽기 프로그램에만 남긴 글자는 뺀다.
+          if (el.clientWidth > 0 && el.clientHeight > 0 && cs.clipPath !== "inset(50%)") add(clipped, sig(el) + " +" + Math.max(dx, 0) + "x" + Math.max(dy, 0), el.textContent.trim().slice(0, 28));
         }
       }
       // 누르기 작은 단추·링크

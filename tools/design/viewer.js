@@ -1,6 +1,4 @@
 // 같은 출처의 실제 사이트를 미리보기 안에서만 꾸민다. 본문과 진행도 로직은 원본을 쓴다.
-import { decorate } from "./menu.js?v=20261230d";
-const LOOKS = { night: "night", navy: "navy" };
 const frame = document.querySelector("iframe");
 const pages = document.querySelector("select");
 const choices = [...document.querySelectorAll("[data-theme]")];
@@ -13,8 +11,6 @@ const routes = {
 const params = new URLSearchParams(location.search);
 let theme = choices.find(b => b.dataset.theme === params.get("theme"))?.dataset.theme || "orbit";
 let sheet;
-// ?bare=1이면 비교 도구를 숨긴 채 연다.
-if (params.has("bare")) expand.setAttribute("aria-pressed", "true");
 
 function saveChoice() {
   for (const b of choices) b.setAttribute("aria-pressed", b.dataset.theme === theme);
@@ -66,11 +62,7 @@ function switchTheme() {
   const doc = frame.contentDocument;
   if (!doc || !sheet || sheet.ownerDocument !== doc) return;
   const align = doc.documentElement.dataset.theme && rememberSection(doc);
-  // 새 시안은 궤도의 배치 규칙을 그대로 쓰므로 테마 이름을 유지하고 색만 따로 표시한다.
-  const look = LOOKS[theme];
-  if (!look && doc.documentElement.dataset.look) return void doc.location.reload();
-  doc.documentElement.dataset.theme = look ? "orbit" : theme;
-  if (look) decorate(doc, root, look);
+  doc.documentElement.dataset.theme = theme;
   if (align) align();
   else if (doc.querySelector(".hub-main")) {
     doc.defaultView.scrollTo({ top: 0, behavior: "instant" });
@@ -93,10 +85,6 @@ frame.addEventListener("load", () => {
   sheet = doc.createElement("link");
   sheet.rel = "stylesheet";
   sheet.href = new URL("themes.css?v=20261221a", location.href);
-  const menuSheet = doc.createElement("link");
-  menuSheet.rel = "stylesheet";
-  menuSheet.href = new URL("menu.css?v=20261230d", location.href);
-  doc.head.append(menuSheet);
   sheet.addEventListener("load", async () => {
     // 제목 글꼴과 지도의 크기가 결정된 뒤 처음 요청한 구간을 고정한다.
     await new Promise(resolve => requestAnimationFrame(resolve));

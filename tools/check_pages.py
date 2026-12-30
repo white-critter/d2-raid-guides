@@ -12,6 +12,7 @@
 그림 전체 보기와 닫기 단추, 무기 도감에서 획득 공략으로 가는 링크와 그 공략의 무기 번호,
 본문 완료 단추와 체크리스트의 연결, 검색 및 장비 연결 색인 최신 여부,
 허브와 도구를 포함한 내부 주소·그림·공통 파일·레이블 대상,
+전 페이지의 위쪽 메뉴가 같은지, 메인에서 쓰지 않는 카드 그림이 남았는지,
 <img> width/height 속성 누락·실제 크기와 불일치 (guide.js가 이 속성으로 지연 로딩 이미지의 자리를 미리 잡으므로
 틀리면 그림이 엉뚱한 크기로 보임 — 이미지를 바꿨으면 --fix-dims).
 """
@@ -26,6 +27,9 @@ from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import card_images  # noqa: E402
+import site_nav  # noqa: E402
 ENCOUNTER_FIELDS = ("key-card", "key-card-tag", "key-goal", "key-roles", "key-steps", "key-fact-wipe", "key-fact-wipe dd")
 CARD_TEXT = {"key-card-tag", "key-goal", "key-roles", "key-step-title", "key-step-desc"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -477,6 +481,13 @@ def main():
     print(f"그림 합계 {picture_bytes / 1e6:.0f}MB (게시 한도 1GB의 {picture_bytes / 1e7:.0f}%){note} · 가로 2560px 이상 {wide}장 {wide_bytes / 1e6:.0f}MB")
     if not check_site(pages, targets):
         failed = True
+    for page in site_nav.check():
+        failed = True
+        print(f"위쪽 메뉴가 없거나 다름 → python tools/site_nav.py: {page}")
+    with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+        for name in card_images.unused(f.read()):
+            failed = True
+            print(f"메인에서 쓰지 않는 카드 그림 → python tools/card_images.py: {name}")
     sys.stdout.flush()
     if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_index.py"), "--check"]):
         failed = True

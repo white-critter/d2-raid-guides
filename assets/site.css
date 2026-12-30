@@ -1,3 +1,55 @@
+/* ── 맨 위 메뉴 (tools/site_nav.py가 전 페이지에 같은 내용으로 넣는다) ── */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  block-size: var(--nav-height);
+  padding-inline: max(var(--gutter), (100% - var(--site-width)) / 2 + var(--gutter));
+}
+.topbar-nav > .site-nav { border-block-end: 1px solid var(--border-subtle); }
+.site-mark { flex: none; display: grid; }
+.site-mark::before {
+  content: "";
+  inline-size: 32px;
+  block-size: 32px;
+  background: var(--ink-primary);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+.site-menu {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-menu a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+  padding-inline: 14px;
+  color: var(--ink-secondary);
+  font-size: 1.15625rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-menu a:hover { color: var(--ink-primary); background: var(--accent-nav-soft); }
+.site-menu a[aria-current] { color: var(--ink-primary); font-weight: 800; }
+.site-menu a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 6px;
+  border-block-end: calc(3px / var(--page-scale)) solid var(--ink-primary);
+}
+.site-nav a:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: calc(-1 * var(--focus-ring)); }
+@media (max-width: 1000px) {
+  .site-nav { gap: 12px; }
+  .site-menu a { padding-inline: 10px; }
+  .site-menu a[aria-current]::after { inset-inline: 10px; }
+}
 /* 공통 검색·즐겨찾기·링크. 창을 열기 전에는 상단의 검색 단추만 보인다. */
 @layer components {
   .spirit-summary {
@@ -11,7 +63,7 @@
     font-variant-numeric: tabular-nums;
   }
   .spirit-summary > * { white-space: nowrap; }
-  .spirit-summary strong { color: var(--accent-nav); }
+  .spirit-summary strong { color: var(--ink-primary); }
   .spirit-summary b { color: var(--ink-primary); }
 }
 .topbar-brand .site-open, .site-pin, .site-share, :where(.site-popup) button, #load-failed button {
@@ -80,16 +132,14 @@
   background: var(--accent-nav-soft);
   border-color: transparent;
 }
-@media (max-width: 1494px) {
-  .topbar-brand .site-open { padding-inline: 9px; }
-  .site-open span:last-child { display: none; }
-}
+/* 이름은 aria-label과 title에 있다. 구간 줄의 자리를 구간 이름에 남긴다. */
+.topbar-brand .site-open { padding-inline: 9px; }
+.site-open span:last-child { display: none; }
 /* 통합 검색과 그림 고정 단추는 site.js가 붙인다. 그 전에도 같은 폭을 비워 옆의 탭과 검색창이 밀리지 않게 한다. */
 @media (scripting: enabled) {
   .topbar-brand:not(:has(.site-open))::after {
     content: "";
-    inline-size: 237px;
-    @media (max-width: 1494px) { inline-size: 86px; }
+    inline-size: 86px;
   }
 }
 .topbar-brand .site-open:is(:hover,:focus-visible), .site-share:is(:hover,:focus-visible),
@@ -126,7 +176,7 @@ dialog.site-popup {
   overscroll-behavior: contain;
   overflow: auto;
 }
-dialog.site-popup::backdrop { background: #040612cf; }
+dialog.site-popup::backdrop { background: #000000b8; }
 #site-search[open] {
   display: grid;
   grid-template-rows: auto auto auto auto minmax(9rem, 1fr);
@@ -149,7 +199,7 @@ dialog.site-popup::backdrop { background: #040612cf; }
 :is(.site-popup, .guide-menu) kbd {
   padding: 0 5px;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--bg-elevated);
   font: 600 1rem/1.5 var(--font-mono);
 }
@@ -198,7 +248,7 @@ dialog.site-popup::backdrop { background: #040612cf; }
   scroll-margin-block: 8px;
 }
 #site-results a + a { border-block-start: 1px solid var(--border-subtle); }
-#site-results a span { color: var(--accent-nav); font-size: 1.0625rem; font-weight: 580; }
+#site-results a span { color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 580; }
 #site-results a small { display: block; color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 490; }
 #site-results button { inline-size: 100%; margin-block-start: 8px; }
 /* 입력란에서 Enter를 누르면 열릴 첫 줄. 다른 줄에 포인터를 올리면 왼쪽 띠만 남긴다. */
@@ -311,10 +361,8 @@ dialog.site-popup::backdrop { background: #040612cf; }
   outline-offset: calc(-1 * var(--focus-ring));
   &:hover { outline-width: calc(2 * var(--focus-ring)); }
 }
-@media (max-width: 1494px) {
-  .picture-pick { padding: 0; inline-size: 38px; }
-  .picture-pick span { display: none; }
-}
+.topbar-brand .picture-pick { padding: 0; inline-size: 38px; }
+.topbar-brand .picture-pick span { display: none; }
 .picture-dock {
   --edge: clamp(8px, 1vi, 18px);
   --bar-bottom: 0px;
@@ -381,7 +429,7 @@ dialog.picture-full {
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: #080a10;
+  background: #08090b;
   overflow: hidden;
 }
 .picture-full button, .picture-full img {
