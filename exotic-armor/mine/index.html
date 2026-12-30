@@ -17,19 +17,20 @@
   <link rel="icon" href="../../assets/orbit.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://www.bungie.net" />
-  <link rel="stylesheet" href="../../assets/theme.css?v=20261230a" />
-  <link rel="stylesheet" href="../../assets/guide.css?v=20261230a" />
-  <link rel="stylesheet" href="../../assets/weapons.css?v=20261230a" />
-  <link rel="stylesheet" href="../../assets/site.css?v=20261230a" />
-  <link rel="stylesheet" href="../../assets/class-items.css?v=20261230a" />
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261230b" />
+  <link rel="stylesheet" href="../../assets/guide.css?v=20261230b" />
+  <link rel="stylesheet" href="../../assets/weapons.css?v=20261230b" />
+  <link rel="stylesheet" href="../../assets/site.css?v=20261230b" />
+  <link rel="stylesheet" href="../../assets/class-items.css?v=20261230b" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" />
-  <script src="../../assets/site.js?v=20261230a" defer></script>
-  <script src="../../assets/gear-links.js?v=20261230a" defer></script>
-  <script src="../data.js?v=20261223h" defer></script>
-  <script src="../../assets/dim-csv.js?v=20261230a" defer></script>
-  <script src="../../assets/class-judge.js?v=20261230a" defer></script>
-  <script src="../../assets/class-items.js?v=20261230a" defer></script>
+  <script>setTimeout(() => { for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
+  <script src="../../assets/site.js?v=20261230b" defer blocking="render"></script>
+  <script src="../../assets/gear-links.js?v=20261230b" defer blocking="render"></script>
+  <script src="../data.js?v=20261223h" defer blocking="render"></script>
+  <script src="../../assets/dim-csv.js?v=20261230b" defer blocking="render"></script>
+  <script src="../../assets/class-judge.js?v=20261230b" defer blocking="render"></script>
+  <script src="../../assets/class-items.js?v=20261230b" defer blocking="render"></script>
 </head>
 <body class="dex cj">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -47,9 +48,9 @@
         <input id="q" type="search" placeholder="정신·등급·상황·번호 검색 (헌터 PvE S)" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="list" aria-keyshortcuts="/" />
       </search>
       <nav class="topbar-links" aria-label="판정 도움말과 내 아이템">
+        <a href="../../weapons/#t=m" class="hub-back-link">내 무기 판정</a>
         <button type="button" id="files" class="hub-back-link" aria-haspopup="dialog" hidden>파일 관리</button>
         <button type="button" id="help" class="hub-back-link" aria-haspopup="dialog">판정 기준</button>
-        <a href="../../weapons/#t=m" class="hub-back-link">내 무기 판정</a>
       </nav>
     </div>
   </header>
@@ -81,8 +82,7 @@
         <h2 id="intro-title">어떤 조합을 남길까요?</h2>
         <p>극기심·상대주의·유아론에 붙은 두 특성을 <strong>정신</strong>이라고 합니다. <strong>한 개뿐인 조합</strong>도 PvE와 시련의 장에서 얼마나 쓸 만한지 보고, 남길 장비와 정리할 여분을 골라 보세요.</p>
         <div class="cj-drop" id="drop">
-          <strong>destiny-armor.csv</strong>
-          <p>DIM에서 받은 방어구 파일을 여기에 놓으세요.</p>
+          <strong>destiny-armor.csv 파일을 여기에 놓으세요</strong>
           <div class="cj-actions">
             <button type="button" data-pick class="cj-btn primary">방어구 파일 고르기</button>
             <button type="button" id="demo" class="cj-btn">예시로 보기</button>

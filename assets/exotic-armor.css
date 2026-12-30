@@ -1,26 +1,15 @@
 /* 경이 방어구 도감. 상단 바와 두 칸 목록은 guide.css·weapons.css를 함께 쓴다. */
 @layer layout {
   .ea .dex-detail {
-    --gutter: clamp(18px, 2.7cqi, 36px);
+    --gutter: clamp(18px, 1.9cqi, 28px);
     container: exotic / inline-size;
     min-inline-size: 0;
-    scrollbar-gutter: stable;
   }
   .ea .dex-list { position: relative; min-inline-size: 0; }
   .ea .dex-list-wrap { min-inline-size: 0; }
   .ea .dex-filters { align-items: center; }
   .ea-classes { grid-area: views; flex: none; }
   .ea-extra { margin-inline-start: auto; }
-  .ea-mine-link {
-    background: var(--accent-goal-soft);
-    color: var(--accent-goal);
-    border-color: var(--accent-goal-border);
-  }
-  .ea-mine-link:hover {
-    background: color-mix(in srgb, var(--accent-goal) 22%, transparent);
-    border-color: var(--accent-goal);
-    color: var(--accent-goal);
-  }
   .ea-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(285px, 33%);
@@ -70,9 +59,7 @@
     background: transparent;
   }
   .ea-reset:hover { color: var(--ink-primary); background: var(--bg-elevated); }
-  .ea .dex-count { display: flex; justify-content: space-between; align-items: center; padding-inline-end: 6px; }
   .ea .dex-count b { color: var(--ink-primary); font-variant-numeric: tabular-nums; }
-  .ea .dex-count select { min-block-size: 33px; font-size: 0.96875rem; background: var(--bg-rail); }
   .ea-saved { color: var(--accent-goal); }
   .ea-tally {
     grid-area: 1 / 3 / 3 / 4;
@@ -159,7 +146,7 @@
     font-weight: 550;
   }
   #item-title {
-    font-size: clamp(2rem, 4.2cqi, 3.5rem);
+    font-size: clamp(2rem, 3.4cqi, 2.75rem);
     font-weight: 820;
     line-height: 1.2;
     letter-spacing: -0.035em;
@@ -174,25 +161,7 @@
     color: var(--ink-secondary);
     text-wrap: balance;
   }
-  .ea-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 26px; }
-  .ea-actions :is(button, a) {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-block-size: 40px;
-    padding-inline: 13px;
-    background: var(--bg-rail);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    color: var(--ink-secondary);
-    font-size: 1rem;
-    font-weight: 650;
-  }
-  .ea-actions span { font-size: 1.3rem; line-height: 1; }
-  .ea-actions [aria-pressed="true"] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
-  .ea-actions :is(button, a):hover { border-color: var(--accent-nav); background: var(--bg-elevated); text-decoration: none; }
-  .ea-actions button[data-copied] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
-
+  .ea-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; }
   /* 왼쪽에는 게임 설명과 실측값, 오른쪽에는 획득처와 실제로 쓰는 빌드를 둔다. */
   .ea-body, .ea-info { font-size: 1.125rem; line-height: 1.67; color: var(--ink-secondary); }
   .ea-body :is(h3, h4), .ea-info h3 { font-weight: 760; color: var(--ink-primary); line-height: 1.38; }
@@ -205,8 +174,8 @@
   .ea-kind h3 { font-size: 1.625rem; }
   .ea-desc { white-space: pre-line; margin-block-start: 14px; }
   .ea-tips { display: grid; gap: 10px; padding-inline-start: 1.16em; }
-  .ea-tips li::marker, .ea-info li::marker { color: var(--accent-goal); }
-  .ea-tips b, .ea-value b { color: var(--accent-goal); font-weight: 720; }
+  .ea-tips li::marker, .ea-info li::marker { color: var(--ink-muted); }
+  .ea-tips b, .ea-value b { color: var(--ink-primary); font-weight: 750; }
   .ea-tips a { text-decoration: underline; text-underline-offset: 3px; }
   .ea-body aside {
     min-inline-size: 0;
@@ -239,7 +208,7 @@
     line-height: 1.5;
   }
   #related button:hover { background: var(--bg-elevated); }
-  #related button[aria-pressed="true"] { color: var(--accent-goal); border-color: var(--accent-goal-border); }
+  #related button[aria-pressed="true"] { background: var(--accent-nav); border-color: var(--accent-nav); color: var(--on-accent); }
 
   .ea-sect details { margin-block-start: 10px; }
   .ea-sect summary { width: fit-content; color: var(--accent-nav); cursor: pointer; }
@@ -255,7 +224,7 @@
   .ea-hero.ea-class-hero { min-block-size: clamp(240px, 23cqi, 310px); }
   .ea-class-hero .ea-caption { padding-block: 22px; }
   .ea-class-hero .ea-actions { margin-block-start: 17px; }
-  .ea-class-hero #item-title { font-size: clamp(2rem, 3.8cqi, 3rem); }
+  .ea-class-hero #item-title { font-size: clamp(2rem, 3.4cqi, 2.75rem); }
   .ea-planner { grid-template-columns: minmax(0, 1fr) minmax(288px, 32%); }
   .ea-plan-main { grid-column: 1; grid-row: 1; min-inline-size: 0; }
   .ea-planner aside {
@@ -681,9 +650,6 @@
   }
   @media (max-width: 1210px) {
     .ea-classes .fchip { padding-inline: 9px; }
-  }
-  @media (max-width: 774px) {
-    .ea .dex-detail { scrollbar-gutter: auto; }
   }
   /* 자료를 기다리거나 받지 못했을 때의 한 줄. 고른 장비의 큰 제목은 .ea-hero 안에 있어 걸리지 않는다. */
   .ea .dex-detail > #item-title {

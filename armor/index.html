@@ -21,16 +21,17 @@
   <link rel="preconnect" href="https://www.bungie.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261230a" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261230a" />
-  <link rel="stylesheet" href="../assets/weapons.css?v=20261230a" />
-  <link rel="stylesheet" href="../assets/armor.css?v=20261230a" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261230a" />
-  <script src="../assets/site.js?v=20261230a" defer></script>
-  <script src="../assets/gear-links.js?v=20261230a" defer></script>
-  <script src="./data.js?v=20261222a" defer></script>
-  <script src="../assets/armor-plan.js?v=20261230a" defer></script>
-  <script src="../assets/armor.js?v=20261230a" defer onerror="document.getElementById('recs').textContent='방어구 세트를 불러오지 못했습니다. 새로고침해 보세요.';document.getElementById('plan').hidden=document.getElementById('all').hidden=true"></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=20261230b" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261230b" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261230b" />
+  <link rel="stylesheet" href="../assets/armor.css?v=20261230b" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261230b" />
+  <script>setTimeout(() => { for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
+  <script src="../assets/site.js?v=20261230b" defer blocking="render"></script>
+  <script src="../assets/gear-links.js?v=20261230b" defer blocking="render"></script>
+  <script src="./data.js?v=20261222a" defer blocking="render"></script>
+  <script src="../assets/armor-plan.js?v=20261230b" defer blocking="render"></script>
+  <script src="../assets/armor.js?v=20261230b" defer blocking="render" onerror="document.getElementById('recs').textContent='방어구 세트를 불러오지 못했습니다. 새로고침해 보세요.';document.getElementById('plan').hidden=document.getElementById('all').hidden=true"></script>
 </head>
 <body class="arm">
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -44,12 +45,12 @@
       <div class="topbar-brand">
         <h1 class="topbar-title">방어구 세트 추천</h1>
       </div>
-      <nav class="arm-nav" aria-label="이 페이지">
-        <a href="#pick">추천 조합</a>
+      <nav class="arm-nav dex-views" aria-label="이 페이지">
+        <a href="#pick" aria-current="true">추천 조합</a>
         <a href="#all">세트 전체</a>
-        <a href="#help">보는 법·출처</a>
       </nav>
-      <div class="fgroup arm-class" role="group" aria-label="그림으로 볼 직업" title="세트 그림과 세트 직접 맞추기에 쓸 직업" id="classes"></div>
+      <div class="fgroup arm-class" role="group" aria-label="직업" title="세트 그림과 세트 맞추기에 쓸 직업" id="classes"></div>
+      <div class="topbar-links"><a href="#help" class="hub-back-link">보는 법·출처</a></div>
     </div>
   </header>
 
@@ -58,7 +59,7 @@
       <h2 id="pick-title">상황별 추천 조합</h2>
       <p class="arm-lead">같은 세트를 <b>2개</b> 입으면 첫 번째 효과, <b>4개</b> 입으면 두 번째 효과까지 켜집니다. 남는 한 칸은 <a href="../exotic-armor/">경이 방어구</a> 자리입니다. 부위는 그림과 달라도 됩니다.</p>
       <details id="plan" class="arm-plan">
-        <summary>세트 직접 맞추기 <span>경이 1개 + 4세트 또는 2 + 2세트</span></summary>
+        <summary>세트 맞추기 <span>경이 1개 + 4세트 또는 2 + 2세트</span></summary>
         <div class="fit-body">
           <div class="fit-preset">
             <label>상황별 예시 <select id="fit-example"></select></label>
@@ -118,7 +119,7 @@
           <h3>고르는 순서</h3>
           <ol>
             <li>위 추천에서 지금 하는 일에 맞는 조합을 고릅니다.</li>
-            <li><a href="#plan">세트 직접 맞추기</a>에서 직업과 경이 방어구를 고르세요. 직업 아이템은 정신 두 개도 고를 수 있습니다. 장비 그림을 누르면 효과와 획득처로 이동합니다.</li>
+            <li><a href="#plan">세트 맞추기</a>에서 직업과 경이 방어구를 고르세요. 직업 아이템은 정신 두 개도 고를 수 있습니다. 장비 그림을 누르면 효과와 획득처로 이동합니다.</li>
             <li>2세트를 이미 하나 쓰고 있으면, 세트 전체에서 <strong>2세트 효과만</strong>을 눌러 나머지 두 칸을 고릅니다.</li>
             <li>세트 이름 아래의 획득처에서 모읍니다.</li>
             <li>☆을 누르면 세트나 구성이 이 브라우저의 즐겨찾기에 남습니다. 공략 목록 첫 화면이나 통합 검색의 즐겨찾기에서 다시 여세요. 다른 사람에게는 ‘구성 링크 복사’로 보내세요.</li>

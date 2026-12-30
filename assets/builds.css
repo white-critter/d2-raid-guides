@@ -65,7 +65,7 @@
     display: flex;
     flex-direction: column;
     gap: 22px;
-    padding: 18px 22px 30px;
+    padding: 18px 20px 26px;
   }
 
   .bd :is(h2, h3, h4, ul, ol, dl, p) {
@@ -99,7 +99,7 @@
 
   .bd-head {
     display: grid;
-    grid-template-columns: 118px minmax(0, 1fr) auto;
+    grid-template-columns: 118px minmax(0, 1fr);
     align-items: center;
     gap: 4px 20px;
   }
@@ -145,28 +145,12 @@
     gap: 8px;
   }
 
-  .bd-act .vbtn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
 
   .bd-act a:hover {
     color: var(--on-accent);
     text-decoration: none;
   }
-  .bd-outfit { display: inline-block; min-block-size: var(--link-height); margin-block-start: 8px; font-size: 1.0625rem; }
-
-  .vbtn-ghost {
-    border: 1px solid var(--border-strong);
-    background: transparent;
-    color: var(--ink-secondary);
-  }
-
-  .vbtn-ghost:hover {
-    background: var(--bg-elevated);
-    color: var(--ink-primary);
-  }
+  .bd-outfit { display: inline-block; min-block-size: var(--link-height); margin-block: -4px 16px; font-size: 1.0625rem; }
 
   .bd-top {
     display: grid;
@@ -254,10 +238,10 @@
     color: var(--ink-secondary);
   }
 
-  /* ── 장비: 다섯 칸 띠 + 경이·무기 ───────────────────────── */
+  /* ── 장비: 다섯 칸에 입는 그림 + 경이·무기 ───────────────── */
   .suit {
     display: flex;
-    gap: 8px;
+    gap: 14px;
     margin-block-end: 14px;
     font-size: 1.0625rem;
     font-weight: 700;
@@ -266,7 +250,8 @@
 
   .suit-set {
     --c: var(--accent-nav);
-    flex: var(--n) 1 0;
+    flex: var(--n) 1 calc((var(--n) - 1) * 4px);
+    max-inline-size: calc(var(--n) * 72px - 4px);
     min-inline-size: 0;
   }
 
@@ -284,13 +269,23 @@
     color: var(--ink-muted);
   }
 
-  .suit-set i {
-    display: block;
-    block-size: 10px;
+  .suit-row {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 4px;
+    padding-block-end: 6px;
     margin-block-end: 6px;
-    border-radius: var(--radius-sm);
-    background: repeating-linear-gradient(90deg, var(--c) 0 calc((100% - (var(--n) - 1) * 4px) / var(--n)), transparent 0 calc((100% - (var(--n) - 1) * 4px) / var(--n) + 4px));
+    border-block-end: 3px solid var(--c);
   }
+
+  .suit-row > * {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    background: var(--bg-elevated);
+  }
+
+  .suit-row > i { border: var(--line-strong) dashed var(--border-strong); background: none; }
 
   .suit-set a {
     color: var(--c);
@@ -682,11 +677,6 @@
     .bd-head > img {
       inline-size: 70px;
       block-size: 70px;
-    }
-
-    .bd-act {
-      grid-column: 1 / -1;
-      margin-block-start: 8px;
     }
 
     .bd-top {

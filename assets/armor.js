@@ -30,7 +30,7 @@
   const piece = (s, slot, size) =>
     `<img src="${ICON}${s.i[cls][slot][1]}" title="${esc(s.i[cls][slot][0])}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" data-piece="${s.h}.${slot}" />`;
   const drawClass = () => {
-    $("classes").innerHTML = '<span class="fgroup-label" aria-hidden="true">그림</span>' +
+    $("classes").innerHTML = '<span class="fgroup-label" aria-hidden="true">직업</span>' +
       CLASSES.map((n, i) => `<button type="button" class="fchip" data-class="${i}" aria-pressed="${i === cls}">${n}</button>`).join("");
     for (const el of document.querySelectorAll("[data-piece]")) {
       const [h, slot] = el.dataset.piece.split(".");
@@ -52,7 +52,7 @@
         return `<div class="wear" style="--n:${n}"><div class="wear-row">${mine.map((i) => piece(bySet.get(h), i, 66)).join("")}</div><p>${setName(h)}<span class="wear-n">${n}세트 ${gradeOf(h, n)}</span></p></div>`;
       })
       .join("");
-    return `<article class="rec"><div class="rec-head"><h4>${esc(r.t)}</h4><button type="button" class="link-btn" data-fit="${r.wear.map(x => x[0]).join(",")}" aria-label="${esc(r.t)} 직접 맞추기">직접 맞추기</button></div>
+    return `<article class="rec"><div class="rec-head"><h4>${esc(r.t)}</h4><button type="button" class="link-btn" data-fit="${r.wear.map(x => x[0]).join(",")}" aria-label="${esc(r.t)} 세트 맞추기">세트 맞추기</button></div>
       <div class="loadout">${wear}<div class="wear wear-exo" style="--n:1"><div class="wear-row"><span></span></div><p>경이</p></div></div>
       <p class="rec-why">${esc(r.why)}</p><p class="rec-tip">${esc(r.tip)}</p>
       <div class="rec-alt"><h5>다른 선택</h5><ul>${r.alt.map(([h, n, why]) => `<li>${setName(h, ` ${n}세트`)}${gradeOf(h, n)}<span>${esc(why)}</span></li>`).join("")}</ul></div>
@@ -80,7 +80,7 @@
     .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
       .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}
       <div class="set-actions">${D2Site.pin("s/" + s.h, s.n)}${D2Site.share("#s" + s.h, s.n)}
-      <button type="button" class="link-btn" data-fit="${s.h}" aria-label="${esc(s.n)} 맞춰 보기">맞춰 보기</button></div></th>${s.b.map(cell).join("")}</tr>`)
+      <button type="button" class="link-btn" data-fit="${s.h}" aria-label="${esc(s.n)} 세트 맞추기">세트 맞추기</button></div></th>${s.b.map(cell).join("")}</tr>`)
     .join("");
 
   /* ── 거르기·정렬 ─────────────────────────────────────────── */
@@ -110,6 +110,13 @@
     }
   }
   readFilters(requested);
+
+  // 지금 보고 있는 부분을 위쪽 탭에 표시한다.
+  const tabs = document.querySelectorAll(".arm-nav a");
+  new IntersectionObserver(([entry]) => {
+    const below = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+    [below, !below].forEach((on, i) => on ? tabs[i].setAttribute("aria-current", "true") : tabs[i].removeAttribute("aria-current"));
+  }, { rootMargin: "0px 0px -60% 0px" }).observe($("all"));
 
   const tbody = $("sets");
   function updateClass(next) {

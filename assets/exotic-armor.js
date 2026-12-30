@@ -11,7 +11,7 @@
   const { buildExotics: builds = {}, exoticQuests: quests = {}, exoticWeapons: weapons = {} } = window.D2_LINKS || {};
   if (!window.D2_LINKS) {
     document.querySelector('[data-filter="build"]').remove();
-    document.querySelector('#sort [value="builds"]').disabled = true;
+    document.querySelector('#sort [data-sort="builds"]').disabled = true;
   }
   const CDN = "https://www.bungie.net/common/destiny2_content/";
   const CLASS_KEY = "d2_armor_class";
@@ -239,7 +239,7 @@
       b.setAttribute("aria-pressed", value === undefined ? state[k] : state[k] === value);
       if (k === "c") b.querySelector("b").textContent = value ? counts[value] : total;
     }
-    $("sort").value = state.sort;
+    for (const b of $("sort").children) b.setAttribute("aria-pressed", b.dataset.sort === state.sort);
     if ($("q").value !== state.q) $("q").value = state.q;
     $("count").innerHTML = `방어구 <b>${items.length}</b>종`;
     announce(`검색 결과 ${items.length}종`);
@@ -307,9 +307,9 @@
         <h2 id="item-title">${esc(a.n)}</h2>
         <p class="ea-one">${a.cols ? ownedLink() : esc(a.one)}</p>
         <div class="ea-actions">
-          <button type="button" data-save aria-pressed="${saved}"><span aria-hidden="true">${saved ? "★" : "☆"}</span>즐겨찾기</button>
-          <a id="ea-fit" href="../armor/${esc(D2Site.outfit(a.c, a.h, [state.l, state.r]))}">세트 맞추기</a>
-          <button type="button" data-copy><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></svg>링크 복사</button>
+          <button type="button" class="site-pin" data-save aria-label="${esc(a.n)} 즐겨찾기" title="즐겨찾기" aria-pressed="${saved}"></button>
+          <button type="button" class="site-share" data-copy>링크 복사</button>
+          <a id="ea-fit" class="vbtn" href="../armor/${esc(D2Site.outfit(a.c, a.h, [state.l, state.r]))}">세트 맞추기</a>
         </div>
       </div>
     </header>`;
@@ -795,6 +795,7 @@
     const content = (a.cols ? combo(a) : a.aeon ? aeon() : effect(a)) + references;
     $("detail").innerHTML = `${header(a)}<div class="ea-body${planner ? " ea-planner" : ""}">
       ${planner ? recommendations(a) + `<div class="ea-plan-main">${content}</div>` : content}</div>`;
+    D2Site.swap($("detail"), a.h);
     if (a.cols) {
       $("saved-pairs").disabled = $("saved-pairs").options.length === 1;
       if (owned) syncOwned();
@@ -918,7 +919,6 @@
     // 목록에서는 다음에 거르거나 정렬할 때 빠진다.
     const button = $("detail").querySelector("[data-save]");
     button.setAttribute("aria-pressed", save);
-    button.querySelector("span").textContent = save ? "★" : "☆";
     const row = $("list").querySelector("[aria-current] strong");
     row.innerHTML = favoriteName(selected);
     D2Site.announce(notice || (save ? "즐겨찾기에 추가했습니다." : "즐겨찾기에서 뺐습니다."));
@@ -931,7 +931,10 @@
   }
 
   $("q").addEventListener("input", (e) => filter({ q: e.target.value }));
-  $("sort").addEventListener("change", (e) => filter({ sort: e.target.value }));
+  $("sort").addEventListener("click", (e) => {
+    const button = e.target.closest("[data-sort]");
+    if (button) filter({ sort: button.dataset.sort });
+  });
   $("detail").addEventListener("change", (e) => {
     if (e.target.matches("[data-spirit]")) changePair(Number($("l").value), Number($("r").value));
     if (e.target.id === "saved-pairs" && e.target.value) changePair(...e.target.value.split(",").map(Number));
@@ -1040,7 +1043,6 @@
         if (!button) return;
         const saved = favorites.has(state.a);
         button.setAttribute("aria-pressed", saved);
-        button.querySelector("span").textContent = saved ? "★" : "☆";
       }
     }
   }
