@@ -63,7 +63,7 @@ def check_catalogs(dex, armor, exotic, builds):
         if [b["n"] for b in s["b"]] != [2, 4] or len(s["i"]) != 3 or any(len(c) != 5 for c in s["i"]):
             raise ValueError(f'{s["n"]} 세트 보너스 또는 부위 누락')
     for b in builds["builds"]:
-        for h, n, label in b["set"]:
+        for h, n, label, *_ in b["set"]:
             if sets.get(h) != label or n not in (2, 4):
                 raise ValueError(f'{b["id"]} 세트 연결 오류 {h} {label} {n}')
         for w in b["w"]:

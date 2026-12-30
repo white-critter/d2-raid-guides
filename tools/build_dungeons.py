@@ -45,9 +45,9 @@ KIND = "최고급 작전" if PINNACLE else "경이 임무" if MISSION else "던�
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261230a"
-GUIDE_CSS_VER = "20261230a"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
-GUIDE_JS_VER = "20261230a"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+VER = "20261230b"
+GUIDE_CSS_VER = "20261230b"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
+GUIDE_JS_VER = "20261230b"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 # blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다.
 # 스크립트가 늦거나 멈춰도 3초 뒤에는 모든 브라우저에서 본문을 보인다.
 GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); '
@@ -247,7 +247,7 @@ class Page:
         )
 
     def cap(self, m):
-        return f'<figcaption>{self.r(m.get("cap", ""), "그림 설명")} (클릭하면 전체 보기)</figcaption>'
+        return f'<figcaption>{self.r(m.get("cap", ""), "그림 설명")}</figcaption>'
 
     def video(self, v):
         yid, start = v["id"], int(v.get("start") or 0)
@@ -829,7 +829,7 @@ class Page:
 <section class="hero-card">
 <div class="hero-media">
 {hero}
-<span class="zoom-hint">클릭하면 전체 보기 · 다시 클릭하면 닫기</span>
+<span class="zoom-hint">클릭하면 크게 보기 · 다시 클릭하면 닫기</span>
 </div>
 <div class="hero-body">
 <div class="badge-row">
@@ -951,10 +951,10 @@ def hub_list(order, secret=False):
         if MISSION:
             reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]
             location = d.get("destination", "최고급 작전")
-            chips = [f'<li class="exotic">{esc(reward)}</li>', f'<li>{esc(d["focus"])}</li>', f'<li>{esc(location)} · {len(d["sections"])}구간</li>']
+            chips = [f"<li>{esc(location)}</li>", f'<li class="exotic">{esc(reward)}</li>', f'<li>{esc(d["focus"])} · {len(d["sections"])}구간</li>']
         else:
             chips = [f"<li>{len([s for s in d['sections'] if s['num'].endswith('넴')])}네임드</li>", f"<li>{pack}</li>"]
-            chips.append(f'<li class="exotic">경이: {esc(ex["name"])}</li>' if ex else "<li>경이 없음</li>")
+            chips.append(f'<li class="exotic">{esc(ex["name"])}</li>' if ex else "<li>경이 없음</li>")
         href = f"{GROUP}/{slug}/"
         image = href + "images/" + d["hero"]["img"]
         if not d.get("card"):
@@ -981,7 +981,8 @@ def ops_cards():
         mode = OPS_ONLY.get(slug, "mission")
         label = {"mission": "경이 임무", "crawl": "서행", "onslaught": "맹공격"}[mode]
         reward = d["loot"]["exotic"]["name"] if mode == "mission" else d["focus"]
-        chips = [f"<li>{label}</li>", f'<li class="exotic">{esc(reward)}</li>',
+        # 금색은 실제 경이 이름에만 쓴다.
+        chips = [f"<li>{label}</li>", f'<li class="exotic">{esc(reward)}</li>' if mode == "mission" else f"<li>{esc(reward)}</li>",
                  "<li>상대 찾기</li>" if slug in MATCHMADE else "<li>맞춤 설정</li>"]
         path = f"{group}/{slug}/"
         cards.append(hub_card(path, d["name"], path + "images/" + d["hero"]["img"], d["hero"]["alt"],

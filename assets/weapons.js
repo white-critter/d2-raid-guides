@@ -140,12 +140,12 @@
       S.t === "w"
         ? (p ? `<button type="button" class="fchip fchip-perk" data-clear-perk>‘${esc(p.n)}’ 붙는 무기만 보는 중 ✕</button>` : "") +
           menu("ty", "무기군", S.ty, chips("ty", "무기군", [all, ...D.types.map((t) => [t, t])])) +
-          chips("el", "원소", [all, ...Object.entries(D.el).map(([k, n]) => [k, n, D.eli[k]])]) +
-          chips("g", "등급", gr) +
-          chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]]) +
           menu("more", "탄약·종류", [D.am[S.am], { l: "전설", x: "경이" }[S.k]].filter(Boolean).join(", "),
             chips("am", "탄약", [all, ...Object.entries(D.am)]) +
-            chips("k", "종류", [all, ["l", "전설"], ["x", "경이"]])) + finder
+            chips("k", "종류", [all, ["l", "전설"], ["x", "경이"]])) +
+          chips("el", "원소", [all, ...Object.entries(D.el).map(([k, n]) => [k, n, D.eli[k]])]) +
+          chips("g", "등급", gr) +
+          chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]]) + finder
         : (S.focus ? '<button type="button" class="fchip fchip-perk" data-clear-focus>선택한 퍽만 보는 중 ✕</button>' : "") +
           chips("tag", "용도", [all, ...TAGS.map((t) => [t, t])]) +
           chips("g", "등급", gr) +
@@ -872,6 +872,7 @@
         ? `<div class="wp" data-el="${x.v.el}">${legendaryHtml(x.w, x.v, { box: mineBox(x), a: x.a, b: x.b, unsure: x.unsure, up: x.up })}</div>`
         : `<div class="wp"><h2>${esc(x.row.n)}</h2>${mineBox(x)}<p>도감 자료에 없는 무기입니다. 너무 오래됐거나 이번 자료 이후에 나온 무기일 수 있습니다.</p></div>`;
     if (fresh) $("dex-detail").scrollTop = 0;
+    D2Site.swap($("dex-detail"), sig);
     if (x) document.title = `${x.w ? x.w.n : x.row.n} | 내 무기 판정 | 데스티니 가디언즈`;
   };
 
@@ -953,6 +954,7 @@
           } else if (ws.length) $("dex-detail").replaceChildren(helpContent());
           else $("dex-detail").innerHTML = '<p class="dex-empty">검색어나 무기 조건을 바꿔 보세요.</p>';
           $("dex-detail").scrollTop = top;
+          D2Site.swap($("dex-detail"), open || "help");
         };
         // 글자를 치는 동안에는 목록만 바로 바꾸고 상세는 입력이 잠깐 멈춘 뒤 그린다
         if (searchChanged && hit && detailSig !== null) detailTimer = setTimeout(draw, 120);

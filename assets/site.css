@@ -84,23 +84,29 @@
 .site-pin {
   min-inline-size: 38px;
   padding: 0;
-  font-size: 1.5rem;
-  line-height: 1;
 }
+.site-pin::before {
+  content: "";
+  inline-size: 21px;
+  block-size: 21px;
+  background: currentColor;
+  mask: var(--star) center / contain no-repeat;
+}
+.site-pin[aria-pressed=true]::before { mask-image: var(--star-on); }
 .section-actions .site-share {
   inline-size: 39px;
   min-block-size: 39px;
   padding: 0;
   gap: 0;
+  order: 9;
   background: transparent;
-  color: var(--ink-muted);
-  border-color: transparent;
+  color: var(--ink-secondary);
 }
 .section-actions .site-share::before,
 .section-actions .site-share::after {
   content: "";
-  inline-size: 14px;
-  block-size: 9px;
+  inline-size: 12px;
+  block-size: 8px;
   border: var(--line-strong) solid currentColor;
   border-radius: 8px;
   transform: translate(3px, 3px) rotate(-42deg);
@@ -237,7 +243,7 @@ dialog.site-popup::backdrop { background: #000000b8; }
 #site-results a {
   display: grid;
   align-items: center;
-  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 20px;
   padding: 12px;
   color: var(--ink-primary);
@@ -248,7 +254,7 @@ dialog.site-popup::backdrop { background: #000000b8; }
   scroll-margin-block: 8px;
 }
 #site-results a + a { border-block-start: 1px solid var(--border-subtle); }
-#site-results a span { color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 580; }
+#site-results a span { order: 1; text-align: end; color: var(--ink-muted); font-size: 1.0625rem; font-weight: 580; }
 #site-results a small { display: block; color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 490; }
 #site-results button { inline-size: 100%; margin-block-start: 8px; }
 /* 입력란에서 Enter를 누르면 열릴 첫 줄. 다른 줄에 포인터를 올리면 왼쪽 띠만 남긴다. */
@@ -317,6 +323,7 @@ dialog.site-popup::backdrop { background: #000000b8; }
 .section-actions .site-share[data-copied]::after { display: none; }
 @media (forced-colors: active) {
   .site-mark::before { background: LinkText; forced-color-adjust: none; }
+  .site-pin::before { background: ButtonText; }
   #site-scopes [aria-pressed=true], .site-pin[aria-pressed=true] { border: 2px solid Highlight; }
   /* 고대비에서는 바탕색이 사라진다. 고른 항목은 안쪽 고리로, 거기에 포커스가 오면 더 굵게 표시한다. */
   :is([aria-pressed=true], [aria-current]:not([aria-current=false]), [role=tab][aria-selected=true]):not(.sort-btn) {

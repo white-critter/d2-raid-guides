@@ -291,6 +291,7 @@
         <button type="button" id="to-list" class="cj-btn">조합 목록으로</button>
       </div>`;
     detail.scrollTop = reset ? 0 : position;
+    D2Site.swap(detail, g.key);
   }
 
   function draw({ reset = true, notice = "" } = {}) {

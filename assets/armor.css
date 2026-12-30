@@ -42,23 +42,6 @@
     letter-spacing: -0.035em;
   }
 
-  .arm-nav {
-    display: flex;
-    gap: 4px 18px;
-  }
-
-  .arm-nav a {
-    min-block-size: var(--link-height);
-    color: var(--ink-secondary);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .arm-nav a:hover {
-    color: var(--ink-primary);
-  }
-
   .arm-class {
     flex-wrap: nowrap;
     margin-inline-start: auto;
@@ -89,7 +72,7 @@
     margin: 0 0 10px;
     font-size: 1.28125rem;
     font-weight: 700;
-    color: var(--accent-goal);
+    color: var(--ink-primary);
   }
 
   .rec-grid {
@@ -166,7 +149,7 @@
 
   .wear-exo .wear-row > span {
     border: var(--line-strong) dashed var(--accent-goal-border);
-    background: var(--accent-goal-soft);
+    background: linear-gradient(var(--accent-goal) 0 0) center / 18px 2px no-repeat, linear-gradient(var(--accent-goal) 0 0) center / 2px 18px no-repeat, var(--accent-goal-soft);
   }
 
   .wear p {
@@ -526,10 +509,6 @@
       gap: 12px;
     }
 
-    .arm-nav {
-      gap: 4px 13px;
-    }
-
     .rec-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -602,9 +581,10 @@
 
     .arm-nav {
       order: 9;
-      flex-basis: 100%;
       flex-wrap: wrap;
     }
+
+    .arm .topbar-links { order: 10; margin-inline-start: auto; }
   }
 
   /* 좁거나 낮은 창에서 거르기까지 고정하면 세트 표를 밀 수 있는 자리가 부족하다. */
@@ -649,6 +629,7 @@
 
   .arm-plan {
     margin-block: 16px 0;
+    padding: 0;
     scroll-margin-block-start: 8px;
     border-color: var(--accent-nav-border);
     background: var(--bg-rail);
@@ -741,4 +722,13 @@
     #fit-pieces a { flex-direction: column; text-align: center; gap: 5px; padding: 10px 6px; }
     .fit-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+
+  /* 본문 링크가 아니라 화면을 바꾸는 동작이라 작은 단추로 그린다. */
+  [data-fit].link-btn {
+    min-block-size: 36px;
+    padding-inline: 12px;
+    border: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  [data-fit].link-btn:hover { border-color: var(--accent-nav); text-decoration: none; }
 }

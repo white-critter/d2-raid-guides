@@ -114,13 +114,14 @@
     const n = b.set.reduce((t, s) => t + s[1], 0);
     const ex = b.ex[0];
     const fit = n === 4 ? D2Site.outfit(b.c, ex?.h, ex?.sp, b.set.map(s => s[0])) : "";
-    return `<div class="suit">${b.set.map((s, i) => `<div class="suit-set" data-i="${i}" style="--n:${s[1]}"><i></i><a href="../armor/#s${s[0]}">${esc(s[2])}</a> <b>${s[1]}세트</b></div>`).join("")}${n < 4 ? `<div class="suit-set suit-any" style="--n:${4 - n}"><i></i>${n ? "정해 둔 것 없음" : "정해 둔 세트 없음"}</div>` : ""}<div class="suit-set suit-exo" style="--n:1"><i></i>경이</div></div>` +
+    return `<div class="suit">${b.set.map((s, i) => `<div class="suit-set" data-i="${i}" style="--n:${s[1]}"><div class="suit-row">${s[3].map(ic => img(ic, 60)).join("")}</div><a href="../armor/#s${s[0]}">${esc(s[2])}</a> <b>${s[1]}세트</b></div>`).join("")}${n < 4 ? `<div class="suit-set suit-any" style="--n:${4 - n}"><div class="suit-row">${"<i></i>".repeat(4 - n)}</div>${n ? "정해 둔 것 없음" : "정해 둔 세트 없음"}</div>` : ""}<div class="suit-set suit-exo" style="--n:1"><div class="suit-row">${ex ? img(D.items[ex.h][1], 60) : "<i></i>"}</div>경이</div></div>` +
       (fit ? `<a class="bd-outfit" href="../armor/${esc(fit)}">이 구성으로 세트 맞추기 →</a>` : "");
   };
   const exoticUrl = (x) => "../exotic-armor/#a=" + x.h + (x.sp?.length ? "&l=" + x.sp[0] + "&r=" + x.sp[1] : "");
   const exotic = (b) =>
     b.ex.map((x, i) => `<li class="wpn exo">${img(D.items[x.h][1], 60)}<div><button type="button" class="it-name" data-tip="${x.h}" aria-expanded="false">${esc(name(x.h))}</button><small>${i ? "대신 쓸 것" : "경이 방어구"} · <a href="${esc(exoticUrl(x))}" aria-label="${esc(name(x.h))} 도감 보기">도감 보기</a></small>${
       x.sp?.length ? `<p class="wpn-pk">${x.sp.map((h) => tipBtn(h, 26)).join("")}</p>` : ""}${x.w ? `<p>${esc(x.w)}</p>` : ""}</div></li>`).join("");
+  const stats = (b) => b.st.length ? `<ul class="bd-st" aria-label="능력치 목표">${b.st.map(([i, v]) => `<li>${img(D.stats[i][2], 22)}${D.stats[i][1]} <b>${v}</b></li>`).join("")}</ul>` : "";
   const dimUrl = (b) => {
     const [subHash, , , ab, as, fr] = D.sub[`${b.c}.${b.el}`];
     const so = {};
@@ -157,9 +158,8 @@
     const slot = (h, label, cls = "") => (h ? `<li${cls}>${tipBtn(h, 60, label)}</li>` : `<li class="bd-empty"><small>${label}</small><span>글에 없음</span></li>`);
     return `<div class="bd" data-el="${n}">
       <header class="bd-head">${img(b.pic, 84)}
-        <div><h2>${esc(b.n)}</h2><p class="bd-sub"><span class="el">${elIcon(b.el, 22)}${en} ${CLASSES[b.c]}</span>${b.use.map((u) => `<span class="mark${u === "PvP" ? " mark-pvp" : ""}">${esc(u)}</span>`).join("")}${
+        <div><div class="wp-name"><h2>${esc(b.n)}</h2><div class="bd-act">${D2Site.pin("b/" + b.id, b.n)}${D2Site.share("#b=" + b.id, b.n)}<a class="vbtn" href="${esc(dimUrl(b))}" target="_blank" rel="noopener noreferrer">DIM으로 열기</a></div></div><p class="bd-sub"><span class="el">${elIcon(b.el, 22)}${en} ${CLASSES[b.c]}</span>${b.use.map((u) => `<span class="mark${u === "PvP" ? " mark-pvp" : ""}">${esc(u)}</span>`).join("")}${
           b.al.length ? `<span class="bd-al">갤러리에서는 ${b.al.map((a) => `‘${esc(a)}’`).join(", ")}</span>` : ""}</p></div>
-        <div class="bd-act">${D2Site.pin("b/" + b.id, b.n)}<a class="vbtn" href="${esc(dimUrl(b))}" target="_blank" rel="noopener noreferrer">DIM으로 열기</a>${D2Site.share("#b=" + b.id, b.n)}</div>
       </header>
       <div class="bd-top">
         <section class="bd-how" aria-labelledby="h-how"><p class="bd-one">${esc(b.one)}</p>
@@ -167,8 +167,7 @@
           ${b.good || b.bad ? `<dl>${b.good ? `<div><dt>강점</dt><dd>${esc(b.good)}</dd></div>` : ""}${b.bad ? `<div class="is-bad"><dt>약점</dt><dd>${esc(b.bad)}</dd></div>` : ""}</dl>` : ""}
           ${b.note ? `<p class="bd-note">${esc(b.note)}</p>` : ""}</section>
         <section class="bd-gear" aria-labelledby="h-gear"><h3 id="h-gear">장비</h3>${armor(b)}
-          <div class="bd-gear-cols"><ul>${exotic(b)}</ul><ul>${b.w.map(weapon).join("") || '<li class="bd-empty">무기는 글에 정해져 있지 않습니다.</li>'}</ul></div>
-          ${b.st.length ? `<ul class="bd-st" aria-label="능력치 목표">${b.st.map(([i, v]) => `<li>${img(D.stats[i][2], 22)}${D.stats[i][1]} <b>${v}</b></li>`).join("")}</ul>` : ""}</section>
+          <div class="bd-gear-cols"><div><ul>${exotic(b)}</ul>${stats(b)}</div><ul>${b.w.map(weapon).join("") || '<li class="bd-empty">무기는 글에 정해져 있지 않습니다.</li>'}</ul></div></section>
       </div>
       <section class="bd-subc" aria-labelledby="h-sub"><h3 id="h-sub">하위직업</h3>
         <ul class="bd-ab">${slot(b.sup, "궁극기", ' class="is-sup"')}${abil.map((label, i) => slot(b.ab[i], label)).join("")}</ul>
@@ -194,6 +193,7 @@
     const b = byId.get(S.b);
     if (!b) return help();
     $("detail").innerHTML = detail(b);
+    D2Site.swap($("detail"), b.id);
     $("detail").scrollTop = 0;
     document.title = `${b.n} | 빌드 목록 | 데스티니 가디언즈`;
   };

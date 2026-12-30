@@ -33,19 +33,19 @@
     const db = window.D2_INDEX;
     rollMatches = D2Site.rollLookup(db.perks, db.perkEn, (l, r) => db.rolls?.[l]?.includes(r));
     start.push(
-      add("무기", "무기·퍽 도감", "도구", "weapons/", ["무기", "무기 도감"]),
-      add("퍽", "퍽 도감", "도구", "weapons/#t=p", ["특성"]),
-      add("무기", "3·4번 퍽 조합 찾기", "도구", "weapons/?roll=1", ["퍽 조합", "퍽 조합 찾기", "3퍽", "4퍽"]),
-      add("무기", "내 무기 판정", "도구", "weapons/#t=m", ["금고 정리", "DIM", "남길지 갈지", "갈기", "버릴 무기", "분해 후보", "내 무기 남길지 갈지 정리"]),
-      add("방어구", "경이 방어구 도감", "장비", "exotic-armor/", ["경이 방어구", "경이 방어구 검색", "경이 도감", "방어구 도감"]),
-      add("방어구", "내 직업 아이템 판정", "도구", "exotic-armor/mine/", ["DIM", "DIM 방어구", "내 방어구 판정", "내 정신 조합", "정신 조합 판정", "경이 직업 아이템 판정", "방어구 중복", "방어구 정리", "정신 중복", "정신 조합 평가", "정신 등급", "실전 평가", "한 개만 보유", "단독 조합", "분해 고려", "분해 후보", "갈기", "금고 정리", "destiny-armor.csv"]),
+      add("무기", "무기·퍽 도감", "도감", "weapons/", ["무기", "무기 도감"]),
+      add("퍽", "퍽 도감", "도감", "weapons/#t=p", ["특성"]),
+      add("무기", "3·4번 퍽 조합 찾기", "찾기", "weapons/?roll=1", ["퍽 조합", "퍽 조합 찾기", "3퍽", "4퍽"]),
+      add("무기", "내 무기 판정", "판정", "weapons/#t=m", ["금고 정리", "DIM", "남길지 갈지", "갈기", "버릴 무기", "분해 후보", "내 무기 남길지 갈지 정리"]),
+      add("방어구", "경이 방어구 도감", "도감", "exotic-armor/", ["경이 방어구", "경이 방어구 검색", "경이 도감", "방어구 도감"]),
+      add("방어구", "내 직업 아이템 판정", "판정", "exotic-armor/mine/", ["DIM", "DIM 방어구", "내 방어구 판정", "내 정신 조합", "정신 조합 판정", "경이 직업 아이템 판정", "방어구 중복", "방어구 정리", "정신 중복", "정신 조합 평가", "정신 등급", "실전 평가", "한 개만 보유", "단독 조합", "분해 고려", "분해 후보", "갈기", "금고 정리", "destiny-armor.csv"]),
       add("방어구", "경이 직업 아이템", "정신 조합", "exotic-armor/#s=4", ["직업 방어구", "정신 조합", "정신 추천", "직업 아이템", "직업별 정신 조합 추천"]),
-      add("방어구", "세 직업 정신 조합 비교", "프리즘", "exotic-armor/#s=4&compare=boss", ["정신 비교", "정신 조합 비교", "정신 조합 추천", "직업 아이템 추천", "프리즘 방어구", "같은 상황에서 세 직업 비교"]),
-      add("방어구", "능력치로 정신 조합 찾기", "프리즘", "exotic-armor/#s=4&stats=1", ["능력치", "정신 능력치", "스탯", "직업 아이템 능력치", "경이 직업 방어구 능력치"]),
-      add("방어구", "방어구 세트 추천", "장비", "armor/", ["방어구 세트", "세트 효과", "상황별 추천 조합", "남는 2칸에 넣을 세트 찾기", "세트 전체 보기"]),
-      add("방어구", "세트 직접 맞추기", "장비", "armor/#plan", ["세트 맞추기", "경이 세트", "세트 조합", "2+2세트", "경이와 세트 직접 맞추기"]),
-      add("빌드", "빌드 목록", "직업별", "builds/", ["프리즘 빌드"]),
-      add("공략", "뉴비 가이드", "시작", "beginner/", ["입문", "초보", "복귀"])
+      add("방어구", "세 직업 정신 조합 비교", "정신 조합", "exotic-armor/#s=4&compare=boss", ["정신 비교", "정신 조합 비교", "정신 조합 추천", "직업 아이템 추천", "프리즘 방어구", "같은 상황에서 세 직업 비교"]),
+      add("방어구", "능력치로 정신 조합 찾기", "정신 조합", "exotic-armor/#s=4&stats=1", ["능력치", "정신 능력치", "스탯", "직업 아이템 능력치", "경이 직업 방어구 능력치"]),
+      add("방어구", "방어구 세트 추천", "세트", "armor/", ["방어구 세트", "세트 효과", "상황별 추천 조합", "남는 2칸에 넣을 세트 찾기", "세트 전체 보기"]),
+      add("방어구", "세트 맞추기", "세트", "armor/#plan", ["세트 직접 맞추기", "경이 세트", "세트 조합", "2+2세트", "경이와 세트 직접 맞추기"]),
+      add("빌드", "빌드 목록", "빌드", "builds/", ["프리즘 빌드"]),
+      add("공략", "뉴비 가이드", "공략", "beginner/", ["입문", "초보", "복귀"])
     );
     const offers = new Set(db.xur);
     if (offers.size) add("무기", "쥴 판매 후보", "전설 무기 " + offers.size + "종",
@@ -311,7 +311,7 @@
       results.scrollTop = 0;
       status.textContent = !norm(field.value) && scope === "전체" ? "바로가기" :
         matches.length ? scope + " " + matches.length + "개" :
-        scope === "즐겨찾기" && !field.value ? "공략이나 장비의 ☆을 눌러 즐겨찾기를 추가하세요." :
+        scope === "즐겨찾기" && !field.value ? "공략이나 장비의 별을 눌러 즐겨찾기를 추가하세요." :
         "일치하는 항목이 없습니다. 검색어나 범위를 바꿔 보세요.";
       more();
       if (!matches.length && norm(field.value)) results.append(...dexLinks(field.value.trim(), scope));
@@ -364,9 +364,10 @@
       if (!norm(field.value)) return hide();
       const q = field.value.trim();
       const hits = find(q);
-      results.append(...hits.slice(0, 9).map(row => link(row)));
+      results.append(...hits.slice(0, 9).map(row => link(row, q)));
       const message = hits.length ? "검색 결과 " + hits.length + "개" : "일치하는 이름이 없습니다.";
       if (!hits.length) results.textContent = message;
+      let more;
       if (hits.length > 9) {
         const button = document.createElement("button");
         button.type = "button";
@@ -376,9 +377,10 @@
           field.focus({ preventScroll: true });
           openSearch(q);
         };
-        results.append(button);
+        more = button;
       }
       results.append(...dexLinks(q));
+      if (more) results.append(more);
       results.hidden = false;
       results.scrollTop = 0;
       clearTimeout(announce);

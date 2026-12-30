@@ -152,6 +152,44 @@
     }
   }
 
+  // 화면이 바뀌는 순간을 부드럽게 잇는 도구. 움직임 줄이기를 켰으면 아무것도 하지 않는다.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function rise(el) {
+    if (!calm.matches) el?.animate([{ opacity: 0, transform: "translateY(8px)" }, {}], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }
+  // 받아 오는 중인 그림은 비워 두고, 다 오면 서서히 보인다. 이미 받아 둔 그림은 건드리지 않는다.
+  function arrive(root) {
+    if (calm.matches) return;
+    for (const img of root.querySelectorAll("img")) {
+      if (img.complete || !img.getAttribute("src") || img.classList.contains("is-arriving")) continue;
+      img.classList.add("is-arriving");
+      const done = e => {
+        img.classList.remove("is-arriving");
+        if (e.type === "load") img.animate([{ opacity: 0 }, {}], { duration: 340, easing: "ease-out" });
+      };
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
+  }
+  // 목록에서 다른 장비를 고르면 상세 내용이 겹치듯 바뀐다. 같은 장비를 다시 그릴 때는 움직이지 않는다.
+  const shownKeys = new WeakMap();
+  function swap(el, key) {
+    const before = shownKeys.get(el);
+    shownKeys.set(el, key);
+    arrive(el);
+    if (before === undefined || before === key || calm.matches) return;
+    for (const child of el.children) child.animate([{ opacity: 0.1 }, {}], { duration: 200, easing: "ease-out" });
+  }
+  arrive(document);
+  // 링크에 포인터를 올리면 그 문서를 미리 받아 두어 누르자마자 열린다.
+  if (HTMLScriptElement.supports?.("speculationrules")) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({ prefetch: [{ eagerness: "moderate", where: { and: [
+      { href_matches: home.pathname + "*" }, { not: { selector_matches: "[target=_blank], a[href^='#']" } }] } }] });
+    document.head.append(rules);
+  }
+
   let pins = new Set(records(pinKey));
   let timer;
   // 긴 안내는 조금 더 띄우고, keep이면 부른 쪽에서 지울 때까지 남긴다.
@@ -171,7 +209,7 @@
   function pin(key, name) {
     const active = pins.has(key);
     return '<button type="button" class="site-pin" data-pin="' + esc(key) + '" aria-label="' + esc(name) +
-      ' 즐겨찾기" aria-pressed="' + active + '" title="즐겨찾기">' + (active ? "★" : "☆") + '</button>';
+      ' 즐겨찾기" aria-pressed="' + active + '" title="즐겨찾기">' + '</button>';
   }
   function share(url, name, text = "링크 복사") {
     return '<button type="button" class="site-share" data-share="' + esc(url) + '" aria-label="' +
@@ -190,7 +228,6 @@
   function syncPins() {
     for (const el of document.querySelectorAll("[data-pin]")) {
       const on = pins.has(el.dataset.pin);
-      el.textContent = on ? "★" : "☆";
       el.setAttribute("aria-pressed", on);
     }
     window.dispatchEvent(new Event("d2-bookmarks"));
@@ -359,7 +396,8 @@
   picker.setAttribute("aria-pressed", "false");
   picker.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' +
     '<path d="M14 3l7 7-2 2-1-1-5 5v3l-8-8h3l5-5-1-1zM9 15l-6 6"/></svg><span>그림 고정</span>';
-  (brand || document.querySelector(".section-head-left"))?.append(picker);
+  // 목록 화면에는 고정해 두고 볼 그림이 없다.
+  brand?.append(picker);
   const bar = document.querySelector(".topbar-nav");
   const filters = document.querySelector("body > .dex-filters");
   const dock = document.createElement("aside");
@@ -566,7 +604,7 @@
       hub.select();
     } else openSearch(e.altKey && e.target.matches("input[type=search]") ? e.target.value : "");
   });
-  window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, outfit, pictureButton,
+  window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, rise, arrive, swap, outfit, pictureButton,
     norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
     jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary };
 })();

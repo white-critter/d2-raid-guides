@@ -44,7 +44,8 @@ main:focus, .section-head:focus { outline: none; }
   gap: 12px;
 }
 /* 검색 자료가 늦어져도 주소로 연 분류를 처음부터 그린다. 상단 분류와 정렬은 화면에 남긴다. */
-.list-panel { scroll-margin-block-start: calc(var(--heading-height, 49px) + 36px); }
+/* 분류 주소로 열거나 분류를 바꿔도 위쪽 메뉴가 보이는 맨 위에서 시작한다. */
+.section-head, .list-panel { scroll-margin-block-start: 60vh; }
 html[data-panel] #raids { display: none; }
 html[data-panel="dungeons"] #dungeons,
 html[data-panel="pinnacle"] #pinnacle,
@@ -161,13 +162,13 @@ html[data-panel="secrets"] #secrets {
 .section-head {
   position: relative;
   gap: 14px 16px;
-  scroll-margin-block-start: 16px;
 }
 .section-head-left { display: contents; }
 .section-head-left::before { content: ""; order: 1; flex: 0 0 100%; margin-block-end: -14px; }
 .section-head-left > :is(.sort-group:not(.kind-group), .info-toggle, .favorites, .picture-pick) { order: 1; }
 .diff-legend { order: 2; margin-inline-start: auto; }
 .kind-group button[data-kind]:not(:has(small)) { padding-inline-end: 26px; }
+.section-head { margin-block-end: 6px; }
 .sort-group { gap: 2px; }
 .sort-btn {
   background: transparent;
@@ -183,6 +184,8 @@ html[data-panel="secrets"] #secrets {
 }
 .sort-btn:hover { color: var(--ink-primary); background: var(--bg-elevated); }
 .sort-btn[aria-pressed=true] { color: var(--on-accent); background: var(--accent-nav); }
+/* 도감과 같이, 기본 정렬은 테두리로만 표시하고 바꾼 정렬만 채운다. */
+.sort-btn[data-sort=release][aria-pressed=true] { color: var(--ink-primary); background: none; box-shadow: inset 0 0 0 1px var(--border-strong); }
 .secret-filters:not([hidden]), .secret-filters [role=group] {
   display: flex;
   align-items: center;
@@ -194,7 +197,7 @@ html[data-panel="secrets"] #secrets {
   gap: 10px 14px;
   font-size: 1.0625rem;
 }
-.secret-filters label { font-weight: 650; }
+.secret-filters label { color: var(--ink-muted); font-weight: 600; }
 .secret-filters input {
   flex: 1 1 14rem;
   max-inline-size: 29rem;
@@ -208,9 +211,11 @@ html[data-panel="secrets"] #secrets {
 }
 .secret-filters input:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: var(--focus-ring); }
 .secret-filters input::placeholder, #secret-count, #secret-direct { color: var(--ink-muted); }
-.secret-filters .sort-btn { padding-inline: 11px; }
-#secret-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
-#secret-reset:disabled { cursor: default; background: none; color: var(--ink-muted); }
+#secret-count { order: 2; font-variant-numeric: tabular-nums; }
+#secret-reset { margin-inline-start: auto; }
+#secret-reset:disabled { visibility: hidden; }
+#secret-empty:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; }
+#secret-empty button { border: 1px solid var(--border-strong); color: var(--ink-primary); }
 #secret-direct, #secret-empty {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -230,40 +235,50 @@ html[data-panel="secrets"] #secrets {
   margin-block-end: 18px;
 }
 /* 개수는 inline-block이어야 화면 읽기 프로그램이 이름과 띄어 읽는다. */
-.ops-filters small { display: inline-block; margin-inline-start: 6px; font-size: 1rem; font-variant-numeric: tabular-nums; }
+:is(.ops-filters, .secret-filters) small { display: inline-block; margin-inline-start: 6px; font-size: 1rem; font-variant-numeric: tabular-nums; }
 #ops-summary { margin: 0; font-size: 1.0625rem; color: var(--ink-muted); }
 @media (max-width: 1160px) {
   .secret-filters [role=group] { order: 1; flex-basis: 100%; }
 }
-/* 분류 다섯 개. 고른 분류는 문양을 채우고 이름을 화면 제목만큼 키운다. */
-.kind-group { flex: none; gap: 14px 30px; max-inline-size: 100%; }
+/* 분류 다섯 개. 고르기 전후의 크기가 같아 옆 단추가 밀리지 않는다. 고른 분류는 문장을 밝게 채운다. */
+.kind-group { flex: none; gap: 14px 34px; min-block-size: 84px; max-inline-size: 100%; }
 .kind-group .sort-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 13px;
   padding: 0;
   background: none;
-  color: var(--ink-secondary);
-  font-size: 1.3125rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
+  color: var(--ink-muted);
+  font-size: 1.625rem;
+  font-weight: 760;
+  letter-spacing: -.035em;
 }
-.kind-group svg { flex: none; inline-size: 48px; block-size: 56px; }
-.crest-plate { fill: #0007; stroke: #ffffffa6; stroke-width: 1.6; }
-.crest-glyph { fill: none; stroke: var(--ink-primary); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+/* 문장은 테두리·판·그늘·도안의 밝은 면과 어두운 면으로 나눠 그린다. 화면에서 정수 크기로 놓아 선이 흐려지지 않는다. */
+.kind-group svg {
+  flex: none;
+  inline-size: calc(60px / var(--page-scale));
+  block-size: calc(70px / var(--page-scale));
+}
+.kind-group path { transition: fill .22s ease, stroke .22s ease; }
+.crest-rim { fill: #0c0d10b3; stroke: #ffffff6b; stroke-width: 1.7; }
+.crest-plate { fill: #2a2d36; }
+.crest-shade { fill: #191b21; }
+.crest-a { fill: #f4f5f8; }
+.crest-b { fill: #a7acb8; }
 .kind-group .sort-btn:hover { background: none; }
-.kind-group .sort-btn:not([aria-pressed=true]):hover .crest-plate { fill: #ffffff24; stroke: var(--ink-primary); }
-.kind-group .sort-btn[aria-pressed=true] {
-  background: none;
-  color: var(--ink-primary);
-  font-size: 2.875rem;
-  font-weight: 820;
-  line-height: 1.1;
-  letter-spacing: -.045em;
+.kind-group .sort-btn:not([aria-pressed=true]):hover {
+  .crest-rim { stroke: #fff; }
+  .crest-plate { fill: #3d414d; }
+  .crest-shade { fill: #2a2d36; }
 }
-.kind-group [aria-pressed=true] svg { inline-size: 75px; block-size: 88px; }
-.kind-group [aria-pressed=true] .crest-plate { fill: var(--accent-nav); stroke: var(--accent-nav); }
-.kind-group [aria-pressed=true] .crest-glyph { stroke: var(--on-accent); stroke-width: 2.6; }
+.kind-group .sort-btn[aria-pressed=true] { background: none; color: var(--ink-primary); }
+.kind-group [aria-pressed=true] {
+  .crest-rim { stroke: #fff; }
+  .crest-plate { fill: #fff; }
+  .crest-shade { fill: #d5d8df; }
+  .crest-a { fill: #2a2d36; }
+  .crest-b { fill: #0c0d10; }
+}
 .kind-group kbd {
   display: grid;
   place-items: center;
@@ -285,8 +300,10 @@ html[data-panel="secrets"] #secrets {
   block-size: 16px;
   background: linear-gradient(var(--ink-secondary) 0 0) 3px 50% / 10px 10px no-repeat, var(--border-strong);
 }
+/* 켜고 끄는 항목이라 단추 전체를 채우지 않고 스위치만 바꾼다. */
+.sort-btn.info-toggle[aria-pressed=true] { background: none; color: var(--ink-primary); }
 .info-toggle[aria-pressed=true]::before {
-  background: linear-gradient(var(--accent-nav) 0 0) 15px 50% / 10px 10px no-repeat, var(--on-accent);
+  background: linear-gradient(var(--on-accent) 0 0) 15px 50% / 10px 10px no-repeat, var(--accent-nav);
 }
 
 /* 카드의 소개와 경이 보상은 선택해서 표시한다. */
@@ -294,15 +311,22 @@ html[data-panel="secrets"] #secrets {
 .raid-card {
   display: grid;
   overflow: clip;
-  border: 1px solid var(--border-strong);
   color: inherit;
   text-decoration: none;
 }
-.raid-card.active:hover, .raid-card:focus-visible {
-  border-color: var(--accent-nav);
-  outline: var(--line-strong) solid var(--accent-nav);
-  outline-offset: 0;
+/* 테두리를 상자가 아니라 그림 위에 겹쳐 그린다. 82% 배율에서 그림과 테두리가 서로 다른 픽셀로 반올림돼
+   그림이 테두리를 덮거나 선이 끊겨 보이는 일이 없다. */
+.raid-card::after, .recent a::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border: 1px solid #ffffff3d;
+  pointer-events: none;
+  transition: border-color .2s ease;
 }
+.raid-card.active:hover::after { border-color: var(--accent-nav); }
+.raid-card:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: var(--focus-ring); }
 .raid-thumb {
   inline-size: 100%;
   block-size: 100%;
@@ -342,28 +366,18 @@ html[data-panel="secrets"] #secrets {
 .diff[data-score="8"] { --c: #f47a54; }
 .diff[data-score="9"] { --c: #f25c66; }
 .diff[data-score="10"] { --c: #f2436e; }
+/* 같은 크기의 열 칸. 칸 높이와 사이를 화면에서 정수 픽셀로 놓아 들쭉날쭉하지 않다. */
 .diff-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 1.5px;
-  block-size: 12px;
+  display: flex;
+  gap: calc(2px / var(--page-scale));
+  block-size: calc(4px / var(--page-scale));
 }
 
 .diff-bars i {
-  inline-size: 3px;
-  background: rgba(244, 246, 249, 0.18);
+  flex: 1;
+  background: #ffffff26;
 }
 
-.diff-bars i:nth-child(1) { block-size: 3px; }
-.diff-bars i:nth-child(2) { block-size: 4px; }
-.diff-bars i:nth-child(3) { block-size: 5px; }
-.diff-bars i:nth-child(4) { block-size: 6px; }
-.diff-bars i:nth-child(5) { block-size: 7px; }
-.diff-bars i:nth-child(6) { block-size: 8px; }
-.diff-bars i:nth-child(7) { block-size: 9px; }
-.diff-bars i:nth-child(8) { block-size: 10px; }
-.diff-bars i:nth-child(9) { block-size: 11px; }
-.diff-bars i:nth-child(10) { block-size: 12px; }
 .diff-bars i.on { background: var(--c); }
 
 .diff-num {
@@ -397,10 +411,18 @@ html[data-panel="secrets"] #secrets {
   color: var(--ink-muted);
 }
 
-.diff-legend .diff {
-  background: transparent;
-  border: 0;
-  padding: 0;
+/* 카드에서 단계마다 쓰는 색을 그대로 늘어놓는다. */
+.diff-legend .diff-bars {
+  inline-size: calc(118px / var(--page-scale));
+  i:nth-child(-n+2) { --c: #6ed3c0; }
+  i:nth-child(3) { --c: #75dbb0; }
+  i:nth-child(4) { --c: #98dc8a; }
+  i:nth-child(5) { --c: #dbd163; }
+  i:nth-child(6) { --c: #f0a854; }
+  i:nth-child(7) { --c: #f5934c; }
+  i:nth-child(8) { --c: #f47a54; }
+  i:nth-child(9) { --c: #f25c66; }
+  i:nth-child(10) { --c: #f2436e; }
 }
 
 .diff-legend-label {
@@ -423,13 +445,13 @@ html[data-panel="secrets"] #secrets {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-block-start: 28px;
+  margin-block-start: 44px;
 }
 
 .tips {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 18px;
   list-style: none;
 }
 
@@ -437,27 +459,29 @@ html[data-panel="secrets"] #secrets {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 13px 15px;
-  font-size: 1rem;
+  padding: 18px 20px;
+  font-size: 1.0625rem;
   color: var(--ink-muted);
+  text-wrap: pretty;
 }
 
 .tips strong {
   display: block;
   color: var(--accent-nav);
-  font-size: 1.0625rem;
-  margin-block-end: 4px;
+  font-size: 1.125rem;
+  margin-block-end: 5px;
 }
 .section-title {
-  font-size: 1.15625rem;
-  font-weight: 700;
-  color: var(--ink-muted);
+  font-size: 1.375rem;
+  font-weight: 760;
+  letter-spacing: -.03em;
+  color: var(--ink-primary);
 }
 footer {
   text-align: center;
   font-size: 0.96875rem;
   color: var(--ink-muted);
-  padding-block-start: 8px;
+  padding-block-start: 28px;
 }
 footer a {
   display: inline-block;
@@ -494,7 +518,10 @@ footer a:hover { text-decoration: underline; }
     position: relative;
     height: clamp(200px, calc(27vh / var(--page-scale)), 420px);
     overflow: hidden;
+    background: var(--bg-rail);
   }
+  .raid-thumb { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .raid-card:is(:hover, :focus-visible) .raid-thumb { transform: scale(1.035); }
   .raid-media::after {
     content: "";
     position: absolute;
@@ -526,19 +553,21 @@ footer a:hover { text-decoration: underline; }
   .hub-main:has(.info-toggle[aria-pressed=false]) .raid-body :is(p, .chip-row li:nth-child(3)) {
     display: none;
   }
+  /* 위 줄에 말과 숫자, 아래에 카드 폭을 채우는 열 칸을 둔다. */
   .raid-body .diff {
     order: 1;
-    padding-top: 6px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 9px;
+    padding-top: 8px;
     margin-top: auto;
   }
-  .diff-bars { gap: 3px; }
-  .diff-bars i { width: 5px; }
-  .diff-word { margin-left: auto; padding: 0; border: none; color: var(--ink-secondary); white-space: nowrap; }
-  .diff-num { white-space: nowrap; }
+  .diff .diff-bars { grid-area: 2 / 1 / 3 / 3; }
+  .diff-word { grid-area: 1 / 1; padding: 0; border: none; color: var(--c); font-size: 1rem; white-space: nowrap; }
+  .diff-num { grid-area: 1 / 2; white-space: nowrap; }
   @media (min-width: 1296px) and (max-width: 1440px), (min-width: 1036px) and (max-width: 1120px), (max-width: 840px) {
     .raid-body { padding-inline: 14px; }
-    .diff-bars { gap: 2px; }
-    .diff-bars i { width: 4px; }
   }
   @media (max-width: 1295px) {
     .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -559,12 +588,14 @@ footer a:hover { text-decoration: underline; }
 }
 @media (forced-colors: active) {
   body::before { display: none; }
-  .raid-card, .sort-btn[aria-pressed=true] { border: 1px solid CanvasText; }
-  .crest-plate { fill: Canvas; stroke: CanvasText; }
-  .crest-glyph { stroke: CanvasText; }
+  .sort-btn[aria-pressed=true] { border: 1px solid CanvasText; }
+  .crest-rim { stroke: CanvasText; }
+  .crest-plate, .crest-shade { fill: Canvas; }
+  .crest-a, .crest-b { fill: CanvasText; }
+  .save-guide::before { background: ButtonText; }
   .kind-group .sort-btn[aria-pressed=true] { border: 0; }
-  .kind-group [aria-pressed=true] .crest-plate { fill: Highlight; }
-  .kind-group [aria-pressed=true] .crest-glyph { stroke: HighlightText; }
+  .kind-group [aria-pressed=true] :is(.crest-plate, .crest-shade) { fill: Highlight; }
+  .kind-group [aria-pressed=true] :is(.crest-a, .crest-b) { fill: HighlightText; }
   .diff-bars i.on { background: CanvasText; }
   /* 검색창에서 Enter를 누르면 열릴 첫 줄 */
   .site-nav form:has(#dex-q:focus) #matches a:first-child { outline: 3px solid Highlight; outline-offset: -3px; }
@@ -588,7 +619,8 @@ footer a:hover { text-decoration: underline; }
   font-size: 1.0625rem;
 }
 .quick-list a {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   line-height: 1.4;
@@ -599,8 +631,8 @@ footer a:hover { text-decoration: underline; }
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.quick-list a span { color: var(--ink-muted); font-size: 1rem; font-weight: 570; }
-.quick-list a span { flex: 0 0 31%; }
+/* 이름을 먼저 읽고 종류는 오른쪽 끝에서 훑는다. */
+.quick-list a span { order: 1; color: var(--ink-muted); font-size: 1rem; font-weight: 570; text-align: end; }
 .quick-list a strong { font-weight: inherit; }
 .quick-list a small { display: block; color: var(--ink-secondary); font-size: 1rem; }
 #matches button {
@@ -617,28 +649,31 @@ footer a:hover { text-decoration: underline; }
 .site-nav form:not(:has(.quick-list a:is(:hover,:focus))) a:first-child { background: var(--bg-elevated); }
 /* 포인터가 다른 줄에 있어도 Enter로 열릴 첫 줄을 알 수 있게 한다. */
 .site-nav form:has(#dex-q:focus) #matches a:first-child { box-shadow: inset 4px 0 0 var(--accent-nav); }
-#matches a:last-child span, .favorites summary::before { color: var(--accent-goal); }
-/* 이어보기. 가장 최근 공략 한 장만 금색으로 표시한다. 자리에 들어가지 않는 카드는 hub.js가 숨긴다. */
+.site-nav .quick-list { inset-inline: -1px; width: auto; }
+.favorites summary::before { color: var(--accent-goal); }
+/* 이어보기. 자리에 들어가지 않는 카드는 hub.js가 숨긴다. */
 .recent:not([hidden]) {
   flex: 1 1 24rem;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: flex-end;
+  gap: 8px;
   min-inline-size: 0;
 }
-.recent strong { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-#recent-links { flex: 1; display: flex; justify-content: flex-end; gap: 10px; min-inline-size: 0; }
+.recent strong { flex: none; margin-inline-end: 8px; color: var(--ink-muted); font-size: 1.0625rem; font-weight: 600; }
+#recent-links { flex: 0 1 auto; display: flex; gap: 12px; min-inline-size: 0; }
 .recent a {
   flex: none;
+  position: relative;
   display: grid;
-  grid-template-columns: 128px auto;
+  grid-template-columns: 116px minmax(0, 1fr);
   grid-template-rows: 1fr 1fr;
   gap: 0 14px;
-  min-inline-size: 286px;
+  inline-size: 286px;
   max-inline-size: 100%;
   block-size: 76px;
-  padding-inline-end: 16px;
-  border: 1px solid var(--border-strong);
+  padding-inline-end: 14px;
+  overflow: clip;
   background: var(--bg-rail);
   color: var(--ink-primary);
   font-size: 1.25rem;
@@ -648,20 +683,11 @@ footer a:hover { text-decoration: underline; }
   white-space: nowrap;
 }
 .recent a[hidden] { display: none; }
-.recent a:first-child { border-color: var(--action-border); }
-.recent a:is(:hover, :focus-visible) { border-color: var(--accent-nav); background: var(--bg-elevated); }
-.recent img { grid-area: 1 / 1 / 3 / 2; inline-size: 100%; block-size: 74px; object-fit: cover; }
+.recent a:is(:hover, :focus-visible) { background: var(--bg-elevated); }
+.recent a:is(:hover, :focus-visible)::after { border-color: var(--accent-nav); }
+.recent img { grid-area: 1 / 1 / 3 / 2; inline-size: 100%; block-size: 76px; object-fit: cover; }
 .recent b { grid-column: 2; align-self: end; overflow: hidden; text-overflow: ellipsis; font-weight: inherit; }
 .recent span { grid-column: 2; color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 570; overflow: hidden; text-overflow: ellipsis; }
-.recent a:first-child span::before {
-  content: "이어보기";
-  margin-inline-end: 8px;
-  padding: 1px 9px;
-  border: 1px solid var(--action-border);
-  background: var(--action);
-  color: #fff;
-  font-weight: 700;
-}
 .recent button {
   flex: none;
   inline-size: 34px;
@@ -686,29 +712,36 @@ footer a:hover { text-decoration: underline; }
   display: grid;
   place-items: center;
   position: absolute;
-  top: 1px;
-  right: 1px;
+  z-index: 4;
+  top: 6px;
+  right: 6px;
   padding: 0;
-  width: 40px;
-  height: 40px;
-  background: #000a;
-  color: var(--ink-primary);
+  width: 44px;
+  height: 44px;
+  background: none;
+  color: #fff;
   border: 0;
-  font-size: 25px;
-  line-height: 1;
   cursor: pointer;
 }
-.save-guide:is(:hover,:focus-visible,[aria-pressed=true]) {
-  background: var(--bg-rail);
-  color: var(--accent-goal);
+/* 상자 없이 별만 올린다. 밝은 그림에서도 보이게 그림자를 깐다. */
+.save-guide::before {
+  content: "";
+  inline-size: calc(20px / var(--page-scale));
+  block-size: calc(20px / var(--page-scale));
+  background: currentColor;
+  mask: var(--star) center / contain no-repeat;
 }
+.save-guide { filter: drop-shadow(0 0 3px #000c) drop-shadow(0 1px 1px #000); }
+.save-guide[aria-pressed=true]::before { mask-image: var(--star-on); }
+.save-guide:is(:hover,:focus-visible,[aria-pressed=true]) { color: var(--accent-goal); }
 .resume-guide {
   position: absolute;
-  inset: 1px auto auto 1px;
+  z-index: 4;
+  inset: 12px auto auto 12px;
   display: flex;
   align-items: center;
-  min-height: 40px;
-  padding-inline: 12px;
+  min-height: 32px;
+  padding-inline: 10px;
   font-size: 1rem;
   font-weight: 670;
   text-decoration: none;
@@ -720,7 +753,7 @@ footer a:hover { text-decoration: underline; }
 /* 이어보기가 분류 아래 줄로 내려가면 왼쪽부터 놓는다. */
 @media (max-width: 1279.98px) {
   .recent:not([hidden]) { flex-basis: 100%; }
-  #recent-links { justify-content: flex-start; }
+  .recent:not([hidden]) { justify-content: flex-start; }
 }
 /* 메뉴 항목이 검색창에 가리지 않게 검색창만 줄인다. */
 @media (min-width: 738.02px) {
@@ -731,10 +764,9 @@ footer a:hover { text-decoration: underline; }
 }
 @media (max-width: 1000px) {
   .kind-group { gap: 10px 18px; }
-  .kind-group .sort-btn { font-size: 1.125rem; gap: 6px; }
-  .kind-group svg { inline-size: 36px; block-size: 42px; }
-  .kind-group .sort-btn[aria-pressed=true] { font-size: 2.25rem; }
-  .kind-group [aria-pressed=true] svg { inline-size: 58px; block-size: 68px; }
+  .kind-group { min-block-size: 0; }
+  .kind-group .sort-btn { font-size: 1.3125rem; gap: 9px; }
+  .kind-group svg { inline-size: calc(42px / var(--page-scale)); block-size: calc(49px / var(--page-scale)); }
   /* 단추 이름은 화면 읽기 프로그램에 남긴다. */
   .site-nav form > button { gap: 0; font-size: 0; }
 }
@@ -771,7 +803,7 @@ footer a:hover { text-decoration: underline; }
     margin-top: 0;
   }
   @media (min-width: 1296px) {
-    [data-theme="orbit"] .hub-main:has(.info-toggle[aria-pressed=true]) #raids .guide-item .raid-media {
+    [data-theme="orbit"] .hub-main:has(.info-toggle[aria-pressed=true]) :is(#raids, #dungeons, #pinnacle, #missions) .guide-item .raid-media {
       height: clamp(180px, calc(18vh / var(--page-scale)), 300px);
     }
   }

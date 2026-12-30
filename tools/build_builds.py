@@ -128,6 +128,17 @@ for h, d in ITEM.items():
     if d["inventory"].get("bucketTypeHash") == 1506418338 and name_of(d) and len((d.get("sockets") or {}).get("socketEntries", [])) >= 7:
         ARTIFACT[name_of(d)] = (h, [[str(p["plugItemHash"]) for p in PLUGSET.get(str(e.get("reusablePlugSetHash")), {}).get("reusablePlugItems", [])] for e in d["sockets"]["socketEntries"]])
 SET = {s["displayProperties"]["name"]: h for h, s in SETS.items()}
+
+
+def page_data(path):
+    """먼저 만든 도감 자료(window.X=…;)를 읽는다."""
+    text = open(os.path.join(ROOT, path), encoding="utf-8").read()
+    return json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+
+
+# 세트 조각 그림(직업별 머리·팔·가슴·다리·직업 아이템)과 경이 방어구가 차지하는 부위
+SET_LOOK = {str(s["h"]): s["i"] for s in page_data("armor/data.js")["sets"]}
+EXO_SLOT = {a["n"]: a["s"] for a in page_data("exotic-armor/data.js")["items"]}
 for n in list(SET):
     SET.setdefault(re.sub(r"\s*세트$", "", n), SET[n])
 
@@ -233,13 +244,17 @@ def build(b):
         out["ex"].append(e)
 
     out["set"] = []
+    # 첫 경이가 차지한 부위를 뺀 네 칸에 세트를 차례로 입힌다
+    worn = EXO_SLOT.get(b["exotic"][0]["n"], 4) if b["exotic"] else 4
+    free = [i for i in range(5) if i != worn]
     for n, cnt in b.get("sets", []):
         if n not in SET or cnt not in (2, 4):
             errs.append(f"방어구 세트 '{n}' {cnt} 없음 → {similar(n, SET)}")
         else:
             # 세트 표와 같은 이름을 쓴다. 수량 뒤에 ‘세트’를 따로 붙인다.
             label = SETS[SET[n]]["displayProperties"]["name"].removesuffix(" 세트")
-            out["set"].append([int(SET[n]), cnt, label])
+            out["set"].append([int(SET[n]), cnt, label, [SET_LOOK[str(SET[n])][c][i][1] for i in free[:cnt]]])
+            free = free[cnt:]
     if sum(s[1] for s in out["set"]) > 4 or len({s[0] for s in out["set"]}) != len(out["set"]):
         errs.append("경이를 제외한 네 부위에 맞는지, 중복된 세트가 있는지 확인")
     out["mods"] = []

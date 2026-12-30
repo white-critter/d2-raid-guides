@@ -162,6 +162,8 @@
 
   function audit(win) {
     const doc = win.document;
+    // 나타나는 중인 글자를 흐린 글자로 세지 않게 움직임을 끝까지 돌려 놓는다.
+    for (const a of doc.getAnimations()) try { a.finish(); } catch { a.cancel(); }
     const iw = win.innerWidth;
     const out = { iw, ih: win.innerHeight, docH: doc.documentElement.scrollHeight, overflowX: doc.documentElement.scrollWidth - iw };
     const small = {}, contrast = {}, clipped = {}, narrow = {}, offscreen = {}, tap = {}, tight = {};

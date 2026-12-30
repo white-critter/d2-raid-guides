@@ -16,6 +16,7 @@ info.setAttribute("aria-pressed", String(read("d2_hub_info", false) === true));
 info.addEventListener("click", () => {
   const show = info.getAttribute("aria-pressed") !== "true";
   info.setAttribute("aria-pressed", String(show));
+  settle();
   save("d2_hub_info", show);
 });
 
@@ -126,8 +127,13 @@ function order(next) {
   label();
 }
 
+// 목록이 바뀔 때 툭 끊기지 않게 짧게 떠오르게 한다. 움직임 줄이기를 켠 사람에게는 바로 보인다.
+function settle() {
+  window.D2Site?.rise(panels.find(p => p.id === kind).el);
+}
 function selectKind(next, group = "all") {
   show(next, group);
+  settle();
   const sub = group === "all" ? "" : "/" + group;
   history.replaceState(null, "", kind === "raids" ? location.pathname + location.search : `#${kind}${sub}`);
 }
@@ -151,6 +157,7 @@ document.addEventListener("keydown", event => {
 });
 sortBtns.forEach((b) => b.addEventListener("click", () => {
   order(b.dataset.sort);
+  settle();
   save("d2_hub_sort", sort);
 }));
 const savedOrder = read("d2_hub_sort", "");
@@ -200,6 +207,29 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollTo({ top, behavior: "instant" });
   });
 }, { once: true });
+
+// 누른 카드의 그림이 그대로 커지며 공략 맨 위 그림이 되고, 돌아올 때는 제자리로 줄어든다.
+// 화면 전환을 지원하지 않는 브라우저에서는 이 이벤트가 오지 않아 평소처럼 바로 넘어간다.
+let opened;
+function carry(transition, picture) {
+  if (!picture) return;
+  picture.style.viewTransitionName = "guide-hero";
+  transition.finished.finally(() => { picture.style.viewTransitionName = ""; });
+}
+document.addEventListener("click", event => { opened = event.target.closest(".raid-card"); });
+addEventListener("pageswap", event => {
+  const url = event.activation?.entry?.url;
+  // 특정 구간으로 바로 가면 공략 맨 위 그림이 화면에 없다.
+  if (event.viewTransition && opened && url && !new URL(url).hash) carry(event.viewTransition, opened.querySelector(".raid-media"));
+});
+addEventListener("pagereveal", event => {
+  const from = window.navigation?.activation?.from?.url;
+  if (!event.viewTransition || !from) return;
+  const path = new URL(from).pathname;
+  const back = panels.find(p => p.id === kind).cards.find(x => !x.item.hidden && x.card.pathname === path);
+  const box = back?.card.querySelector(".raid-media").getBoundingClientRect();
+  if (box && box.top < innerHeight && box.bottom > 0) carry(event.viewTransition, back.card.querySelector(".raid-media"));
+});
 
 // 저장소에는 식별자만 남기고 링크와 이름은 현재 배포본에서 가져온다.
 const favorites = document.querySelector(".favorites");
@@ -261,8 +291,8 @@ function secretFilters() {
     reset.disabled = !field.value && selected === "all";
     clearTimeout(timer);
     timer = setTimeout(() => {
-      count.textContent = [weapons && "무기 " + weapons + "종", armor && "방어구 공략 " + armor + "개",
-        hits.length && "일반 획득 " + hits.length + "종"].filter(Boolean).join(" · ") || "검색 결과 없음";
+      count.textContent = [weapons && "무기 " + weapons + "개", armor && "방어구 " + armor + "개",
+        hits.length && "일반 획득 " + hits.length + "개"].filter(Boolean).join(" · ") || "검색 결과 없음";
     }, 180);
   }
   function updateSources() {
@@ -290,7 +320,7 @@ function secretFilters() {
     press(buttons, "route", selected);
     filter();
   });
-  reset.addEventListener("click", () => {
+  for (const button of [reset, empty.querySelector("button")]) button.addEventListener("click", () => {
     field.value = "";
     selected = "all";
     press(buttons, "route", selected);
@@ -298,6 +328,11 @@ function secretFilters() {
     filter();
   });
   controls.hidden = false;
+  for (const button of buttons) {
+    const total = document.createElement("small");
+    total.textContent = secrets.filter(x => button.dataset.route === "all" || routeFor(x) === button.dataset.route).length;
+    button.append(total);
+  }
   updateSources();
   window.addEventListener("pageshow", filter);
   return updateSources;
@@ -322,7 +357,6 @@ function renderFavorites() {
   favoriteLinks.replaceChildren();
   for (const x of cards) {
     const active = saved.has(x.key) || (x.other && saved.has(x.other));
-    x.star.textContent = active ? "★" : "☆";
     x.star.setAttribute("aria-pressed", String(Boolean(active)));
     if (saved.has(x.key)) {
       const url = new URL(x.card.href);
@@ -334,7 +368,7 @@ function renderFavorites() {
     favoriteLinks.append(D2Search.link(gear));
   }
   document.getElementById("favorite-count").textContent = favoriteLinks.childElementCount;
-  if (!favoriteLinks.childElementCount) favoriteLinks.textContent = "공략·장비·빌드의 ☆을 누르거나 정신 조합을 저장해 보세요.";
+  if (!favoriteLinks.childElementCount) favoriteLinks.textContent = "공략·장비·빌드의 별을 누르거나 정신 조합을 저장해 보세요.";
 }
 for (const x of cards) x.star.addEventListener("click", () => {
   const on = !(saved.has(x.key) || saved.has(x.other));

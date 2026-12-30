@@ -14,12 +14,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="/d2-raid-guides/assets/theme.css?v=20261230a" />
-  <link rel="stylesheet" href="/d2-raid-guides/assets/guide.css?v=20261230a" />
-  <link rel="stylesheet" href="/d2-raid-guides/assets/site.css?v=20261230a" />
-  <!-- 그림이 없는 화면이라 공통 '그림 고정' 단추는 감춘다. -->
-  <style>.topbar-brand .picture-pick { display: none; }</style>
-  <script src="/d2-raid-guides/assets/site.js?v=20261230a" defer></script>
+  <link rel="stylesheet" href="/d2-raid-guides/assets/theme.css?v=20261230b" />
+  <link rel="stylesheet" href="/d2-raid-guides/assets/guide.css?v=20261230b" />
+  <link rel="stylesheet" href="/d2-raid-guides/assets/site.css?v=20261230b" />
+  <style>
+    .topbar-nav { border-block-end: 0; }
+    .lost { inline-size: min(100%, 1240px); margin-inline: auto; padding-block: clamp(40px, 9vh, 110px); }
+    .lost h1 { margin: 0 0 14px; font-size: clamp(2.25rem, 1.6rem + 1.6vw, 3.25rem); font-weight: 820; letter-spacing: -.045em; }
+    .lost > p { max-inline-size: 46em; margin: 0 0 30px; font-size: 1.1875rem; color: var(--ink-secondary); }
+    .lost h2 { margin: 34px 0 12px; font-size: 1.125rem; color: var(--ink-muted); }
+    .lost ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .lost li a { display: block; padding: 18px 20px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--ink-primary); font-size: 1.1875rem; font-weight: 700; text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
+    .lost li a:is(:hover, :focus-visible) { border-color: var(--accent-nav); background: var(--bg-elevated); }
+    .lost button { padding: 11px 22px; border: 1px solid var(--accent-nav); background: var(--accent-nav); color: var(--on-accent); font: inherit; font-size: 1.125rem; font-weight: 750; cursor: pointer; }
+  </style>
+  <script>setTimeout(() => { for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
+  <script src="/d2-raid-guides/assets/site.js?v=20261230b" defer blocking="render"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -28,17 +38,28 @@
 <a class="site-mark" href="/d2-raid-guides/" aria-label="처음 화면"></a>
 <nav class="site-menu" aria-label="사이트 메뉴"><a href="/d2-raid-guides/">공략</a><a href="/d2-raid-guides/weapons/">무기·퍽</a><a href="/d2-raid-guides/armor/">방어구 세트</a><a href="/d2-raid-guides/exotic-armor/">경이 방어구</a><a href="/d2-raid-guides/builds/">빌드</a><a href="/d2-raid-guides/beginner/">뉴비 가이드</a></nav>
 </div>
-    <div class="topbar-inner">
-      <div class="topbar-brand">
-        <a href="/d2-raid-guides/" class="hub-back-link">← 목록</a>
-        <strong class="topbar-title">공략 모음</strong>
-      </div>
-    </div>
   </header>
   <main id="main-content" class="main-content" tabindex="-1">
-    <section class="card section-block">
-      <h1>찾는 공략이 없습니다</h1>
-      <p>주소가 바뀌었거나 잘못 입력됐습니다. <a href="/d2-raid-guides/">공략 목록</a>에서 다시 찾거나 위의 통합 검색으로 공략·장비 이름을 찾아보세요.</p>
+    <section class="lost">
+      <h1>찾는 화면이 없습니다</h1>
+      <p>주소가 바뀌었거나 잘못 입력됐습니다. 이름으로 찾거나 아래 목록에서 골라 주세요.</p>
+      <button type="button" onclick="D2Site.openSearch()">공략·장비 이름으로 찾기</button>
+      <h2>공략</h2>
+      <ul>
+        <li><a href="/d2-raid-guides/">레이드</a></li>
+        <li><a href="/d2-raid-guides/#dungeons">던전</a></li>
+        <li><a href="/d2-raid-guides/#pinnacle">최고급 작전</a></li>
+        <li><a href="/d2-raid-guides/#missions">경이 임무</a></li>
+        <li><a href="/d2-raid-guides/#secrets">숨겨진 경이</a></li>
+      </ul>
+      <h2>장비와 빌드</h2>
+      <ul>
+        <li><a href="/d2-raid-guides/weapons/">무기·퍽 도감</a></li>
+        <li><a href="/d2-raid-guides/armor/">방어구 세트</a></li>
+        <li><a href="/d2-raid-guides/exotic-armor/">경이 방어구</a></li>
+        <li><a href="/d2-raid-guides/builds/">빌드 목록</a></li>
+        <li><a href="/d2-raid-guides/beginner/">뉴비 가이드</a></li>
+      </ul>
     </section>
   </main>
 </body>

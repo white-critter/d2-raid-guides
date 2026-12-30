@@ -66,6 +66,12 @@
    * 본문과 요약이 어긋나지 않게 한다. 상단 목차에도 항목을 넣는다.
    */
   function initOverview() {
+    // 전멸이 없다고 적은 줄은 경고처럼 붉게 보이지 않게 구분한다.
+    for (const fact of document.querySelectorAll(".key-fact-wipe")) {
+      const text = fact.querySelector("dd")?.textContent.trim() || "";
+      fact.classList.toggle("is-calm", fact.querySelector("dt")?.textContent.trim() !== "전멸" ||
+        /^(전멸기 없음|(전멸|팀 전멸) 조건은? ?없음|제한 시간 전멸은 없음|일반 난이도에 알려진 제한 시간은 없음|퍼즐에는 제한 시간이 없음)/.test(text));
+    }
     const hero = document.querySelector("main > .hero-card");
     const encounters = Array.from(document.querySelectorAll("main > section.encounter-section[id]")).filter(
       (sec) => sec.querySelector(".key-goal")
@@ -110,7 +116,7 @@
 
       if (wipe) {
         const wipeEl = document.createElement("span");
-        wipeEl.className = "overview-wipe";
+        wipeEl.className = "overview-wipe" + (sec.querySelector(".key-fact-wipe").classList.contains("is-calm") ? " is-calm" : "");
         const wipeLabel = document.createElement("span");
         wipeLabel.className = "overview-wipe-label";
         wipeLabel.textContent = sec.querySelector(".key-fact-wipe dt")?.textContent || "전멸";
@@ -165,7 +171,7 @@
 
   /**
    * B. 핵심만 보기 모드
-   * 네임드 섹션에서 핵심 카드·지도·영상·전멸기만 남기고 상세 설명을 접는다.
+   * 네임드 섹션에서 핵심 카드·지도·전멸기만 남기고 상세 설명을 접는다.
    * 선택은 모든 레이드 페이지가 공유한다 (localStorage: d2_guide_focus_mode).
    */
   function initFocusMode() {
@@ -264,7 +270,7 @@
       const firstDetail = Array.from(sec.children).find(
         (el) =>
           !el.matches(
-            ".section-header, .key-card, .diagram-figure, .video-figure, .video-grid, .danger-box, .section-expand-btn"
+            ".section-header, .key-card, .diagram-figure, .danger-box, .section-expand-btn"
           )
       );
       if (!firstDetail) return;
@@ -304,6 +310,7 @@
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         frame.allowFullscreen = true;
         frame.referrerPolicy = "strict-origin-when-cross-origin";
+        facade.closest(".video-figure")?.classList.add("is-playing");
         facade.replaceWith(frame);
         // 누른 단추가 사라지면 초점도 사라져 Space가 본문을 넘긴다. 키보드로 열었을 때 재생 화면으로 옮긴다.
         // 다 불러오기 전에 옮기면 재생 화면 안까지 초점이 들어가지 않는다.
@@ -401,7 +408,7 @@
       '<button type="button" title="이전 그림 (Page Up)" aria-label="이전 그림" aria-keyshortcuts="PageUp">이전</button>' +
       '<span aria-live="polite"></span>' +
       '<button type="button" title="다음 그림 (Page Down)" aria-label="다음 그림" aria-keyshortcuts="PageDown">다음</button></div>' +
-      '<button type="button" class="lightbox-toggle" aria-controls="lightbox-notes">핵심 같이 보기</button>' +
+      '<button type="button" class="lightbox-toggle" aria-controls="lightbox-notes">그림과 핵심</button>' +
       '<button type="button" class="lightbox-copy" title="지금 보는 그림과 버전의 링크 복사">링크 복사</button>';
     header.insertBefore(controls, closeBtn);
     const arrows = controls.firstElementChild;
@@ -418,7 +425,7 @@
       const on = show && !toggle.hidden;
       dialog.classList.toggle("with-notes", on);
       notes.hidden = !on;
-      toggle.textContent = on ? "그림만 보기" : "핵심 같이 보기";
+      toggle.textContent = on ? "그림 보기" : "그림과 핵심";
     }
     toggle.addEventListener("click", () => setNotes(notes.hidden));
     const fileOf = trigger => trigger.querySelector("img")?.src.split("/").pop();
@@ -751,8 +758,8 @@
       const item = document.createElement("a");
       item.href = link.hash;
       const label = document.createElement("span");
-      label.textContent = link.textContent;
-      item.append(label, section?.querySelector("h2")?.textContent || "");
+      label.textContent = section?.querySelector(".section-num")?.textContent.trim() || "구간";
+      item.append(label, section?.querySelector("h2")?.textContent || link.textContent);
       nav.append(item);
     }
     document.body.append(dialog);
