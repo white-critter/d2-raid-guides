@@ -186,29 +186,58 @@
     for (const child of el.children) child.animate([{ opacity: .6 }, {}], { duration: 125, easing: "ease-out" });
   }
   arrive(document);
-  // 링크에 포인터를 올리면 그 문서를 미리 받아 두어 누르자마자 열린다.
-  if (HTMLScriptElement.supports?.("speculationrules")) {
+  // 절약 모드와 느린 연결에서는 사용자가 열지 않은 화면의 요청을 생략한다.
+  const prepare = !navigator.connection?.saveData &&
+    !["slow-2g", "2g", "3g"].includes(navigator.connection?.effectiveType);
+  if (prepare && HTMLScriptElement.supports?.("speculationrules")) {
     const rules = document.createElement("script");
     rules.type = "speculationrules";
     rules.textContent = JSON.stringify({ prefetch: [{ eagerness: "moderate", where: { and: [
       { href_matches: home.pathname + "*" }, { not: { selector_matches: "[target=_blank], a[href^='#']" } }] } }] });
     document.head.append(rules);
   }
-  // 문서 사전 요청에는 공략용 스타일·스크립트가 포함되지 않는다. 첫 공략을 가리킬 때 두 파일만 준비한다.
-  if (hub && !navigator.connection?.saveData && !["slow-2g", "2g"].includes(navigator.connection?.effectiveType)) {
-    function prepareGuide(e) {
-      if (!e.target.closest("a.raid-card, a.resume-guide, #recent-links a, .boss-links a, .pantheon-lead a")) return;
-      document.removeEventListener("pointerover", prepareGuide);
-      document.removeEventListener("focusin", prepareGuide);
-      for (const file of ["guide.css", "guide.js"]) {
-        const hint = document.createElement("link");
-        hint.rel = "prefetch";
-        hint.href = new URL(file + source.search, source).href;
-        document.head.append(hint);
-      }
+  // 문서 사전 요청에는 스타일·스크립트가 빠진다. 메뉴에 잠시 머물 때 첫 화면에 필요한 파일만 준비한다.
+  if (prepare) {
+    // tools/site_nav.py가 각 화면의 머리말에서 생성. 장비 자료와 그림은 페이지를 열 때 받는다.
+    const firstAssets = {
+      "": ["hub.css", "hub.js"],
+      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
+      "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "armor-plan.js", "armor.js"],
+      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "class-judge.js", "exotic-armor.js"],
+      "builds/": ["guide.css", "weapons.css", "builds.css", "builds.js"],
+      "beginner/": ["guide.css", "beginner.css", "guide.js"],
+      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "dim-csv.js", "class-judge.js", "class-items.js"],
+    };
+    const guide = ["guide.css", "guide.js"];
+    const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src]'),
+      el => el.href || el.src));
+    let pending;
+    function intent(event) {
+      const a = event.target.closest?.("a[href]");
+      if (!a || a.origin !== home.origin || !a.pathname.startsWith(home.pathname) ||
+          a.pathname === location.pathname || a.target === "_blank" || a.hasAttribute("download")) return;
+      if (event.relatedTarget instanceof Node && a.contains(event.relatedTarget)) return;
+      const path = a.pathname.slice(home.pathname.length);
+      const files = Object.hasOwn(firstAssets, path) ? firstAssets[path] :
+        path.startsWith("pantheon/") ? [...guide, "pantheon.css", "pantheon.js"] :
+        hub && a.matches(".raid-card, .resume-guide, #recent-links a, #matches a") ? guide : null;
+      if (!files) return;
+      clearTimeout(pending);
+      pending = setTimeout(() => {
+        if (!a.isConnected || !a.matches(":hover, :focus")) return;
+        for (const file of files) {
+          const url = new URL(file + source.search, source).href;
+          if (loaded.has(url)) continue;
+          loaded.add(url);
+          const hint = document.createElement("link");
+          hint.rel = "prefetch";
+          hint.href = url;
+          document.head.append(hint);
+        }
+      }, 90);
     }
-    document.addEventListener("pointerover", prepareGuide, { passive: true });
-    document.addEventListener("focusin", prepareGuide);
+    document.addEventListener("pointerover", intent, { passive: true });
+    document.addEventListener("focusin", intent);
   }
 
   let pins = new Set(records(pinKey));

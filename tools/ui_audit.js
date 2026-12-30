@@ -96,6 +96,19 @@
     function each(selector, test) {
       for (const el of doc.querySelectorAll(selector)) if (visible(el, win)) test(el);
     }
+    // 여섯 분류가 한 줄에 놓이고 문양은 정사각형으로 표시되어야 한다.
+    each(".kind-group", group => {
+      const first = group.querySelector("button[data-kind]");
+      for (const button of group.querySelectorAll("button[data-kind]")) {
+        const icon = button.querySelector("svg");
+        if (win.innerWidth >= 960) compare(button, middle(button) - middle(first));
+        if (!icon) issues.push({ element: sig(button), reason: "분류 문양 누락" });
+        else {
+          compare(icon, rect(icon).width - rect(icon).height);
+          compare(icon, middle(icon) - middle(button));
+        }
+      }
+    });
     // 제목 또는 보상 이름이 길어져도 같은 행의 모든 기준선이 맞아야 한다.
     each(".list-panel:not([hidden]) .grid", (grid) => {
       const scale = grid.currentCSSZoom || rect(grid).width / grid.offsetWidth;
