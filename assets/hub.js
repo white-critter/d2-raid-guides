@@ -1,32 +1,5 @@
 "use strict";
 
-// 도구 이름은 해당 화면으로 이동하고 옆 단추는 바로가기 목록만 연다.
-const menus = document.querySelectorAll(".tool-card button");
-
-function closeMenus() {
-  for (const menu of menus) menu.setAttribute("aria-expanded", "false");
-}
-
-for (const menu of menus) {
-  menu.addEventListener("click", () => {
-    const open = menu.getAttribute("aria-expanded") === "true";
-    closeMenus();
-    menu.setAttribute("aria-expanded", String(!open));
-  });
-}
-document.addEventListener("click", event => {
-  if (!event.target.closest(".tool-grid")) closeMenus();
-});
-document.addEventListener("focusin", event => {
-  // 포인터로 바깥 단추를 누를 때는 클릭이 끝난 뒤에 닫아 좌표가 바뀌지 않게 한다.
-  if (event.target.matches(":focus-visible") && !event.target.closest(".tool-card:has([aria-expanded=true]), .tool-links")) closeMenus();
-});
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-  document.querySelector(".tool-card [aria-expanded=true]")?.focus();
-  closeMenus();
-});
-
 const info = document.querySelector(".info-toggle");
 function read(key, fallback) {
   try {
@@ -164,6 +137,17 @@ kindBtns.forEach((b) => {
   count.textContent = panels.find((p) => p.id === b.dataset.kind).cards.length;
   b.append(count);
   b.addEventListener("click", () => selectKind(b.dataset.kind));
+});
+// 게임 메뉴처럼 Q와 E로 옆 분류로 넘긴다. 한글 입력 상태에서도 같은 자판을 쓴다.
+document.addEventListener("keydown", event => {
+  const step = { KeyQ: -1, KeyE: 1 }[event.code];
+  if (!step || event.isComposing || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
+      event.target.closest("input, textarea, select, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
+  const ids = Object.keys(names);
+  const next = ids[(ids.indexOf(kind) + step + ids.length) % ids.length];
+  selectKind(next);
+  // 단추에 초점이 있었으면 고른 분류로 함께 옮긴다.
+  if (event.target.matches("[data-kind]")) kindBtns.find(b => b.dataset.kind === next).focus();
 });
 sortBtns.forEach((b) => b.addEventListener("click", () => {
   order(b.dataset.sort);
@@ -370,10 +354,13 @@ const recentLinks = document.getElementById("recent-links");
 function fitRecent() {
   const links = Array.from(recentLinks.children);
   for (const link of links) link.hidden = false;
-  const edge = recentLinks.getBoundingClientRect().right + 0.5;
-  for (let i = links.length - 1; i > 0 && links[i].getBoundingClientRect().right > edge; i--) {
-    links[i].hidden = true;
-  }
+  const gap = parseFloat(getComputedStyle(recentLinks).columnGap) || 0;
+  let room = recentLinks.clientWidth + 1;
+  const widths = links.map(link => link.offsetWidth);
+  links.forEach((link, i) => {
+    room -= widths[i] + (i && gap);
+    link.hidden = i > 0 && room < 0;
+  });
 }
 new ResizeObserver(fitRecent).observe(recentLinks);
 document.fonts.ready.then(fitRecent);
@@ -395,7 +382,17 @@ function renderRecent() {
       guide.sections.find(([id]) => id === entry.section);
     const from = entry.secrets ? "secrets" : /^pinnacle(?:\/(?:mission|crawl|onslaught|matchmade))?$/.test(entry.from) ? entry.from : "";
     const path = "./" + entry.slug + "/" + (from ? "?from=" + from : "");
-    recentLinks.append(quickLink(guide.name, path + (tab ? "#" + tab[0] : ""), tab?.[1] || "처음"));
+    const link = quickLink("", path + (tab ? "#" + tab[0] : ""), tab?.[1] || "처음");
+    const name = document.createElement("b");
+    name.textContent = guide.name;
+    link.prepend(name);
+    // 숨겨진 경이는 무기마다 카드가 따로 있어, 읽던 구간의 카드 그림을 먼저 찾는다.
+    const picture = (shortcut || cards.find(x => x.card.pathname === link.pathname))?.card.querySelector("img");
+    const img = document.createElement("img");
+    img.src = picture ? picture.src : "./assets/cards/beginner_hero.webp";
+    img.alt = "";
+    link.prepend(img);
+    recentLinks.append(link);
     if (recentLinks.childElementCount === 3) break;
   }
   recent.hidden = !recentLinks.childElementCount;

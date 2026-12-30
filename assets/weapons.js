@@ -120,6 +120,11 @@
       .map(([v, text, icon]) =>
         `<button type="button" class="fchip" data-f="${name}" data-v="${esc(v)}" aria-pressed="${S[name] === v}">${icon ? img(icon, 16, false) : ""}${esc(text)}</button>`)
       .join("")}</div></div>`;
+  // 눌러서 펴는 조건 묶음. 줄을 새로 그려도 펴 둔 것은 그대로 둔다.
+  let openMenu = "";
+  const menu = (name, label, value, groups) =>
+    `<details class="fmenu" data-menu="${name}"${openMenu === name ? " open" : ""}><summary class="fchip${value ? " is-set" : ""}">${label}${
+      value || name === "ty" ? ` <b>${esc(value || "전체")}</b>` : ""}</summary><div class="fmenu-panel">${groups}</div></details>`;
   const drawFilters = () => {
     if (S.t === "m") return drawVaultBar();
     const all = ["", "전체"];
@@ -134,12 +139,13 @@
     $("filters").innerHTML =
       S.t === "w"
         ? (p ? `<button type="button" class="fchip fchip-perk" data-clear-perk>‘${esc(p.n)}’ 붙는 무기만 보는 중 ✕</button>` : "") +
-          chips("ty", "무기군", [all, ...D.types.map((t) => [t, t])]) +
+          menu("ty", "무기군", S.ty, chips("ty", "무기군", [all, ...D.types.map((t) => [t, t])])) +
           chips("el", "원소", [all, ...Object.entries(D.el).map(([k, n]) => [k, n, D.eli[k]])]) +
-          chips("am", "탄약", [all, ...Object.entries(D.am)]) +
           chips("g", "등급", gr) +
-          chips("k", "종류", [all, ["l", "전설"], ["x", "경이"]]) +
-          chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]]) + finder
+          chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]]) +
+          menu("more", "탄약·종류", [D.am[S.am], { l: "전설", x: "경이" }[S.k]].filter(Boolean).join(", "),
+            chips("am", "탄약", [all, ...Object.entries(D.am)]) +
+            chips("k", "종류", [all, ["l", "전설"], ["x", "경이"]])) + finder
         : (S.focus ? '<button type="button" class="fchip fchip-perk" data-clear-focus>선택한 퍽만 보는 중 ✕</button>' : "") +
           chips("tag", "용도", [all, ...TAGS.map((t) => [t, t])]) +
           chips("g", "등급", gr) +
@@ -265,7 +271,7 @@
   };
   let listSig = null;
   let alternate = -1;
-  const drawList = (list, emptyHtml) => {
+  const drawList = (list, emptyHtml, open = S.w) => {
     const perk = perkByEn.get(S.p);
     const sig = [S.p, S.p3, S.p4, S.s, list.length ? list.map(r => r.versions.map(v => v.h).join(".")).join() : emptyHtml].join("|");
     const rowLink = ({ w, versions, first }, v = first) => {
@@ -283,7 +289,7 @@
         : `<li>${emptyHtml}</li>`;
       $("list").scrollTop = 0;
     }
-    const cur = byHash.get(S.w);
+    const cur = byHash.get(open);
     const at = cur ? list.findIndex(r => r.w === cur[0]) : -1;
     // 상세에서 바꾼 버전과 목록의 등급·주소를 맞춘다. 다른 무기로 가면 원래 행으로 복원한다.
     if (alternate >= 0 && alternate !== at) $("list").children[alternate].innerHTML = rowLink(list[alternate]);
@@ -291,8 +297,8 @@
     $("list").querySelector("[aria-current]")?.removeAttribute("aria-current");
     if (at >= 0) {
       const li = $("list").children[at];
-      if (li.firstElementChild.dataset.w !== S.w) li.innerHTML = rowLink(list[at], cur[0].v[cur[1]]);
-      if (list[at].first.h !== S.w) alternate = at;
+      if (li.firstElementChild.dataset.w !== open) li.innerHTML = rowLink(list[at], cur[0].v[cur[1]]);
+      if (list[at].first.h !== open) alternate = at;
       li.firstElementChild.setAttribute("aria-current", "true");
       D2Site.revealRow($("list"));
     }
@@ -875,7 +881,7 @@
   let perksSig = null;
   singleColumn.addEventListener("change", () => {
     perksSig = null;
-    if (S.t === "p") render();
+    if (S.t === "p" || (S.t === "w" && !S.w)) render();
   });
   function render(searchChanged = false) {
     clearTimeout(detailTimer); // 밀려 있던 옛 상세가 새 화면을 덮지 않게 한다
@@ -928,13 +934,16 @@
         history.replaceState(null, "", toUrl(S));
       }
       $("status").textContent = `무기 ${ws.length}종${S.s === "g" && !S.ty && !S.q && ws.length ? ". 등급은 같은 무기군끼리만 비교하세요" : ""}`;
-      drawList(ws, empty("무기가", "퍽", S.q ? ps.length : 0, "p"));
-      const hit = byHash.get(S.w);
-      const sig = hit ? [S.w, S.p, S.p3, S.p4, selected.versions.map(v => v.h)].join("|") : ws.length ? "help" : "empty";
+      // 넓은 창에서 고른 무기가 없으면 맨 앞 무기를 펴 둔다. 고른 것은 아니므로 주소와 제목은 그대로 둔다.
+      const open = S.w || (!singleColumn.matches && ws[0]?.first.h) || "";
+      if (!S.w && open) selected = ws[0];
+      drawList(ws, empty("무기가", "퍽", S.q ? ps.length : 0, "p"), open);
+      const hit = byHash.get(open);
+      const sig = hit ? [open, S.p, S.p3, S.p4, selected.versions.map(v => v.h)].join("|") : ws.length ? "help" : "empty";
       if (sig !== detailSig) {
         // 같은 무기·버전·조합을 다시 그릴 때(붙는 무기 보기, 뒤로 가기)는 읽던 자리를 지킨다
         const [w0, , a0, b0] = (detailSig || "").split("|");
-        const top = hit && w0 === S.w && a0 === S.p3 && b0 === S.p4 ? $("dex-detail").scrollTop : 0;
+        const top = hit && w0 === open && a0 === S.p3 && b0 === S.p4 ? $("dex-detail").scrollTop : 0;
         const draw = () => {
           detailSig = sig;
           if (hit) {
@@ -949,7 +958,7 @@
         if (searchChanged && hit && detailSig !== null) detailTimer = setTimeout(draw, 120);
         else draw();
       }
-      document.title = `${hit ? `${hit[0].n} | ` : ""}무기·퍽 도감 | 데스티니 가디언즈`;
+      document.title = `${S.w ? `${hit[0].n} | ` : ""}무기·퍽 도감 | 데스티니 가디언즈`;
     } else {
       $("status").textContent = `퍽 ${ps.length}종`;
       const sig = ps.length ? ps.map((p) => p.id).join() : `없음 ${S.q}`;
@@ -998,8 +1007,10 @@
     else if (d.f) {
       // 켜진 칸을 다시 누르면 꺼진다. 줄을 새로 그리므로 초점을 되돌려 준다.
       const key = `[data-f="${d.f}"][data-v="${CSS.escape(d.v)}"]`;
+      if (d.f === "ty") openMenu = "";
       go({ [d.f]: S[d.f] === d.v ? DEFAULTS[d.f] : d.v });
-      document.querySelector(key)?.focus();
+      const chip = document.querySelector(key);
+      (chip?.closest("details:not([open])")?.firstElementChild || chip)?.focus();
     } else if (d.ver) {
       go({ w: d.ver });
       document.querySelector(`[data-ver="${d.ver}"]`)?.focus();
@@ -1020,6 +1031,42 @@
       go({ ...DEFAULTS, t: d.viewGo, q: S.q, w: S.w }, true);
       $("q").focus();
     } else if (d.view && d.view !== S.t) go({ t: d.view, g: "", focus: "", m: "" }, true);
+  });
+  // 펴 둔 조건은 하나만 두고, 바깥을 누르거나 초점이 나가거나 Esc를 누르면 접는다.
+  $("filters").addEventListener("toggle", (ev) => {
+    const name = ev.target.dataset.menu;
+    if (!name || !ev.target.isConnected) return;
+    if (ev.target.open) {
+      openMenu = name;
+      for (const other of $("filters").querySelectorAll("details[open]")) if (other !== ev.target) other.open = false;
+      fitMenu();
+    } else if (openMenu === name) openMenu = "";
+  }, true);
+  // 펼친 묶음이 창 오른쪽을 넘으면 넘은 만큼 왼쪽으로 당긴다.
+  const fitMenu = () => {
+    const panel = $("filters").querySelector("details[open] > .fmenu-panel");
+    if (!panel) return;
+    panel.style.insetInlineStart = "";
+    const over = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+    if (over > 0) panel.style.insetInlineStart = `calc(${-over}px / var(--page-scale))`;
+  };
+  addEventListener("resize", fitMenu);
+  const closeMenu = () => {
+    openMenu = "";
+    const menu = $("filters").querySelector("details[open]");
+    if (menu) menu.open = false;
+    return menu;
+  };
+  document.addEventListener("pointerdown", (ev) => { if (!ev.target.closest(".fmenu")) closeMenu(); });
+  $("filters").addEventListener("focusout", (ev) => {
+    if (ev.relatedTarget && ev.target.isConnected && !ev.relatedTarget.closest(".fmenu")) closeMenu();
+  });
+  $("filters").addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    const menu = closeMenu();
+    if (!menu) return;
+    ev.preventDefault();
+    menu.firstElementChild.focus();
   });
   $("q").addEventListener("input", () => go({ q: $("q").value, focus: "", ...(S.t === "m" ? { m: "" } : {}) }));
   $("q").addEventListener("keydown", (ev) => {

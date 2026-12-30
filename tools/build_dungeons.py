@@ -32,6 +32,10 @@ from html.parser import HTMLParser
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))  # -I로 실행하면 이 폴더를 찾지 않는다.
+import card_images
+import site_nav
+
 MISSION = "--missions" in sys.argv
 PINNACLE = "--pinnacle" in sys.argv
 if MISSION and PINNACLE:
@@ -41,9 +45,9 @@ KIND = "최고급 작전" if PINNACLE else "경이 임무" if MISSION else "던�
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261224b"
-GUIDE_CSS_VER = "20261229a"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
-GUIDE_JS_VER = "20261224b"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+VER = "20261230a"
+GUIDE_CSS_VER = "20261230a"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
+GUIDE_JS_VER = "20261230a"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 # blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다.
 # 스크립트가 늦거나 멈춰도 3초 뒤에는 모든 브라우저에서 본문을 보인다.
 GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); '
@@ -781,7 +785,7 @@ class Page:
 <meta name="color-scheme" content="dark" />
 <title>{self.name} {kind} 공략 — 데스티니 가디언즈</title>
 <meta name="description" content="{desc}" />
-<meta name="theme-color" content="#0c1021" />
+<meta name="theme-color" content="#0c0d10" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
 <meta property="og:title" content="{self.name} {kind} 공략 — 데스티니 가디언즈" />
@@ -806,6 +810,7 @@ class Page:
 <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
 <header class="topbar-nav">
+{site_nav.header(f"{GROUP}/{slug}/")}
 <div class="topbar-inner">
 <div class="topbar-brand">
 <a href="../../#{'secrets' if slug in SECRET_SLUGS else GROUP}" class="hub-back-link">← 목록</a>
@@ -863,10 +868,7 @@ class Page:
 
 
 def hub_card(href, name, image, alt, score, card, chips, ops_type="", matchmade=False):
-    from PIL import Image
-
-    with Image.open(os.path.join(ROOT, image)) as im:
-        w, h = im.size
+    image, w, h = card_images.card(image)
     word = "쉬움" if score <= 4 else "보통" if score <= 6 else "어려움" if score <= 8 else "매우 어려움"
     bars = "".join('<i class="on"></i>' if i < score else "<i></i>" for i in range(10))
     attrs = f' data-ops-type="{ops_type}"' if ops_type else ""

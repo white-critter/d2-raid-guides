@@ -238,7 +238,7 @@
   // 붙어 있는 거르기 줄 높이만큼 이동 위치를 내린다
   new ResizeObserver(() => document.body.style.setProperty("--filters-h", `${$("filters").offsetHeight}px`)).observe($("filters"));
   // 상단 바는 좁은 창에서 두 줄이 된다. 거르기 줄이 그 바로 밑에 붙도록 실제 높이를 넣는다
-  const bar = document.querySelector(".topbar-nav");
+  const bar = document.querySelector(".topbar-inner"); // 맨 위 메뉴는 스크롤하면 밀려나고 이 줄만 붙는다
   let barH = 0;
   let aligned = false;
   // 주소에 이동할 곳(#all, #s번호)이 붙어 열리면 브라우저가 바 높이를 재기 전 값으로 먼저 이동한다.

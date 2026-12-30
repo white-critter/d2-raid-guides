@@ -73,8 +73,7 @@
   .ea .dex-count { display: flex; justify-content: space-between; align-items: center; padding-inline-end: 6px; }
   .ea .dex-count b { color: var(--ink-primary); font-variant-numeric: tabular-nums; }
   .ea .dex-count select { min-block-size: 33px; font-size: 0.96875rem; background: var(--bg-rail); }
-  .ea .dex-item[aria-current] { border-color: var(--accent-goal); background: var(--accent-goal-soft); }
-  .ea .dex-item[aria-current] strong, .ea-saved { color: var(--accent-goal); }
+  .ea-saved { color: var(--accent-goal); }
   .ea-tally {
     grid-area: 1 / 3 / 3 / 4;
     color: var(--accent-nav);
@@ -115,7 +114,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, var(--bg-surface) 0%, #191f35e0 18%, #191f3566 43%, transparent 60%);
+    background: linear-gradient(to right, var(--bg-surface) 0%, color-mix(in srgb, var(--bg-surface) 88%, transparent) 18%, color-mix(in srgb, var(--bg-surface) 40%, transparent) 43%, transparent 60%);
   }
   .ea-photo span {
     position: absolute;
@@ -131,7 +130,7 @@
     padding: 7px 11px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    background: #0c1021d9;
+    background: #0c0d10e0;
   }
   .ea-photo:hover span { background: var(--bg-elevated); border-color: var(--accent-nav); }
   .ea :is(.ea-actions, .ea-photo) svg {
@@ -484,7 +483,7 @@
     background: var(--bg-rail);
     overscroll-behavior: contain;
   }
-  .ea dialog::backdrop { background: #040612cf; }
+  .ea dialog::backdrop { background: #000000b8; }
   .ea-bar {
     position: sticky;
     inset-block-start: 0;

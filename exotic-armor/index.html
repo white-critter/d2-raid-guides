@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark" />
   <title>경이 방어구 도감 | 데스티니 가디언즈</title>
   <meta name="description" content="데스티니 가디언즈 타이탄·헌터·워록 경이 방어구를 부위와 쓰임별로 찾으세요. 착용 모습, 고유 특성 수치, 획득처와 빌드, 경이 직업 아이템의 상황별 추천 정신 조합을 함께 봅니다." />
-  <meta name="theme-color" content="#0c1021" />
+  <meta name="theme-color" content="#0c0d10" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="데스티니 가디언즈 공략 모음" />
   <meta property="og:title" content="경이 방어구 도감" />
@@ -21,23 +21,26 @@
   <link rel="preconnect" href="https://www.bungie.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261229a" />
-  <link rel="stylesheet" href="../assets/guide.css?v=20261229a" />
-  <link rel="stylesheet" href="../assets/weapons.css?v=20261229a" />
-  <link rel="stylesheet" href="../assets/exotic-armor.css?v=20261229a" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261229a" />
-  <script src="../assets/site.js?v=20261224b" defer></script>
-  <script src="../assets/gear-links.js?v=20261223f" defer></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/guide.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/weapons.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/exotic-armor.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261230a" />
+  <script src="../assets/site.js?v=20261230a" defer></script>
+  <script src="../assets/gear-links.js?v=20261230a" defer></script>
   <script src="./data.js?v=20261223h" defer></script>
-  <script src="../assets/class-judge.js?v=20261223e" defer></script>
-  <script src="../assets/exotic-armor.js?v=20261224b" defer></script>
+  <script src="../assets/class-judge.js?v=20261230a" defer></script>
+  <script src="../assets/exotic-armor.js?v=20261230a" defer></script>
 </head>
 <body class="dex ea">
   <a href="#detail" class="skip-link">선택한 방어구로 바로가기</a>
   <header class="topbar-nav">
+<div class="site-nav">
+<a class="site-mark" href="../" aria-label="처음 화면"></a>
+<nav class="site-menu" aria-label="사이트 메뉴"><a href="../">공략</a><a href="../weapons/">무기·퍽</a><a href="../armor/">방어구 세트</a><a href="../exotic-armor/" aria-current="page">경이 방어구</a><a href="../builds/">빌드</a><a href="../beginner/">뉴비 가이드</a></nav>
+</div>
     <div class="topbar-inner">
       <div class="topbar-brand">
-        <a href="../" class="hub-back-link">← 목록</a>
         <h1 class="topbar-title">경이 방어구 도감</h1>
       </div>
       <!-- 직업·부위·쓰임 단추는 불러오는 동안 줄 수가 바뀌지 않게 미리 적는다. 이름은 exotic-armor.js의 filterButtons()가 만드는 것과 같게 둔다. -->
@@ -51,12 +54,9 @@
         <label class="visually-hidden" for="q">방어구 이름·특성·효과 검색</label>
         <input id="q" type="search" placeholder="이름·특성·효과 검색 (초성 가능)" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="list" aria-keyshortcuts="/" />
       </search>
-      <nav class="topbar-links" aria-label="도움말과 다른 도구">
+      <nav class="topbar-links" aria-label="도움말과 내 아이템">
         <button class="hub-back-link" id="open-help" type="button" aria-haspopup="dialog">보는 법·출처</button>
         <a href="./mine/" class="hub-back-link ea-mine-link">직업 아이템 판정</a>
-        <a href="../weapons/" class="hub-back-link">무기·퍽</a>
-        <a href="../armor/" class="hub-back-link">방어구 세트</a>
-        <a href="../builds/" class="hub-back-link">빌드</a>
       </nav>
     </div>
   </header>
