@@ -391,6 +391,7 @@
     links()[1].dispatchEvent(new win.MouseEvent("click", { ctrlKey: true, bubbles: true, cancelable: true }));
     if (win.document.querySelector(".is-opening")) errors.push("새 탭 선택 표시");
     const visited = [];
+    let hitTests = 0;
     for (let step = 1; step <= paths.length; step++) {
       const i = step % paths.length;
       const link = links()[i];
@@ -413,9 +414,18 @@
       if (i === 2 && doc.querySelectorAll("#sets tr").length !== frame.contentWindow.D2_ARMOR?.sets.length)
         errors.push(name + " 세트 표 행 수");
       if (positions().some((x, n) => Math.abs(x - start[n]) > 1)) errors.push(name + " 메뉴 위치");
+      // 글자 확대 시 외부 자동화 도구의 좌표 변환과 실제 문서의 클릭 영역을 구분한다.
+      for (const a of links()) {
+        const r = a.getBoundingClientRect();
+        for (const ratio of [.1, .5, .9]) {
+          const hit = doc.elementFromPoint(r.left + r.width * ratio, r.top + r.height / 2);
+          if (hit?.closest("a") !== a) errors.push(name + " → " + a.textContent + " 클릭 영역 " + ratio);
+          hitTests++;
+        }
+      }
       visited.push(name);
     }
-    return { visited, errors };
+    return { visited, hitTests, errors };
   };
   window.uiAuditHub = async (w, h, fontSize) => {
     await window.uiAudit("../", w, h, 0);
