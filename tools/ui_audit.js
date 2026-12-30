@@ -8,6 +8,7 @@
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
      await uiAuditHub(1080, 1920)              → 메인 여섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
      await uiAuditHubMotion(1920, 1080)        → 분류 전환 방향·연타·되돌리기·주소와 초점 검사
+     await uiAuditMenu(1920, 1080)             → 상단 메뉴를 한 바퀴 돌며 선택·주소·본문과 메뉴 위치 검사
      await uiAuditPantheon(1920, 1080)         → 세 연전의 전투·퍼즐과 위업 조합 96가지
      await uiAuditClassItems(960, 1080, 18)    → 기본 글자 18px로 정신 조합과 비교창 검사
      await uiAuditClassJudge(1920, 1080)      → 가상 DIM 방어구에서 판정·거르기·활용 예·DIM 검색 창 검사
@@ -283,6 +284,11 @@
     return out;
   }
 
+  async function waitForCatalog(win) {
+    if (!win.document.querySelector('#list[aria-busy="true"], #all[aria-busy="true"]')) return;
+    await new Promise(resolve => win.requestAnimationFrame(() => win.setTimeout(resolve, 0)));
+  }
+
   window.uiAudit = async function (url, w, h, wait = 900) {
     let f = document.getElementById("audit-frame");
     if (f) f.remove();
@@ -295,6 +301,7 @@
       f.src = url;
     });
     await new Promise((r) => setTimeout(r, wait));
+    await waitForCatalog(f.contentWindow);
     try { await f.contentDocument.fonts.ready; } catch (e) {}
     const res = audit(f.contentWindow);
     res.url = url;
@@ -365,6 +372,50 @@
       if (!dock.hidden) errors.push("해제 " + img.src);
     }
     return { url, overflowX, pictures: triggers.length, direct, errors };
+  };
+  // 실제 링크로 전 페이지를 순회한다. 문서 간 전환 시간은 iframe이 아닌 Chrome 탭에서 별도 측정한다.
+  window.uiAuditMenu = async (w, h) => {
+    await window.uiAudit("../", w, h, 0);
+    const frame = document.getElementById("audit-frame");
+    const links = () => [...frame.contentDocument.querySelectorAll(".site-menu a")];
+    const paths = links().map(a => new URL(a.href).pathname);
+    const positions = () => links().map(a => a.getBoundingClientRect().left);
+    const start = positions();
+    const content = [".list-panel:not([hidden]) .raid-card", "#dex-detail > *", "#recs .rec",
+      "#list .dex-item", "#list .dex-item", "main > section"];
+    const errors = [];
+    if (new Set(paths).size !== content.length) return { errors: ["상단 메뉴 수"] };
+    const win = frame.contentWindow;
+    // 새 탭을 열지 않고 수정 키 클릭이 현재 화면을 바꾸지 않는지 확인한다.
+    win.document.addEventListener("click", e => e.preventDefault(), { once: true });
+    links()[1].dispatchEvent(new win.MouseEvent("click", { ctrlKey: true, bubbles: true, cancelable: true }));
+    if (win.document.querySelector(".is-opening")) errors.push("새 탭 선택 표시");
+    const visited = [];
+    for (let step = 1; step <= paths.length; step++) {
+      const i = step % paths.length;
+      const link = links()[i];
+      const name = link.textContent;
+      await new Promise(resolve => {
+        frame.addEventListener("load", resolve, { once: true });
+        link.click();
+      });
+      const doc = frame.contentDocument;
+      await waitForCatalog(frame.contentWindow);
+      await doc.fonts.ready;
+      if (doc.location.pathname !== paths[i] || !links()[i]?.matches('[aria-current="page"]') ||
+          doc.querySelectorAll(".site-menu [aria-current]").length !== 1 ||
+          doc.querySelector(".site-menu .is-opening")) errors.push(name + " 주소·선택");
+      if (!doc.querySelector(content[i])?.getBoundingClientRect().width ||
+          doc.querySelector('.load-failed, #list[aria-busy="true"], #all[aria-busy="true"]'))
+        errors.push(name + " 본문");
+      if (i === 1 && doc.querySelectorAll("#list .dex-item").length !== frame.contentWindow.D2_WEAPONS?.weapons.length)
+        errors.push(name + " 무기 목록 수");
+      if (i === 2 && doc.querySelectorAll("#sets tr").length !== frame.contentWindow.D2_ARMOR?.sets.length)
+        errors.push(name + " 세트 표 행 수");
+      if (positions().some((x, n) => Math.abs(x - start[n]) > 1)) errors.push(name + " 메뉴 위치");
+      visited.push(name);
+    }
+    return { visited, errors };
   };
   window.uiAuditHub = async (w, h, fontSize) => {
     await window.uiAudit("../", w, h, 0);

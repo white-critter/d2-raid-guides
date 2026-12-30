@@ -83,6 +83,8 @@
     const all = D.builds.filter(b => (!S.el || b.el === S.el) && (!S.u || b.use.includes(S.u)) &&
       (sub ? b.c + "." + b.el === sub : hit(b, S.q)));
     const rows = all.filter(b => !S.c || String(b.c) === S.c).sort((a, b) => (S.o === "up" ? b.up - a.up : 0) || (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+    // 첫 방문과 조건 변경 때도 선택을 먼저 정해 목록을 한 번만 만든다.
+    if (!rows.some(b => b.id === S.b)) S.b = rows[0]?.id || "";
     $("classes").innerHTML = [["", "전체"], ...CLASSES.map((n, i) => [String(i), n])]
       .map(([v, t]) => `<button type="button" class="fchip" data-f="c" data-v="${v}" aria-pressed="${S.c === v}">${t} <b>${v ? all.filter(b => String(b.c) === v).length : all.length}</b></button>`).join("");
     $("filters").innerHTML = FILTERS.map(chips).join("");
@@ -201,12 +203,6 @@
   const go = (patch, push = false) => {
     S = { ...S, ...patch };
     const rows = drawList();
-    if (!rows.length) {
-      S.b = "";
-    } else if (!rows.some((b) => b.id === S.b)) {
-      S.b = rows[0].id;
-      drawList();
-    }
     history[push ? "pushState" : "replaceState"](null, "", toUrl(S));
     if (rows.length) {
       drawDetail();

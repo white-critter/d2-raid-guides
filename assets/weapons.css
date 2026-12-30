@@ -378,6 +378,12 @@
     flex: none;
   }
 
+  /* 첫 화면부터 전체 목록의 스크롤 막대 크기를 유지한다. */
+  .dex-list[aria-busy="true"]::after {
+    content: "";
+    flex: 0 0 calc(var(--remaining) * 62px);
+  }
+
   /* 첫 화면에 보이는 줄은 빼고 나머지만 그리기를 미룬다 */
   .dex-list > li:nth-child(n + 16) {
     content-visibility: auto;

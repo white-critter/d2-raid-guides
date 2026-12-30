@@ -132,6 +132,21 @@
     return includes(row, key) || (words.length > 1 && words.every(word => includes(row, word)));
   }
 
+  // 첫 화면 아래쪽의 큰 목록은 먼저 한 프레임을 내보낸 뒤 마친다.
+  // 그 전에 찾기·클릭·주소 이동이 오면 즉시 마쳐서 빠지는 항목이 없게 한다.
+  function afterFirstPaint(region, finish) {
+    const events = new AbortController();
+    region.setAttribute("aria-busy", "true");
+    const run = () => {
+      if (events.signal.aborted) return;
+      events.abort();
+      try { finish(); } finally { region.removeAttribute("aria-busy"); }
+    };
+    for (const type of ["keydown", "pointerdown", "popstate", "hashchange", "beforematch"])
+      addEventListener(type, run, { capture: true, signal: events.signal });
+    requestAnimationFrame(() => setTimeout(run, 0));
+  }
+
   // 외부 링크·뒤로 가기·필터 변경 뒤에도 선택한 행이 보이게 하되 이미 보이는 목록은 그대로 둔다.
   function revealRow(list) {
     const row = list.querySelector("[aria-current]");
@@ -180,7 +195,14 @@
   arrive(document);
   // 링크의 기본 이동은 그대로 두고, 다음 문서를 받는 동안에도 누른 메뉴가 즉시 반응한다.
   const menu = document.querySelector(".site-menu");
-  let openingTimer;
+  const menuPaths = new Set(Array.from(menu?.querySelectorAll("a[href]") || [], link => link.pathname));
+  const onMenuPage = menuPaths.has(location.pathname);
+  function otherMenuPage(href) {
+    if (!href) return false;
+    const url = new URL(href);
+    return url.origin === home.origin && url.pathname !== location.pathname && menuPaths.has(url.pathname);
+  }
+  let openingTimer, warmOnOpen;
   function clearOpening() {
     clearTimeout(openingTimer);
     menu?.querySelector(".is-opening")?.classList.remove("is-opening");
@@ -192,17 +214,41 @@
     clearOpening();
     a.classList.add("is-opening");
     openingTimer = setTimeout(clearOpening, 4000);
+    warmOnOpen?.(a);
   });
   addEventListener("pageshow", clearOpening);
   window.navigation?.addEventListener("navigateerror", clearOpening);
+
+  // 상단 메뉴에서는 긴 목록 전체를 캡처하는 동안 다음 문서가 대기하지 않게 한다.
+  // 공략 카드 ↔ 대표 그림에는 기존의 문서 간 전환을 그대로 쓴다.
+  addEventListener("pageswap", event => {
+    const transition = event.viewTransition;
+    if (!transition || !otherMenuPage(event.activation?.entry?.url) ||
+        !(onMenuPage || menu?.querySelector(".is-opening"))) return;
+    // 직접 생략한 전환의 ready는 AbortError로 끝난다.
+    transition.ready.catch(() => {});
+    transition.skipTransition();
+  });
+  addEventListener("pagereveal", event => {
+    const from = window.navigation?.activation?.from?.url;
+    if (!onMenuPage || calm.matches || event.viewTransition || !from ||
+        !from.startsWith(home.href) || new URL(from).pathname === location.pathname) return;
+    // 상단 메뉴는 제자리에 남기고 도착한 본문만 밝힌다. 애니메이션을 기다리는 입력은 없다.
+    for (const el of document.querySelectorAll("main, .dex-filters, .topbar-inner")) {
+      const arrival = el.animate([{ opacity: .78 }, { opacity: 1 }], { duration: 145, easing: "ease-out", fill: "backwards" });
+      arrival.startTime = performance.now();
+    }
+  });
   // 절약 모드와 느린 연결에서는 사용자가 열지 않은 화면의 요청을 생략한다.
   const prepare = !navigator.connection?.saveData &&
     !["slow-2g", "2g", "3g"].includes(navigator.connection?.effectiveType);
-  if (prepare && HTMLScriptElement.supports?.("speculationrules")) {
+  const speculate = prepare && HTMLScriptElement.supports?.("speculationrules");
+  if (speculate) {
     const rules = document.createElement("script");
     rules.type = "speculationrules";
     rules.textContent = JSON.stringify({ prefetch: [{ eagerness: "moderate", where: { and: [
-      { href_matches: home.pathname + "*" }, { not: { selector_matches: "[target=_blank], a[href^='#']" } }] } }] });
+      { href_matches: home.pathname + "*" },
+      { not: { selector_matches: ".site-menu a, [target=_blank], a[href^='#']" } }] } }] });
     document.head.append(rules);
   }
   // 문서 사전 요청에는 스타일·스크립트가 빠진다. 메뉴에 잠시 머물 때 첫 화면에 필요한 파일만 준비한다.
@@ -220,7 +266,29 @@
     const guide = ["guide.css", "guide.js"];
     const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src]'),
       el => el.href || el.src));
-    let pending, pendingData;
+    let pending, pendingData, preview, expiry;
+    // 상단 메뉴의 실제 목적지 한 곳만 준비한다. 개별 공략·검색 결과·내 장비 판정은 제외한다.
+    function discardPreview() {
+      clearTimeout(expiry);
+      preview?.remove();
+      preview = null;
+    }
+    function previewMenu(a) {
+      if (!speculate || !("prerendering" in document) || document.hidden || window.top !== window ||
+          (navigator.deviceMemory && navigator.deviceMemory < 4) || preview?.dataset.url === a.href) return;
+      discardPreview();
+      preview = document.createElement("script");
+      preview.type = "speculationrules";
+      preview.dataset.url = a.href;
+      preview.textContent = JSON.stringify({ prerender: [{ urls: [a.href], eagerness: "immediate" }] });
+      document.head.append(preview);
+      expiry = setTimeout(discardPreview, 15000);
+    }
+    addEventListener("storage", discardPreview);
+    addEventListener("pagehide", discardPreview);
+    document.addEventListener("click", e => {
+      if (!menu?.contains(e.target)) discardPreview();
+    });
     function hint(url) {
       if (loaded.has(url)) return;
       loaded.add(url);
@@ -229,6 +297,17 @@
       link.href = url;
       document.head.append(link);
     }
+    // 잠시도 머물지 않고 누른 첫 방문에서는 HTML을 받는 동안 나머지 파일도 요청한다.
+    // 같은 탭에서 이미 연 화면은 브라우저 캐시를 바로 쓰는 편이 빠르다.
+    warmOnOpen = a => {
+      clearTimeout(pending);
+      clearTimeout(pendingData);
+      if (!window.navigation?.entries || a.hash || a.search || !otherMenuPage(a.href) ||
+          window.navigation.entries().some(entry => entry.url?.split(/[?#]/, 1)[0] === a.href)) return;
+      for (const file of firstAssets[a.pathname.slice(home.pathname.length)] || []) {
+        hint(new URL(file.includes("?") ? file : file + source.search, source).href);
+      }
+    };
     function intent(event) {
       const a = event.target.closest?.("a[href]");
       if (!a || a.origin !== home.origin || !a.pathname.startsWith(home.pathname) ||
@@ -244,13 +323,19 @@
       const stays = () => a.isConnected && a.matches(":hover, :focus");
       pending = setTimeout(() => {
         if (!stays()) return;
+        const direct = menu?.contains(a) && !a.search && !a.hash;
+        if (direct) hint(a.href);
+        const data = files.filter(file => file.includes("?"));
         for (const file of files) {
-          // 용량이 큰 도감 자료는 메뉴에 더 오래 머문 경우 그 화면의 것만 준비한다.
-          if (file.includes("?")) {
-            pendingData = setTimeout(() => {
-              if (stays()) hint(new URL(file, source).href);
-            }, 170);
-          } else hint(new URL(file + source.search, source).href);
+          if (!file.includes("?")) hint(new URL(file + source.search, source).href);
+        }
+        // 용량이 큰 도감 자료와 미리 그리기는 더 오래 머문 경우로 한정한다.
+        if (data.length || direct) {
+          pendingData = setTimeout(() => {
+            if (!stays()) return;
+            for (const file of data) hint(new URL(file, source).href);
+            if (direct) previewMenu(a);
+          }, 170);
         }
       }, 70);
     }
@@ -674,5 +759,5 @@
   });
   window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, arrive, swap, outfit, pictureButton,
     norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
-    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary, canPrefetch: prepare };
+    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary, afterFirstPaint, canPrefetch: prepare };
 })();

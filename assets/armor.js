@@ -29,9 +29,12 @@
   if (["0", "1", "2"].includes(requested.get("job"))) cls = Number(requested.get("job"));
   const piece = (s, slot, size) =>
     `<img src="${ICON}${s.i[cls][slot][1]}" title="${esc(s.i[cls][slot][0])}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" data-piece="${s.h}.${slot}" />`;
-  const drawClass = () => {
+  const drawClassButtons = () => {
     $("classes").innerHTML = '<span class="fgroup-label" aria-hidden="true">직업</span>' +
       CLASSES.map((n, i) => `<button type="button" class="fchip" data-class="${i}" aria-pressed="${i === cls}">${n}</button>`).join("");
+  };
+  const drawClass = () => {
+    drawClassButtons();
     for (const el of document.querySelectorAll("[data-piece]")) {
       const [h, slot] = el.dataset.piece.split(".");
       const [name, icon] = bySet.get(Number(h)).i[cls][slot];
@@ -76,25 +79,28 @@
     `<td data-n="${b.n}"><div class="bonus-head"><span class="bonus-n">${b.n}세트</span><strong>${esc(b.p)}</strong>${grade(b.g)}<span class="bonus-tags">${b.t.map(esc).join(", ")}</span></div>
       <ul class="fx">${b.x.map((l) => `<li>${fx(l)}</li>`).join("")}</ul><p class="bonus-say">${esc(b.w)}</p>
       <details class="official"><summary>게임 내 설명</summary><p>${esc(b.d)}</p></details></td>`;
-  $("sets").innerHTML = D.sets
-    .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
-      .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}
-      <div class="set-actions">${D2Site.pin("s/" + s.h, s.n)}${D2Site.share("#s" + s.h, s.n)}
-      <button type="button" class="link-btn" data-fit="${s.h}" aria-label="${esc(s.n)} 세트 맞추기">세트 맞추기</button></div></th>${s.b.map(cell).join("")}</tr>`)
-    .join("");
-
   /* ── 거르기·정렬 ─────────────────────────────────────────── */
 
   const ko = new Intl.Collator("ko");
-  const rows = D.sets.map((s) => ({
-    s,
-    el: $(`s${s.h}`),
-    cells: [...$(`s${s.h}`).querySelectorAll("td")],
-    ...D2Site.searchable([s.n, s.en, s.c, s.src, ...s.i.flat().map(i => i[0]),
-      ...s.b.flatMap((b) => [b.p, b.d, ...b.x, ...b.t])].join("|")),
-    // 초성은 짧아서 설명문 아무 데나 걸린다. 이름·분류·획득처·효과 이름에서만 찾는다.
-    cho: D2Site.searchable([s.n, s.c, s.src, ...s.b.map((b) => b.p)].join("|")).cho,
-  }));
+  let rows;
+  function createRows() {
+    tbody.innerHTML = D.sets
+      .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
+        .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}
+        <div class="set-actions">${D2Site.pin("s/" + s.h, s.n)}${D2Site.share("#s" + s.h, s.n)}
+        <button type="button" class="link-btn" data-fit="${s.h}" aria-label="${esc(s.n)} 세트 맞추기">세트 맞추기</button></div></th>${s.b.map(cell).join("")}</tr>`)
+      .join("");
+    if (!plan) for (const button of tbody.querySelectorAll("[data-fit]")) button.hidden = true;
+    return D.sets.map((s) => ({
+      s,
+      el: $(`s${s.h}`),
+      cells: [...$(`s${s.h}`).querySelectorAll("td")],
+      ...D2Site.searchable([s.n, s.en, s.c, s.src, ...s.i.flat().map(i => i[0]),
+        ...s.b.flatMap((b) => [b.p, b.d, ...b.x, ...b.t])].join("|")),
+      // 초성은 짧아서 설명문 아무 데나 걸린다. 이름·분류·획득처·효과 이름에서만 찾는다.
+      cho: D2Site.searchable([s.n, s.c, s.src, ...s.b.map((b) => b.p)].join("|")).cho,
+    }));
+  }
   const DEFAULTS = { n: "", tag: "", c: "", o: "g", q: "" };
   const FILTERS = [
     ["n", "보기", [["", "전부"], ["2", "2세트 효과만"], ["4", "4세트 효과만"]]],
@@ -155,6 +161,7 @@
   let order = "";
   let visible = "";
   const apply = (filterChanged = false) => {
+    rows ??= createRows();
     const before = filterChanged && inside();
     let shown = 0;
     for (const r of rows) {
@@ -271,7 +278,11 @@
   // 자료가 오지 않았을 때 빈 괄호가 남지 않도록 괄호까지 여기서 넣는다.
   document.querySelector("[data-ver]").textContent = ` (버전 ${D.ver})`;
   document.querySelector("[data-sheet]").textContent = ` (${D.sheet} 갱신분)`;
-  drawClass();
-  apply();
+  drawClassButtons(); // 첫 화면의 이미지는 piece에서 이미 직업에 맞춰 넣었다.
+  // 세트를 바로 열거나 읽던 위치로 돌아올 때는 처음부터 모든 행을 배치한다.
+  if (!location.hash && !location.search && !document.hidden &&
+      performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    D2Site.afterFirstPaint($("all"), () => { if (!rows) apply(); });
+  } else apply();
   setTimeout(reveal);
 })();

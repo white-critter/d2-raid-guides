@@ -51,6 +51,13 @@
     w.v.forEach((v, i) => {
       byHash.set(String(v.h), [w, i]);
       v.grade = (w.x ? w.g : v.rec?.g) || "";
+    });
+  });
+  // 이름순·등급순 목록에는 모든 출시판의 긴 설명과 초성 색인이 필요하지 않다.
+  let versionsIndexed = false;
+  function indexVersions() {
+    if (versionsIndexed) return;
+    for (const w of D.weapons) for (const v of w.v) {
       const parts = [w.n, w.en, w.t, D.el[v.el], D.am[w.am], w.x ? "경이" : "전설",
         D.frames[v.f]?.n, v.s, v.src || w.src, v.ad, v.h, v.fixed ? "고정 퍽" : "",
         v.xur ? "쥴 판매 후보 이상한 동전" : "", ...(v.o || []).map(p => D.perks[p].n)];
@@ -58,8 +65,9 @@
       if (v.variant?.endsWith(" 없음")) v.absence = searchable([...parts, v.variant].join("|"));
       else parts.push(v.variant);
       v.search = searchable(parts.join("|"));
-    });
-  });
+    }
+    versionsIndexed = true;
+  }
   const perkByEn = new Map(D.perks.map((p) => [p.en, p]));
 
   const CALLS = { junk: "갈기", hold: "보류", keep: "남김" };
@@ -162,10 +170,11 @@
     (!perk || [v.a, v.b, v.o].some(col => col?.includes(perk.id))) &&
     (!s.p3 || (v.a?.includes(perkByEn.get(s.p3).id) && !v.x?.includes(perkByEn.get(s.p3).id))) &&
     (!s.p4 || (v.b?.includes(perkByEn.get(s.p4).id) && !v.x?.includes(perkByEn.get(s.p4).id))) &&
-    matchesText(v.absence && s.q.includes("없음") ? v.absence : v.search, s.q);
+    (!s.q || matchesText(v.absence && s.q.includes("없음") ? v.absence : v.search, s.q));
   const picks = (v, id) => v.rec?.a?.includes(id) || v.rec?.b?.includes(id);
 
   const findWeapons = (s, queryOnly) => {
+    if (s.q) indexVersions();
     const score = matcher(s.q);
     if (queryOnly) return D.weapons.filter(score);
     const perk = perkByEn.get(s.p);
@@ -282,12 +291,26 @@
         perk && picks(v, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(v.grade)}</a>`;
     };
     if (sig !== listSig) {
+      const firstPage = listSig === null && !S.w && !S.q && !location.hash && !location.search &&
+        !document.hidden && list.length > 100;
       listSig = sig;
       alternate = -1;
-      $("list").innerHTML = list.length
-        ? list.map(r => `<li>${rowLink(r)}</li>`).join("")
-        : `<li>${emptyHtml}</li>`;
-      $("list").scrollTop = 0;
+      const ul = $("list");
+      const rows = items => items.map(r => `<li>${rowLink(r)}</li>`).join("");
+      if (firstPage) {
+        // 첫 화면과 그다음 화면까지 준비한다. 그새 검색·탭 전환으로 바뀐 목록에는 덧붙이지 않는다.
+        const batch = 64;
+        ul.style.setProperty("--remaining", list.length - batch);
+        ul.innerHTML = rows(list.slice(0, batch));
+        const head = ul.firstElementChild;
+        D2Site.afterFirstPaint(ul, () => {
+          ul.style.removeProperty("--remaining");
+          if (ul.firstElementChild === head && listSig === sig) ul.insertAdjacentHTML("beforeend", rows(list.slice(batch)));
+        });
+      } else {
+        ul.innerHTML = list.length ? rows(list) : `<li>${emptyHtml}</li>`;
+        ul.scrollTop = 0;
+      }
     }
     const cur = byHash.get(open);
     const at = cur ? list.findIndex(r => r.w === cur[0]) : -1;
@@ -537,7 +560,7 @@
     removeVault();
   };
   const readVault = () => {
-    if (!X || V?.demo) return false;
+    if (!X || V?.demo || document.prerendering) return false;
     let text;
     try {
       text = localStorage.getItem(SAVE);
@@ -557,7 +580,9 @@
     }
     return true;
   };
-  readVault();
+  // 메뉴를 가리킨 것만으로 개인 무기 목록을 읽거나 정리하지 않는다.
+  if (document.prerendering) document.addEventListener("prerenderingchange", readVault, { once: true });
+  else readVault();
 
   const saveVault = () => {
     if (!V || V.demo) return;
@@ -586,6 +611,7 @@
       document.head.append(el);
     }));
   const rejudge = () => {
+    indexVersions();
     mine = X.judge(V.rows, byHash, D, window.D2_JUDGE, V);
     // 이름, 속성, 실제로 붙은 퍽을 한 무기에서 함께 찾는다. 개인 메모는 색인에 넣지 않는다.
     for (const x of mine) {
@@ -895,8 +921,9 @@
       if (a.dataset.view === S.t) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
-    const ws = findWeapons(S, S.t !== "w");
-    const ps = findPerks(S, S.t !== "p");
+    // 다른 탭은 검색하지 않았으면 총 개수만 필요하다.
+    const ws = !S.q && S.t !== "w" ? D.weapons : findWeapons(S, S.t !== "w");
+    const ps = !S.q && S.t !== "p" ? D.perks : findPerks(S, S.t !== "p");
     $("count-w").textContent = ws.length;
     $("count-p").textContent = ps.length;
     drawFilters();

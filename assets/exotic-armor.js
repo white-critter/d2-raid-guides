@@ -119,6 +119,7 @@
   let savedPairs = readPairs();
   const judge = window.D2ClassJudge;
   function readOwned() {
+    if (document.prerendering) return null;
     try {
       return judge?.owned(JSON.parse(localStorage.getItem(judge.KEY)), D);
     } catch { return null; }
@@ -1047,6 +1048,8 @@
     }
   }
   addEventListener("storage", e => refreshSaved(e.key));
+  if (document.prerendering && judge)
+    document.addEventListener("prerenderingchange", () => refreshSaved(judge.KEY), { once: true });
   addEventListener("pageshow", e => { if (e.persisted) refreshSaved(); });
   addEventListener("hashchange", () => {
     document.querySelector("dialog[open]")?.close();

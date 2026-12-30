@@ -286,6 +286,16 @@
   }
 
   /* ── 세트 표 ────────────────────────────────────────────── */
+  /* 추천 아래의 긴 표는 가까워질 때 배치한다. 주소로 특정 행을 열 때는 바로 잰다. */
+  body:not(:has(:target)) #all {
+    --sets-height: 12500px;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--sets-height);
+  }
+  #all[aria-busy="true"] { min-block-size: var(--sets-height); }
+  @media (max-width: 1170px) {
+    body:not(:has(:target)) #all { --sets-height: 15200px; }
+  }
   .arm-filters {
     --filter-height: max(34px, 2.125rem);
     position: sticky;
