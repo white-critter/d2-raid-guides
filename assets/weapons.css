@@ -406,6 +406,9 @@
     color: var(--on-accent);
   }
 
+  /* 밝게 채운 줄에서는 밝은 고리가 보이지 않으므로 어두운 고리를 안쪽에 두른다. */
+  .dex-item[aria-current]:focus-visible { outline-color: var(--on-accent); outline-offset: calc(-2 * var(--focus-ring)); }
+
   .dex-item[aria-current] :not(.grade, .call, .mark) { color: inherit; }
 
   .dex-item[aria-current] :is(.grade, .call) { background: #17181d; }

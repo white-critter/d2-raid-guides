@@ -316,6 +316,7 @@ dialog.site-popup::backdrop { background: #000000b8; }
 }
 .section-actions .site-share[data-copied]::after { display: none; }
 @media (forced-colors: active) {
+  .site-mark::before { background: LinkText; forced-color-adjust: none; }
   #site-scopes [aria-pressed=true], .site-pin[aria-pressed=true] { border: 2px solid Highlight; }
   /* 고대비에서는 바탕색이 사라진다. 고른 항목은 안쪽 고리로, 거기에 포커스가 오면 더 굵게 표시한다. */
   :is([aria-pressed=true], [aria-current]:not([aria-current=false]), [role=tab][aria-selected=true]):not(.sort-btn) {

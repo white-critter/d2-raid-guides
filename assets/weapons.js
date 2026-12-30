@@ -1039,8 +1039,18 @@
     if (ev.target.open) {
       openMenu = name;
       for (const other of $("filters").querySelectorAll("details[open]")) if (other !== ev.target) other.open = false;
+      fitMenu();
     } else if (openMenu === name) openMenu = "";
   }, true);
+  // 펼친 묶음이 창 오른쪽을 넘으면 넘은 만큼 왼쪽으로 당긴다.
+  const fitMenu = () => {
+    const panel = $("filters").querySelector("details[open] > .fmenu-panel");
+    if (!panel) return;
+    panel.style.insetInlineStart = "";
+    const over = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+    if (over > 0) panel.style.insetInlineStart = `calc(${-over}px / var(--page-scale))`;
+  };
+  addEventListener("resize", fitMenu);
   const closeMenu = () => {
     openMenu = "";
     const menu = $("filters").querySelector("details[open]");

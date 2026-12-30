@@ -558,6 +558,7 @@ footer a:hover { text-decoration: underline; }
   .tips, [data-theme="orbit"] .grid { grid-template-columns: 1fr; }
 }
 @media (forced-colors: active) {
+  body::before { display: none; }
   .raid-card, .sort-btn[aria-pressed=true] { border: 1px solid CanvasText; }
   .crest-plate { fill: Canvas; stroke: CanvasText; }
   .crest-glyph { stroke: CanvasText; }
@@ -716,6 +717,15 @@ footer a:hover { text-decoration: underline; }
   font-variant-numeric: tabular-nums;
 }
 .resume-guide:is(:hover,:focus-visible) { color: var(--on-accent); background: var(--accent-nav); }
+/* 이어보기가 분류 아래 줄로 내려가면 왼쪽부터 놓는다. */
+@media (max-width: 1279.98px) {
+  .recent:not([hidden]) { flex-basis: 100%; }
+  #recent-links { justify-content: flex-start; }
+}
+/* 메뉴 항목이 검색창에 가리지 않게 검색창만 줄인다. */
+@media (min-width: 738.02px) {
+  .site-head .site-menu { flex: none; }
+}
 @media (max-width: 1000px), (any-pointer: coarse) {
   .kind-group kbd { display: none; }
 }
@@ -725,10 +735,8 @@ footer a:hover { text-decoration: underline; }
   .kind-group svg { inline-size: 36px; block-size: 42px; }
   .kind-group .sort-btn[aria-pressed=true] { font-size: 2.25rem; }
   .kind-group [aria-pressed=true] svg { inline-size: 58px; block-size: 68px; }
-  .recent:not([hidden]) { flex-basis: 100%; }
-  #recent-links { justify-content: flex-start; }
   /* 단추 이름은 화면 읽기 프로그램에 남긴다. */
-  .site-nav form button { gap: 0; font-size: 0; }
+  .site-nav form > button { gap: 0; font-size: 0; }
 }
 @media (max-width: 738px) {
   .site-head .site-nav { flex-wrap: wrap; block-size: auto; padding-block: 8px; }

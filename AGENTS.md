@@ -8,14 +8,16 @@
 
 ## 1. 저장소 구조 및 UI/코드 컨벤션
 
-- **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. 첫 화면은 머리말 한 줄 → 도구 카드 4장(`.tool-grid`: 도감·방어구·빌드·뉴비) → 레이드/던전/최고급 작전/경이 임무/숨겨진 경이 카드 순서이고, "공략 페이지 보는 법"은 목록 아래에 둡니다(1920×1080에서 레이드 카드 두 줄이 첫 화면에 보여야 함). 던전·최고급 작전·경이 임무·숨겨진 경이 카드는 `build_dungeons.py`가 분류별 시작/끝 주석 사이를 채웁니다. 전환 상태는 주소(`#dungeons`, `#pinnacle`, `#missions`, `#secrets`)에 남습니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
+- **허브 페이지:** 루트 [index.html](index.html)에 레이드 카드를 추가/활성화합니다. 첫 화면은 사이트 메뉴와 검색 → 바로가기 한 줄 → 분류(레이드/던전/최고급 작전/경이 임무/숨겨진 경이, Q·E로도 전환)와 이어보기 → 카드 순서이고, "공략 페이지 보는 법"은 목록 아래에 둡니다(1920×1080에서 레이드 카드 두 줄이 첫 화면에 보여야 함). 던전·최고급 작전·경이 임무·숨겨진 경이 카드는 `build_dungeons.py`가 분류별 시작/끝 주석 사이를 채웁니다. 전환 상태는 주소(`#dungeons`, `#pinnacle`, `#missions`, `#secrets`)에 남습니다. (정적 GitHub Pages 호스팅, `.nojekyll` 유지)
+  - 카드 그림은 원본 대신 `assets/cards/`의 작은 사본을 씁니다. 레이드 카드의 그림을 바꾸면 `src`에 원본 주소를 적고 `python tools/card_images.py`를 돌립니다. 나머지 카드는 `build_dungeons.py`가 함께 만듭니다.
   - `assets/hub.js`와 `assets/hub.css`에서 공략 즐겨찾기, 이어보기, 정렬과 설명·보상 표시를 관리합니다. 기본 배율은 82%이며 본문 폭과 열 전환은 기존 90% 배치에 맞춥니다. 다섯 분류의 각 행에서 사진, 제목, 설명, 보상, 난이도의 시작선을 맞추는 하위 그리드를 유지합니다. 자세한 내용은 [AGENT_NOTES.md](AGENT_NOTES.md) 41·48·60절.
   - `assets/site.js`와 `assets/site.css`는 전 페이지의 통합 검색 단추·링크 복사·장비 즐겨찾기·정신 능력치 표시를 공유합니다. `assets/search.js`가 허브와 통합 검색의 결과를 만듭니다. 허브 이외에는 검색창을 열 때 색인과 검색 코드를 받습니다. 도감 안의 `/`는 도감 검색, `Alt+/`는 통합 검색입니다. 목록을 넣기 전이라 검색창이 숨어 있는 직업 아이템 판정 첫 화면에서는 `/`도 통합 검색을 엽니다.
   - [404.html](404.html)은 없는 주소에서 뜨는 안내입니다. 깊은 주소에서도 열리도록 내부 주소가 모두 `/d2-raid-guides/`로 시작하므로, 저장소 이름이나 도메인이 바뀌면 함께 고칩니다.
 - **공통 정적 에셋 ([assets/](assets/)):** 모든 레이드 페이지는 중복 파일 없이 공통 스타일·스크립트를 참조합니다.
-  - `assets/guide.css`: 궤도 다크 테마. 색·서체·배율은 `assets/theme.css`에서 관리 (배경 `#0C1021`, 표면 `#191F35`, 이동·선택 `#B4C7FF`, 목표 `#FFDA93`, 전멸 `#F25C66`, `Pretendard Variable` + `Barlow Condensed` + `IBM Plex Mono`), **FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한(모바일 대응 제외)**, 전 해상도 상단 1줄 고정 내비게이션 바(`.topbar-nav`)
+  - `assets/guide.css`: 검정 게임 메뉴 디자인([AGENT_NOTES.md](AGENT_NOTES.md) 64절). 색·서체·배율은 `assets/theme.css`에서 관리 (배경 `#0C0D10`, 표면 `#17181D`, 이동·선택 `#F2F3F5`, 본문 링크 `#A8CBFF`, 목표·경이 금색, 전멸 줄 `#8C1D2A`, 모서리는 모두 직각, `Pretendard Variable` + `Barlow Condensed` + `IBM Plex Mono`), **FHD 가로(1920×1080) 최우선 · FHD 세로(1080×1920) 하한(모바일 대응 제외)**, 전 해상도 상단 1줄 고정 내비게이션 바(`.topbar-nav`)
   - `assets/guide.js`: Vanilla JS 인터랙션 — 각 네임드의 `.key-card`에서 상단 "한눈에 보는 전체 공략"(`#sec-overview`)과 `.topbar-tabs` 항목을 자동 생성, "핵심만 보기" 토글(`body.focus-mode`, `localStorage` 키 `d2_guide_focus_mode`), YouTube 타임스탬프 영상 퍼사드(`.video-facade[data-yt-id]`), `data-img-switcher` 기반 최대 3버전 공략 이미지 스위처 및 라이트박스 연동, 현재 탭에서 그림 전체 보기(그림이나 구간의 그림 보기 단추 → 창에 맞춤, 방향키로 버전 전환, 그림·닫기·Esc로 복귀), 역할별 탭(`hidden="until-found"` + WAI-ARIA 키보드 내비게이션), `body[data-storage-key]` 기반 `localStorage` 진행도 체크리스트(키는 반드시 레이드 슬러그 포함: `d2_<raid-slug>_checklist_v1`), 지연 로딩 이미지 자리 미리 잡기(`width`·`height` 속성 → `--w`·`--ar`), 상단 1줄 바 스크롤 스파이(섹션 위치 기준 · 목차로 이동한 항목은 직접 스크롤하기 전까지 유지) · 가로 휠 스크롤 · 오버플로 페이드 감지
   - 공략 내 목차는 상단 바 링크로 만듭니다. 구간 완료는 기존 `enc-*` 체크 항목에 연결합니다. 상자와 수집품은 제목 등에 `data-complete="chest-1"`처럼 해당 체크 항목의 `data-check-id`를 지정합니다. 던전·임무는 생성기가 붙입니다. 기존 저장 키와 번호를 임의로 바꾸지 않습니다.
+  - **위쪽 사이트 메뉴**(`.site-nav`)는 전 페이지가 같습니다. 항목은 `tools/site_nav.py`에서 고치고 이 파일을 실행한 뒤 `build_dungeons.py`를 세 분류 모두 다시 돌립니다. 공략에서는 스크롤하면 메뉴가 밀려나고 구간 줄(`.topbar-inner`)만 붙어 있으므로, 붙어 있는 높이가 필요하면 `.topbar-nav`가 아니라 `.topbar-inner`를 잽니다.
 - **레이드 폴더:** `<raid-slug>/` (예: `vog/`, `garden-of-salvation/`, `last-wish/`) 아래에는 다음 2가지만 둡니다.
   - `index.html`: 전체 공략 본문 (생략·축약 금지, `../assets/guide.css`, `../assets/guide.js` 연결 및 `<body data-storage-key="d2_<raid-slug>_checklist_v1">` 지정)
   - `images/`: 로컬 저장된 모든 공략 맵·스크린샷·드랍 테이블 이미지
@@ -45,6 +47,7 @@
   - `node tools/check_weapons.js`로 한국어·영문·강화 퍽, 복수 후보, 추천 자료와 DIM 태그 파일의 판정·보존을 대조합니다. 실제 계정 파일은 사용하지 않습니다. 화면 검수 도구의 `await uiAuditSearch()`는 통합 검색 링크·숨겨진 경이 전체 무기 분류와 검색·두 퍽 검색을, `await uiAuditClassItems(1920, 1080)`은 직업 아이템 추천과 비교창을 검사합니다.
   - `node tools/check_class_items.js`로 DIM 한국어·영어 방어구, 정신 192조합의 활동별 평가·보관 기준, 보유한 다른 조합과 비교, 중복 보호·검색·저장·재입력을 대조합니다. `await uiAuditClassJudge(1920, 1080)`은 저장한 목록이 없는 창에서 예시로 판정과 활용법을 검사하고, 같은 목록을 저장하지 않는 가상 파일로 넣어 행의 복사 단추와 DIM 검색 창의 경고·보호 안내를 검사합니다.
   - `tools/ui_audit.js` + `tools/ui_audit.html` → 화면 검수 도구. 미리보기 서버에서 `/tools/ui_audit.html`을 열고 콘솔에서 `await uiAudit('/vog/', 960, 1080)` — 지정한 크기로 띄워 가로 넘침·작은 글자·낮은 대비·잘린 글·화면 밖 요소를 셈 (쓰는 법은 [AGENT_NOTES.md](AGENT_NOTES.md) 25-4절). 메인 18개 상태는 같은 화면에서 `await uiAuditHub(1920, 1080)`으로 검사합니다.
+  - `python tools/site_nav.py` → 직접 쓰는 페이지의 위쪽 메뉴를 같은 내용으로 맞춤. `python tools/card_images.py` → 메인 카드 그림 사본을 만들고 쓰지 않는 사본을 지움. 둘 다 `check_pages.py`가 어긋남을 알려 줌
   - `python tools/check_pages.py` → 전 페이지(레이드·던전·최고급 작전·경이 임무 등) 무결성 검사(`<img>` `width`/`height` 누락·실제 크기 불일치 포함), `--fix-dims`로 `<img>` `width`/`height` 채우기 (이미지를 추가하거나 바꿨으면 반드시 실행 — `guide.js`가 이 속성으로 불러오기 전 자리를 잡으므로 틀리면 그림 크기가 어긋남)
 
 ### 1-1. 핵심 기믹 카드 (`.key-card`) — 네임드 섹션 필수

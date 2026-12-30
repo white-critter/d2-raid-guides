@@ -394,7 +394,9 @@
     // 가려지지 않도록 첫 줄만 비워 두고, 스크롤 중에는 고정 창을 움직이지 않는다.
     const rect = bar.getBoundingClientRect();
     const scrolls = getComputedStyle(bar).position === "static";
-    const height = scrolls ? picker.getBoundingClientRect().bottom - rect.top : rect.height;
+    // 공략은 스크롤하면 맨 위 메뉴가 밀려나고 구간 줄만 남는다.
+    const row = document.querySelector(".section-actions") && bar.querySelector(".topbar-inner");
+    const height = scrolls ? picker.getBoundingClientRect().bottom - rect.top : (row || bar).getBoundingClientRect().height;
     dock.style.setProperty("--bar-bottom", Math.ceil(height) + "px");
     // 도감의 거르기 줄은 늘 보이므로 위쪽에 고정한 그림이 그 단추를 덮지 않게 더 내린다.
     if (!scrolls && filters?.getClientRects().length) {

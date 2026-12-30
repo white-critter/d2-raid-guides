@@ -106,6 +106,8 @@
 
   /* 스크롤하는 화면에서는 맨 위 메뉴가 위로 밀려나고 구간 줄만 붙어 남는다. */
   body:not(.dex) > .topbar-nav { inset-block-start: calc(-1 * var(--nav-height)); }
+  /* 키보드로 메뉴에 들어가면 다시 내려온다. */
+  body:not(.dex) > .topbar-nav:has(.site-nav :focus-visible) { inset-block-start: 0; }
 
   /* 붙어 있는 상단 바 안의 요소는 화면 위 scroll-padding 띠 안에 있어서, 포커스가 갈 때마다 브라우저가
      가려진 요소로 보고 본문을 반 화면씩 끌어올린다(바는 따라 내려오므로 끝없이 가려진 상태로 남는다).
@@ -425,6 +427,12 @@
     inset: 0;
     pointer-events: none;
     background: linear-gradient(90deg, #000000e0 30%, #00000059 78%), linear-gradient(transparent 40%, #000000b8);
+  }
+
+  /* 그림 단추의 고리는 띠에 잘리고 어두운 막에 가리므로 막 위에 그린다. */
+  .hero-media:has(.zoom-trigger:focus-visible)::after {
+    outline: var(--focus-ring) solid var(--accent-nav);
+    outline-offset: calc(-1 * var(--focus-ring));
   }
 
   .hero-body { max-inline-size: 1240px; }
@@ -1929,7 +1937,7 @@
   }
 
   .lightbox-switcher, .lightbox-close-btn, #lightbox-caption {
-    background: rgb(12 16 33 / 94%);
+    background: rgb(12 13 16 / 94%);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     box-shadow: 0 3px 14px rgb(0 0 0 / 25%);
@@ -1990,7 +1998,7 @@
     flex-wrap: wrap;
     border-radius: var(--radius-sm);
     color: var(--ink-secondary);
-    background: rgb(12 16 33 / 96%);
+    background: rgb(12 13 16 / 96%);
     font-weight: 650;
     box-shadow: 0 3px 14px #0005;
   }
@@ -2465,7 +2473,6 @@
   @media (max-width: 1152px) {
     .encounter-section {
       > .section-header { margin-block-end: 8px; }
-      .section-lead { display: none; }
       > .key-card { margin-block-end: 10px; }
       > .key-card + .diagram-figure {
         padding: 6px;
@@ -2476,6 +2483,8 @@
       > .key-card + .diagram-figure > .img-switcher > .img-switcher-panel > .zoom-trigger { --cap: var(--map-room, 48dvb); }
     }
     .key-goal-label { display: inline; }
+    /* 소개글이 띠 전체 폭에 걸치므로 그림을 고르게 어둡게 한다. */
+    .hero-media::after { background: linear-gradient(#000000b8, #000000d0); }
   }
 
   /* ========================================================================

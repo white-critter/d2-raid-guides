@@ -52,6 +52,7 @@
     outline-offset: var(--focus-ring);
   }
   .cj :is(.dex-item, .dex-detail):focus-visible { outline-offset: -3px; }
+  .cj .dex-item[aria-current]:focus-visible { outline-color: var(--on-accent); outline-offset: calc(-2 * var(--focus-ring)); }
   .cj :is(.cj-btn, select) {
     min-block-size: max(38px, 2.4rem);
     min-inline-size: 0;
