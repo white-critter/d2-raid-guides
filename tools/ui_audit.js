@@ -99,6 +99,13 @@
     // 여섯 분류가 한 줄에 놓이고 문양은 정사각형으로 표시되어야 한다.
     each(".kind-group", group => {
       const first = group.querySelector("button[data-kind]");
+      const last = group.querySelector("button[data-kind]:last-of-type");
+      const keys = group.querySelectorAll("kbd");
+      if (keys.length === 2 && visible(keys[0], win) && visible(keys[1], win)) {
+        const space = 10 * (group.currentCSSZoom || rect(group).width / group.offsetWidth);
+        compare(keys[0], rect(first).left - rect(keys[0]).right - space);
+        compare(keys[1], rect(keys[1]).left - rect(last).right - space);
+      }
       for (const button of group.querySelectorAll("button[data-kind]")) {
         const icon = button.querySelector("svg");
         if (win.innerWidth >= 960) compare(button, middle(button) - middle(first));
