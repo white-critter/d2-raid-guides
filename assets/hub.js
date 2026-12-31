@@ -1,6 +1,5 @@
 "use strict";
 
-const info = document.querySelector(".info-toggle");
 function read(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -12,14 +11,6 @@ function save(key, value) {
     return true;
   } catch { return false; }
 }
-info.setAttribute("aria-pressed", String(read("d2_hub_info", false) === true));
-info.addEventListener("click", () => {
-  const show = info.getAttribute("aria-pressed") !== "true";
-  info.setAttribute("aria-pressed", String(show));
-  settle();
-  save("d2_hub_info", show);
-});
-
 const head = document.querySelector(".section-head");
 new ResizeObserver(([entry]) => {
   head.parentElement.style.setProperty("--heading-height", entry.borderBoxSize[0].blockSize + "px");
@@ -167,6 +158,7 @@ function prepareCards(panel, limit) {
 
 // 첫 진입·주소 이동·Ctrl+F에서는 도착 위치를 곧바로 보여 준다.
 function show(next, group = "all", direction = 0) {
+  closePreview();
   const from = document.getElementById(kind);
   const to = document.getElementById(next);
   const progress = slide?.animation.effect.getComputedTiming().progress ?? 1;
@@ -201,7 +193,7 @@ function order(next) {
   label();
 }
 
-// 정렬과 상세 표시 등 같은 목록 안의 변경에만 짧은 효과를 쓴다.
+// 정렬과 하위 분류 등 같은 목록 안의 변경에만 짧은 효과를 쓴다.
 function settle() {
   stopSlide();
   if (!reduceMotion.matches) {
@@ -239,6 +231,7 @@ kindBtns.forEach((b) => {
 });
 // 게임 메뉴처럼 Q와 E로 옆 분류로 넘긴다. 한글 입력 상태에서도 같은 자판을 쓴다.
 document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closePreview();
   // 브라우저 찾기나 다음 링크로 이동할 때는 가려진 목록과 초점 위치가 먼저 확정돼야 한다.
   if (event.key === "Tab" || event.key === "F3" || ((event.ctrlKey || event.metaKey) && event.code === "KeyF")) stopSlide();
   const step = { KeyQ: -1, KeyE: 1 }[event.code];
@@ -272,6 +265,150 @@ function fromHash() {
 }
 const cards = panels.flatMap(p => p.cards);
 let index = window.D2_INDEX;
+let restoringCard = false;
+const closePreview = initPreview();
+
+// 카드의 원래 텍스트·그림을 사용해 창 하나만 갱신한다. 포인터 이동 중에는 위치만 바꾼다.
+function initPreview() {
+  const available = matchMedia("(hover: hover) and (forced-colors: none) and (min-width: 740px) and (min-height: 540px)");
+  const byCard = new Map(cards.map(x => [x.card, x]));
+  const scenes = new Map(cards.filter(x => x.id !== "secrets").map(x => [x.card.pathname, x]));
+  const rewards = new Map(panels.find(p => p.id === "secrets").cards.map(x => [x.name, x]));
+  const box = document.createElement("div");
+  box.className = "guide-preview";
+  // 링크 자체에 설명과 보상이 있어 초점을 옮길 때 두 번 읽지 않게 한다.
+  box.setAttribute("aria-hidden", "true");
+  box.innerHTML = '<div class="preview-scene"><img alt=""><small></small><strong></strong></div><p></p><div class="preview-loot"></div>';
+  document.body.append(box);
+  const scene = box.firstElementChild;
+  const loot = box.lastElementChild;
+  const chip = (x, n) => x.card.querySelector(".chip-row li:nth-child(" + n + ")")?.textContent || "";
+  const art = x => x.card.querySelector(".raid-thumb").src;
+  function fill(x) {
+    const slug = x.key.slice(x.id.length + 1).split("#")[0].slice(0, -1);
+    const samples = window.D2_INDEX?.guides[slug]?.samples;
+    const secret = x.id === "secrets";
+    const activity = secret ? scenes.get(x.card.pathname) : x;
+    const weapon = secret && !activity && !samples;
+    box.classList.toggle("weapon", weapon);
+    scene.querySelector("img").src = art(activity || x);
+    scene.querySelector("small").textContent = names[activity?.id || x.id] + " · " + (secret && !activity ? chip(x, 3) : chip(activity || x, 1));
+    scene.querySelector("strong").textContent = (activity || x).name;
+    box.querySelector("p").textContent = x.card.querySelector("p").textContent;
+    loot.replaceChildren();
+    loot.classList.toggle("samples", !!samples);
+    function row(src, name, type) {
+      const line = document.createElement("div");
+      const img = new Image();
+      img.alt = "";
+      img.src = src;
+      const label = document.createElement("span");
+      if (type) {
+        const tag = document.createElement("small");
+        tag.textContent = type;
+        label.append(tag);
+      }
+      label.append(name);
+      line.append(img, label);
+      loot.append(line);
+    }
+    if (samples) {
+      const tag = document.createElement("small");
+      const category = activity ? chip(activity, 3) : "";
+      tag.textContent = (category ? category + " · " : "") + "보상 예시";
+      x.card.setAttribute("aria-description", "보상 예시 " + samples.map(([name]) => name).join(", "));
+      loot.append(tag);
+      for (const [name, icon] of samples) row("https://www.bungie.net/common/destiny2_content/icons/" + icon, name);
+    } else if (!weapon) {
+      for (const name of secret ? [x.name] : chip(x, 3).split(" · ")) {
+        const reward = rewards.get(name);
+        if (reward) row(art(reward), name, "경이 " + chip(reward, 1));
+        else loot.textContent = name;
+      }
+    }
+    if (weapon) loot.textContent = chip(x, 1) + " · " + chip(x, 2);
+    window.D2Site?.arrive(box);
+  }
+
+  let current, timer, frame, keyboard, px, py, width, height, viewportWidth;
+  function place() {
+    frame = 0;
+    if (!current || !box.classList.contains("open")) return;
+    const rect = keyboard && current.card.getBoundingClientRect();
+    const edge = 12, gap = 20;
+    const right = (rect ? rect.right : px) + gap;
+    const left = (rect ? rect.left : px) - gap - width;
+    const x = right + width <= viewportWidth - edge ? right : left;
+    const y = rect ? rect.top : py - 56;
+    const clamp = (n, max) => Math.round(Math.max(edge, Math.min(n, max - edge)));
+    box.style.transform = "translate3d(" + clamp(x, viewportWidth - width) + "px," + clamp(y, innerHeight - height) + "px,0)";
+  }
+  function updateSize() {
+    if (!current) return;
+    width = box.offsetWidth;
+    height = box.offsetHeight;
+    viewportWidth = document.documentElement.clientWidth;
+    place();
+  }
+  new ResizeObserver(updateSize).observe(box);
+  // 큰 검색 색인이 카드보다 늦게 도착하면 표에서 가져온 장비 예시도 현재 창에 채운다.
+  function refresh() {
+    if (current && box.classList.contains("open")) fill(current);
+  }
+  document.addEventListener("DOMContentLoaded", refresh, { once: true });
+  addEventListener("d2-search-ready", refresh);
+  function close(e) {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    current = null;
+    box.classList.toggle("closing", e?.type === "pointerout" && box.classList.contains("open"));
+    box.classList.remove("open");
+  }
+  function open(e) {
+    const x = byCard.get(e.target.closest(".raid-card"));
+    const focus = e.type === "focusin";
+    if (!available.matches || !x || x.id !== kind || e.pointerType === "touch" ||
+        (!focus && e.relatedTarget instanceof Node && x.card.contains(e.relatedTarget)) ||
+        (focus && (restoringCard || !x.card.matches(":focus-visible"))) || (current === x && keyboard === focus)) return;
+    close();
+    current = x;
+    keyboard = focus;
+    px = e.clientX;
+    py = e.clientY;
+    function display() {
+      if (x.id !== kind || x.item.hidden || !x.card.matches(focus ? ":focus-visible" : ":hover")) return close();
+      fill(x);
+      box.classList.add("open");
+      updateSize();
+    }
+    if (focus) display();
+    else timer = setTimeout(display, 110);
+  }
+  track.addEventListener("pointerover", open);
+  track.addEventListener("focusin", open);
+  track.addEventListener("pointermove", e => {
+    if (!current || keyboard || e.pointerType === "touch") return;
+    px = e.clientX;
+    py = e.clientY;
+    if (!frame) frame = requestAnimationFrame(place);
+  }, { passive: true });
+  track.addEventListener("pointerout", e => {
+    if (current && !keyboard && !current.card.contains(e.relatedTarget)) close(e);
+  });
+  track.addEventListener("focusout", () => { if (keyboard) close(); });
+  for (const type of ["blur", "pagehide", "pointerdown", "pointercancel", "click"]) addEventListener(type, close, true);
+  addEventListener("scroll", () => { if (keyboard && current) place(); }, { passive: true });
+  addEventListener("resize", close);
+  const sync = () => {
+    close();
+    document.body.classList.toggle("with-preview", available.matches);
+  };
+  available.addEventListener("change", sync);
+  sync();
+  return close;
+}
+
 if (!fromHash()) show("raids");
 delete document.documentElement.dataset.panel;
 window.addEventListener("hashchange", () => {
@@ -290,7 +427,10 @@ function returnToCard() {
   const back = list.find(x => x.card.hash === "#" + last?.section) || list[0];
   if (!back) return;
   if (back.item.getBoundingClientRect().bottom > innerHeight) back.item.scrollIntoView({ block: "center" });
+  // ‘목록’으로 돌아온 직후에는 복원한 키보드 위치가 정보창을 저절로 열지 않게 한다.
+  restoringCard = true;
   back.card.focus({ preventScroll: true });
+  restoringCard = false;
 }
 // 브라우저는 문서를 다 읽은 뒤 주소의 #조각으로 옮기며 초점을 지우므로 그다음에 부른다.
 document.addEventListener("DOMContentLoaded", () => {
@@ -305,29 +445,6 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollTo({ top, behavior: "instant" });
   });
 }, { once: true });
-
-// 누른 카드의 그림이 그대로 커지며 공략 맨 위 그림이 되고, 돌아올 때는 제자리로 줄어든다.
-// 화면 전환을 지원하지 않는 브라우저에서는 이 이벤트가 오지 않아 평소처럼 바로 넘어간다.
-let opened;
-function carry(transition, picture) {
-  if (!picture) return;
-  picture.style.viewTransitionName = "guide-hero";
-  transition.finished.finally(() => { picture.style.viewTransitionName = ""; });
-}
-document.addEventListener("click", event => { opened = event.target.closest(".raid-card"); });
-addEventListener("pageswap", event => {
-  const url = event.activation?.entry?.url;
-  // 특정 구간으로 바로 가면 공략 맨 위 그림이 화면에 없다.
-  if (event.viewTransition && opened && url && !new URL(url).hash) carry(event.viewTransition, opened.querySelector(".raid-media"));
-});
-addEventListener("pagereveal", event => {
-  const from = window.navigation?.activation?.from?.url;
-  if (!event.viewTransition || !from) return;
-  const path = new URL(from).pathname;
-  const back = panels.find(p => p.id === kind).cards.find(x => !x.item.hidden && x.card.pathname === path);
-  const box = back?.card.querySelector(".raid-media").getBoundingClientRect();
-  if (box && box.top < innerHeight && box.bottom > 0) carry(event.viewTransition, back.card.querySelector(".raid-media"));
-});
 
 // 저장소에는 식별자만 남기고 링크와 이름은 현재 배포본에서 가져온다.
 const favorites = document.querySelector(".favorites");

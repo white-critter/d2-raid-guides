@@ -8,6 +8,7 @@
   document.addEventListener("error", e => {
     const el = e.target;
     if (el instanceof HTMLImageElement) {
+      finishImage(el, false);
       // 번지 아이콘은 깨진 그림 표시 대신 자리만 비운다. 고정한 그림의 실패는 아래에서 따로 알린다.
       // visibility로 숨기면 눌리지 않아, ‘그림 고정’으로 골랐을 때 불러올 수 없다는 알림이 나오지 않는다.
       if (el.src.startsWith("https://www.bungie.net/") && !el.closest(".picture-dock")) el.style.opacity = "0";
@@ -28,7 +29,9 @@
   }, true);
   // 같은 img에 다른 그림을 넣어 다시 쓰는 화면이 있다. 받아 오면 숨긴 것을 되돌린다.
   document.addEventListener("load", e => {
-    if (e.target instanceof HTMLImageElement && e.target.style.opacity === "0") e.target.style.opacity = "";
+    if (!(e.target instanceof HTMLImageElement)) return;
+    if (e.target.style.opacity === "0") e.target.style.opacity = "";
+    finishImage(e.target, true);
   }, true);
 
   const source = new URL(document.currentScript.src);
@@ -132,19 +135,43 @@
     return includes(row, key) || (words.length > 1 && words.every(word => includes(row, word)));
   }
 
-  // 첫 화면 아래쪽의 큰 목록은 먼저 한 프레임을 내보낸 뒤 마친다.
-  // 그 전에 찾기·클릭·주소 이동이 오면 즉시 마쳐서 빠지는 항목이 없게 한다.
-  function afterFirstPaint(region, finish) {
+  // 보이는 행을 먼저 그린다. 전환이 끝난 뒤 한 프레임에 한 묶음씩 추가한다.
+  // 작업 함수는 더 붙일 행이 있으면 true를 반환한다. 찾기·주소 이동은 즉시 마친다.
+  let entering;
+  function trackArrival(animation) {
+    if (!animation) return;
+    const done = animation.finished.catch(() => {});
+    entering = done;
+    done.then(() => { if (entering === done) entering = null; });
+  }
+  function afterArrival(run) {
+    requestAnimationFrame(() => {
+      if (entering) entering.then(() => requestAnimationFrame(() => run()));
+      else setTimeout(run, 0);
+    });
+  }
+  function afterFirstPaint(region, append) {
     const events = new AbortController();
+    const { signal } = events;
     region.setAttribute("aria-busy", "true");
-    const run = () => {
-      if (events.signal.aborted) return;
+    const stop = () => {
       events.abort();
-      try { finish(); } finally { region.removeAttribute("aria-busy"); }
+      region.removeAttribute("aria-busy");
     };
-    for (const type of ["keydown", "pointerdown", "popstate", "hashchange", "beforematch"])
-      addEventListener(type, run, { capture: true, signal: events.signal });
-    requestAnimationFrame(() => setTimeout(run, 0));
+    function run(all = false) {
+      if (signal.aborted) return;
+      let more;
+      try { more = append(all); } finally { if (!more) stop(); }
+      if (more) requestAnimationFrame(() => run());
+    }
+    const flush = () => run(true);
+    for (const type of ["popstate", "hashchange", "beforematch"])
+      addEventListener(type, flush, { capture: true, signal });
+    addEventListener("keydown", e => {
+      if (e.key === "F3" || e.key === "End" || ((e.ctrlKey || e.metaKey) && e.code === "KeyF")) flush();
+    }, { capture: true, signal });
+    afterArrival(() => run());
+    return { stop, flush, signal };
   }
 
   // 외부 링크·뒤로 가기·필터 변경 뒤에도 선택한 행이 보이게 하되 이미 보이는 목록은 그대로 둔다.
@@ -169,18 +196,60 @@
 
   // 화면이 바뀌는 순간을 부드럽게 잇는 도구. 움직임 줄이기를 켰으면 아무것도 하지 않는다.
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  // 받아 오는 중인 그림은 비워 두고, 다 오면 서서히 보인다. 이미 받아 둔 그림은 건드리지 않는다.
+  // 방금 누른 활동의 작은 사진을 원본 뒤에 깐다. 사진 파일은 브라우저 캐시를 그대로 쓴다.
+  const posterKey = "d2_guide_poster";
+  const hero = document.querySelector(".hero-media img");
+  if (hero) {
+    try {
+      const [path, file, time] = JSON.parse(sessionStorage.getItem(posterKey) || "[]");
+      sessionStorage.removeItem(posterKey);
+      if (!hero.complete && path === location.pathname && Date.now() - time < 30000 &&
+          /^[\w-]+\.webp$/.test(file)) {
+        const media = hero.closest(".hero-media");
+        const poster = new URL("cards/" + file, source).href;
+        media.style.backgroundImage = 'url("' + poster + '")';
+        media.classList.add("has-poster");
+        hero.addEventListener("error", () => { hero.src = poster; }, { once: true });
+        hero.addEventListener("load", () => setTimeout(() => {
+          media.style.removeProperty("background-image");
+          media.classList.remove("has-poster");
+        }, 200), { once: true });
+      }
+    } catch { /* 저장이 차단되면 기본 로딩 표시를 쓴다. */ }
+  }
+  // 지연 로딩을 건드리지 않고 화면에 보이는 큰 그림에만 기다리는 표시를 붙인다.
+  // load/error는 문서에서 한 번씩만 듣는다. 같은 그림을 이미 받았으면 다시 흐리게 하지 않는다.
+  const waiting = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!target.isConnected) {
+        waiting.unobserve(target);
+        continue;
+      }
+      if (target.complete) {
+        finishImage(target, target.naturalWidth > 0);
+        continue;
+      }
+      target.classList.toggle("in-view", isIntersecting && target.classList.contains("is-arriving"));
+    }
+  });
   function arrive(root) {
-    if (calm.matches) return;
     for (const img of root.querySelectorAll("img")) {
       if (img.complete || !img.getAttribute("src") || img.classList.contains("is-arriving")) continue;
       img.classList.add("is-arriving");
-      const done = e => {
-        img.classList.remove("is-arriving");
-        if (e.type === "load" && !calm.matches) img.animate([{ opacity: .5 }, {}], { duration: 150, easing: "ease-out" });
-      };
-      img.addEventListener("load", done, { once: true });
-      img.addEventListener("error", done, { once: true });
+      if (img.matches(".raid-thumb, .zoomable-img, .video-facade img, .lightbox-stage img, .ea-photo img, #full")) {
+        if (img.loading === "lazy") img.decoding = "async";
+        waiting.observe(img);
+      }
+    }
+  }
+  function finishImage(img, ok) {
+    if (!img.classList.contains("is-arriving")) return;
+    const visible = img.classList.contains("in-view");
+    waiting.unobserve(img);
+    img.classList.remove("is-arriving", "in-view");
+    // 같은 순간에 도착하는 장비 아이콘 수십 개에 각각 애니메이션 레이어를 만들지 않는다.
+    if (ok && !calm.matches && (visible || img.closest(".preview-loot"))) {
+      img.animate?.([{ opacity: .25 }, {}], { duration: 170, easing: "ease-out" });
     }
   }
   // 목록에서 다른 장비를 고르면 상세 내용이 겹치듯 바뀐다. 같은 장비를 다시 그릴 때는 움직이지 않는다.
@@ -195,50 +264,82 @@
   arrive(document);
   // 링크의 기본 이동은 그대로 두고, 다음 문서를 받는 동안에도 누른 메뉴가 즉시 반응한다.
   const menu = document.querySelector(".site-menu");
-  const menuPaths = new Set(Array.from(menu?.querySelectorAll("a[href]") || [], link => link.pathname));
-  const onMenuPage = menuPaths.has(location.pathname);
+  const menuPaths = Array.from(menu?.querySelectorAll("a[href]") || [], link => link.pathname);
+  const tab = menuPaths.indexOf(location.pathname);
   function otherMenuPage(href) {
     if (!href) return false;
     const url = new URL(href);
-    return url.origin === home.origin && url.pathname !== location.pathname && menuPaths.has(url.pathname);
+    return url.origin === home.origin && url.pathname !== location.pathname && menuPaths.includes(url.pathname);
   }
-  let openingTimer, warmOnOpen;
+  const loading = document.createElement("div");
+  loading.id = "site-loading";
+  loading.setAttribute("role", "status");
+  document.body.append(loading);
+  let openingTimer, loadingTimer, warmOnOpen;
   function clearOpening() {
     clearTimeout(openingTimer);
+    clearTimeout(loadingTimer);
+    loading.textContent = "";
     menu?.querySelector(".is-opening")?.classList.remove("is-opening");
   }
-  menu?.addEventListener("click", event => {
-    const a = event.target.closest("a[href]");
+  // 빠른 이동에서는 표시가 번쩍이지 않게 한다. 주소 안에서의 이동이나 새 탭은 건드리지 않는다.
+  addEventListener("click", event => {
+    const a = event.target.closest?.("a[href]");
     if (!a || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-        event.shiftKey || event.altKey || a.target || a.pathname === location.pathname) return;
+        event.shiftKey || event.altKey || a.target || a.hasAttribute("download") ||
+        !a.href.startsWith(home.href) || a.pathname === location.pathname) return;
     clearOpening();
-    a.classList.add("is-opening");
-    openingTimer = setTimeout(clearOpening, 4000);
-    warmOnOpen?.(a);
-  });
-  addEventListener("pageshow", clearOpening);
-  window.navigation?.addEventListener("navigateerror", clearOpening);
-
-  // 상단 메뉴에서는 긴 목록 전체를 캡처하는 동안 다음 문서가 대기하지 않게 한다.
-  // 공략 카드 ↔ 대표 그림에는 기존의 문서 간 전환을 그대로 쓴다.
-  addEventListener("pageswap", event => {
-    const transition = event.viewTransition;
-    if (!transition || !otherMenuPage(event.activation?.entry?.url) ||
-        !(onMenuPage || menu?.querySelector(".is-opening"))) return;
-    // 직접 생략한 전환의 ready는 AbortError로 끝난다.
-    transition.ready.catch(() => {});
-    transition.skipTransition();
-  });
-  addEventListener("pagereveal", event => {
-    const from = window.navigation?.activation?.from?.url;
-    if (!onMenuPage || calm.matches || event.viewTransition || !from ||
-        !from.startsWith(home.href) || new URL(from).pathname === location.pathname) return;
-    // 상단 메뉴는 제자리에 남기고 도착한 본문만 밝힌다. 애니메이션을 기다리는 입력은 없다.
-    for (const el of document.querySelectorAll("main, .dex-filters, .topbar-inner")) {
-      const arrival = el.animate([{ opacity: .78 }, { opacity: 1 }], { duration: 145, easing: "ease-out", fill: "backwards" });
-      arrival.startTime = performance.now();
+    const thumb = hub && !a.hash && !a.closest("#secrets") && a.querySelector(".raid-thumb");
+    if (thumb?.naturalWidth) {
+      try {
+        sessionStorage.setItem(posterKey, JSON.stringify([a.pathname, thumb.src.split("/").pop(), Date.now()]));
+      } catch { /* 원본 그림으로 연다. */ }
+    }
+    loadingTimer = setTimeout(() => { loading.textContent = "화면을 불러오는 중"; }, 120);
+    openingTimer = setTimeout(clearOpening, 12000);
+    if (menu?.contains(a)) {
+      a.classList.add("is-opening");
+      warmOnOpen?.(a);
     }
   });
+  addEventListener("pageshow", clearOpening);
+  addEventListener("pagehide", clearOpening);
+  addEventListener("keydown", e => { if (e.key === "Escape") clearOpening(); });
+  window.navigation?.addEventListener("navigateerror", clearOpening);
+
+  // 상단 메뉴 순서로 방향을 정한다. 공략 ↔ 허브는 같은 탭 안의 진입·복귀다.
+  function menuDirection(href) {
+    if (!href || !href.startsWith(home.href)) return 0;
+    const path = new URL(href).pathname;
+    const other = menuPaths.indexOf(path);
+    if (tab < 0 && other < 0) return 0;
+    const position = p => Math.max(0, menuPaths.findIndex((base, i) => i > 0 && p.startsWith(base)));
+    return Math.sign(position(path) - position(location.pathname));
+  }
+  function revealMenu(e) {
+    clearOpening();
+    const from = window.navigation?.activation?.from?.url || document.referrer;
+    if (calm.matches || !from?.startsWith(home.href)) return;
+    const step = -menuDirection(from);
+    const path = new URL(from).pathname;
+    const open = !step && path === home.pathname && document.body.hasAttribute("data-storage-key") && !location.hash;
+    const back = !step && hub && path !== home.pathname;
+    if (!step && !open && !back) return;
+    if (e.viewTransition) {
+      e.viewTransition.types?.add(open ? "guide-open" : back ? "guide-return" : step > 0 ? "menu-next" : "menu-prev");
+      trackArrival(e.viewTransition);
+    } else if (tab >= 0 || open) {
+      // 문서 간 전환을 지원하지 않아도 기본 링크와 뒤로 가기를 그대로 사용한다.
+      const targets = open ? ".hero-card, .hero-card + section, .topbar-inner" : "main, .dex-filters, .topbar-inner";
+      let animation;
+      for (const el of document.querySelectorAll(targets)) {
+        animation = el.animate?.([{ opacity: .72, translate: step ? (step * 24) + "px" : "0 10px" }, { opacity: 1, translate: "0px" }],
+          { duration: 190, easing: "cubic-bezier(.2,.75,.2,1)" });
+      }
+      trackArrival(animation);
+    }
+  }
+  addEventListener("onpagereveal" in window ? "pagereveal" : "pageshow", revealMenu);
   // 절약 모드와 느린 연결에서는 사용자가 열지 않은 화면의 요청을 생략한다.
   const prepare = !navigator.connection?.saveData &&
     !["slow-2g", "2g", "3g"].includes(navigator.connection?.effectiveType);
@@ -297,6 +398,25 @@
       link.href = url;
       document.head.append(link);
     }
+    const assetUrl = file => new URL(file.includes("?") ? file : file + source.search, source).href;
+    // 현재 화면을 다 받은 뒤 여유가 있으면 다음 메뉴의 버전이 붙은 정적 파일을 한 묶음씩 준비한다.
+    // 같은 탭에서 반복하지 않도록 마지막 준비 시각만 기록한다. 문서와 개인 장비 목록은 저장하지 않는다.
+    if (window.top === window && "requestIdleCallback" in window && !document.prerendering) {
+      const key = "d2_menu_warm";
+      const queue = menuPaths.filter(p => p !== location.pathname);
+      function warmNext() {
+        if (document.hidden || !queue.length) return;
+        try {
+          const [version, time] = JSON.parse(sessionStorage.getItem(key) || "[]");
+          if (version === source.search && Date.now() - time < 480000) return;
+        } catch { /* 저장이 차단된 경우에도 브라우저 캐시를 쓸 수 있다. */ }
+        const folder = queue.shift().slice(home.pathname.length);
+        for (const file of firstAssets[folder] || []) hint(assetUrl(file));
+        if (queue.length) setTimeout(() => requestIdleCallback(warmNext), 300);
+        else try { sessionStorage.setItem(key, JSON.stringify([source.search, Date.now()])); } catch {}
+      }
+      addEventListener("pageshow", () => setTimeout(() => requestIdleCallback(warmNext), 900), { once: true });
+    }
     // 잠시도 머물지 않고 누른 첫 방문에서는 HTML을 받는 동안 나머지 파일도 요청한다.
     // 같은 탭에서 이미 연 화면은 브라우저 캐시를 바로 쓰는 편이 빠르다.
     warmOnOpen = a => {
@@ -305,7 +425,7 @@
       if (!window.navigation?.entries || a.hash || a.search || !otherMenuPage(a.href) ||
           window.navigation.entries().some(entry => entry.url?.split(/[?#]/, 1)[0] === a.href)) return;
       for (const file of firstAssets[a.pathname.slice(home.pathname.length)] || []) {
-        hint(new URL(file.includes("?") ? file : file + source.search, source).href);
+        hint(assetUrl(file));
       }
     };
     function intent(event) {
@@ -325,15 +445,18 @@
         if (!stays()) return;
         const direct = menu?.contains(a) && !a.search && !a.hash;
         if (direct) hint(a.href);
+        const hero = hub && !a.hash && a.matches(".raid-card") &&
+          window.D2_INDEX?.guides[path.slice(0, -1)]?.hero;
+        if (hero) hint(new URL(hero, a.href).href);
         const data = files.filter(file => file.includes("?"));
         for (const file of files) {
-          if (!file.includes("?")) hint(new URL(file + source.search, source).href);
+          if (!file.includes("?")) hint(assetUrl(file));
         }
         // 용량이 큰 도감 자료와 미리 그리기는 더 오래 머문 경우로 한정한다.
         if (data.length || direct) {
           pendingData = setTimeout(() => {
             if (!stays()) return;
-            for (const file of data) hint(new URL(file, source).href);
+            for (const file of data) hint(assetUrl(file));
             if (direct) previewMenu(a);
           }, 170);
         }
@@ -759,5 +882,5 @@
   });
   window.D2Site = { base, records, pins: () => pins, pin, share, copy, showHelp, announce, esc, arrive, swap, outfit, pictureButton,
     norm, initials, terms, shortSpirit, situationTerms, searchable, includes, matchesText, rollLookup, openSearch,
-    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary, afterFirstPaint, canPrefetch: prepare };
+    jobs, elements, buildTerms, subclassOf, revealRow, spiritRoll, spiritSummary, afterArrival, afterFirstPaint, canPrefetch: prepare };
 })();

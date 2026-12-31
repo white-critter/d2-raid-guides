@@ -279,6 +279,7 @@
     if (stop) stop.tabIndex = 0;
   };
   let listSig = null;
+  let pendingRows;
   let alternate = -1;
   const drawList = (list, emptyHtml, open = S.w) => {
     const perk = perkByEn.get(S.p);
@@ -290,30 +291,46 @@
         w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
         perk && picks(v, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(v.grade)}</a>`;
     };
-    if (sig !== listSig) {
-      const firstPage = listSig === null && !S.w && !S.q && !location.hash && !location.search &&
-        !document.hidden && list.length > 100;
-      listSig = sig;
-      alternate = -1;
-      const ul = $("list");
-      const rows = items => items.map(r => `<li>${rowLink(r)}</li>`).join("");
-      if (firstPage) {
-        // 첫 화면과 그다음 화면까지 준비한다. 그새 검색·탭 전환으로 바뀐 목록에는 덧붙이지 않는다.
-        const batch = 64;
-        ul.style.setProperty("--remaining", list.length - batch);
-        ul.innerHTML = rows(list.slice(0, batch));
-        const head = ul.firstElementChild;
-        D2Site.afterFirstPaint(ul, () => {
-          ul.style.removeProperty("--remaining");
-          if (ul.firstElementChild === head && listSig === sig) ul.insertAdjacentHTML("beforeend", rows(list.slice(batch)));
-        });
-      } else {
-        ul.innerHTML = list.length ? rows(list) : `<li>${emptyHtml}</li>`;
-        ul.scrollTop = 0;
-      }
-    }
     const cur = byHash.get(open);
     const at = cur ? list.findIndex(r => r.w === cur[0]) : -1;
+    const ul = $("list");
+    if (sig !== listSig) {
+      pendingRows?.stop();
+      listSig = sig;
+      alternate = -1;
+      const rows = items => items.map(r => `<li>${rowLink(r)}</li>`).join("");
+      const batch = 64;
+      if (list.length > batch * 2 && at < batch && !document.hidden) {
+        // 검색 결과도 첫 화면부터 그린다. 이미 보이는 행은 교체하지 않아 초점과 스크롤이 유지된다.
+        let end = batch;
+        ul.style.setProperty("--remaining", list.length - end);
+        ul.innerHTML = rows(list.slice(0, end));
+        const head = ul.firstElementChild;
+        pendingRows = D2Site.afterFirstPaint(ul, all => {
+          if (ul.firstElementChild !== head || listSig !== sig) return;
+          const start = end;
+          end = all ? list.length : Math.min(list.length, start + batch);
+          ul.insertAdjacentHTML("beforeend", rows(list.slice(start, end)));
+          if (end < list.length) {
+            ul.style.setProperty("--remaining", list.length - end);
+            return true;
+          }
+        });
+        const { signal, flush } = pendingRows;
+        signal.addEventListener("abort", () => {
+          ul.style.removeProperty("--remaining");
+          pendingRows = null;
+        });
+        // 스크롤바를 끌어 아래로 건너뛴 경우 아직 안 붙은 줄이 비어 보이지 않게 한다.
+        ul.addEventListener("scroll", () => {
+          if (ul.lastElementChild.getBoundingClientRect().top < ul.getBoundingClientRect().bottom) flush();
+        }, { signal, passive: true });
+      } else {
+        ul.innerHTML = list.length ? rows(list) : `<li>${emptyHtml}</li>`;
+      }
+      ul.scrollTop = 0;
+    }
+    if (at >= ul.childElementCount) pendingRows?.flush();
     // 상세에서 바꾼 버전과 목록의 등급·주소를 맞춘다. 다른 무기로 가면 원래 행으로 복원한다.
     if (alternate >= 0 && alternate !== at) $("list").children[alternate].innerHTML = rowLink(list[alternate]);
     alternate = -1;
@@ -914,6 +931,10 @@
     if (S.t === "p" || (S.t === "w" && !S.w)) render();
   });
   function render(searchChanged = false) {
+    if (S.t !== "w" && pendingRows) {
+      pendingRows.stop();
+      listSig = null;
+    }
     clearTimeout(detailTimer); // 밀려 있던 옛 상세가 새 화면을 덮지 않게 한다
     body.dataset.view = S.t;
     if ($("q").value !== S.q) $("q").value = S.q;

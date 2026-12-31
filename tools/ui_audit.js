@@ -6,7 +6,7 @@
    쓰는 법: 미리보기 서버를 띄우고 /tools/ui_audit.html 을 연 뒤 콘솔에서
      await uiAudit('/vog/', 1920, 1080)        → 결과 객체 (overflowX, small, contrast, clipped, narrow, offscreen …)
      await uiAuditPictures('/vow-of-the-disciple/', 1080, 1920) → 제스처 좌표, 그림 고정·접기·해제 (도감도 가능)
-     await uiAuditHub(1080, 1920)              → 메인 여섯 분류와 최고급 작전 세부 목록 × 설명·보상 표시 2가지
+     await uiAuditHub(1080, 1920)              → 메인 여섯 분류와 최고급 작전 세부 목록 × 기본·카드 초점, 난이도 색과 정보창
      await uiAuditHubMotion(1920, 1080)        → 분류 전환 방향·연타·되돌리기·주소와 초점 검사
      await uiAuditMenu(1920, 1080)             → 상단 메뉴를 한 바퀴 돌며 선택·주소·본문과 메뉴 위치 검사
      await uiAuditPantheon(1920, 1080)         → 세 연전의 전투·퍼즐과 위업 조합 96가지
@@ -77,7 +77,7 @@
   function visible(el, win) {
     if (!el.getClientRects().length) return false;
     const cs = win.getComputedStyle(el);
-    if (cs.visibility === "hidden" || Number(cs.opacity) === 0) return false;
+    if (cs.visibility === "hidden" || Number(cs.opacity) === 0 || cs.clipPath === "inset(50%)") return false;
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   }
@@ -132,11 +132,11 @@
         } else {
           compare(card, r.left - rect(prev).right - gap);
           compare(card, r.height - rect(first).height);
-          for (const selector of [".raid-thumb", "h2", "p", ".chip-row", ".chip-row li:nth-child(3)", ".diff", ".diff-bars", ".diff-num", ".diff-word"]) {
+          for (const selector of [".raid-media", "h2", "p", ".chip-row", ".chip-row li:nth-child(3)", ".diff", ".diff-bars", ".diff-num", ".diff-word"]) {
             const a = first.querySelector(selector), b = card.querySelector(selector);
             if (!a || !b || !visible(a, win) || !visible(b, win)) continue;
             compare(b, rect(b).top - rect(a).top);
-            if (selector === ".raid-thumb") compare(b, rect(b).height - rect(a).height);
+            if (selector === ".raid-media") compare(b, rect(b).height - rect(a).height);
           }
         }
         prev = card;
@@ -285,8 +285,11 @@
   }
 
   async function waitForCatalog(win) {
-    if (!win.document.querySelector('#list[aria-busy="true"], #all[aria-busy="true"]')) return;
-    await new Promise(resolve => win.requestAnimationFrame(() => win.setTimeout(resolve, 0)));
+    const limit = performance.now() + 5000;
+    while (win.document.querySelector('#list[aria-busy="true"], #all[aria-busy="true"], .later-section')) {
+      if (performance.now() > limit) throw new Error("본문 배치 대기 시간 초과 " + win.location.pathname);
+      await new Promise(resolve => win.requestAnimationFrame(resolve));
+    }
   }
 
   window.uiAudit = async function (url, w, h, wait = 900) {
@@ -401,6 +404,15 @@
         link.click();
       });
       const doc = frame.contentDocument;
+      // 도착을 기다리기 전에, 이동 중인 화면도 가로로 밀리지 않고 상단 링크가 눌리는지 확인한다.
+      await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+      if (doc.documentElement.scrollWidth > w) errors.push(name + " 전환 중 가로 넘침");
+      if (doc.activeViewTransition?.types?.size) {
+        const target = links()[(i + 1) % paths.length];
+        const r = target.getBoundingClientRect();
+        if (doc.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest("a") !== target)
+          errors.push(name + " 전환 중 메뉴 클릭");
+      }
       await waitForCatalog(frame.contentWindow);
       await doc.fonts.ready;
       if (doc.location.pathname !== paths[i] || !links()[i]?.matches('[aria-current="page"]') ||
@@ -432,8 +444,9 @@
     const win = document.getElementById("audit-frame").contentWindow;
     const doc = win.document;
     if (fontSize) doc.documentElement.style.fontSize = fontSize + "px";
-    const toggle = doc.querySelector(".info-toggle");
-    const initial = toggle.getAttribute("aria-pressed");
+    const preview = doc.querySelector(".guide-preview");
+    const color = el => win.getComputedStyle(el).backgroundColor;
+    const colors = Array.from(doc.querySelectorAll(".diff-legend .diff-bars i"), color);
     const results = [];
     try {
       for (const kind of doc.querySelectorAll("[data-kind]")) {
@@ -441,22 +454,45 @@
         const list = doc.getElementById(kind.dataset.kind);
         for (const button of [null, ...list.querySelectorAll('[data-ops]:not([data-ops="all"])')]) {
           button?.click();
+          const cards = list.querySelectorAll(".guide-item:not([hidden]) .raid-card");
+          let before;
           for (const expanded of [false, true]) {
-            // CSS가 읽는 표시 상태만 바꿔서 검사 중에도 사용자의 저장값을 유지한다.
-            toggle.setAttribute("aria-pressed", String(expanded));
+            (expanded ? cards[0] : button || kind).focus({ preventScroll: true, focusVisible: true });
             await doc.fonts.ready;
             // 움직이는 동안만 쓰는 잘라내기 영역까지 정리한 뒤 최종 배치를 잰다.
             for (const effect of doc.querySelector(".panel-track").getAnimations()) effect.finish();
             await new Promise(resolve => win.requestAnimationFrame(() => win.requestAnimationFrame(resolve)));
-            const cards = list.querySelectorAll(".guide-item:not([hidden]) .raid-card");
             const report = audit(win);
+            const errors = [];
+            const positions = Array.from(cards, a => a.getBoundingClientRect().bottom).join(",");
+            if (!expanded) before = positions;
+            else if (positions !== before) errors.push("정보창이 카드 위치를 바꿈");
+            if (doc.body.classList.contains("with-preview")) {
+              if (visible(preview, win) !== expanded) errors.push("정보창 표시");
+              if (expanded) {
+                const r = preview.getBoundingClientRect();
+                if (r.left < 0 || r.right > w || r.top < 0 || r.bottom > h) errors.push("정보창 위치");
+                if (preview.querySelector("p").textContent !== cards[0].querySelector("p").textContent ||
+                    !preview.querySelector(".preview-loot").textContent) errors.push("설명 또는 보상");
+              }
+            } else if (!visible(cards[0].querySelector("p"), win)) errors.push("본문 설명 누락");
+            if (!expanded && !win.matchMedia("(forced-colors: active)").matches) {
+              if (new Set(colors).size !== 10) errors.push("난이도 범례");
+              for (const card of cards) {
+                const bars = [...card.querySelectorAll(".diff-bars i")];
+                const score = Number(card.querySelector(".diff").dataset.score);
+                if (bars.length !== 10 || bars.some((bar, i) =>
+                    i < score ? color(bar) !== colors[i] : colors.includes(color(bar)))) {
+                  errors.push("난이도 막대 " + card.querySelector("h2").textContent);
+                }
+              }
+            }
             results.push({ kind: kind.dataset.kind, group: button?.dataset.ops, expanded, cards: cards.length,
-              bottom: Math.round(cards[cards.length - 1]?.getBoundingClientRect().bottom ?? 0), ...report });
+              bottom: Math.round(cards[cards.length - 1]?.getBoundingClientRect().bottom ?? 0), errors, ...report });
           }
         }
       }
     } finally {
-      toggle.setAttribute("aria-pressed", initial);
       doc.querySelector('[data-kind="raids"]').click();
     }
     return results;

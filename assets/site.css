@@ -48,12 +48,34 @@
 @media (prefers-reduced-motion: no-preference) {
   .site-menu a { transition: background-color .1s ease, color .1s ease; }
   .site-menu a.is-opening::after { animation: menu-select .13s ease-out; }
-  body:has(.site-menu .is-opening) :is(main, .dex-filters, .topbar-inner) {
-    opacity: .83;
-    transition: opacity .1s ease-out;
-  }
 }
 @keyframes menu-select { from { transform: scaleX(.35); } }
+/* 다음 문서가 늦을 때만 가장자리에 얇은 빛을 흘린다. 클릭과 스크롤은 계속 가능하다. */
+#site-loading:empty { display: none; }
+#site-loading:not(:empty) {
+  position: fixed;
+  z-index: 10000;
+  inset: 0 0 auto;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  color: transparent;
+  background: var(--accent-nav-border);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #site-loading:not(:empty)::before {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--link), var(--ink-primary) 86%, transparent);
+    animation: page-wait 1.15s ease-in-out infinite;
+  }
+}
+@keyframes page-wait { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (forced-colors: active) {
+  #site-loading:not(:empty) { border-top: 3px solid Highlight; }
+}
 .site-nav a:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); outline-offset: calc(-1 * var(--focus-ring)); }
 @media (max-width: 1000px) {
   .site-nav { gap: 12px; }

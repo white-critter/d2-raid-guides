@@ -14,12 +14,13 @@
   "use strict";
 
   const STORAGE_KEY = document.body.dataset.storageKey || "d2_raid_checklist_v1";
-  let openPicture;
+  let openPicture, fitDeferredMaps;
 
   function init() {
     try {
       initImageBoxes();
       initOverview();
+      deferSections();
       initKeyCardLabels();
       initFocusMode();
       initVideoFacades();
@@ -41,6 +42,42 @@
   // 뒤늦게 끼어든 요약이 본문을 수백 px 밀어내던 것을 막는다.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
+
+  // 맨 위로 들어올 때만 아래쪽 전투의 배치를 나눠서 처리한다. 주소·읽던 위치로의 복귀는 처음부터 전부 잰다.
+  function deferSections() {
+    if (!window.D2Site?.afterArrival || location.hash || document.hidden ||
+        performance.getEntriesByType("navigation")[0]?.type !== "navigate" ||
+        !CSS.supports("content-visibility", "auto")) return;
+    const sections = Array.from(document.querySelectorAll("main > .section-block"));
+    if (sections.length < 6) return;
+    // 이 시점에 innerHeight를 읽으면 숨기기 전 문서 전체를 배치한다.
+    // 긴 세로 화면에서 더 필요한 구간은 content-visibility: auto가 알아서 보여 준다.
+    const pending = sections.slice(2);
+    for (const section of pending) section.classList.add("later-section");
+    const events = new AbortController();
+    function finish() {
+      events.abort();
+      for (const section of pending) section.classList.remove("later-section");
+      pending.length = 0;
+      fitDeferredMaps?.();
+    }
+    const options = { capture: true, signal: events.signal };
+    // 기본 링크가 스크롤 거리를 결정하기 전에 실제 배치를 복원한다.
+    document.addEventListener("click", e => {
+      if (e.target.closest?.('a[href*="#"], .focus-toggle')) finish();
+    }, options);
+    for (const type of ["hashchange", "beforematch", "beforeprint", "pagehide"])
+      addEventListener(type, finish, options);
+    addEventListener("keydown", e => {
+      if (["Tab", "End", "F3"].includes(e.key) || ((e.ctrlKey || e.metaKey) && e.code === "KeyF")) finish();
+    }, options);
+    D2Site.afterArrival(function next() {
+      if (events.signal.aborted) return;
+      pending.shift().classList.remove("later-section");
+      if (pending.length) requestAnimationFrame(next);
+      else finish();
+    });
+  }
 
   /**
    * 0. 지연 로딩 이미지 자리 미리 잡기
@@ -460,6 +497,7 @@
         image.draggable = false;
         image.src = source.currentSrc || source.src;
         stage.replaceChildren(image);
+        window.D2Site?.arrive(stage);
       } else {
         const diagram = source.cloneNode(true);
         diagram.removeAttribute("class");
@@ -968,6 +1006,7 @@
       if (!narrow.matches) return;
       const bar = row ? row.getBoundingClientRect().height : 0;
       const rooms = maps.map((map) => {
+        if (map.parentElement.classList.contains("later-section")) return 0;
         const box = map.querySelector(":scope > .zoom-trigger, :scope > .img-switcher > .img-switcher-panel:not([hidden]) > .zoom-trigger");
         const rect = map.getBoundingClientRect();
         const above = rect.top - map.parentElement.getBoundingClientRect().top;
@@ -1000,6 +1039,7 @@
       if (label) watch.observe(label);
     }
     addEventListener("resize", fit);
+    fitDeferredMaps = fit;
     fit();
   }
 

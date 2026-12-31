@@ -128,11 +128,33 @@ def secret_links(cards, weapons):
     return quests, direct
 
 
+def sample_loot(slug, source, icons, armors):
+    """경이 무기 한 자루로 나타낼 수 없는 카드만 본문 표에서 대표 장비를 가져온다."""
+    armor = slug in ("missions/subclass-mastery", "missions/dual-destiny")
+    if not (armor or slug == "dungeons/prophecy" or slug.startswith("pinnacle/")):
+        return []
+    loot = source.split('<section id="sec-loot"', 1)[1].split("</section>", 1)[0]
+    if slug.startswith("pinnacle/onslaught-"):
+        loot = loot.split('<th scope="row">맹공격</th>', 1)[1]
+    link = "exotic-armor/#a=" if armor else "weapons/#w="
+    result = []
+    for h, label in re.findall(link + r'(\d+)">([^<]+)</a>', loot):
+        name, icon = (armors[int(h)]["n"], armors[int(h)]["ic"]) if armor else icons[h]
+        if name != plain(label) or not icon:
+            raise ValueError(f"{slug} 보상 그림 확인 필요 {name}")
+        if [name, icon] not in result:
+            result.append([name, icon])
+        if len(result) == 3:
+            return result
+    raise ValueError(f"{slug} 카드에 쓸 대표 장비 부족")
+
+
 def indexes():
     dex, armor, builds = data("weapons"), data("armor"), data("builds")
     exotic = data("exotic-armor")
     check_catalogs(dex, armor, exotic, builds)
     by_id = {a["h"]: a for a in exotic["items"]}
+    icons = {v["h"]: (w["n"], v["ic"]) for w in dex["weapons"] for v in w["v"]}
     by_name = {(exotic["classes"][a["c"]], a["n"]): a["h"] for a in exotic["items"]}
     guides = {}
     rewards = []
@@ -245,10 +267,21 @@ def indexes():
         key = re.search(r'<body\b[^>]*data-storage-key="([^"]+)"', source)[1]
         if not checks or len(checks) != len(set(checks)) or any(g["key"] == key for g in guides.values()):
             raise ValueError(f"체크리스트 번호 또는 진행도 저장 키 확인 필요 {slug}")
-        guides[slug] = dict(name=name, sections=sections, terms=terms, key=key, checks=checks)
+        hero = re.search(r'class="hero-media">.*?<img src="\./([^"]+)"', source, re.S)[1]
+        if not (page.parent / hero).is_file():
+            raise ValueError(f"{slug} 표지 그림 없음 {hero}")
+        guides[slug] = dict(name=name, sections=sections, terms=terms, key=key, checks=checks, hero=hero)
+        if samples := sample_loot(slug, source, icons, by_id):
+            guides[slug]["samples"] = samples
 
     cards = guide_cards(guides)
     links["quests"], direct = secret_links(cards, dex["weapons"])
+    art = {name for kind, name, *_ in cards if kind == "secrets"}
+    for kind, title, path, labels in cards:
+        if kind == "secrets" or "samples" in guides[path.rstrip("/")]:
+            continue
+        if not all(name in art for name in labels[-1].split(" · ")):
+            raise ValueError(f"카드에서 보상 그림을 찾지 못함 {title}")
 
     for w in dex["weapons"]:
         if w.get("guide") and w["guide"] not in guides:

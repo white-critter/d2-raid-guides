@@ -415,6 +415,8 @@
     position: absolute;
     inset: 0;
     z-index: -1;
+    background-position: 50% 28%;
+    background-size: cover;
   }
 
   .hero-media .zoom-trigger { block-size: 100%; }
@@ -524,6 +526,11 @@
     border-block-start: 1px solid var(--border-subtle);
     /* 목차로 옮기면 구간 사이 선이 상단 바 밑으로 들어가 선이 두 줄로 보이지 않는다. */
     scroll-margin-block-start: -10px;
+  }
+  /* 진입 전환 중 화면 밖인 구간은 대략 한 전투 높이만 예약한다. guide.js에서 위부터 차례로 푼다. */
+  .section-block.later-section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 96rem;
   }
 
   .section-header {

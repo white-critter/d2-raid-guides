@@ -49,9 +49,9 @@ KIND = "만신전" if PANTHEON else "최고급 작전" if PINNACLE else "경이 
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20261230f"
-GUIDE_CSS_VER = "20261230f"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
-GUIDE_JS_VER = "20261230f"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+VER = "20261231a"
+GUIDE_CSS_VER = "20261231a"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
+GUIDE_JS_VER = "20261231a"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 # blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다.
 # 스크립트가 늦거나 멈춰도 3초 뒤에는 모든 브라우저에서 본문을 보인다.
 GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); '
@@ -980,7 +980,7 @@ def hub_list(order, secret=False):
         if MISSION:
             reward = "경이 직업 방어구" if d["loot"].get("class_items") else ex["name"]
             location = d.get("destination", "최고급 작전")
-            chips = [f"<li>{esc(location)}</li>", f'<li class="exotic">{esc(reward)}</li>', f'<li>{esc(d["focus"])} · {len(d["sections"])}구간</li>']
+            chips = [f"<li>{esc(location)}</li>", f'<li>{esc(d["focus"])} · {len(d["sections"])}구간</li>', f'<li class="exotic">{esc(reward)}</li>']
         else:
             chips = [f"<li>{len([s for s in d['sections'] if s['num'].endswith('넴')])}네임드</li>", f"<li>{pack}</li>"]
             chips.append(f'<li class="exotic">{esc(ex["name"])}</li>' if ex else "<li>경이 없음</li>")
@@ -1011,8 +1011,8 @@ def ops_cards():
         label = {"mission": "경이 임무", "crawl": "서행", "onslaught": "맹공격"}[mode]
         reward = d["loot"]["exotic"]["name"] if mode == "mission" else d["focus"]
         # 금색은 실제 경이 이름에만 쓴다.
-        chips = [f"<li>{label}</li>", f'<li class="exotic">{esc(reward)}</li>' if mode == "mission" else f"<li>{esc(reward)}</li>",
-                 "<li>상대 찾기</li>" if slug in MATCHMADE else "<li>맞춤 설정</li>"]
+        chips = [f"<li>{label}</li>", "<li>상대 찾기</li>" if slug in MATCHMADE else "<li>맞춤 설정</li>",
+                 f'<li class="exotic">{esc(reward)}</li>' if mode == "mission" else f"<li>{esc(reward)}</li>"]
         path = f"{group}/{slug}/"
         cards.append(hub_card(path, d["name"], path + "images/" + d["hero"]["img"], d["hero"]["alt"],
                               d["difficulty"], d["card"], chips, mode, slug in MATCHMADE))

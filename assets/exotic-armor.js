@@ -999,6 +999,7 @@
       $("full").style.visibility = "";
       $("full").src = photo(selected);
       $("full").alt = selected.n + " 착용 모습";
+      D2Site.arrive($("viewer"));
       $("viewer").showModal();
     } else if (el.id === "open-compare") {
       showComparison(selected.picks.find(p => matchesPair(p.pair))?.roles[0] || "boss");

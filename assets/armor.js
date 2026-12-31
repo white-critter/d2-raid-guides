@@ -82,24 +82,37 @@
   /* ── 거르기·정렬 ─────────────────────────────────────────── */
 
   const ko = new Intl.Collator("ko");
-  let rows;
-  function createRows() {
-    tbody.innerHTML = D.sets
+  // 처음부터 등급순으로 넣어 완성된 표의 모든 행을 다시 옮기지 않는다.
+  const rank = s => Math.min(...s.b.map(b => b.r));
+  const initial = [...D.sets].sort((a, b) => rank(a) - rank(b) || ko.compare(a.n, b.n));
+  let rows, rendered = 0;
+  function appendRows(all) {
+    const end = all ? initial.length : Math.min(rendered + 8, initial.length);
+    if (end === rendered) return false;
+    tbody.insertAdjacentHTML("beforeend", initial.slice(rendered, end)
       .map((s) => `<tr id="s${s.h}"><th scope="row"><span class="set-name">${esc(s.n)}</span><span class="set-src"><span class="set-kind">${esc(s.c)}</span>${esc(s.src)}</span><span class="set-look">${[0, 1, 2, 3, 4]
         .map((i) => piece(s, i, 44)).join("")}</span>${related(s)}
         <div class="set-actions">${D2Site.pin("s/" + s.h, s.n)}${D2Site.share("#s" + s.h, s.n)}
         <button type="button" class="link-btn" data-fit="${s.h}" aria-label="${esc(s.n)} 세트 맞추기">세트 맞추기</button></div></th>${s.b.map(cell).join("")}</tr>`)
-      .join("");
+      .join(""));
+    rendered = end;
     if (!plan) for (const button of tbody.querySelectorAll("[data-fit]")) button.hidden = true;
-    return D.sets.map((s) => ({
-      s,
-      el: $(`s${s.h}`),
-      cells: [...$(`s${s.h}`).querySelectorAll("td")],
+    return rendered < initial.length;
+  }
+  function createRows() {
+    appendRows(true);
+    return initial.map(s => {
+      const el = $(`s${s.h}`);
+      return { s, el, cells: [...el.querySelectorAll("td")] };
+    });
+  }
+  function searchTerms(s) {
+    return {
       ...D2Site.searchable([s.n, s.en, s.c, s.src, ...s.i.flat().map(i => i[0]),
         ...s.b.flatMap((b) => [b.p, b.d, ...b.x, ...b.t])].join("|")),
       // 초성은 짧아서 설명문 아무 데나 걸린다. 이름·분류·획득처·효과 이름에서만 찾는다.
       cho: D2Site.searchable([s.n, s.c, s.src, ...s.b.map((b) => b.p)].join("|")).cho,
-    }));
+    };
   }
   const DEFAULTS = { n: "", tag: "", c: "", o: "g", q: "" };
   const FILTERS = [
@@ -158,7 +171,7 @@
   };
   // 표 중간을 보고 있으면 표 시작이 거르기 줄보다 위에 있다.
   const inside = () => tbody.getBoundingClientRect().top < $("filters").getBoundingClientRect().bottom - 1;
-  let order = "";
+  let order = initial.map(s => s.h).join();
   let visible = "";
   const apply = (filterChanged = false) => {
     rows ??= createRows();
@@ -169,7 +182,8 @@
       r.cells.forEach((td, i) => td.classList.toggle("is-off", !hit[i]));
       const ranks = r.s.b.filter((_, i) => hit[i]).map((b) => b.r);
       r.rank = Math.min(...ranks, 999);
-      r.el.hidden = !(ranks.length && (!S.c || r.s.c === S.c) && D2Site.matchesText(r, S.q));
+      r.el.hidden = !(ranks.length && (!S.c || r.s.c === S.c) &&
+        (!S.q || D2Site.matchesText(r.search ??= searchTerms(r.s), S.q)));
       shown += r.el.hidden ? 0 : 1;
     }
     const next = [...rows].sort((a, b) => (S.o === "g" ? a.rank - b.rank : 0) || ko.compare(a.s.n, b.s.n));
@@ -282,7 +296,19 @@
   // 세트를 바로 열거나 읽던 위치로 돌아올 때는 처음부터 모든 행을 배치한다.
   if (!location.hash && !location.search && !document.hidden &&
       performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-    D2Site.afterFirstPaint($("all"), () => { if (!rows) apply(); });
+    const pending = D2Site.afterFirstPaint($("all"), all => {
+      if (rows) return;
+      if (appendRows(all)) return true;
+      apply();
+    });
+    // 전환 중에도 사용자가 먼저 표나 필터를 열면 바로 쓸 수 있어야 한다.
+    const options = { capture: true, signal: pending.signal };
+    addEventListener("click", e => {
+      if (e.target.closest('#all, a[href^="#"], [data-class], [data-fit]')) pending.flush();
+    }, options);
+    addEventListener("keydown", e => {
+      if (e.key === "Tab" || e.key === "/") pending.flush();
+    }, options);
   } else apply();
   setTimeout(reveal);
 })();
