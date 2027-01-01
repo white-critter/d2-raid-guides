@@ -286,7 +286,7 @@
    "tabs": [
     ["1단계: 문양 띄우기", [
      "<strong>심장 이외의 부위부터:</strong> 한 곳에서 문양을 띄우면 심장을 두 번째로 진행해도 됩니다. 예를 들어 왼손·심장·머리가 이어졌다면 왼손 → 심장 → 머리 순으로 볼로그를 잡습니다.",
-     "<strong>볼로그:</strong> 이단으로 되살아난 자 볼로그는 죽어도 다시 나옵니다. 부위 옆에 서면 바닥이 빛나고 '의식 지휘자'가 뜹니다.",
+     "<strong>볼로그:</strong> 이단으로 되살아난 자 볼로그는 죽어도 다시 나옵니다. 마지막 일격을 넣는 사람이 빛나는 바닥에서 '의식 지휘자'를 받으면 됩니다. 볼로그는 원 밖에 있어도 됩니다.",
      "<strong>심안은 한 번이면 됨:</strong> 세 부위를 외웠으면 다시 켜지 않아도 됩니다.",
      "<strong>부위의 문양:</strong> 이때 나온 문양은 외울 필요가 없습니다. 외울 것은 동굴 안 문양입니다."
     ]],
@@ -419,6 +419,9 @@
   "<strong>지도 장소 이름:</strong> 1넴 지도의 터널·연구실 같은 이름은 지도 제작자가 붙인 것을 옮겼습니다. 게임 안 공식 이름이 아닙니다."
  ],
  "sources": [
+  ["Vaexil · 마지막 전투의 원과 문양 정렬", "https://vaexil.tv/bungie/destiny2/guides/dungeons/ghosts-of-the-deep"],
+  ["App Trigger · 물속 통로와 정자 위 상자", "https://apptrigger.com/2023/05/28/destiny-2-ghosts-deep-chests/"],
+  ["RespawnFirst · 숨겨진 상자 두 곳", "https://respawnfirst.com/destiny-2-ghosts-of-the-deep-secret-chests-locations-guide/"],
   ["Esoterickk · 3넴 왼손 → 심장 → 머리 순서와 흔적 제한 시간 (2026년)", "https://www.youtube.com/watch?v=4uEC9UJFfis"],
   ["비겜홀리 · 던전 전체 공략 영상", "https://www.youtube.com/watch?v=Am9k7yhf9FE"],
   ["비겜홀리 · 항해사 촉매제 영상", "https://www.youtube.com/watch?v=pEqeF2sArhQ"],
@@ -433,7 +436,6 @@
   ["Shacknews · 어둠의 기억 12개 위치와 사진", "https://www.shacknews.com/article/135746/memory-of-darkness-locations-ghosts-of-the-deep-destiny-2"],
   ["TheGamePost · 어둠의 기억 12개 위치", "https://thegamepost.com/destiny-2-ghosts-of-the-deep-all-12-memory-fragments-location/"],
   ["Prima Games · 숨겨진 상자 위치", "https://primagames.com/tips/secret-chest-locations-in-destiny-2-ghosts-of-the-deep"],
-  ["Attack of the Fanboy · 심무마 공략", "https://attackofthefanboy.com/guides/how-to-beat-simmumah-ur-nokru-in-destiny-2-ghosts-of-the-deep-dungeon/"],
   ["The Nerd Stash · 항해사 촉매제 순서", "https://thenerdstash.com/how-to-get-the-navigator-in-destiny-2-its-catalyst"],
   ["Deltia's Gaming · 항해사 촉매제와 고스트 무덤 사진", "https://deltiasgaming.com/?p=238590"],
   ["Blueberries.gg · 드랍표 (2026년 6월 갱신)", "https://www.blueberries.gg/weapons/ghosts-of-the-deep-loot/"],

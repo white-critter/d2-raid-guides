@@ -437,22 +437,25 @@
    {"img": "loot_table.webp", "alt": "이중성 구간별 드랍 인포그래픽", "cap": "구간별 드랍 그림 (Blueberries.gg, 2022년 제작본 · 영문)"}
   ],
   "table": [
-   ["1넴 · 갈란의 악몽", ["지속되는 공포"], "투구 · 팔 · 다리"],
+   ["1넴 · 갈란의 악몽", ["지속되는 공포", "향락주의자"], "투구 · 팔 · 다리"],
    ["2넴 · 금고 잠금 해제", ["폭풍추적자", "용서받지 못한 자"], "팔 · 가슴 · 직업 아이템"],
-   ["3넴 · 카이아틀의 악몽", ["심장음영", "새로운 목적", "지속되는 공포", "폭풍추적자", "용서받지 못한 자"], "팔 · 가슴 · 다리"]
+   ["3넴 · 카이아틀의 악몽", ["심장음영", "새로운 목적", "고정 승률", "지속되는 공포", "향락주의자", "폭풍추적자", "용서받지 못한 자"], "전 부위"]
   ],
   "notes": [
-   "<strong>카이아틀 보상:</strong> 마지막 보스는 장비를 2개 줍니다. 앞 구간 무기도 여기서 나옵니다."
+   "<strong>제작 무기 예외:</strong> 향락주의자(1·3넴)와 고정 승률(3넴)은 제작 가능한 판으로 나옵니다. 위의 장비 단계 규칙에서 제외됩니다(9.7.0.2).",
+   "<strong>카이아틀 보상:</strong> 마지막 보스는 장비를 2개 줍니다. 그림에는 팔·가슴·다리만 표시되지만, 앞 구간 장비도 나와 투구와 직업 아이템까지 노릴 수 있습니다."
   ]
  },
  "doubt": [
-  "<strong>향락주의자 · 고정 승률:</strong> Blueberries 드랍표에는 1넴과 3넴 보상으로 적혀 있지만, 업적의 기념비에서 새로 나온 판을 찾지 못해 표에서 뺐습니다. 지금도 예전 제작 무기 판으로 나온다는 글이 있습니다.",
-  "<strong>카이아틀 방어구:</strong> 드랍 그림에는 팔·가슴·다리만 있지만, 2026년에 고친 다른 글들은 투구와 직업 아이템도 나온다고 적습니다.",
   "<strong>금고 오답:</strong> 틀린 방의 백인대장을 잡으면 시간이 줄어듭니다. 자료마다 감소량이 달라 정확히 몇 초가 줄어드는지는 확인하지 못했습니다.",
   "<strong>갈란의 그림자:</strong> 한국어 화면 문구를 직접 확인하지 못해 나무위키 표기를 따랐습니다. 영상에서는 '환영'이라고도 부릅니다.",
   "<strong>경이 확률 업적:</strong> 몇 %씩 오르는지는 공식 수치가 없습니다."
  ],
  "sources": [
+  ["번지 9.7.0.2 · 이중성 제작 무기 드랍 수정", "https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0_2"],
+  ["RespawnFirst · 석상 방과 금고 뒤 상자", "https://respawnfirst.com/destiny-2-duality-secret-chests-locations/"],
+  ["The Game Post · 전투별 보상과 제작 무기", "https://thegamepost.com/destiny-2-duality-loot-table/"],
+  ["Vaexil · 두 상자의 동선과 카이아틀 보상", "https://vaexil.tv/bungie/destiny2/guides/dungeons/duality"],
   ["Esoterickk · 금고에서 깃발을 얻기 전후의 악몽 붕괴 시간 (2026년)", "https://www.youtube.com/watch?v=JjuyqsXCJ3E"],
   ["Esoterickk · 금고 솔로 플레이와 남은 시간 비교 (2022년)", "https://www.youtube.com/watch?v=hrY0uS8Hv-4"],
   ["시루s · 5분 공략 가이드 영상 (한국어 지도 배포)", "https://www.youtube.com/watch?v=VjDBjKRNhSM"],
@@ -468,7 +471,6 @@
   ["Shacknews · 억압된 기억 12개 위치", "https://www.shacknews.com/article/131743/mind-heist-calus-repressed-memories-destiny-2"],
   ["Shacknews · 심장음영 촉매제 위치와 사진", "https://www.shacknews.com/article/132408/heartshadow-exotic-catalyst-destiny-2"],
   ["TheGamer · 던전 공략과 숨겨진 상자 사진", "https://www.thegamer.com/destiny-2-duality-dungeon-encounters-loot-walkthrough/"],
-  ["Attack of the Fanboy · 숨겨진 상자 위치", "https://attackofthefanboy.com/guides/all-duality-dungeon-secret-chest-locations-in-destiny-2/"],
   ["Sportskeeda · 심장음영 촉매제 조건", "https://sportskeeda.com/esports/heartshadow-catalyst-get-destiny-2-duality-dungeon-2022"],
   ["Blueberries.gg · 드랍표 (2026년 6월 갱신)", "https://www.blueberries.gg/weapons/duality-loot-table/"],
   ["360GameTV · 던전 인형 위치 영상 (영문)", "https://www.youtube.com/watch?v=-zyWRMkzeIs"]
