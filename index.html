@@ -27,11 +27,12 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
   <link rel="stylesheet" href="./assets/theme.css?v=20261231a" />
-  <link rel="stylesheet" href="./assets/hub.css?v=20270101a" />
+  <link rel="stylesheet" href="./assets/hub.css?v=20270101b" />
   <link rel="stylesheet" href="./assets/site.css?v=20261231a" />
   <script>setTimeout(() => { for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
   <script src="./assets/site.js?v=20261231a" defer blocking="render"></script>
-  <script src="./assets/hub.js?v=20270101a" defer blocking="render"></script>
+  <script src="./assets/hub.js?v=20270101b" defer blocking="render"></script>
+  <script src="./assets/weekly.js?v=20270101b" defer blocking="render"></script>
   <script src="./assets/guide-index.js?v=20261231a" defer></script>
   <script src="./assets/search.js?v=20261231a" defer></script>
 </head>
@@ -63,6 +64,16 @@
         <a href="./armor/#plan">세트 맞추기</a>
         <a href="./beginner/#sec-first">첫 던전·첫 레이드</a>
       </nav>
+      <section class="weekly" aria-labelledby="week-title" hidden>
+        <div class="week-label">
+          <h2 id="week-title">이번 주 <span id="week-status"></span></h2>
+          <span id="week-dates"></span>
+        </div>
+        <div id="week-raids"><h3>추천 레이드</h3></div>
+        <div id="week-dungeons"><h3>추천 던전</h3></div>
+        <div id="week-bosses"><h3>만신전</h3></div>
+        <button type="button" id="open-rotation" aria-haspopup="dialog">순환 일정</button>
+      </section>
       <div class="section-head" id="guide-list" tabindex="-1">
         <div class="section-head-left">
           <div class="sort-group kind-group" role="group" aria-label="공략 종류" aria-keyshortcuts="Q E">
@@ -427,7 +438,7 @@
           <a href="./pantheon/insurrection-prime/#sec-feats">위업 보상 계산</a>
         </div>
       </nav>
-      <p class="pantheon-note">주간 단일 전투는 추천 복각과 추천 앙코르에서 한 보스씩 열립니다. 이번 주 보스는 게임 내 만신전 화면에서 확인하세요.</p>
+      <p class="pantheon-note">주간 단일 전투는 추천 복각과 추천 앙코르에서 한 보스씩 열립니다. 위의 순환 일정에서 이번 주와 다음 주 보스를 확인하세요.</p>
       </div>
       <div id="pinnacle" class="list-panel" hidden="until-found">
       <div class="ops-filters" hidden>
@@ -1761,6 +1772,32 @@
     </footer>
   </div>
 
+  <dialog id="rotation" class="site-popup" aria-labelledby="rotation-title" closedby="any">
+    <form method="dialog" class="site-heading">
+      <h2 id="rotation-title">주간 순환 일정</h2>
+      <span>매주 수요일 오전 2시 초기화 · 한국 시간</span>
+      <button type="submit">닫기</button>
+    </form>
+    <div class="rotation-summary">
+      <strong id="reset-left"></strong>
+      <button type="button" data-pair="raids">이번 주 레이드 보상 비교</button>
+      <button type="button" data-pair="dungeons">이번 주 던전 보상 비교</button>
+    </div>
+    <div class="rotation-scroll" role="region" tabindex="0" aria-label="이번 주와 다음 12주 일정">
+      <table>
+        <thead><tr><th scope="col">시작일</th><th scope="col">추천 레이드</th><th scope="col">추천 던전</th><th scope="col">추천 복각</th><th scope="col">추천 앙코르</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="rotation-foot">
+      <p>상시 추천 <a href="./desert-perpetual/">영겁의 사막</a> · <a href="./dungeons/equilibrium/">평형</a></p>
+      <p id="rotation-note" role="status"></p>
+      <p><a href="https://help.bungie.net/hc/en-us/articles/360049199911-Destiny-2-Ritual-Reset-Guide" target="_blank" rel="noopener">번지 초기화 안내</a> ·
+        <a href="https://kyberscorner.com/destiny2/weekly-reset/" target="_blank" rel="noopener">Kyber’s Corner</a> ·
+        <a href="https://atlas.ryndi.dev/weekly" target="_blank" rel="noopener">Endgame Atlas</a> ·
+        <a href="https://d2communityhub.com/tools/rotations" target="_blank" rel="noopener">D2 Community Hub</a></p>
+    </div>
+  </dialog>
   <dialog id="loot-dialog" class="site-popup" aria-labelledby="loot-title" closedby="any">
     <form method="dialog" class="site-heading">
       <h2 id="loot-title">레이드·던전 보상 비교</h2>

@@ -897,6 +897,16 @@ function initLootComparison() {
     if (!dialog.open) dialog.showModal();
   }
   document.getElementById("compare-loot").addEventListener("click", open);
+  for (const button of document.querySelectorAll("#rotation [data-pair]")) {
+    button.addEventListener("click", () => {
+      const links = document.querySelectorAll("#week-" + button.dataset.pair + " a");
+      const paths = Array.from(links, a => a.getAttribute("href").slice(2));
+      if (paths.length !== 2 || !paths.every(path => choices.has(path))) return;
+      button.closest("dialog").close();
+      remembered.set(kind, paths);
+      open();
+    });
+  }
   // 도감이나 공략을 보고 뒤로 왔을 때만 비교 대상을 복원한다. 주소와 영구 저장소는 건드리지 않는다.
   pair.addEventListener("click", e => {
     const link = e.target.closest("a");

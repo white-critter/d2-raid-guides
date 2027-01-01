@@ -19,7 +19,7 @@ RAIDS = {
     "Root of Nightmares": "root-of-nightmares", "Crota's End": "crotas-end", "Salvation's Edge": "salvations-edge",
 }
 DUNGEONS = {
-    "The Shattered Throne": "shattered-throne", "Pit of Heresy": "pit-of-heresy", "Prophecy": "prophecy",
+    "Shattered Throne": "shattered-throne", "Pit of Heresy": "pit-of-heresy", "Prophecy": "prophecy",
     "Grasp of Avarice": "grasp-of-avarice", "Duality": "duality", "Spire of the Watcher": "spire-of-the-watcher",
     "Ghosts of the Deep": "ghosts-of-the-deep", "Warlord's Ruin": "warlords-ruin", "Vesper's Host": "vespers-host",
     "Sundered Doctrine": "sundered-doctrine",
@@ -86,6 +86,8 @@ def parse(site, text, start):
     end = start + WEEK
     if site == "kyber":
         dates = between(text, "Current Week ", " Status")
+        for date in (start, end):
+            dates = dates.replace(date.strftime("%B "), date.strftime("%b "))
         valid = [f"{day(start)}, {start.year} - {day(end)}, {end.year}"]
         if start.year == end.year:
             valid.append(f"{day(start)} - {day(end)}, {end.year}")
