@@ -12,22 +12,24 @@ const scopes = {
 const failures = new Set(["failure", "timed_out", "startup_failure", "action_required", "stale"]);
 const site = "https://white-critter.github.io/d2-raid-guides/#weekly";
 
+const pairPrefix = "[동시 시험] ";
 function checks(run, jobs) {
-  const test = jobs.find(j => [scopes.test, scopes.repeat].includes(j.name) && j.conclusion !== "skipped");
-  if (test && run.event === "workflow_dispatch") {
-    // 반복 시험은 운영과 동일하게 검사 단위로 묶되 운영 장애의 상태는 바꾸지 않는다.
-    const key = test.name === scopes.repeat ? "repeat" : "test";
-    return test.conclusion === "success" || failures.has(test.conclusion) ? [{ key, job: test }] : [];
-  }
   const results = [];
   for (const job of jobs) {
     if (!failures.has(job.conclusion) && job.conclusion !== "success") continue;
+    const pair = run.event === "workflow_dispatch" && job.name.startsWith(pairPrefix);
+    const name = pair ? job.name.slice(pairPrefix.length) : job.name;
     let key;
-    if (job.name === "초기화 전후 관측") key = run.event === "schedule" ? "observe" : "drill";
-    else if (job.name === "일정 대조 · 교정 배포 · 공개 화면 확인") key = "verify";
+    if (name === "초기화 전후 관측") key = run.event === "schedule" ? "observe" : "drill";
+    else if (name === "일정 대조 · 교정 배포 · 공개 화면 확인") key = "verify";
+    else if (run.event === "workflow_dispatch" && name === scopes.test) key = "test";
+    else if (run.event === "workflow_dispatch" && name === scopes.repeat) key = "repeat";
     else continue;
-    results.push({ key, job });
+    results.push({ key, job, pair });
   }
+  // 시험 성공으로 운영 장애가 닫히지 않도록 실행 단위의 복구 처리는 제외한다.
+  const tests = results.filter(r => r.pair || r.key === "test" || r.key === "repeat");
+  if (tests.length) return tests;
   // 실행기 시작 실패 등으로 개별 검사 결과가 남지 않은 경우도 기록한다.
   if (failures.has(run.conclusion) && !results.some(r => failures.has(r.job.conclusion))) {
     results.push({ key: "run", job: run });
@@ -49,10 +51,11 @@ module.exports = async function sync(github, repo, run) {
     ...repo, creator: bot, state: "all", per_page: 100
   });
   const log = [];
-  for (const { key, job } of checks(run, jobs)) {
+  for (const { key, job, pair } of checks(run, jobs)) {
     const title = scopes[key];
-    const isTest = key === "test" || key === "repeat";
-    const marker = "<!-- d2-weekly:" + (key === "test" ? "test-" + run.id : key) + " -->";
+    const isTest = pair || key === "test" || key === "repeat";
+    const scope = pair ? "pair-" + run.id + "-" + key : key === "test" ? "test-" + run.id : key;
+    const marker = "<!-- d2-weekly:" + scope + " -->";
     const tag = "<!-- checked:" + run.run_number + "." + run.run_attempt + " -->";
     const owned = history.filter(i => !i.pull_request && i.user?.login === bot && i.body?.split(/\r?\n/, 1)[0] === marker);
     // 과거 실행을 다시 실행해도 더 최근에 처리한 장애를 다시 열거나 닫지 않는다.
@@ -100,7 +103,8 @@ module.exports = async function sync(github, repo, run) {
         "[공개 일정표](" + site + ")와 아래 실행 기록을 확인하세요. 같은 검사가 통과하면 이 이슈가 자동으로 닫힙니다.",
         "", "### 실패 기록", "", entry
       ].join("\n");
-      const testTitle = key === "repeat" ? "주간 일정 장애 중복 방지 및 재발 알림" : "주간 일정 알림 수신 및 자동 종료 확인";
+      const testTitle = pair ? "동시 장애 · " + title :
+        key === "repeat" ? "주간 일정 장애 중복 방지 및 재발 알림" : "주간 일정 알림 수신 및 자동 종료 확인";
       const { data } = await issues.create({
         ...repo, title: isTest ? "[테스트] " + testTitle : "[주간 일정] " + title + " 실패",
         body, assignees: [repo.owner]

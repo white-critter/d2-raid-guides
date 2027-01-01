@@ -10,6 +10,10 @@ on:
         description: '반복·재발 시험 (같은 장애로 새 실행마다 실패, 최신 실행 재시도 시 공개 일정 확인 후 종료)'
         type: boolean
         default: false
+      notification_pair:
+        description: '동시 장애 시험 (실제 이슈 2건 생성, 실패 작업을 두 번 재시도하면 한 건씩 복구)'
+        type: boolean
+        default: false
   schedule:
     # 화요일 17시 UTC 리셋을 같은 탭에서 관측한다. 실행기 대기 시간을 감안해 먼저 시작한다.
     - cron: '37 16 * * 2'
@@ -24,9 +28,54 @@ env:
   QA: /tmp/weekly-proof
 
 jobs:
+  notification-pair:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.notification_pair
+    name: '[동시 시험] ${{ matrix.check }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: 초기화 전후 관측
+            mode: drill
+            recover: 2
+          - check: 일정 대조 · 교정 배포 · 공개 화면 확인
+            mode: public
+            recover: 3
+    steps:
+      - name: ${{ matrix.check }} 실패 주입
+        if: fromJSON(github.run_attempt) < matrix.recover
+        run: |
+          echo "::error::${{ matrix.check }} 시험 장애입니다. 운영 일정에 영향이 없습니다."
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/weekly.py
+            /tools/weekly_browser.js
+            /assets/weekly.js
+      - name: 공개 일정 대조용 자료 수집
+        if: matrix.mode == 'public'
+        run: |
+          mkdir -p "$QA"
+          python3 -I tools/weekly.py --output "$QA/week.json" --forecast "$QA/forecast.json"
+      - name: 해당 검사의 복구를 읽기 전용으로 확인
+        run: |
+          npm install --prefix /tmp/weekly-browser --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          node tools/weekly_browser.js "${{ matrix.mode }}" "$QA"
+      - uses: actions/upload-artifact@v4
+        if: always() && fromJSON(github.run_attempt) >= matrix.recover
+        with:
+          name: pair-${{ matrix.mode }}-${{ github.run_attempt }}
+          path: /tmp/weekly-proof/
+          retention-days: 30
+
   notification-test:
     name: ${{ inputs.notification_repeat && '알림 반복 및 재발 실증' || '알림 및 자동 종료 실증' }}
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.notification_test || inputs.notification_repeat)
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && !inputs.notification_pair && (inputs.notification_test || inputs.notification_repeat)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -58,7 +107,7 @@ jobs:
 
   rollover:
     name: 초기화 전후 관측
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 16 * * 2' || (github.event_name == 'workflow_dispatch' && !inputs.notification_test && !inputs.notification_repeat))
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 16 * * 2' || (github.event_name == 'workflow_dispatch' && !inputs.notification_test && !inputs.notification_repeat && !inputs.notification_pair))
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
@@ -86,7 +135,7 @@ jobs:
 
   verify:
     name: 일정 대조 · 교정 배포 · 공개 화면 확인
-    if: github.ref == 'refs/heads/main' && github.event.schedule != '37 16 * * 2' && !inputs.notification_test && !inputs.notification_repeat
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '37 16 * * 2' && !inputs.notification_test && !inputs.notification_repeat && !inputs.notification_pair
     runs-on: ubuntu-latest
     concurrency: weekly-rotation
     timeout-minutes: 22

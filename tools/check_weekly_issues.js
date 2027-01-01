@@ -38,7 +38,7 @@ const api = {
 };
 const verify = "일정 대조 · 교정 배포 · 공개 화면 확인";
 const observe = "초기화 전후 관측";
-function run(id, name, conclusion, extra = {}) {
+function run(id, name, conclusion, extra = {}, second) {
   const event = {
     id, run_number: id, run_attempt: 1, event: "schedule", conclusion, head_branch: "main",
     path: ".github/workflows/weekly.yml", head_repository: { full_name: repo.owner + "/" + repo.repo },
@@ -46,7 +46,7 @@ function run(id, name, conclusion, extra = {}) {
   };
   const jobs = name ? [
     { name, conclusion, html_url: event.html_url, steps: [{ name: "공개 화면 확인", conclusion }] },
-    { name: name === verify ? observe : verify, conclusion: "skipped" }
+    second || { name: name === verify ? observe : verify, conclusion: "skipped" }
   ] : [];
   return sync({ ...api, paginate: async method => method === "jobs" ? jobs : history }, repo, event);
 }
@@ -110,7 +110,27 @@ function run(id, name, conclusion, extra = {}) {
   await run(20, repeat, "success", { ...manual, run_attempt: 2 });
   assert.equal(history[10].state, "closed");
   assert.deepEqual(history[9], closed);
-  assert.equal(history[7].state, "open");
+  // 첫 검사 실패 상태로 실행 전체가 실패해도 통과한 두 번째 검사는 닫혀야 한다.
+  for (const prefix of ["[동시 시험] ", ""]) {
+    const id = prefix ? 21 : 22;
+    const start = history.length;
+    const first = prefix + verify;
+    const second = prefix + observe;
+    await run(id, first, "failure", manual, { name: second, conclusion: "failure" });
+    const left = history.find(i => i.state === "open" && i.body.includes("runs/" + id) && i.title.includes("일정 대조"));
+    const right = history.find(i => i.state === "open" && i.body.includes("runs/" + id) && i.title.includes("초기화"));
+    assert(left && right && left.number !== right.number);
+    assert.equal(history.length, start + (prefix ? 2 : 1));
+    await run(id, first, "failure", { ...manual, run_attempt: 2 }, { name: second, conclusion: "success" });
+    assert.equal(right.state, "closed");
+    assert.equal(left.state, "open");
+    const saved = structuredClone(right);
+    await run(id, first, "success", { ...manual, run_attempt: 3 });
+    assert.equal(left.state, "closed");
+    assert.deepEqual(right, saved);
+    if (prefix) assert.equal(history[7].state, "open");
+  }
+  assert.equal(history[7].state, "closed");
   assert.deepEqual(history.slice(0, 3), untouched);
   console.log("담당자·멘션, 중복 방지, 시간 초과, 취소, 검사별 복구, 재발과 재실행, 다른 이슈 보호 통과");
 })().catch(e => { console.error(e); process.exitCode = 1; });
