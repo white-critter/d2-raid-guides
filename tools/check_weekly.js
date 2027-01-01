@@ -21,6 +21,11 @@ assert.equal(resolve(0, { ...report, status: "conflict" }).status, "확인 필�
 assert.equal(resolve(0, { ...report, sources: ["atlas", "hub"] }).status, "예상");
 assert.equal(resolve(0, { ...report, ids: [...thisWeek.slice(0, 5), "unknown"] }).status, "예상");
 assert.deepEqual(resolve(0, { ...report, ids: forecast(1) }).ids, forecast(1));
+const amended = { ...report, sources: ["atlas", "hub", "kyber"], next: forecast(2) };
+assert.deepEqual(resolve(0, amended).next, forecast(2));
+assert.equal(resolve(0, { ...amended, sources: report.sources }).next, undefined);
+assert.equal(resolve(0, { ...amended, next: ["unknown"] }).next, undefined);
+assert.equal(resolve(1, amended).next, undefined);
 
 const found = new Map();
 for (let i = 0; i < 180; i++) {

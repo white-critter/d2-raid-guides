@@ -21,17 +21,21 @@
   }
 
   // 검증 파일에서 원문이나 주소를 받지 않고 이 허브에 존재하는 활동 번호만 사용한다.
+  function valid(ids) {
+    return Array.isArray(ids) && ids.length === 6 && new Set(ids).size === 6 &&
+      [raids, raids, dungeons, dungeons, reprise, encore].every((list, i) => list.includes(ids[i]));
+  }
   function resolve(n, data) {
     const ids = forecast(n);
     const estimate = { ids, status: "예상" };
     if (data?.start !== iso(n)) return estimate;
     if (data.status === "conflict") return { ids, status: "확인 필요" };
     if (data.status !== "matched" || !Array.isArray(data.sources) || !data.sources.includes("kyber") ||
-        !data.sources.some(s => s === "atlas" || s === "hub") || !Array.isArray(data.ids) ||
-        new Set(data.ids).size !== 6 || data.ids.length !== 6 ||
-        ![raids, raids, dungeons, dungeons, reprise, encore].every((list, i) => list.includes(data.ids[i]))) return estimate;
+        !data.sources.some(s => s === "atlas" || s === "hub") || !valid(data.ids)) return estimate;
     const changed = ids.some(id => !data.ids.includes(id));
-    return { ids: changed ? data.ids : ids, status: "대조 완료", changed };
+    const next = data.sources.includes("atlas") && data.sources.includes("hub") && valid(data.next) &&
+      forecast(n + 1).some(id => !data.next.includes(id)) ? data.next : undefined;
+    return { ids: changed ? data.ids : ids, status: "대조 완료", changed, next };
   }
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { number, start, iso, koreanDate, forecast, resolve };
@@ -91,7 +95,7 @@
       const d = koreanDate(n);
       th.append(d.getUTCFullYear() + ". " + (d.getUTCMonth() + 1) + ". " + d.getUTCDate() + ".", mark);
       row.append(th);
-      const ids = i ? forecast(n) : result.ids;
+      const ids = i === 0 ? result.ids : (i === 1 && result.next) || forecast(n);
       for (const group of [ids.slice(0, 2), ids.slice(2, 4), [ids[4]], [ids[5]]]) {
         const cell = row.insertCell();
         for (const id of group) cell.append(link(id));
@@ -100,7 +104,8 @@
   }
   function render(data) {
     const next = resolve(current, data);
-    const same = result && next.ids.every((id, i) => result.ids[i] === id);
+    const same = result && next.ids.every((id, i) => result.ids[i] === id) &&
+      String(next.next) === String(result.next);
     result = next;
     if (!same) {
       get("week-dates").textContent = date(current) + " – " + date(current + 1) + " 오전 2시";
