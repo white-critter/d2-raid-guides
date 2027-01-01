@@ -206,6 +206,25 @@
     });
   }
 
+  // 누를 키를 단추 글 옆에 보인다. 화면 읽기 프로그램에는 aria-keyshortcuts로만 알린다.
+  function keyHint(key) {
+    const kbd = document.createElement("kbd");
+    kbd.textContent = key;
+    kbd.setAttribute("aria-hidden", "true");
+    return kbd;
+  }
+  // 본문의 한 글자 단축키. 한글 입력 상태에서도 같은 자판을 쓰도록 글자가 아니라 자리(code)로 본다.
+  function onPageKey(actions) {
+    document.addEventListener("keydown", event => {
+      const action = actions[event.code];
+      if (!action || event.defaultPrevented || event.isComposing || event.repeat ||
+          event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || document.querySelector("dialog[open]") ||
+          event.target.closest("input:not([type=checkbox],[type=radio]), textarea, select, [contenteditable]")) return;
+      event.preventDefault();
+      action();
+    });
+  }
+
   /**
    * B. 핵심만 보기 모드
    * 네임드 섹션에서 핵심 카드·지도·전멸기만 남기고 상세 설명을 접는다.
@@ -282,8 +301,9 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "focus-toggle";
-      btn.textContent = "핵심만 보기";
-      btn.title = "구간별 핵심 카드·지도·주의 사항을 남기고 영상과 상세 설명을 접습니다";
+      btn.append("핵심만 보기", keyHint("F"));
+      btn.title = "구간별 핵심 카드·지도·주의 사항을 남기고 영상과 상세 설명을 접습니다 (F)";
+      btn.setAttribute("aria-keyshortcuts", "F");
       btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", () => {
         const next = !document.body.classList.contains("focus-mode");
@@ -303,6 +323,15 @@
 
     const topbarControls = document.querySelector(".topbar-controls, .mobile-controls");
     if (topbarControls) topbarControls.prepend(makeToggle());
+
+    onPageKey({
+      KeyF() {
+        if (!buttons.length) return;
+        buttons[0].click();
+        // 단추를 보지 않고 누르므로 바뀐 상태를 글로도 알린다.
+        window.D2Site?.announce(document.body.classList.contains("focus-mode") ? "핵심만 봅니다." : "전체 공략을 봅니다.");
+      },
+    });
 
     encounters.forEach((sec) => {
       const firstDetail = Array.from(sec.children).find(
@@ -443,11 +472,11 @@
     controls.className = "lightbox-tools";
     controls.innerHTML =
       '<div class="lightbox-arrows">' +
-      '<button type="button" title="이전 그림 (Page Up)" aria-label="이전 그림" aria-keyshortcuts="PageUp">이전</button>' +
+      '<button type="button" title="이전 그림 (←)" aria-label="이전 그림" aria-keyshortcuts="ArrowLeft PageUp"><kbd>←</kbd>이전</button>' +
       '<span aria-live="polite"></span>' +
-      '<button type="button" title="다음 그림 (Page Down)" aria-label="다음 그림" aria-keyshortcuts="PageDown">다음</button></div>' +
-      '<button type="button" class="lightbox-toggle" aria-controls="lightbox-notes">그림과 핵심</button>' +
-      '<button type="button" class="lightbox-copy" title="지금 보는 그림과 버전의 링크 복사">링크 복사</button>';
+      '<button type="button" title="다음 그림 (→)" aria-label="다음 그림" aria-keyshortcuts="ArrowRight PageDown">다음<kbd>→</kbd></button></div>' +
+      '<button type="button" class="lightbox-toggle" aria-controls="lightbox-notes" aria-keyshortcuts="F"></button>' +
+      '<button type="button" class="lightbox-copy" title="지금 보는 그림과 버전의 링크 복사 (C)" aria-keyshortcuts="C">링크 복사<kbd aria-hidden="true">C</kbd></button>';
     header.insertBefore(controls, closeBtn);
     const arrows = controls.firstElementChild;
     const counter = arrows.querySelector("span");
@@ -463,13 +492,16 @@
       const on = show && !toggle.hidden;
       dialog.classList.toggle("with-notes", on);
       notes.hidden = !on;
-      toggle.textContent = on ? "그림 보기" : "그림과 핵심";
+      toggle.replaceChildren(on ? "그림 보기" : "그림과 핵심", keyHint("F"));
     }
     toggle.addEventListener("click", () => setNotes(notes.hidden));
     const fileOf = trigger => trigger.querySelector("img")?.src.split("/").pop();
     const copy = controls.querySelector(".lightbox-copy");
     const pin = window.D2Site?.pictureButton(dialog, () => shownTrigger?.querySelector("img"));
-    if (pin) copy.before(pin.button);
+    if (pin) {
+      pin.button.setAttribute("aria-keyshortcuts", "P");
+      copy.before(pin.button);
+    }
     copy.addEventListener("click", () => {
       const url = new URL(".", location.href);
       url.searchParams.set("map", fileOf(shownTrigger));
@@ -488,7 +520,10 @@
       const source = trigger.querySelector("img, svg");
       if (!source) return;
       shownTrigger = trigger;
-      pin?.update();
+      if (pin) {
+        pin.update();
+        pin.button.append(keyHint("P"));
+      }
       copy.hidden = !window.D2Site || !fileOf(trigger) || !trigger.closest("section[id]");
       caption.textContent = trigger.dataset.caption || source.alt || "그림 전체 보기";
       if (source.tagName === "IMG") {
@@ -531,7 +566,8 @@
         tab.id = "lightbox-version-" + index;
         tab.setAttribute("role", "tab");
         tab.setAttribute("aria-controls", viewer.id);
-        tab.textContent = source.textContent.trim();
+        tab.append(source.textContent.trim(), keyHint(index + 1));
+        tab.setAttribute("aria-keyshortcuts", index + 1);
         tab.addEventListener("click", () => {
           const trigger = panels[index].querySelector(".zoom-trigger");
           if (!trigger) return;
@@ -546,7 +582,6 @@
       function selectTab(index) {
         tabs.forEach((tab, i) => {
           tab.setAttribute("aria-selected", String(i === index));
-          tab.tabIndex = i === index ? 0 : -1;
         });
         viewer.setAttribute("aria-labelledby", tabs[index].id);
       }
@@ -554,8 +589,8 @@
       header.prepend(list);
     }
 
-    // 한 그림의 한국어판과 영문판 등은 같은 자리로 묶는다. 좌우 방향키는
-    // 버전, PageUp·PageDown은 같은 구간의 다른 그림으로 이동한다.
+    // 한 그림의 한국어판과 영문판 등은 같은 자리로 묶는다. 좌우 방향키(PageUp·PageDown)는
+    // 같은 구간의 다른 그림, 숫자 키는 버전을 고른다.
     const groupOf = trigger => trigger.closest("[data-img-switcher]") || trigger;
     const visibleTrigger = item => item.matches(".zoom-trigger") ? item :
       item.querySelector(':scope > [role="tabpanel"]:not([hidden]) .zoom-trigger');
@@ -603,22 +638,26 @@
     stage.addEventListener("click", () => dialog.close());
     closeBtn.addEventListener("click", () => dialog.close());
     dialog.addEventListener("pointermove", showControls);
-    dialog.addEventListener("keydown", (event) => {
+    // 설명글처럼 초점을 받지 않는 곳을 누르면 초점이 창 밖(body)으로 빠진다. 그때도 듣도록 문서에서 받는다.
+    document.addEventListener("keydown", (event) => {
+      if (!dialog.open || [...document.querySelectorAll("dialog[open]")].at(-1) !== dialog) return;
       showControls();
-      if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || notes.contains(event.target)) return;
-      if (group.length > 1 && ["PageUp", "PageDown"].includes(event.key)) {
+      if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const step = { ArrowLeft: -1, PageUp: -1, ArrowRight: 1, PageDown: 1 }[event.key];
+      if (step) {
+        // 핵심 카드를 읽는 중에는 Page Up·Down으로 카드를 넘긴다.
+        if (group.length < 2 || (event.key.startsWith("Page") && notes.contains(event.target))) return;
         event.preventDefault();
-        movePicture(event.key === "PageUp" ? -1 : 1);
+        movePicture(step);
         return;
       }
-      const tabs = [...header.querySelectorAll('[role="tab"]')];
-      if (!tabs.length) return;
-      const current = tabs.findIndex((tab) => tab.tabIndex === 0);
-      const next = imageVersionKey(event, current, tabs.length);
-      if (next === null) return;
+      if (event.repeat) return;
+      const version = /^(?:Digit|Numpad)([1-9])$/.exec(event.code)?.[1];
+      const button = version ? header.querySelectorAll('[role="tab"]')[version - 1] :
+        { KeyF: toggle, KeyP: pin?.button, KeyC: copy }[event.code];
+      if (!button || button.hidden) return;
       event.preventDefault();
-      tabs[next].click();
-      if (event.target !== stage) tabs[next].focus();
+      button.click();
     });
 
     dialog.addEventListener("close", () => {
@@ -650,7 +689,7 @@
           switcher._selectVersion(panels.findIndex(p => p.contains(trigger)), false);
         }
         openPicture(trigger, url.searchParams.get("notes") === "1");
-        // 브라우저가 주소의 #구간을 처리하면서 초점을 비운다. 되돌려 놓아야 방향키와 Page Up·Down이 바로 듣는다.
+        // 브라우저가 주소의 #구간을 처리하면서 초점을 비운다. 되돌려 놓아야 그림 창의 단축키가 바로 듣는다.
         // 링크를 눌러 들어온 화면이라 그림 둘레에 초점 테두리는 띄우지 않는다.
         window.addEventListener("load", () => requestAnimationFrame(() => {
           if (dialog.open && !dialog.contains(document.activeElement)) stage.focus({ preventScroll: true, focusVisible: false });
@@ -785,7 +824,11 @@
     dialog.setAttribute("closedby", "any");
     dialog.innerHTML = '<header role="none"><h2 id="guide-menu-label"></h2><form method="dialog"><button class="hub-back-link">닫기 <kbd>Esc</kbd></button></form></header>' +
       '<a class="next-step" hidden><span>다음 미완료 구간</span><strong></strong></a><nav aria-label="전체 목차"></nav>' +
-      '<a class="menu-help">공략 페이지 보는 법</a>';
+      '<footer role="none"><span class="menu-keys"></span><a class="menu-help">공략 페이지 보는 법</a></footer>';
+    // 전투 구간이 없는 뉴비 가이드에는 이 단축키가 없고, 하나뿐인 공략에는 오갈 구간이 없다.
+    const stops = document.querySelectorAll("main > .encounter-section").length;
+    dialog.querySelector(".menu-keys").innerHTML = (stops > 1 ? "<kbd>Q</kbd> <kbd>E</kbd> 이전·다음 구간 · " : "") +
+      (stops ? "<kbd>F</kbd> 핵심만 보기" : "");
     dialog.querySelector("h2").textContent = document.querySelector(".topbar-title").textContent + " 목차";
     const hub = document.querySelector(".topbar-nav a.hub-back-link");
     const help = dialog.querySelector(".menu-help");
@@ -1215,6 +1258,32 @@
         current = sec.id;
       }
       return current;
+    }
+
+    // 메인의 분류처럼 Q와 E로 앞뒤 전투 구간을 오간다. 탭을 누른 것과 똑같이 옮겨 주소와 강조를 맞춘다.
+    const stops = sections.filter(sec => sec.matches(".encounter-section"))
+      .map(sec => ({ sec, link: topbarTabs?.querySelector(`a[href="#${sec.id}"]`) })).filter(stop => stop.link);
+    function stepSection(step) {
+      const at = sections.findIndex(sec => sec.id === computeActiveId());
+      const next = step > 0 ? stops.find(({ sec }) => sections.indexOf(sec) > at) :
+        stops.findLast(({ sec }) => sections.indexOf(sec) < at);
+      if (next) next.link.click();
+      else window.D2Site?.announce(step > 0 ? "마지막 전투 구간입니다." : "첫 전투 구간입니다.");
+    }
+    if (stops.length > 1) {
+      for (const [key, name, step] of [["Q", "이전 구간", -1], ["E", "다음 구간", 1]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "hub-back-link section-step";
+        button.textContent = key;
+        button.title = `${name} (${key})`;
+        button.setAttribute("aria-label", button.title);
+        button.setAttribute("aria-keyshortcuts", key);
+        button.addEventListener("click", () => stepSection(step));
+        if (step < 0) topbarTabs.before(button);
+        else topbarTabs.after(button);
+      }
+      onPageKey({ KeyQ: () => stepSection(-1), KeyE: () => stepSection(1) });
     }
 
     // 직접 스크롤해 읽던 자리. 상단 바 아래 기준선에 처음 걸린 블록과, 기준선이 그 블록을 지나던 비율을 기억한다.

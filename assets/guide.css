@@ -296,6 +296,23 @@
     outline-offset: calc(-2 * var(--focus-ring));
   }
 
+  /* 구간 이동 단추는 목차 줄의 양끝에 붙인다. 남는 폭은 오른쪽 단추 앞에 둔다. */
+  .topbar-tabs:has(+ .section-step) { flex-grow: 0; }
+  .section-step + .topbar-controls { margin-inline-start: auto; }
+  .section-step {
+    flex: none;
+    justify-content: center;
+    inline-size: 32px;
+    padding-inline: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  /* 좁은 창에서는 구간 이름이 먼저다. 키는 그대로 듣고 목차 창에서 안내한다. */
+  @media (max-width: 940px) {
+    .section-step { display: none; }
+  }
+
   .topbar-controls,
   .mobile-controls {
     display: flex;
@@ -2040,9 +2057,18 @@
     cursor: pointer;
   }
 
-  .lightbox-close-btn kbd {
+  .lightbox-header kbd, .focus-toggle kbd {
     font: 0.875rem var(--font-mono);
     color: var(--ink-secondary);
+  }
+  :is(.lightbox-tools, .lightbox-switcher) kbd { margin-inline-start: 7px; }
+  .lightbox-arrows kbd { font-size: 1.0625rem; line-height: 1; }
+  .lightbox-arrows button:first-child kbd { margin-inline: 0 7px; }
+  /* 고른 버전과 켠 단추는 바탕이 밝다. */
+  :is([aria-selected="true"], [aria-pressed="true"]) > kbd { color: inherit; }
+  /* 자판이 없는 터치 화면과 아주 좁은 창에서는 누를 키를 숨긴다. */
+  @media (hover: none), (max-width: 699px) {
+    :is(.lightbox-tools, .lightbox-switcher, .focus-toggle) kbd, .menu-keys { display: none; }
   }
 
   .lightbox-close-btn:hover {
@@ -2099,6 +2125,14 @@
   }
   .lightbox-arrows span { font-variant-numeric: tabular-nums; }
   .lightbox-header .lightbox-close-btn { margin-inline-start: -6.375rem; }
+  /* 세로 화면에서는 단추에 키를 적은 만큼 여백을 줄여 버전 탭과 한 줄에 둔다. */
+  @media (min-width: 941px) and (max-width: 1300px) {
+    .lightbox-tools, .lightbox-arrows:not([hidden]) { gap: 5px; }
+    .lightbox-tools button { padding-inline: 8px; }
+    .lightbox-switcher .img-switcher-tab { padding-inline: 9px; }
+    :is(.lightbox-tools, .lightbox-switcher) kbd { margin-inline-start: 5px; }
+    .lightbox-arrows button:first-child kbd { margin-inline: 0 5px; }
+  }
   .lightbox-switcher { flex: 0 1 auto; }
   /* 터치 화면에는 마우스를 움직여서 숨은 단추를 다시 띄울 방법이 없다. */
   @media (hover: hover) and (pointer: fine) {
@@ -2861,11 +2895,21 @@
   .guide-menu nav a[aria-current] span { border-color: currentColor; color: inherit; }
   .guide-menu .next-step { grid-template-columns: auto 1fr; margin-block-end: 6px; background: var(--accent-nav-soft); color: var(--ink-primary); }
   .guide-menu .next-step[hidden] { display: none; }
-  .guide-menu > .menu-help {
+  .guide-menu footer {
     flex: none;
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 18px;
     margin-block-start: 6px;
-    text-align: end;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 1rem;
+    color: var(--ink-muted);
+  }
+  .guide-menu .menu-keys { padding-inline-start: 14px; }
+  .guide-menu .menu-help {
+    display: block;
+    margin-inline-start: auto;
+    border-top: 0;
     font-size: 1rem;
     color: var(--ink-muted);
   }
