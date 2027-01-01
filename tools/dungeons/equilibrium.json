@@ -17,7 +17,7 @@
    ]],
    ["추천 무기", [
     "<strong>하로우:</strong> 계속 달려드는 보스라 가까이서 크게 때리는 무기가 좋습니다. 실천의 칼날, 아크리우스의 전설, 기생충을 씁니다.",
-    "<strong>세레:</strong> 딜 시간이 20~30초로 짧습니다. 실천의 칼날, 늑대쐐기풀, 최종성 관통을 많이 씁니다.",
+    "<strong>세레:</strong> 딜 시간이 20~30초로 짧습니다. 실천의 칼날, 늑대쐐기풀, 기생충처럼 짧은 시간에 몰아치는 무기가 맞습니다.",
     "<strong>퓨즈:</strong> 이동 구간 퓨즈는 멀고 작습니다. 멀리 쏘는 총을 하나 챙깁니다."
    ]],
    ["생존 준비", [
@@ -440,6 +440,8 @@
   ["Kyber's Corner · 드랍 그림과 조율 설명", "https://kyberscorner.com/destiny-2-equilibrium-dungeon/"],
   ["PC Gamer · 평형 드랍표", "https://www.pcgamer.com/games/fps/destiny-2-equilibrium-loot-table"],
   ["Destinypedia · 평형 문서 (구간 설명)", "https://www.destinypedia.com/Equilibrium"],
-  ["360GameTV · 던전 인형 위치 영상 (영문)", "https://www.youtube.com/watch?v=-zyWRMkzeIs"]
+  ["360GameTV · 던전 인형 위치 영상 (영문)", "https://www.youtube.com/watch?v=-zyWRMkzeIs"],
+  ["GrindOut · 평형 구간별 무기 (2026년 8월)", "https://grindout.com/destiny-2/guides/equilibrium-guide"],
+  ["Aegis Endgame Analysis · 경이·전설 무기 PvE 등급표", "https://docs.google.com/spreadsheets/d/1JM-0SlxVDAi-C6rGVlLxa-J1WGewEeL8Qvq4htWZHhY/"]
  ]
 }
