@@ -3,6 +3,7 @@
 const bot = "github-actions[bot]";
 const scopes = {
   test: "알림 및 자동 종료 실증",
+  repeat: "알림 반복 및 재발 실증",
   observe: "실제 초기화 전후 관측",
   drill: "초기화 모의 시험",
   verify: "일정 대조·자동 복구·공개 배포 확인",
@@ -12,10 +13,11 @@ const failures = new Set(["failure", "timed_out", "startup_failure", "action_req
 const site = "https://white-critter.github.io/d2-raid-guides/#weekly";
 
 function checks(run, jobs) {
-  const test = jobs.find(j => j.name === scopes.test && j.conclusion !== "skipped");
+  const test = jobs.find(j => [scopes.test, scopes.repeat].includes(j.name) && j.conclusion !== "skipped");
   if (test && run.event === "workflow_dispatch") {
-    // 시험은 같은 실행의 재시도로만 닫고, 운영 장애와는 서로 영향을 주지 않는다.
-    return test.conclusion === "success" || failures.has(test.conclusion) ? [{ key: "test", job: test }] : [];
+    // 반복 시험은 운영과 동일하게 검사 단위로 묶되 운영 장애의 상태는 바꾸지 않는다.
+    const key = test.name === scopes.repeat ? "repeat" : "test";
+    return test.conclusion === "success" || failures.has(test.conclusion) ? [{ key, job: test }] : [];
   }
   const results = [];
   for (const job of jobs) {
@@ -49,8 +51,8 @@ module.exports = async function sync(github, repo, run) {
   const log = [];
   for (const { key, job } of checks(run, jobs)) {
     const title = scopes[key];
-    const isTest = key === "test";
-    const marker = "<!-- d2-weekly:" + (isTest ? "test-" + run.id : key) + " -->";
+    const isTest = key === "test" || key === "repeat";
+    const marker = "<!-- d2-weekly:" + (key === "test" ? "test-" + run.id : key) + " -->";
     const tag = "<!-- checked:" + run.run_number + "." + run.run_attempt + " -->";
     const owned = history.filter(i => !i.pull_request && i.user?.login === bot && i.body?.split(/\r?\n/, 1)[0] === marker);
     // 과거 실행을 다시 실행해도 더 최근에 처리한 장애를 다시 열거나 닫지 않는다.
@@ -98,8 +100,9 @@ module.exports = async function sync(github, repo, run) {
         "[공개 일정표](" + site + ")와 아래 실행 기록을 확인하세요. 같은 검사가 통과하면 이 이슈가 자동으로 닫힙니다.",
         "", "### 실패 기록", "", entry
       ].join("\n");
+      const testTitle = key === "repeat" ? "주간 일정 장애 중복 방지 및 재발 알림" : "주간 일정 알림 수신 및 자동 종료 확인";
       const { data } = await issues.create({
-        ...repo, title: isTest ? "[테스트] 주간 일정 알림 수신 및 자동 종료 확인" : "[주간 일정] " + title + " 실패",
+        ...repo, title: isTest ? "[테스트] " + testTitle : "[주간 일정] " + title + " 실패",
         body, assignees: [repo.owner]
       });
       log.push(title + " · #" + data.number + " 생성 및 @" + repo.owner + " 멘션");

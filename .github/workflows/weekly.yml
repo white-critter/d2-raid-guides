@@ -6,6 +6,10 @@ on:
         description: '실제 테스트 이슈 생성 (첫 실행은 의도적 실패, 재실행은 공개 일정 확인 후 자동 종료)'
         type: boolean
         default: false
+      notification_repeat:
+        description: '반복·재발 시험 (같은 장애로 새 실행마다 실패, 최신 실행 재시도 시 공개 일정 확인 후 종료)'
+        type: boolean
+        default: false
   schedule:
     # 화요일 17시 UTC 리셋을 같은 탭에서 관측한다. 실행기 대기 시간을 감안해 먼저 시작한다.
     - cron: '37 16 * * 2'
@@ -21,8 +25,8 @@ env:
 
 jobs:
   notification-test:
-    name: 알림 및 자동 종료 실증
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.notification_test
+    name: ${{ inputs.notification_repeat && '알림 반복 및 재발 실증' || '알림 및 자동 종료 실증' }}
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.notification_test || inputs.notification_repeat)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -54,7 +58,7 @@ jobs:
 
   rollover:
     name: 초기화 전후 관측
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 16 * * 2' || (github.event_name == 'workflow_dispatch' && !inputs.notification_test))
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 16 * * 2' || (github.event_name == 'workflow_dispatch' && !inputs.notification_test && !inputs.notification_repeat))
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
@@ -82,7 +86,7 @@ jobs:
 
   verify:
     name: 일정 대조 · 교정 배포 · 공개 화면 확인
-    if: github.ref == 'refs/heads/main' && github.event.schedule != '37 16 * * 2' && !inputs.notification_test
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '37 16 * * 2' && !inputs.notification_test && !inputs.notification_repeat
     runs-on: ubuntu-latest
     concurrency: weekly-rotation
     timeout-minutes: 22
