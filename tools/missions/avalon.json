@@ -103,7 +103,7 @@
           "switch": "암호 위치",
           "items": [
             {
-              "img": "code.jpg",
+              "img": "code.webp",
               "alt": "발판 아래 벽에서 위부터 읽는 보라색 암호",
               "cap": "발판 아래 벽에서 위부터 읽는 보라색 암호 · Shacknews",
               "tab": "정답 줄"
@@ -115,7 +115,7 @@
               "tab": "입력"
             },
             {
-              "img": "entry.jpg",
+              "img": "entry.webp",
               "alt": "초반 구조물 안쪽으로 내려가는 좁은 틈",
               "cap": "초반 구조물 안쪽으로 내려가는 좁은 틈 · Shacknews",
               "tab": "입구"
@@ -130,7 +130,7 @@
               "cap": "첫 방 · 벽의 세로 줄을 읽고 중앙에서 순서대로 쏘세요 · ProGameTalk"
             },
             {
-              "img": "wyvern.jpg",
+              "img": "wyvern.webp",
               "alt": "차원문 곁에서 전방으로 사격하는 와이번",
               "cap": "두 방을 통과한 뒤 · 와이번과 남은 적까지 처치하면 장벽이 사라집니다 · Shacknews"
             }
@@ -212,7 +212,7 @@
           "switch": "데이터",
           "items": [
             {
-              "img": "data.jpg",
+              "img": "data.webp",
               "alt": "바닥에 떨어진 보라색 데이터 조각",
               "cap": "보라색 빛줄기가 솟는 곳이 조각입니다. 9.7.0부터 수집 강화 효과는 화면 위에 표시됩니다 · Shacknews",
               "tab": "조각"
@@ -224,7 +224,7 @@
               "tab": "반납"
             },
             {
-              "img": "pit.jpg",
+              "img": "pit.webp",
               "alt": "중앙 아래에서 올려다본 대피소 입구",
               "cap": "중앙 아래에서 올려다본 대피소 입구 · Shacknews",
               "tab": "대피소"
@@ -299,19 +299,19 @@
           "switch": "브라키온",
           "items": [
             {
-              "img": "hydra.jpg",
+              "img": "hydra.webp",
               "alt": "암호가 나오기 전에 잡는 히드라",
               "cap": "암호가 나오기 전에 잡는 히드라 · Shacknews",
               "tab": "히드라"
             },
             {
-              "img": "glass.jpg",
+              "img": "glass.webp",
               "alt": "삼각형 유리 너머에 표시된 정답",
               "cap": "삼각형 유리 너머에 표시된 정답 · Shacknews",
               "tab": "바닥 암호"
             },
             {
-              "img": "arena.jpg",
+              "img": "arena.webp",
               "alt": "가장자리가 열린 최종 전투 구역",
               "cap": "가장자리가 열린 최종 전투 구역 · Shacknews",
               "tab": "마지막 방"
@@ -380,12 +380,12 @@
         "text": "도형 구역을 지나면 나타났다 사라지는 블록을 밟고 내려가세요. 이어지는 경사진 통로에서는 몸을 숙이고, 벽에서 밀어내는 블록이 들어갈 때 건너세요.",
         "media": [
           {
-            "img": "blocks.jpg",
+            "img": "blocks.webp",
             "alt": "아래로 이어지는 임시 블록",
             "cap": "아래로 이어지는 임시 블록 · Shacknews"
           },
           {
-            "img": "piston.jpg",
+            "img": "piston.webp",
             "alt": "경사진 통로와 사각형 테두리로 표시된 돌출 벽",
             "cap": "경사진 통로 · 돌출 벽이 들어가는 순간에 통과하세요 · Shacknews"
           }

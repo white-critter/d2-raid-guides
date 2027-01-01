@@ -107,13 +107,13 @@
           "switch": "모듈 방",
           "items": [
             {
-              "img": "node.jpg",
+              "img": "node.webp",
               "alt": "기둥 뒤 벽의 마름모와 모듈 받침대",
               "cap": "기둥 뒤 벽의 마름모와 모듈 받침대 · Shacknews",
               "tab": "받침대"
             },
             {
-              "img": "entry.jpg",
+              "img": "entry.webp",
               "alt": "큰 구체 옆면의 둥근 구멍",
               "cap": "큰 구체 옆면의 둥근 구멍 · Shacknews",
               "tab": "진입로"
@@ -127,7 +127,7 @@
           ]
         },
         {
-          "img": "hallway.jpg",
+          "img": "hallway.webp",
           "alt": "왼쪽 초록색 받침대 너머로 열린 긴 통로",
           "cap": "세 곳을 켠 뒤 중앙에 첫 초록을 넣으면 통로가 열립니다. 안쪽에서 두 번째 초록을 집으면 바로 돌아서세요 · Shacknews"
         },
@@ -214,13 +214,13 @@
               "tab": "접속"
             },
             {
-              "img": "access.jpg",
+              "img": "access.webp",
               "alt": "바닥에 떨어진 파란 접속 모듈",
               "cap": "바닥에 떨어진 파란 접속 모듈 · Shacknews",
               "tab": "모듈"
             },
             {
-              "img": "jungle.jpg",
+              "img": "jungle.webp",
               "alt": "두 적을 잡은 뒤 정글 구조물로 올라가는 입구",
               "cap": "두 적을 잡은 뒤 정글 구조물로 올라가는 입구 · Shacknews",
               "tab": "이동"
@@ -304,7 +304,7 @@
           "switch": "최종전",
           "items": [
             {
-              "img": "plate.jpg",
+              "img": "plate.webp",
               "alt": "원형 발판에서 보이는 보스의 마름모 약점",
               "cap": "원형 발판에서 보이는 보스의 마름모 약점 · Shacknews",
               "tab": "점령"
@@ -316,7 +316,7 @@
               "tab": "보호막"
             },
             {
-              "img": "return.jpg",
+              "img": "return.webp",
               "alt": "섬 사이 삭제벽과 복귀용 관문 받침대",
               "cap": "섬 사이 삭제벽과 복귀용 관문 받침대 · Shacknews",
               "tab": "복귀"

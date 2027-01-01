@@ -179,22 +179,22 @@
         {
           "grid": [
             {
-              "img": "unlock-body-11.jpg",
+              "img": "unlock-body-11.webp",
               "alt": "궁수의 시위 · 중앙 다리 아래 바리케이드 옆",
               "cap": "궁수의 시위 · 중앙 다리 아래 바리케이드 옆 · Shacknews"
             },
             {
-              "img": "unlock-body-12.jpg",
+              "img": "unlock-body-12.webp",
               "alt": "빛의 닻 · 서쪽 노란 시설 옆 높은 발판",
               "cap": "빛의 닻 · 서쪽 노란 시설 옆 높은 발판 · Shacknews"
             },
             {
-              "img": "unlock-body-10.jpg",
+              "img": "unlock-body-10.webp",
               "alt": "지옥문 · 첫 문을 지나기 전 그늘 아래",
               "cap": "지옥문 · 첫 문을 지나기 전 그늘 아래 · Shacknews"
             },
             {
-              "img": "unlock-body-9.jpg",
+              "img": "unlock-body-9.webp",
               "alt": "슬픔의 안식처 · 요새 앞 북쪽 성벽 위",
               "cap": "슬픔의 안식처 · 요새 앞 북쪽 성벽 위 · Shacknews"
             }
@@ -203,22 +203,22 @@
         {
           "grid": [
             {
-              "img": "unlock-path-19.jpg",
+              "img": "unlock-path-19.webp",
               "alt": "오릭스의 제단 · 붉은 홀 뒤에서 왼쪽 길",
               "cap": "오릭스의 제단 · 붉은 홀 뒤에서 왼쪽 길 · Shacknews"
             },
             {
-              "img": "unlock-path-5.jpg",
+              "img": "unlock-path-5.webp",
               "alt": "크로타의 사원 · 전투 구역 뒤 붉게 빛나는 구멍",
               "cap": "크로타의 사원 · 전투 구역 뒤 붉게 빛나는 구멍 · Shacknews"
             },
             {
-              "img": "unlock-path-16.jpg",
+              "img": "unlock-path-16.webp",
               "alt": "세계의 무덤 방면 · 뼈의 마법진에서 오른쪽 문",
               "cap": "세계의 무덤 방면 · 뼈의 마법진에서 오른쪽 문 · Shacknews"
             },
             {
-              "img": "unlock-path-13.jpg",
+              "img": "unlock-path-13.webp",
               "alt": "K1 계시 · 보스방 오른쪽 문에 적힌 순서",
               "cap": "K1 계시 · 보스방 오른쪽 문에 적힌 순서 · Shacknews"
             }
@@ -377,7 +377,7 @@
               "tab": "안전장치"
             },
             {
-              "img": "fuses.jpg",
+              "img": "fuses.webp",
               "alt": "첫 스위치 뒤로 보이는 퓨즈 세 개",
               "cap": "첫 스위치 뒤로 보이는 퓨즈 세 개 · Shacknews",
               "tab": "퓨즈"
@@ -423,13 +423,13 @@
               "tab": "창살 지붕"
             },
             {
-              "img": "stairs.jpg",
+              "img": "stairs.webp",
               "alt": "붉은 계단이 끊기는 곳에서 아래로 내려갑니다.",
               "cap": "붉은 계단이 끊기는 곳에서 아래로 내려갑니다. · Shacknews",
               "tab": "낙하 지점"
             },
             {
-              "img": "brazier.jpg",
+              "img": "brazier.webp",
               "alt": "영혼불꽃 충전을 넣을 화로",
               "cap": "영혼불꽃 충전을 넣을 화로 · Shacknews",
               "tab": "화로"
@@ -507,7 +507,7 @@
           "switch": "혈통 · 면역 해제",
           "items": [
             {
-              "img": "bloodline.jpg",
+              "img": "bloodline.webp",
               "alt": "보스와 화로가 있는 중앙 구역",
               "cap": "보스와 화로가 있는 중앙 구역 · Shacknews",
               "tab": "보스방"
@@ -536,13 +536,13 @@
               "tab": "석관 길"
             },
             {
-              "img": "tome.jpg",
+              "img": "tome.webp",
               "alt": "석관을 건넌 끝에서 조사할 책",
               "cap": "석관을 건넌 끝에서 조사할 책 · Shacknews",
               "tab": "책"
             },
             {
-              "img": "sigils.jpg",
+              "img": "sigils.webp",
               "alt": "책을 읽은 뒤 보스방 벽에 나타나는 문양",
               "cap": "책을 읽은 뒤 보스방 벽에 나타나는 문양 · Shacknews",
               "tab": "문양"
@@ -629,7 +629,7 @@
               "tab": "화로"
             },
             {
-              "img": "throw.jpg",
+              "img": "throw.webp",
               "alt": "문 위 녹색 수정을 향해 벌레를 던집니다.",
               "cap": "문 위 녹색 수정을 향해 벌레를 던집니다. · Shacknews",
               "tab": "투척"
@@ -687,7 +687,7 @@
               "tab": "불기둥"
             },
             {
-              "img": "button.jpg",
+              "img": "button.webp",
               "alt": "석관 출발점 아래쪽 석상에서 오른쪽 벽을 봅니다.",
               "cap": "석관 출발점 아래쪽 석상에서 오른쪽 벽을 봅니다. · Shacknews",
               "tab": "황금 단추"
@@ -716,7 +716,7 @@
               "tab": "보스 뒤 책"
             },
             {
-              "img": "order.jpg",
+              "img": "order.webp",
               "alt": "컬의 그림자 옆면의 문양을 위부터 읽습니다.",
               "cap": "컬의 그림자 옆면의 문양을 위부터 읽습니다. · Shacknews",
               "tab": "문양 순서"
@@ -845,7 +845,7 @@
               "tab": "부술 창살"
             },
             {
-              "img": "plate.jpg",
+              "img": "plate.webp",
               "alt": "불길이 지나갈 때 발판 가장자리로 피합니다.",
               "cap": "불길이 지나갈 때 발판 가장자리로 피합니다. · Shacknews",
               "tab": "발판"
@@ -862,7 +862,7 @@
               "tab": "파란 복도"
             },
             {
-              "img": "bridge.jpg",
+              "img": "bridge.webp",
               "alt": "왼쪽 아래로 내려가야 하는 마지막 다리",
               "cap": "왼쪽 아래로 내려가야 하는 마지막 다리 · Shacknews",
               "tab": "다리"
@@ -885,7 +885,7 @@
               "tab": "바깥 화로"
             },
             {
-              "img": "crystal.jpg",
+              "img": "crystal.webp",
               "alt": "중앙 양쪽 구조물 안의 녹색 수정",
               "cap": "중앙 양쪽 구조물 안의 녹색 수정 · Shacknews",
               "tab": "수정"
