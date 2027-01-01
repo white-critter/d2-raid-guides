@@ -100,9 +100,9 @@
     }
     // 여섯 분류가 한 줄에 놓이고 문양은 정사각형으로 표시되어야 한다.
     each(".kind-group", group => {
-      const first = group.querySelector("button[data-kind]");
-      const last = group.querySelector("button[data-kind]:last-of-type");
-      const keys = group.querySelectorAll("kbd");
+      const kinds = group.querySelectorAll("button[data-kind]");
+      const first = kinds[0], last = kinds[kinds.length - 1];
+      const keys = group.querySelectorAll("[data-step]");
       if (keys.length === 2 && visible(keys[0], win) && visible(keys[1], win)) {
         const space = 10 * (group.currentCSSZoom || rect(group).width / group.offsetWidth);
         compare(keys[0], rect(first).left - rect(keys[0]).right - space);
@@ -559,6 +559,10 @@
       }
       await finished(id);
     };
+    for (const [step, id] of [[-1, "secrets"], [1, "raids"], [1, "dungeons"], [-1, "raids"]]) {
+      doc.querySelector(`[data-step="${step}"]`).click();
+      await finished(id);
+    }
     button("raids").focus();
     await move("secrets", -1, "KeyQ");
     await move("raids", 1, "KeyE");
@@ -604,6 +608,55 @@
     check(!track.getAnimations().length && !panel("pinnacle").querySelector(".guide-item[hidden], .was-filtered") &&
       !panel("pinnacle").inert, "전환 도중 페이지 내 찾기");
     return { reduced, samples, errors };
+  };
+
+  // 생성된 보상 자료와 같은 값끼리 비교하지 않도록 공략 원문을 별도로 읽는다.
+  window.uiAuditLoot = async (w, h, fontSize) => {
+    await window.uiAudit("../", w, h, 0);
+    const win = document.getElementById("audit-frame").contentWindow;
+    const doc = win.document, dialog = doc.querySelector("#loot-dialog");
+    const errors = [];
+    if (fontSize) doc.documentElement.style.fontSize = fontSize + "px";
+    const cards = [...doc.querySelectorAll("#raids .raid-card, #dungeons .raid-card")];
+    doc.querySelector("#compare-loot").click();
+    for (let i = 0; i < 200 && !dialog.querySelector("select"); i++) await new Promise(r => setTimeout(r, 50));
+    const [left, right] = dialog.querySelectorAll("select");
+    if (!right || left.options.length !== cards.length || right.options.length !== cards.length) {
+      dialog.close();
+      return { errors: ["보상 비교 목록 누락"] };
+    }
+    let weapons = 0, sets = 0, rows = 0;
+    const links = (el, selector, base) => [...el.querySelectorAll(selector)].map(a => new URL(a.getAttribute("href"), base).href);
+    const check = (ok, issue) => { if (!ok) errors.push(issue); };
+    try {
+      for (const card of cards) {
+        const path = card.getAttribute("href").slice(2);
+        const select = right.value === path ? right : left;
+        select.value = path;
+        select.dispatchEvent(new win.Event("change"));
+        const column = select.closest("section");
+        const template = doc.createElement("template");
+        template.innerHTML = await (await fetch(card.href)).text();
+        const source = template.content.querySelector("#sec-loot");
+        const expected = [...source.querySelectorAll("table tr")].slice(1)
+          .flatMap(row => links(row.cells[1], 'a[href*="weapons/#w="]', card.href)
+            .slice(0, row.cells[1].textContent.includes("인포그래픽:") ? -1 : undefined));
+        const actual = links(column, ".loot-weapons a", doc.baseURI);
+        const armor = links(source, 'a[href*="armor/#s"]', card.href);
+        check(expected.length && expected.join() === actual.join(), path + " 무기 순서·출시판");
+        check(armor.length && [...new Set(armor)].join() === links(column, '.loot-links a[href*="armor/#s"]', doc.baseURI).join(), path + " 방어구");
+        check(column.querySelector(".loot-links a").href === card.href + "#sec-loot", path + " 공략 주소");
+        check(left.value !== right.value && [...(select === left ? right : left).options].some(o => o.disabled && o.value === path),
+          path + " 중복 선택");
+        check([dialog, column, column.querySelector(".loot-rows")].every(el => el.scrollWidth <= el.clientWidth + 1),
+          path + " 가로 넘침");
+        check(dialog.scrollHeight <= dialog.clientHeight + 1, path + " 비교 창 세로 넘침");
+        rows += column.querySelectorAll("h3").length;
+        weapons += actual.length;
+        sets += armor.length;
+      }
+    } finally { dialog.close(); }
+    return { activities: cards.length, rows, weapons, sets, errors };
   };
 
   // 체크리스트는 건드리지 않고 선택한 위업 개수와 장비 등급을 독립적으로 대조한다.

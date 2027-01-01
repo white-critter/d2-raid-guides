@@ -356,7 +356,7 @@
   if (prepare) {
     // tools/site_nav.py가 각 화면의 머리말에서 생성. 자료 파일은 개별 버전까지 보존한다.
     const firstAssets = {
-      "": ["hub.css", "hub.js"],
+      "": ["hub.css?v=20270101a", "hub.js?v=20270101a"],
       "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20261224b", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
       "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "../armor/data.js?v=20261222a", "armor-plan.js", "armor.js"],
       "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "class-judge.js", "exotic-armor.js"],
@@ -448,9 +448,9 @@
         const hero = hub && !a.hash && a.matches(".raid-card") &&
           window.D2_INDEX?.guides[path.slice(0, -1)]?.hero;
         if (hero) hint(new URL(hero, a.href).href);
-        const data = files.filter(file => file.includes("?"));
+        const data = files.filter(file => file.includes("/data.js?"));
         for (const file of files) {
-          if (!file.includes("?")) hint(assetUrl(file));
+          if (!data.includes(file)) hint(assetUrl(file));
         }
         // 용량이 큰 도감 자료와 미리 그리기는 더 오래 머문 경우로 한정한다.
         if (data.length || direct) {

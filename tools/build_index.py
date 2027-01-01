@@ -149,6 +149,62 @@ def sample_loot(slug, source, icons, armors):
     raise ValueError(f"{slug} 카드에 쓸 대표 장비 부족")
 
 
+def compare_loot(cards, dex, armor):
+    """허브에서 고른 두 공략의 표만 대조한다. 도감 링크는 본문에 적힌 출시판을 따른다."""
+    catalog = {v["h"]: (w, v) for w in dex["weapons"] for v in w["v"]}
+    sets = {str(s["h"]): s["n"] for s in armor["sets"]}
+    activities, weapons = {}, {}
+    for kind, title, path, _ in cards:
+        if kind not in ("raids", "dungeons"):
+            continue
+        source = (ROOT / path / "index.html").read_text(encoding="utf-8")
+        loot = source.split('<section id="sec-loot"', 1)[1].split("</section>", 1)[0]
+        table, = re.findall(r"<table\b.*?</table>", loot, re.S)
+        rows = []
+        for row in re.findall(r"<tr\b.*?</tr>", table, re.S)[1:]:
+            cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
+            label, gear, parts = map(plain, cells[:3])
+            ids, notes = [], []
+            for h, name in re.findall(r'weapons/#w=(\d+)">([^<]+)</a>', cells[1]):
+                w, v = catalog[h]
+                if w["n"] != plain(name) or not v["ic"]:
+                    raise ValueError(f"{title} {label} 무기 도감 확인 필요 {name}")
+                weapons[h] = [w["n"], dex["el"][str(v["el"])] + " " + w["t"], v["ic"], bool(w.get("x"))]
+                ids.append(h)
+            # 마지막 소원은 전투별 표가 아니며 세 번째 열도 방어구 부위가 아니다.
+            if path == "last-wish/":
+                if "(공통)" in label:
+                    if not rows:
+                        rows.append(["공통 보상", "", [], []])
+                    rows[0][2].extend(ids)
+                    if not ids:
+                        rows[0][1] = gear
+                    continue
+                parts = ""
+            elif not ids:
+                notes.append(gear)
+            # 보충 자료와 퀘스트를 일반 드랍으로 오인하지 않게 구분한다.
+            if "인포그래픽:" in gear:
+                extra = ids.pop()
+                if weapons[extra][0] + " 병기" not in gear:
+                    raise ValueError(f"{title} {label} 인포그래픽 확인 필요")
+                notes.append("자료에 따라 " + weapons[extra][0] + "도 표기")
+            elif "인포그래픽(v1.1)은" in plain(cells[-1]):
+                notes.append("자료에 따라 " + plain(cells[-1]).split("인포그래픽(v1.1)은 ")[1])
+            if "랜덤" in gear or "무작위" in gear:
+                notes.append(gear.split("+")[0].strip())
+            if "+ 퀘스트" in gear:
+                notes.append(gear.split("+ 퀘스트")[1].strip() + " 퀘스트")
+            if "7퍼즐" in gear:
+                notes.append("신성은 퀘스트 진행 중 퍼즐 7개를 모두 풀어야 합니다.")
+            rows.append([label, parts, ids, notes])
+        set_ids = dict.fromkeys(re.findall(r'armor/#s(\d+)"', loot))
+        if not rows or not set_ids or sum(len(r[2]) for r in rows) + table.count("인포그래픽:") != table.count("weapons/#w="):
+            raise ValueError(f"{title} 보상표의 행·세트·무기 링크 확인 필요")
+        activities[path] = dict(rows=rows, sets=[[h, sets[h]] for h in set_ids])
+    return dict(activities=activities, weapons=weapons)
+
+
 def indexes():
     dex, armor, builds = data("weapons"), data("armor"), data("builds")
     exotic = data("exotic-armor")
@@ -359,7 +415,8 @@ def indexes():
                            ("buildSets", {s[2] for s in b["set"]})):
             for item in items:
                 links[key][item] = links[key].get(item, 0) + 1
-    return (("guide-index", "D2_INDEX", search), ("gear-links", "D2_LINKS", links))
+    return (("guide-index", "D2_INDEX", search), ("gear-links", "D2_LINKS", links),
+            ("compare-loot", "D2_LOOT", compare_loot(cards, dex, armor)))
 
 
 def main():

@@ -229,6 +229,15 @@ kindBtns.forEach((b) => {
     b.addEventListener("focus", preview);
   }
 });
+function stepKind(step) {
+  const next = ids[(ids.indexOf(kind) + step + ids.length) % ids.length];
+  const below = head.getBoundingClientRect().bottom <= 0;
+  selectKind(next, "all", step);
+  if (below) window.scrollTo({ top: 0, behavior: "instant" });
+}
+for (const button of head.querySelectorAll("[data-step]")) {
+  button.addEventListener("click", () => stepKind(Number(button.dataset.step)));
+}
 // 게임 메뉴처럼 Q와 E로 옆 분류로 넘긴다. 한글 입력 상태에서도 같은 자판을 쓴다.
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closePreview();
@@ -237,13 +246,9 @@ document.addEventListener("keydown", event => {
   const step = { KeyQ: -1, KeyE: 1 }[event.code];
   if (!step || event.isComposing || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
       event.target.closest("input, textarea, select, [contenteditable], dialog") || document.querySelector("dialog[open]")) return;
-  const next = ids[(ids.indexOf(kind) + step + ids.length) % ids.length];
-  // 긴 목록 중간에서 Q·E로 바꾸면 새 분류의 첫 카드부터 보여 준다.
-  const below = head.getBoundingClientRect().bottom <= 0;
-  selectKind(next, "all", step);
-  if (below) window.scrollTo({ top: 0, behavior: "instant" });
+  stepKind(step);
   // 단추에 초점이 있었으면 고른 분류로 함께 옮긴다.
-  if (event.target.closest("[data-kind], .list-panel")) kindBtns.find(b => b.dataset.kind === next).focus({ preventScroll: true });
+  if (event.target.closest("[data-kind], .list-panel")) kindBtns.find(b => b.dataset.kind === kind).focus({ preventScroll: true });
 });
 sortBtns.forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.sort === sort) return;
@@ -742,3 +747,175 @@ else if (window.D2Site) {
   document.addEventListener("DOMContentLoaded", connectSearch, { once: true });
   addEventListener("d2-search-ready", connectSearch);
 }
+
+// 보상표와 번지 아이콘은 비교 창을 처음 열 때만 요청한다.
+function initLootComparison() {
+  const dialog = document.getElementById("loot-dialog");
+  const pair = dialog.querySelector(".loot-pair");
+  const status = dialog.querySelector("[role=status]");
+  const source = new URL(document.currentScript.src);
+  const activities = panels.filter(p => p.id === "raids" || p.id === "dungeons");
+  const choices = new Map(activities.flatMap(p => p.cards.map(x => [x.card.getAttribute("href").slice(2), x])));
+  const selects = [];
+  const remembered = new Map();
+  let loading = false;
+  let restore;
+
+  // 양쪽 모두 같은 번호의 전투일 때만 줄을 맞춘다. 공통 보상과 마지막 상자는 따로 둔다.
+  const heights = new WeakMap();
+  const align = new ResizeObserver(entries => {
+    if (!dialog.open) return;
+    for (const entry of entries) heights.set(entry.target, entry.borderBoxSize[0].blockSize);
+    const [left, right] = [...pair.querySelectorAll(".loot-rows")].map(body => body.children);
+    for (let i = 0; i < Math.max(left.length, right.length); i++) {
+      const a = left[i], b = right[i];
+      const same = a?.dataset.encounter && a.dataset.encounter === b?.dataset.encounter;
+      const height = same ? Math.ceil(Math.max(heights.get(a.firstChild) || 0, heights.get(b.firstChild) || 0)) + "px" : "";
+      if (a) a.style.minHeight = height;
+      if (b) b.style.minHeight = height;
+    }
+    if (restore) {
+      const target = [...pair.querySelectorAll("a")].find(a => a.href === restore.href);
+      target?.focus({ preventScroll: true });
+      pair.querySelectorAll(".loot-rows").forEach((el, i) => { el.scrollTop = restore.scroll[i]; });
+      restore = null;
+    }
+  });
+
+  function link(url, text) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = text;
+    return a;
+  }
+  function draw(select) {
+    const path = select.value;
+    const { rows, sets } = D2_LOOT.activities[path];
+    const column = select.closest("section");
+    const card = choices.get(path);
+    column.querySelector("header img").src = card.card.querySelector(".raid-thumb").src;
+    const details = link("./" + path + "#sec-loot", "획득 조건과 드랍표");
+    details.setAttribute("aria-label", card.name + " 획득 조건과 드랍표");
+    column.querySelector(".loot-links").replaceChildren(details,
+      ...sets.map(([id, name]) => link("./armor/#s" + id, name + " 세트")));
+    const body = column.querySelector(".loot-rows");
+    for (const old of body.children) align.unobserve(old.firstChild);
+    body.replaceChildren();
+    for (const [label, armor, weapons, notes] of rows) {
+      const block = document.createElement("div");
+      block.dataset.encounter = label.match(/^\d+넴/)?.[0] || "";
+      const row = document.createElement("div");
+      row.innerHTML = "<h3></h3><div class='loot-weapons'></div>";
+      const title = row.firstChild;
+      title.textContent = label;
+      if (armor) {
+        const parts = document.createElement("span");
+        parts.textContent = armor;
+        title.append(parts);
+      }
+      for (const id of weapons) {
+        const [name, type, icon, exotic] = D2_LOOT.weapons[id];
+        const a = link("./weapons/#w=" + id, "");
+        if (exotic) a.className = "exotic";
+        const img = new Image(52, 52);
+        img.alt = "";
+        img.onerror = () => { img.hidden = true; };
+        img.src = "https://www.bungie.net/common/destiny2_content/icons/" + icon;
+        const text = document.createElement("span");
+        const small = document.createElement("small");
+        small.textContent = (exotic ? "경이 · " : "") + type;
+        text.append(name, small);
+        a.append(img, text);
+        row.lastChild.append(a);
+      }
+      for (const note of notes) {
+        const p = document.createElement("p");
+        p.textContent = note;
+        row.append(p);
+      }
+      block.append(row);
+      body.append(block);
+      align.observe(row);
+    }
+    body.scrollTop = 0;
+    for (const other of selects) {
+      if (other !== select) other.querySelectorAll("option").forEach(o => { o.disabled = o.value === path; });
+    }
+  }
+
+  function populate() {
+    if (!selects.length) {
+      for (const side of ["왼쪽", "오른쪽"]) {
+        const column = document.createElement("section");
+        column.innerHTML = '<header><img alt=""><select></select></header><div class="loot-links"></div><div class="loot-rows" tabindex="0" role="region"></div>';
+        const select = column.querySelector("select");
+        select.setAttribute("aria-label", side + " 활동");
+        column.querySelector(".loot-rows").setAttribute("aria-label", side + " 보상 목록");
+        for (const panel of activities) {
+          const group = document.createElement("optgroup");
+          group.label = names[panel.id];
+          for (const [path, x] of choices) if (x.id === panel.id) group.append(new Option(x.name, path));
+          select.append(group);
+        }
+        select.addEventListener("change", () => {
+          draw(select);
+          remembered.set(kind, selects.map(s => s.value));
+        });
+        selects.push(select);
+        pair.append(column);
+      }
+    }
+    const defaults = activities.find(p => p.id === kind) || activities[0];
+    const paths = remembered.get(kind) || Array.from(defaults.grid.querySelectorAll(".raid-card"), a => a.getAttribute("href").slice(2));
+    selects.forEach((select, i) => { select.value = paths[i]; });
+    selects.forEach(draw);
+    status.textContent = "양쪽 활동을 골라 전투별 장비를 비교하세요. 무기 이름을 누르면 도감에서 추천 특성을 볼 수 있습니다.";
+  }
+
+  function open() {
+    if (window.D2_LOOT) populate();
+    else if (!loading) {
+      loading = true;
+      status.textContent = "보상표를 불러오는 중입니다.";
+      const script = document.createElement("script");
+      script.src = new URL("compare-loot.js" + source.search, source).href;
+      script.onload = script.onerror = () => {
+        loading = false;
+        script.remove();
+        if (!dialog.open) return;
+        if (window.D2_LOOT) populate();
+        else {
+          status.textContent = "보상표를 불러오지 못했습니다. ";
+          const retry = document.createElement("button");
+          retry.textContent = "다시 시도";
+          retry.onclick = open;
+          status.append(retry);
+        }
+      };
+      document.head.append(script);
+    }
+    if (!dialog.open) dialog.showModal();
+  }
+  document.getElementById("compare-loot").addEventListener("click", open);
+  // 도감이나 공략을 보고 뒤로 왔을 때만 비교 대상을 복원한다. 주소와 영구 저장소는 건드리지 않는다.
+  pair.addEventListener("click", e => {
+    const link = e.target.closest("a");
+    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const loot = { paths: selects.map(s => s.value), href: link.href,
+      scroll: [...pair.querySelectorAll(".loot-rows")].map(el => el.scrollTop) };
+    history.replaceState({ ...history.state, loot }, "");
+  });
+  addEventListener("pageshow", event => {
+    const saved = history.state?.loot;
+    if (!saved) return;
+    const state = { ...history.state };
+    delete state.loot;
+    history.replaceState(state, "");
+    if (dialog.open || (!event.persisted && performance.getEntriesByType("navigation")[0]?.type !== "back_forward")) return;
+    if (!saved.paths.every(path => choices.has(path))) return;
+    remembered.set(kind, saved.paths);
+    restore = saved;
+    open();
+  });
+}
+initLootComparison();

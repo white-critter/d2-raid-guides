@@ -179,7 +179,7 @@ html[data-panel="secrets"] #secrets {
 }
 .section-head-left { display: contents; }
 .section-head-left::before { content: ""; order: 1; flex: 0 0 100%; margin-block-end: -14px; }
-.section-head-left > :is(.sort-group:not(.kind-group), .favorites, .picture-pick) { order: 1; }
+.section-head-left > :is(.sort-group:not(.kind-group), .favorites, #compare-loot) { order: 1; }
 .diff-legend { order: 2; margin-inline-start: auto; }
 .kind-group button[data-kind]:not(:has(small)) { padding-inline-end: 26px; }
 .section-head { margin-block-end: 6px; }
@@ -296,18 +296,21 @@ html[data-panel="secrets"] #secrets {
   .crest-tips { stroke: #fff; }
   .crest-mark { fill: #11141b; }
 }
-.kind-group kbd {
+.kind-group [data-step] {
+  background: #0c0d1066;
+  padding: 0;
+  cursor: pointer;
   display: grid;
   place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
+  inline-size: 32px;
+  block-size: 32px;
   /* 분류 사이를 좁혀도 양끝의 Q·E와 첫 문양·마지막 숫자 사이는 10px로 유지한다. */
   margin-inline: 0 calc(10px - var(--kind-gap));
   border: 1px solid var(--border-strong);
   color: var(--ink-muted);
   font: 700 1rem/1 var(--font-ui);
 }
-.kind-group kbd:last-child { margin-inline: calc(10px - var(--kind-gap)) 0; }
+.kind-group [data-step]:last-child { margin-inline: calc(10px - var(--kind-gap)) 0; }
 .kind-group small { display: inline-block; color: var(--ink-muted); font-weight: 600; font-size: 1.0625rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 
 /* 공략 카드 */
@@ -752,9 +755,6 @@ footer a:hover { text-decoration: underline; }
 @media (min-width: 738.02px) {
   .site-head .site-menu { flex: none; }
 }
-@media (max-width: 1050px), (any-pointer: coarse) {
-  .kind-group kbd { display: none; }
-}
 /* 글자를 키우면 같은 창 너비에서도 분류 이름에 더 많은 자리가 필요하다.
    글자 폭(rem)과 문양·간격(px)을 합쳐 보고, 모자랄 때만 문양과 여백을 줄인다. */
 @container hub-controls (width < calc(900px + 39rem)) {
@@ -779,7 +779,7 @@ footer a:hover { text-decoration: underline; }
 @container hub-controls (width < calc(470px + 33rem)) {
   .kind-group { --kind-gap: 7px; --crest-size: 30px; }
   .kind-group .sort-btn { gap: 5px; }
-  .kind-group kbd { display: none; }
+  .kind-group [data-step] { display: none; }
 }
 @media (max-width: 1000px) {
   /* 단추 이름은 화면 읽기 프로그램에 남긴다. */
@@ -989,4 +989,108 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 1120px) {
   .pantheon-lead { gap: 8px 12px; }
   .pantheon-lead a { margin-inline-start: 0; }
+}
+
+.kind-group [data-step]:is(:hover, :focus-visible), #compare-loot:is(:hover, :focus-visible) {
+  color: var(--on-accent);
+  background: var(--accent-nav);
+}
+.kind-group [data-step]:active { background: var(--ink-muted); }
+#compare-loot {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-secondary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+#compare-loot::before {
+  content: "";
+  width: 1.05em;
+  height: .85em;
+  border: 1.5px solid;
+  background: linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+#loot-dialog {
+  inline-size: min(1880px, calc(96dvi / var(--page-scale)));
+  padding: 24px 28px 28px;
+}
+#loot-dialog[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  block-size: min(1120px, calc(94dvb / var(--page-scale)));
+}
+#loot-dialog [role=status] { margin: 6px 0 20px; color: var(--ink-muted); }
+.loot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 22px; min-height: 0; }
+.loot-pair section {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  min-height: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.loot-pair header { position: relative; isolation: isolate; display: flex; align-items: end; padding: 22px; min-height: 148px; }
+.loot-pair header img, .loot-pair header::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.loot-pair header::after { content: ""; background: linear-gradient(0deg, #000b, transparent); }
+.loot-pair select {
+  font: 740 1.5rem/1.3 var(--font-ui);
+  padding: 9px 14px;
+  min-width: 0;
+  max-width: 100%;
+  background: #0c0d10e6;
+  color: white;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+.loot-pair select:hover { border-color: white; }
+.loot-pair select:focus-visible, .loot-rows:focus-visible { outline: var(--focus-ring) solid var(--accent-nav); }
+.loot-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; padding: 10px 22px; background: var(--bg-elevated); }
+.loot-links a { color: var(--link); min-height: var(--link-height); display: flex; align-items: center; text-underline-offset: .2em; }
+.loot-links a:first-child { margin-right: auto; }
+.loot-rows { overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding-inline: 22px; container-type: inline-size; }
+.loot-rows > div { box-sizing: content-box; border-bottom: 1px solid var(--border-subtle); }
+.loot-rows > div > div { padding-block: 18px; }
+.loot-rows > div:last-child { border: 0; }
+.loot-rows h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 1.25rem; }
+.loot-rows h3 span { margin-left: auto; color: var(--ink-secondary); font-size: 1.0625rem; font-weight: 500; }
+.loot-rows p { color: var(--ink-secondary); margin-top: 8px; }
+.loot-weapons:not(:empty) { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.loot-weapons a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  color: var(--ink-primary);
+  font-weight: 680;
+  text-decoration: none;
+}
+.loot-weapons .exotic { color: var(--accent-goal); }
+.loot-weapons a:is(:hover, :focus-visible) { background: var(--accent-nav-soft); }
+.loot-weapons img { flex: none; }
+.loot-weapons small { display: block; color: var(--ink-muted); font-size: 1rem; font-weight: 500; }
+@container (width >= 51rem) {
+  .loot-weapons:has(a:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (width < 43rem) {
+  .loot-weapons:not(:empty) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (width < 24rem) {
+  .loot-weapons:not(:empty) { grid-template-columns: 1fr; }
+}
+@media (max-height: 800px) {
+  .loot-pair header { min-height: 90px; padding: 12px; }
+}
+@media (min-height: 1300px) {
+  #loot-dialog[open] { block-size: min(1500px, calc(90dvb / var(--page-scale))); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #loot-dialog[open] { animation: settle .14s ease-out; }
 }

@@ -23,13 +23,14 @@ def first_assets():
     rows = ["    const firstAssets = {"]
     for folder in [path for path, _ in LINKS] + ["exotic-armor/mine/"]:
         head = Path(ROOT, folder, "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
+        common = re.search(r'assets/site\.js(\?v=[\w.-]+)"', head)[1]
         files = []
         for tag in re.findall(r"<(?:link|script)\b[^>]*>", head):
             if 'rel="stylesheet"' not in tag and 'blocking="render"' not in tag:
                 continue
-            m = re.search(r'(?:href|src)="(?:\.\.?/)+assets/([\w.-]+\.(?:css|js))\?', tag)
+            m = re.search(r'(?:href|src)="(?:\.\.?/)+assets/([\w.-]+\.(?:css|js))(\?v=[\w.-]+)"', tag)
             if m and m[1] not in ("site.css", "site.js", "theme.css"):
-                files.append(m[1])
+                files.append(m[1] if m[2] == common else m[1] + m[2])
             data = re.search(r'src="((?:\.\.?/)+data\.js)(\?v=[\w.-]+)"', tag)
             if data:
                 path = Path(ROOT, folder, data[1]).resolve().relative_to(ROOT)
