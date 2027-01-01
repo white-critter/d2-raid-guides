@@ -776,7 +776,9 @@ function initLootComparison() {
       if (b) b.style.minHeight = height;
     }
     if (restore) {
-      const target = [...pair.querySelectorAll("a")].find(a => a.href === restore.href);
+      // 같은 무기가 여러 전투에서 나오면 실제로 눌렀던 줄로 돌아간다.
+      const links = [...pair.querySelectorAll("a")].filter(a => a.href === restore.href);
+      const target = links[restore.occurrence] || links[0];
       target?.focus({ preventScroll: true });
       pair.querySelectorAll(".loot-rows").forEach((el, i) => { el.scrollTop = restore.scroll[i]; });
       restore = null;
@@ -912,7 +914,8 @@ function initLootComparison() {
   pair.addEventListener("click", e => {
     const link = e.target.closest("a");
     if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const loot = { paths: selects.map(s => s.value), href: link.href,
+    const occurrence = [...pair.querySelectorAll("a")].filter(a => a.href === link.href).indexOf(link);
+    const loot = { paths: selects.map(s => s.value), href: link.href, occurrence,
       scroll: [...pair.querySelectorAll(".loot-rows")].map(el => el.scrollTop) };
     history.replaceState({ ...history.state, loot }, "");
   });
