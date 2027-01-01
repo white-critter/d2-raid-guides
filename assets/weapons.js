@@ -45,12 +45,14 @@
     index(p);
     p.search = searchable([p.n, p.en, ...p.t, p.o ? "기원 속성" : ""].join("|"));
   });
+  const champions = (v) => [...v.ch].map((c) => D.ch[c]);
   const byHash = new Map(); // 아이템 해시 → [무기, 버전 번호]
   D.weapons.forEach((w) => {
     index(w);
     w.v.forEach((v, i) => {
       byHash.set(String(v.h), [w, i]);
       v.grade = (w.x ? w.g : v.rec?.g) || "";
+      v.ch = w.x ? w.ch : D.frames[v.f].c; // 막을 수 있는 대용사. 경이 무기는 여러 글자일 수 있다
     });
   });
   // 이름순·등급순 목록에는 모든 출시판의 긴 설명과 초성 색인이 필요하지 않다.
@@ -60,7 +62,7 @@
     for (const w of D.weapons) for (const v of w.v) {
       const parts = [w.n, w.en, w.t, D.el[v.el], D.am[w.am], w.x ? "경이" : "전설",
         D.frames[v.f]?.n, v.s, v.src || w.src, v.ad, v.h, v.fixed ? "고정 퍽" : "",
-        v.xur ? "쥴 판매 후보 이상한 동전" : "", ...(v.o || []).map(p => D.perks[p].n)];
+        ...champions(v).map(c => c + " 대용사"), v.xur ? "쥴 판매 후보 이상한 동전" : "", ...(v.o || []).map(p => D.perks[p].n)];
       // '가속 공격 없음'은 '가속 공격'을 검색할 때 포함하지 않는다.
       if (v.variant?.endsWith(" 없음")) v.absence = searchable([...parts, v.variant].join("|"));
       else parts.push(v.variant);
@@ -73,7 +75,14 @@
   const CALLS = { junk: "갈기", hold: "보류", keep: "남김" };
 
   /* ── 상태 ↔ 주소 ─────────────────────────────────────────── */
-  const DEFAULTS = { t: "w", q: "", ty: "", el: "", am: "", g: "", k: "", s: "g", w: "", p: "", p3: "", p4: "", focus: "", tag: "", pk: "", ps: "g", c: "junk", m: "" };
+  // 무기군을 고르면 그 무기군에 있는 프레임만, 무기가 많은 순으로 보여 준다
+  const framesOf = (type) => {
+    const count = new Map();
+    for (const w of D.weapons) if (!w.x && (!type || w.t === type))
+      for (const n of new Set(w.v.map((v) => D.frames[v.f].n))) count.set(n, (count.get(n) || 0) + 1);
+    return [...count].sort((a, b) => b[1] - a[1]).map(([n]) => n);
+  };
+  const DEFAULTS = { t: "w", q: "", ty: "", el: "", am: "", ch: "", fr: "", g: "", k: "", s: "g", w: "", p: "", p3: "", p4: "", focus: "", tag: "", pk: "", ps: "g", c: "junk", m: "" };
   let S = { ...DEFAULTS };
   const readHash = () => {
     const out = { ...DEFAULTS };
@@ -82,6 +91,8 @@
     if (!["g", "n", "r"].includes(out.s)) out.s = DEFAULTS.s;
     if (!["g", "n", "w"].includes(out.ps)) out.ps = DEFAULTS.ps;
     if (!Object.hasOwn(CALLS, out.c)) out.c = DEFAULTS.c;
+    if (!Object.hasOwn(D.ch, out.ch)) out.ch = "";
+    if (!framesOf(out.ty).includes(out.fr)) out.fr = "";
     for (const prop of ["p", "p3", "p4", "focus"]) {
       if (perkByEn.has(out[prop])) continue;
       // 이 탭에서 쓰는 조건이 말없이 풀리지 않게 알린다. 무기 번호도 틀렸으면 아래 안내가 덮는다
@@ -109,7 +120,7 @@
 
   /* ── 퍽 설명 조각 ────────────────────────────────────────── */
   // 숫자 덩어리를 굵게: +30%, ×0.95, 4.5초, 10 / 20 / 30%
-  const NUM = /(?<![A-Za-z])([+\-×~≤≥]?\d[\d.,]*(?:\s?(?:\/|~|→)\s?[+\-×]?\d[\d.,]*)*(?:%|초|m|발|회|명|중첩|배)?)(?![A-Za-z\d])/g;
+  const NUM = /(?<![A-Za-z])([+\-×~≤≥]?\d(?:[\d.,]*\d)?(?:\s?(?:\/|~|→)\s?[+\-×]?\d[\d.,]*)*(?:%|초|m|발|회|명|중첩|배)?)(?![A-Za-z\d])/g;
   const fx = (s) => String(s).split(NUM).map((t, i) => (i % 2 ? `<b>${esc(t)}</b>` : esc(t))).join("");
   const effects = (p) =>
     `<ul class="fx">${p.x.map((l) => `<li>${fx(l)}</li>`).join("")}${(p.e || [])
@@ -151,6 +162,8 @@
           menu("more", "탄약·종류", [D.am[S.am], { l: "전설", x: "경이" }[S.k]].filter(Boolean).join(", "),
             chips("am", "탄약", [all, ...Object.entries(D.am)]) +
             chips("k", "종류", [all, ["l", "전설"], ["x", "경이"]])) +
+          menu("fr", "프레임", S.fr, chips("fr", "프레임", [all, ...framesOf(S.ty).map((n) => [n, n])])) +
+          chips("ch", "대용사", [all, ...Object.entries(D.ch)]) +
           chips("el", "원소", [all, ...Object.entries(D.el).map(([k, n]) => [k, n, D.eli[k]])]) +
           chips("g", "등급", gr) +
           chips("s", "정렬", [["g", "등급순"], ["n", "이름순"], ["r", "최신순"]]) + finder
@@ -166,6 +179,8 @@
   const byName = (a, b) => ko.compare(a.n, b.n);
   const matchesVersion = (v, s, perk) =>
     (!s.el || String(v.el) === s.el) &&
+    (!s.ch || v.ch.includes(s.ch)) &&
+    (!s.fr || D.frames[v.f]?.n === s.fr) &&
     (!s.g || v.grade === s.g) &&
     (!perk || [v.a, v.b, v.o].some(col => col?.includes(perk.id))) &&
     (!s.p3 || (v.a?.includes(perkByEn.get(s.p3).id) && !v.x?.includes(perkByEn.get(s.p3).id))) &&
@@ -222,7 +237,7 @@
     for (const [l, r] of rollMatches(S.q)) {
       const left = D.perks[l], right = D.perks[r];
       const pair = { ...DEFAULTS, p3: left.en, p4: right.en };
-      const local = S.t === "w" ? { ...pair, ty: S.ty, am: S.am, el: S.el, g: S.g, s: S.s } : pair;
+      const local = S.t === "w" ? { ...pair, ty: S.ty, am: S.am, el: S.el, ch: S.ch, fr: S.fr, g: S.g, s: S.s } : pair;
       let matches = findWeapons(local);
       const relax = !matches.length;
       if (relax) matches = findWeapons(pair);
@@ -257,7 +272,7 @@
     const kept = { ...S, t: "w", k: "", p: "", p3: "", p4: "", focus: "", w: "" };
     const variants = s => findWeapons({ ...s, k: "l" })
       .flatMap(({ w, versions }) => versions.map(v => ({ w, v })));
-    const limited = [S.ty, S.am, S.el, S.q, S.g].some(Boolean);
+    const limited = [S.ty, S.am, S.el, S.ch, S.fr, S.q, S.g].some(Boolean);
     D2RollFinder({
       all: variants(DEFAULTS), filtered: limited ? variants(kept) : null,
       initial: [perkByEn.get(S.p3), perkByEn.get(S.p4)],
@@ -288,7 +303,7 @@
       const els = [...new Set(versions.map(x => x.el))]
         .map(e => `<span class="el" data-el="${e}">${esc(D.el[e])}</span>`);
       return `<a class="dex-item" tabindex="-1" href="${esc(weaponLink(v.h))}" data-w="${v.h}">${img(v.ic, 48)}<strong>${esc(w.n)}</strong><small>${els.join("/")} ${esc(
-        w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)}</small>${
+        w.t)}, ${w.x ? "경이" : esc(D.frames[v.f].n)} · <span class="nowrap">${champions(v).join("/")}</span></small>${
         perk && picks(v, perk.id) ? '<span class="mark mark-pick">추천</span>' : grade(v.grade)}</a>`;
     };
     const cur = byHash.get(open);
@@ -390,15 +405,27 @@
     const html = one("e", "PvE", "mark-pve") + one("v", "PvP", "mark-pvp");
     return html ? `<section><h3>커뮤니티 추천 조합<small>숫자는 추천 글 수</small></h3>${html}</section>` : "";
   };
-  const parts = (v) => {
-    const r = v.rec || {};
-    const rows = [["총열", r.br], ["탄창", r.mg], ["걸작", r.mw]].filter((x) => x[1] && x[1].length);
-    return rows.length
-      ? `<section><h3>추천 부품</h3><dl class="parts">${rows
-          .map(([k, a]) => `<div><dt>${k}</dt><dd>${a.map((n) => `<span>${esc(n)}${k !== "걸작" && D.parts[n] ? `<small>${esc(D.parts[n])}</small>` : ""}</span>`).join("")}</dd></div>`)
-          .join("")}</dl></section>`
-      : "";
+  // 1번·2번 칸(총열·탄창 등)과 일부 무기의 개머리판·손잡이. 추천 부품은 펼쳐 두고 나머지는 접는다
+  const partItem = ([n, text], pick) =>
+    `<li${pick ? ' class="is-pick"' : ""}><strong>${esc(n)}</strong>${pick ? '<span class="mark mark-pick" title="이지스 시트가 이 무기에 고른 PvE 부품">추천</span>' : ""}<span>${fx(text)}</span></li>`;
+  const partColumns = (v) => {
+    const rec = [...(v.rec?.br || []), ...(v.rec?.mg || [])];
+    return v.pc.length ? `<div class="wp-cols">${v.pc.map((id) => {
+      const [label, ids, col] = D.psets[id];
+      const list = ids.map((i) => D.parts[i]);
+      const top = rec.map((n) => list.find((p) => p[0] === n)).filter(Boolean);
+      const rest = list.filter((p) => !top.includes(p));
+      const ul = (rows, pick) => rows.length ? `<ul class="part-list">${rows.map((p) => partItem(p, pick)).join("")}</ul>` : "";
+      return `<section><h3>${col < 2 ? `${col + 1}번 ` : ""}${label}<small>${list.length}종</small></h3>${ul(top, true)}${
+        rest.length > 1 ? `<details class="part-more"><summary>${top.length ? `나머지 ${rest.length}종` : `${rest.length}종 모두`} 보기</summary>${ul(rest)}</details>` : ul(rest)}</section>`;
+    }).join("")}</div>` : "";
   };
+  const exoticParts = (v) =>
+    v.pc.length
+      ? `<section><h3>부품</h3><ul class="part-list">${v.pc.flatMap((id) => D.psets[id][1].map((i) => partItem(D.parts[i]))).join("")}</ul></section>`
+      : "";
+  const masterwork = (v) =>
+    v.rec?.mw?.length ? `<section><h3>추천 걸작</h3><p class="wp-mw">${v.rec.mw.map(esc).join(", ")}</p></section>` : "";
   const originBox = (v) =>
     (v.o || []).length
       ? `<section><h3>기원 속성</h3>${v.shared ? `<p class="wp-frame">${esc(v.shared)}과 같은 칸에 있어 둘 중 하나만 고릅니다.</p>` : ""}${v.o
@@ -439,6 +466,10 @@
     return guide + (armor ? fact("경이 방어구", armor.map(([h, name]) =>
       `<a href="../exotic-armor/#a=${h}">${esc(name)}</a>`).join(" · ")) : "") + builds;
   };
+  // 9.7.0부터 무기마다 막을 수 있는 대용사가 하나씩 정해져 있다
+  const championFact = (w, v) =>
+    fact("대용사", champions(v).map((c) => `<span class="mark mark-champ">${c}</span>`).join(" ") +
+      (w.x ? "" : ` <em>${esc(D.frames[v.f].n)} 공통</em>`));
   const NO_SOURCE = "<em>공식 안내 없음</em>";
 
   const told = (d, lines) => {
@@ -452,9 +483,10 @@
     const path = window.D2_LINKS?.quests?.[w.n] || (w.guide && w.guide + "/");
     return (
       head(w, v, w.g, "경이") +
-      `<dl class="wp-src">${fact("획득처", w.src ? esc(w.src) : NO_SOURCE)}${
+      `<dl class="wp-src">${championFact(w, v)}${fact("획득처", w.src ? esc(w.src) : NO_SOURCE)}${
         path ? fact("공략", `<a href="../${esc(path)}">획득 방법 보기 →</a>`) : ""}${v.s ? fact("출시", esc(v.s)) : ""}${
         w.rnd ? fact("속성", "일부 칸은 여러 후보 중 하나") : ""}${related(w, v)}</dl>` +
+      (w.cn ? `<p class="wp-frame"><strong>대용사</strong> ${esc(w.cn)}</p>` : "") +
       `<section><h3>속성</h3>${w.tr
         .map(([n, d, ic, pid, lines]) =>
           `<div class="exo-trait${ic ? "" : " no-icon"}">${img(ic, 44)}<strong>${esc(n)}</strong>${told(d, lines || (pid >= 0 && pid !== null ? [...D.perks[pid].x] : null))}</div>`)
@@ -469,7 +501,7 @@
               : c.p.map(([n, d]) => `<div class="exo-trait no-icon"><strong>${esc(n || "촉매제 효과")}</strong><p>${esc(d)}</p></div>`).join("")
           }</section>`
         : "") +
-      `<div class="wp-more">${statBox(v)}</div>`
+      `<div class="wp-more">${exoticParts(v)}${statBox(v)}</div>`
     );
   };
   const weaponSources = (w, v) => {
@@ -516,13 +548,14 @@
       head(w, v, v.rec && v.rec.g, esc(D.frames[v.f].n)) +
       (own ? own.box : "") +
       versions +
-      `<dl class="wp-src">${weaponSources(w, v)}${
+      `<dl class="wp-src">${championFact(w, v)}${weaponSources(w, v)}${
         v.s ? fact("출시", esc(v.s)) : ""}${v.variant && v.variant !== v.ad ? fact("구분", esc(v.variant)) : ""}${
         v.fixed ? fact("고정 퍽", "3·4번 칸에서 하나씩 선택") : ""}${v.cr ? fact("제작", "가능") : ""}${
         (own ? own.up : v.ad) ? fact("상위 버전", esc(own ? own.up : v.ad)) : ""}${related(w, v)}${own ? "" : otherVersions(w, v)}</dl>` +
       (D.frames[v.f].d ? `<p class="wp-frame"><strong>${esc(D.frames[v.f].n)}</strong> ${esc(D.frames[v.f].d)}</p>` : "") +
       `<div class="wp-cols">${perkColumn(v, "a", "3번 퍽", own?.a, own?.unsure)}${perkColumn(v, "b", "4번 퍽", own?.b, own?.unsure)}</div>` +
-      `<div class="wp-more">${combos(v)}<div class="wp-stack">${parts(v)}${originBox(v)}</div>${statBox(v)}</div>`
+      partColumns(v) +
+      `<div class="wp-more">${combos(v)}<div class="wp-stack">${masterwork(v)}${originBox(v)}</div>${statBox(v)}</div>`
     );
   };
   const helpContent = () => {
@@ -1060,8 +1093,11 @@
     else if (d.f) {
       // 켜진 칸을 다시 누르면 꺼진다. 줄을 새로 그리므로 초점을 되돌려 준다.
       const key = `[data-f="${d.f}"][data-v="${CSS.escape(d.v)}"]`;
-      if (d.f === "ty") openMenu = "";
-      go({ [d.f]: S[d.f] === d.v ? DEFAULTS[d.f] : d.v });
+      if (d.f === "ty" || d.f === "fr") openMenu = "";
+      const next = { [d.f]: S[d.f] === d.v ? DEFAULTS[d.f] : d.v };
+      // 새로 고른 무기군에 없는 프레임은 함께 푼다
+      if (d.f === "ty" && S.fr && !framesOf(next.ty).includes(S.fr)) next.fr = "";
+      go(next);
       const chip = document.querySelector(key);
       (chip?.closest("details:not([open])")?.firstElementChild || chip)?.focus();
     } else if (d.ver) {
