@@ -20,13 +20,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../assets/theme.css?v=20261231a" />
-<link rel="stylesheet" href="../assets/guide.css?v=20261231a" />
-<link rel="stylesheet" href="../assets/beginner.css?v=20261231a" />
-<link rel="stylesheet" href="../assets/site.css?v=20261231a" />
+<link rel="stylesheet" href="../assets/theme.css?v=20270101e" />
+<link rel="stylesheet" href="../assets/guide.css?v=20270101e" />
+<link rel="stylesheet" href="../assets/beginner.css?v=20270101e" />
+<link rel="stylesheet" href="../assets/site.css?v=20270101e" />
 <script>setTimeout(() => { for (const s of document.querySelectorAll("script[blocking]")) s.removeAttribute("blocking"); }, 3000);</script>
-<script src="../assets/site.js?v=20261231a" defer blocking="render"></script>
-<script src="../assets/guide.js?v=20261231a" defer blocking="render"></script>
+<script src="../assets/site.js?v=20270101e" defer blocking="render"></script>
+<script src="../assets/guide.js?v=20270101e" defer blocking="render"></script>
 </head>
 <body data-storage-key="d2_beginner_checklist_v1">
 <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -812,29 +812,32 @@
 
 <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="champ-caption">
 <table class="data-table">
-<caption id="champ-caption">용사 3종: 어려운 난이도에 나오며, 맞는 무기나 효과로 기절시켜야 합니다</caption>
+<caption id="champ-caption">용사 3종: 어려운 난이도에 나오며, 맞는 대용사 무기나 효과로 기절시켜야 합니다</caption>
 <thead>
 <tr>
 <th scope="col">용사</th>
 <th scope="col">특징</th>
-<th scope="col">대응 프레임 예시</th>
-<th scope="col">막는 효과</th>
+<th scope="col">대용사 무기 (프레임)</th>
+<th scope="col">기절시키는 효과</th>
 </tr>
 </thead>
 <tbody>
-<tr><th scope="row">보호막</th><td>맞다가 방어막을 치고 회복</td><td>정밀 · 적응형 프레임</td><td>광채, 일촉즉발 탄약, 해체 탄약</td></tr>
-<tr><th scope="row">과부하</th><td>체력이 계속 차고 공격이 잦음</td><td>경량 · 속사 프레임</td><td>감속, 충격, 억압</td></tr>
-<tr><th scope="row">저지 불가</th><td>곧장 달려듦</td><td>공격적 · 고위력 프레임</td><td>산산조각, 실명, 점화, 구속</td></tr>
+<tr><th scope="row">보호막</th><td>체력이 줄면 방벽을 치고 회복</td><td><a href="../weapons/#ch=b">정밀 · 적응형</a></td><td>없음 (무기로 방벽을 뚫기)</td></tr>
+<tr><th scope="row">과부하</th><td>체력이 계속 차고 공격이 잦음</td><td><a href="../weapons/#ch=o">경량 · 속사</a></td><td>감속, 충격, 억압</td></tr>
+<tr><th scope="row">저지 불가</th><td>피해를 덜 받으며 곧장 달려듦</td><td><a href="../weapons/#ch=u">공격적 · 고위력</a></td><td>산산조각, 실명, 점화, 구속</td></tr>
 </tbody>
 </table>
 </div>
-<p class="section-lead">출발 전에 무기 상세 화면에서 용사 표시를 확인하세요. 같은 검이라도 소용돌이 프레임은 과부하, 파장 검 프레임은 저지 불가에 대응합니다. 금고에서 용사별로 무기를 거를 수도 있습니다.</p>
+<p class="section-lead">모든 무기에는 대용사 능력이 하나씩 있습니다. 전설 무기는 프레임이 정하고, 경이 무기는 무기마다 따로 정해져 있습니다. 표의 프레임 이름을 누르면 그 용사를 막는 무기만 볼 수 있습니다.</p>
+<p class="section-lead">맞는 무기로 쏘면 바로 기절합니다. 예전처럼 유물에서 개조 부품을 고를 필요가 없고, 광채나 일촉즉발 탄약으로는 이제 보호막 용사를 기절시킬 수 없습니다. 그래서 보호막 용사가 나오면 보호막 무기를 꼭 챙기세요.</p>
 
 <div class="meta-grid">
 <article class="sub-card">
 <h3>장비 용어</h3>
 <ul class="bullet-list">
 <li><strong>속성(퍽):</strong> 무기에 붙는 특수 효과. 같은 무기라도 매번 다르게 나옵니다.</li>
+<li><strong>프레임:</strong> 무기의 기본 성격. 발사 속도와 피해, 막을 수 있는 용사를 정합니다.</li>
+<li><strong>무기의 네 칸:</strong> 1번은 총열, 2번은 탄창, 3번과 4번은 속성입니다. 1·2번은 사거리나 안정성 같은 능력치를 조금 바꾸고, 성능은 3·4번이 거의 정합니다. 검은 칼날과 날밑, 활은 활시위와 화살처럼 이름이 다릅니다.</li>
 <li><strong>기원 속성:</strong> 얻은 곳에 따라 정해지는 속성.</li>
 <li><strong>걸작:</strong> 재료를 써서 능력치를 끝까지 올린 상태.</li>
 <li><strong>주입:</strong> 다른 장비의 전투력을 옮겨 넣는 것.</li>
@@ -937,7 +940,7 @@
 </div>
 <ul class="source-list">
 <li><a href="https://help.bungie.net/hc/ko/articles/4415502983188-%EB%AC%B4%EA%B8%B0-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener noreferrer">번지 도움말 · 무기 제작 가이드</a> (무료 임무와 심안 해금)</li>
-<li><strong>번지 공식 9.7.0 업데이트 노트 (전투력 · 난이도별 단계 · 공개 이벤트 · 조율 · 한국어):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
+<li><strong>번지 공식 9.7.0 업데이트 노트 (전투력 · 난이도별 단계 · 공개 이벤트 · 조율 · 대용사 · 한국어):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0</a></li>
 <li><strong>번지 공식 9.1.0 업데이트 노트 (화력팀 탐색기 수호자 등급 3 · 한국어):</strong> <a href="https://www.bungie.net/7/ko/News/Article/destiny_update_9_1_0" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/destiny_update_9_1_0</a></li>
 <li><strong>번지 커뮤니티 업데이트 2026년 10월 (예전 캠페인 복각 일정 · 한국어):</strong> <a href="https://www.bungie.net/7/ko/News/Article/bungiecommunityupdate_10_27" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/Article/bungiecommunityupdate_10_27</a></li>
 <li><strong>번지 공식 '컬렉션' 구성 (무료 캠페인·던전·레이드 · 한국어):</strong> <a href="https://www.bungie.net/7/ko/Destiny/Buy/thecollection" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/Destiny/Buy/thecollection</a></li>
@@ -948,6 +951,7 @@
 <li><strong>번지 도움말 5 · 탑:</strong> <a href="https://help.bungie.net/hc/en-us/articles/45546622514580" target="_blank" rel="noopener noreferrer">https://help.bungie.net/hc/en-us/articles/45546622514580</a></li>
 <li><strong>번지 도움말 7 · 목적지 화면:</strong> <a href="https://help.bungie.net/hc/en-us/articles/45946334996756" target="_blank" rel="noopener noreferrer">https://help.bungie.net/hc/en-us/articles/45946334996756</a></li>
 <li><strong>번지 도움말 8 · 적과 아군 (용사를 막는 무기와 효과):</strong> <a href="https://help.bungie.net/hc/en-us/articles/46237906997524--8-Enemies-and-Allies" target="_blank" rel="noopener noreferrer">https://help.bungie.net/hc/en-us/articles/46237906997524--8-Enemies-and-Allies</a></li>
+<li><strong>번지 공식 능력·방어구 미리보기 (광채·일촉즉발 탄약의 용사 대응 삭제 · 한국어):</strong> <a href="https://www.bungie.net/7/ko/News/article/dev_insights_abilities_armor_preview" target="_blank" rel="noopener noreferrer">https://www.bungie.net/7/ko/News/article/dev_insights_abilities_armor_preview</a></li>
 <li><strong>번지 도움말 9 · 소지품과 조율, 재화:</strong> <a href="https://help.bungie.net/hc/en-us/articles/46375911849364" target="_blank" rel="noopener noreferrer">https://help.bungie.net/hc/en-us/articles/46375911849364</a></li>
 <li><strong>번지 도움말 10 · 활동:</strong> <a href="https://help.bungie.net/hc/en-us/articles/46668136913172--10-Activities" target="_blank" rel="noopener noreferrer">https://help.bungie.net/hc/en-us/articles/46668136913172--10-Activities</a></li>
 <li><strong>번지 도움말 12 · 좋은 빌드 만들기 (방어구 능력치):</strong> <a href="https://help.bungie.net/hc/en-us/articles/47117806971796" target="_blank" rel="noopener noreferrer">https://help.bungie.net/hc/en-us/articles/47117806971796</a></li>

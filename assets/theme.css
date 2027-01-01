@@ -69,6 +69,8 @@ html { scrollbar-gutter: stable; }
     body > .container { animation: guide-list var(--guide-timing); }
   }
 }
+/* 문서 간 전환이 없는 브라우저(Firefox)의 짧은 등장 효과. site.js가 움직이는 동안에만 붙인다. */
+:root.is-sliding-in, :root.is-sliding-in body { overflow-x: clip; }
 @keyframes menu-out { to { transform: translateX(calc(-1 * var(--menu-step))); } }
 @keyframes menu-in { from { transform: translateX(calc(var(--menu-step) / var(--page-scale))); } }
 @keyframes guide-away { to { transform: scale(1.03); opacity: 0; } }
@@ -124,6 +126,8 @@ img.is-arriving.in-view {
     --focus-ring: 2px;
     /* 선택 밑줄처럼 2px로 보여야 하는 굵은 선. 포커스 테두리와 같은 방식으로 배율을 보정한다. */
     --line-strong: 2px;
+    /* 안쪽 그림자로 그리는 1px 선. Firefox는 1px × 0.82를 0으로 내려 선을 그리지 않는다. */
+    --line-thin: 1px;
     --bg-canvas: #0c0d10;
     --bg-rail: #111216;
     --bg-surface: #17181d;
@@ -169,8 +173,10 @@ img.is-arriving.in-view {
   body > :where(.skip-link, .site-head, .container, .topbar-nav, .dex-filters, #main-content, .dex-main, .footer-shell,
                 .site-popup, .guide-menu, #site-toast, #load-failed, #viewer, #ea-compare, #pair-compare, #ea-stats, #help) {
     zoom: var(--page-scale);
-    /* 2px × 0.82 = 1.64px은 화면에서 1px로 내림되어 포커스 테두리가 잘 보이지 않는다. */
-    --focus-ring: calc(2.1px / var(--page-scale));
-    --line-strong: calc(2.1px / var(--page-scale));
+    /* 2px × 0.82 = 1.64px은 화면에서 1px로 내림되어 포커스 테두리가 잘 보이지 않는다.
+       WebKit은 배율을 곱하기 전에도 정수로 내리므로, 배율로 나눈 값이 3px을 넘어야 두 번 내려도 2px이 남는다. */
+    --focus-ring: calc(2.47px / var(--page-scale));
+    --line-strong: calc(2.47px / var(--page-scale));
+    --line-thin: calc(1.05px / var(--page-scale));
   }
 }

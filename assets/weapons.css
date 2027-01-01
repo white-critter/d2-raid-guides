@@ -353,6 +353,8 @@
   .mark-pick { background: var(--accent-goal); color: #14100a; }
   .mark-pve { color: var(--accent-nav); background: var(--accent-nav-soft); }
   .mark-pvp { color: var(--danger-ink); background: var(--danger-soft); }
+  .dex-item .nowrap { white-space: nowrap; }
+  .mark-champ { color: var(--ink-primary); border: 1px solid var(--border-strong); }
   .mark-off { color: var(--ink-muted); background: transparent; border: 1px solid var(--border-strong); }
 
   /* ── 무기 목록 ──────────────────────────────────────────── */
@@ -888,21 +890,8 @@
     border-block-start: 1px solid var(--border-subtle);
   }
 
-  .parts {
+  .wp-mw {
     font-size: 1.03125rem;
-    line-height: 1.6;
-  }
-
-  .parts div {
-    display: grid;
-    grid-template-columns: 4em minmax(0, 1fr);
-  }
-
-  .parts dt {
-    color: var(--ink-muted);
-  }
-
-  .parts dd {
     font-weight: 600;
   }
 
@@ -1096,17 +1085,60 @@
     margin-inline-end: 6px;
   }
 
-  .parts dd > span {
-    display: block;
+  /* 부품: 이름과 추천 표시를 첫 줄에, 능력치를 다음 줄에 둔다 */
+  .part-list {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    font-size: 0.96875rem;
+    line-height: 1.5;
   }
 
-  .parts small {
-    display: block;
-    margin-block-end: 4px;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--ink-muted);
+  .part-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px 8px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
   }
+
+  .part-list .is-pick {
+    box-shadow: inset 4px 0 0 var(--accent-goal);
+  }
+
+  .part-list strong {
+    font-size: 1.03125rem;
+  }
+
+  .part-list li > span:last-child {
+    flex-basis: 100%;
+    color: var(--ink-secondary);
+  }
+
+  .part-list b { color: var(--ink-primary); }
+
+  .part-more {
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .part-more > summary {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    font-size: 0.96875rem;
+    font-weight: 600;
+    color: var(--accent-nav);
+    cursor: pointer;
+  }
+
+  .part-more > summary:hover { background: var(--bg-elevated); }
+
+  .part-more[open] > summary { margin-block-end: 4px; }
 
   .official {
     margin: 4px 0 0;

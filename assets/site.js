@@ -337,6 +337,12 @@
           { duration: 190, easing: "cubic-bezier(.2,.75,.2,1)" });
       }
       trackArrival(animation);
+      // 옆에서 들어오는 동안 본문이 화면 밖으로 나간 만큼 가로 스크롤 막대가 생겼다 사라지지 않게 한다.
+      if (step && animation) {
+        const root = document.documentElement;
+        root.classList.add("is-sliding-in");
+        animation.finished.catch(() => {}).then(() => root.classList.remove("is-sliding-in"));
+      }
     }
   }
   addEventListener("onpagereveal" in window ? "pagereveal" : "pageshow", revealMenu);
@@ -356,13 +362,13 @@
   if (prepare) {
     // tools/site_nav.py가 각 화면의 머리말에서 생성. 자료 파일은 개별 버전까지 보존한다.
     const firstAssets = {
-      "": ["hub.css?v=20270101b", "hub.js?v=20270101c", "weekly.js?v=20270101d"],
-      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20261224b", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
+      "": ["hub.css", "hub.js", "weekly.js"],
+      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20270101e", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
       "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "../armor/data.js?v=20261222a", "armor-plan.js", "armor.js"],
-      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "class-judge.js", "exotic-armor.js"],
-      "builds/": ["guide.css", "weapons.css", "builds.css", "../builds/data.js?v=20261230c", "builds.js"],
+      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20270101e", "class-judge.js", "exotic-armor.js"],
+      "builds/": ["guide.css", "weapons.css", "builds.css", "../builds/data.js?v=20270101e", "builds.js"],
       "beginner/": ["guide.css", "beginner.css", "guide.js"],
-      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "dim-csv.js", "class-judge.js", "class-items.js"],
+      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20270101e", "dim-csv.js", "class-judge.js", "class-items.js"],
     };
     const guide = ["guide.css", "guide.js"];
     const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src]'),

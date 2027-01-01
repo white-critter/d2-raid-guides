@@ -1,0 +1,145 @@
+# 경이 무기 | 대응하는 용사 | (자료가 갈리거나 조건이 있을 때만) 안내
+# 9.7.0 '대용사 2.0'부터 경이 무기는 프레임 규칙을 따르지 않고 무기마다 따로 정해져 있다. 전설 무기는 build_weapons.py 의 FRAME_CHAMPION.
+# 출처: Shattered Vault 대용사 목록(https://shatteredvault.com/kb/artifacts-champions/, 9.7.0 반영)과
+#       이지스 시트 무기 탭의 Stun 칸을 141종 모두 대조했다(2027-01-01). 138종이 같고, 다른 것은 아래 안내에 적었다.
+Ace of Spades | 보호막
+Ager's Scepter | 과부하
+Alethonym | 보호막, 저지 불가 | 자료마다 다릅니다. 이지스 시트는 보호막, Shattered Vault는 저지 불가로 적었습니다.
+Anarchy | 과부하
+Arbalest | 보호막
+Bad Juju | 저지 불가
+Barrow-Dyad | 과부하
+Bastion | 저지 불가
+Black Talon | 과부하
+Borealis | 보호막
+Buried Bloodline | 보호막
+Centrifuse | 과부하
+Cerberus+1 | 과부하
+Choir of One | 과부하
+Cloudstrike | 보호막
+Coldheart | 보호막
+Collective Obligation | 보호막
+Conditional Finality | 저지 불가
+Crimson | 저지 불가
+Cryosthesia 77K | 저지 불가
+Cull's Shadow | 저지 불가
+D.A.R.C.I. | 과부하
+Dead Man's Tale | 보호막
+Dead Messenger | 저지 불가
+Deathbringer | 과부하
+Delicate Tomb | 과부하
+Deterministic Chaos | 보호막
+Devil's Ruin | 저지 불가
+Divinity | 과부하
+Dragon's Breath | 저지 불가
+Duality | 저지 불가
+Edge of Action | 보호막
+Edge of Concurrence | 과부하
+Edge of Intent | 저지 불가
+Ergo Sum | 보호막, 과부하, 저지 불가 | 얻은 검의 프레임에 따라 다릅니다. 적응형·발사기 검은 보호막, 경량·소용돌이 검은 과부하, 공격적·파장 검은 저지 불가입니다.
+Eriana's Vow | 보호막
+Euphony | 보호막
+Ex Diris | 저지 불가
+Eyes of Tomorrow | 저지 불가
+Fafnir | 저지 불가
+Fighting Lion | 저지 불가
+Final Warning | 과부하
+Finality's Auger | 저지 불가
+Forerunner | 저지 불가
+Gjallarhorn | 보호막
+Grand Overture | 저지 불가
+Graviton Lance | 보호막
+Graviton Spike | 과부하
+Hard Light | 과부하
+Hawkmoon | 보호막
+Heartshadow | 과부하
+Heir Apparent | 과부하
+Heirloom | 저지 불가
+Hierarchy of Needs | 저지 불가
+Ice Breaker | 보호막
+Izanagi's Burden | 보호막
+Jötunn | 저지 불가
+Khvostov 7G-0X | 보호막
+Le Monarque | 과부하
+Legend of Acrius | 과부하
+Leviathan's Breath | 저지 불가
+Lodestar | 과부하
+Lord of Wolves | 저지 불가
+Lorentz Driver | 보호막
+Lumina | 과부하
+MIDA Multi-Tool | 보호막
+Malfeasance | 저지 불가
+Merciless | 저지 불가
+Microcosm | 보호막
+Monte Carlo | 저지 불가
+Necrochasm | 과부하
+New Land Beyond | 보호막
+New Malpais | 저지 불가
+No Time to Explain | 보호막
+One Thousand Voices | 저지 불가
+Osteo Striga | 과부하
+Outbreak Perfected | 과부하
+Parasite | 보호막
+Polaris Lance | 보호막
+Praxic Blade | 보호막
+Prometheus Lens | 과부하
+Quicksilver Storm | 저지 불가
+Rat King | 보호막
+Red Death Reformed | 저지 불가
+Revision Zero | 보호막
+Riskrunner | 과부하
+Ruinous Effigy | 저지 불가
+SUROS Regime | 보호막
+Salvation's Grip | 과부하 | 게임 내 설명에는 저지 불가로 남아 있지만 현재 자료 두 곳은 과부하로 적었습니다.
+Service of Luzaku | 과부하
+Skyburner's Oath | 보호막
+Slayer's Fang | 과부하
+Sleeper Simulant | 보호막
+Still Hunt | 보호막
+Sturm | 저지 불가
+Sunshot | 저지 불가
+Sweet Business | 과부하
+Symmetry | 과부하
+Tarrabah | 보호막
+Telesto | 과부하
+Tessellation | 저지 불가
+The Chaperone | 보호막
+The Colony | 과부하
+The Fourth Horseman | 저지 불가
+The Huckleberry | 보호막
+The Jade Rabbit | 저지 불가
+The Lament | 보호막
+The Last Word | 저지 불가
+The Manticore | 과부하
+The Navigator | 과부하
+The Prospector | 저지 불가
+The Queenbreaker | 저지 불가
+The Wardcliff Coil | 저지 불가
+Third Iteration | 보호막
+Thorn | 보호막
+Thunderlord | 과부하
+Ticuu's Divination | 저지 불가
+Tommy's Matchbook | 과부하
+Touch of Malice | 보호막
+Tractor Cannon | 과부하
+Traveler's Chosen | 보호막, 과부하 | 자료마다 다릅니다. 이지스 시트는 과부하, Shattered Vault는 보호막으로 적었습니다.
+Trespasser | 보호막
+Trinity Ghoul | 과부하
+Truth | 저지 불가
+Turncoat | 보호막
+Two-Tailed Fox | 과부하
+Verglas Curve | 저지 불가
+Vex Mythoclast | 보호막
+Vexcalibur | 과부하
+Vigilance Wing | 저지 불가
+Wavesplitter | 과부하
+Whirling Ovation | 보호막
+Whisper of the Worm | 보호막
+Wicked Implement | 과부하
+Winterbite | 저지 불가
+Wish-Ender | 보호막
+Wish-Keeper | 저지 불가
+Witherhoard | 과부하
+Wolfsbane | 저지 불가
+Worldline Zero | 저지 불가
+Xenophage | 저지 불가

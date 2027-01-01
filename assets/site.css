@@ -348,7 +348,7 @@ dialog.site-popup::backdrop { background: #000000b8; }
 .section-actions .site-share[data-copied]::before {
   inline-size: 7px;
   block-size: 13px;
-  border-width: 0 2.5px 2.5px 0;
+  border-width: 0 var(--line-strong) var(--line-strong) 0;
   border-radius: 0;
   transform: translate(0, -2px) rotate(45deg);
 }

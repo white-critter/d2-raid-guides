@@ -118,19 +118,19 @@
           "switch": "군체 검 반사",
           "items": [
             {
-              "img": "rune-1.jpg",
+              "img": "rune-1.webp",
               "alt": "군체 검을 들고 조준할 주황색 태양 룬",
               "cap": "군체 검을 들고 조준할 주황색 태양 룬 · The Escapist",
               "tab": "룬"
             },
             {
-              "img": "rune-2.jpg",
+              "img": "rune-2.webp",
               "alt": "공허 투사체를 막으며 룬을 향해 반사하는 자세",
               "cap": "공허 투사체를 막으며 룬을 향해 반사하는 자세 · Shacknews",
               "tab": "방어"
             },
             {
-              "img": "rune-3.jpg",
+              "img": "rune-3.webp",
               "alt": "야외에서 검으로 다른 방향의 룬을 노리는 위치",
               "cap": "야외에서 검으로 다른 방향의 룬을 노리는 위치 · The Escapist",
               "tab": "각도"
@@ -153,7 +153,7 @@
               "tab": "녹색 구체"
             },
             {
-              "img": "rune-6.jpg",
+              "img": "rune-6.webp",
               "alt": "사바툰 근처에 떠 있는 룬과 전하를 던질 방향",
               "cap": "사바툰 근처에 떠 있는 룬과 전하를 던질 방향 · Shacknews",
               "tab": "투척"
@@ -501,13 +501,13 @@
               "tab": "협곡"
             },
             {
-              "img": "prism-2.jpg",
+              "img": "prism-2.webp",
               "alt": "푸른 동굴 안에서 위를 보면 보이는 구멍",
               "cap": "푸른 동굴 안에서 위를 보면 보이는 구멍 · Shacknews",
               "tab": "천장"
             },
             {
-              "img": "prism-3.jpg",
+              "img": "prism-3.webp",
               "alt": "위쪽 전투 구역에서 다가가 상호작용할 빛",
               "cap": "위쪽 전투 구역에서 다가가 상호작용할 빛 · Shacknews",
               "tab": "균열"
@@ -518,7 +518,7 @@
           "switch": "희망으로 이동",
           "items": [
             {
-              "img": "prism-4.jpg",
+              "img": "prism-4.webp",
               "alt": "고스트에게 이원 프리즘을 받는 화면",
               "cap": "고스트에게 이원 프리즘을 받는 화면 · Shacknews",
               "tab": "프리즘"
@@ -530,7 +530,7 @@
               "tab": "성단"
             },
             {
-              "img": "prism-6.jpg",
+              "img": "prism-6.webp",
               "alt": "희망 임무 마지막에 검을 받을 위치",
               "cap": "희망 임무 마지막에 검을 받을 위치 · Shacknews",
               "tab": "석상"
@@ -603,7 +603,7 @@
         "text": "착륙에서 이 퀘스트에 경유지를 찍고 동굴로 들어가세요. 공허 1부와 2부 사이에도 동굴로 돌아옵니다.",
         "media": [
           {
-            "img": "find-1.jpg",
+            "img": "find-1.webp",
             "alt": "빛 속 유실의 지도 표식",
             "cap": "빛 속 유실의 지도 표식 · Shacknews"
           }

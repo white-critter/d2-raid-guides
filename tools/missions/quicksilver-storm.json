@@ -122,7 +122,7 @@
               "tab": "단말기"
             },
             {
-              "img": "holo-3.jpg",
+              "img": "holo-3.webp",
               "alt": "폭풍 속 데이터 단자를 수령하는 화면",
               "cap": "폭풍 속 데이터 단자를 수령하는 화면 · Shacknews",
               "tab": "의뢰"
@@ -203,7 +203,7 @@
           "switch": "대체 발사 구분",
           "items": [
             {
-              "img": "grenade-1.jpg",
+              "img": "grenade-1.webp",
               "alt": "밴시-44와 대화한 뒤 바뀐 마지막 목표",
               "cap": "밴시-44와 대화한 뒤 바뀐 마지막 목표 · Shacknews",
               "tab": "처치 목표"
@@ -223,7 +223,7 @@
           ]
         },
         {
-          "img": "grenade-4.jpg",
+          "img": "grenade-4.webp",
           "alt": "무기 상세 화면에서 나노 얽힘 확인",
           "cap": "무기 상세 화면에서 나노 얽힘 확인 · Shacknews"
         },

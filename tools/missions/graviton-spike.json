@@ -124,13 +124,13 @@
               "tab": "한국어 지도"
             },
             {
-              "img": "outer-2.jpg",
+              "img": "outer-2.webp",
               "alt": "첫 로제타 장치가 있는 곳",
               "cap": "첫 로제타 장치가 있는 곳 · Shacknews",
               "tab": "측량"
             },
             {
-              "img": "outer-3.jpg",
+              "img": "outer-3.webp",
               "alt": "측량 후 남서쪽에 표시된 수색 범위",
               "cap": "측량 후 남서쪽에 표시된 수색 범위 · Shacknews",
               "tab": "수색"
@@ -153,7 +153,7 @@
               "tab": "관 끝"
             },
             {
-              "img": "outer-6.jpg",
+              "img": "outer-6.webp",
               "alt": "열린 방 안의 첫 무기 조각",
               "cap": "열린 방 안의 첫 무기 조각 · Shacknews",
               "tab": "조각"
@@ -248,19 +248,19 @@
           "switch": "협곡 측량과 입구",
           "items": [
             {
-              "img": "gorge-1.jpg",
+              "img": "gorge-1.webp",
               "alt": "동화 지역권에서 접근하는 협곡 측량 위치",
               "cap": "동화 지역권에서 접근하는 협곡 측량 위치 · Shacknews",
               "tab": "측량"
             },
             {
-              "img": "gorge-2.jpg",
+              "img": "gorge-2.webp",
               "alt": "항성 함몰지의 두 번째 수색 구역",
               "cap": "항성 함몰지의 두 번째 수색 구역 · Shacknews",
               "tab": "수색"
             },
             {
-              "img": "gorge-3.jpg",
+              "img": "gorge-3.webp",
               "alt": "파란 통 뒤로 들어가는 입구 표시",
               "cap": "파란 통 뒤로 들어가는 입구 표시 · Shacknews",
               "tab": "차원문"
@@ -384,13 +384,13 @@
               "tab": "한국어 지도"
             },
             {
-              "img": "accord-2.jpg",
+              "img": "accord-2.webp",
               "alt": "전조의 성소의 측량 목표 위치",
               "cap": "전조의 성소의 측량 목표 위치 · Shacknews",
               "tab": "측량"
             },
             {
-              "img": "accord-3.jpg",
+              "img": "accord-3.webp",
               "alt": "통로 옆의 물질섬광 차원문 표시",
               "cap": "통로 옆의 물질섬광 차원문 표시 · Shacknews",
               "tab": "차원문"
@@ -401,7 +401,7 @@
           "switch": "다시 첫 방으로",
           "items": [
             {
-              "img": "accord-4.jpg",
+              "img": "accord-4.webp",
               "alt": "세 번째 조각의 수색 범위",
               "cap": "세 번째 조각의 수색 범위 · Shacknews",
               "tab": "조각 지도"
@@ -506,7 +506,7 @@
               "tab": "데이터"
             },
             {
-              "img": "campus-2.jpg",
+              "img": "campus-2.webp",
               "alt": "중앙 학술원 수색 위치",
               "cap": "중앙 학술원 수색 위치 · Shacknews",
               "tab": "수색 지도"
@@ -523,7 +523,7 @@
           "switch": "이동 장치 회수",
           "items": [
             {
-              "img": "campus-4.jpg",
+              "img": "campus-4.webp",
               "alt": "작업장 북서쪽 물질변형 위치",
               "cap": "작업장 북서쪽 물질변형 위치 · Shacknews",
               "tab": "관 위치"
@@ -535,7 +535,7 @@
               "tab": "크레인"
             },
             {
-              "img": "campus-6.jpg",
+              "img": "campus-6.webp",
               "alt": "레이저 반대편 발판에서 무기 조각을 조사하는 위치",
               "cap": "레이저 반대편 발판에서 무기 조각을 조사하는 위치 · Shacknews",
               "tab": "조각"
@@ -639,7 +639,7 @@
               "tab": "전투"
             },
             {
-              "img": "sieve-3.jpg",
+              "img": "sieve-3.webp",
               "alt": "라운드가 끝난 뒤 열 상자",
               "cap": "라운드가 끝난 뒤 열 상자 · Shacknews",
               "tab": "보상"
@@ -732,13 +732,13 @@
               "tab": "난이도"
             },
             {
-              "img": "puzzle-2.jpg",
+              "img": "puzzle-2.webp",
               "alt": "전기 모드로 먼저 쏠 꽃봉오리",
               "cap": "전기 모드로 먼저 쏠 꽃봉오리 · Shacknews",
               "tab": "꽃봉오리"
             },
             {
-              "img": "puzzle-3.jpg",
+              "img": "puzzle-3.webp",
               "alt": "회전날 너머에서 주울 물체 예시",
               "cap": "회전날 너머에서 주울 물체 예시 · Shacknews",
               "tab": "수집품"
@@ -817,7 +817,7 @@
             "cap": "부속 대지 경계의 관과 꽃봉오리 · 고미베어"
           },
           {
-            "img": "find-6.jpg",
+            "img": "find-6.webp",
             "alt": "맞은편 위쪽의 물질변형 위치",
             "cap": "맞은편 위쪽의 물질변형 위치 · Shacknews"
           }
@@ -833,7 +833,7 @@
             "cap": "항성 함몰지 안쪽의 원형 통로 · 고미베어"
           },
           {
-            "img": "find-4.jpg",
+            "img": "find-4.webp",
             "alt": "건물 근처의 진입 방향",
             "cap": "건물 근처의 진입 방향 · Shacknews"
           }
@@ -849,7 +849,7 @@
             "cap": "처마 아래 물질섬광 통로 · 고미베어"
           },
           {
-            "img": "find-2.jpg",
+            "img": "find-2.webp",
             "alt": "다음 통로로 이어지는 깨진 철망",
             "cap": "다음 통로로 이어지는 깨진 철망 · Shacknews"
           }
@@ -865,7 +865,7 @@
             "cap": "방해 장치를 없앤 뒤 꽃봉오리 사격 · 고미베어"
           },
           {
-            "img": "find-8.jpg",
+            "img": "find-8.webp",
             "alt": "두 번째 방해 장치로 오르는 검은 관",
             "cap": "두 번째 방해 장치로 오르는 검은 관 · Shacknews"
           }
@@ -881,7 +881,7 @@
             "cap": "퓨즈와 이동 장치가 있는 방 · 고미베어"
           },
           {
-            "img": "find-10.jpg",
+            "img": "find-10.webp",
             "alt": "회전하는 톱니 뒤 퓨즈 세 곳",
             "cap": "회전하는 톱니 뒤 퓨즈 세 곳 · Shacknews"
           }
@@ -897,7 +897,7 @@
             "cap": "특이성의 숨은 통로 안쪽 · 고미베어"
           },
           {
-            "img": "find-12.jpg",
+            "img": "find-12.webp",
             "alt": "끝 벽에서 아래를 내려다본 모습",
             "cap": "끝 벽에서 아래를 내려다본 모습 · Shacknews"
           }
@@ -913,7 +913,7 @@
             "cap": "발전소의 꽃봉오리 쪽으로 가는 길 · 고미베어"
           },
           {
-            "img": "find-18.jpg",
+            "img": "find-18.webp",
             "alt": "전원을 채워야 하는 벡스 장치의 우리",
             "cap": "전원을 채워야 하는 벡스 장치의 우리 · Shacknews"
           }
@@ -929,7 +929,7 @@
             "cap": "바위 옆 기둥과 발판이 있는 구역 · 고미베어"
           },
           {
-            "img": "find-16.jpg",
+            "img": "find-16.webp",
             "alt": "이동 장치를 찾을 절벽 쪽 돌출부",
             "cap": "이동 장치를 찾을 절벽 쪽 돌출부 · Shacknews"
           }
@@ -945,7 +945,7 @@
             "cap": "수정을 깨고 회전날로 들어가는 곳 · 고미베어"
           },
           {
-            "img": "find-14.jpg",
+            "img": "find-14.webp",
             "alt": "돌 회전날 너머의 조각",
             "cap": "돌 회전날 너머의 조각 · Shacknews"
           }
@@ -1009,7 +1009,7 @@
             "cap": "이동 장치를 들고 회전날을 겨냥할 위치 · 고미베어"
           },
           {
-            "img": "find-30.jpg",
+            "img": "find-30.webp",
             "alt": "천장에 매달린 돌 위의 순간이동 발판",
             "cap": "천장에 매달린 돌 위의 순간이동 발판 · Shacknews"
           }
@@ -1025,7 +1025,7 @@
             "cap": "컴퓨터 방으로 이어지는 철망 통로 · 고미베어"
           },
           {
-            "img": "find-28.jpg",
+            "img": "find-28.webp",
             "alt": "단말기 위의 수집품 위치",
             "cap": "단말기 위의 수집품 위치 · Shacknews"
           }
@@ -1041,7 +1041,7 @@
             "cap": "배관 쪽 입구 · 고미베어"
           },
           {
-            "img": "find-26.jpg",
+            "img": "find-26.webp",
             "alt": "통로를 여는 기둥 뒤 몰락자 단말기",
             "cap": "통로를 여는 기둥 뒤 몰락자 단말기 · Shacknews"
           }
