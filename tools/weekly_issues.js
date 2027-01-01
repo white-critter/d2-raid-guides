@@ -43,24 +43,66 @@ function checks(run, jobs) {
   return results;
 }
 
-module.exports = async function sync(github, repo, run) {
-  if (run.head_branch !== "main" || run.head_repository?.full_name !== repo.owner + "/" + repo.repo ||
-      run.path !== ".github/workflows/weekly.yml" || !["schedule", "workflow_dispatch"].includes(run.event) ||
-      run.conclusion === "cancelled") return ["대상 외 실행 또는 취소된 실행"];
-  const { actions, issues } = github.rest;
-  const jobs = await github.paginate(actions.listJobsForWorkflowRun, {
-    ...repo, run_id: run.id, filter: "latest", per_page: 100
+function eligible(repo, run) {
+  return run.head_branch === "main" && run.head_repository?.full_name === repo.owner + "/" + repo.repo &&
+    run.path === ".github/workflows/weekly.yml" && ["schedule", "workflow_dispatch"].includes(run.event) &&
+    run.conclusion !== "cancelled";
+}
+
+function scopeOf(run, { key, pair }) {
+  return pair ? "pair-" + run.id + "-" + key : key === "test" ? "test-" + run.id : key;
+}
+
+async function readChecks(github, repo, run) {
+  // 지연된 이벤트에 후속 재시도의 결과가 섞이지 않도록 해당 차수만 읽는다.
+  const jobs = await github.paginate("GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs", {
+    ...repo, run_id: run.id, attempt_number: run.run_attempt, per_page: 100
   });
+  return checks(run, jobs);
+}
+
+module.exports = async function sync(github, repo, run) {
+  if (!eligible(repo, run)) return ["대상 외 실행 또는 취소된 실행"];
+  const { actions, issues } = github.rest;
+  const current = await readChecks(github, repo, run);
+  // 이슈가 열리지 않은 상태에서의 성공도 과거의 실패보다 우선한다.
+  // 전체 워크플로의 성공 표시가 아니라 같은 검사에 실제로 남은 결과를 비교한다.
+  const newerRuns = await github.paginate(actions.listWorkflowRuns, {
+    ...repo, workflow_id: "weekly.yml", branch: "main", per_page: 100
+  }, ({ data }, done) => {
+    if (data.some(r => r.id === run.id)) done();
+    return data.filter(r => eligible(repo, r) && r.status === "completed" &&
+      (r.run_number > run.run_number || (r.run_number === run.run_number && r.run_attempt > run.run_attempt)));
+  });
+  const cache = new Map();
+  async function superseded(scope, job) {
+    for (const candidate of newerRuns) {
+      if (!cache.has(candidate.id)) cache.set(candidate.id, await readChecks(github, repo, candidate));
+      for (const result of cache.get(candidate.id)) {
+        if (scopeOf(candidate, result) !== scope) continue;
+        // 연속 실패끼리는 같은 이슈에 누적하되 중간에 복구된 경우는 건너뛴다.
+        if (candidate.id === run.id || job.conclusion === "success" || result.job.conclusion === "success") {
+          return candidate;
+        }
+      }
+    }
+  }
   // 생성 직후 작성자 필터로 조회했을 때 두 이슈 중 한 건이 늦게 나타났다.
   // 저장소 목록에서 작성자와 본문의 식별 표시를 직접 확인한다.
   const history = await github.paginate(issues.listForRepo, {
     ...repo, state: "all", per_page: 100
   });
   const log = [];
-  for (const { key, job, pair } of checks(run, jobs)) {
+  for (const { key, job, pair } of current) {
     const title = scopes[key];
     const isTest = pair || key === "test" || key === "repeat";
-    const scope = pair ? "pair-" + run.id + "-" + key : key === "test" ? "test-" + run.id : key;
+    const scope = scopeOf(run, { key, pair });
+    const latest = await superseded(scope, job);
+    if (latest) {
+      log.push(title + " · 실행 #" + run.run_number + "." + run.run_attempt +
+        " 무시 · 같은 검사의 후속 실행 #" + latest.run_number + "." + latest.run_attempt + " 확인");
+      continue;
+    }
     const marker = "<!-- d2-weekly:" + scope + " -->";
     const tag = "<!-- checked:" + run.run_number + "." + run.run_attempt + " -->";
     const owned = history.filter(i => !i.pull_request && i.user?.login === bot && i.body?.split(/\r?\n/, 1)[0] === marker);

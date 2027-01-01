@@ -14,7 +14,7 @@ const untouched = [
 const history = structuredClone(untouched);
 const api = {
   rest: {
-    actions: { listJobsForWorkflowRun: "jobs" },
+    actions: { listWorkflowRuns: "runs" },
     issues: {
       listForRepo: "issues",
       async create(fields) {
@@ -38,6 +38,7 @@ const api = {
 };
 const verify = "일정 대조 · 교정 배포 · 공개 화면 확인";
 const observe = "초기화 전후 관측";
+const attempts = new Map();
 function run(id, name, conclusion, extra = {}, second) {
   const event = {
     id, run_number: id, run_attempt: 1, event: "schedule", conclusion, head_branch: "main",
@@ -48,7 +49,17 @@ function run(id, name, conclusion, extra = {}, second) {
     { name, conclusion, html_url: event.html_url, steps: [{ name: "공개 화면 확인", conclusion }] },
     second || { name: name === verify ? observe : verify, conclusion: "skipped" }
   ] : [];
-  return sync({ ...api, paginate: async method => method === "jobs" ? jobs : history }, repo, event);
+  const attemptId = (id, n) => id + "." + n;
+  attempts.set(attemptId(id, event.run_attempt), { event, jobs });
+  return sync({ ...api, paginate: async (method, args, map) => {
+    if (method === "issues") return history;
+    if (method === "runs") {
+      const data = [...attempts.values()].map(a => ({status: "completed", ...a.event})).reverse();
+      return map({data}, () => {});
+    }
+    assert(method.includes("/attempts/"));
+    return attempts.get(attemptId(args.run_id, args.attempt_number)).jobs;
+  } }, repo, event);
 }
 
 (async () => {
@@ -147,5 +158,24 @@ function run(id, name, conclusion, extra = {}, second) {
   assert.equal(single.state, "open");
   await run(25, repeat, "success", { ...manual, run_attempt: 2 });
   assert.equal(single.state, "closed");
+  // 이슈가 없을 때 새 성공이 먼저 도착하면 과거 실패가 새 알림을 만들지 않아야 한다.
+  const baseline = structuredClone(history);
+  await run(31, repeat, "success", manual);
+  await run(30, repeat, "failure", manual);
+  await run(32, repeat, "success", { ...manual, run_attempt: 2 });
+  await run(32, repeat, "failure", manual);
+  assert.deepEqual(history, baseline);
+  await run(36, observe, "success");
+  await run(35, repeat, "failure", manual);
+  const latest = history.at(-1);
+  assert.equal(latest.state, "open");
+  await run(34, repeat, "success", manual);
+  await run(33, repeat, "failure", manual);
+  assert.equal(latest.state, "open");
+  assert.equal(latest.body.match(/실패 단계/g).length, 1);
+  await run(37, repeat, "success", manual);
+  await run(35, repeat, "failure", { ...manual, run_attempt: 2 });
+  assert.equal(latest.state, "closed");
+  assert.equal(history.length, baseline.length + 1);
   console.log("한 번의 멘션, 순서 역전, 중복 방지, 시간 초과, 취소, 검사별 복구, 재발과 재실행, 다른 이슈 보호 통과");
 })().catch(e => { console.error(e); process.exitCode = 1; });
