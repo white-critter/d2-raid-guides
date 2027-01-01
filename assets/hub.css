@@ -1176,6 +1176,14 @@ footer a:hover { text-decoration: underline; }
   .weekly h3 { grid-row: auto; padding-left: 6px; }
   .week-label { padding-inline-end: 2px; }
 }
+/* 세 추천 칸이 좁은 폭에 다 들어가도록 이번 주와 순환 일정 버튼을 윗줄로 올린다. */
+@media (width < 660px) {
+  .weekly:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; }
+  .week-label { grid-column: 1 / 3; }
+  #open-rotation { order: 0; grid-column: 3; justify-self: end; gap: 8px; padding-inline: 10px; white-space: nowrap; }
+  .weekly > div:not(.week-label) { order: 1; align-self: stretch; align-content: start; padding-inline-start: 4px; }
+  #week-raids { border-inline-start: 0; }
+}
 #rotation { inline-size: min(1640px, calc(96dvi / var(--page-scale))); }
 #rotation[open] {
   display: grid;
