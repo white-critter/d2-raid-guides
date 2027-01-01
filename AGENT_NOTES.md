@@ -1974,3 +1974,10 @@
 - 사용자가 이전 실패가 복구 뒤에 도착하거나 이전 성공이 새 실패 뒤에 도착해도 이슈 상태와 알림이 정확한지 실제 시험을 요청함. 기존에는 열린 이슈가 없는 상태에서 나중 번호의 성공이 먼저 처리되면 그 성공이 이슈에 기록되지 않아 이전 실패가 잘못된 이슈를 생성할 수 있었음. 가상 이슈로 재현함.
 - tools/weekly_issues.js는 완료 이벤트에 해당하는 실행 번호와 시도의 작업을 따로 읽음. 같은 저장소 main의 같은 검사를 실제로 수행한 후속 실행의 결과와 비교함. 전체 성공 상태가 아니라 실패 단계까지 대조함. 다른 검사나 취소·건너뛰기는 무시하고 복구 경계를 넘지 않은 연속 실패는 누적함.
 - 주간 대조 수동 실행에서 notification_repeat와 notification_order를 조합해 이전 결과를 75초 늦출 수 있음. failure는 의도적 검사 실패이고 recovery는 공개 13주 자료를 읽어서 확인함. 운영 데이터를 쓰지 않고 반복 시험용 이슈만 사용함. 실제 알림을 보내므로 요청받은 경우에만 사용함.
+
+## 90. 해외 유저 집계와 마스터 촉매제 교차 검증 (2027-01-01)
+
+- 미확정 드랍·기믹을 해외 커뮤니티 실험과 유저 집계로 더 검증해 달라는 요청. 과거 실측 비율과 보유 기록으로 추정한 회당 확률을 구분함. 2023년 21시즌 구 레이드 업적 보너스 도입 전 수치로 현재의 기본 확률이나 보너스당 증가율을 계산하지 말 것.
+- 벡스 신화배격자는 [설문](https://www.reddit.com/r/raidsecrets/comments/prro24/) 1,095명 820/27,013 = 3.04%와 [완료 횟수·보유 기록 모델](https://www.reddit.com/r/DestinyTheGame/comments/pw20ul/the_definitive_vex_mythoclast_analysis_examining/) 4.29%. 공동의 의무는 [공개 원표](https://www.reddit.com/r/destiny2/comments/udeeiy/collective_obligation_drop_rate_analysis_details/) 24행 9,854계정으로 재계산함. 미보유율의 자연로그를 완료 횟수에 대해 절편 0으로 회귀하면 전체 4.23%, 1~15회 5,140계정 4.80%. 24회 이상 묶음, 보상 없는 완료 혼재에 유의함.
+- 마스터 촉매제는 [네자렉 5명과 룰크 미획득 제보](https://www.reddit.com/r/DestinyTheGame/comments/1u3dpx6/), [룰크 6명](https://www.reddit.com/r/DestinyTheGame/comments/1u34uz7/), [목격자 보고의 한계](https://nerdschalk.com/new-raid-dungeon-exotic-catalysts-destiny-2/)를 구분함. 구원의 경계 본문과 체크리스트의 확정 표현 수정. 본체 보유 여부와 전체 시도 횟수를 모르면 모두 획득한 한 팀만으로 100%라고 단정하지 않음.
+- 라네익스는 패치 후 해외 두 글에서도 딜 중 6마리라고 보고함. 번호별 피해 배율은 미확인. [하로우](https://www.reddit.com/r/DestinyTheGame/comments/1pn4562/complete_guide_for_equilibrium_dungeon/) 함정 1/3과 타격당 1/12은 기존 영상과 맞지만 발전기 단독 감소량과 연장 초는 이견 있음. 이중성 오답 약 10초 추정은 같은 글의 정답 약 10초도 영상과 맞지 않아 채택하지 않음. 전쟁군주의 폐허는 0초 재전달 성공 영상과 [즉사 제보](https://www.reddit.com/r/DestinyTheGame/comments/1ab66c1/warlords_ruin_sf_hex_drinkers/)를 함께 표기함.

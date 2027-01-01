@@ -447,11 +447,12 @@
   ]
  },
  "doubt": [
-  "<strong>금고 오답:</strong> 틀린 방의 백인대장을 잡으면 시간이 줄어듭니다. 정답의 추가 시간과 같은 양이 줄어드는지는 확인되지 않았습니다. 오답이면 남은 시간을 바로 알리고 종으로 복귀하세요.",
+  "<strong>금고 오답:</strong> 틀린 방의 백인대장을 잡으면 시간이 줄어듭니다. 초기 공략은 정답과 오답 모두 약 10초씩 변한다고 추정했지만, 영상에서 정답은 약 15초 늘었습니다. 오답도 15초가 줄어드는지는 확인되지 않았습니다. 오답이면 남은 시간을 바로 알리고 종으로 복귀하세요.",
   "<strong>갈란의 그림자:</strong> 한국어 화면 문구를 직접 확인하지 못해 나무위키 표기를 따랐습니다. 영상에서는 '환영'이라고도 부릅니다.",
   "<strong>경이 확률 업적:</strong> 몇 %씩 오르는지는 공식 수치가 없습니다."
  ],
  "sources": [
+  ["Reddit · 금고 백인대장 정답과 오답의 시간 변화에 관한 초기 추정", "https://www.reddit.com/r/DestinyTheGame/comments/uz7u9q/duality_dungeon_encounter_guide/"],
   ["Esoterickk · 금고 문양과 악몽 붕괴 시간 변화 (2026년 12월)", "https://www.youtube.com/watch?v=gcimceAWxu4"],
   ["SnowZelli · 금고 백인대장 처치 전후 타이머 (2026년 7월)", "https://www.youtube.com/watch?v=T6VwrhDWDYM"],
   ["번지 9.7.0.2 · 이중성 제작 무기 드랍 수정", "https://www.bungie.net/7/ko/News/Article/destiny_update_9_7_0_2"],
