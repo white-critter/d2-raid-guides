@@ -347,11 +347,40 @@ def source_of(item):
 FRAMES, FRAME_ID = [], {}
 
 
-def frame_id(h):
-    key = ko_name(h), clean(KO[str(h)]["displayProperties"].get("description"))
+# 9.7.0 '대용사 2.0': 전설 무기는 프레임마다 막을 수 있는 용사가 정해져 있다.
+# 번지 9.7.0 업데이트와 무기·유물 미리보기에 적힌 규칙이고, 거기 없는 프레임은 이지스 시트의 Stun 칸으로 채웠다.
+CHAMPION = {"b": "보호막", "o": "과부하", "u": "저지 불가"}
+FRAME_CHAMPION = {
+    "정밀": "b", "적응형": "b", "발사기": "b", "분열": "b", "유산 PR-55": "b",
+    "경량": "o", "속사": "o", "소용돌이": "o", "확산": "o", "광역": "o", "지원": "o", "동적": "o", "균형": "o",
+    "공격적": "u", "고위력": "u", "중량 집중": "u", "파장": "u", "파동": "u", "압축 파동": "u", "이중 화염": "u",
+    "마이크로 미사일": "u", "사격 패키지": "u",
+}
+# 이름만으로 정할 수 없는 고유 프레임: (이름, 마이크로 미사일인지) → 이지스 시트 값
+FRAME_EXCEPTION = {("영원히 함께", False): "b", ("영원히 함께", True): "o"}
+MIDA_CHAMPION = {"기관단총": "o", "산탄총": "u"}
+
+
+def frame_champion(name, desc, weapon_type):
+    """이름의 앞머리 중 가장 길게 맞는 규칙을 쓴다. 모르는 프레임은 멈춰서 출처를 확인하게 한다"""
+    if name == "MIDA 시너지":
+        return MIDA_CHAMPION[weapon_type]
+    if (name, "마이크로 미사일" in desc) in FRAME_EXCEPTION:
+        return FRAME_EXCEPTION[name, "마이크로 미사일" in desc]
+    found = max((k for k in FRAME_CHAMPION if name.startswith(k)), key=len, default=None)
+    if not found:
+        raise ValueError(f"용사 대응을 모르는 프레임: {name} ({weapon_type}) — FRAME_CHAMPION 에 출처를 확인해 추가하세요")
+    return FRAME_CHAMPION[found]
+
+
+def frame_id(h, weapon_type):
+    # '분열 무기 [보호막 관통]'의 꼬리표는 게임 안에서 그림으로 바뀌는 자리라 이름에서 뺀다
+    name, desc = re.sub(r"\s*\[.*\]$", "", ko_name(h)), clean(KO[str(h)]["displayProperties"].get("description"))
+    champion = frame_champion(name, desc, weapon_type)
+    key = name, desc, champion
     if key not in FRAME_ID:
         FRAME_ID[key] = len(FRAMES)
-        FRAMES.append({"n": key[0], "d": key[1], "ic": icon(h)})
+        FRAMES.append({"n": key[0], "d": key[1], "ic": icon(h), "c": champion})
     return FRAME_ID[key]
 
 
@@ -422,7 +451,7 @@ for h, item in EN.items():
     ver = {
         "hs": [h], "index": item.get("index", 0), "s": season_of(item), "src": source_of(item),
         "fixed": fixed, "shared": shared_socket,
-        "el": item.get("defaultDamageType"), "f": frame_id(frame), "c3": c3, "c4": c4,
+        "el": item.get("defaultDamageType"), "f": frame_id(frame, KO[h]["itemTypeDisplayName"]), "c3": c3, "c4": c4,
         "ret": sorted(set(r3 + r4)), "o": org, "st": base_stats(item, frame), "ic": icon(h),
         "ad": VARIANT_KO.search(ko_name(h)).group(1) if VARIANT_KO.search(ko_name(h)) else "",
         "am": item["equippingBlock"].get("ammoType"), "cr": bool(item["inventory"].get("recipeItemHash")),
@@ -517,25 +546,86 @@ def parts_ko(cell):
     return out
 
 
-def part_effects():
-    """추천 부품(총열·탄창)의 능력치 변화. 강화판이 섞여 있으면 값이 작은 기본판을 쓴다"""
-    names = {n for g in groups.values() for v in g["v"] for k in ("br", "mg") for n in (v.get("rec") or {}).get(k, [])}
-    out = {}
-    for h, i in EN.items():
-        n = ko_name(h) if h in KO else ""
-        if n not in names or not category(h):
+# ── 1번·2번 칸 부품 ───────────────────────────────────────────────────────
+PART_COL = {**dict.fromkeys(("barrels", "scopes", "tubes", "bowstrings", "rails", "blades", "hafts"), 0),
+            **dict.fromkeys(("magazines", "batteries", "magazines_gl", "arrows", "bolts", "guards"), 1),
+            **dict.fromkeys(("stocks", "grips"), 2)}
+PART_LABEL = {"barrels": "총열", "scopes": "조준경", "tubes": "발사기 총열", "bowstrings": "활시위", "rails": "레일",
+              "blades": "칼날", "hafts": "손잡이", "magazines": "탄창", "batteries": "배터리", "magazines_gl": "탄창",
+              "arrows": "화살", "bolts": "화살", "guards": "날밑", "stocks": "개머리판", "grips": "손잡이"}
+PARTS, PART_ID, PART_SETS, PART_SET_ID = [], {}, [], {}
+
+
+def read_part_notes():
+    with open(os.path.join(DETAILS, "part_notes_ko.txt"), encoding="utf-8") as fh:
+        return dict([x.strip() for x in line.split("|", 1)] for line in fh if line.strip() and line[0] != "#")
+
+
+PART_NOTE = read_part_notes()
+
+
+def part_text(h):
+    """능력치 변화와, 숫자로 안 보이는 효과 한 줄"""
+    kind, name = category(h), ko_name(h)
+    # 검·월도는 같은 값을 충전 시간·탄약 생성에도 겹쳐 적고, 냉각장치의 발생 열기는 오를수록 열이 줄어 숫자로 적으면 거꾸로 읽힌다
+    hide = {"탄약 수용량", "충전 시간", "발사 시간", "발생 열기"} | ({"탄약 생성"} if kind in ("blades", "guards") else set())
+    st = [(STAT_KO.get(str(s["statTypeHash"]), ""), s["value"]) for s in EN[str(h)].get("investmentStats") or [] if s["value"]]
+    # 충격 수류탄의 '폭발 반경 -200'처럼 눈금을 벗어난 값과 냉각 효율 1점은 뜻이 없어 뺀다
+    st = [f"{k} {v:+d}" for k, v in st if k and k not in hide and v != -200 and (k, abs(v)) != ("냉각 효율", 1)]
+    lines = clean(KO[str(h)]["displayProperties"].get("description")).split("\n")
+    note = PART_NOTE.get(name, "")
+    if not note and kind == "bowstrings":
+        note = next((x.strip(" •").replace("집니다", "짐") for x in lines if "시위 당기는 속도" in x), "")
+    if not note and kind == "scopes":
+        text = " ".join(lines)
+        zoom = re.search(r"(가까운|중간|먼) 거리를 확대", text)
+        note = ", ".join(x for x in (zoom and zoom[1] + " 거리용", "적 강조 표시" if "강조 표시" in text else "") if x)
+    if not st and not note:  # 능력치가 비어 있는 경이 전용판은 설명의 항목을 쓴다
+        note = ", ".join(x.strip(" •").replace("시킵니다", "") for x in lines if x.startswith("•"))
+    text = ". ".join(x for x in (", ".join(st), note) if x)
+    if not text:
+        raise ValueError(f"효과를 적을 수 없는 부품: {name} ({h}) — tools/weapons/part_notes_ko.txt 에 추가하세요")
+    return text
+
+
+def part_columns(item):
+    """[1번 칸, 2번 칸, 그 밖의 부품 칸] 후보 묶음 번호. 같은 구성은 모든 무기가 나눠 쓴다"""
+    out = []
+    for s in (item.get("sockets") or {}).get("socketEntries", []):
+        plugs = [(h, ok) for h, ok in plug_hashes(s) if category(h) in PART_COL]
+        if not plugs:
             continue
-        st = [(STAT_KO.get(str(s["statTypeHash"]), ""), s["value"]) for s in i.get("investmentStats") or [] if s["value"]]
-        st = [(k, v) for k, v in st if k and k not in ("탄약 수용량", "충전 시간")]
-        size = sum(abs(v) for _, v in st)
-        if n in out and out[n][0] <= size:
-            continue
-        first = clean(KO[h]["displayProperties"].get("description")).split("\n")[0].rstrip(".")
-        text = ", ".join(f"{k} {v:+d}" for k, v in st)
-        if category(h) != "barrels" and first and (not st or "탄창" not in first[:8]):
-            text = f"{text}. {first}" if text else first
-        out[n] = (size, text)
-    return {n: t for n, (_, t) in sorted(out.items()) if t}
+        kind = category(plugs[0][0])
+        best = {}
+        for h, _ in [x for x in plugs if x[1]] or plugs:
+            # 강화판은 이름이 같고 값만 1~2 크다. 기본판을 쓴다
+            size = ("강화" in (KO[str(h)].get("itemTypeDisplayName") or ""),
+                    sum(abs(x["value"]) for x in EN[str(h)].get("investmentStats") or []))
+            if ko_name(h) not in best or size < best[ko_name(h)][0]:
+                best[ko_name(h)] = size, h
+        ids = []
+        for name, (_, h) in best.items():
+            key = name, part_text(h)
+            if key not in PART_ID:
+                PART_ID[key] = len(PARTS)
+                PARTS.append(list(key))
+            ids.append(PART_ID[key])
+        ids.sort(key=lambda i: PARTS[i][0])
+        key = PART_LABEL[kind], tuple(ids)
+        if key not in PART_SET_ID:
+            PART_SET_ID[key] = len(PART_SETS)
+            PART_SETS.append([key[0], ids, PART_COL[kind]])
+        out.append((PART_COL[kind], PART_SET_ID[key]))
+    return [i for _, i in sorted(out)]
+
+
+EXO_CHAMPION = {}
+with open(os.path.join(DETAILS, "exotic_champions.txt"), encoding="utf-8") as fh:
+    for line in fh:
+        if line.strip() and not line.startswith("#"):
+            n, c, *memo = [x.strip() for x in line.split("|")]
+            code = {v: k for k, v in CHAMPION.items()}
+            EXO_CHAMPION[n] = "".join(code[x.strip()] for x in c.split(",")), memo[0] if memo else ""
 
 
 def source_ko(cell):
@@ -1000,7 +1090,7 @@ for g in groups.values():
     for v in g["v"]:
         rec = v.get("rec")
         row = {"h": v["hs"][0], "s": SEASON_NAME.get(v["s"], "") if v["s"] else "", "i": v["s"] or 0, "el": v["el"], "f": v["f"],
-               "a": v["c3"], "b": v["c4"], "ic": v["ic"], "st": [v["st"].get(s, 0) for s in STAT_ORDER]}
+               "a": v["c3"], "b": v["c4"], "pc": part_columns(EN[v["hs"][0]]), "ic": v["ic"], "st": [v["st"].get(s, 0) for s in STAT_ORDER]}
         src = (rec or {}).get("src", "")
         if has_xur and "쥴" in src:
             # 시트에 함께 적힌 이단의 구덩이는 새 시즌 판만 해당. 쥴은 아이템 번호로 판별한다.
@@ -1039,7 +1129,12 @@ for g in groups.values():
 for e in exotics.values():
     row = {"n": e["n"], "en": e["en"], "t": e["t"], "am": e["am"], "x": 1,
            "v": [{"h": e["h"], "s": SEASON_NAME.get(e["s"], "") if e["s"] else "", "i": e["s"] or 0, "el": e["el"], "ic": e["ic"],
-                  "st": [e["st"].get(s, 0) for s in STAT_ORDER]}], "tr": e["tr"]}
+                  "pc": part_columns(EN[e["h"]]), "st": [e["st"].get(s, 0) for s in STAT_ORDER]}], "tr": e["tr"]}
+    if e["en"] not in EXO_CHAMPION:
+        raise ValueError(f"용사 대응을 모르는 경이 무기: {e['en']} — tools/weapons/exotic_champions.txt 에 추가하세요")
+    row["ch"], memo = EXO_CHAMPION[e["en"]]
+    if memo:
+        row["cn"] = memo
     for k in ("g", "src", "cs"):
         if e[k]:
             row[k] = e[k]
@@ -1075,7 +1170,7 @@ element_icon = {d["enumValue"]: (d["displayProperties"].get("icon") or "").rspli
 data = {
     "ver": manifest["version"], "sheet": sheet_date, "eli": {k: element_icon[k] for k in DAMAGE}, "types": TYPE_ORDER, "el": DAMAGE, "am": AMMO,
     "st": [[STAT_KO[s], 1 if s in NUMERIC else 0] for s in STAT_ORDER],
-    "parts": part_effects(), "frames": FRAMES, "perks": perks_out, "weapons": weapons,
+    "ch": CHAMPION, "parts": PARTS, "psets": PART_SETS, "frames": FRAMES, "perks": perks_out, "weapons": weapons,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8", newline="\n") as fh:

@@ -286,7 +286,7 @@ def catalog_fragment(folder, fragment, targets):
         if any(k in params and str(build[k]) != params[k] for k in ("el", "c")):
             return False
     allowed = {
-        "weapons": {"w": targets["weapons"], "t": {"w", "p", "m"},
+        "weapons": {"w": targets["weapons"], "t": {"w", "p", "m"}, "ch": {"b", "o", "u"},
                     **dict.fromkeys(("p", "p3", "p4", "focus"), targets["perks"])},
         "exotic-armor": {"a": targets["exotic-armor"], "s": {"0", "1", "2", "3", "4"},
                          "c": job | {"all"}, "compare": targets["compare"], "stats": {"1"},

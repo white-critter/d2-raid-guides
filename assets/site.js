@@ -368,7 +368,7 @@
       "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "class-judge.js", "exotic-armor.js"],
       "builds/": ["guide.css", "weapons.css", "builds.css", "../builds/data.js?v=20261230c", "builds.js"],
       "beginner/": ["guide.css", "beginner.css", "guide.js"],
-      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "dim-csv.js", "class-judge.js", "class-items.js"],
+      "exotic-armor/mine/": ["guide.css", "weapons.css?v=20270101b", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20270101b", "dim-csv.js", "class-judge.js", "class-items.js"],
     };
     const guide = ["guide.css", "guide.js"];
     const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src]'),

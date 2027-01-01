@@ -50,6 +50,20 @@ assert.match(exoticData.get("Outbreak Perfected").cg, /제작.*또는.*정밀 �
 const blight = exoticData.get("Touch of Malice").tr.find(([n]) => n === "어둠그림자로 충전")[1];
 assert.match(blight, /어둠 구체/);
 assert.doesNotMatch(blight, /반딧불이|몸통 사격/);
+// 대용사: 전설은 프레임, 경이는 무기마다. 1·2번 칸 부품은 효과 글이 비면 안 된다
+assert.deepEqual(D.ch, { b: "보호막", o: "과부하", u: "저지 불가" });
+for (const f of D.frames) assert.ok(D.ch[f.c], f.n + " 대용사 누락");
+for (const w of exoticData.values()) assert.ok(w.ch && [...w.ch].every(c => D.ch[c]) && (w.ch.length === 1 || w.cn), w.en + " 대용사 누락");
+for (const [name, ch] of [["Graviton Lance", "b"], ["Trinity Ghoul", "o"], ["Izanagi's Burden", "b"], ["Xenophage", "u"], ["Jötunn", "u"]])
+  assert.equal(exoticData.get(name).ch, ch, name);
+for (const [n, c] of [["정밀 프레임", "b"], ["적응형 프레임", "b"], ["경량 프레임", "o"], ["속사 프레임", "o"], ["공격적 프레임", "u"], ["고위력 프레임", "u"], ["소용돌이 프레임", "o"], ["파장 검 프레임", "u"]])
+  assert.ok(D.frames.some(f => f.n === n) && D.frames.every(f => f.n !== n || f.c === c), n);
+for (const [n, text] of D.parts) assert.ok(n && text, n + " 부품 효과 누락");
+for (const w of D.weapons) for (const v of w.v) {
+  assert.ok(w.x || v.pc.length >= 2, w.n + " 1·2번 칸 누락");
+  const names = v.pc.flatMap(i => D.psets[i][1].map(j => D.parts[j][0]));
+  for (const n of [...(v.rec?.br || []), ...(v.rec?.mg || [])]) assert.ok(names.includes(n), w.n + " 추천 부품이 후보에 없음: " + n);
+}
 console.log("경이 무기 " + exoticData.size + "종 촉매제와 설명 검사 통과");
 const byHash = new Map();
 const versions = [];
