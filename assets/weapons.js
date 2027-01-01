@@ -498,7 +498,7 @@
             c.s.length ? fact("능력치", c.s.map(catalystStat).join(", ")) : ""}</dl>${
             c.x
               ? `<div class="exo-trait no-icon"><strong>${c.p.map(([n]) => esc(n)).filter(Boolean).join(", ") || "촉매제 효과"}</strong>${told(c.p.map(([n, d]) => (c.p.length > 1 ? `${n}: ${d}` : d)).join("\n"), c.x)}</div>`
-              : c.p.map(([n, d]) => `<div class="exo-trait no-icon"><strong>${esc(n || "촉매제 효과")}</strong><p>${esc(d)}</p></div>`).join("")
+              : c.p.map(([n, d, lines]) => `<div class="exo-trait no-icon"><strong>${esc(n || "촉매제 효과")}</strong>${told(d, lines)}</div>`).join("")
           }</section>`
         : "") +
       `<div class="wp-more">${exoticParts(v)}${statBox(v)}</div>`

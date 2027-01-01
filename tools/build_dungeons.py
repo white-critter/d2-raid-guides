@@ -49,9 +49,9 @@ KIND = "만신전" if PANTHEON else "최고급 작전" if PINNACLE else "경이 
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
 SITE = "https://white-critter.github.io/d2-raid-guides/"
-VER = "20270101g"
-GUIDE_CSS_VER = "20270101g"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
-GUIDE_JS_VER = "20270101g"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
+VER = "20270101h"
+GUIDE_CSS_VER = "20270101h"  # theme.css·guide.css·site.css의 공통 배율과 가로폭
+GUIDE_JS_VER = "20270101h"  # site.js가 같은 버전으로 통합 색인과 검색 코드를 지연 로드한다.
 # blocking="render"를 모르는 브라우저에서 guide.js가 요약과 상단 목차를 넣을 때까지 화면을 가린다.
 # 스크립트가 늦거나 멈춰도 3초 뒤에는 모든 브라우저에서 본문을 보인다.
 GUIDE_WAIT = ('<script>if (!Object.hasOwn(HTMLScriptElement.prototype, "blocking")) document.documentElement.classList.add("guide-wait"); '

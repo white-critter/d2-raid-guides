@@ -167,7 +167,9 @@ def read_details(name):
 
 
 def read_exotic():
-    """tools/weapons/exotic_details_ko_*.txt → {(무기, 속성): [줄]} (영문 소문자, 촉매제는 속성 이름이 '촉매제')"""
+    """tools/weapons/exotic_details_ko_*.txt → {(무기, 속성): [줄]} (영문 소문자, 촉매제는 속성 이름이 '촉매제')
+    하나를 골라 쓰는 촉매제는 '# 촉매제: 화면에 나오는 효과 이름'으로 나눠 적는다.
+    '@ 영문 퍽' 줄은 퍽 도감의 기본 수치를 그대로 가져온다."""
     out, weapon, trait = {}, "", ""
     for path in sorted(glob.glob(os.path.join(DETAILS, "exotic_details_ko*.txt"))):
         for line in open(path, encoding="utf-8"):
@@ -179,11 +181,13 @@ def read_exotic():
                 out[weapon, trait] = []
             elif line.startswith("- "):
                 out[weapon, trait].append(line[2:].strip())
+            elif line.startswith("@ "):
+                out[weapon, trait] += DETAIL["p"][line[2:].strip().lower()]["x"]
     return out
 
 
-EXO_DETAIL = read_exotic()
 DETAIL = {"p": read_details("perk_details_ko.txt"), "o": read_details("origin_details_ko.txt")}
+EXO_DETAIL = read_exotic()
 PERK_TIER = {r[1].strip().lower(): r[10].strip() for r in SHEETS["Perks"]}
 ORIGIN_TIER = {r[1].strip().lower(): r[9].strip() for r in SHEETS["Origin Traits"]}
 
@@ -1154,6 +1158,14 @@ for e in exotics.values():
         row["cx"] = socket_catalyst(EN[e["h"]])
     if "cx" in row and not row["cx"].get("choose") and EXO_DETAIL.get((e["en"].lower(), "촉매제")):
         row["cx"]["x"] = EXO_DETAIL[e["en"].lower(), "촉매제"]
+    if row.get("cx", {}).get("choose"):
+        # 선택형은 효과마다 [이름, 게임 설명, 수치 줄]. 이름이 바뀌어 수치를 못 붙이면 알린다.
+        for part in row["cx"]["p"]:
+            lines = EXO_DETAIL.get((e["en"].lower(), "촉매제: " + part[0].lower()))
+            if lines:
+                part.append(lines)
+            else:
+                print("  촉매제 수치 없음:", e["en"], part[0])
     if e["rnd"]:
         row["rnd"] = 1
     weapons.append(row)

@@ -21,7 +21,12 @@ for (const [name, w] of exoticData) {
   if (w.cx.choose) {
     assert.ok(w.cx.p.length > 1 && !w.cx.x, name + " 선택 효과 구분 필요");
     assert.equal(new Set(w.cx.p.map(([label]) => label)).size, w.cx.p.length, name + " 촉매제 중복");
-    for (const [label, desc] of w.cx.p) assert.ok(label && desc && desc !== label);
+    for (const [label, desc, lines] of w.cx.p) {
+      assert.ok(label && desc && desc !== label);
+      assert.ok(lines?.length, name + " " + label + " 촉매제 수치 누락");
+    }
+  } else if (w.cx.p.length) {
+    assert.ok(w.cx.x?.length, name + " 촉매제 수치 누락");
   }
   assert.doesNotMatch(w.cg, /촉매제 삽입 2회|대상 처치 1회\b|패턴 진척도/u);
 }
