@@ -15,7 +15,11 @@ const site = "https://white-critter.github.io/d2-raid-guides/#weekly";
 const pairPrefix = "[동시 시험] ";
 function checks(run, jobs) {
   const results = [];
-  for (const job of jobs) {
+  for (const raw of jobs) {
+    // continue-on-error가 적용된 작업은 GitHub가 전체 성공으로 보고할 수 있다.
+    const failed = raw.steps?.some(step => failures.has(step.conclusion) ||
+      (step.name === "검사 실패 기록" && step.conclusion === "success"));
+    const job = failed && raw.conclusion === "success" ? { ...raw, conclusion: "failure" } : raw;
     if (!failures.has(job.conclusion) && job.conclusion !== "success") continue;
     const pair = run.event === "workflow_dispatch" && job.name.startsWith(pairPrefix);
     const name = pair ? job.name.slice(pairPrefix.length) : job.name;
@@ -33,7 +37,7 @@ function checks(run, jobs) {
   // 실행기 시작 실패 등으로 개별 검사 결과가 남지 않은 경우도 기록한다.
   if (failures.has(run.conclusion) && !results.some(r => failures.has(r.job.conclusion))) {
     results.push({ key: "run", job: run });
-  } else if (run.conclusion === "success" && results.length) {
+  } else if (run.conclusion === "success" && results.length && results.every(r => r.job.conclusion === "success")) {
     results.push({ key: "run", job: run });
   }
   return results;
@@ -60,16 +64,22 @@ module.exports = async function sync(github, repo, run) {
     const marker = "<!-- d2-weekly:" + scope + " -->";
     const tag = "<!-- checked:" + run.run_number + "." + run.run_attempt + " -->";
     const owned = history.filter(i => !i.pull_request && i.user?.login === bot && i.body?.split(/\r?\n/, 1)[0] === marker);
-    // 과거 실행을 다시 실행해도 더 최근에 처리한 장애를 다시 열거나 닫지 않는다.
-    if (owned.some(i => {
-      const m = i.body.match(/<!-- checked:(\d+)\.(\d+) -->/);
+    const open = owned.find(i => i.state === "open");
+    const version = i => i.body.match(/<!-- checked:(\d+)\.(\d+) -->/);
+    const newer = i => {
+      const m = version(i);
       return m && (+m[1] > run.run_number || (+m[1] === run.run_number && +m[2] >= run.run_attempt));
-    })) {
+    };
+    const titleLink = "[실행 #" + run.run_number + " · " + run.run_attempt + "차]";
+    // 동시에 끝난 검사의 도착 순서가 뒤집혀도 현재 장애의 최초 실패들을 빠짐없이 남긴다.
+    // 이미 종료한 장애나 뒤늦은 성공으로 현재 상태를 되돌리지는 않는다.
+    const late = open && newer(open);
+    if (owned.some(i => i.state !== "open" && newer(i)) || open?.body.includes(titleLink) ||
+        (late && (job.conclusion === "success" || run.run_attempt !== 1 || open.body.includes(tag)))) {
       log.push(title + " · 이미 처리한 실행 또는 과거 실행");
       continue;
     }
-    const open = owned.find(i => i.state === "open");
-    const link = "[실행 #" + run.run_number + " · " + run.run_attempt + "차](" + run.html_url + ")";
+    const link = titleLink + "(" + run.html_url + "/attempts/" + run.run_attempt + ")";
     const stamp = new Date(job.completed_at || run.updated_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
     const record = stamp + " (한국 시간) · " + link;
     const replaceTag = body => body.replace(/<!-- checked:\d+\.\d+ -->/, tag);
@@ -91,7 +101,7 @@ module.exports = async function sync(github, repo, run) {
     const entry = "- " + record + " · [실패 단계](" + job.html_url + ") — " + detail;
     if (open) {
       // 새 알림을 매번 보내지 않고 같은 이슈에 이력을 유지한다.
-      const body = replaceTag(open.body);
+      const body = late ? open.body : replaceTag(open.body);
       const lines = body.split("\n");
       const recent = lines.length > 40 ? [...lines.slice(0, 10), ...lines.slice(-29)] : lines;
       await issues.update({ ...repo, issue_number: open.number, body: recent.join("\n") + "\n" + entry });
@@ -109,7 +119,8 @@ module.exports = async function sync(github, repo, run) {
         key === "repeat" ? "주간 일정 장애 중복 방지 및 재발 알림" : "주간 일정 알림 수신 및 자동 종료 확인";
       const { data } = await issues.create({
         ...repo, title: isTest ? "[테스트] " + testTitle : "[주간 일정] " + title + " 실패",
-        body, assignees: [repo.owner]
+        // 멘션과 담당자 지정을 함께 보내면 한 장애에 메일이 두 통 도착한다.
+        body
       });
       log.push(title + " · #" + data.number + " 생성 및 @" + repo.owner + " 멘션");
     }

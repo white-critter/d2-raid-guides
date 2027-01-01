@@ -18,8 +18,8 @@ const api = {
     issues: {
       listForRepo: "issues",
       async create(fields) {
-        assert.deepEqual(fields.assignees, [repo.owner]);
-        assert(fields.body.includes("@" + repo.owner));
+        assert.equal(fields.assignees, undefined);
+        assert.equal(fields.body.split("@" + repo.owner).length, 2);
         const data = { ...fields, number: history.length + 1, state: "open", user: bot };
         history.push(data);
         return { data };
@@ -132,5 +132,20 @@ function run(id, name, conclusion, extra = {}, second) {
   }
   assert.equal(history[7].state, "closed");
   assert.deepEqual(history.slice(0, 3), untouched);
-  console.log("담당자·멘션, 중복 방지, 시간 초과, 취소, 검사별 복구, 재발과 재실행, 다른 이슈 보호 통과");
+  const count = history.length;
+  const failedStep = { name: repeat, conclusion: "success", steps: [{ name: "검사 실패 기록", conclusion: "success" }] };
+  await run(25, "skipped", "success", manual, failedStep);
+  await run(23, repeat, "failure", manual);
+  await run(24, repeat, "failure", manual);
+  await run(24, repeat, "failure", manual);
+  assert.equal(history.length, count + 1);
+  const single = history.at(-1);
+  assert.equal(single.state, "open");
+  assert.equal(single.body.match(/실패 단계/g).length, 3);
+  assert(single.body.includes("checked:25.1"));
+  await run(24, repeat, "success", { ...manual, run_attempt: 2 });
+  assert.equal(single.state, "open");
+  await run(25, repeat, "success", { ...manual, run_attempt: 2 });
+  assert.equal(single.state, "closed");
+  console.log("한 번의 멘션, 순서 역전, 중복 방지, 시간 초과, 취소, 검사별 복구, 재발과 재실행, 다른 이슈 보호 통과");
 })().catch(e => { console.error(e); process.exitCode = 1; });

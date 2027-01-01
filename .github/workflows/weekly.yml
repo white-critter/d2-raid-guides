@@ -28,7 +28,10 @@ env:
   QA: /tmp/weekly-proof
 
 jobs:
+  # 장애 알림은 weekly-issues가 검사 단계의 실패 기록을 읽어 담당한다.
+  # 실행마다 보내는 Actions 실패 메일과 중복되지 않게 하며 알림 작업 자체의 실패는 그대로 보고한다.
   notification-pair:
+    continue-on-error: true
     if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.notification_pair
     name: '[동시 시험] ${{ matrix.check }}'
     runs-on: ubuntu-latest
@@ -72,8 +75,12 @@ jobs:
           name: pair-${{ matrix.mode }}-${{ github.run_attempt }}
           path: /tmp/weekly-proof/
           retention-days: 30
+      - name: 검사 실패 기록
+        if: failure()
+        run: echo '### 검사 실패 · 주간 일정 장애 알림 작업에서 처리합니다.' >> "$GITHUB_STEP_SUMMARY"
 
   notification-test:
+    continue-on-error: true
     name: ${{ inputs.notification_repeat && '알림 반복 및 재발 실증' || '알림 및 자동 종료 실증' }}
     if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && !inputs.notification_pair && (inputs.notification_test || inputs.notification_repeat)
     runs-on: ubuntu-latest
@@ -82,6 +89,8 @@ jobs:
       - name: 테스트용 실패 발생 (운영 일정에는 영향 없음)
         if: github.run_attempt == '1'
         run: |
+          # 반복 시험을 여러 번 시작하면 실행기가 서로 겹치도록 한다.
+          if [[ "${{ inputs.notification_repeat }}" == true ]]; then sleep 30; fi
           echo '::error::알림 수신 시험입니다. 이 실행을 재실행하면 공개 일정표를 검사하고 정상일 때 테스트 이슈를 닫습니다.'
           exit 1
       - uses: actions/checkout@v4
@@ -104,8 +113,12 @@ jobs:
           name: notification-test-${{ github.run_attempt }}
           path: /tmp/weekly-proof/
           retention-days: 30
+      - name: 검사 실패 기록
+        if: failure()
+        run: echo '### 검사 실패 · 주간 일정 장애 알림 작업에서 처리합니다.' >> "$GITHUB_STEP_SUMMARY"
 
   rollover:
+    continue-on-error: true
     name: 초기화 전후 관측
     if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 16 * * 2' || (github.event_name == 'workflow_dispatch' && !inputs.notification_test && !inputs.notification_repeat && !inputs.notification_pair))
     runs-on: ubuntu-latest
@@ -132,12 +145,18 @@ jobs:
           name: rollover-${{ github.event_name }}-${{ github.run_attempt }}
           path: /tmp/weekly-proof/
           retention-days: 30
+      - name: 검사 실패 기록
+        if: failure()
+        run: echo '### 검사 실패 · 주간 일정 장애 알림 작업에서 처리합니다.' >> "$GITHUB_STEP_SUMMARY"
 
   verify:
+    continue-on-error: true
     name: 일정 대조 · 교정 배포 · 공개 화면 확인
     if: github.ref == 'refs/heads/main' && github.event.schedule != '37 16 * * 2' && !inputs.notification_test && !inputs.notification_repeat && !inputs.notification_pair
     runs-on: ubuntu-latest
-    concurrency: weekly-rotation
+    concurrency:
+      group: weekly-rotation
+      queue: max
     timeout-minutes: 22
     permissions:
       actions: read
@@ -214,3 +233,6 @@ jobs:
           name: weekly-public-${{ github.run_attempt }}
           path: /tmp/weekly-proof/
           retention-days: 30
+      - name: 검사 실패 기록
+        if: failure()
+        run: echo '### 검사 실패 · 주간 일정 장애 알림 작업에서 처리합니다.' >> "$GITHUB_STEP_SUMMARY"

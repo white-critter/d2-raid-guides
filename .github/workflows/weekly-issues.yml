@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: weekly-issue-sync
-  cancel-in-progress: false
+  # 기본 대기열은 세 번째 요청이 두 번째 요청을 취소한다.
+  queue: max
 
 jobs:
   notify:
