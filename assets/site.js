@@ -337,6 +337,12 @@
           { duration: 190, easing: "cubic-bezier(.2,.75,.2,1)" });
       }
       trackArrival(animation);
+      // 옆에서 들어오는 동안 본문이 화면 밖으로 나간 만큼 가로 스크롤 막대가 생겼다 사라지지 않게 한다.
+      if (step && animation) {
+        const root = document.documentElement;
+        root.classList.add("is-sliding-in");
+        animation.finished.catch(() => {}).then(() => root.classList.remove("is-sliding-in"));
+      }
     }
   }
   addEventListener("onpagereveal" in window ? "pagereveal" : "pageshow", revealMenu);

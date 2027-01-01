@@ -130,9 +130,10 @@ function slideLists(from, direction, distance) {
   track.parentElement.classList.add("is-sliding");
   const step = direction > 0 ? "calc(100% + 18px)" : "calc(-100% - 18px)";
   from.style.translate = `calc(-1 * ${step})`;
-  const start = `translateX(calc(${step} * ${distance}))`;
+  // WebKit은 zoom이 걸린 곳의 키프레임에서 %와 px를 한 calc()에 섞으면 %를 한 번 더 줄인다. 따로 옮긴다.
+  const start = `translateX(${direction * distance * 100}%) translateX(${direction * distance * 18}px)`;
   const duration = 265 * Math.sqrt(distance);
-  const animation = track.animate([{ transform: start }, { transform: "translateX(0)" }],
+  const animation = track.animate([{ transform: start }, { transform: "translateX(0%) translateX(0px)" }],
     { duration, easing: "cubic-bezier(.18,.75,.2,1)", fill: "backwards" });
   // 목록을 배치한 다음 프레임에서 시간을 다시 세지 않도록, 입력을 처리한 시점부터 센다.
   animation.startTime = performance.now();
