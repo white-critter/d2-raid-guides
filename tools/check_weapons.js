@@ -54,7 +54,7 @@ assert.doesNotMatch(blight, /반딧불이|몸통 사격/);
 assert.deepEqual(D.ch, { b: "보호막", o: "과부하", u: "저지 불가" });
 for (const f of D.frames) assert.ok(D.ch[f.c], f.n + " 대용사 누락");
 for (const w of exoticData.values()) assert.ok(w.ch && [...w.ch].every(c => D.ch[c]) && (w.ch.length === 1 || w.cn), w.en + " 대용사 누락");
-for (const [name, ch] of [["Graviton Lance", "b"], ["Trinity Ghoul", "o"], ["Izanagi's Burden", "b"], ["Xenophage", "u"], ["Jötunn", "u"]])
+for (const [name, ch] of [["Graviton Lance", "b"], ["Trinity Ghoul", "o"], ["Izanagi's Burden", "b"], ["Xenophage", "u"], ["Jötunn", "u"], ["Alethonym", "u"], ["Traveler's Chosen", "o"]])
   assert.equal(exoticData.get(name).ch, ch, name);
 for (const [n, c] of [["정밀 프레임", "b"], ["적응형 프레임", "b"], ["경량 프레임", "o"], ["속사 프레임", "o"], ["공격적 프레임", "u"], ["고위력 프레임", "u"], ["소용돌이 프레임", "o"], ["파장 검 프레임", "u"]])
   assert.ok(D.frames.some(f => f.n === n) && D.frames.every(f => f.n !== n || f.c === c), n);
