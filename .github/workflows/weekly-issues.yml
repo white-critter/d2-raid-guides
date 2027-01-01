@@ -1,0 +1,44 @@
+name: 주간 일정 장애 알림과 복구 확인
+on:
+  workflow_run:
+    workflows: ["주간 추천 활동 대조"]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: weekly-issue-sync
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.path == '.github/workflows/weekly.yml' &&
+      (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 완료된 작업의 코드나 첨부 파일을 실행하지 않고 기본 브랜치의 알림 코드만 읽는다.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/weekly_issues.js
+            /tools/check_weekly_issues.js
+      - name: 가상 이슈로 장애와 복구 동작 확인
+        run: node tools/check_weekly_issues.js
+      - name: 실패한 검사별로 이슈를 열고 복구된 검사만 닫기
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const sync = require('./tools/weekly_issues.js');
+            const results = await sync(github, context.repo, context.payload.workflow_run);
+            for (const line of results) core.info(line);
+            await core.summary.addList(results).write();

@@ -1,0 +1,99 @@
+"use strict";
+
+const bot = "github-actions[bot]";
+const scopes = {
+  observe: "실제 초기화 전후 관측",
+  drill: "초기화 모의 시험",
+  verify: "일정 대조·자동 복구·공개 배포 확인",
+  run: "주간 검증 실행"
+};
+const failures = new Set(["failure", "timed_out", "startup_failure", "action_required", "stale"]);
+const site = "https://white-critter.github.io/d2-raid-guides/#weekly";
+
+function checks(run, jobs) {
+  const results = [];
+  for (const job of jobs) {
+    if (!failures.has(job.conclusion) && job.conclusion !== "success") continue;
+    let key;
+    if (job.name === "초기화 전후 관측") key = run.event === "schedule" ? "observe" : "drill";
+    else if (job.name === "일정 대조 · 교정 배포 · 공개 화면 확인") key = "verify";
+    else continue;
+    results.push({ key, job });
+  }
+  // 실행기 시작 실패 등으로 개별 검사 결과가 남지 않은 경우도 기록한다.
+  if (failures.has(run.conclusion) && !results.some(r => failures.has(r.job.conclusion))) {
+    results.push({ key: "run", job: run });
+  } else if (run.conclusion === "success" && results.length) {
+    results.push({ key: "run", job: run });
+  }
+  return results;
+}
+
+module.exports = async function sync(github, repo, run) {
+  if (run.head_branch !== "main" || run.head_repository?.full_name !== repo.owner + "/" + repo.repo ||
+      run.path !== ".github/workflows/weekly.yml" || !["schedule", "workflow_dispatch"].includes(run.event) ||
+      run.conclusion === "cancelled") return ["대상 외 실행 또는 취소된 실행"];
+  const { actions, issues } = github.rest;
+  const jobs = await github.paginate(actions.listJobsForWorkflowRun, {
+    ...repo, run_id: run.id, filter: "latest", per_page: 100
+  });
+  const history = await github.paginate(issues.listForRepo, {
+    ...repo, creator: bot, state: "all", per_page: 100
+  });
+  const log = [];
+  for (const { key, job } of checks(run, jobs)) {
+    const title = scopes[key];
+    const marker = "<!-- d2-weekly:" + key + " -->";
+    const tag = "<!-- checked:" + run.run_number + "." + run.run_attempt + " -->";
+    const owned = history.filter(i => !i.pull_request && i.user?.login === bot && i.body?.startsWith(marker + "\n"));
+    // 과거 실행을 다시 실행해도 더 최근에 처리한 장애를 다시 열거나 닫지 않는다.
+    if (owned.some(i => {
+      const m = i.body.match(/<!-- checked:(\d+)\.(\d+) -->/);
+      return m && (+m[1] > run.run_number || (+m[1] === run.run_number && +m[2] >= run.run_attempt));
+    })) {
+      log.push(title + " · 이미 처리한 실행 또는 과거 실행");
+      continue;
+    }
+    const open = owned.find(i => i.state === "open");
+    const link = "[실행 #" + run.run_number + " · " + run.run_attempt + "차](" + run.html_url + ")";
+    const stamp = new Date(job.completed_at || run.updated_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+    const record = stamp + " (한국 시간) · " + link;
+    const replaceTag = body => body.replace(/<!-- checked:\d+\.\d+ -->/, tag);
+    if (job.conclusion === "success") {
+      if (!open) {
+        log.push(title + " · 정상");
+        continue;
+      }
+      await issues.update({
+        ...repo, issue_number: open.number, state: "closed", state_reason: "completed",
+        body: replaceTag(open.body) + "\n\n### 복구 확인\n\n같은 검사가 통과하여 자동으로 닫았습니다.\n\n" + record
+      });
+      log.push(title + " · 복구 확인 후 #" + open.number + " 닫음");
+      continue;
+    }
+
+    const steps = (job.steps || []).filter(s => failures.has(s.conclusion)).map(s => s.name);
+    const detail = steps.length ? steps.join(" · ") : job.conclusion;
+    const entry = "- " + record + " · [실패 단계](" + job.html_url + ") — " + detail;
+    if (open) {
+      // 새 알림을 매번 보내지 않고 같은 이슈에 이력을 유지한다.
+      const body = replaceTag(open.body);
+      const lines = body.split("\n");
+      const recent = lines.length > 40 ? [...lines.slice(0, 10), ...lines.slice(-29)] : lines;
+      await issues.update({ ...repo, issue_number: open.number, body: recent.join("\n") + "\n" + entry });
+      log.push(title + " · #" + open.number + "에 실패 기록 추가");
+    } else {
+      const body = [
+        marker, tag, "", "@" + repo.owner + " 님, **" + title + "** 검사가 실패했습니다.", "",
+        "[공개 일정표](" + site + ")와 아래 실행 기록을 확인하세요. 같은 검사가 통과하면 이 이슈가 자동으로 닫힙니다.",
+        "", "### 실패 기록", "", entry
+      ].join("\n");
+      const { data } = await issues.create({
+        ...repo, title: "[주간 일정] " + title + " 실패", body, assignees: [repo.owner]
+      });
+      log.push(title + " · #" + data.number + " 생성 및 @" + repo.owner + " 멘션");
+    }
+  }
+  if (!log.length) throw Error("주간 검증 작업 이름과 결과를 확인하세요.");
+  return log;
+};
