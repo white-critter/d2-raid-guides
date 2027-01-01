@@ -45,6 +45,7 @@ PANTHEON = "--pantheon" in sys.argv
 if sum((MISSION, PINNACLE, PANTHEON)) > 1:
     sys.exit("--missions, --pinnacle, --pantheon은 각각 실행하세요.")
 GROUP = "pantheon" if PANTHEON else "pinnacle" if PINNACLE else "missions" if MISSION else "dungeons"
+REBUILD = "python -I tools/build_dungeons.py" + (f" --{GROUP}" if GROUP != "dungeons" else "")
 KIND = "만신전" if PANTHEON else "최고급 작전" if PINNACLE else "경이 임무" if MISSION else "던전"
 SRC = os.path.join(ROOT, "tools", GROUP)
 OUT = os.path.join(ROOT, GROUP)
@@ -1024,7 +1025,7 @@ def ops_cards():
 def hub_cards():
     """허브의 해당 분류를 갱신하고, 임무가 바뀌면 공유하는 작전 카드도 갱신한다."""
     path = Path(ROOT) / "index.html"
-    original = text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8")
     lists = [(KIND, pantheon_guide.hub(hub_card) if PANTHEON else ops_cards() if PINNACLE else hub_list(ORDER))]
     if MISSION:
         lists.append(("최고급 작전", ops_cards()))
@@ -1032,10 +1033,12 @@ def hub_cards():
     for kind, cards in lists:
         a, b = f"<!-- {kind} 카드 시작: tools/build_dungeons.py 가 채움 -->\n", f"        <!-- {kind} 카드 끝 -->"
         i, j = text.index(a) + len(a), text.index(b)
-        text = text[:i] + cards + "\n" + text[j:]
+        if "--check" in sys.argv:
+            if text[i:j] != cards + "\n":
+                bad(GROUP, f"{kind} 카드가 원본과 다름 → {REBUILD}")
+        else:
+            text = text[:i] + cards + "\n" + text[j:]
     if "--check" in sys.argv:
-        if text != original:
-            bad(GROUP, f"{KIND} 카드가 원본과 다름 → python -I tools/build_dungeons.py --{GROUP}")
         return
     path.write_text(text, encoding="utf-8", newline="\n")
     # 분류 폴더 주소로 들어오면 해당 목록으로 보낸다. 이 주소를 공유할 때의 미리보기에는 허브의 소개와 그림을 쓴다.
@@ -1142,18 +1145,13 @@ def main():
             os.makedirs(page.dir, exist_ok=True)
             with open(os.path.join(page.dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
-        elif PANTHEON:
+        else:
             output = Path(page.dir) / "index.html"
             if not output.is_file() or output.read_text(encoding="utf-8") != text:
-                bad(slug, "만신전 공략이 원본과 다름 → python -I tools/build_dungeons.py --pantheon")
+                bad(slug, f"{KIND} 공략이 원본과 다름 → {REBUILD}")
         print(f"{slug}: {len(text) // 1024}KB · 구간 {len(d['sections'])} · 그림 {len(page.imgs) - len(page.yts)} · 영상 {len(page.yts)} · 체크 {page.total}")
     if not args:
-        if "--check" not in sys.argv or PANTHEON:
-            hub_cards()
-        elif MISSION or PINNACLE:
-            ops_cards()
-            if MISSION:
-                hub_list(SECRET_GUIDES, secret=True)
+        hub_cards()
     for slug, words in LATIN.items():
         print(f"[{slug}] 화면에 보이는 영문 {len(words)}개 (정식 한국어 이름이 있으면 바꾸기):")
         for w, at in words.items():

@@ -503,9 +503,15 @@ def main():
             failed = True
             print(f"메인에서 쓰지 않는 카드 그림 → python tools/card_images.py: {name}")
     sys.stdout.flush()
-    # 무기 퀘스트 본문과 그림을 연전 세 곳에서 공유한다. 원본만 수정했을 때 누락을 잡는다.
-    if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_dungeons.py"), "--pantheon", "--check"]):
-        failed = True
+    # 던전 보상은 숨겨진 경이에도 쓰이고, 임무 본문과 그림은 최고급 작전·만신전과 공유한다.
+    for flags in ([], ["--missions"], ["--pinnacle"], ["--pantheon"]):
+        command = [sys.executable, "-I", os.path.join(ROOT, "tools", "build_dungeons.py"), *flags, "--check"]
+        result = subprocess.run(command, stdout=subprocess.PIPE, encoding="utf-8")
+        if result.returncode:
+            failed = True
+            print(result.stdout, end="")
+        elif result.stdout:
+            print(result.stdout.rstrip().splitlines()[-1])
     if subprocess.call([sys.executable, "-I", os.path.join(ROOT, "tools", "build_index.py"), "--check"]):
         failed = True
     sys.exit(1 if failed else 0)

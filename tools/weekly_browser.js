@@ -85,8 +85,19 @@ async function rollover(page) {
   const before = await capture(page, mode + "-before", reset - 1);
   let navigations = 0;
   page.on("framenavigated", f => { if (f === page.mainFrame()) navigations++; });
-  if (drill) await page.clock.fastForward(5000);
-  else await sleep(Math.max(0, reset - Date.now() + 6000));
+  if (drill) {
+    // 정지한 시계에서 첫 화면의 초점 복원 프레임을 먼저 처리한다.
+    await page.clock.fastForward(100);
+    // 이번 주와 다음 주 교정의 영향을 받지 않는 다다음 주를 선택한다.
+    const rows = page.locator("#rotation tbody tr");
+    const chosen = rows.nth(2).locator("a").first();
+    const href = await chosen.getAttribute("href");
+    await chosen.focus();
+    await page.clock.fastForward(5000);
+    const selected = rows.nth(1).locator("a:focus");
+    assert.equal(await selected.count(), 1, "초기화 후 일정표 초점이 사라짐");
+    assert.equal(await selected.getAttribute("href"), href);
+  } else await sleep(Math.max(0, reset - Date.now() + 6000));
   const after = await capture(page, mode + "-after", reset);
   assert.equal(navigations, 0);
   assert(Date.parse(before.at) < reset && Date.parse(after.at) >= reset);

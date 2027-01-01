@@ -88,6 +88,7 @@
     for (let i = 0; i <= 12; i++) {
       const n = current + i;
       const row = body.insertRow();
+      row.dataset.week = n;
       const th = document.createElement("th");
       th.scope = "row";
       const mark = document.createElement("span");
@@ -102,18 +103,43 @@
       }
     }
   }
+  // 같은 공략이 여러 주에 나오므로 갱신 전에 날짜와 링크 위치를 함께 기억한다.
+  function selection(link) {
+    const row = link.closest("tr");
+    const group = row || link.closest(".weekly, .rotation-foot");
+    return {
+      week: row ? Number(row.dataset.week) : null, strip: group === strip,
+      href: link.href, index: [...group.querySelectorAll("a")].indexOf(link), top: scroll.scrollTop
+    };
+  }
+  function restore(saved) {
+    const rows = dialog.querySelector("tbody").rows;
+    const group = saved.strip ? strip : saved.week === null ? dialog.querySelector(".rotation-foot") :
+      rows[Math.max(0, Math.min(rows.length - 1, saved.week - current))];
+    if (!group) return;
+    const links = [...group.querySelectorAll("a")];
+    // 교정으로 활동이 사라지면 같은 종류의 같은 칸을 선택한다.
+    const target = links.find(a => a.href === saved.href) || links[saved.index];
+    if (!target) return;
+    if (!saved.strip) scroll.scrollTop = saved.top;
+    target.focus({ preventScroll: true });
+    if (!saved.strip) target.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
   function render(data) {
     const next = resolve(current, data);
     const same = result && next.ids.every((id, i) => result.ids[i] === id) &&
       String(next.next) === String(result.next);
     result = next;
     if (!same) {
+      const active = document.activeElement;
+      const saved = active.matches(".weekly a, #rotation tbody a") && selection(active);
       get("week-dates").textContent = date(current) + " – " + date(current + 1) + " 오전 2시";
       columns.forEach((column, i) => {
         column.replaceChildren(column.firstElementChild, link(next.ids[i * 2], true, i === 2 ? "복각" : ""),
           link(next.ids[i * 2 + 1], true, i === 2 ? "앙코르" : ""));
       });
       if (dialog.open) showTable();
+      if (saved) restore(saved);
     }
     get("week-status").textContent = next.status;
     const matched = next.status === "대조 완료";
@@ -165,9 +191,7 @@
   dialog.addEventListener("click", e => {
     const link = e.target.closest("a");
     if (!link || link.target || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const row = link.closest("tr");
-    const rotation = { week: row ? current + row.sectionRowIndex : null, href: link.href, top: scroll.scrollTop };
-    history.replaceState({ ...history.state, rotation }, "");
+    history.replaceState({ ...history.state, rotation: selection(link) }, "");
   });
   // 일정 주소로 바로 들어온 경우에만 닫을 때 해시를 정리한다. 원래 분류 주소는 보존한다.
   dialog.addEventListener("close", () => {
@@ -186,14 +210,7 @@
     history.replaceState(state, "");
     if (event.persisted || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
     openRotation();
-    const group = saved.week === null ? dialog.querySelector(".rotation-foot") :
-      dialog.querySelector("tbody").rows[saved.week - current];
-    const link = group && [...group.querySelectorAll("a")].find(a => a.href === saved.href);
-    if (link) {
-      scroll.scrollTop = saved.top;
-      link.focus({ preventScroll: true });
-      link.scrollIntoView({ block: "nearest", behavior: "instant" });
-    }
+    restore(saved);
   });
   document.addEventListener("visibilitychange", tick);
   tick();
