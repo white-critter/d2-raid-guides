@@ -1134,11 +1134,11 @@ footer a:hover { text-decoration: underline; }
 .weekly a img { object-fit: cover; flex: none; }
 .weekly a span { color: var(--ink-muted); font-size: 1rem; }
 #week-bosses { grid-template-columns: auto auto auto; }
-.weekly a:is(:hover,:focus-visible), #rotation td a:is(:hover,:focus-visible) {
-  background: var(--accent-nav);
-  color: var(--on-accent);
-}
-.weekly a:is(:hover,:focus-visible) span { color: inherit; }
+/* 추천 띠에서는 흰 면으로 뒤집지 않는다. 이름 폭만큼 옅게 밝히고 그림에 카드와 같은 흰 테두리를 두른다. */
+.weekly a { justify-self: start; }
+.weekly a:is(:hover,:focus-visible), #rotation td a:is(:hover,:focus-visible) { background: #ffffff24; }
+.weekly a:is(:hover,:focus-visible) img { outline: 1px solid var(--accent-nav); }
+.weekly a:is(:hover,:focus-visible) span { color: var(--ink-secondary); }
 #open-rotation {
   display: inline-flex;
   align-items: center;
@@ -1158,7 +1158,7 @@ footer a:hover { text-decoration: underline; }
   border-inline-end: 2px solid;
   transform: rotate(45deg);
 }
-#open-rotation:is(:hover,:focus-visible) { background: var(--accent-nav); color: var(--on-accent); }
+#open-rotation:is(:hover,:focus-visible) { background: #ffffff24; border-color: var(--accent-nav); }
 @media (width < 1650px) {
   .weekly a img { width: 48px; height: 36px; }
   .weekly > div:not(.week-label) { gap: 2px 6px; padding-inline-start: 12px; }
@@ -1216,4 +1216,5 @@ footer a:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #rotation[open] { animation: settle .14s ease-out; }
+  .weekly a, #rotation td a, #open-rotation { transition: background-color .14s, border-color .14s; }
 }

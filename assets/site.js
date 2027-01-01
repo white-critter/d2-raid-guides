@@ -362,7 +362,7 @@
   if (prepare) {
     // tools/site_nav.py가 각 화면의 머리말에서 생성. 자료 파일은 개별 버전까지 보존한다.
     const firstAssets = {
-      "": ["hub.css", "hub.js", "weekly.js?v=20270101j"],
+      "": ["hub.css?v=20270101k", "hub.js", "weekly.js?v=20270101j"],
       "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20270101i", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
       "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "../armor/data.js?v=20270101i", "armor-plan.js", "armor.js"],
       "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20270101i", "class-judge.js", "exotic-armor.js"],
