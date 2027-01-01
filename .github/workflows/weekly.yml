@@ -50,6 +50,7 @@ jobs:
     concurrency: weekly-rotation
     timeout-minutes: 22
     permissions:
+      actions: read
       contents: write
       pages: write
     steps:
@@ -85,13 +86,38 @@ jobs:
       - name: 게시 전 브라우저에 후보 데이터 적용
         if: steps.collect.outcome == 'success'
         run: node tools/weekly_browser.js candidate "$QA"
+      - name: 수동 실행 시 교정과 충돌 처리를 별도 브라우저에서 시험
+        if: github.event_name == 'workflow_dispatch' && steps.collect.outcome == 'success'
+        run: |
+          node - "$QA" <<'NODE'
+          const fs = require("node:fs");
+          const { number, forecast } = require("./assets/weekly.js");
+          const n = number(Date.now());
+          const out = process.argv[2];
+          const start = JSON.parse(fs.readFileSync(out + "/week.json")).start;
+          function sample(label, status, ids, next) {
+            const dir = out + "/simulation-" + label;
+            fs.mkdirSync(dir);
+            fs.writeFileSync(dir + "/week.json", JSON.stringify({start, sources:["atlas","hub","kyber"], status, ids, next}));
+          }
+          const ordered = ids => [...ids.slice(0,2).sort(), ...ids.slice(2,4).sort(), ...ids.slice(4)];
+          sample("corrected", "matched", ordered(forecast(n+1)), ordered(forecast(n+2)));
+          sample("conflict", "conflict", []);
+          NODE
+          node tools/weekly_browser.js candidate "$QA/simulation-corrected"
+          node tools/weekly_browser.js candidate "$QA/simulation-conflict"
       - name: 차이가 있는 경우 일정 데이터만 교정 배포
         if: steps.collect.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/weekly_publish.sh data
       - name: 공개 주소에서 데이터와 13주 일정표 재검증
-        run: node tools/weekly_browser.js public "$QA"
+        run: |
+          if ! node tools/weekly_browser.js public "$QA"; then
+            test -s "$QA/week.json" || exit 1
+            sleep 45
+            node tools/weekly_browser.js public "$QA"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

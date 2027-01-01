@@ -1,0 +1,89 @@
+"use strict";
+
+// 외부 요청 없이 GitHub 이슈 생성·갱신·종료를 재현한다.
+const assert = require("node:assert/strict");
+const sync = require("./weekly_issues.js");
+const repo = { owner: "white-critter", repo: "d2-raid-guides" };
+const bot = { login: "github-actions[bot]" };
+const marker = "<!-- d2-weekly:verify -->\n";
+const untouched = [
+  { number: 1, user: { login: "reader" }, body: marker, state: "open" },
+  { number: 2, user: bot, body: "다른 자동화", state: "open" },
+  { number: 3, user: bot, body: marker, state: "open", pull_request: {} }
+];
+const history = structuredClone(untouched);
+const api = {
+  rest: {
+    actions: { listJobsForWorkflowRun: "jobs" },
+    issues: {
+      listForRepo: "issues",
+      async create(fields) {
+        assert.deepEqual(fields.assignees, [repo.owner]);
+        assert(fields.body.includes("@" + repo.owner));
+        const data = { ...fields, number: history.length + 1, state: "open", user: bot };
+        history.push(data);
+        return { data };
+      },
+      async update({ issue_number, body, state, state_reason }) {
+        const issue = history.find(i => i.number === issue_number);
+        assert.equal(issue.state, "open");
+        issue.body = body;
+        if (state) {
+          assert.equal(state_reason, "completed");
+          issue.state = state;
+        }
+      }
+    }
+  }
+};
+const verify = "일정 대조 · 교정 배포 · 공개 화면 확인";
+const observe = "초기화 전후 관측";
+function run(id, name, conclusion, extra = {}) {
+  const event = {
+    id, run_number: id, run_attempt: 1, event: "schedule", conclusion, head_branch: "main",
+    path: ".github/workflows/weekly.yml", head_repository: { full_name: repo.owner + "/" + repo.repo },
+    updated_at: "2027-01-05T17:17:00Z", html_url: "https://github.com/example/runs/" + id, ...extra
+  };
+  const jobs = name ? [
+    { name, conclusion, html_url: event.html_url, steps: [{ name: "공개 화면 확인", conclusion }] },
+    { name: name === verify ? observe : verify, conclusion: "skipped" }
+  ] : [];
+  return sync({ ...api, paginate: async method => method === "jobs" ? jobs : history }, repo, event);
+}
+
+(async () => {
+  await run(1, verify, "success");
+  await run(2, verify, "failure", { head_branch: "other" });
+  await run(3, verify, "failure", { head_repository: { full_name: "other/repo" } });
+  assert.equal(history.length, 3);
+  await run(4, verify, "failure");
+  const issue = history[3];
+  assert(issue.body.includes("공개 화면 확인") && issue.body.includes("runs/4"));
+  await run(5, verify, "timed_out");
+  assert.equal(history.length, 4);
+  const previous = issue.body;
+  assert(previous.includes("runs/4") && previous.includes("runs/5"));
+  await run(5, verify, "timed_out");
+  await run(4, verify, "success", { run_attempt: 2 });
+  await run(6, verify, "cancelled");
+  assert.equal(issue.body, previous);
+  await run(7, observe, "failure");
+  await run(8, observe, "success", { event: "workflow_dispatch" });
+  assert.equal(history[4].state, "open");
+  assert.equal(issue.state, "open");
+  await run(9, verify, "success");
+  assert.equal(issue.state, "closed");
+  assert(issue.body.includes("복구 확인") && issue.body.includes("runs/9"));
+  assert.equal(history[4].state, "open");
+  await run(10, observe, "success");
+  assert.equal(history[4].state, "closed");
+  await run(11, verify, "failure");
+  await run(11, verify, "success", { run_attempt: 2 });
+  assert.equal(history[5].state, "closed");
+  await run(12, null, "startup_failure");
+  assert.equal(history[6].state, "open");
+  await run(13, verify, "success");
+  assert.equal(history[6].state, "closed");
+  assert.deepEqual(history.slice(0, 3), untouched);
+  console.log("담당자·멘션, 중복 방지, 시간 초과, 취소, 검사별 복구, 재발과 재실행, 다른 이슈 보호 통과");
+})().catch(e => { console.error(e); process.exitCode = 1; });
