@@ -474,7 +474,9 @@ class Page:
     def reward(self, r, inline=False):
         got = list(r.get("rw", []))
         if r.get("odds") and self.d["loot"].get("exotic"):
-            got.insert(0, f"'{self.d['loot']['exotic']['name']}' 획득 확률 증가")
+            stages = r.get("odds_stages")
+            suffix = " (" + "·".join(map(str, stages)) + "단계)" if stages else ""
+            got.insert(0, f"'{self.d['loot']['exotic']['name']}' 획득 확률 증가{suffix}")
         if not got:
             return ""
         text = esc(" · ".join(got))
@@ -1083,8 +1085,9 @@ def refresh_triumphs():
     """업적 목록(해시)은 그대로 두고 이름·조건·보상만 매니페스트에서 다시 읽는다."""
     man = os.path.join(ROOT, "tools", "manifest", "weapons")
     rec = json.load(open(os.path.join(man, "ko_Record.json"), encoding="utf-8"))
+    objectives = json.loads((Path(man) / "ko_Objective.json").read_bytes())
     if PANTHEON:
-        pantheon_guide.verify_orders(rec, json.loads((Path(man) / "ko_Objective.json").read_bytes()))
+        pantheon_guide.verify_orders(rec, objectives)
     inv = json.load(open(os.path.join(man, "ko_InventoryItem.json"), encoding="utf-8"))
     for rows in TRI.values():
         for t in rows:
@@ -1093,6 +1096,17 @@ def refresh_triumphs():
             if not t.get("title"):
                 t["d"] = " ".join(r["displayProperties"]["description"].split())
             t.pop("odds", None), t.pop("rw", None)
+            t.pop("odds_stages", None)
+            # ‘패배란 없다’처럼 단계별로 받는 경이 확률 보상은 rewardItems에 없다.
+            intervals = r.get("intervalInfo", {})
+            for i, reward in enumerate(intervals.get("intervalRewards", [])):
+                for item in reward.get("intervalRewardItems", []):
+                    name = inv.get(str(item["itemHash"]), {}).get("displayProperties", {}).get("name", "")
+                    if "초기 획득" in name and ("증가합니다" in name or "상승합니다" in name):
+                        h = intervals["intervalObjectives"][i]["intervalObjectiveHash"]
+                        t.setdefault("odds_stages", []).append(objectives[str(h)]["completionValue"])
+                        t["odds"] = 1
+                        break
             for x in r.get("rewardItems", []):
                 it = inv.get(str(x["itemHash"]), {})
                 name, kind = it.get("displayProperties", {}).get("name", ""), it.get("itemTypeDisplayName", "")
