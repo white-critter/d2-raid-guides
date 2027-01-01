@@ -362,13 +362,13 @@
   if (prepare) {
     // tools/site_nav.py가 각 화면의 머리말에서 생성. 자료 파일은 개별 버전까지 보존한다.
     const firstAssets = {
-      "": ["hub.css?v=20270101b", "hub.js?v=20270101b", "weekly.js?v=20270101b"],
-      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20261224b", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
+      "": ["hub.css", "hub.js", "weekly.js"],
+      "weapons/": ["guide.css", "weapons.css", "gear-links.js", "../weapons/data.js?v=20270101e", "dim-csv.js", "weapons-judge.js", "roll-finder.js", "weapons.js"],
       "armor/": ["guide.css", "weapons.css", "armor.css", "gear-links.js", "../armor/data.js?v=20261222a", "armor-plan.js", "armor.js"],
-      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20261223h", "class-judge.js", "exotic-armor.js"],
-      "builds/": ["guide.css", "weapons.css", "builds.css", "../builds/data.js?v=20270101c", "builds.js"],
+      "exotic-armor/": ["guide.css", "weapons.css", "exotic-armor.css", "gear-links.js", "../exotic-armor/data.js?v=20270101e", "class-judge.js", "exotic-armor.js"],
+      "builds/": ["guide.css", "weapons.css", "builds.css", "../builds/data.js?v=20270101e", "builds.js"],
       "beginner/": ["guide.css", "beginner.css", "guide.js"],
-      "exotic-armor/mine/": ["guide.css", "weapons.css?v=20270101b", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20270101b", "dim-csv.js", "class-judge.js", "class-items.js"],
+      "exotic-armor/mine/": ["guide.css", "weapons.css", "class-items.css", "gear-links.js", "../exotic-armor/data.js?v=20270101e", "dim-csv.js", "class-judge.js", "class-items.js"],
     };
     const guide = ["guide.css", "guide.js"];
     const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src]'),
