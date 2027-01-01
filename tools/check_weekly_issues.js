@@ -84,6 +84,18 @@ function run(id, name, conclusion, extra = {}) {
   assert.equal(history[6].state, "open");
   await run(13, verify, "success");
   assert.equal(history[6].state, "closed");
+  const test = "알림 및 자동 종료 실증";
+  const manual = { event: "workflow_dispatch" };
+  await run(14, verify, "failure");
+  await run(15, test, "failure", manual);
+  assert(history[8].title.startsWith("[테스트]"));
+  history[8].body = history[8].body.replaceAll("\n", "\r\n");
+  await run(16, observe, "success");
+  await run(17, test, "success", manual);
+  assert.equal(history[8].state, "open");
+  await run(15, test, "success", { ...manual, run_attempt: 2 });
+  assert.equal(history[8].state, "closed");
+  assert.equal(history[7].state, "open");
   assert.deepEqual(history.slice(0, 3), untouched);
   console.log("담당자·멘션, 중복 방지, 시간 초과, 취소, 검사별 복구, 재발과 재실행, 다른 이슈 보호 통과");
 })().catch(e => { console.error(e); process.exitCode = 1; });
