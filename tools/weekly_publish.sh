@@ -14,15 +14,23 @@ current() {
 static_files() {
   local f
   for f in index.html assets/weekly.js assets/hub.js; do
-    curl -fsS --max-time 20 --retry 2 "$site/$f?build=$GITHUB_SHA" -o "$RUNNER_TEMP/site-check" || return 1
+    curl -fsS --max-time 20 --retry 2 "$site/$f?build=$GITHUB_SHA-$SECONDS" -o "$RUNNER_TEMP/site-check" || return 1
     cmp -s "$f" "$RUNNER_TEMP/site-check" || return 1
   done
 }
 if [[ "$1" == pages ]]; then
   current
   if ! static_files; then
-    sleep 25
-    if ! static_files; then
+    # 이미 진행 중인 배포를 새 빌드 요청으로 취소하지 않는다.
+    active=0
+    for i in {1..10}; do
+      sleep 20
+      static_files && break
+      active=$(gh api "$repo/actions/runs?head_sha=$GITHUB_SHA&per_page=30" \
+        --jq '[.workflow_runs[] | select(.name == "pages-build-deployment" and .status != "completed")] | length')
+      [[ "$active" -gt 0 ]] || break
+    done
+    if [[ "$active" -eq 0 ]] && ! static_files; then
       current
       summary "공개 파일이 main과 달라 현재 main으로 Pages 재빌드를 요청합니다."
       gh api --method POST "$repo/pages/builds"
@@ -30,8 +38,8 @@ if [[ "$1" == pages ]]; then
         sleep 20
         static_files && break
       done
-      static_files || { echo "::error::Pages 재배포 후에도 정적 파일 불일치"; exit 1; }
     fi
+    static_files || { echo "::error::Pages 배포 대기 후에도 정적 파일 불일치"; exit 1; }
   fi
   summary "공개 허브와 주간 일정 스크립트가 main과 일치합니다."
   exit 0
