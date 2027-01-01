@@ -2,7 +2,7 @@
 # 9.7.0 '대용사 2.0'부터 경이 무기는 프레임 규칙을 따르지 않고 무기마다 따로 정해져 있다. 전설 무기는 build_weapons.py 의 FRAME_CHAMPION.
 # 출처: Shattered Vault 대용사 목록(https://shatteredvault.com/kb/artifacts-champions/, 9.7.0 반영)과
 #       이지스 시트 무기 탭의 Stun 칸을 141종 모두 대조했다(2027-01-01). 138종이 같다.
-#       진명과 여행자에게 선택받은 자는 두 자료가 달라 9.7.0 게임 화면으로 정했다(AGENT_NOTES.md 90절). 구원의 손아귀는 아래 안내에 적었다.
+#       진명과 여행자에게 선택받은 자는 두 자료가 달라 9.7.0 게임 화면으로 정했다(AGENT_NOTES.md 91절). 구원의 손아귀는 아래 안내에 적었다.
 Ace of Spades | 보호막
 Ager's Scepter | 과부하
 Alethonym | 저지 불가
