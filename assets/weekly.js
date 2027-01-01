@@ -41,6 +41,7 @@
   const get = id => document.getElementById(id);
   const strip = document.querySelector(".weekly");
   const dialog = get("rotation");
+  const scroll = dialog.querySelector(".rotation-scroll");
   const columns = [get("week-raids"), get("week-dungeons"), get("week-bosses")];
   const items = new Map();
   for (const [list, prefix] of [[raids, "./"], [dungeons, "./dungeons/"]]) {
@@ -152,9 +153,17 @@
     tick();
     showTable();
     dialog.showModal();
-    dialog.querySelector(".rotation-scroll").scrollTop = 0;
+    scroll.scrollTop = 0;
   }
   get("open-rotation").addEventListener("click", openRotation);
+  // 같은 공략이 여러 주에 나온다. 이 방문 기록에서만 선택한 주와 표 위치를 기억한다.
+  dialog.addEventListener("click", e => {
+    const link = e.target.closest("a");
+    if (!link || link.target || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const row = link.closest("tr");
+    const rotation = { week: row ? current + row.sectionRowIndex : null, href: link.href, top: scroll.scrollTop };
+    history.replaceState({ ...history.state, rotation }, "");
+  });
   // 일정 주소로 바로 들어온 경우에만 닫을 때 해시를 정리한다. 원래 분류 주소는 보존한다.
   dialog.addEventListener("close", () => {
     if (location.hash === "#weekly") history.replaceState(history.state, "", location.pathname + location.search);
@@ -163,7 +172,24 @@
     if (location.hash === "#weekly") openRotation();
     else dialog.close();
   });
-  addEventListener("pageshow", tick);
+  addEventListener("pageshow", event => {
+    tick();
+    const saved = history.state?.rotation;
+    if (!saved) return;
+    const state = { ...history.state };
+    delete state.rotation;
+    history.replaceState(state, "");
+    if (event.persisted || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    openRotation();
+    const group = saved.week === null ? dialog.querySelector(".rotation-foot") :
+      dialog.querySelector("tbody").rows[saved.week - current];
+    const link = group && [...group.querySelectorAll("a")].find(a => a.href === saved.href);
+    if (link) {
+      scroll.scrollTop = saved.top;
+      link.focus({ preventScroll: true });
+      link.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  });
   document.addEventListener("visibilitychange", tick);
   tick();
   if (location.hash === "#weekly") openRotation();
