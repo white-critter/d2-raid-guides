@@ -130,6 +130,26 @@ def verify(start, readings):
             "status": "matched" if agreed else "conflict", "ids": bulletin if agreed else []}
 
 
+def atlas_rows(text, start):
+    table = between(text, "Week Raids Dungeons Pantheon ", " About this schedule")
+    rows = []
+    for i in range(1, 13):
+        a = start + i * WEEK
+        prefix = f"{day(a)} - {day(a + WEEK)} "
+        row = table.split(prefix)[1].split(f" {day(a + WEEK)} - ")[0]
+        rows.append([a.date().isoformat(), *read_groups(row, row, row, row)])
+    return rows
+
+
+def hub_next(text, start):
+    end = start + WEEK - timedelta(days=1)
+    section = between(text, f"Tools / {day(start)} to {day(end)} Rotations", " Upcoming Distortions")
+    raids = between(section, "Always Featured The Desert Perpetual ", " Upcoming Dungeons")
+    dungeons = between(section, "Always Featured Equilibrium ", " Upcoming ")
+    bosses = section.split(" Next week: Featured Encore: ")[1].split(" · Featured Reprise: ")
+    return read_groups(raids.split(" Next week: ")[1], dungeons.split(" Next week: ")[1], bosses[1], bosses[0])
+
+
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--output", type=Path)
@@ -145,16 +165,23 @@ def main():
                 print(site, *readings[site])
             except (OSError, ValueError, IndexError, TypeError) as error:
                 print(site, type(error).__name__, str(error)[:120])
-    if args.forecast:
-        table = between(jobs["atlas"].result(), "Week Raids Dungeons Pantheon ", " About this schedule")
-        rows = []
-        for i in range(1, 13):
-            a = start + i * WEEK
-            prefix = f"{day(a)} - {day(a + WEEK)} "
-            row = table.split(prefix)[1].split(f" {day(a + WEEK)} - ")[0]
-            rows.append([a.date().isoformat(), *read_groups(row, row, row, row)])
-        args.forecast.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     result = verify(start, readings)
+    # 다음 주는 두 순환표가 독립적으로 같은 여섯 활동을 제시할 때만 보정한다.
+    # 예측표를 읽지 못해도 이번 주 대조 결과는 게시한다.
+    try:
+        rows = atlas_rows(jobs["atlas"].result(), start)
+        if args.forecast:
+            args.forecast.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        if result["status"] == "matched" and {"hub", "atlas"} <= readings.keys():
+            upcoming = hub_next(jobs["hub"].result(), start)
+            if upcoming == rows[0][1:]:
+                result["next"] = upcoming
+            else:
+                print("다음 주 두 순환표 불일치")
+    except (OSError, ValueError, IndexError, TypeError) as error:
+        print("예측표 대조 보류", type(error).__name__)
+    if reset(datetime.now(timezone.utc)) != start:
+        raise ValueError("조회 중 주차가 바뀜")
     output = json.dumps(result, indent=2) + "\n"
     print(output)
     if args.output:

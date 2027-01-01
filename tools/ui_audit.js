@@ -415,6 +415,8 @@
       }
       await waitForCatalog(frame.contentWindow);
       await doc.fonts.ready;
+      // WebKit은 전환이 끝나기 직전 약 50ms 동안 문서 전체가 눌린 것으로 답한다.
+      await doc.activeViewTransition?.finished.catch(() => {});
       if (doc.location.pathname !== paths[i] || !links()[i]?.matches('[aria-current="page"]') ||
           doc.querySelectorAll(".site-menu [aria-current]").length !== 1 ||
           doc.querySelector(".site-menu .is-opening")) errors.push(name + " 주소·선택");
