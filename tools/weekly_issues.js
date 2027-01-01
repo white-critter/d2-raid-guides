@@ -47,8 +47,10 @@ module.exports = async function sync(github, repo, run) {
   const jobs = await github.paginate(actions.listJobsForWorkflowRun, {
     ...repo, run_id: run.id, filter: "latest", per_page: 100
   });
+  // 생성 직후 작성자 필터로 조회했을 때 두 이슈 중 한 건이 늦게 나타났다.
+  // 저장소 목록에서 작성자와 본문의 식별 표시를 직접 확인한다.
   const history = await github.paginate(issues.listForRepo, {
-    ...repo, creator: bot, state: "all", per_page: 100
+    ...repo, state: "all", per_page: 100
   });
   const log = [];
   for (const { key, job, pair } of checks(run, jobs)) {
