@@ -199,7 +199,7 @@ html[data-panel="secrets"] #secrets {
 .sort-btn:hover { color: var(--ink-primary); background: var(--bg-elevated); }
 .sort-btn[aria-pressed=true] { color: var(--on-accent); background: var(--accent-nav); }
 /* 도감과 같이, 기본 정렬은 테두리로만 표시하고 바꾼 정렬만 채운다. */
-.sort-btn[data-sort=release][aria-pressed=true] { color: var(--ink-primary); background: none; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.sort-btn[data-sort=release][aria-pressed=true] { color: var(--ink-primary); background: none; box-shadow: inset 0 0 0 var(--line-thin) var(--border-strong); }
 .secret-filters:not([hidden]), .secret-filters [role=group] {
   display: flex;
   align-items: center;
@@ -1001,7 +1001,7 @@ footer a:hover { text-decoration: underline; }
   align-items: center;
   gap: 9px;
   color: var(--ink-secondary);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
+  box-shadow: inset 0 0 0 var(--line-thin) var(--border-strong);
 }
 #compare-loot::before {
   content: "";
